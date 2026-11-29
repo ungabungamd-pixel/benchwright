@@ -158,11 +158,13 @@ MODEL = next((str(e.get("model")).replace("replay of ", "").replace("-GGUF", "")
              "no model")
 REPLAY = any(str(e.get("model", "")).startswith("replay of") for e in MODEL_EV)
 TOOLS = [e for e in EV if e["kind"] == "tool_call"]
-GATED = [e["msg"] for e in EV if e["kind"] == "note" and re.search(r"\b(?:model|planner)\b", e["msg"])]
+GATED = [e["msg"] for e in EV if e["kind"] == "note" and re.search(r"\b(?:model|planner)\b", e["msg"])
+         and "(same words)" not in e["msg"]]       # an answer the rules agreed with is not a correction
 BD = next((e for e in EV if e["kind"] == "breakdown"), {"items": [], "sources": []})
 NOTE = os.environ.get("BW_NOTE", f"{MODEL}, served by Lemonade" + (": its recorded answers, replayed" if REPLAY else ""))
 COST = D.get("cost_usd", 0.0)
 N_OK = sum(1 for r in REQS if r.get("ok"))
+N_GAP = sum(1 for r in REQS if not r.get("ok") and "gap" in r)
 
 
 def src_title(u):
@@ -359,8 +361,11 @@ def reveal(t):
 def _req_row(r):
     m = r.get("measured")
     left = ("“" + r["words"] + "”") if r["id"].startswith("REQ-") and r.get("words") else r["label"]
-    val = (f"{m:,.4g} {r.get('unit', '')}".strip() if isinstance(m, (int, float)) else short_part(str(m or "")))
-    return left.replace("_", " "), val, ("gap" in r) or r.get("ok")
+    if r["id"] == "REQ-BUDGET" and isinstance(m, (int, float)):
+        val = f"${m:,.2f}" + (f", ${r['gap']:,.2f} over: the cheapest that meets the spec" if "gap" in r and not r.get("ok") else "")
+    else:
+        val = (f"{m:,.4g} {r.get('unit', '')}".strip() if isinstance(m, (int, float)) else short_part(str(m or "")))
+    return left.replace("_", " "), val, ("warn" if "gap" in r and not r.get("ok") else r.get("ok"))
 
 
 @seg(8.0)
@@ -369,14 +374,15 @@ def requirements(t):
     rows = [_req_row(r) for r in REQS][:7]
     L.text((W / 2, 140), "Every requirement is a rule it must pass.", F(HEAD, 72), WHITE, fade(t, .3, 0, 7.3, .7, k=.8),
            rise=16)
-    L.text((W / 2, 214), f"{N_OK} of {len(REQS)} met, each traced to the part or calculation that meets it",
+    L.text((W / 2, 214), (f"{N_OK} met, {N_GAP} shown with its gap, each traced to the part or calculation behind it" if N_GAP else f"{N_OK} of {len(REQS)} met, each traced to the part or calculation that meets it"),
            F(BODY, 32), GREY, fade(t, .8, 0, 7.3, .7, k=.8), rise=10)
     for i, (q, v, ok) in enumerate(rows):
         y = 320 + i * 92
         a = fade(t, 1.2 + i * .35, 0, 7.3, .7, k=.6)
         L.text((200, y), fit(q, F(MED, 40), 800), F(MED, 40), WHITE, a, anchor="lm", rise=12)
-        (check if ok else ring)(L, 1040, y, 20, GRN if ok else RED, a)
-        L.text((1084, y), fit(v, F(BODY, 32), 1720 - 1084), F(BODY, 32), GRN if ok else RED, a, anchor="lm", rise=12)
+        col = YEL if ok == "warn" else GRN if ok else RED
+        (check if ok else ring)(L, 1040, y, 20, col, a)
+        L.text((1084, y), fit(v, F(BODY, 32), 1720 - 1084), F(BODY, 32), col, a, anchor="lm", rise=12)
     return comp(black(), L)
 
 
@@ -468,7 +474,7 @@ def spread(t):
     base = black()
     L = Layer()
     L.text((W / 2, 96), "Not just this one.", F(HEAD, 70), WHITE, fade(t, .2, 0, 9.3, .7, k=.8), rise=14)
-    L.text((W / 2, 166), "Six unlike requests, the same five stages, every stated requirement met.", F(BODY, 34), GREY,
+    L.text((W / 2, 166), "Six unlike requests, one pipeline, every stated requirement met.", F(BODY, 34), GREY,
            fade(t, .6, 0, 9.3, .7, k=.8), rise=10)
     for i, (title, cost, ok, n, img) in enumerate(SPREAD[:6]):
         cx, cy = W / 2 + ((i % 3) - 1) * 600, 420 + (i // 3) * 380
