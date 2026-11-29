@@ -71,6 +71,64 @@ as `benchwright design -o`.
 
 To remove the entry from Lemonade: `lemonade cloud uninstall benchwright`.
 
+## Use a bigger or different model
+
+Benchwright works with any chat model Lemonade can serve. Three ways to pick one, from quickest to most control:
+
+**1. Let the profile pick for your machine.** `-p auto` reads your GPU memory and takes the largest profile that
+fits. The bigger profiles already use bigger models:
+
+| Profile | Machine | Planner and code roles | Helper |
+|---|---|---|---|
+| `gpu-8gb` | 8 GB card | Qwen3.5-4B | same |
+| `gpu-16gb` | 16 GB card | Qwen3.5-9B | same |
+| `gpu-24gb` | 24 GB card | Qwen3.5-9B | Qwen3-4B-Instruct-2507 |
+| `gpu-32gb`, `gpu-64gb` | 32 / 64 GB | Qwen3.8-27B | Qwen3-4B-Instruct-2507 |
+| `gpu-96gb`, `strix-halo-128gb` | 96 GB, Ryzen AI Max+ 395 with 128 GB | Qwen3.5-122B-A10B | Qwen3-4B-Instruct-2507 |
+
+```
+benchwright -p strix-halo-128gb doctor --fix      # pulls the 122B and the helper
+benchwright -p strix-halo-128gb serve
+```
+
+**2. One model for every role: `-m`.** Keeps the profile's context size, backend and vision model, and puts the model
+you name in every text role:
+
+```
+benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF doctor --fix
+benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF serve
+```
+
+`BENCHWRIGHT_MODEL` does the same as `-m`; `BENCHWRIGHT_VISION_MODEL` swaps the vision model too (keep a model that
+can read images there). The name is any model in `lemonade list`, or one in Lemonade's Models tab. The answer in the
+chat says which model designed it.
+
+What fits where (the model's file size against your GPU memory, with the rest in system RAM):
+
+- **Mixture-of-experts models** (names ending `-A3B`, `-A10B`, and gpt-oss) only run a few billion parameters per
+  token, so they stay usable when part of the model sits in system RAM. On an 8 GB card with 32 GB of RAM,
+  Qwen3.6-35B-A3B (23 GB) and gpt-oss-20b (12 GB) are the realistic step up from the 4B.
+- **Dense 27B models** (Qwen3.8-27B, 19 GB) want the whole model in GPU memory: a 24 GB card or more, or Strix Halo.
+  On a smaller card they run, but slowly.
+- **122B-class models** (Qwen3.5-122B-A10B, gpt-oss-120b) need about 70 GB or more: Strix Halo with 128 GB or a 96 GB
+  card.
+
+A model Lemonade doesn't list can be added from Hugging Face first, then named with `-m`:
+
+```
+lemonade pull user.gpt-oss-120b --checkpoint <hugging-face-repo>:<file.gguf> --recipe llamacpp
+benchwright -p strix-halo-128gb -m user.gpt-oss-120b serve
+```
+
+**3. Your own profile.** For a different model per role (a coder model for firmware, a vision model for the
+renders), copy a profile from `benchwright/configs/` into a `configs/` folder where you run Benchwright, change the
+`model =` lines and `ctx_size`, and pick it with `-p NAME`. Your own profiles win over the shipped ones with the same
+name. [How to change things](tweaking.md) has the profile format.
+
+The shipped profiles' model picks come from the role bake-off (`bench/roles/roles.md`). A model you pick with `-m` has
+not been through it: every number and check still comes from engcalc and the rule gates, so a weaker model gives a
+plainer design, not a wrong number.
+
 ## Troubleshooting
 
 - **No benchwright.Benchwright in the list.** Check the `serve` console said "registered in Lemonade". If the

@@ -192,7 +192,9 @@ The full walkthrough is in [docs/getting-started.md](docs/getting-started.md).
    benchwright doctor --fix
    ```
 
-   Use another profile with `-p` before the command, for example `benchwright -p gpu-8gb doctor --fix`.
+   Use another profile with `-p` before the command, for example `benchwright -p gpu-8gb doctor --fix`, or any
+   Lemonade model in every role with `-m`, for example `benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF doctor --fix`
+   ([which models fit where](docs/lemonade-app.md#use-a-bigger-or-different-model)).
 
 4. Design something, from one sentence:
 
