@@ -21,6 +21,7 @@ send the token this process gave it (a fresh one each start), so no other progra
 """
 from __future__ import annotations
 
+import hmac
 import json
 import mimetypes
 import os
@@ -58,7 +59,9 @@ def runs_root() -> Path:
 
 
 def run_name(request: str) -> str:
-    return time.strftime("%Y%m%d-%H%M%S-") + re.sub(r"[^a-z0-9]+", "-", request.lower())[:40].strip("-")
+    """Date, the request, and a random tail: run files are served by URL, so their names must not be guessable."""
+    slug = re.sub(r"[^a-z0-9]+", "-", request.lower())[:40].strip("-")
+    return f"{time.strftime('%Y%m%d-%H%M%S')}-{slug}-{secrets.token_hex(8)}"
 
 
 def last_user_text(messages: list[dict]) -> str:
@@ -86,28 +89,33 @@ def lemonade_exe() -> str | None:
 
 
 def _cli(exe: str, profile: Profile, *args: str) -> subprocess.CompletedProcess:
+    """Run the lemonade CLI. Lemonade's own API key goes in the environment (LEMONADE_API_KEY), never on the command
+    line, where any local process could read it."""
     u = urllib.parse.urlparse(profile.base)
     cmd = [exe, "--host", u.hostname or "localhost", "--port", str(u.port or 13305), *args]
-    key = profile.api_key()
-    if key:
-        cmd[1:1] = ["--api-key", key]
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    env = dict(os.environ)
+    if profile.api_key():
+        env["LEMONADE_API_KEY"] = profile.api_key()
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=60, env=env)
 
 
 def register(profile: Profile, base_url: str, token: str) -> str:
     """Add (or refresh) the provider in Lemonade. Returns what happened, for the console."""
     exe = lemonade_exe()
     if not exe:
-        return ("lemonade CLI not found; register by hand:\n"
+        return ("lemonade CLI not found; register by hand (restart with --no-register to see the token):\n"
                 f"  lemonade cloud install {PROVIDER} --base-url {base_url} --allow-insecure-http\n"
-                f"  lemonade cloud auth {PROVIDER} --api-key {token} --allow-insecure-http")
+                f"  lemonade cloud auth {PROVIDER} --allow-insecure-http   (it asks for the token)")
     _cli(exe, profile, "cloud", "uninstall", PROVIDER)            # a stale base URL or port from an earlier start
     r = _cli(exe, profile, "cloud", "install", PROVIDER, "--base-url", base_url, "--allow-insecure-http")
     if r.returncode != 0:
         return f"lemonade cloud install failed: {(r.stderr or r.stdout).strip()[:300]}"
-    r = _cli(exe, profile, "cloud", "auth", PROVIDER, "--api-key", token, "--allow-insecure-http")
-    if r.returncode != 0:
-        return f"lemonade cloud auth failed: {(r.stderr or r.stdout).strip()[:300]}"
+    # The token goes in a request body (POST /api/v1/cloud/auth, what `lemonade cloud auth` calls), never on argv.
+    try:
+        Lemonade(profile.base, profile.api_key()).post(
+            "/cloud/auth", {"provider": PROVIDER, "api_key": token, "allow_insecure_http": True})
+    except LemonadeError as e:
+        return f"lemonade cloud auth failed: {e}"
     return f"registered in Lemonade as {PROVIDER}.{MODEL_ID}"
 
 
@@ -272,12 +280,24 @@ class Handler(BaseHTTPRequestHandler):
         self.close_connection = True
 
     def _authed(self) -> bool:
-        if self.headers.get("Authorization", "") == f"Bearer {self.server.token}":
+        got = self.headers.get("Authorization", "").encode()
+        if hmac.compare_digest(got, f"Bearer {self.server.token}".encode()):
             return True
         self._json(401, {"error": {"message": "unknown caller", "type": "invalid_request_error"}})
         return False
 
+    def _local_host(self) -> bool:
+        """Only answer requests addressed to this machine by a loopback name. A web page on another site that points
+        its own hostname at 127.0.0.1 (DNS rebinding) sends that name in Host, and gets nothing."""
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower()
+        if host in ("127.0.0.1", "localhost", "::1"):
+            return True
+        self._json(421, {"error": {"message": "this server only answers on 127.0.0.1"}})
+        return False
+
     def do_GET(self):
+        if not self._local_host():
+            return
         path = urllib.parse.unquote(self.path.split("?")[0])
         if path in ("/health", "/v1/health"):
             return self._json(200, {"status": "ok", "model": MODEL_ID, "busy": self.server.busy.locked()})
@@ -299,11 +319,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", mimetypes.guess_type(p.name)[0] or "application/octet-stream")
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(data)
 
     def do_POST(self):
+        if not self._local_host():
+            return
         if self.path.split("?")[0].rstrip("/") != "/v1/chat/completions":
             return self._json(404, {"error": {"message": f"no route {self.path}"}})
         if not self._authed():
