@@ -1,0 +1,28 @@
+{
+  "id": "template.air_1atm",
+  "title": "Air at atmospheric pressure: kinematic viscosity, thermal conductivity, Prandtl number (250-400 K)",
+  "description": "Template example of an interpolated table: rows are tabulated temperatures; values between rows are linearly interpolated; values outside 250-400 K are refused.",
+  "confidence": "medium",
+  "key": [],
+  "axis": "T",
+  "interpolation": "linear",
+  "columns": {
+    "T": {"unit": "K", "description": "temperature"},
+    "nu": {"unit": "m^2/s", "description": "kinematic viscosity"},
+    "k": {"unit": "W/(m*K)", "description": "thermal conductivity"},
+    "pr": {"unit": "1", "description": "Prandtl number"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "notes": ["confidence 'medium': transcribed values; re-check each row against the printed Table A.4 before promoting to 'high'"],
+  "rows": [
+    {"T": 250, "nu": 11.44e-6, "k": 0.0223, "pr": 0.720, "source": "inc7", "locator": "Appendix A, Table A.4 (Air, 250 K)"},
+    {"T": 300, "nu": 15.89e-6, "k": 0.0263, "pr": 0.707, "source": "inc7", "locator": "Appendix A, Table A.4 (Air, 300 K)"},
+    {"T": 350, "nu": 20.92e-6, "k": 0.0300, "pr": 0.700, "source": "inc7", "locator": "Appendix A, Table A.4 (Air, 350 K)"},
+    {"T": 400, "nu": 26.41e-6, "k": 0.0338, "pr": 0.690, "source": "inc7", "locator": "Appendix A, Table A.4 (Air, 400 K)"}
+  ],
+  "checks": [
+    {"at": "325 K", "column": "nu", "expected": 18.405e-6, "rel_tol": 1e-9, "source": "hand: (15.89 + 20.92)/2 = 18.405e-6 m^2/s"}
+  ]
+}

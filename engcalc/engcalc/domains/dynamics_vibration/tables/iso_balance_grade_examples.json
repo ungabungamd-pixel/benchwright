@@ -1,0 +1,31 @@
+{
+  "id": "dynamics_vibration.iso_balance_grade_examples",
+  "title": "Typical rotor types for each ISO balance quality grade (guidance)",
+  "description": "Representative rotor types associated with each balance quality grade, as guidance for choosing a grade. The standard gives these as examples only; agree the grade with the machine maker.",
+  "confidence": "medium",
+  "key": ["grade"],
+  "columns": {
+    "grade": {"type": "text", "description": "balance quality grade designation"},
+    "examples": {"type": "text", "description": "typical rotor types"}
+  },
+  "sources": {
+    "iso1940": {"citation": "ISO 1940-1:2003, Mechanical vibration - Balance quality requirements for rotors in a constant (rigid) state - Part 1: Specification and verification of balance tolerances", "url": ""}
+  },
+  "notes": [
+    "Paraphrased from the builder's recollection of the guidance table of ISO 1940-1 (wording and some assignments changed between the 1986 and 2003 editions and ISO 21940-11:2016). Not re-checked against the printed standard: MEDIUM confidence.",
+    "Text only - no numbers are taken from this table."
+  ],
+  "rows": [
+    {"grade": "G0.4", "examples": "spindles, discs and armatures of precision grinders; gyroscopes", "source": "iso1940", "locator": "Table 1 (guidance for balance quality grades), G 0.4"},
+    {"grade": "G1", "examples": "grinding-machine drives; tape recorder and record-player drives; small armatures with special requirements", "source": "iso1940", "locator": "Table 1, G 1"},
+    {"grade": "G2.5", "examples": "gas and steam turbines; turbo-compressors and turbo-generators; machine-tool drives; medium and large electric armatures with special requirements; computer disc drives", "source": "iso1940", "locator": "Table 1, G 2.5"},
+    {"grade": "G6.3", "examples": "general machinery parts; fans; flywheels; pump impellers; centrifuge drums; paper machine rolls; machine-tool parts; electric motor armatures without special requirements", "source": "iso1940", "locator": "Table 1, G 6.3"},
+    {"grade": "G16", "examples": "drive shafts (propeller / cardan shafts) with special requirements; parts of crushing and agricultural machinery; individual components of car, truck and locomotive engines", "source": "iso1940", "locator": "Table 1, G 16"},
+    {"grade": "G40", "examples": "car wheels, wheel rims and wheel sets; drive shafts; crankshaft drives of elastically mounted fast engines with six or more cylinders", "source": "iso1940", "locator": "Table 1, G 40"},
+    {"grade": "G100", "examples": "complete engines for cars, trucks and locomotives; crankshaft drives of fast diesel engines with six or more cylinders", "source": "iso1940", "locator": "Table 1, G 100"},
+    {"grade": "G250", "examples": "crankshaft drives of rigidly mounted fast four-cylinder diesel engines", "source": "iso1940", "locator": "Table 1, G 250"},
+    {"grade": "G630", "examples": "crankshaft drives of rigidly mounted large four-stroke engines; crankshaft drives of elastically mounted marine diesel engines", "source": "iso1940", "locator": "Table 1, G 630"},
+    {"grade": "G1600", "examples": "crankshaft drives of rigidly mounted large two-stroke engines", "source": "iso1940", "locator": "Table 1, G 1600"},
+    {"grade": "G4000", "examples": "crankshaft drives of rigidly mounted slow marine diesel engines with an uneven number of cylinders", "source": "iso1940", "locator": "Table 1, G 4000"}
+  ]
+}

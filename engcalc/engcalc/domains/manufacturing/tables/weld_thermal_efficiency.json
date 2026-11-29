@@ -1,0 +1,31 @@
+{
+  "id": "manufacturing.weld_thermal_efficiency",
+  "title": "Arc welding thermal efficiency factor k (heat input = k * arc energy)",
+  "description": "Thermal efficiency factor k of arc welding processes: the fraction of the arc energy U*I/v transferred to the joint, used for heat input Q = k*U*I/v (EN 1011-1, ISO/TR 17671-1). Approximate values; they depend on the process and welding conditions.",
+  "confidence": "high",
+  "key": ["process"],
+  "columns": {
+    "process": {"type": "text", "description": "row key (process abbreviation)"},
+    "name": {"type": "text", "description": "process name"},
+    "k": {"unit": "1", "description": "thermal efficiency factor k"}
+  },
+  "sources": {
+    "ssab": {"citation": "SSAB, How to weld - Welding heat input (web page), accessed 2026", "url": "https://www.ssab.com/en/support/how-to-process/how-to-weld/welding-heat-input/heat-input"},
+    "en1011": {"citation": "EN 1011-1:2009, Welding - Recommendations for welding of metallic materials - Part 1: General guidance for arc welding", "url": ""}
+  },
+  "notes": [
+    "SAW, MMA, MAG and TIG were read from the SSAB page; MIG, FCAW and plasma follow EN 1011-1 as reproduced by secondary sources and are tagged medium."
+  ],
+  "rows": [
+    {"process": "saw", "name": "submerged arc welding (SAW, 121)", "k": 1.0, "source": "ssab", "locator": "thermal efficiency table"},
+    {"process": "mma", "name": "manual metal arc / stick (MMA, SMAW, 111)", "k": 0.8, "source": "ssab", "locator": "thermal efficiency table"},
+    {"process": "mag", "name": "metal active gas, all types (MAG, GMAW, 135)", "k": 0.8, "source": "ssab", "locator": "thermal efficiency table"},
+    {"process": "tig", "name": "tungsten inert gas (TIG, GTAW, 141)", "k": 0.6, "source": "ssab", "locator": "thermal efficiency table"},
+    {"process": "mig", "name": "metal inert gas (MIG, 131)", "k": 0.8, "source": "en1011", "locator": "heat input clause, thermal efficiency factors", "confidence": "medium"},
+    {"process": "fcaw", "name": "flux-cored arc welding, with or without gas (FCAW, 114/136)", "k": 0.8, "source": "en1011", "locator": "heat input clause, thermal efficiency factors", "confidence": "medium"},
+    {"process": "plasma", "name": "plasma arc welding (PAW, 15)", "k": 0.6, "source": "en1011", "locator": "heat input clause, thermal efficiency factors", "confidence": "medium"}
+  ],
+  "checks": [
+    {"where": {"process": "tig"}, "column": "k", "expected": 0.6, "source": "SSAB heat input page: TIG k = 0.6"}
+  ]
+}

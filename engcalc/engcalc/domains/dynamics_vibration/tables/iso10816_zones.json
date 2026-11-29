@@ -1,0 +1,31 @@
+{
+  "id": "dynamics_vibration.iso10816_zones",
+  "title": "ISO 10816-1 typical vibration severity zone boundaries by machine class (r.m.s. velocity)",
+  "description": "Typical evaluation-zone boundaries for broad-band r.m.s. vibration velocity (10-1000 Hz) measured on bearing housings of machines, by machine class, from the informative annex of ISO 10816-1. Zone A: newly commissioned machines; B: acceptable for unrestricted long-term operation; C: unsatisfactory for long-term continuous operation; D: severe enough to cause damage.",
+  "confidence": "medium",
+  "key": ["machine_class"],
+  "columns": {
+    "machine_class": {"type": "text", "description": "machine class I-IV"},
+    "class_description": {"type": "text", "description": "typical machines in the class"},
+    "ab": {"unit": "mm/s", "description": "A/B zone boundary (r.m.s. velocity)"},
+    "bc": {"unit": "mm/s", "description": "B/C zone boundary (r.m.s. velocity)"},
+    "cd": {"unit": "mm/s", "description": "C/D zone boundary (r.m.s. velocity)"}
+  },
+  "sources": {
+    "iso10816": {"citation": "ISO 10816-1:1995, Mechanical vibration - Evaluation of machine vibration by measurements on non-rotating parts - Part 1: General guidelines", "url": ""}
+  },
+  "notes": [
+    "Annex B of ISO 10816-1 is informative: the zone limits are typical values, not acceptance criteria. Machine-specific parts (ISO 10816-3 / ISO 20816-x) take precedence.",
+    "ISO 10816-1:1995 has been superseded by ISO 20816-1:2016; the class-based zone values are reproduced here as the widely used legacy guide.",
+    "Boundary values were transcribed from the builder's recollection of the annex (they follow the R10 series 0.71, 1.12, 1.8, 2.8, 4.5, 7.1, 11.2, 18 mm/s) and have not been re-checked against the printed standard: MEDIUM confidence."
+  ],
+  "rows": [
+    {"machine_class": "class_I", "class_description": "individual parts of engines and machines integrally connected to the complete machine; small electric motors up to about 15 kW", "ab": 0.71, "bc": 1.8, "cd": 4.5, "source": "iso10816", "locator": "Annex B, Table B.1 (Class I)"},
+    {"machine_class": "class_II", "class_description": "medium-sized machines (typically electric motors of 15-75 kW) without special foundations; rigidly mounted engines or machines up to 300 kW on special foundations", "ab": 1.12, "bc": 2.8, "cd": 7.1, "source": "iso10816", "locator": "Annex B, Table B.1 (Class II)"},
+    {"machine_class": "class_III", "class_description": "large prime movers and other large machines with rotating masses on rigid and heavy foundations that are relatively stiff in the direction of measurement", "ab": 1.8, "bc": 4.5, "cd": 11.2, "source": "iso10816", "locator": "Annex B, Table B.1 (Class III)"},
+    {"machine_class": "class_IV", "class_description": "large prime movers and other large machines on foundations that are relatively soft in the direction of measurement (e.g. turbogenerator sets and gas turbines above 10 MW)", "ab": 2.8, "bc": 7.1, "cd": 18.0, "source": "iso10816", "locator": "Annex B, Table B.1 (Class IV)"}
+  ],
+  "checks": [
+    {"where": {"machine_class": "class_II"}, "column": "bc", "expected": 2.8, "source": "ISO 10816-1:1995 Annex B: Class II B/C boundary 2.8 mm/s r.m.s."}
+  ]
+}

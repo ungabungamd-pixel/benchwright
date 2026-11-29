@@ -1,0 +1,36 @@
+{
+  "id": "thermal.duct_laminar_nusselt",
+  "title": "Fully developed laminar flow in ducts: Nusselt numbers and friction factor (circular and noncircular)",
+  "description": "Nu_D for uniform surface heat flux and for uniform surface temperature, and f*Re_Dh, for fully developed laminar flow in tubes of various cross sections (Incropera 7e Table 8.1). Based on the hydraulic diameter D_h = 4 A_c / P.",
+  "confidence": "medium",
+  "key": ["cross_section"],
+  "valid_range": "fully developed laminar flow (Re_Dh < ~2300, far from the inlet)",
+  "columns": {
+    "cross_section": {"type": "text", "description": "cross-section identifier (rectangle_ar_X: side ratio b/a = X)"},
+    "aspect_ratio": {"unit": "1", "description": "side ratio b/a for rectangles (null otherwise)"},
+    "nu_uniform_flux": {"unit": "1", "description": "Nu_D for uniform surface heat flux q''_s"},
+    "nu_uniform_temp": {"unit": "1", "description": "Nu_D for uniform surface temperature T_s"},
+    "f_re": {"unit": "1", "description": "Darcy friction factor times Reynolds number, f*Re_Dh"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "notes": [
+    "transcribed, not re-read from the printed page"
+  ],
+  "rows": [
+    {"cross_section": "circle", "aspect_ratio": null, "nu_uniform_flux": 4.36, "nu_uniform_temp": 3.66, "f_re": 64.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (circle)"},
+    {"cross_section": "rectangle_ar_1", "aspect_ratio": 1.0, "nu_uniform_flux": 3.61, "nu_uniform_temp": 2.98, "f_re": 57.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (rectangle ar 1)"},
+    {"cross_section": "rectangle_ar_1_43", "aspect_ratio": 1.43, "nu_uniform_flux": 3.73, "nu_uniform_temp": 3.08, "f_re": 59.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (rectangle ar 1 43)"},
+    {"cross_section": "rectangle_ar_2", "aspect_ratio": 2.0, "nu_uniform_flux": 4.12, "nu_uniform_temp": 3.39, "f_re": 62.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (rectangle ar 2)"},
+    {"cross_section": "rectangle_ar_3", "aspect_ratio": 3.0, "nu_uniform_flux": 4.79, "nu_uniform_temp": 3.96, "f_re": 69.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (rectangle ar 3)"},
+    {"cross_section": "rectangle_ar_4", "aspect_ratio": 4.0, "nu_uniform_flux": 5.33, "nu_uniform_temp": 4.44, "f_re": 73.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (rectangle ar 4)"},
+    {"cross_section": "rectangle_ar_8", "aspect_ratio": 8.0, "nu_uniform_flux": 6.49, "nu_uniform_temp": 5.6, "f_re": 82.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (rectangle ar 8)"},
+    {"cross_section": "parallel_plates", "aspect_ratio": null, "nu_uniform_flux": 8.23, "nu_uniform_temp": 7.54, "f_re": 96.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (parallel plates)"},
+    {"cross_section": "parallel_plates_one_side_insulated", "aspect_ratio": null, "nu_uniform_flux": 5.39, "nu_uniform_temp": 4.86, "f_re": 96.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (parallel plates one side insulated)"},
+    {"cross_section": "equilateral_triangle", "aspect_ratio": null, "nu_uniform_flux": 3.11, "nu_uniform_temp": 2.47, "f_re": 53.0, "source": "inc7", "locator": "Sec. 8.6, Table 8.1 (equilateral triangle)"}
+  ],
+  "checks": [
+    {"where": {"cross_section": "circle"}, "column": "nu_uniform_temp", "expected": 3.66, "source": "Incropera 7e Table 8.1 / Eq. 8.55: Nu_D = 3.66 (circular tube, uniform Ts)"}
+  ]
+}

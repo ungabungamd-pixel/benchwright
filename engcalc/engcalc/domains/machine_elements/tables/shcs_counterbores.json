@@ -1,0 +1,25 @@
+{
+  "id": "machine_elements.shcs_counterbores",
+  "title": "Counterbore diameters for ISO 4762 socket head cap screws (DIN 974-1 and Machinery's Handbook)",
+  "description": "Counterbore diameters for socket head cap screws from DIN 974-1 and from Machinery's Handbook (via the AMES chart), as collected in the local-harness CAD rule library. The two sources disagree for M4-M8; FDM practice takes the larger.",
+  "confidence": "medium",
+  "key": ["size"],
+  "columns": {
+    "size": {"type": "text", "description": "nominal thread size"},
+    "din974": {"unit": "mm", "description": "counterbore diameter per DIN 974-1 (null if not listed)"},
+    "mh": {"unit": "mm", "description": "counterbore diameter per Machinery's Handbook (AMES chart)"}
+  },
+  "sources": {
+    "cadrules": {"citation": "local-harness CAD_RULES.md section 12.1 (2026-11-26), compiled from DIN 974-1 and the AMES metric counterbore chart (Machinery's Handbook values)", "url": "https://amesweb.info/Screws/Metric-Counterbore-Hole-Dimensions-Chart.aspx"}
+  },
+  "notes": ["Secondary reproduction (CAD_RULES conf S). Counterbore depth is not standardised here; machine_elements.shcs_counterbore adds a user margin to the head height k."],
+  "rows": [
+    {"size": "M2", "din974": null, "mh": 4.40, "source": "cadrules", "locator": "12.1 fastener table, cbore column (M2)"},
+    {"size": "M2.5", "din974": null, "mh": 5.40, "source": "cadrules", "locator": "12.1 fastener table, cbore column (M2.5)"},
+    {"size": "M3", "din974": 6.5, "mh": 6.50, "source": "cadrules", "locator": "12.1 fastener table, cbore column (M3)"},
+    {"size": "M4", "din974": 8.0, "mh": 8.25, "source": "cadrules", "locator": "12.1 fastener table, cbore column (M4)"},
+    {"size": "M5", "din974": 10.0, "mh": 9.75, "source": "cadrules", "locator": "12.1 fastener table, cbore column (M5)"},
+    {"size": "M6", "din974": 11.0, "mh": 11.25, "source": "cadrules", "locator": "12.1 fastener table, cbore column (M6)"},
+    {"size": "M8", "din974": 15.0, "mh": 14.25, "source": "cadrules", "locator": "12.1 fastener table, cbore column (M8)"}
+  ]
+}

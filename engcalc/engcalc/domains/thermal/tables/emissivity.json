@@ -1,0 +1,40 @@
+{
+  "id": "thermal.emissivity",
+  "title": "Total emissivity of selected surfaces near room temperature (single tabulated values)",
+  "description": "Total hemispherical (h) or normal (n) emissivity of selected surfaces at the stated temperature, after Incropera 7e Appendix A, Table A.11. Only rows whose value was checked against an independent reproduction of the table are visible by default; the metal, glass, water and skin rows are UNVERIFIED (recalled, not checked against the printed table) and hidden unless include_unverified is set. Emissivity depends strongly on surface finish, oxidation and coating thickness: measure it, or use the coating data sheet, for design.",
+  "confidence": "low",
+  "key": ["surface"],
+  "valid_range": "at T_ref (300 K for every row); diffuse-gray assumption",
+  "columns": {
+    "surface": {"type": "text", "description": "surface identifier"},
+    "emissivity": {"unit": "1", "description": "total emissivity at T_ref"},
+    "T_ref": {"unit": "K", "description": "temperature of the tabulated value"},
+    "measure": {"type": "text", "description": "hemispherical (h) or normal (n) total emissivity, as marked in the source table"},
+    "finish": {"type": "text", "description": "surface condition as described in the source"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "notes": [
+    "Visible rows (paints): the values were matched, row by row, to a web reproduction of the table titled 'Total, normal (n), or hemispherical (h) emissivity of selected surfaces' (mobile.engineering.com/amp/151.html) as returned by a web search on 2026-11-27; that page refused a direct download (HTTP 403) and the printed book was not available, hence LOW confidence.",
+    "UNVERIFIED rows: values recalled from Table A.11 without a check against the printed table or a reproduction; they are excluded from defaults and must not be relied on without an independent source.",
+    "The previous version of this table gave ranges 'rounded from memory'; it was replaced by single tabulated values with their temperatures."
+  ],
+  "rows": [
+    {"surface": "paint_black", "emissivity": 0.98, "T_ref": 300.0, "measure": "hemispherical", "finish": "black paint (Parsons)", "source": "inc7", "locator": "Appendix A, Table A.11 (paints: black (Parsons), (h), 300 K)", "confidence": "low"},
+    {"surface": "paint_white_acrylic", "emissivity": 0.90, "T_ref": 300.0, "measure": "hemispherical", "finish": "white acrylic paint", "source": "inc7", "locator": "Appendix A, Table A.11 (paints: white acrylic, (h), 300 K)", "confidence": "low"},
+    {"surface": "paint_white_zinc_oxide", "emissivity": 0.92, "T_ref": 300.0, "measure": "hemispherical", "finish": "white zinc oxide paint", "source": "inc7", "locator": "Appendix A, Table A.11 (paints: white zinc oxide, (h), 300 K)", "confidence": "low"},
+    {"surface": "aluminum_polished", "emissivity": 0.04, "T_ref": 300.0, "measure": "hemispherical", "finish": "highly polished film", "source": "inc7", "locator": "Appendix A, Table A.11 (aluminum, highly polished, film, (h), 300 K)", "confidence": "unverified", "note": "recalled, not checked against the printed table"},
+    {"surface": "aluminum_foil_bright", "emissivity": 0.07, "T_ref": 300.0, "measure": "hemispherical", "finish": "bright foil", "source": "inc7", "locator": "Appendix A, Table A.11 (aluminum, foil, bright, (h), 300 K)", "confidence": "unverified", "note": "recalled, not checked against the printed table"},
+    {"surface": "aluminum_anodized", "emissivity": 0.82, "T_ref": 300.0, "measure": "hemispherical", "finish": "anodized", "source": "inc7", "locator": "Appendix A, Table A.11 (aluminum, anodized, (h), 300 K)", "confidence": "unverified", "note": "recalled, not checked against the printed table; anodic-film thickness and dye change the value a lot"},
+    {"surface": "copper_polished", "emissivity": 0.03, "T_ref": 300.0, "measure": "hemispherical", "finish": "highly polished", "source": "inc7", "locator": "Appendix A, Table A.11 (copper, highly polished, (h), 300 K)", "confidence": "unverified", "note": "recalled, not checked against the printed table"},
+    {"surface": "stainless_polished", "emissivity": 0.17, "T_ref": 300.0, "measure": "normal", "finish": "typical, polished", "source": "inc7", "locator": "Appendix A, Table A.11 (stainless steels, typical, polished, (n), 300 K)", "confidence": "unverified", "note": "recalled, not checked against the printed table"},
+    {"surface": "glass_window", "emissivity": 0.90, "T_ref": 300.0, "measure": "hemispherical", "finish": "window glass", "source": "inc7", "locator": "Appendix A, Table A.11 (glass, window, (h), 300 K)", "confidence": "unverified", "note": "recalled as a range 0.90-0.95 (low end given), not checked against the printed table"},
+    {"surface": "water", "emissivity": 0.96, "T_ref": 300.0, "measure": "hemispherical", "finish": "liquid water surface", "source": "inc7", "locator": "Appendix A, Table A.11 (water, (h), 300 K)", "confidence": "unverified", "note": "recalled, not checked against the printed table"},
+    {"surface": "skin", "emissivity": 0.95, "T_ref": 300.0, "measure": "hemispherical", "finish": "human skin", "source": "inc7", "locator": "Appendix A, Table A.11 (skin, (h), 300 K)", "confidence": "unverified", "note": "recalled, not checked against the printed table"}
+  ],
+  "checks": [
+    {"where": {"surface": "paint_black"}, "column": "emissivity", "expected": 0.98, "source": "Incropera 7e Table A.11, black (Parsons) paint (h) at 300 K: 0.98 (matched to a web reproduction of the table)"},
+    {"where": {"surface": "paint_white_acrylic"}, "column": "emissivity", "expected": 0.90, "source": "Incropera 7e Table A.11, white acrylic paint (h) at 300 K: 0.90 (matched to a web reproduction of the table)"}
+  ]
+}

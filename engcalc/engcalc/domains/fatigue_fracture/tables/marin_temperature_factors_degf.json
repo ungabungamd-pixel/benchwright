@@ -1,0 +1,37 @@
+{
+  "id": "fatigue_fracture.marin_temperature_factors_degf",
+  "title": "Effect of operating temperature on steel tensile strength, S_T/S_RT vs degF (Shigley 8e Table 6-4)",
+  "description": "Ratio of tensile strength at operating temperature to room-temperature tensile strength for carbon and alloy steels (145 tests of 21 steels), Fahrenheit column of Table 6-4. Used as the Marin temperature factor k_d = S_T/S_RT, or to correct Sut before estimating S'e.",
+  "confidence": "high",
+  "key": [],
+  "axis": "t",
+  "interpolation": "linear",
+  "valid_range": "70 to 1100 degF",
+  "columns": {
+    "t": {"unit": "degF", "description": "operating temperature"},
+    "st_over_srt": {"unit": "1", "description": "S_T / S_RT, tensile strength at temperature over room-temperature tensile strength"}
+  },
+  "sources": {
+    "shig8": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008)", "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter06.pdf"}
+  },
+  "notes": ["Data source in Shigley: Fig. 2-9; standard deviation of the ratio 0.099 to 0.110.",
+            "Linear interpolation between rows is the procedure used in Shigley 8e Examples 6-5 and 6-8."],
+  "rows": [
+    {"t": 70, "st_over_srt": 1.000, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 100, "st_over_srt": 1.008, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 200, "st_over_srt": 1.020, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 300, "st_over_srt": 1.024, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 400, "st_over_srt": 1.018, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 500, "st_over_srt": 0.995, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 600, "st_over_srt": 0.963, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 700, "st_over_srt": 0.927, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 800, "st_over_srt": 0.872, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 900, "st_over_srt": 0.797, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 1000, "st_over_srt": 0.698, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 1100, "st_over_srt": 0.567, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"}
+  ],
+  "checks": [
+    {"at": "450 degF", "column": "st_over_srt", "expected": 1.0065, "rel_tol": 1e-9, "source": "hand: 1.018 + (0.995 - 1.018)*(450 - 400)/(500 - 400) = 1.0065 (Shigley 8e Ex. 6-5 rounds to 1.007)"},
+    {"at": "550 degF", "column": "st_over_srt", "expected": 0.979, "rel_tol": 1e-9, "source": "Shigley 8e Ex. 6-8: (0.995 + 0.963)/2 = 0.979"}
+  ]
+}

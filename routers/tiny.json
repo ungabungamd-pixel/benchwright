@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "model_name": "user.Benchwright",
+  "recipe": "collection.router",
+  "components": [
+    "Qwen3.5-0.8B-GGUF"
+  ],
+  "routing": {
+    "candidates": [
+      "Qwen3.5-0.8B-GGUF"
+    ],
+    "default_model": "Qwen3.5-0.8B-GGUF",
+    "rules": []
+  }
+}

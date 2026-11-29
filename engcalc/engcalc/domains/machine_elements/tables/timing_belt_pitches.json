@@ -1,0 +1,37 @@
+{
+  "id": "machine_elements.timing_belt_pitches",
+  "title": "Synchronous (timing) belt pitches: MXL, XL, L, H, XH, XXH, T2.5/T5/T10, HTD 3M/5M/8M/14M, GT2/GT3",
+  "description": "Tooth pitch of common synchronous belt profiles. Inch-series pitches are exact inch values.",
+  "confidence": "high",
+  "key": ["profile"],
+  "columns": {
+    "profile": {"type": "text", "description": "belt profile / pitch code"},
+    "pitch": {"unit": "mm", "description": "belt tooth pitch"}
+  },
+  "sources": {
+    "iso5296": {"citation": "ISO 5296:2012, Synchronous belt drives - Belts with pitch codes MXL, XXL, XL, L, H, XH and XXH - Metric and inch dimensions", "url": ""},
+    "din7721": {"citation": "DIN 7721-1:1989, Synchronous belt drives, metric pitch (T2.5, T5, T10)", "url": ""},
+    "iso13050": {"citation": "ISO 13050:2014, Curvilinear toothed synchronous belt drive systems (pitch codes 3M, 5M, 8M, 14M)", "url": ""},
+    "gates": {"citation": "Gates Corporation, Rubber synchronous belts product page (PowerGrip GT 2MGT, 3MGT, 5MGT pitches), accessed 2026-11-27", "url": "https://www.gates.com/gb/en/power-transmission/synchronous-belts/rubber-synchronous-belts.p.9356-000000-000000.html"}
+  },
+  "notes": ["The pitch is encoded in each designation (MXL = 0.080 in, XL = 0.200 in, L = 0.375 in, H = 0.500 in, XH = 0.875 in, XXH = 1.250 in; 3M = 3 mm, GT2 '2MGT' = 2 mm). Pulley pitch diameter = z p / pi."],
+  "rows": [
+    {"profile": "MXL", "pitch": 2.032, "source": "iso5296", "locator": "pitch code MXL (0.080 in)"},
+    {"profile": "XL", "pitch": 5.08, "source": "iso5296", "locator": "pitch code XL (0.200 in)"},
+    {"profile": "L", "pitch": 9.525, "source": "iso5296", "locator": "pitch code L (0.375 in)"},
+    {"profile": "H", "pitch": 12.7, "source": "iso5296", "locator": "pitch code H (0.500 in)"},
+    {"profile": "XH", "pitch": 22.225, "source": "iso5296", "locator": "pitch code XH (0.875 in)"},
+    {"profile": "XXH", "pitch": 31.75, "source": "iso5296", "locator": "pitch code XXH (1.250 in)"},
+    {"profile": "T2.5", "pitch": 2.5, "source": "din7721", "locator": "pitch T2.5"},
+    {"profile": "T5", "pitch": 5.0, "source": "din7721", "locator": "pitch T5"},
+    {"profile": "T10", "pitch": 10.0, "source": "din7721", "locator": "pitch T10"},
+    {"profile": "HTD_3M", "pitch": 3.0, "source": "iso13050", "locator": "pitch code 3M"},
+    {"profile": "HTD_5M", "pitch": 5.0, "source": "iso13050", "locator": "pitch code 5M"},
+    {"profile": "HTD_8M", "pitch": 8.0, "source": "iso13050", "locator": "pitch code 8M"},
+    {"profile": "HTD_14M", "pitch": 14.0, "source": "iso13050", "locator": "pitch code 14M"},
+    {"profile": "GT2", "pitch": 2.0, "source": "gates", "locator": "2MGT pitch", "confidence": "medium"},
+    {"profile": "GT3", "pitch": 3.0, "source": "gates", "locator": "3MGT pitch", "confidence": "medium"},
+    {"profile": "GT5", "pitch": 5.0, "source": "gates", "locator": "5MGT pitch", "confidence": "medium"}
+  ],
+  "checks": [{"where": {"profile": "XL"}, "column": "pitch", "expected": 5.08, "rel_tol": 1e-12, "source": "hand: 0.200 in * 25.4 = 5.08 mm"}]
+}

@@ -1,0 +1,14 @@
+M48
+; Benchwright drill file, non-plated
+; #@! TF.FileFunction,NonPlated,1,2,NPTH
+FMAT,2
+METRIC,TZ
+T1C3.200
+%
+G05
+T1
+X2.750Y40.250
+X2.750Y9.750
+X33.250Y40.250
+X33.250Y9.750
+M30

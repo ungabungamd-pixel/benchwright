@@ -1,0 +1,173 @@
+{
+ "wltoys-144010": {
+  "cost_usd": 170.3,
+  "v_field_kmh": 63.4,
+  "failed": [
+   "REQ-FIELD",
+   "DOG-BATTERY"
+  ],
+  "requirements": [
+   {
+    "id": "REQ-SPEED",
+    "label": "Top speed on grass",
+    "want": 53.1,
+    "measured": 63.4,
+    "unit": "km/h",
+    "ok": true,
+    "allowed": false,
+    "margin": 0.194,
+    "note": "63.4 km/h against 53.1 km/h; from 68.1 km/h measured on 2S (smartzone.de/wltoys-144010-rc-buggy-im-test: 68.1 km/h on 2S, 82.1 km/h on 3S, method not stated (2022); 75 km/h claim in the banggood and wltoys.co titles)"
+   },
+   {
+    "id": "REQ-FIELD",
+    "label": "Rides over field grass",
+    "want": 40.0,
+    "measured": null,
+    "unit": "mm",
+    "ok": false,
+    "allowed": false,
+    "margin": null,
+    "note": "tyres 72 mm (need 100 mm), clearance not published (need 40 mm) for 50 mm grass"
+   },
+   {
+    "id": "REQ-CONTROL",
+    "label": "Remote controlled",
+    "want": "radio",
+    "measured": "2.4 GHz pistol transmitter, 4 x AA not included",
+    "unit": "",
+    "ok": true,
+    "allowed": false,
+    "margin": null,
+    "note": "2.4 GHz pistol transmitter, 4 x AA not included"
+   }
+  ]
+ },
+ "mjx-14209": {
+  "cost_usd": 1.28,
+  "v_field_kmh": null,
+  "failed": [
+   "REQ-SPEED",
+   "REQ-FIELD",
+   "PRICED"
+  ],
+  "requirements": [
+   {
+    "id": "REQ-SPEED",
+    "label": "Top speed on grass",
+    "want": 53.1,
+    "measured": 39.0,
+    "unit": "km/h",
+    "ok": false,
+    "allowed": false,
+    "margin": -0.266,
+    "note": "39 km/h even on pavement, against 53.1 km/h; from the maker's 43 km/h claim on 2S times 0.908 (hobbyco.com.au: 'speeds up to 43km/h on the included 2S 3000mah Lipo Battery'). Grass is slower still"
+   },
+   {
+    "id": "REQ-FIELD",
+    "label": "Rides over field grass",
+    "want": 40.0,
+    "measured": null,
+    "unit": "mm",
+    "ok": false,
+    "allowed": false,
+    "margin": null,
+    "note": "tyres 75 mm (need 100 mm), clearance not published (need 40 mm) for 50 mm grass"
+   },
+   {
+    "id": "REQ-CONTROL",
+    "label": "Remote controlled",
+    "want": "radio",
+    "measured": "2.4 GHz transmitter, 2 x AA not included",
+    "unit": "",
+    "ok": true,
+    "allowed": false,
+    "margin": null,
+    "note": "2.4 GHz transmitter, 2 x AA not included"
+   }
+  ]
+ },
+ "arrma-granite-v3-3s": {
+  "cost_usd": 468.71,
+  "v_field_kmh": 68.4,
+  "failed": [],
+  "requirements": [
+   {
+    "id": "REQ-SPEED",
+    "label": "Top speed on grass",
+    "want": 53.1,
+    "measured": 68.4,
+    "unit": "km/h",
+    "ok": true,
+    "allowed": false,
+    "margin": 0.288,
+    "note": "68.4 km/h against 53.1 km/h; from the maker's 80 km/h claim on 3S times 0.908 (arrma-rc.com/4x4/blx/granite: '50+ MPH (80+ km/h) speed achievable in optimum driving conditions on 3S LiPo'; the 2018 version listed 45 mph on 3S, 29 mph on 2S (bigsquidrc.com review))"
+   },
+   {
+    "id": "REQ-FIELD",
+    "label": "Rides over field grass",
+    "want": 40.0,
+    "measured": 47,
+    "unit": "mm",
+    "ok": true,
+    "allowed": false,
+    "margin": 0.175,
+    "note": "tyres 130 mm (need 100 mm), clearance 47 mm (need 40 mm) for 50 mm grass"
+   },
+   {
+    "id": "REQ-CONTROL",
+    "label": "Remote controlled",
+    "want": "radio",
+    "measured": "Spektrum SLT3 3-channel 2.4 GHz with SLR300 receiver",
+    "unit": "",
+    "ok": true,
+    "allowed": false,
+    "margin": null,
+    "note": "Spektrum SLT3 3-channel 2.4 GHz with SLR300 receiver"
+   }
+  ]
+ },
+ "traxxas-stampede-2wd-bl": {
+  "cost_usd": 331.72,
+  "v_field_kmh": null,
+  "failed": [
+   "REQ-SPEED",
+   "REQ-FIELD",
+   "PRICED"
+  ],
+  "requirements": [
+   {
+    "id": "REQ-SPEED",
+    "label": "Top speed on grass",
+    "want": 53.1,
+    "measured": null,
+    "unit": "km/h",
+    "ok": false,
+    "allowed": false,
+    "margin": null,
+    "note": "not shown: no page read gave the running weight (no battery that fits is in the catalog)"
+   },
+   {
+    "id": "REQ-FIELD",
+    "label": "Rides over field grass",
+    "want": 40.0,
+    "measured": 90,
+    "unit": "mm",
+    "ok": false,
+    "allowed": false,
+    "margin": 1.25,
+    "note": "tyres not published (need 100 mm), clearance 90 mm (need 40 mm) for 50 mm grass"
+   },
+   {
+    "id": "REQ-CONTROL",
+    "label": "Remote controlled",
+    "want": "radio",
+    "measured": "Traxxas TQi 2.4 GHz",
+    "unit": "",
+    "ok": true,
+    "allowed": false,
+    "margin": null,
+    "note": "Traxxas TQi 2.4 GHz"
+   }
+  ]
+ }
+}

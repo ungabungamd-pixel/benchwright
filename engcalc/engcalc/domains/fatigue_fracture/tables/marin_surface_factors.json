@@ -1,0 +1,98 @@
+{
+  "id": "fatigue_fracture.marin_surface_factors",
+  "title": "Marin surface factor parameters: k_a = a * Sut^b (Shigley 8e Table 6-2)",
+  "description": "Coefficient a and exponent b of the Marin surface modification factor k_a = a Sut^b for common machined-part finishes (steels). Use a_mpa with Sut in MPa, or a_ksi with Sut in kpsi; b is the same for both.",
+  "confidence": "high",
+  "key": [
+    "finish"
+  ],
+  "columns": {
+    "finish": {
+      "type": "text",
+      "description": "surface finish of the part at the critical location"
+    },
+    "a_ksi": {
+      "unit": "1",
+      "description": "factor a for Sut in kpsi (ksi)"
+    },
+    "a_mpa": {
+      "unit": "1",
+      "description": "factor a for Sut in MPa"
+    },
+    "b": {
+      "unit": "1",
+      "description": "exponent b (dimensionless)"
+    }
+  },
+  "sources": {
+    "shig8": {
+      "citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008)",
+      "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter06.pdf"
+    }
+  },
+  "notes": [
+    "Data of Noll and Lipson (1946) as reproduced by Horger (1953); the data are scattered (Shigley 8e p. 280).",
+    "Example 6-3: Sut = 520 MPa, machined -> k_a = 4.51(520)^-0.265 = 0.860.",
+    "'machined' and 'cold_drawn' are the same Table 6-2 row (Machined or cold-drawn), listed twice so either name can be used."
+  ],
+  "rows": [
+    {
+      "finish": "ground",
+      "a_ksi": 1.34,
+      "a_mpa": 1.58,
+      "b": -0.085,
+      "source": "shig8",
+      "locator": "Ch. 6, Table 6-2, p. 280 (Ground)"
+    },
+    {
+      "finish": "machined",
+      "a_ksi": 2.7,
+      "a_mpa": 4.51,
+      "b": -0.265,
+      "source": "shig8",
+      "locator": "Ch. 6, Table 6-2, p. 280 (Machined or cold-drawn)"
+    },
+    {
+      "finish": "cold_drawn",
+      "a_ksi": 2.7,
+      "a_mpa": 4.51,
+      "b": -0.265,
+      "source": "shig8",
+      "locator": "Ch. 6, Table 6-2, p. 280 (Machined or cold-drawn)"
+    },
+    {
+      "finish": "hot_rolled",
+      "a_ksi": 14.4,
+      "a_mpa": 57.7,
+      "b": -0.718,
+      "source": "shig8",
+      "locator": "Ch. 6, Table 6-2, p. 280 (Hot-rolled)"
+    },
+    {
+      "finish": "as_forged",
+      "a_ksi": 39.9,
+      "a_mpa": 272.0,
+      "b": -0.995,
+      "source": "shig8",
+      "locator": "Ch. 6, Table 6-2, p. 280 (As-forged)"
+    }
+  ],
+  "checks": [
+    {
+      "where": {
+        "finish": "machined"
+      },
+      "column": "a_mpa",
+      "expected": 4.51,
+      "source": "Shigley 8e Table 6-2"
+    },
+    {
+      "where": {
+        "finish": "as_forged"
+      },
+      "column": "b",
+      "expected": -0.995,
+      "source": "Shigley 8e Table 6-2"
+    }
+  ]
+}

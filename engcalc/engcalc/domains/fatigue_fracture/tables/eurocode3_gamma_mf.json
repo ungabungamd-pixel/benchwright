@@ -1,0 +1,25 @@
+{
+  "id": "fatigue_fracture.eurocode3_gamma_mf",
+  "title": "Recommended partial factor gamma_Mf for fatigue strength (EN 1993-1-9 Table 3.1)",
+  "description": "Recommended values of the partial factor for fatigue strength by assessment method (damage tolerant / safe life) and consequence of failure. National Annexes may set other values.",
+  "confidence": "high",
+  "key": ["assessment_method", "consequence"],
+  "columns": {
+    "assessment_method": {"type": "text", "description": "damage_tolerant (inspected, redundant load paths) or safe_life (no in-service fatigue inspection)"},
+    "consequence": {"type": "text", "description": "consequence of failure: low or high"},
+    "gamma_mf": {"unit": "1", "description": "partial factor for fatigue strength"}
+  },
+  "sources": {
+    "nuss": {"citation": "A. Nussbaumer, European standard for fatigue design of steel structures and perspectives, Int. Conf. on Fatigue and Fracture in the Infrastructure, Philadelphia (2006); reproduces EN 1993-1-9:2005 Table 3.1", "url": "https://infoscience.epfl.ch/record/116049"}
+  },
+  "notes": ["The values are recommended ones only; every CEN member state may fix its own values (National Annex)."],
+  "rows": [
+    {"assessment_method": "damage_tolerant", "consequence": "low", "gamma_mf": 1.00, "source": "nuss", "locator": "Table 3 (= EN 1993-1-9 Table 3.1), damage tolerant, low consequence"},
+    {"assessment_method": "damage_tolerant", "consequence": "high", "gamma_mf": 1.15, "source": "nuss", "locator": "Table 3 (= EN 1993-1-9 Table 3.1), damage tolerant, high consequence"},
+    {"assessment_method": "safe_life", "consequence": "low", "gamma_mf": 1.15, "source": "nuss", "locator": "Table 3 (= EN 1993-1-9 Table 3.1), safe life, low consequence"},
+    {"assessment_method": "safe_life", "consequence": "high", "gamma_mf": 1.35, "source": "nuss", "locator": "Table 3 (= EN 1993-1-9 Table 3.1), safe life, high consequence"}
+  ],
+  "checks": [
+    {"where": {"assessment_method": "safe_life", "consequence": "high"}, "column": "gamma_mf", "expected": 1.35, "source": "EN 1993-1-9 Table 3.1 via Nussbaumer (2006) Table 3"}
+  ]
+}

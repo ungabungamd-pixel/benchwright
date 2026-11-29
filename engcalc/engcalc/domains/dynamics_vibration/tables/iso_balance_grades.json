@@ -1,0 +1,35 @@
+{
+  "id": "dynamics_vibration.iso_balance_grades",
+  "title": "ISO balance quality grades G for rigid rotors (G = e_per x Omega in mm/s)",
+  "description": "The standard series of balance quality grades for rigid rotors. A grade G is defined by the product of the permissible residual specific unbalance e_per and the maximum service angular speed Omega: G = e_per * Omega in mm/s. Successive grades differ by a factor of about 2.5.",
+  "confidence": "high",
+  "key": ["grade"],
+  "columns": {
+    "grade": {"type": "text", "description": "balance quality grade designation"},
+    "g_value": {"unit": "mm/s", "description": "e_per * Omega for this grade"}
+  },
+  "sources": {
+    "iso21940": {"citation": "ISO 21940-11:2016, Mechanical vibration - Rotor balancing - Part 11: Procedures and tolerances for rotors with rigid behaviour", "url": ""},
+    "iso1940": {"citation": "ISO 1940-1:2003, Mechanical vibration - Balance quality requirements for rotors in a constant (rigid) state - Part 1: Specification and verification of balance tolerances", "url": ""}
+  },
+  "notes": [
+    "The numerical value of each grade equals the number in its designation by definition (G 6.3 means e_per * Omega = 6.3 mm/s).",
+    "Example rotor types for each grade are in table dynamics_vibration.iso_balance_grade_examples (MEDIUM confidence)."
+  ],
+  "rows": [
+    {"grade": "G0.4", "g_value": 0.4, "source": "iso21940", "locator": "Sec. 6, Table 1 (balance quality grade G 0.4)"},
+    {"grade": "G1", "g_value": 1.0, "source": "iso21940", "locator": "Sec. 6, Table 1 (G 1)"},
+    {"grade": "G2.5", "g_value": 2.5, "source": "iso21940", "locator": "Sec. 6, Table 1 (G 2.5)"},
+    {"grade": "G6.3", "g_value": 6.3, "source": "iso21940", "locator": "Sec. 6, Table 1 (G 6.3)"},
+    {"grade": "G16", "g_value": 16.0, "source": "iso21940", "locator": "Sec. 6, Table 1 (G 16)"},
+    {"grade": "G40", "g_value": 40.0, "source": "iso21940", "locator": "Sec. 6, Table 1 (G 40)"},
+    {"grade": "G100", "g_value": 100.0, "source": "iso21940", "locator": "Sec. 6, Table 1 (G 100)"},
+    {"grade": "G250", "g_value": 250.0, "source": "iso1940", "locator": "Table 1 (G 250)"},
+    {"grade": "G630", "g_value": 630.0, "source": "iso1940", "locator": "Table 1 (G 630)"},
+    {"grade": "G1600", "g_value": 1600.0, "source": "iso1940", "locator": "Table 1 (G 1600)"},
+    {"grade": "G4000", "g_value": 4000.0, "source": "iso1940", "locator": "Table 1 (G 4000)"}
+  ],
+  "checks": [
+    {"where": {"grade": "G6.3"}, "column": "g_value", "expected": 6.3, "source": "ISO 21940-11:2016: G 6.3 = 6.3 mm/s by definition"}
+  ]
+}

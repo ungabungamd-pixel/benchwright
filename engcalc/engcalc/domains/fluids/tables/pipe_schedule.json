@@ -1,0 +1,390 @@
+{
+ "id": "fluids.pipe_schedule",
+ "title": "Steel pipe dimensions: NPS 1/8 to 12, Schedule 40 and 80 (ASME B36.10M)",
+ "description": "Outside diameter, wall thickness and inside diameter of welded and seamless wrought steel pipe by nominal pipe size (NPS) and schedule. Schedule 40 = STD and Schedule 80 = XS up to NPS 8.",
+ "confidence": "high",
+ "key": [
+  "nps",
+  "schedule"
+ ],
+ "columns": {
+  "nps": {
+   "type": "text",
+   "description": "nominal pipe size, e.g. '1/2', '1-1/4', '4'"
+  },
+  "schedule": {
+   "type": "text",
+   "description": "schedule number ('40' or '80')"
+  },
+  "od": {
+   "unit": "in",
+   "description": "outside diameter"
+  },
+  "wall": {
+   "unit": "in",
+   "description": "nominal wall thickness"
+  },
+  "id": {
+   "unit": "in",
+   "description": "inside diameter (OD - 2 x wall)"
+  }
+ },
+ "sources": {
+  "b3610": {
+   "citation": "ASME B36.10M, Welded and Seamless Wrought Steel Pipe (dimensions table); values as reproduced in U.S. NRC ADAMS document ML12090A666 (exhibit ENT000392, 2012)",
+   "url": "https://www.nrc.gov/docs/ML1209/ML12090A666.pdf"
+  }
+ },
+ "notes": [
+  "Dimensions are nominal; mill tolerances apply (wall typically -12.5%).",
+  "NPS is a name, not a dimension: NPS 1 pipe has OD 1.315 in."
+ ],
+ "rows": [
+  {
+   "nps": "1/8",
+   "schedule": "40",
+   "od": 0.405,
+   "wall": 0.068,
+   "id": 0.269,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1/8, Schedule 40: OD 0.405 in, wall 0.068 in, ID 0.269 in"
+  },
+  {
+   "nps": "1/8",
+   "schedule": "80",
+   "od": 0.405,
+   "wall": 0.095,
+   "id": 0.215,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1/8, Schedule 80: OD 0.405 in, wall 0.095 in, ID 0.215 in"
+  },
+  {
+   "nps": "1/4",
+   "schedule": "40",
+   "od": 0.54,
+   "wall": 0.088,
+   "id": 0.364,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1/4, Schedule 40: OD 0.54 in, wall 0.088 in, ID 0.364 in"
+  },
+  {
+   "nps": "1/4",
+   "schedule": "80",
+   "od": 0.54,
+   "wall": 0.119,
+   "id": 0.302,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1/4, Schedule 80: OD 0.54 in, wall 0.119 in, ID 0.302 in"
+  },
+  {
+   "nps": "3/8",
+   "schedule": "40",
+   "od": 0.675,
+   "wall": 0.091,
+   "id": 0.493,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 3/8, Schedule 40: OD 0.675 in, wall 0.091 in, ID 0.493 in"
+  },
+  {
+   "nps": "3/8",
+   "schedule": "80",
+   "od": 0.675,
+   "wall": 0.126,
+   "id": 0.423,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 3/8, Schedule 80: OD 0.675 in, wall 0.126 in, ID 0.423 in"
+  },
+  {
+   "nps": "1/2",
+   "schedule": "40",
+   "od": 0.84,
+   "wall": 0.109,
+   "id": 0.622,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1/2, Schedule 40: OD 0.84 in, wall 0.109 in, ID 0.622 in"
+  },
+  {
+   "nps": "1/2",
+   "schedule": "80",
+   "od": 0.84,
+   "wall": 0.147,
+   "id": 0.546,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1/2, Schedule 80: OD 0.84 in, wall 0.147 in, ID 0.546 in"
+  },
+  {
+   "nps": "3/4",
+   "schedule": "40",
+   "od": 1.05,
+   "wall": 0.113,
+   "id": 0.824,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 3/4, Schedule 40: OD 1.05 in, wall 0.113 in, ID 0.824 in"
+  },
+  {
+   "nps": "3/4",
+   "schedule": "80",
+   "od": 1.05,
+   "wall": 0.154,
+   "id": 0.742,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 3/4, Schedule 80: OD 1.05 in, wall 0.154 in, ID 0.742 in"
+  },
+  {
+   "nps": "1",
+   "schedule": "40",
+   "od": 1.315,
+   "wall": 0.133,
+   "id": 1.049,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1, Schedule 40: OD 1.315 in, wall 0.133 in, ID 1.049 in"
+  },
+  {
+   "nps": "1",
+   "schedule": "80",
+   "od": 1.315,
+   "wall": 0.179,
+   "id": 0.957,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1, Schedule 80: OD 1.315 in, wall 0.179 in, ID 0.957 in"
+  },
+  {
+   "nps": "1-1/4",
+   "schedule": "40",
+   "od": 1.66,
+   "wall": 0.14,
+   "id": 1.38,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1-1/4, Schedule 40: OD 1.66 in, wall 0.14 in, ID 1.38 in"
+  },
+  {
+   "nps": "1-1/4",
+   "schedule": "80",
+   "od": 1.66,
+   "wall": 0.191,
+   "id": 1.278,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1-1/4, Schedule 80: OD 1.66 in, wall 0.191 in, ID 1.278 in"
+  },
+  {
+   "nps": "1-1/2",
+   "schedule": "40",
+   "od": 1.9,
+   "wall": 0.145,
+   "id": 1.61,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1-1/2, Schedule 40: OD 1.9 in, wall 0.145 in, ID 1.61 in"
+  },
+  {
+   "nps": "1-1/2",
+   "schedule": "80",
+   "od": 1.9,
+   "wall": 0.2,
+   "id": 1.5,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 1-1/2, Schedule 80: OD 1.9 in, wall 0.2 in, ID 1.5 in"
+  },
+  {
+   "nps": "2",
+   "schedule": "40",
+   "od": 2.375,
+   "wall": 0.154,
+   "id": 2.067,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 2, Schedule 40: OD 2.375 in, wall 0.154 in, ID 2.067 in"
+  },
+  {
+   "nps": "2",
+   "schedule": "80",
+   "od": 2.375,
+   "wall": 0.218,
+   "id": 1.939,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 2, Schedule 80: OD 2.375 in, wall 0.218 in, ID 1.939 in"
+  },
+  {
+   "nps": "2-1/2",
+   "schedule": "40",
+   "od": 2.875,
+   "wall": 0.203,
+   "id": 2.469,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 2-1/2, Schedule 40: OD 2.875 in, wall 0.203 in, ID 2.469 in"
+  },
+  {
+   "nps": "2-1/2",
+   "schedule": "80",
+   "od": 2.875,
+   "wall": 0.276,
+   "id": 2.323,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 2-1/2, Schedule 80: OD 2.875 in, wall 0.276 in, ID 2.323 in"
+  },
+  {
+   "nps": "3",
+   "schedule": "40",
+   "od": 3.5,
+   "wall": 0.216,
+   "id": 3.068,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 3, Schedule 40: OD 3.5 in, wall 0.216 in, ID 3.068 in"
+  },
+  {
+   "nps": "3",
+   "schedule": "80",
+   "od": 3.5,
+   "wall": 0.3,
+   "id": 2.9,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 3, Schedule 80: OD 3.5 in, wall 0.3 in, ID 2.9 in"
+  },
+  {
+   "nps": "3-1/2",
+   "schedule": "40",
+   "od": 4.0,
+   "wall": 0.226,
+   "id": 3.548,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 3-1/2, Schedule 40: OD 4.0 in, wall 0.226 in, ID 3.548 in"
+  },
+  {
+   "nps": "3-1/2",
+   "schedule": "80",
+   "od": 4.0,
+   "wall": 0.318,
+   "id": 3.364,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 3-1/2, Schedule 80: OD 4.0 in, wall 0.318 in, ID 3.364 in"
+  },
+  {
+   "nps": "4",
+   "schedule": "40",
+   "od": 4.5,
+   "wall": 0.237,
+   "id": 4.026,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 4, Schedule 40: OD 4.5 in, wall 0.237 in, ID 4.026 in"
+  },
+  {
+   "nps": "4",
+   "schedule": "80",
+   "od": 4.5,
+   "wall": 0.337,
+   "id": 3.826,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 4, Schedule 80: OD 4.5 in, wall 0.337 in, ID 3.826 in"
+  },
+  {
+   "nps": "5",
+   "schedule": "40",
+   "od": 5.563,
+   "wall": 0.258,
+   "id": 5.047,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 5, Schedule 40: OD 5.563 in, wall 0.258 in, ID 5.047 in"
+  },
+  {
+   "nps": "5",
+   "schedule": "80",
+   "od": 5.563,
+   "wall": 0.375,
+   "id": 4.813,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 5, Schedule 80: OD 5.563 in, wall 0.375 in, ID 4.813 in"
+  },
+  {
+   "nps": "6",
+   "schedule": "40",
+   "od": 6.625,
+   "wall": 0.28,
+   "id": 6.065,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 6, Schedule 40: OD 6.625 in, wall 0.28 in, ID 6.065 in"
+  },
+  {
+   "nps": "6",
+   "schedule": "80",
+   "od": 6.625,
+   "wall": 0.432,
+   "id": 5.761,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 6, Schedule 80: OD 6.625 in, wall 0.432 in, ID 5.761 in"
+  },
+  {
+   "nps": "8",
+   "schedule": "40",
+   "od": 8.625,
+   "wall": 0.322,
+   "id": 7.981,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 8, Schedule 40: OD 8.625 in, wall 0.322 in, ID 7.981 in"
+  },
+  {
+   "nps": "8",
+   "schedule": "80",
+   "od": 8.625,
+   "wall": 0.5,
+   "id": 7.625,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 8, Schedule 80: OD 8.625 in, wall 0.5 in, ID 7.625 in"
+  },
+  {
+   "nps": "10",
+   "schedule": "40",
+   "od": 10.75,
+   "wall": 0.365,
+   "id": 10.02,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 10, Schedule 40: OD 10.75 in, wall 0.365 in, ID 10.02 in"
+  },
+  {
+   "nps": "10",
+   "schedule": "80",
+   "od": 10.75,
+   "wall": 0.594,
+   "id": 9.562,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 10, Schedule 80: OD 10.75 in, wall 0.594 in, ID 9.562 in"
+  },
+  {
+   "nps": "12",
+   "schedule": "40",
+   "od": 12.75,
+   "wall": 0.406,
+   "id": 11.938,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 12, Schedule 40: OD 12.75 in, wall 0.406 in, ID 11.938 in"
+  },
+  {
+   "nps": "12",
+   "schedule": "80",
+   "od": 12.75,
+   "wall": 0.688,
+   "id": 11.374,
+   "source": "b3610",
+   "locator": "dimensions table, NPS 12, Schedule 80: OD 12.75 in, wall 0.688 in, ID 11.374 in"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "nps": "4",
+    "schedule": "40"
+   },
+   "column": "id",
+   "expected": "102.26 mm",
+   "rel_tol": 0.0001,
+   "source": "NRC ML12090A666 text: NPS 4 Sch 40 bore 4.026 in (102.26 mm)"
+  },
+  {
+   "where": {
+    "nps": "4",
+    "schedule": "80"
+   },
+   "column": "wall",
+   "expected": "8.56 mm",
+   "rel_tol": 0.001,
+   "source": "NRC ML12090A666 text: NPS 4 Sch 80 wall 0.337 in (8.56 mm)"
+  }
+ ]
+}

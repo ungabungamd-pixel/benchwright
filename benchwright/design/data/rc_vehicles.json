@@ -1,0 +1,308 @@
+{
+ "_about": "Ground-vehicle catalog for Benchwright. Every value says where it was read and when (2026-11-28 unless dated). null means no page read gave it; a check that needs a null value cannot pass, and the report says so.",
+ "dog_speeds_kmh": {
+  "_source": "rover.com/blog/how-fast-can-a-dog-run (read 2026-11-28; table 'Average Running Speed (mph)', no study cited); border collie also dogster.com/lifestyle/how-fast-are-border-collies (30 mph, updated 2026-11-21)",
+  "most dogs": [
+   24.1,
+   32.2
+  ],
+  "jack russell terrier": 40.2,
+  "border collie": 48.3,
+  "german shepherd": 48.3,
+  "boxer": 48.3,
+  "vizsla": 64.4,
+  "greyhound": 72.4
+ },
+ "sighthounds": [
+  "greyhound",
+  "whippet",
+  "vizsla",
+  "saluki",
+  "borzoi",
+  "afghan",
+  "sighthound",
+  "lurcher"
+ ],
+ "vehicles": [
+  {
+   "id": "wltoys-144010",
+   "name": "WLtoys 144010 1/14 4WD brushless buggy, RTR",
+   "price": 168.99,
+   "currency": "USD",
+   "price_source": "shop.makerfire.com/collections/wltoys/products/wltoys-144010-brushless: $168.99 'Nearby Warehouse', in stock; the $139.99 'US Only' variant was out of stock (read 2026-11-28)",
+   "drive": "4WD",
+   "scale": "1/14",
+   "motor": "2845 brushless",
+   "kv": null,
+   "kv_note": "pages disagree: 4300 KV (smartzone.de test, 2022) and 3400KV (makerfire listing)",
+   "cells": 2,
+   "battery_included": {
+    "cells": 2,
+    "mah": 1500,
+    "c": null,
+    "hardcase": null,
+    "connector": "T plug"
+   },
+   "charger_included": null,
+   "mass_g": 940,
+   "mass_note": "940 g without battery, weighed in the smartzone.de test (2022)",
+   "battery_mass_g_est": 90,
+   "size_mm": [
+    300,
+    210,
+    105
+   ],
+   "size_source": "smartzone.de test: about 30 x 21 x 10.5 cm (2022)",
+   "track_mm": 210,
+   "track_note": "overall width used as the track (outer tyre faces)",
+   "tyre_mm": 72,
+   "tyre_source": "smartzone.de test: about 72 mm wheels (2022)",
+   "ground_clearance_mm": null,
+   "speed_kmh": {
+    "measured": 68.1,
+    "measured_cells": 2,
+    "claim": 75,
+    "claim_cells": 2,
+    "source": "smartzone.de/wltoys-144010-rc-buggy-im-test: 68.1 km/h on 2S, 82.1 km/h on 3S, method not stated (2022); 75 km/h claim in the banggood and wltoys.co titles"
+   },
+   "throttle_limit": null,
+   "failsafe": null,
+   "waterproof": null,
+   "gears": "zinc alloy gears (makerfire listing)",
+   "radio": "2.4 GHz pistol transmitter, 4 x AA not included",
+   "body_pins": true
+  },
+  {
+   "id": "mjx-14209",
+   "name": "MJX Hyper Go 14209 1/14 4WD brushless truck, RTR",
+   "price": 239.99,
+   "currency": "AUD",
+   "price_source": "hobbyco.com.au/products/1-14-hyper-go-4wd-high-speed-off-road-brushless-rc-truck: AUD 239.99 incl. tax (read 2026-11-28); no US price was read",
+   "drive": "4WD",
+   "scale": "1/14",
+   "motor": "2852 four-pole brushless",
+   "kv": 4400,
+   "cells": 2,
+   "battery_included": {
+    "cells": 2,
+    "mah": 3000,
+    "c": 25,
+    "hardcase": null,
+    "connector": "T plug"
+   },
+   "charger_included": null,
+   "mass_g": null,
+   "battery_mass_g_est": null,
+   "size_mm": [
+    320,
+    210,
+    140
+   ],
+   "size_source": "hobbyco.com.au: 320 x 210 x 140 mm, wheelbase 198 mm, track 177 mm",
+   "track_mm": 177,
+   "tyre_mm": 75,
+   "tyre_source": "hobbyco.com.au: tyre diameter 75 mm",
+   "ground_clearance_mm": null,
+   "speed_kmh": {
+    "measured": null,
+    "claim": 43,
+    "claim_cells": 2,
+    "source": "hobbyco.com.au: 'speeds up to 43km/h on the included 2S 3000mah Lipo Battery'"
+   },
+   "throttle_limit": null,
+   "failsafe": null,
+   "waterproof": null,
+   "gears": "all-metal gear transmission (hobbyco listing)",
+   "radio": "2.4 GHz transmitter, 2 x AA not included",
+   "body_pins": true
+  },
+  {
+   "id": "arrma-granite-v3-3s",
+   "name": "ARRMA Granite 4X4 V3 3S BLX 1/10 brushless monster truck, RTR (ARA4302V3T2)",
+   "price": 329.99,
+   "currency": "USD",
+   "price_source": "islandhobbynut.com/products/arrma-ara4302v3t2-1-10-granite-4x4-v3-3s-blx-brushless-monster-truck-rtr-red: $329.99, stock not shown; adventurehobbiesandtoys.com lists $329.99, sold out (read 2026-11-28)",
+   "drive": "4WD",
+   "scale": "1/10",
+   "motor": "Spektrum Firma 3660 brushless",
+   "kv": 3200,
+   "esc": "BLX100 2S/3S, waterproof*",
+   "cells": 3,
+   "battery_included": null,
+   "battery_need": {
+    "cells": [
+     2,
+     3
+    ],
+    "hardcase": true,
+    "connector": "IC5"
+   },
+   "battery_note": "'2S LiPo or 3S Hardcase LiPo Battery' and a charger are needed (modelflight.com.au, islandhobbynut.com)",
+   "charger_included": false,
+   "mass_g": 2830,
+   "mass_note": "6.23 lb (2.83 kg), modelflight.com.au spec table; battery not included",
+   "size_mm": [
+    476,
+    342,
+    207
+   ],
+   "size_source": "modelflight.com.au lists 18.74 in (476 mm), 13.46 in (342 mm, track), 11.3 in (287 mm) and 8.15 in (207 mm); the length and height labels were lost when read, so 476 mm is taken as the length and 207 mm as the height",
+   "track_mm": 342,
+   "track_source": "modelflight.com.au: front and rear track 13.46 in (342 mm)",
+   "tyre_mm": 130,
+   "tyre_source": "modelflight.com.au: tire diameter 5.12 in (130 mm)",
+   "ground_clearance_mm": 47,
+   "clearance_source": "modelflight.com.au: ground clearance 1.85 in (47 mm)",
+   "speed_kmh": {
+    "measured": null,
+    "claim": 80,
+    "claim_cells": 3,
+    "source": "arrma-rc.com/4x4/blx/granite: '50+ MPH (80+ km/h) speed achievable in optimum driving conditions on 3S LiPo'; the 2018 version listed 45 mph on 3S, 29 mph on 2S (bigsquidrc.com review)"
+   },
+   "throttle_limit": [
+    0.5,
+    0.75
+   ],
+   "throttle_source": "arrma-rc.com: throttle limits of 50% and 75% for beginners",
+   "failsafe": null,
+   "waterproof": "ESC, servo and receiver box marked waterproof* (standards in the manual)",
+   "gears": "metal-geared differentials, 37T 1.35 mod (adventurehobbiesandtoys.com)",
+   "radio": "Spektrum SLT3 3-channel 2.4 GHz with SLR300 receiver",
+   "body_pins": true
+  },
+  {
+   "id": "traxxas-stampede-2wd-bl",
+   "name": "Traxxas Stampede 2WD Brushless 1/10 monster truck, RTR (136454-4)",
+   "price": 329.95,
+   "currency": "USD",
+   "price_source": "traxxas.com/stampede-2wd-brushless-136454-4: 'As low as $329.95', available (read 2026-11-28)",
+   "drive": "2WD",
+   "scale": "1/10",
+   "motor": "Velineon V3200 sensorless brushless",
+   "kv": 3200,
+   "gear_ratio_internal": 9.52,
+   "esc": "Velineon VX3, waterproof",
+   "cells": 3,
+   "battery_included": null,
+   "battery_need": {
+    "cells": [
+     2,
+     3
+    ],
+    "hardcase": null,
+    "connector": "Traxxas High-Current"
+   },
+   "battery_note": "battery and charger sold separately; no Traxxas-connector pack price was read",
+   "charger_included": false,
+   "mass_g": 2760,
+   "mass_note": "6.09 lb (2.76 kg), traxxas.com",
+   "size_mm": [
+    515,
+    352,
+    212
+   ],
+   "size_source": "traxxas.com: 515 x 352 x 212 mm, wheelbase 296 mm",
+   "track_mm": 352,
+   "track_note": "overall width used as the track",
+   "tyre_mm": null,
+   "tyre_note": "tyre diameter not stated on the page read",
+   "ground_clearance_mm": 90,
+   "clearance_source": "traxxas.com spec table: 3.54 in (90 mm)",
+   "speed_kmh": {
+    "measured": null,
+    "claim": 80,
+    "claim_cells": 3,
+    "source": "traxxas.com: '35+ mph with 2s LiPo battery, 50+ mph with 3s'"
+   },
+   "throttle_limit": null,
+   "failsafe": "receiver 'with fail-safe security' (traxxas.com)",
+   "waterproof": "VX3 ESC waterproof, watertight receiver box",
+   "gears": "Magnum 272 metal-gear transmission",
+   "radio": "Traxxas TQi 2.4 GHz",
+   "body_pins": true
+  }
+ ],
+ "batteries": [
+  {
+   "id": "spektrum-3s-5000-50c-hc-ic5",
+   "name": "Spektrum 11.1 V 5000 mAh 3S 50C Smart LiPo, hard case, IC5 (SPMX50003S50H5)",
+   "cells": 3,
+   "mah": 5000,
+   "c": 50,
+   "hardcase": true,
+   "connector": "IC5",
+   "price": 82.99,
+   "mass_g": 425,
+   "mass_note": "425 g is the shipping weight of the 30C version of this pack (hobbyetc.com), used as an upper bound",
+   "price_source": "reach.dog/shop/adrenaline-rc-racing (Spektrum 3S 5000 50C Smart LiPo Hardcase IC5): $82.99, stock not shown (read 2026-11-28)"
+  }
+ ],
+ "chargers": [
+  {
+   "id": "spektrum-s155-g2",
+   "name": "Spektrum S155 G2 55 W AC smart charger, 2-4S LiPo, IC3/IC5 (SPMXC2050)",
+   "connectors": [
+    "IC3",
+    "IC5"
+   ],
+   "cells": [
+    1,
+    4
+   ],
+   "watts": 55,
+   "price": 53.99,
+   "price_source": "gofasthobbies.com/products/spmxc2050: $53.99 on sale (regular $74.99), sold out (read 2026-11-28)"
+  }
+ ],
+ "hardware": [
+  {
+   "id": "hw-zip-tie-200",
+   "name": "zip tie, 4.8 x 200 mm, nylon",
+   "price": 0.05,
+   "mass_g": 1.0,
+   "source": "catalog (typical)"
+  }
+ ],
+ "assumptions": {
+  "claim_derate": {
+   "value": 0.908,
+   "why": "the one car with both a maker's claim and a test speed: WLtoys 144010, 68.1 km/h measured against a 75 km/h claim on 2S; claims are for 'optimum conditions'"
+  },
+  "crr_pavement": {
+   "value": 0.015,
+   "why": "car tyre on asphalt is 0.01 to 0.015 (engineeringtoolbox.com rolling resistance table); top of the band"
+  },
+  "crr_grass": {
+   "value": 0.1,
+   "why": "no grass row was found; engineeringtoolbox.com gives 0.04 to 0.08 for medium-hard soil and 0.2 to 0.4 for loose sand, so mown grass is taken as 0.1, above the soil band"
+  },
+  "cd": {
+   "value": 0.9,
+   "why": "a bluff open-wheeled body with a frontal area of width x height; not measured"
+  },
+  "air_density": {
+   "value": 1.2,
+   "why": "air at about 20 C at sea level"
+  },
+  "mu_grass": {
+   "value": 0.6,
+   "why": "rubber on dry grass, an estimate; it sets launch grip and whether the car slides before it tips"
+  },
+  "cg_height_frac": {
+   "value": 0.4,
+   "why": "centre of mass at 40 % of the overall height, an estimate; no maker publishes it"
+  },
+  "drive_efficiency": {
+   "value": 0.7,
+   "why": "battery to wheel (ESC, motor, gears), an estimate for current and run time"
+  },
+  "grass_mm": {
+   "value": 50,
+   "why": "a mown park or field; Benchwright's own default, change it with the request (for example 'long grass')"
+  },
+  "bumper_crush_mm": {
+   "value": 25,
+   "why": "the printed TPU bumper's crush depth"
+  }
+ }
+}

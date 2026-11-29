@@ -1,0 +1,911 @@
+[
+ {
+  "n": 1,
+  "prompt": "What tightening torque for a zinc-plated M8 bolt at 12 kN preload?",
+  "id": "machine_elements.bolt_torque_preload",
+  "reference_inputs": {
+   "thread": "M8",
+   "preload": "12 kN",
+   "condition": "zinc_plated"
+  },
+  "output": "torque",
+  "expected": {
+   "value": 19.2,
+   "unit": "N*m",
+   "text": "19.2 N*m"
+  },
+  "expected_default": {
+   "value": 19.2,
+   "unit": "N*m",
+   "text": "19.2 N*m"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 2,
+  "prompt": "Torque to preload an M12 bolt to 30 kN with a torque coefficient of 0.18?",
+  "id": "machine_elements.bolt_torque_preload",
+  "reference_inputs": {
+   "thread": "M12",
+   "preload": "30 kN",
+   "torque_coefficient": "0.18"
+  },
+  "output": "torque",
+  "expected": {
+   "value": 64.8,
+   "unit": "N*m",
+   "text": "64.8 N*m"
+  },
+  "expected_default": {
+   "value": 64.8,
+   "unit": "N*m",
+   "text": "64.8 N*m"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 3,
+  "prompt": "Steel shaft 30 mm into a steel hub 60 mm OD, 0.03 mm interference, 40 mm engagement, friction 0.12, E 207 GPa and Poisson 0.3 for both. Contact pressure?",
+  "id": "machine_elements.press_fit_lame",
+  "reference_inputs": {
+   "diameter": "30 mm",
+   "hub_outer_diameter": "60 mm",
+   "interference": "0.03 mm",
+   "shaft_modulus": "207 GPa",
+   "shaft_poisson": "0.3",
+   "hub_modulus": "207 GPa",
+   "hub_poisson": "0.3",
+   "length": "40 mm",
+   "friction": "0.12"
+  },
+  "output": "pressure",
+  "expected": {
+   "value": 77.625,
+   "unit": "MPa",
+   "text": "77.625 MPa"
+  },
+  "expected_default": {
+   "value": 77.625,
+   "unit": "MPa",
+   "text": "77.625 MPa"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 4,
+  "prompt": "A 1 m steel cantilever (E 200 GPa, I 8e-6 m^4) has 2 kN at the tip. Tip deflection?",
+  "id": "mechanics_solids.beam_cantilever_point_load",
+  "reference_inputs": {
+   "load": "2 kN",
+   "length": "1 m",
+   "youngs_modulus": "200 GPa",
+   "i": "8e-6 m^4"
+  },
+  "output": "delta_tip",
+  "expected": {
+   "value": 0.4166666666666667,
+   "unit": "mm",
+   "text": "0.41667 mm"
+  },
+  "expected_default": {
+   "value": 0.0004166666666666667,
+   "unit": "m",
+   "text": "0.00041667 m"
+  },
+  "domain": "mechanics_solids"
+ },
+ {
+  "n": 5,
+  "prompt": "Aluminium cantilever 300 mm long, E 69 GPa, I 2e-8 m^4, 100 N at the end. How far does the tip drop?",
+  "id": "mechanics_solids.beam_cantilever_point_load",
+  "reference_inputs": {
+   "load": "100 N",
+   "length": "300 mm",
+   "youngs_modulus": "69 GPa",
+   "i": "2e-8 m^4"
+  },
+  "output": "delta_tip",
+  "expected": {
+   "value": 0.652173913043478,
+   "unit": "mm",
+   "text": "0.65217 mm"
+  },
+  "expected_default": {
+   "value": 0.0006521739130434781,
+   "unit": "m",
+   "text": "0.00065217 m"
+  },
+  "domain": "mechanics_solids"
+ },
+ {
+  "n": 6,
+  "prompt": "External PCB trace for 3 A, 1 oz copper, 10 K rise: how wide?",
+  "id": "pcb_signal.trace_current_ipc2221",
+  "reference_inputs": {
+   "current": "3 A",
+   "temp_rise": "10 K",
+   "copper_weight": "1 oz/ft^2",
+   "layer": "external"
+  },
+  "output": "width",
+  "expected": {
+   "value": 1.3455040681881398,
+   "unit": "mm",
+   "text": "1.3455 mm"
+  },
+  "expected_default": {
+   "value": 1.3455040681881398,
+   "unit": "mm",
+   "text": "1.3455 mm"
+  },
+  "domain": "pcb_signal"
+ },
+ {
+  "n": 7,
+  "prompt": "Internal layer trace carrying 1.5 A, 1 oz copper, 20 K rise. Minimum width?",
+  "id": "pcb_signal.trace_current_ipc2221",
+  "reference_inputs": {
+   "current": "1.5 A",
+   "temp_rise": "20 K",
+   "copper_weight": "1 oz/ft^2",
+   "layer": "internal"
+  },
+  "output": "width",
+  "expected": {
+   "value": 0.8834682548556898,
+   "unit": "mm",
+   "text": "0.88347 mm"
+  },
+  "expected_default": {
+   "value": 0.8834682548556898,
+   "unit": "mm",
+   "text": "0.88347 mm"
+  },
+  "domain": "pcb_signal"
+ },
+ {
+  "n": 8,
+  "prompt": "How much current can one via with a 0.3 mm drill and 25 um plating carry at a 10 K rise?",
+  "id": "pcb_signal.via_current_capacity",
+  "reference_inputs": {
+   "drill_diameter": "0.3 mm",
+   "plating_thickness": "25 um",
+   "temp_rise": "10 K"
+  },
+  "output": "current_each",
+  "expected": {
+   "value": 1.6853446055708445,
+   "unit": "A",
+   "text": "1.6853 A"
+  },
+  "expected_default": {
+   "value": 1.6853446055708445,
+   "unit": "A",
+   "text": "1.6853 A"
+  },
+  "domain": "pcb_signal"
+ },
+ {
+  "n": 9,
+  "prompt": "12 V across 470 ohms: what current?",
+  "id": "electrical_circuits.ohms_law",
+  "reference_inputs": {
+   "v": "12 V",
+   "r": "470 ohm"
+  },
+  "output": "i",
+  "expected": {
+   "value": 25.53191489361702,
+   "unit": "mA",
+   "text": "25.532 mA"
+  },
+  "expected_default": {
+   "value": 0.02553191489361702,
+   "unit": "A",
+   "text": "0.025532 A"
+  },
+  "domain": "electrical_circuits"
+ },
+ {
+  "n": 10,
+  "prompt": "A 5 V rail drives 0.5 A. Power?",
+  "id": "electrical_circuits.ohms_law",
+  "reference_inputs": {
+   "v": "5 V",
+   "i": "0.5 A"
+  },
+  "output": "p",
+  "expected": {
+   "value": 2.5,
+   "unit": "W",
+   "text": "2.5 W"
+  },
+  "expected_default": {
+   "value": 2.5,
+   "unit": "W",
+   "text": "2.5 W"
+  },
+  "domain": "electrical_circuits"
+ },
+ {
+  "n": 11,
+  "prompt": "Resistor for a red LED (2 V forward, 20 mA) on a 5 V supply? Exact value.",
+  "id": "electrical_circuits.led_series_resistor",
+  "reference_inputs": {
+   "v_supply": "5 V",
+   "v_forward": "2 V",
+   "i_led": "20 mA"
+  },
+  "output": "r_exact",
+  "expected": {
+   "value": 150.0,
+   "unit": "ohm",
+   "text": "150 ohm"
+  },
+  "expected_default": {
+   "value": 150.0,
+   "unit": "ohm",
+   "text": "150 ohm"
+  },
+  "domain": "electrical_circuits"
+ },
+ {
+  "n": 12,
+  "prompt": "Series resistor for a white LED (3.1 V, 15 mA) from 12 V?",
+  "id": "electrical_circuits.led_series_resistor",
+  "reference_inputs": {
+   "v_supply": "12 V",
+   "v_forward": "3.1 V",
+   "i_led": "15 mA"
+  },
+  "output": "r_exact",
+  "expected": {
+   "value": 593.3333333333334,
+   "unit": "ohm",
+   "text": "593.33 ohm"
+  },
+  "expected_default": {
+   "value": 593.3333333333334,
+   "unit": "ohm",
+   "text": "593.33 ohm"
+  },
+  "domain": "electrical_circuits"
+ },
+ {
+  "n": 13,
+  "prompt": "Cutoff frequency of an RC filter with 10 kohm and 100 nF?",
+  "id": "electrical_circuits.rc_cutoff_frequency",
+  "reference_inputs": {
+   "r": "10 kohm",
+   "c": "100 nF"
+  },
+  "output": "f_c",
+  "expected": {
+   "value": 159.15494309189532,
+   "unit": "Hz",
+   "text": "159.15 Hz"
+  },
+  "expected_default": {
+   "value": 159.15494309189532,
+   "unit": "Hz",
+   "text": "159.15 Hz"
+  },
+  "domain": "electrical_circuits"
+ },
+ {
+  "n": 14,
+  "prompt": "What capacitor with 1 kohm gives a 1 kHz RC cutoff?",
+  "id": "electrical_circuits.rc_cutoff_frequency",
+  "reference_inputs": {
+   "r": "1 kohm",
+   "f_c": "1 kHz"
+  },
+  "output": "c",
+  "expected": {
+   "value": 159.15494309189535,
+   "unit": "nF",
+   "text": "159.15 nF"
+  },
+  "expected_default": {
+   "value": 1.5915494309189535e-07,
+   "unit": "F",
+   "text": "1.5915e-7 F"
+  },
+  "domain": "electrical_circuits"
+ },
+ {
+  "n": 15,
+  "prompt": "A MOSFET dissipates 15 W, Rjc 1.2 K/W, Rcs 0.5 K/W, max junction 150 degC, ambient 40 degC. Heatsink thermal resistance needed?",
+  "id": "thermal.heatsink_required_resistance",
+  "reference_inputs": {
+   "power": "15 W",
+   "t_ambient": "40 degC",
+   "t_junction_max": "150 degC",
+   "r_jc": "1.2 K/W",
+   "r_cs": "0.5 K/W"
+  },
+  "output": "r_sa_max",
+  "expected": {
+   "value": 5.633333333333333,
+   "unit": "K/W",
+   "text": "5.6333 K/W"
+  },
+  "expected_default": {
+   "value": 5.633333333333333,
+   "unit": "K/W",
+   "text": "5.6333 K/W"
+  },
+  "domain": "thermal"
+ },
+ {
+  "n": 16,
+  "prompt": "Heat through a 0.2 m thick concrete wall, k 1.4 W/(m*K), 10 m^2, 20 K across it?",
+  "id": "thermal.plane_wall_conduction",
+  "reference_inputs": {
+   "k": "1.4 W/(m*K)",
+   "area": "10 m^2",
+   "thickness": "0.2 m",
+   "delta_t": "20 K"
+  },
+  "output": "q",
+  "expected": {
+   "value": 1400.0,
+   "unit": "W",
+   "text": "1400 W"
+  },
+  "expected_default": {
+   "value": 1400.0,
+   "unit": "W",
+   "text": "1400 W"
+  },
+  "domain": "thermal"
+ },
+ {
+  "n": 17,
+  "prompt": "Reynolds number for water (nu 1e-6 m^2/s) at 2 m/s in a 50 mm pipe?",
+  "id": "fluids.reynolds_number",
+  "reference_inputs": {
+   "velocity": "2 m/s",
+   "length": "50 mm",
+   "kinematic_viscosity": "1e-6 m^2/s",
+   "geometry": "pipe"
+  },
+  "output": "reynolds",
+  "expected": {
+   "value": 100000.00000000001,
+   "unit": "1",
+   "text": "1e5"
+  },
+  "expected_default": {
+   "value": 100000.00000000001,
+   "unit": "1",
+   "text": "1e5"
+  },
+  "domain": "fluids"
+ },
+ {
+  "n": 18,
+  "prompt": "Air at 15 m/s over a 0.5 m plate, kinematic viscosity 1.5e-5 m^2/s. Reynolds number?",
+  "id": "fluids.reynolds_number",
+  "reference_inputs": {
+   "velocity": "15 m/s",
+   "length": "0.5 m",
+   "kinematic_viscosity": "1.5e-5 m^2/s",
+   "geometry": "flat_plate"
+  },
+  "output": "reynolds",
+  "expected": {
+   "value": 500000.0,
+   "unit": "1",
+   "text": "5e5"
+  },
+  "expected_default": {
+   "value": 500000.0,
+   "unit": "1",
+   "text": "5e5"
+  },
+  "domain": "fluids"
+ },
+ {
+  "n": 19,
+  "prompt": "Natural frequency of a 2 kg mass on a 5000 N/m spring?",
+  "id": "dynamics_vibration.sdof_natural_frequency",
+  "reference_inputs": {
+   "mass": "2 kg",
+   "stiffness": "5000 N/m"
+  },
+  "output": "natural_frequency",
+  "expected": {
+   "value": 7.957747154594767,
+   "unit": "Hz",
+   "text": "7.9577 Hz"
+  },
+  "expected_default": {
+   "value": 7.957747154594767,
+   "unit": "Hz",
+   "text": "7.9577 Hz"
+  },
+  "domain": "dynamics_vibration"
+ },
+ {
+  "n": 20,
+  "prompt": "What spring stiffness puts a 0.5 kg mass at 20 Hz?",
+  "id": "dynamics_vibration.sdof_natural_frequency",
+  "reference_inputs": {
+   "mass": "0.5 kg",
+   "natural_frequency": "20 Hz"
+  },
+  "output": "stiffness",
+  "expected": {
+   "value": 7895.6835208714865,
+   "unit": "N/m",
+   "text": "7895.7 N/m"
+  },
+  "expected_default": {
+   "value": 7895.6835208714865,
+   "unit": "N/m",
+   "text": "7895.7 N/m"
+  },
+  "domain": "dynamics_vibration"
+ },
+ {
+  "n": 21,
+  "prompt": "A 25 mm solid shaft carries 5 kW at 1450 rpm. Shear stress?",
+  "id": "machine_elements.shaft_power_torsion",
+  "reference_inputs": {
+   "power": "5 kW",
+   "speed": "1450 rpm",
+   "outer_diameter": "25 mm"
+  },
+  "output": "shear_stress",
+  "expected": {
+   "value": 10.733057798250403,
+   "unit": "MPa",
+   "text": "10.733 MPa"
+  },
+  "expected_default": {
+   "value": 10.733057798250403,
+   "unit": "MPa",
+   "text": "10.733 MPa"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 22,
+  "prompt": "Pinned-pinned steel column, 2 m, E 200 GPa, I 5e-7 m^4, area 8e-4 m^2. Critical buckling load?",
+  "id": "mechanics_solids.euler_buckling",
+  "reference_inputs": {
+   "youngs_modulus": "200 GPa",
+   "i": "5e-7 m^4",
+   "area": "8e-4 m^2",
+   "length": "2 m",
+   "end_condition": "pinned_pinned"
+  },
+  "output": "p_critical",
+  "expected": {
+   "value": 246.74011002723392,
+   "unit": "kN",
+   "text": "246.74 kN"
+  },
+  "expected_default": {
+   "value": 246740.11002723392,
+   "unit": "N",
+   "text": "2.4674e5 N"
+  },
+  "domain": "mechanics_solids"
+ },
+ {
+  "n": 23,
+  "prompt": "Cylinder, 1.5 MPa inside, inner radius 250 mm, wall 6 mm. Hoop stress?",
+  "id": "mechanics_solids.thin_wall_pressure_vessel",
+  "reference_inputs": {
+   "shape": "cylinder",
+   "pressure": "1.5 MPa",
+   "r_inner": "250 mm",
+   "thickness": "6 mm"
+  },
+  "output": "hoop_stress",
+  "expected": {
+   "value": 62.5,
+   "unit": "MPa",
+   "text": "62.5 MPa"
+  },
+  "expected_default": {
+   "value": 62500000.0,
+   "unit": "Pa",
+   "text": "6.25e7 Pa"
+  },
+  "domain": "mechanics_solids"
+ },
+ {
+  "n": 24,
+  "prompt": "Spring: 2 mm wire, 16 mm mean diameter, 8 active coils, G 79.3 GPa, 50 N load. Rate?",
+  "id": "machine_elements.helical_spring_rate_stress",
+  "reference_inputs": {
+   "wire_diameter": "2 mm",
+   "mean_diameter": "16 mm",
+   "active_coils": "8",
+   "shear_modulus": "79.3 GPa",
+   "force": "50 N"
+  },
+  "output": "rate",
+  "expected": {
+   "value": 4.840087890625,
+   "unit": "N/mm",
+   "text": "4.8401 N/mm"
+  },
+  "expected_default": {
+   "value": 4.840087890625,
+   "unit": "N/mm",
+   "text": "4.8401 N/mm"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 25,
+  "prompt": "Two-stage gear train: 20T drives 60T, 15T drives 45T, 1800 rpm and 5 N*m in. Output torque (ideal)?",
+  "id": "machine_elements.gear_train_ratio",
+  "reference_inputs": {
+   "driver_teeth": [
+    20,
+    15
+   ],
+   "driven_teeth": [
+    60,
+    45
+   ],
+   "input_speed": "1800 rpm",
+   "input_torque": "5 N*m",
+   "stage_efficiency": "1"
+  },
+  "output": "output_torque",
+  "expected": {
+   "value": 45.0,
+   "unit": "N*m",
+   "text": "45 N*m"
+  },
+  "expected_default": {
+   "value": 45.0,
+   "unit": "N*m",
+   "text": "45 N*m"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 26,
+  "prompt": "Ball bearing C = 20 kN, P = 3 kN, 1200 rpm. L10 life in hours?",
+  "id": "machine_elements.bearing_life_from_rating",
+  "reference_inputs": {
+   "dynamic_rating": "20 kN",
+   "equivalent_load": "3 kN",
+   "speed": "1200 rpm",
+   "bearing_type": "ball"
+  },
+  "output": "l10_hours",
+  "expected": {
+   "value": 4115.22633744856,
+   "unit": "h",
+   "text": "4115.2 h"
+  },
+  "expected_default": {
+   "value": 4115.22633744856,
+   "unit": "h",
+   "text": "4115.2 h"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 27,
+  "prompt": "Roller bearing rated 50 kN under 8 kN at 600 rpm: L10 hours?",
+  "id": "machine_elements.bearing_life_from_rating",
+  "reference_inputs": {
+   "dynamic_rating": "50 kN",
+   "equivalent_load": "8 kN",
+   "speed": "600 rpm",
+   "bearing_type": "roller"
+  },
+  "output": "l10_hours",
+  "expected": {
+   "value": 12491.968786079873,
+   "unit": "h",
+   "text": "12492 h"
+  },
+  "expected_default": {
+   "value": 12491.968786079873,
+   "unit": "h",
+   "text": "12492 h"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 28,
+  "prompt": "Open belt between 100 mm and 250 mm pulleys at 400 mm centres. Belt length?",
+  "id": "machine_elements.belt_drive_geometry",
+  "reference_inputs": {
+   "large_diameter": "250 mm",
+   "small_diameter": "100 mm",
+   "center_distance": "400 mm"
+  },
+  "output": "belt_length",
+  "expected": {
+   "value": 1363.88285457961,
+   "unit": "mm",
+   "text": "1363.9 mm"
+  },
+  "expected_default": {
+   "value": 1363.88285457961,
+   "unit": "mm",
+   "text": "1363.9 mm"
+  },
+  "domain": "machine_elements"
+ },
+ {
+  "n": 29,
+  "prompt": "Spindle rpm for a 12 mm end mill at 120 m/min?",
+  "id": "manufacturing.cutting_speed_rpm",
+  "reference_inputs": {
+   "diameter": "12 mm",
+   "cutting_speed": "120 m/min"
+  },
+  "output": "spindle_speed",
+  "expected": {
+   "value": 3183.098861837907,
+   "unit": "rpm",
+   "text": "3183.1 rpm"
+  },
+  "expected_default": {
+   "value": 3183.098861837907,
+   "unit": "rpm",
+   "text": "3183.1 rpm"
+  },
+  "domain": "manufacturing"
+ },
+ {
+  "n": 30,
+  "prompt": "Bend allowance for 1.5 mm sheet, 2 mm inside radius, 90 deg, K 0.33?",
+  "id": "manufacturing.bend_allowance",
+  "reference_inputs": {
+   "thickness": "1.5 mm",
+   "inside_radius": "2 mm",
+   "k_factor": "0.33",
+   "bend_angle": "90 deg"
+  },
+  "output": "bend_allowance",
+  "expected": {
+   "value": 3.919136835353267,
+   "unit": "mm",
+   "text": "3.9191 mm"
+  },
+  "expected_default": {
+   "value": 3.919136835353267,
+   "unit": "mm",
+   "text": "3.9191 mm"
+  },
+  "domain": "manufacturing"
+ },
+ {
+  "n": 31,
+  "prompt": "Fatigue: sigma_a 60 MPa, sigma_m 80 MPa, Se 200 MPa, Sut 600 MPa, Sy 450 MPa. Goodman safety factor?",
+  "id": "fatigue_fracture.fluctuating_stress_safety_factors",
+  "reference_inputs": {
+   "sigma_a": "60 MPa",
+   "sigma_m": "80 MPa",
+   "s_e": "200 MPa",
+   "sut": "600 MPa",
+   "sy": "450 MPa"
+  },
+  "output": "n_goodman",
+  "expected": {
+   "value": 2.3076923076923075,
+   "unit": "1",
+   "text": "2.308"
+  },
+  "expected_default": {
+   "value": 2.3076923076923075,
+   "unit": "1",
+   "text": "2.308"
+  },
+  "domain": "fatigue_fracture"
+ },
+ {
+  "n": 32,
+  "prompt": "A 90 dB sound power source, free field, heard at 5 m. SPL?",
+  "id": "acoustics.spl_from_sound_power",
+  "reference_inputs": {
+   "lw": "90 dB",
+   "distance": "5 m",
+   "placement": "free_field"
+  },
+  "output": "lp",
+  "expected": {
+   "value": 65.02850127305867,
+   "unit": "dBSPL",
+   "text": "65.029 dBSPL"
+  },
+  "expected_default": {
+   "value": 65.02850127305867,
+   "unit": "dBSPL",
+   "text": "65.029 dBSPL"
+  },
+  "domain": "acoustics"
+ },
+ {
+  "n": 33,
+  "prompt": "Hyperfocal distance for a 35 mm lens at f/8, CoC 0.03 mm?",
+  "id": "optics_cameras.hyperfocal_distance",
+  "reference_inputs": {
+   "focal_length": "35 mm",
+   "f_number": "8",
+   "circle_of_confusion": "0.03 mm"
+  },
+  "output": "hyperfocal_distance",
+  "expected": {
+   "value": 5.139166666666667,
+   "unit": "m",
+   "text": "5.1392 m"
+  },
+  "expected_default": {
+   "value": 5.139166666666667,
+   "unit": "m",
+   "text": "5.1392 m"
+  },
+  "domain": "optics_cameras"
+ },
+ {
+  "n": 34,
+  "prompt": "NPV at 8 % of -5000 USD now then 2000 USD a year for 3 years?",
+  "id": "eng_economics.npv_cash_flows",
+  "reference_inputs": {
+   "rate": "8 %",
+   "cash_flows": [
+    "-5000 USD",
+    "2000 USD",
+    "2000 USD",
+    "2000 USD"
+   ]
+  },
+  "output": "npv",
+  "expected": {
+   "value": 154.19397449575786,
+   "unit": "USD",
+   "text": "154.19 USD"
+  },
+  "expected_default": {
+   "value": 154.19397449575786,
+   "unit": "USD",
+   "text": "154.19 USD"
+  },
+  "domain": "eng_economics"
+ },
+ {
+  "n": 35,
+  "prompt": "How much does a 2 m 6061-T6 aluminium bar grow when heated by 50 K?",
+  "id": "materials.thermal_expansion",
+  "reference_inputs": {
+   "material": "al_6061_t6",
+   "length": "2 m",
+   "delta_t": "50 K"
+  },
+  "output": "delta_length",
+  "expected": {
+   "value": 2.36,
+   "unit": "mm",
+   "text": "2.36 mm"
+  },
+  "expected_default": {
+   "value": 0.00236,
+   "unit": "m",
+   "text": "0.00236 m"
+  },
+  "domain": "materials"
+ },
+ {
+  "n": 36,
+  "prompt": "Steel rail 25 m long, CTE 12e-6 1/K, 30 K hotter. Expansion?",
+  "id": "materials.thermal_expansion",
+  "reference_inputs": {
+   "cte": "12e-6 1/K",
+   "length": "25 m",
+   "delta_t": "30 K"
+  },
+  "output": "delta_length",
+  "expected": {
+   "value": 9.0,
+   "unit": "mm",
+   "text": "9 mm"
+  },
+  "expected_default": {
+   "value": 0.009000000000000001,
+   "unit": "m",
+   "text": "0.009 m"
+  },
+  "domain": "materials"
+ },
+ {
+  "n": 37,
+  "prompt": "Second moment of area of a 20 x 60 mm rectangle about its strong axis?",
+  "id": "mechanics_solids.section_rectangle",
+  "reference_inputs": {
+   "width": "20 mm",
+   "height": "60 mm"
+  },
+  "output": "i_x",
+  "expected": {
+   "value": 359999.9999999999,
+   "unit": "mm^4",
+   "text": "3.6e5 mm^4"
+  },
+  "expected_default": {
+   "value": 3.5999999999999994e-07,
+   "unit": "m^4",
+   "text": "3.6e-7 m^4"
+  },
+  "domain": "mechanics_solids"
+ },
+ {
+  "n": 38,
+  "prompt": "How long will a 3000 mAh battery last at 250 mA, 80 % usable?",
+  "id": "power_motors.battery_runtime",
+  "reference_inputs": {
+   "capacity": "3000 mAh",
+   "current": "250 mA",
+   "usable_fraction": "80 %"
+  },
+  "output": "runtime",
+  "expected": {
+   "value": 9.600000000000001,
+   "unit": "h",
+   "text": "9.6 h"
+  },
+  "expected_default": {
+   "value": 9.600000000000001,
+   "unit": "h",
+   "text": "9.6 h"
+  },
+  "domain": "power_motors"
+ },
+ {
+  "n": 39,
+  "prompt": "Spindle speed 3000 rpm with a 6 mm drill: cutting speed?",
+  "id": "manufacturing.cutting_speed_rpm",
+  "reference_inputs": {
+   "diameter": "6 mm",
+   "spindle_speed": "3000 rpm"
+  },
+  "output": "cutting_speed",
+  "expected": {
+   "value": 56.54866776461628,
+   "unit": "m/min",
+   "text": "56.549 m/min"
+  },
+  "expected_default": {
+   "value": 56.54866776461628,
+   "unit": "m/min",
+   "text": "56.549 m/min"
+  },
+  "domain": "manufacturing"
+ },
+ {
+  "n": 40,
+  "prompt": "Thin sphere, 0.8 MPa, inner radius 1 m, 5 mm wall. Membrane stress?",
+  "id": "mechanics_solids.thin_wall_pressure_vessel",
+  "reference_inputs": {
+   "shape": "sphere",
+   "pressure": "0.8 MPa",
+   "r_inner": "1 m",
+   "thickness": "5 mm"
+  },
+  "output": "hoop_stress",
+  "expected": {
+   "value": 80.0,
+   "unit": "MPa",
+   "text": "80 MPa"
+  },
+  "expected_default": {
+   "value": 80000000.0,
+   "unit": "Pa",
+   "text": "8e7 Pa"
+  },
+  "domain": "mechanics_solids"
+ }
+]

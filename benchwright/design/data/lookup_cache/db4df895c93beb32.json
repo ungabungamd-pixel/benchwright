@@ -1,0 +1,190 @@
+{
+ "query": "bidirectional level shifter",
+ "read": "2026-11-28",
+ "offers": [
+  {
+   "shop": "Adafruit",
+   "name": "TXB0104 Bi-Directional Level Shifter",
+   "url": "https://www.adafruit.com/product/1875",
+   "price": 3.5,
+   "currency": "USD",
+   "in_stock": true,
+   "specs": {
+    "volts": [
+     5.0,
+     3.3,
+     3.3,
+     5.0,
+     3.0,
+     5.0
+    ],
+    "mm": [
+     18.0,
+     13.0,
+     2.0
+    ],
+    "level_shifter": true,
+    "_text": " txb0104 bi-directional level shifter because the arduino (and basic stamp) are 5v devices, and most modern sensors, displays, flash cards and modes are 3.3v-only, many makers find that they need to perform level shifting/conversion to protect the 3.3v device from 5v.although one can use resistors to make a divider, for high speed transfers, the resistors can add a lot of slew and cause havoc that is tough to debug. for that reason, we like using 4050/74lvx245 series and similar logic to perform proper level shifting. only problem is that they are only good in one direction which can be a problem for some specialty bi-diectional interfaces and also makes wiring a little hairy.that&#39;s where this lovely chip, the txb0104 bi-directional level converter comes in! this chip perform bidirecti",
+    "_name": "txb0104 bi-directional level shifter"
+   }
+  },
+  {
+   "shop": "Adafruit",
+   "name": "74LVC245 - Breadboard Friendly 8-bit Logic Level Shifter",
+   "url": "https://www.adafruit.com/product/735",
+   "price": 1.5,
+   "currency": "USD",
+   "in_stock": true,
+   "specs": {
+    "volts": [
+     3.3,
+     5.0,
+     3.3,
+     5.0,
+     3.3,
+     5.0,
+     1.8,
+     5.0,
+     3.3,
+     5.0,
+     3.0,
+     5.0
+    ],
+    "pins": [
+     20.0
+    ],
+    "level_shifter": true,
+    "_text": " 74lvc245 - breadboard friendly 8-bit logic level shifter most of our customers love using the arduino for prototyping, design, and invention but find themselves stuck when trying to connect the arduino to the latest sensors, displays, controllers, interfaces, etc. as they are almost all 3.3v logic these days. we try to solve this problem by having all our breakout boards be 5v compatible or when that&#39;s not possible, including a level shifter chip but there are still thousands of tempting devices out there.this chip solves the problem of how to interface 3.3v logic devices to a 5.0v logic chip such as the arduino. most 3.3v devices do not like being run with 5v signals and can be damaged or flaky. the 74lvc245 is designed so that even when it runs at 1.8v, it still happily accepts 5v s",
+    "_name": "74lvc245 - breadboard friendly 8-bit logic level shifter"
+   }
+  },
+  {
+   "shop": "Adafruit",
+   "name": "8-channel Bi-directional Logic Level Converter",
+   "url": "https://www.adafruit.com/product/395",
+   "price": 7.95,
+   "currency": "USD",
+   "in_stock": true,
+   "specs": {
+    "volts": [
+     5.0,
+     3.3,
+     3.3,
+     5.0,
+     3.3,
+     3.0,
+     5.0
+    ],
+    "level_shifter": true,
+    "_text": " 8-channel bi-directional logic level converter because the arduino (and basic stamp) are 5v devices, and most modern sensors, displays, flashcards, and modes are 3.3v-only, many makers find that they need to perform level shifting/conversion to protect the 3.3v device from 5v.although one can use resistors to make a divider, for high-speed transfers, the resistors can add a lot of slew and cause havoc that is tough to debug. for that reason, we like using 4050/74lvc245 series and similar logic to perform proper level shifting. only problem is that they are only good in one direction which can be a problem for some specialty bi-directional interfaces and also makes wiring a little hairy.that&#39;s where this lovely chip, the txb0108 bi-directional level converter comes in! this chip perfor",
+    "_name": "8-channel bi-directional logic level converter"
+   }
+  },
+  {
+   "shop": "Adafruit",
+   "name": "4-channel I2C-safe Bi-directional Logic Level Converter",
+   "url": "https://www.adafruit.com/product/757",
+   "price": 3.95,
+   "currency": "USD",
+   "in_stock": true,
+   "specs": {
+    "volts": [
+     5.0,
+     3.3,
+     3.3,
+     5.0,
+     1.8,
+     10.0
+    ],
+    "pins": [
+     6.0
+    ],
+    "level_shifter": true,
+    "_text": " 4-channel i2c-safe bi-directional logic level converter because the arduino (and basic stamp) are 5v devices, and most modern sensors, displays, flashcards, and modes are 3.3v-only, many makers find that they need to perform level shifting/conversion to protect the 3.3v device from 5v. here we&#39;ve got a 4-channel i2c-safe bi-directional logic level converter that has open-drain-with-10k-pullups outputs, great for logic level conversion of interfaces.we do have some other handy level shifters in the shop, from the dip 74lvc245 to the fancy bi-directional txb0108. however, neither of these are happy to work with i2c, which uses a funky pull-up system to transfer data back and forth. this level shifter board combines the ease-of-use of the bi-directional txb0108 with an i2c-compatible fet",
+    "_name": "4-channel i2c-safe bi-directional logic level converter"
+   }
+  },
+  {
+   "shop": "Pololu",
+   "name": "ACS37800KMACTR-030B3-I2C Power Monitor Carrier with Secondary I\u00b2C Isolation (Soldered Terminal Block, 240VRMS Jumper)",
+   "url": "https://www.pololu.com/product/5412",
+   "price": 49.95,
+   "currency": "USD",
+   "in_stock": false,
+   "specs": {
+    "volts": [
+     980.0,
+     300.0
+    ],
+    "amps": [
+     30.0,
+     30.0
+    ],
+    "_text": " acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isolation (soldered terminal block, 240vrms jumper) this board is an integrated solution for monitoring voltage, current, power, and other parameters in ac and dc systems featuring allegro\u2019s acs37800kmactr-030b3-i2c isolated power monitoring ic. it provides bidirectional current measurements from \u221230 a to +30 a and can be configured to measure voltages up to 480 vrms nominal (up to \u00b1980 v peak). our carrier board adds secondary isolation to the sensor\u2019s i\u00b2c interface for additional safety and measurement accuracy.  this version has a soldered amphenol yk4410403000g terminal block rated up to 300 v and is configured to measure 240 vrms by default. 5412   acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isola",
+    "_name": "acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isolation (soldered terminal block, 240vrms jumper)"
+   }
+  },
+  {
+   "shop": "Pololu",
+   "name": "ACS37800KMACTR-030B3-I2C Power Monitor Carrier with Secondary I\u00b2C Isolation (Soldered Terminal Block)",
+   "url": "https://www.pololu.com/product/5411",
+   "price": 44.95,
+   "currency": "USD",
+   "in_stock": true,
+   "specs": {
+    "volts": [
+     980.0,
+     300.0
+    ],
+    "amps": [
+     30.0,
+     30.0
+    ],
+    "_text": " acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isolation (soldered terminal block) this board is an integrated solution for monitoring voltage, current, power, and other parameters in ac and dc systems featuring allegro\u2019s acs37800kmactr-030b3-i2c isolated power monitoring ic. it provides bidirectional current measurements from \u221230 a to +30 a and can be configured to measure voltages up to 480 vrms nominal (up to \u00b1980 v peak). our carrier board adds secondary isolation to the sensor\u2019s i\u00b2c interface for additional safety and measurement accuracy.  this version has a soldered amphenol yk4410403000g terminal block rated up to 300 v. 5411   acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isolation (soldered terminal block)",
+    "_name": "acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isolation (soldered terminal block)"
+   }
+  },
+  {
+   "shop": "Pololu",
+   "name": "ACS37800KMACTR-030B3-I2C Power Monitor Carrier with Secondary I\u00b2C Isolation",
+   "url": "https://www.pololu.com/product/5410",
+   "price": 34.95,
+   "currency": "USD",
+   "in_stock": true,
+   "specs": {
+    "volts": [
+     980.0
+    ],
+    "amps": [
+     30.0,
+     30.0
+    ],
+    "_text": " acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isolation this board is an integrated solution for monitoring voltage, current, power, and other parameters in ac and dc systems featuring allegro\u2019s acs37800kmactr-030b3-i2c isolated power monitoring ic. it provides bidirectional current measurements from \u221230 a to +30 a and can be configured to measure voltages up to 480 vrms nominal (up to \u00b1980 v peak). our carrier board adds secondary isolation to the sensor\u2019s i\u00b2c interface for additional safety and measurement accuracy. 5410   acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isolation",
+    "_name": "acs37800kmactr-030b3-i2c power monitor carrier with secondary i\u00b2c isolation"
+   }
+  },
+  {
+   "shop": "Pololu",
+   "name": "VL53L4CD Time-of-Flight Distance Sensor Carrier with Voltage Regulator, 120cm Max",
+   "url": "https://www.pololu.com/product/3692",
+   "price": 13.95,
+   "currency": "USD",
+   "in_stock": true,
+   "specs": {
+    "volts": [
+     2.8,
+     2.6,
+     5.5
+    ],
+    "mm": [
+     1.0,
+     1200.0
+    ],
+    "barrel_55": true,
+    "level_shifter": true,
+    "_text": " vl53l4cd time-of-flight distance sensor carrier with voltage regulator, 120cm max this sensor is a carrier/breakout board for st\u2019s vl53l4cd laser-ranging sensor, which offers fast (up to 100 hz) and accurate ranging from 1 mm to 1200 mm.  it uses the time of flight (tof) of invisible, eye-safe laser pulses to measure absolute distances independent of ambient lighting conditions and target characteristics like color, shape, and texture (though these things will affect the maximum range).  distance measurements can be read through a digital i\u00b2c interface. the board includes a 2.8 v linear regulator and level-shifters that allow it to work over an input voltage range of 2.6 v to 5.5 v, and the 0.1\u2033 pin spacing makes it easy to use with standard solderless breadboards and 0.1\u2033 perfboards. 369",
+    "_name": "vl53l4cd time-of-flight distance sensor carrier with voltage regulator, 120cm max"
+   }
+  }
+ ]
+}

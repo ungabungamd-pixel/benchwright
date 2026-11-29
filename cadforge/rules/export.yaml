@@ -1,0 +1,46 @@
+# cadforge rule rows, family 'export' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: EXP-STEP-01
+  alias: A15
+  statement: The exported STEP is the verified assembly
+  level: exp
+  process: [all]
+  sev:
+    ERROR: leaf_count_diff != 0 or max_volume_rel_err > volume_rel_tol or max_placement_err > placement_tol or verdict_changed
+  params:
+    volume_rel_tol: 0.001
+    placement_tol: 0.0001
+  inputs:
+    leaf_count_diff: leaf count difference after re-import
+    max_volume_rel_err: largest relative volume error
+    max_placement_err: largest placement error
+    verdict_changed: A1-A3 re-run on the re-imported solids differ
+  check: cadforge.checks.export.step_roundtrip
+  src: [harness]
+  conf: V (round trip tested locally on FreeCAD 1.0.1)
+  waivable: true
+  fix_hint: match leaves by placement and volume, never by label
+  tests: [golden/test_rule_thresholds.py]
+- id: EXP-FCSTD-01
+  alias: A16
+  statement: The native FreeCAD assembly solves without moving anything
+  level: exp
+  process: [all]
+  sev:
+    ERROR: solve_rc != 0 or max_move > move_tol or not perturbation_ok
+  params:
+    move_tol: 1.0e-06
+    verified_freecad: ['1.0']
+  inputs:
+    solve_rc: asm.solve() return code
+    max_move: largest part movement after solve (mm)
+    perturbation_ok: the perturbation self-test passed
+  check: cadforge.checks.export.fcstd_solve
+  src: [freecad_testcore]
+  conf: V (tested locally on 1.0.1) / U on 1.1.4
+  waivable: true
+  fix_hint: use the joint Reference format of this FreeCAD version; classify with method_conf=U off verified_freecad
+  tests: [golden/test_rule_thresholds.py]

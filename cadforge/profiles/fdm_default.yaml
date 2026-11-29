@@ -1,0 +1,56 @@
+# CAD_RULES §2 default FDM profile (0.4 mm nozzle), rules-2026.11.26-draft1. Replaced per printer + filament after
+# the coupon print: profiles/printers/<printer>-<filament>.yaml (a calibrated profile overrides every FDM guide
+# default for gaps, overhang, bridge span and hole compensation). Units: mm and degrees.
+# Values are pinned by cadforge/tests/golden/test_profile_default.py and cross-checked against the §2 YAML block.
+id: fdm_default
+version: 1
+calibrated: false
+nozzle: 0.4
+line_width: 0.45
+overhang_max_deg: 45          # from vertical
+bridge_warn: 5
+bridge_max: 10
+accuracy: 0.2                 # stack-up input (ASM-STACK-01)
+gap_per_side:                 # FIT-FDM-01, per-side (radial) reading
+  press: 0.05
+  tight: 0.10
+  slip: 0.20
+  running: 0.30
+  print_in_place: 0.50
+hole_comp_radius: 0.0         # from the coupon or slicer XY hole compensation; never baked into CAD by default
+build_volume: [256, 256, 256] # PLACEHOLDER until the owner names the printer
+clearance_static: 0.30        # ASM-CLR-01 default for unmated FDM pairs
+clearance_pcb: 1.00           # ASM-PCB-01
+# Confidence per value (CAD_RULES §0). U values may only drive WARN/INFO findings.
+conf:
+  nozzle: D                   # the profile's declared assumption ("0.4 mm nozzle")
+  line_width: V
+  overhang_max_deg: V
+  bridge_warn: V
+  bridge_max: V
+  accuracy: V
+  gap_per_side.press: U       # derived; no source gives an FDM press value per side -> calibrate
+  gap_per_side.tight: V
+  gap_per_side.slip: V
+  gap_per_side.running: V
+  gap_per_side.print_in_place: V
+  hole_comp_radius: D         # CAD_RULES gives no letter; 0.0 is the harness default (no compensation in CAD)
+  build_volume: U             # PLACEHOLDER (U) - owner sets the real printer
+  clearance_static: D         # from accuracy 0.2 + margin
+  clearance_pcb: D
+src:
+  nozzle: [harness]
+  line_width: [prusa_kb]
+  overhang_max_deg: [hubs_fdm, uzh_fdm, prusa_kb, hydra_fff]
+  bridge_warn: [hubs_fdm]
+  bridge_max: [hydra_fff]
+  accuracy: [prusa_kb]
+  gap_per_side.press: [harness]
+  gap_per_side.tight: [hydra_fff]
+  gap_per_side.slip: [hydra_fff]
+  gap_per_side.running: [prusa_kb]
+  gap_per_side.print_in_place: [uzh_fdm]
+  hole_comp_radius: [bambu_comp, orca_tol]
+  build_volume: [harness]
+  clearance_static: [harness, prusa_kb]
+  clearance_pcb: [harness]

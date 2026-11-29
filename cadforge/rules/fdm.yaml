@@ -1,0 +1,321 @@
+# cadforge rule rows, family 'fdm' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: FDM-WALL-01
+  statement: Walls are thick enough to print and carry load
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: t < hard_min - eps
+    WARN: t < warn_min - eps
+    INFO: on_load_path and t < load_path_min - eps
+  params:
+    hard_min: 0.8
+    warn_min: 1.2
+    load_path_min: 1.5
+    samples: 4000
+    min_cluster_points: 5
+    methods: [ray, max_sphere]
+  inputs:
+    t: thickness of a cluster of >= min_cluster_points samples below a limit (mm)
+    on_load_path: the region is on a declared load path
+  check: cadforge.checks.fdm.wall
+  src: [hubs_fdm, uzh_fdm, xometry_fdm, prusa_kb]
+  conf: 'V. Alternative from the dfm research: ERROR < 0.45 (1 perimeter) / WARN < 0.9. The harness uses Hubs'' 0.8 as the
+    hard minimum.'
+  waivable: true
+  fix_hint: thicken the wall to >= 1.2 mm (hard minimum 0.8)
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-OVH-01
+  statement: No unsupported overhang steeper than the profile limit
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: overhang_area_mm2 > min_area_mm2
+  params:
+    max_deg_from_vertical: ${profile.overhang_max_deg}
+    min_area_mm2: 1.0
+    bed_tol: 0.05
+    ceiling_nz: -0.985
+  inputs:
+    overhang_area_mm2: 'area of one connected region of overhang facets (cadforge.rules.overhang_facets: n_z < -sin(max_deg_from_vertical),
+      above the bed; a ceiling (n_z < ceiling_nz) counts only when its region is held on fewer than 2 opposite sides,
+      as FDM-BRG-01 says - cadforge.rules.overhang_regions does both on a mesh)'
+  check: cadforge.checks.fdm.overhang
+  src: [hubs_fdm, uzh_fdm, prusa_kb, hydra_fff]
+  conf: V limit / D method. Golden test at 30/45/60° from vertical. The scratch prototype dfm_check.py L15 uses −cos θ,
+    which equals −sin θ only at 45°.
+  waivable: true
+  fix_hint: chamfer 45 deg or teardrop; or let AF-3 reorient
+  tests: [golden/test_overhang_angles.py, golden/test_rule_thresholds.py]
+- id: FDM-BRG-01
+  statement: Bridges (horizontal ceilings) are short enough
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: opposite_supports >= min_opposite_supports and span_mm > max_span + eps
+    WARN: opposite_supports >= min_opposite_supports and span_mm > warn_span + eps
+  params:
+    warn_span: ${profile.bridge_warn}
+    max_span: ${profile.bridge_max}
+    ceiling_nz: -0.985
+    min_opposite_supports: 2
+  inputs:
+    span_mm: 2 x shapely.maximum_inscribed_circle radius of the ceiling region's XY polygon
+    opposite_supports: 'opposite sides the ceiling is held on, 0 | 1 | 2 (cadforge.rules.ceiling_regions); < min_opposite_supports
+      -> judged by FDM-OVH-01 (cadforge.rules.cantilever_ceiling_facets)'
+  check: cadforge.checks.fdm.bridge
+  src: [hubs_fdm, hydra_fff]
+  conf: V limits / D method. The inscribed-circle proxy can mistake a cantilever for a bridge.
+  waivable: true
+  fix_hint: shorten the bridge (<= 5 mm ideal, 10 max) with a rib or support pillar, or reorient
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-HOLE-01
+  statement: Vertical holes are not too small
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: d < min_d - eps
+  params:
+    min_d: 2.0
+  inputs:
+    d: diameter of a concave cylinder with axis parallel to Z (mm)
+  check: cadforge.checks.fdm.hole_min
+  src: [hydra_fff, uzh_fdm]
+  conf: V
+  waivable: true
+  fix_hint: make the hole >= 2.0 mm or drill it after printing
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-HOLE-02
+  statement: Horizontal holes have a self-supporting roof
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: not teardrop and d > max_d + eps
+    WARN: not teardrop and d > warn_d + eps
+  params:
+    perp_dot_max: 0.01
+    warn_d: 5.0
+    max_d: 8.0
+    teardrop_deg: 45
+  inputs:
+    d: diameter of a concave cylinder with abs(axis . Z) < perp_dot_max (mm)
+    teardrop: features.py teardrop flag or 45 deg roof facets present
+  check: cadforge.checks.fdm.hole_horizontal
+  src: [hubs_fdm, printpal, snapmaker]
+  conf: D. The reliability draft used ERROR > 10. Auto-fix AF-3 stamps the teardrop.
+  waivable: true
+  fix_hint: add a 45 deg teardrop roof (AF-3 stamps it on stamped holes)
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-HOLE-03
+  statement: Printed holes come out undersize
+  level: part
+  process: [fdm]
+  sev:
+    INFO: fit_critical
+  params:
+    hole_comp_radius: ${profile.hole_comp_radius}
+  inputs:
+    fit_critical: the printed hole carries a fit or fastener port
+  check: cadforge.checks.fdm.hole_undersize
+  src: [hubs_fdm, hydra_fff, orca_tol, bambu_comp]
+  conf: V (method)
+  waivable: true
+  fix_hint: 'printed holes come out undersize: apply the profile hole_comp_radius in the slicer, or drill'
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-PIN-01
+  statement: Vertical pins are thick enough
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: d < hard_min_d - eps
+    WARN: d < warn_min_d - eps
+    INFO: on_load_path and d < load_path_min_d - eps
+  params:
+    hard_min_d: 1.8
+    warn_min_d: 3.0
+    load_path_min_d: 5.0
+  inputs:
+    d: diameter of a convex cylinder with axis parallel to Z (mm)
+    on_load_path: the pin is on a declared load path
+  check: cadforge.checks.fdm.pin
+  src: [uzh_fdm, hydra_fff, hubs_fdm]
+  conf: V
+  waivable: true
+  fix_hint: thicken the pin (>= 3 mm; >= 5 mm on a load path) or use a metal dowel
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-FEAT-01
+  statement: Small features print
+  level: part
+  process: [fdm]
+  sev:
+    WARN: feature_size < min_feature - eps
+  params:
+    min_feature: 2.0
+    opening_radius: [0.9, 1.0]
+    voxel_pitch: 0.25
+  inputs:
+    feature_size: size of a feature removed by the voxel opening (mm)
+  check: cadforge.checks.fdm.small_feature
+  src: [uzh_fdm, hydra_fff]
+  conf: V
+  waivable: true
+  fix_hint: grow features to >= 2.0 mm or remove them
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-TEXT-01
+  statement: Text is legible
+  level: part
+  process: [fdm]
+  sev:
+    WARN: (text_kind == 'embossed' and stroke < emboss_min_stroke - eps) or (text_kind == 'engraved' and stroke < engrave_min_stroke
+      - eps) or (on_vertical_face and height < vertical_min_height - eps)
+  params:
+    emboss_min_stroke: 0.9
+    emboss_stroke_uzh_xometry: 1.0
+    engrave_min_stroke: 0.5
+    vertical_min_height: 2.0
+  inputs:
+    text_kind: '''embossed'' | ''engraved'''
+    stroke: stroke width (mm, voxel opening)
+    on_vertical_face: the text is on a vertical face
+    height: text height (mm)
+  enums:
+    text_kind: [embossed, engraved]
+  check: cadforge.checks.fdm.text
+  src: [hydra_fff, uzh_fdm, xometry_fdm]
+  conf: V
+  waivable: true
+  fix_hint: embossed strokes >= 0.9 (1.0 per UZH/Xometry), engraved >= 0.5, vertical text >= 2 mm tall
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-BASE-01
+  statement: Bed-contact mating edges are chamfered (elephant foot)
+  level: part
+  process: [fdm]
+  sev:
+    WARN: unchamfered_mating_bed_edges > 0 or bed_or_down_fillets > 0
+    INFO: large_part and base_corner_r < base_corner_r_min - eps
+  params:
+    chamfer_min: 0.3
+    chamfer_max: 0.5
+    chamfer_deg: 45
+    base_corner_r_min: 4.0
+  inputs:
+    unchamfered_mating_bed_edges: mating-face edges in z = z_min without a >= chamfer_min x 45 deg chamfer
+    bed_or_down_fillets: fillets on bed edges or down-facing edges
+    large_part: the part counts as large (no size is defined in CAD_RULES; set by the check)
+    base_corner_r: smallest base corner radius (mm)
+  check: cadforge.checks.fdm.base_edges
+  src: [hubs_fdm, prusa_kb, hydra_fff, printpal]
+  conf: V
+  waivable: true
+  fix_hint: 0.3-0.5 x 45 deg chamfer on bed edges of mating faces (AF-3); chamfer, not fillet, down-facing edges
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-THR-01
+  statement: Small threads are not printed
+  level: part
+  process: [fdm]
+  sev:
+    WARN: thread_d < min_thread_d - eps
+  params:
+    min_thread_d: 5.0
+    tap_factor: 0.9
+    self_tap_factor: 0.96
+  inputs:
+    thread_d: nominal diameter of a modelled thread (mm)
+  check: cadforge.checks.fdm.thread
+  src: [hydra_fff]
+  conf: V
+  waivable: true
+  fix_hint: 'do not print threads below M5: tap at 0.90 D, self-tap at 0.96 D, or use a heat-set insert'
+  tests: [golden/test_rule_thresholds.py]
+# FDM-INS-01: CAD_RULES §4 measures the ligament from the hole wall (ERROR, V table); §12.3 / §13 judge the boss
+# wall against the real insert OD. Both are encoded: the OD condition is WARN-only because the only OD CAD_RULES
+# gives (M3x5.7 ≈ 4.6) is U. Owner decision: promote it to ERROR once a verified OD exists.
+- id: FDM-INS-01
+  statement: Heat-set insert holes follow the maker's table
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: abs(hole_d - table_hole) > hole_tol + eps or ligament < table_min_wall - eps
+    WARN: depth < table_L + depth_margin - eps or (insert_od is not None and ligament - (insert_od - hole_d) / 2 < table_min_wall
+      - eps)
+  params:
+    hole_tol: 0.05
+    depth_margin: 1.0
+  param_conf:
+    depth_margin: U
+  inputs:
+    hole_d: measured insert hole diameter (mm)
+    table_hole: heat_set_insert table hole (lookup conf!)
+    ligament: distance from the hole wall to the nearest outer face (mm)
+    table_min_wall: heat_set_insert table min_wall
+    depth: measured hole depth (mm)
+    table_L: insert length L from the table
+    insert_od: 'real insert OD (heat_set_insert ''M3:od'', conf U - pass it in value_conf) or None when CAD_RULES has none;
+      CAD_RULES §12.3 / §13 judge the boss wall against it: ligament - (insert_od - hole_d) / 2 < table min_wall. WARN only,
+      because the OD is U (§12.3 ''M3x5.7 ≈ 4.6'')'
+  check: cadforge.checks.fdm.insert
+  src: [cnck]
+  conf: V table / U depth margin
+  waivable: true
+  fix_hint: 'use the stamped hole_insert port (AF-1): table hole, depth L + 1.0, boss: auto'
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-BED-01
+  statement: The part fits the printer in its print orientation
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: bbox_x > build_volume[0] + eps or bbox_y > build_volume[1] + eps or bbox_z > build_volume[2] + eps
+  params:
+    build_volume: ${profile.build_volume}
+  inputs:
+    bbox_x: bbox size in X in print orientation (mm)
+    bbox_y: bbox size in Y (mm)
+    bbox_z: bbox size in Z (mm)
+  check: cadforge.checks.fdm.bed
+  src: [harness]
+  conf: D. build_volume is a U placeholder until set.
+  waivable: true
+  fix_hint: the planner must split the part (R-DEC-2) or reorient it
+  tests: [golden/test_rule_thresholds.py]
+- id: FDM-SNAP-01
+  statement: Snap-fit strain stays within the permissible strain
+  level: part
+  process: [fdm, im]
+  sev:
+    ERROR: (h * y / (deflection_coeff_tapered * l ** 2) if tapered else strain_coeff * h * y / l ** 2) > eps_perm[material]
+      * (repeated_factor if repeated else 1.0)
+    INFO: 'True'
+  params:
+    strain_coeff: 1.5
+    deflection_coeff_tapered: 1.09
+    repeated_factor: 0.6
+    eps_perm:
+      PC: 0.04
+      PC/ABS: 0.025
+      PC-GF10: 0.022
+      PC-GF20: 0.02
+      PLA: 0.015
+      PETG: 0.015
+  param_conf:
+    deflection_coeff_tapered: S
+    eps_perm.PLA: U
+    eps_perm.PETG: U
+  inputs:
+    h: hook thickness at the root (mm)
+    y: deflection (mm)
+    l: hook length (mm)
+    tapered: 'h tapers to h/2 at the tip: Bayer design type 2, y = 1.09 eps l^2 / h, so eps = h y / (1.09 l^2) (1.09 is a deflection
+      coefficient, as 0.67 is for the constant section: y = 0.67 eps l^2 / h = l^2 eps / (1.5 h))'
+    material: a key of eps_perm
+    repeated: the joint is separated repeatedly
+  check: cadforge.checks.fdm.snap
+  src: [bayer]
+  conf: 'V: ε_perm PC 0.04, PC/ABS 0.025, PC-GF10 0.022, PC-GF20 0.020; the 0.6 factor; the W formula. S: coefficient 1.09
+    when h tapers to h/2 (from an image table). U: PLA/PETG.'
+  waivable: true
+  fix_hint: lengthen the hook or reduce deflection/thickness; mating force W = P(mu + tan a)/(1 - mu tan a) is reported
+    as INFO
+  tests: [golden/test_rule_thresholds.py]

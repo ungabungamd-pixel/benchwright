@@ -1,0 +1,395 @@
+{
+  "_meta": {
+    "compiled": "2026-11-28",
+    "note": "Formulas and citations only; short paraphrases, no copied page text. Every arithmetic check below was recomputed independently. 'status' summarizes whether the entry passes the two gates (units check AND second independent source or reproduced worked example)."
+  },
+  "items": [
+    {
+      "topic": "Neo-Hookean incompressible rubber, uniaxial tension (nominal stress, Cauchy stress, strain energy)",
+      "status": "PASS: units consistent; three independent sources give the same relation in different algebraic forms; a printed fit (Destrade et al. Table 1) reproduced exactly.",
+      "formula_as_given": [
+        {
+          "source_url": "https://en.wikipedia.org/wiki/Neo-Hookean_solid",
+          "source_title": "Wikipedia: Neo-Hookean solid",
+          "locator": "Section 'Uniaxial extension' > 'Incompressible neo-Hookean material'",
+          "form": "W = C1 (I1 - 3); sigma_true = 2 C1 (lambda^2 - 1/lambda); sigma_eng = 2 C1 (lambda - 1/lambda^2); small-strain limit sigma ~ 6 C1 eps = 3 mu eps, with C1 = mu/2"
+        },
+        {
+          "source_url": "https://maths.universityofgalway.ie/~destrade/Publis/destrade_110.pdf",
+          "source_title": "Destrade M, Saccomandi G, Sgura I (2017) Methodical fitting for mathematical models of rubber-like materials, Proc. R. Soc. A 473: 20160811, doi:10.1098/rspa.2016.0811 (author-hosted copy, University of Galway)",
+          "locator": "Eq. (2.3) W_nH = (mu0/2)(I1 - 3), mu0 = infinitesimal shear modulus; Eq. (2.7) I1 = lambda^2 + 2/lambda; Eq. (2.8) engineering stress = 2(lambda - lambda^-2)(W_1 + lambda^-1 W_2)",
+          "form": "Substituting W_1 = mu0/2, W_2 = 0: P = mu0 (lambda - lambda^-2); W(lambda) = (mu0/2)(lambda^2 + 2/lambda - 3)"
+        },
+        {
+          "source_url": "https://reference.wolfram.com/language/PDEModels/tutorial/StructuralMechanics/ModelCollection/HyperelasticModelComparison.html",
+          "source_title": "Wolfram Language documentation: Hyperelastic Model Comparison",
+          "locator": "Sections 'Neo-Hookean' and 'Model Fitting' (code cells)",
+          "form": "W_NH = C1 (I1 - 3); incompressible uniaxial sigma = 2(lambda^2 - 1/lambda)(dW/dI1 + (1/lambda) dW/dI2), I1 = lambda^2 + 2/lambda -> sigma = 2 C1 (lambda^2 - 1/lambda) (Cauchy form)"
+        }
+      ],
+      "variables": [
+        "lambda: stretch ratio L/L0 in the load direction (dimensionless); lateral stretches = lambda^-1/2 (incompressible)",
+        "G = mu = mu0 = 2 C1: small-strain shear modulus (Pa)",
+        "P (= sigma_eng): nominal/engineering stress = force / undeformed area (Pa)",
+        "sigma (= sigma_true): Cauchy stress = force / deformed area = lambda * P (Pa)",
+        "W: strain energy per unit undeformed volume (J/m^3 = Pa)",
+        "I1 = lambda^2 + 2/lambda: first invariant of left Cauchy-Green tensor",
+        "Force on a band: F = P * A0 = G * w0 * t0 * (lambda - lambda^-2); stored energy = W * w0 * t0 * L0"
+      ],
+      "valid_range": "Honest summary of what sources say: Wikipedia says neo-Hookean is typically accurate only for strains below about 20% and misses the large-strain stiffening. Destrade et al. (2017) say neo-Hookean cannot reproduce Treloar's simple-extension data in any meaningful way, even in the small-to-moderate range. Their best 1-parameter fit to the low-stretch points has a max relative error of 18.5% for lambda <= 1.9. Wolfram restricts its demo fit to lambda <= 1.5. Recomputing against Treloar's 24 tabulated points with the fitted mu0: the model underpredicts below lambda~1.35 (by -16% at lambda=1.02), overpredicts by about 18-23% for lambda 1.9 to 4, crosses near lambda~5.4, and underpredicts sharply above that (-56% at lambda=7.6, the limiting-chain upturn). So the claim that it is 'fair to lambda 1.5-2 and underpredicts at high stretch' is only partly right. It is within about +/-6% for lambda ~1.2-1.6 when fitted there. Between 2 and 4 it OVER-predicts (this is the Mooney-Rivlin C2 effect), and it underpredicts only beyond about lambda 5.5.",
+      "worked_examples": [
+        {
+          "source_url": "https://maths.universityofgalway.ie/~destrade/Publis/destrade_110.pdf",
+          "inputs": "Treloar (1944) uniaxial data as tabulated in Destrade et al. Eq. (3.1): lambda = [1.02, 1.12, 1.24, 1.39, 1.58, 1.90, ...], engineering stress = [0.26, 1.37, 2.3, 3.23, 4.16, 5.10, ...]. Fit = least squares on relative residuals, Eq. (2.13).",
+          "printed_value": "Table 1: neo-Hookean mu0 = 3.7235, max relative error err = 18.50% (Treloar data, small-to-moderate range)",
+          "formula_gives": "mu0 = 3.7235, max err = 18.49%, using the first 6 points (lambda <= 1.90). Using 7 points gives mu0 = 3.5870 and err 18.83%, so the printed numbers correspond to 6 data points, although the caption says N0 = 7.",
+          "arithmetic": "The relative-residual LS fit gives mu0 = sum(q_i)/sum(q_i^2), with q_i = (lambda_i - lambda_i^-2)/sigma_i. Over the 6 points this is 3.7235. Point checks with mu0 = 3.7235: at lambda=1.39, 1.39 - 1/1.9321 = 0.87243, x3.7235 = 3.248 vs 3.23 (+0.6%). At lambda=1.90, 1.90 - 1/3.61 = 1.62299, x3.7235 = 6.043 vs 5.10 (+18.5%, the max). At lambda=1.02, 0.05883 x 3.7235 = 0.219 vs 0.26 (-15.7%). At lambda=7.6, 7.5827 x 3.7235 = 28.23 vs 64.4 (-56%)."
+        }
+      ],
+      "values": [
+        {
+          "what": "Neo-Hookean shear modulus fitted to Treloar's natural-rubber uniaxial data (lambda <= 1.9)",
+          "value": "3.7235 (units: see caveats) = 0.365 MPa if the data are in kgf/cm^2",
+          "unit": "kgf/cm^2 (labelled N/mm^2 in the paper)",
+          "source_url": "https://maths.universityofgalway.ie/~destrade/Publis/destrade_110.pdf",
+          "locator": "Table 1"
+        }
+      ],
+      "references": [
+        "Treloar, L.R.G. (1944) Stress-strain data for vulcanised rubber under various types of deformation, Trans. Faraday Soc. 40, 59-70 (source of the benchmark data)",
+        "Treloar, L.R.G., The Physics of Rubber Elasticity, 3rd ed., Oxford/Clarendon Press (1975; reissued 2005)",
+        "Rivlin, R.S. (1948) Large elastic deformations of isotropic materials, Phil. Trans. R. Soc. A",
+        "Abaqus Benchmarks Manual 3.1.4 'Fitting of rubber test data' (uses Treloar data; says stresses in kgf/cm^2, 1 kgf/cm^2 = 0.0981 MPa): https://ceae-server.colorado.edu/v2016/books/bmk/ch03s01ach170.html"
+      ],
+      "caveats": "UNITS: Destrade et al. label Treloar's stresses N/mm^2. The Abaqus benchmark documentation, using the same Treloar data, states kgf/cm^2. A gum NR shear modulus of 3.7 MPa would be implausibly high: typical is 0.3-0.6 MPa, and 3.7235 kgf/cm^2 = 0.365 MPa fits that. Treat the stress unit as kgf/cm^2 unless a primary-source check says otherwise. Hysteresis and Mullins softening (see slingshot item) are not captured. For design, prefer a Mooney-Rivlin or Gent fit if stretch exceeds about 1.6. Neo-Hookean predicts F(200%)/F(100%) = (3 - 1/9)/(2 - 1/4) = 1.651, while TheraBand's published values give 1.40-1.50. This is consistent with neo-Hookean over-predicting in the moderate range."
+    },
+    {
+      "topic": "Natural rubber / latex small-strain modulus and TheraBand published force-at-elongation data",
+      "status": "PARTIAL: modulus range from 3 independent sources (consistent order of magnitude, wide spread). TheraBand 100% values confirmed on two Performance Health pages plus a distributor table. The official per-colour chart is an image I could not read, and no thickness is published, so G cannot be back-calculated from it without a measured thickness.",
+      "formula_as_given": [
+        {
+          "source_url": "https://www.performancehealth.com/theraband-professional-latex-resistance-bands",
+          "source_title": "Performance Health: TheraBand Professional Latex Resistance Bands (product page)",
+          "locator": "Product description text",
+          "form": "Force depends on percent elongation, not resting length. Example: green band 2 ft stretched to 4 ft (100% elongation) = 4.6 lb. Range Tan 2.4 lb to Gold 14.2 lb. Steps are about +25% (Tan..Black) and about +40% (Silver, Gold). Band width stated as 6 in."
+        }
+      ],
+      "variables": [
+        "elongation % = (L - L0)/L0 x 100; lambda = 1 + elongation/100",
+        "F: band pull force (lbf; 1 lbf = 4.448 N; 1 kgf = 9.807 N)",
+        "E ~ 3G for incompressible rubber at small strain"
+      ],
+      "valid_range": "TheraBand values are for 100% (lambda=2) and 200% (lambda=3) elongation. Performance Health says not to stretch beyond 300% elongation (4x resting length) (CLX support page).",
+      "worked_examples": [
+        {
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4868225/",
+          "inputs": "Uchida MC et al. (2016) Thera-Band elastic band tension: reference values for physical activity, J Phys Ther Sci 28(4):1266-1271. 0.3 m test length, tensiometer, 10 samples per point. Measured tension at 100% elongation, Table 1 (kgf).",
+          "printed_value": "Measured at 100%: Yellow 1.17, Red 1.60, Green 1.82, Blue 2.51, Black 3.28, Silver 3.89, Gold 5.66 kgf. Measured at 200%: Green 2.91, Black 5.23, Silver 5.91, Gold 7.55 kgf.",
+          "formula_gives": "Converted to lbf (x 2.2046): Yellow 2.58, Red 3.53, Green 4.01, Blue 5.53, Black 7.23, Silver 8.58, Gold 12.48 lbf. Current manufacturer values are 3.0 / 3.7 / 4.6 / 5.8 / 7.3 / 10.2 / 14.2 lbf. The independent measurement agrees within about 1% for Black, but is 5-16% below for the light colours and 12-16% below for Silver and Gold.",
+          "arithmetic": "Black: 3.28 kgf x 2.2046 = 7.23 lbf vs 7.3 lbf published (-1%). Gold: 5.66 x 2.2046 = 12.48 vs 14.2 (-12%). Silver: 3.89 x 2.2046 = 8.58 vs 10.2 (-16%). Stretch ratio check for Green: published 6.7/4.6 = 1.457; Uchida measured 2.91/1.82 = 1.60; neo-Hookean 1.651."
+        }
+      ],
+      "values": [
+        {
+          "what": "TheraBand force at 100% elongation, Yellow / Red / Green / Blue / Black / Silver / Gold",
+          "value": "3.0 / 3.7 / 4.6 / 5.8 / 7.3 / 10.2 / 14.2",
+          "unit": "lbf",
+          "source_url": "https://support.performancehealth.com/support/solutions/articles/69000743333-theraband-clx-resistance-band-with-loops",
+          "locator": "Performance Health support article, TheraBand CLX, colour progression list. The article lists lb per colour without naming the elongation. 100% elongation is stated for these numbers on the product page (green 4.6 lb) and by the distributor table below."
+        },
+        {
+          "what": "TheraBand Tan (Super Light) at 100% elongation",
+          "value": "2.4",
+          "unit": "lbf",
+          "source_url": "https://www.performancehealth.com/theraband-professional-latex-resistance-bands",
+          "locator": "Product description (range 'Super Light 2.4 lb' to 'Elite 14.2 lb')"
+        },
+        {
+          "what": "TheraBand force at 100% / 200% elongation (Yellow, Red, Green, Blue, Black)",
+          "value": "Yellow 3.0/4.3, Red 3.7/5.5, Green 4.6/6.7, Blue 5.8/8.6, Black 7.3/10.2",
+          "unit": "lbf",
+          "source_url": "https://health-and-care-knowledge-center.helpscoutdocs.com/article/55216-theraband-resistive-exercise-band-25m",
+          "locator": "Health and Care (UK distributor) knowledge-centre table. Band width stated as 13 cm; thickness not stated."
+        },
+        {
+          "what": "TheraBand Silver and Gold at 200% elongation (retailer listings quoting manufacturer copy, not verified on a Performance Health page)",
+          "value": "Silver 15.3, Gold 21.3",
+          "unit": "lbf",
+          "source_url": "https://www.walmart.com/ip/15170051",
+          "locator": "Product description (Gold). Silver 15.3 lb at 200% appears in other retailer listings. LOW CONFIDENCE."
+        },
+        {
+          "what": "Older 'manufacturer reference' table quoted by Uchida et al. (differs from the current chart), at 100%: Yellow 1.32, Red 1.77, Green 2.27, Blue 3.22, Black 4.40, Silver 5.99, Gold 9.80",
+          "value": "see what",
+          "unit": "kgf",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4868225/",
+          "locator": "Table 2. Gold 9.80 kgf = 21.6 lbf, which does not match the current 14.2 lbf, so it is not the current chart."
+        },
+        {
+          "what": "Young's modulus, rubber (small strain)",
+          "value": "0.01-0.1",
+          "unit": "GPa (10-100 MPa; this upper range is filled/hard rubber, not gum latex)",
+          "source_url": "https://en.wikipedia.org/wiki/Young%27s_modulus",
+          "locator": "Table 'Approximate Young's modulus for various materials', row 'Rubber (small strain)'"
+        },
+        {
+          "what": "Shear modulus, rubber",
+          "value": "0.0003",
+          "unit": "GPa (= 0.3 MPa)",
+          "source_url": "https://www.engineeringtoolbox.com/modulus-rigidity-d_946.html",
+          "locator": "Modulus of rigidity table, row 'Rubber'"
+        },
+        {
+          "what": "Neo-Hookean G fitted to Treloar vulcanized NR (see item 1)",
+          "value": "0.365",
+          "unit": "MPa (assuming kgf/cm^2 data)",
+          "source_url": "https://maths.universityofgalway.ie/~destrade/Publis/destrade_110.pdf",
+          "locator": "Table 1"
+        },
+        {
+          "what": "Natural latex sheet, Grade S (0.20 mm nominal; range 0.006-0.060 in): modulus (stress) at 500% extension; tensile strength; elongation at break",
+          "value": "3; 25; 850",
+          "unit": "MPa; MPa; %",
+          "source_url": "https://therubbercompany.com/wp-content/uploads/2024/03/RC0314-S-Latex-Rubber-Sheet-Grade-S-V2.pdf",
+          "locator": "Technical Specification table (ISO 37 basis). Implied neo-Hookean G = 3/(6 - 1/36) = 0.50 MPa. This is a secant value at lambda=6, so treat it only as an order-of-magnitude check."
+        }
+      ],
+      "references": [
+        "Yeats, B. (2016) Physical modeling of real-world slingshots for accurate speed predictions, arXiv:1604.00049. Measured pull force vs stretch factor for Hygenic latex flatbands (latex.03 nominal 30 mil, latex.04 nominal 40 mil, from simple-shot.com) and tubes. Shows strong hysteresis and force drift linear in log(hold time); force scales with width, and the force vs stretch-factor curve is independent of length. Data appear only as plots, not tables. https://arxiv.org/abs/1604.00049",
+        "Treloar, The Physics of Rubber Elasticity (typical gum NR G ~ 0.4 MPa)"
+      ],
+      "caveats": "I could not read the official Performance Health colour-progression chart (form P05358), which is an image. The 100% values come from Performance Health page text plus a distributor table. Band width is inconsistent: the Performance Health product page says 6 in, the UK distributor says 13 cm. No source publishes band thickness, so to derive G from TheraBand force, measure thickness with calipers and use G = F/(w0 t0 (lambda - lambda^-2)). Illustrative inference (not sourced): Gold 14.2 lbf = 63.2 N at lambda=2 with w0 = 0.152 m gives G*t0 = 63.2/(0.152 x 1.75) = 238 N/m, which would mean t0 ~ 0.6 mm if G = 0.4 MPa. Independent measurements (Uchida) show manufacturer values can be 10-16% high for some colours. Latex modulus varies with compound, cure, temperature and age, and the first stretch is stiffer than later ones (Mullins effect)."
+    },
+    {
+      "topic": "Wood screw and lag screw withdrawal design values, NDS 2018 (AWC), plus Wood Handbook ultimate-load equations",
+      "status": "PASS with correction: the requested wood-screw form 'W = 1380 G^(3/2) D' is WRONG. NDS gives W = 2850 G^2 D for wood screws (Eq. 12.2-2). 1380 G^(5/2) D is the smooth-shank nail equation (Eq. 12.2-3). The lag-screw form 1800 G^(3/2) D^(3/4) is correct (Eq. 12.2-1). Tabulated values in Tables 12.2A/12.2B reproduced. Second sources: Engineering ToolBox (same NDS form, worked example) and USDA Wood Handbook (independent ultimate-load fits, same G^2 D L and G^1.5 D^0.75 L dependence).",
+      "formula_as_given": [
+        {
+          "source_url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf",
+          "source_title": "AWC National Design Specification for Wood Construction 2018, Chapter 12 Dowel-Type Fasteners (free view-only PDF linked from https://awc.org/publications/2018-nds/)",
+          "locator": "Sec. 12.2.1.1, Eq. (12.2-1) lag screws",
+          "form": "W = 1800 G^(3/2) D^(3/4)   [lbs per inch of thread penetration, excluding tapered tip; side grain; Ceg = 0.75 end grain]"
+        },
+        {
+          "source_url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf",
+          "source_title": "AWC NDS 2018 Chapter 12",
+          "locator": "Sec. 12.2.2.1, Eq. (12.2-2) wood screws (cut or rolled thread)",
+          "form": "W = 2850 G^2 D   [lbs per inch of thread penetration; side grain only; wood screws shall not be loaded in withdrawal from end grain (Ceg = 0.0), Sec. 12.2.2.3]"
+        },
+        {
+          "source_url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf",
+          "source_title": "AWC NDS 2018 Chapter 12",
+          "locator": "Sec. 12.2.3.1(a), Eq. (12.2-3) smooth shank carbon steel nails/spikes",
+          "form": "W = 1380 G^(5/2) D   [lbs per inch of penetration]"
+        },
+        {
+          "source_url": "https://www.engineeringtoolbox.com/wood-screws-allowable-withdrawal-load-d_1815.html",
+          "source_title": "Engineering ToolBox: Wood Screws - Withdrawal Force",
+          "locator": "Eq. 1",
+          "form": "F = 2850 SG^2 D (lb per inch of penetration, D in inches, SG oven-dry specific gravity; side grain, seasoned wood)"
+        },
+        {
+          "source_url": "https://research.fs.usda.gov/treesearch/37424",
+          "source_title": "Rammer, D.R. (2010) Fastenings, Ch. 8 in Wood Handbook FPL-GTR-190, USDA Forest Products Laboratory (PDF: https://research.fs.usda.gov/download/treesearch/37424.pdf)",
+          "locator": "Eq. (8-10a/b) wood screws (ultimate), Table 8-8 size limits, Table 8-9 gauge diameters. Eq. (8-14a/b) lag screws: p = 125.4 G^(3/2) D^(3/4) L (metric), p = 8,100 G^(3/2) D^(3/4) L (inch-pound)",
+          "form": "Eq. 8-10 is rendered as an image in this PDF. Its text form, from the identical equation in the 1999 edition (Soltis, FPL-GTR-113 Ch. 7, Eq. 7-10a/b), is p = 108.25 G^2 D L (metric: p in N, D and L in mm) and p = 15,700 G^2 D L (inch-pound: p in lb, D and L in in.). p is the maximum (ultimate) withdrawal load, reached in 5-10 min tests."
+        },
+        {
+          "source_url": "https://www.cedengineering.com/userfiles/Fastenings.pdf",
+          "source_title": "Copy of Soltis (1999) Wood Handbook FPL-GTR-113 Ch. 7 Fastenings (US public-domain work, hosted by CED Engineering)",
+          "locator": "Eq. (7-10a) p = 108.25 G2DL (metric); Eq. (7-10b) p = 15,700 G2DL (inch-pound)",
+          "form": "p = 108.25 G^2 D L [N, mm];  p = 15,700 G^2 D L [lb, in.]"
+        }
+      ],
+      "variables": [
+        "W: NDS reference withdrawal design value, lbf per inch of thread penetration (multiply by thread penetration pt, then by the adjustment factors in Table 11.3.1: CD, CM, Ct, Ceg, ...)",
+        "G: specific gravity, oven-dry weight and volume basis, from NDS Table 12.3.3A (dimensionless)",
+        "D: unthreaded shank diameter (in.) for NDS; wood screw #N has D = 0.060 + 0.013 N in (e.g. #8 = 0.164, #10 = 0.190; Wood Handbook Table 8-9: #8 4.17 mm (0.164 in), #10 4.83 mm (0.190 in))",
+        "p (Wood Handbook): ultimate (maximum) withdrawal load (N or lbf), L: threaded penetration length (mm or in.)"
+      ],
+      "valid_range": "NDS: within the G and D ranges of Tables 12.2A/12.2B (G 0.31-0.73; wood screws #6-#24; lag screws 1/4 to 1-1/4 in). Side grain only for wood screws. Base conditions: normal (10-year) load duration, dry service, normal temperature. The screw's root-section tensile capacity must also not be exceeded (Sec. 12.2.2.5). Wood Handbook Eq. 8-10: screw sizes per Table 8-8 (e.g. 1 in. length gauges 3-12, 2 in. gauges 7-16), lead holes about 70% of root diameter in softwoods and 90% in hardwoods; end-grain values average about 75% of side grain.",
+      "worked_examples": [
+        {
+          "source_url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf",
+          "inputs": "Table 12.2B wood screws: #8 (D=0.164 in) and #10 (D=0.190 in) at G=0.50 (Douglas Fir-Larch) and G=0.42 (Spruce-Pine-Fir)",
+          "printed_value": "#8: 117 (G=0.50), 82 (G=0.42); #10: 135 (G=0.50), 95 (G=0.42) lbs/in",
+          "formula_gives": "#8: 116.85, 82.45; #10: 135.38, 95.52 lbs/in",
+          "arithmetic": "2850 x 0.50^2 x 0.164 = 2850 x 0.25 x 0.164 = 116.85 -> 117. 2850 x 0.1764 x 0.164 = 82.45 -> 82. 2850 x 0.25 x 0.190 = 135.38 -> 135. 2850 x 0.1764 x 0.190 = 95.52 -> table 95 (the table rounds this one down; within 1 lb/in)."
+        },
+        {
+          "source_url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf",
+          "inputs": "Table 12.2A lag screws: D = 1/4 in and 3/8 in at G = 0.50 and 0.42",
+          "printed_value": "1/4 in: 225 (G=0.50), 173 (G=0.42); 3/8 in: 305 (G=0.50), 235 (G=0.42) lbs/in",
+          "formula_gives": "225.0, 173.2, 305.0, 234.8",
+          "arithmetic": "1800 x 0.5^1.5 x 0.25^0.75 = 1800 x 0.35355 x 0.35355 = 225.0. 1800 x 0.27219 x 0.35355 = 173.2. 1800 x 0.35355 x 0.47920 = 305.0. 1800 x 0.27219 x 0.47920 = 234.8 -> 235."
+        },
+        {
+          "source_url": "https://www.engineeringtoolbox.com/wood-screws-allowable-withdrawal-load-d_1815.html",
+          "inputs": "Canadian spruce G=0.45, No. 10 screw D=0.190 in",
+          "printed_value": "about 109 lb per inch of penetration",
+          "formula_gives": "109.7 lb/in",
+          "arithmetic": "2850 x 0.2025 x 0.190 = 109.66"
+        },
+        {
+          "source_url": "https://research.fs.usda.gov/treesearch/37424",
+          "inputs": "Unit consistency of the Wood Handbook metric vs inch-pound constants",
+          "printed_value": "108.25 (metric) vs 15,700 (inch-pound); lag 125.4 vs 8,100",
+          "formula_gives": "15,700 lbf/in^2 x 4.44822 N/lbf / 645.16 mm^2/in^2 = 108.25 N/mm^2. 8,100 x 4.44822 / 25.4^1.75 = 125.4.",
+          "arithmetic": "Both pairs are consistent. Ultimate/design ratio for #10 at G=0.50: 15,700 x 0.25 x 0.190 = 745.8 lb/in ultimate vs NDS 135 lb/in design, ratio 5.5. For lag screws: 8,100/1,800 = 4.5."
+        }
+      ],
+      "values": [
+        {
+          "what": "Assigned specific gravity G, Douglas Fir-Larch",
+          "value": "0.50",
+          "unit": "-",
+          "source_url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf",
+          "locator": "Table 12.3.3A (also the G=0.50 Douglas Fir-Larch column heading in the bolt tables, e.g. Table 12A)"
+        },
+        {
+          "what": "Assigned specific gravity G, Spruce-Pine-Fir",
+          "value": "0.42",
+          "unit": "-",
+          "source_url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf",
+          "locator": "Table 12.3.3A (also G=0.42 Spruce-Pine-Fir column headings in the Chapter 12 lateral tables)"
+        },
+        {
+          "what": "Other NDS Table 12.3.3A values read: Douglas Fir-Larch (North) 0.49, Hem-Fir 0.43, Southern Pine 0.55, Spruce-Pine-Fir (South) 0.36",
+          "value": "see what",
+          "unit": "-",
+          "source_url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf",
+          "locator": "Table 12.3.3A (p. 87 of chapter)"
+        }
+      ],
+      "references": [
+        "AWC/ANSI National Design Specification for Wood Construction, 2018 edition (NDS), Ch. 12; earlier editions number these Eq. 11.2-1/-2 and Tables 11.2A/B",
+        "USDA FPL Wood Handbook, FPL-GTR-190 (2010) Ch. 8 and FPL-GTR-282 (2021) Ch. 8 'Fastenings' (Rammer). GTR-282 chapter URL https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_08_fpl_gtr282.pdf returned HTTP 502 when tried, so I did not check that edition's equation text.",
+        "ASCE Manual No. 84, Mechanical Connections in Wood Structures"
+      ],
+      "caveats": "NDS values are reference DESIGN values (they include the safety margin and a normal load-duration basis). Wood Handbook equations are average ULTIMATE loads, about 4.5-5.5x higher, and must not be mixed with NDS values. To apply NDS, multiply W by the thread penetration in inches and then by the Table 11.3.1 adjustment factors. Wood screws in end grain get no NDS withdrawal value (Ceg = 0). AWC's free PDF is view-only. The URL above was linked from awc.org/publications/2018-nds and downloaded successfully on 2026-11-28; AWC has moved these files before."
+    },
+    {
+      "topic": "ADC noise-free (flicker-free) code resolution and effective resolution; HX711 noise and input range",
+      "status": "PASS: ADI MT-004 and TI ADS1220 datasheet give the same log2(range/noise) relation; TI worked numbers reproduced. Note: TI uses MEASURED peak-to-peak noise, not 6.6 x rms.",
+      "formula_as_given": [
+        {
+          "source_url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-004.pdf",
+          "source_title": "Kester, W., MT-004 Tutorial 'The Good, the Bad, and the Ugly Aspects of ADC Input Noise--Is No Noise Good Noise?', Analog Devices, Rev.A 10/08 (analog.com refused connections from my session, so I read the Wayback Machine copy of this exact URL)",
+          "locator": "Eq. 1 noise-free counts = 2^N / peak-peak noise (LSB); Eq. 2 noise-free code resolution = log2(2^N / peak-peak input noise (LSB)); Eq. 3 effective resolution = log2(2^N / rms input noise (LSB)); Eq. 4 effective = noise-free + 2.7 bits; Fig. 2: peak-to-peak noise = 6.6 x rms noise",
+          "form": "NFR = log2(FSR / (6.6 sigma)) = ER - log2(6.6) = ER - 2.72 bits; ER = log2(FSR / sigma)"
+        },
+        {
+          "source_url": "https://www.ti.com/document-viewer/lit/html/SBAS501D/GUID-6F09AA47-4DFB-4AD7-8C74-35B6E675B6F7",
+          "source_title": "Texas Instruments ADS1220 datasheet SBAS501D, Sec. 7.1 Noise Performance",
+          "locator": "Equation 1 and Equation 2",
+          "form": "Effective Resolution = ln[2 VREF / (Gain x V_RMS-noise)] / ln 2;  Noise-Free Resolution = ln[2 VREF / (Gain x V_PP-noise)] / ln 2"
+        }
+      ],
+      "variables": [
+        "FSR: full-scale input range, input-referred (V); for bipolar +/-VREF/Gain, FSR = 2 VREF / Gain",
+        "sigma = V_RMS-noise: input-referred rms noise (V), from the std. dev. of a grounded/shorted-input histogram",
+        "V_PP: peak-to-peak noise (V); MT-004 takes V_PP = 6.6 sigma (Gaussian, about 99.9% of samples within the band)",
+        "N: ADC bits; 2^N LSB span"
+      ],
+      "valid_range": "DC / low-frequency measurement ADCs (sigma-delta) with approximately Gaussian noise. The result depends on output data rate, filter and PGA gain. It is capped by the output word length.",
+      "worked_examples": [
+        {
+          "source_url": "https://www.ti.com/document-viewer/lit/html/SBAS501D/GUID-6F09AA47-4DFB-4AD7-8C74-35B6E675B6F7",
+          "inputs": "ADS1220, AVDD 3.3 V, internal VREF 2.048 V, Gain 1, 20 SPS, normal mode: 3.71 uVrms, 13.67 uVpp (Table 7-1)",
+          "printed_value": "Table 7-2: effective resolution about 20.07 bits, noise-free about 18.19 bits (as read by fetch tool; I did not view the table image directly)",
+          "formula_gives": "20.074 and 18.193 bits",
+          "arithmetic": "log2(4.096 / 3.71e-6) = log2(1.10404e6) = 20.074. log2(4.096 / 13.67e-6) = log2(2.99634e5) = 18.193. Note: 13.67/3.71 = 3.68, not 6.6. TI's Vpp is the measured spread over about 0.75 s of samples, so TI noise-free figures are not 6.6-sigma figures."
+        },
+        {
+          "source_url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-004.pdf",
+          "inputs": "AD7730 example: +/-10 mV range, 50 Hz output rate",
+          "printed_value": "noise-free code resolution 16.5 bits (80,000 noise-free counts)",
+          "formula_gives": "log2(80,000) = 16.29 bits, which does not match 16.5 (2^16.5 = 92,682 counts)",
+          "arithmetic": "ln(80000)/ln(2) = 11.2898/0.693147 = 16.288. The two printed numbers in MT-004 disagree by 0.2 bit, so do not use this example as a reproduction test. log2(6.6) = 2.722, which confirms Eq. 4's 2.7 bits."
+        },
+        {
+          "source_url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+          "inputs": "HX711, Channel A, Gain 128, AVDD 5 V: FSR = 2 x 0.5 x AVDD/Gain = 39.06 mV; noise 50 nVrms (RATE=0, 10 SPS) or 90 nVrms (RATE=1, 80 SPS)",
+          "printed_value": "(derived, not printed by Avia)",
+          "formula_gives": "10 SPS: ER = 19.58 bits, NFR (6.6 sigma) = 16.85 bits. 80 SPS: ER = 18.73 bits, NFR = 16.00 bits.",
+          "arithmetic": "log2(0.0390625/50e-9) = log2(781,250) = 19.575; minus 2.722 = 16.853. log2(0.0390625/90e-9) = log2(434,028) = 18.727; minus 2.722 = 16.005."
+        }
+      ],
+      "values": [
+        {
+          "what": "HX711 full-scale differential input range",
+          "value": "+/-0.5 (AVDD/GAIN); i.e. +/-20 mV at Gain 128, +/-40 mV at Gain 64 (AVDD = 5 V); Channel B gain 32: +/-80 mV",
+          "unit": "V",
+          "source_url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+          "locator": "Avia Semiconductor HX711 datasheet, Key Electrical Characteristics table; Description and 'Analog Inputs' sections (exact: 0.5 x 5/128 = 19.53 mV)"
+        },
+        {
+          "what": "HX711 input noise, Gain 128",
+          "value": "50 (RATE = 0, 10 SPS); 90 (RATE = DVDD, 80 SPS)",
+          "unit": "nV rms (typ)",
+          "source_url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+          "locator": "Key Electrical Characteristics table, 'Input noise' row. The PDF text layer is jumbled; values were matched to rows by order (offset drift 0.2/0.4 mV, noise 50/90 nVrms, temperature drift +/-6 nV/C offset and +/-5 ppm/C gain, CMRR and PSRR 100 dB, VBG 1.25 V)."
+        },
+        {
+          "what": "HX711 other: output data rate 10 or 80 SPS on internal oscillator; settling 400 ms (10 SPS) / 50 ms (80 SPS); common-mode input AGND+1.2 to AVDD-1.3 V; AVDD 2.6-5.5 V",
+          "value": "see what",
+          "unit": "-",
+          "source_url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+          "locator": "Key Electrical Characteristics table"
+        }
+      ],
+      "references": [
+        "Analog Devices AN-615 (peak noise = 6.6 x rms convention for flicker-free resolution): https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/application-notes/AN-615.pdf (not opened; seen in search results only)",
+        "Analog Devices Data Conversion Handbook (Kester, ed.), Ch. 5/8",
+        "Analog Devices / Maxim: Understanding Noise, ENOB, and Effective Resolution in ADCs (not opened; connection refused)"
+      ],
+      "caveats": "The HX711 noise is a typical value with no conditions beyond gain and rate. Avia's own site was not checked; the SparkFun-hosted English datasheet is the commonly cited copy. On many breakout boards AVDD is regulated below 5 V (set by the R1/R2 divider: VAVDD = VBG (R1+R2)/R1), so FSR shrinks in proportion. Recompute FSR from the actual AVDD. For a load cell, express noise in force units: sigma_F = 50 nV / (sensitivity mV/V x excitation V / rated load). Flicker-free counts scale with the bridge's actual output span, not the ADC's full range."
+    },
+    {
+      "topic": "Photogrammetry capture guidance: overlap and turntable angular step",
+      "status": "INFO ONLY (guidance, not a formula). Metashape gives overlap % only for aerial capture; turntable step angles come from university library guides.",
+      "formula_as_given": [
+        {
+          "source_url": "https://www.agisoft.com/pdf/metashape_2_0_en.pdf",
+          "source_title": "Agisoft Metashape User Manual, Professional Edition, Version 2.0",
+          "locator": "Chapter 2 'Capturing scenarios', 'Aerial photography' (manual p. 6); object/interior/isolated-object cases shown only as correct/incorrect diagrams",
+          "form": "Aerial: 60% side overlap + 80% forward overlap (forest: 80% / 90%). Taking more images than needed is better than insufficient overlap. Do not crop or geometrically transform images."
+        },
+        {
+          "source_url": "https://scholarslab.lib.virginia.edu/blog/documentation-photogrammetry/",
+          "source_title": "University of Virginia Library Scholars' Lab: Documentation - Photogrammetry",
+          "locator": "Blog post, capture steps",
+          "form": "Rotate the turntable in 10 degree increments (36 photos per ring), three rings at three heights; about 2/3 of the previous image should be visible in the next (about 67% overlap)"
+        },
+        {
+          "source_url": "https://swat-ds.github.io/docsLibLab/Resources/3DScanning/Photogrammetry.html",
+          "source_title": "LibLab Docs (swat-ds GitHub Pages): Photogrammetry",
+          "locator": "Capture instructions",
+          "form": "360 degrees on three layers while rotating the turntable 5 degrees per shot (72 per ring)"
+        },
+        {
+          "source_url": "https://agisoft.freshdesk.com/support/solutions/articles/31000149340",
+          "source_title": "Agisoft Helpdesk: Close-range objects scanning",
+          "locator": "Article body",
+          "form": "No overlap/angle number. Turntable in a white box with fixed camera; diffuse lighting; 20-80 mm (35 mm-equivalent) fixed lens; f/8-f/11; shoot the empty turntable first for background masking"
+        }
+      ],
+      "variables": [
+        "angular step delta_theta (deg); shots per ring = 360/delta_theta; rings = number of camera elevations"
+      ],
+      "valid_range": "Turntable/object capture: about 5-10 degree steps (36-72 shots per ring), 3 rings, at least about 60-80% overlap between neighbours.",
+      "worked_examples": [],
+      "values": [
+        {
+          "what": "Recommended turntable step",
+          "value": "10 (UVA) / 5 (LibLab Docs)",
+          "unit": "degrees",
+          "source_url": "https://scholarslab.lib.virginia.edu/blog/documentation-photogrammetry/",
+          "locator": "Capture steps"
+        }
+      ],
+      "references": [],
+      "caveats": "Agisoft's manual does not publish a turntable step angle or object overlap %. The 60/80% figures are explicitly for aerial surveys. The step angles are institutional rules of thumb. A smaller step is needed for small or textureless objects, or when the object fills less of the frame."
+    }
+  ]
+}

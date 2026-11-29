@@ -1,0 +1,38 @@
+{
+  "id": "dynamics_vibration.plate_frequency_parameters",
+  "title": "Thin-plate frequency parameters lambda^2 = omega a^2 sqrt(rho h / D) for common plates",
+  "description": "Non-dimensional natural-frequency parameters of thin isotropic plates (Kirchhoff theory): omega = lambda^2 / a^2 * sqrt(D / (rho h)), D = E h^3 / (12 (1 - nu^2)). 'a' is the RADIUS for circular plates and the SIDE LENGTH for square plates. Edge codes: C clamped, S simply supported, F free (listed in order around the plate).",
+  "confidence": "high",
+  "key": ["plate_case"],
+  "columns": {
+    "plate_case": {"type": "text", "description": "plate shape, edge conditions and mode"},
+    "lambda_sq": {"unit": "1", "description": "frequency parameter lambda^2"},
+    "length_a": {"type": "text", "description": "what the length a in the formula is"},
+    "mode": {"type": "text", "description": "mode description (nodal diameters / circles, or half-waves)"},
+    "poisson_ratio": {"type": "text", "description": "Poisson ratio the value applies to ('any' if independent of nu)"}
+  },
+  "sources": {
+    "leissa": {"citation": "A. W. Leissa, Vibration of Plates, NASA SP-160, U.S. Government Printing Office (1969)", "url": ""},
+    "blevins": {"citation": "R. D. Blevins, Formulas for Natural Frequency and Mode Shape, Van Nostrand Reinhold (1979); reprinted Krieger Publishing (2001)", "url": ""}
+  },
+  "notes": [
+    "Circular clamped values satisfy the exact frequency equation J_n(lambda) I_(n+1)(lambda) + I_n(lambda) J_(n+1)(lambda) = 0 (checked by an independent root-finding test); they are independent of the Poisson ratio.",
+    "Square SSSS values are exact: lambda^2 = pi^2 (m^2 + n^2).",
+    "Square CCCC and cantilever (CFFF) values are approximate solutions recalled from the cited compilations and have not been re-checked against the printed tables: MEDIUM confidence.",
+    "For simply supported circular plates (Poisson-ratio dependent) and for any SSSS rectangle use the calculators dynamics_vibration.circular_plate_frequency and dynamics_vibration.rectangular_plate_ss_frequency, which solve the exact equations."
+  ],
+  "rows": [
+    {"plate_case": "circular_clamped_n0_s0", "lambda_sq": 10.2158, "length_a": "radius", "mode": "fundamental (0 nodal diameters, 0 nodal circles)", "poisson_ratio": "any", "source": "leissa", "locator": "Ch. 2, Table 2.1 (clamped circular plate)"},
+    {"plate_case": "circular_clamped_n1_s0", "lambda_sq": 21.26, "length_a": "radius", "mode": "1 nodal diameter, 0 nodal circles", "poisson_ratio": "any", "source": "leissa", "locator": "Ch. 2, Table 2.1 (clamped circular plate)"},
+    {"plate_case": "circular_clamped_n2_s0", "lambda_sq": 34.88, "length_a": "radius", "mode": "2 nodal diameters, 0 nodal circles", "poisson_ratio": "any", "source": "leissa", "locator": "Ch. 2, Table 2.1 (clamped circular plate)"},
+    {"plate_case": "circular_clamped_n0_s1", "lambda_sq": 39.771, "length_a": "radius", "mode": "0 nodal diameters, 1 nodal circle", "poisson_ratio": "any", "source": "leissa", "locator": "Ch. 2, Table 2.1 (clamped circular plate)"},
+    {"plate_case": "square_ssss_m1_n1", "lambda_sq": 19.7392, "length_a": "side length", "mode": "1 x 1 half-waves (fundamental)", "poisson_ratio": "any", "source": "leissa", "locator": "Ch. 4, Sec. 4.1 (SSSS: lambda^2 = pi^2 (m^2 + n^2 (a/b)^2), a = b)"},
+    {"plate_case": "square_ssss_m1_n2", "lambda_sq": 49.348, "length_a": "side length", "mode": "1 x 2 half-waves (2nd and 3rd modes)", "poisson_ratio": "any", "source": "leissa", "locator": "Ch. 4, Sec. 4.1 (SSSS: lambda^2 = 5 pi^2)"},
+    {"plate_case": "square_cccc_fundamental", "lambda_sq": 35.99, "length_a": "side length", "mode": "fundamental", "poisson_ratio": "any", "source": "leissa", "locator": "Ch. 4 (rectangular plates clamped on all edges, a/b = 1)", "confidence": "medium", "note": "approximate (Ritz-type) solution; recalled value"},
+    {"plate_case": "square_cfff_cantilever_fundamental", "lambda_sq": 3.494, "length_a": "side length", "mode": "fundamental (first bending)", "poisson_ratio": "0.3", "source": "leissa", "locator": "Ch. 4 (cantilever plate C-F-F-F, a/b = 1, nu = 0.3)", "confidence": "medium", "note": "approximate solution; recalled value"}
+  ],
+  "checks": [
+    {"where": {"plate_case": "square_ssss_m1_n1"}, "column": "lambda_sq", "expected": 19.7392088, "rel_tol": 1e-5, "source": "hand: 2 pi^2 = 19.7392088"},
+    {"where": {"plate_case": "circular_clamped_n0_s0"}, "column": "lambda_sq", "expected": 10.2158, "rel_tol": 1e-9, "source": "Leissa (1969) Table 2.1: lambda^2 = 10.2158 for the fundamental mode of a clamped circular plate"}
+  ]
+}

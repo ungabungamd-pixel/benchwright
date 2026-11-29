@@ -1,0 +1,21 @@
+{
+  "id": "machine_elements.thread_fatigue_kf",
+  "title": "Fatigue stress-concentration factors Kf for threaded elements (rolled, cut, fillet)",
+  "description": "Fatigue stress-concentration factors for threads and the head fillet of bolts (Shigley Table 8-16). The Table 8-17 endurance strengths already include them.",
+  "confidence": "medium",
+  "key": ["grade_group"],
+  "columns": {
+    "grade_group": {"type": "text", "description": "SAE / metric grade group"},
+    "rolled": {"unit": "1", "description": "Kf, rolled threads"},
+    "cut": {"unit": "1", "description": "Kf, cut threads"},
+    "fillet": {"unit": "1", "description": "Kf, head fillet"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Transcribed from memory of Shigley Table 8-16 (not re-checked against the page)."],
+  "rows": [
+    {"grade_group": "sae_0_to_2_metric_3.6_to_5.8", "rolled": 2.2, "cut": 2.8, "fillet": 2.1, "source": "shigley", "locator": "Table 8-16"},
+    {"grade_group": "sae_4_to_8_metric_6.6_to_10.9", "rolled": 3.0, "cut": 3.8, "fillet": 2.3, "source": "shigley", "locator": "Table 8-16"}
+  ]
+}

@@ -1,0 +1,566 @@
+{
+ "_note": "Value -> JLCPCB/LCSC part. Seeded from carrier-forge's hand table. verified stays false until `benchwright lookup` finds the number in JLCPCB's own part search with stock; an empty lcsc means the part is matched by spec at order time (see FAB_NOTES). Keys are the footprint values on the boards; a TVS is keyed by its part number so the schematic, the build BOM and the fab BOM name the same diode.",
+ "100n": {
+  "lcsc": "C1525",
+  "mpn": "CL05B104KO5NNNC",
+  "package": "0402",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 28207494,
+  "basic": true,
+  "checked": "2026-11-27T22:39:19Z"
+ },
+ "10u": {
+  "lcsc": "C15850",
+  "mpn": "CL21A106KAYNNNE",
+  "package": "0805",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 9304218,
+  "basic": true,
+  "checked": "2026-11-27T22:39:20Z",
+  "spec": "10 uF 25 V X5R",
+  "spec_note": "dielectric read from the maker part number (Samsung CL: letter after the size code, A = X5R, B = X7R; TDK/Taiyo C7 = X7S)"
+ },
+ "10K 1%": {
+  "lcsc": "C25744",
+  "mpn": "0402WGF1002TCE",
+  "package": "0402",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 31141267,
+  "basic": true,
+  "checked": "2026-11-27T22:39:21Z"
+ },
+ "1k": {
+  "lcsc": "C11702",
+  "mpn": "0402WGF1001TCE",
+  "package": "0402",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 25151416,
+  "basic": true,
+  "checked": "2026-11-27T22:39:22Z"
+ },
+ "2.2K 1%": {
+  "lcsc": "C25879",
+  "mpn": "0402WGF2201TCE",
+  "package": "0402",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 3956343,
+  "basic": true,
+  "checked": "2026-11-27T22:39:23Z"
+ },
+ "470R": {
+  "lcsc": "C25117",
+  "mpn": "0402WGF4700TCE",
+  "package": "0402",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 2122277,
+  "basic": true,
+  "checked": "2026-11-27T22:39:23Z"
+ },
+ "100K 1%": {
+  "lcsc": "C25741",
+  "mpn": "0402WGF1003TCE",
+  "package": "0402",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 10924715,
+  "basic": true,
+  "checked": "2026-11-27T22:39:24Z"
+ },
+ "15K 1%": {
+  "lcsc": "C25756",
+  "mpn": "0402WGF1502TCE",
+  "package": "0402",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 1818444,
+  "basic": true,
+  "checked": "2026-11-27T22:39:25Z"
+ },
+ "LED Green": {
+  "lcsc": "C12624",
+  "mpn": "KT-0603G",
+  "package": "0603",
+  "verified": true,
+  "source": "JLCPCB part search, found by search 'KT-0603G', ratings read from its listing",
+  "queries": [
+   "KT-0603G",
+   "green 0603 LED",
+   "LED 0603 green 520nm"
+  ],
+  "need": {
+   "pkg": "0603"
+  },
+  "stock": 139907,
+  "basic": false,
+  "checked": "2026-11-27T22:39:26Z"
+ },
+ "LED Red": {
+  "lcsc": "C2286",
+  "mpn": "KT-0603R",
+  "package": "0603",
+  "verified": true,
+  "source": "JLCPCB part search, number confirmed",
+  "stock": 8438854,
+  "basic": true,
+  "checked": "2026-11-27T22:39:27Z"
+ },
+ "TPS563201": {
+  "lcsc": "",
+  "mpn": "",
+  "package": "SOT-23-6",
+  "spec": "TI TPS563201DDCR buck",
+  "verified": false,
+  "source": "to look up",
+  "queries": [
+   "TPS563201DDCR"
+  ],
+  "need": {
+   "pkg": "SOT-23-6",
+   "mpn_prefix": "TPS563201"
+  },
+  "checked": "2026-11-27T22:39:28Z",
+  "note": "no in-stock part met the ratings; tried TPS563201DDCR (3 results, 0 fit)"
+ },
+ "IR2101": {
+  "lcsc": "C2956",
+  "mpn": "IR2101STRPBF",
+  "package": "SOIC-8",
+  "spec": "Infineon IR2101STRPBF half-bridge driver",
+  "verified": true,
+  "source": "JLCPCB part search, found by search 'IR2101STRPBF', ratings read from its listing",
+  "queries": [
+   "IR2101STRPBF"
+  ],
+  "need": {
+   "pkg": "SOIC-8",
+   "mpn_prefix": "IR2101"
+  },
+  "stock": 9187,
+  "basic": false,
+  "checked": "2026-11-27T22:39:29Z"
+ },
+ "1N4148WS": {
+  "lcsc": "C2128",
+  "mpn": "1N4148WS",
+  "package": "SOD-323",
+  "spec": "1N4148WS switching diode",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '1N4148WS', ratings read from its listing",
+  "queries": [
+   "1N4148WS"
+  ],
+  "need": {
+   "pkg": "SOD-323",
+   "mpn_prefix": "1N4148WS"
+  },
+  "stock": 2781811,
+  "basic": true,
+  "checked": "2026-11-27T22:39:30Z"
+ },
+ "1u": {
+  "lcsc": "C5673",
+  "mpn": "CL10A105KA8NNNC",
+  "package": "0603",
+  "spec": "1 uF 25 V X5R",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '1uF 0603 25V', ratings read from its listing",
+  "queries": [
+   "1uF 0603 25V",
+   "1uF 0603 50V"
+  ],
+  "need": {
+   "pkg": "0603",
+   "v_min": 25,
+   "cap": "1uF"
+  },
+  "stock": 6487183,
+  "basic": false,
+  "checked": "2026-11-27T22:39:31Z",
+  "spec_note": "dielectric read from the maker part number (Samsung CL: letter after the size code, A = X5R, B = X7R; TDK/Taiyo C7 = X7S)"
+ },
+ "470n": {
+  "lcsc": "C1623",
+  "mpn": "CL10B474KA8NNNC",
+  "package": "0603",
+  "spec": "470 nF 25 V X7R",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '470nF 0603 25V', ratings read from its listing",
+  "queries": [
+   "470nF 0603 25V",
+   "470nF 0603 50V"
+  ],
+  "need": {
+   "pkg": "0603",
+   "v_min": 25,
+   "cap": "470nF"
+  },
+  "stock": 1042453,
+  "basic": true,
+  "checked": "2026-11-27T22:39:32Z"
+ },
+ "680n": {
+  "lcsc": "C327005",
+  "mpn": "CC0603KRX5R8BB684",
+  "package": "0603",
+  "spec": "680 nF 25 V X5R",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '680nF 0603 25V', ratings read from its listing",
+  "queries": [
+   "680nF 0603 25V",
+   "680nF 0603 50V"
+  ],
+  "need": {
+   "pkg": "0603",
+   "v_min": 25,
+   "cap": "680nF"
+  },
+  "stock": 186721,
+  "basic": false,
+  "checked": "2026-11-27T22:39:33Z",
+  "spec_note": "dielectric read from the maker part number (Samsung CL: letter after the size code, A = X5R, B = X7R; TDK/Taiyo C7 = X7S)"
+ },
+ "10u 50V": {
+  "lcsc": "C337485",
+  "mpn": "UMK325AB7106KM-P",
+  "package": "1210",
+  "spec": "10 uF 50 V X7R",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '10uF 1210 50V', ratings read from its listing",
+  "queries": [
+   "10uF 1210 50V"
+  ],
+  "need": {
+   "pkg": "1210",
+   "v_min": 50,
+   "cap": "10uF"
+  },
+  "stock": 191615,
+  "basic": false,
+  "checked": "2026-11-27T22:39:34Z"
+ },
+ "50V 470u": {
+  "lcsc": "C242083",
+  "mpn": "50ME470CA",
+  "package": "Radial D10x20 P5.0",
+  "spec": "aluminium electrolytic 470 uF 50 V, radial 10 x 20 mm, 5 mm pitch (SUNCON ME series)",
+  "verified": false,
+  "basic": false,
+  "source": "JLCPCB product page for C242083 lists SUNCON 50ME470CA, 470 uF 50 V, D10 x L20 mm, 5 mm pitch, Extended (read 2026-11-28). Ripple and stock not shown there: run `benchwright lookup` and check the data sheet's ripple against BUS-CAP-RIPPLE",
+  "queries": [
+   "50ME470CA",
+   "470uF 50V radial 10x20"
+  ],
+  "need": {
+   "pkg": "D10",
+   "mpn_prefix": "50ME470",
+   "v_min": 50
+  }
+ },
+ "4.7u 100V": {
+  "lcsc": "C385986",
+  "mpn": "HMK325C7475KMHPE",
+  "package": "1210",
+  "spec": "4.7 uF 100 V X7S",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '4.7uF 1210 100V', ratings read from its listing",
+  "queries": [
+   "4.7uF 1210 100V"
+  ],
+  "need": {
+   "pkg": "1210",
+   "v_min": 100,
+   "cap": "4.7uF"
+  },
+  "stock": 56518,
+  "basic": false,
+  "checked": "2026-11-27T22:39:35Z",
+  "spec_note": "dielectric read from the maker part number (Samsung CL: letter after the size code, A = X5R, B = X7R; TDK/Taiyo C7 = X7S)"
+ },
+ "22R": {
+  "lcsc": "C25092",
+  "mpn": "0402WGF220JTCE",
+  "package": "0402",
+  "spec": "22 ohm 1 %",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '22Ω 0402 1%', ratings read from its listing",
+  "queries": [
+   "22Ω 0402 1%"
+  ],
+  "need": {
+   "pkg": "0402",
+   "res": "22Ω"
+  },
+  "stock": 6382852,
+  "basic": true,
+  "checked": "2026-11-27T22:39:36Z"
+ },
+ "10R": {
+  "lcsc": "C25077",
+  "mpn": "0402WGF100JTCE",
+  "package": "0402",
+  "spec": "10 ohm 1 %",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '10Ω 0402 1%', ratings read from its listing",
+  "queries": [
+   "10Ω 0402 1%",
+   "10ohm 0402"
+  ],
+  "need": {
+   "pkg": "0402",
+   "res": "10Ω"
+  },
+  "stock": 3107770,
+  "basic": true,
+  "checked": "2026-11-27T22:39:37Z"
+ },
+ "4.7R": {
+  "lcsc": "C2909356",
+  "mpn": "FRC0402F4R70TS",
+  "package": "0402",
+  "spec": "4.7 ohm 1 %",
+  "verified": true,
+  "source": "JLCPCB part search, found by search '4.7Ω 0402 1%', ratings read from its listing",
+  "queries": [
+   "4.7Ω 0402 1%"
+  ],
+  "need": {
+   "pkg": "0402",
+   "res": "4.7Ω"
+  },
+  "stock": 741149,
+  "basic": false,
+  "checked": "2026-11-27T22:39:38Z"
+ },
+ "N30V-1M2": {
+  "lcsc": "C534283",
+  "mpn": "BSC011N03LSI",
+  "package": "PowerPAK SO-8",
+  "spec": "N-MOSFET 30 V, <=1.2 mOhm, Qg <=46 nC",
+  "verified": true,
+  "source": "JLCPCB part search, found by search 'BSC011N03LS', ratings read from its listing",
+  "queries": [
+   "BSC011N03LS",
+   "N-Channel MOSFET 30V TDSON-8",
+   "N-Channel 30V PDFN5x6"
+  ],
+  "need": {
+   "v_min": 30,
+   "rds_max": 1.2,
+   "nch": true
+  },
+  "stock": 297,
+  "basic": false,
+  "checked": "2026-11-27T22:39:39Z"
+ },
+ "N40V-1M6": {
+  "lcsc": "C534294",
+  "mpn": "BSC016N04LS G",
+  "package": "PowerPAK SO-8",
+  "spec": "N-MOSFET 40 V, <=1.6 mOhm, Qg <=52 nC",
+  "verified": true,
+  "source": "JLCPCB part search, found by search 'BSC016N04LS', ratings read from its listing",
+  "queries": [
+   "BSC016N04LS",
+   "BSC014N04LS",
+   "N-Channel MOSFET 40V TDSON-8",
+   "N-Channel 40V PDFN5x6"
+  ],
+  "need": {
+   "v_min": 40,
+   "rds_max": 1.6,
+   "nch": true
+  },
+  "stock": 4692,
+  "basic": false,
+  "checked": "2026-11-27T22:39:39Z"
+ },
+ "N60V-2M8": {
+  "lcsc": "C49108762",
+  "mpn": "BSC028N06NS(ES)",
+  "package": "PowerPAK SO-8",
+  "spec": "N-MOSFET 60 V, <=2.8 mOhm, Qg <=48 nC",
+  "verified": true,
+  "source": "JLCPCB part search, found by search 'BSC028N06NS', ratings read from its listing",
+  "queries": [
+   "BSC028N06NS",
+   "BSC026N06NS",
+   "N-Channel MOSFET 60V TDSON-8",
+   "N-Channel 60V PDFN5x6"
+  ],
+  "need": {
+   "v_min": 60,
+   "rds_max": 2.8,
+   "nch": true
+  },
+  "stock": 4926,
+  "basic": false,
+  "checked": "2026-11-27T22:39:40Z"
+ },
+ "N80V-4M5": {
+  "lcsc": "C534333",
+  "mpn": "BSC040N08NS5",
+  "package": "PowerPAK SO-8",
+  "spec": "N-MOSFET 80 V, <=4.5 mOhm, Qg <=44 nC",
+  "verified": true,
+  "source": "JLCPCB part search, found by search 'BSC040N08NS5', ratings read from its listing",
+  "queries": [
+   "BSC040N08NS5",
+   "BSC047N08NS3",
+   "N-Channel MOSFET 80V TDSON-8"
+  ],
+  "need": {
+   "v_min": 80,
+   "rds_max": 4.5,
+   "nch": true
+  },
+  "stock": 1577,
+  "basic": false,
+  "checked": "2026-11-27T22:39:41Z"
+ },
+ "SMBJ30A": {
+  "lcsc": "C113998",
+  "mpn": "SMBJ30A",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ30A (SMB), stand-off 30 V, clamp 48.4 V",
+  "verified": true,
+  "source": "JLCPCB part search, found by search 'SMBJ30A', ratings read from its listing",
+  "queries": [
+   "SMBJ30A",
+   "SMBJ33A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ30A"
+  },
+  "stock": 135956,
+  "basic": false,
+  "checked": "2026-11-27T22:39:43Z"
+ },
+ "SMBJ28A": {
+  "lcsc": "C96335",
+  "mpn": "SMBJ28A-TR",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ28A (SMB), stand-off 28 V, clamp 45.4 V (6S packs)",
+  "verified": false,
+  "source": "LCSC and JLCPCB product pages for C96335 both list ST SMBJ28A-TR, SMB (DO-214AA), stand-off 28 V, breakdown 31.1 V, clamp 45.4 V, 600 W (read 2026-11-28); JLCPCB marks it Extended. Stock was not confirmed by JLCPCB's part search: run `benchwright lookup`",
+  "queries": [
+   "SMBJ28A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ28A"
+  },
+  "basic": false
+ },
+ "SMBJ18A": {
+  "lcsc": "",
+  "mpn": "",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ18A (SMB) (4S packs)",
+  "verified": false,
+  "source": "to look up",
+  "queries": [
+   "SMBJ18A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ18A"
+  }
+ },
+ "SMBJ22A": {
+  "lcsc": "",
+  "mpn": "",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ22A (SMB) (5S packs)",
+  "verified": false,
+  "source": "to look up",
+  "queries": [
+   "SMBJ22A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ22A"
+  }
+ },
+ "SMBJ36A": {
+  "lcsc": "",
+  "mpn": "",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ36A (SMB) (8S packs)",
+  "verified": false,
+  "source": "to look up",
+  "queries": [
+   "SMBJ36A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ36A"
+  }
+ },
+ "SMBJ45A": {
+  "lcsc": "",
+  "mpn": "",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ45A (SMB) (10S packs)",
+  "verified": false,
+  "source": "to look up",
+  "queries": [
+   "SMBJ45A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ45A"
+  }
+ },
+ "SMBJ54A": {
+  "lcsc": "",
+  "mpn": "",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ54A (SMB) (12S packs)",
+  "verified": false,
+  "source": "to look up",
+  "queries": [
+   "SMBJ54A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ54A"
+  }
+ },
+ "SMBJ15A": {
+  "lcsc": "",
+  "mpn": "",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ15A (SMB) (3S packs)",
+  "verified": false,
+  "source": "to look up",
+  "queries": [
+   "SMBJ15A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ15A"
+  }
+ },
+ "SMBJ12A": {
+  "lcsc": "",
+  "mpn": "",
+  "package": "SMB",
+  "spec": "TVS diode SMBJ12A (SMB) (2S packs)",
+  "verified": false,
+  "source": "to look up",
+  "queries": [
+   "SMBJ12A"
+  ],
+  "need": {
+   "pkg": "SMB",
+   "mpn_prefix": "SMBJ12A"
+  }
+ }
+}

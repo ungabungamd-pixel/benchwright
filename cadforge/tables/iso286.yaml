@@ -1,0 +1,43 @@
+# CAD_RULES §12.4 ISO 286 limit deviations (rules-2026.11.26-draft1). Conf S throughout (secondary reproductions:
+# SimplyBearings, Wikipedia, AMES); the s6 cells outside 10-18 mm are marked U in CAD_RULES and stay U here.
+# Deviations are micrometres, [upper, lower]. A band "lo-hi" means "over lo up to and including hi".
+# Pinned by cadforge/tests/golden/test_iso286_table.py.
+meta:
+  table: iso286
+  cad_rules: "§12.4"
+  unit: um
+src: [iso286]
+conf: S
+bands:
+  "3-6": [3, 6]
+  "6-10": [6, 10]
+  "10-18": [10, 18]
+  "18-30": [18, 30]
+  "30-50": [30, 50]
+holes:
+  H7: {"3-6": [12, 0], "6-10": [15, 0], "10-18": [18, 0], "18-30": [21, 0], "30-50": [25, 0]}
+shafts:
+  g6: {"3-6": [-4, -12], "6-10": [-5, -14], "10-18": [-6, -17], "18-30": [-7, -20], "30-50": [-9, -25]}
+  h6: {"3-6": [0, -8], "6-10": [0, -9], "10-18": [0, -11], "18-30": [0, -13], "30-50": [0, -16]}
+  f7: {"3-6": [-10, -22], "6-10": [-13, -28], "10-18": [-16, -34], "18-30": [-20, -41], "30-50": [-25, -50]}
+  k6: {"3-6": [9, 1], "6-10": [10, 1], "10-18": [12, 1], "18-30": [15, 2], "30-50": [18, 2]}
+  n6: {"3-6": [16, 8], "6-10": [19, 10], "10-18": [23, 12], "18-30": [28, 15], "30-50": [33, 17]}
+  p6: {"3-6": [20, 12], "6-10": [24, 15], "10-18": [29, 18], "18-30": [35, 22], "30-50": [42, 26]}
+  s6: {"3-6": [27, 19], "6-10": [32, 23], "10-18": [39, 28], "18-30": [48, 35], "30-50": [59, 43]}
+# Cells CAD_RULES marks U ("s6 outside 10-18 mm"): a fit computed from them has conf U, so FIT-ISO286-01 can only WARN.
+unverified:
+  s6: ["3-6", "6-10", "18-30", "30-50"]
+# Preferred fits (CAD_RULES §12.4). `category` is the class category FIT-ISO286-01 compares with the computed one
+# (D: derived from the fit name; the golden test proves it matches the tabulated deviations in every band).
+# tabulated: false = a zone is not in this file (H11, c11, H9, d9, H8, u6): fill from an owned ISO 286-2 copy first.
+preferred_fits:
+  H11/c11: {name: loose running, category: clearance, tabulated: false}
+  H9/d9: {name: free running, category: clearance, tabulated: false}
+  H8/f7: {name: close running, category: clearance, tabulated: false}
+  H7/g6: {name: sliding, category: clearance, tabulated: true}
+  H7/h6: {name: locational clearance, category: clearance, tabulated: true}
+  H7/k6: {name: transition, category: transition, tabulated: true}
+  H7/n6: {name: light press / transition, category: transition, tabulated: true}
+  H7/p6: {name: locational interference (press), category: interference, tabulated: true}
+  H7/s6: {name: medium drive, category: interference, tabulated: true}
+  H7/u6: {name: force/shrink, category: interference, tabulated: false}

@@ -1,0 +1,46 @@
+{
+ "id": "eng_economics.passenger_auto_depreciation_limits",
+ "title": "Maximum yearly depreciation deduction for passenger automobiles (Sec. 280F limits, IRS Pub 946 ch. 5)",
+ "description": "U.S. federal limit on the depreciation deduction (including any section 179 deduction and special depreciation allowance) for a passenger automobile - a car, or a truck or van rated 6,000 lb gross vehicle weight or less - by the calendar year it was placed in service and the recovery year. The limit is for 100 % business/investment use; multiply it by the business-use share.",
+ "confidence": "high",
+ "key": ["placed_in_service_year"],
+ "interpolation": "none",
+ "valid_range": "passenger automobiles (including trucks and vans) placed in service 2018-2025; 12-month tax year. The no-allowance limits (year_1 .. year_4_and_later) are the same whether the vehicle was acquired before or after September 27, 2017 (Pub 463 (2025) table for vehicles acquired before September 28, 2017)",
+ "columns": {
+  "placed_in_service_year": {"type": "int", "description": "calendar year the vehicle was placed in service (row key)"},
+  "year_1": {"unit": "USD", "description": "1st-year limit when NO special depreciation allowance is claimed (or the vehicle is not qualified property): the table footnote figure"},
+  "year_1_with_special_allowance": {"unit": "USD", "description": "1st-year limit when the special depreciation allowance is claimed (main table figure); not used by depreciation_macrs, which covers the no-allowance case only"},
+  "year_2": {"unit": "USD", "description": "2nd-year limit"},
+  "year_3": {"unit": "USD", "description": "3rd-year limit"},
+  "year_4_and_later": {"unit": "USD", "description": "limit for the 4th and each later year, including years after the recovery period in which unrecovered basis is deducted"}
+ },
+ "sources": {"irs946": {"citation": "Internal Revenue Service, Publication 946 (2025), How To Depreciate Property, ch. 5 'Additional Rules for Listed Property', section 'Do the Passenger Automobile Limits Apply?', table 'Maximum Depreciation Deduction for Passenger Automobiles (Including Trucks and Vans) Acquired After September 27, 2017, and Placed in Service Before 2026' and its footnotes 1-7", "url": "https://www.irs.gov/publications/p946"},
+             "irs463": {"citation": "Internal Revenue Service, Publication 463 (2025), Travel, Gift, and Car Expenses, ch. 4 'Transportation', section 'Depreciation Limits', tables 'Maximum Depreciation Deduction for Passenger Automobiles (Including Trucks and Vans) Acquired After September 27, 2017, and Placed in Service During 2018 or Later' (footnotes 1-7) and '... Acquired Before September 28, 2017, and Placed in Service During 2018-2025'", "url": "https://www.irs.gov/publications/p463"}},
+ "notes": ["Values read digit by digit from the HTML editions of Pub 946 (2025) and Pub 463 (2025) (irs.gov, 2026-11); the two publications agree on every value except the 2020 no-allowance year-1 limit (see that row).",
+           "The year_1 column is the footnote figure ('If you elected not to claim any special depreciation allowance or the vehicle is not qualified property, the maximum depreciation deduction is ...').",
+           "Business use below 100 %: multiply each limit by the business/investment-use share (Pub 946 ch. 5 caution). A short tax year reduces the limit pro rata (months / 12).",
+           "Electric passenger automobiles placed in service after 2006 use this same table (Pub 946 ch. 5 'Electric Vehicles').",
+           "The limits do not apply to vehicles over 6,000 lb GVWR, vehicles used to carry persons or property for hire, ambulances/hearses used in a business, qualified nonpersonal-use trucks and vans, or cars held for leasing by a business regularly engaged in leasing them (Pub 946 ch. 5)."],
+ "rows": [
+  {"placed_in_service_year": 2025, "year_1": 12200, "year_1_with_special_allowance": 20200, "year_2": 19600, "year_3": 11800, "year_4_and_later": 7060, "source": "irs946", "locator": "row 2025 (year 1 without special allowance: footnote 1)"},
+  {"placed_in_service_year": 2024, "year_1": 12400, "year_1_with_special_allowance": 20400, "year_2": 19800, "year_3": 11900, "year_4_and_later": 7160, "source": "irs946", "locator": "row 2024 (footnote 2)"},
+  {"placed_in_service_year": 2023, "year_1": 12200, "year_1_with_special_allowance": 20200, "year_2": 19500, "year_3": 11700, "year_4_and_later": 6960, "source": "irs946", "locator": "row 2023 (footnote 3)"},
+  {"placed_in_service_year": 2022, "year_1": 11200, "year_1_with_special_allowance": 19200, "year_2": 18000, "year_3": 10800, "year_4_and_later": 6460, "source": "irs946", "locator": "row 2022 (footnote 4)"},
+  {"placed_in_service_year": 2021, "year_1": 10200, "year_1_with_special_allowance": 18200, "year_2": 16400, "year_3": 9800, "year_4_and_later": 5860, "source": "irs946", "locator": "row 2021 (footnote 5)"},
+  {"placed_in_service_year": 2020, "year_1": 10100, "year_1_with_special_allowance": 18100, "year_2": 16100, "year_3": 9700, "year_4_and_later": 5760, "source": "irs946", "locator": "row 2020", "cell_sources": {"year_1": {"source": "irs463", "locator": "table '... Acquired After September 27, 2017 ...', row 2019-2020, footnote 6 ($10,100); also row 2020 of the '... Acquired Before September 28, 2017 ...' table ($10,100)"}}, "note": "Pub 946 (2025) HTML marks the 2020 row with footnote 5 ($10,200, shared with 2021); Pub 463 (2025) gives $10,100 in two tables, so $10,100 is used"},
+  {"placed_in_service_year": 2019, "year_1": 10100, "year_1_with_special_allowance": 18100, "year_2": 16100, "year_3": 9700, "year_4_and_later": 5760, "source": "irs946", "locator": "row 2019 (footnote 6)"},
+  {"placed_in_service_year": 2018, "year_1": 10000, "year_1_with_special_allowance": 18000, "year_2": 16000, "year_3": 9600, "year_4_and_later": 5760, "source": "irs946", "locator": "row 2018 (footnote 7)"}
+ ],
+ "checks": [
+  {"where": {"placed_in_service_year": 2025}, "column": "year_1", "expected": 12200, "rel_tol": 0,
+   "source": "IRS Pub 946 (2025) ch. 5 'Maximum Depreciation Deduction' Example: car placed in service April 15, 2025, no special allowance: 'below the maximum depreciation deduction of $12,200 for passenger automobiles placed in service in 2025'"},
+  {"where": {"placed_in_service_year": 2019}, "column": "year_1", "expected": 10100, "rel_tol": 0,
+   "source": "IRS Pub 946 (2025) ch. 5 table for passenger automobiles acquired before September 28, 2017 and placed in service before 2020, footnote 1 (2019, no special allowance): $10,100"},
+  {"where": {"placed_in_service_year": 2018}, "column": "year_2", "expected": 16000, "rel_tol": 0,
+   "source": "IRS Pub 946 (2025) ch. 5 table for passenger automobiles acquired before September 28, 2017 and placed in service before 2020, row 2018: 2nd year $16,000"},
+  {"where": {"placed_in_service_year": 2020}, "column": "year_1", "expected": 10100, "rel_tol": 0,
+   "source": "IRS Pub 463 (2025) ch. 4 table for passenger automobiles acquired before September 28, 2017 and placed in service during 2018-2025, row 2020: 1st year $10,100"},
+  {"where": {"placed_in_service_year": 2019}, "column": "year_4_and_later", "expected": 5760, "rel_tol": 0,
+   "source": "IRS Pub 463 (2025) ch. 4 'Deductions in years after the recovery period' Example (car placed in service April 2019): 'the lesser of $5,760 or your remaining unrecovered basis'"}
+ ]
+}

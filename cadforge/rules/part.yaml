@@ -1,0 +1,112 @@
+# cadforge rule rows, family 'part' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: PART-VALID-01
+  statement: The part is exactly one valid, closed solid
+  level: part
+  process: [all]
+  sev:
+    ERROR: n_solids != solids_required or not is_valid or not watertight or volume_mm3 <= 0
+  params:
+    solids_required: 1
+    tess_tol: 0.05
+  inputs:
+    n_solids: number of solids in the stamped shape
+    is_valid: BRepCheck_Analyzer IsValid()
+    watertight: trimesh is_watertight on a tess_tol tessellation
+    volume_mm3: solid volume (mm3)
+  check: cadforge.checks.part.valid
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: return exactly ONE closed solid in `result` (union everything; no stray faces or shells)
+  tests: [golden/test_rule_thresholds.py]
+- id: PART-SPEC-01
+  statement: The part stays inside its contract envelope
+  level: part
+  process: [all]
+  sev:
+    ERROR: excess_mm > tol + eps
+  params:
+    tol: 0.05
+  inputs:
+    excess_mm: largest distance the part bbox lies outside contract.envelope, part frame (0 if inside)
+  check: cadforge.checks.part.envelope
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: stay inside contract.envelope (part frame); read sizes from P[...]
+  tests: [golden/test_rule_thresholds.py]
+- id: PART-SPEC-02
+  statement: No passing by deleting features
+  level: part
+  process: [all]
+  sev:
+    ERROR: features_missing > 0 or underfilled_axes > 0 or (has_last_accepted and not contract_changed and volume_ratio
+      < volume_ratio_min)
+  params:
+    min_fill_default: 0.9
+    volume_ratio_min: 0.5
+  inputs:
+    features_missing: count of features_required items not found by the classifier
+    underfilled_axes: axes whose bbox span < min_fill[axis] x envelope span (contract min_fill, else min_fill_default)
+    has_last_accepted: a previously accepted build of this part exists
+    contract_changed: the contract changed since that build
+    volume_ratio: volume / volume of the last accepted build
+  check: cadforge.checks.part.no_feature_deletion
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: model every item in features_required and fill the envelope; never pass by deleting features
+  tests: [golden/test_rule_thresholds.py]
+- id: PART-PORT-01
+  statement: Every contract port has geometric evidence at its origin
+  level: part
+  process: [all]
+  sev:
+    ERROR: (port_kind == 'face' and normal_dot < face_normal_dot_min) or (port_kind in ('hole', 'shaft') and (axis_offset
+      > axis_offset_max + eps or axis_angle_deg > axis_angle_max_deg + eps or abs(diameter_error) > diameter_tol + eps or
+      depth_shortfall > eps)) or (port_kind == 'keepout' and common_volume_mm3 > keepout_volume_max_mm3)
+  params:
+    face_normal_dot_min: 0.9999
+    axis_offset_max: 0.02
+    axis_angle_max_deg: 0.25
+    diameter_tol: 0.05
+    keepout_volume_max_mm3: 0.001
+  inputs:
+    port_kind: 'the evidence class, NOT the PortType name: ''face'' | ''hole'' (concave cylinder: bore, hole_clear, hole_tap, hole_selftap,
+      hole_insert, cbore''s clearance hole, nut_trap across flats) | ''shaft'' (convex cylinder: shaft, boss) | ''keepout''; any other
+      value is refused'
+    normal_dot: 'face: best outward normal . port z over planar faces through the origin (-1 if none)'
+    axis_offset: 'hole/shaft: distance from the port origin to the cylinder axis (inf if none)'
+    axis_angle_deg: 'hole/shaft: angle between cylinder axis and port z (deg)'
+    diameter_error: 'hole/shaft: measured diameter - table diameter (mm)'
+    depth_shortfall: 'hole/shaft: declared depth - measured depth (mm, <= 0 when deep enough)'
+    common_volume_mm3: 'keepout: common volume of the keepout solid with the part'
+  enums:
+    port_kind: [face, hole, shaft, keepout]
+  check: cadforge.checks.part.ports
+  src: [harness, assemcad]
+  conf: D
+  waivable: true
+  fix_hint: put a planar face exactly through each face port origin with outward normal +z; leave material at hole ports
+  tests: [golden/test_rule_thresholds.py]
+- id: PART-HYG-01
+  statement: Every contract dimension is read from P[...]; no deprecated API
+  level: part
+  process: [all]
+  sev:
+    WARN: param_literals > 0 or deprecated_calls > 0
+  params:
+    deprecated_api: [Assembly.save]
+  inputs:
+    param_literals: numeric literals in body.py equal to a param value
+    deprecated_calls: calls to an API in deprecated_api
+  check: cadforge.checks.part.hygiene
+  src: [harness, cadquery_changes]
+  conf: D
+  waivable: true
+  fix_hint: read every contract dimension from P['...']; use Assembly.export, not Assembly.save
+  tests: [golden/test_rule_thresholds.py]

@@ -1,0 +1,58 @@
+{
+  "id": "fatigue_fracture.steels_astm_min_strength",
+  "title": "ASTM minimum tensile and yield strengths of some hot-rolled and cold-drawn carbon steels (Shigley Table A-20)",
+  "description": "Deterministic ASTM minimum ultimate tensile strength Sut and yield strength Sy of plain carbon steels, hot-rolled (hr) or cold-drawn (cd), from Shigley's Appendix Table A-20 (SI and US columns). Minimum (not typical) values, as Shigley's fatigue estimates require. Only rows whose values are quoted from Table A-20 in Shigley's public Chapter 6/7 worked examples are verified (high); every other row is UNVERIFIED and excluded from defaults.",
+  "confidence": "unverified",
+  "key": ["steel"],
+  "columns": {
+    "steel": {"type": "text", "description": "AISI/SAE grade and processing, e.g. aisi_1018_cd"},
+    "sut_mpa": {"unit": "MPa", "description": "minimum ultimate tensile strength (SI column)"},
+    "sy_mpa": {"unit": "MPa", "description": "minimum yield strength (SI column)"},
+    "sut_ksi": {"unit": "ksi", "description": "minimum ultimate tensile strength (US column)"},
+    "sy_ksi": {"unit": "ksi", "description": "minimum yield strength (US column)"}
+  },
+  "sources": {
+    "shig8": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008), Appendix A, Table A-20 (appendix not in the publisher's free sample chapters)", "url": ""},
+    "shig8_ch6": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008), Ch. 6 worked examples quoting Table A-20 (publisher's free sample chapter)", "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter06.pdf"},
+    "shig8_ch7": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008), Ch. 7 worked example quoting Table A-20 (publisher's free sample chapter)", "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter07.pdf"}
+  },
+  "notes": [
+    "Verified quotes (checked 2026-11-27 against the text of the free Ch. 6 and Ch. 7 PDFs): 1050 HR Sut = 90 kpsi (Ex. 6-2, p. 278); 1015 HR Sut = 50 kpsi (Ex. 6-8, p. 290); 1050 CD Sut = 690 MPa, Sy = 580 MPa (Ex. 6-9, p. 291) and Sut = 100 kpsi, Sy = 84 kpsi (Ex. 6-10, p. 300); 1018 CD Sut = 440 MPa, Sy = 370 MPa (Ex. 6-14, p. 311); 1020 CD Sut = 68 kpsi, Sy = 57 kpsi (Ex. 7-2, pp. 363-365).",
+    "In the verified 1018 CD and 1020 CD rows the column NOT quoted by an example holds the exact unit conversion of the quoted value (1 kpsi = 6.894757 MPa, NIST SP 811), rounded to 4 significant figures, not Table A-20's own printed number in that column (see each row's cell_sources).",
+    "1015 HR and 1050 HR stay UNVERIFIED as whole rows: only their Sut (kpsi) is quoted; Sy and the SI column are not.",
+    "All other rows were transcribed from memory of Table A-20 (8th-10th eds.) and could not be checked against the printed appendix (not in the free sample chapters; no readable public copy found): UNVERIFIED, excluded from defaults, usable only with include_unverified=true."
+  ],
+  "rows": [
+    {"steel": "aisi_1006_hr", "sut_mpa": 300, "sy_mpa": 170, "sut_ksi": 43, "sy_ksi": 24, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10060, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1006_cd", "sut_mpa": 330, "sy_mpa": 280, "sut_ksi": 48, "sy_ksi": 41, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10060, CD); from memory, not checked against the printed table"},
+    {"steel": "aisi_1010_hr", "sut_mpa": 320, "sy_mpa": 180, "sut_ksi": 47, "sy_ksi": 26, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10100, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1010_cd", "sut_mpa": 370, "sy_mpa": 300, "sut_ksi": 53, "sy_ksi": 44, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10100, CD); from memory, not checked against the printed table"},
+    {"steel": "aisi_1015_hr", "sut_mpa": 340, "sy_mpa": 190, "sut_ksi": 50, "sy_ksi": 27.5, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10150, HR); from memory, not checked against the printed table (its Sut = 50 kpsi matches Ch. 6 Ex. 6-8, p. 290; Sy and SI values unconfirmed)"},
+    {"steel": "aisi_1015_cd", "sut_mpa": 390, "sy_mpa": 320, "sut_ksi": 56, "sy_ksi": 47, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10150, CD); from memory, not checked against the printed table"},
+    {"steel": "aisi_1018_hr", "sut_mpa": 400, "sy_mpa": 220, "sut_ksi": 58, "sy_ksi": 32, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10180, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1018_cd", "sut_mpa": 440, "sy_mpa": 370, "sut_ksi": 63.82, "sy_ksi": 53.66, "source": "shig8_ch6", "locator": "Ch. 6, Ex. 6-14, p. 311: 'From Table A-20 we find the minimum strengths to be Sut = 440 MPa and Sy = 370 MPa'", "confidence": "high", "cell_sources": {"sut_ksi": {"source": "shig8_ch6", "locator": "converted from the quoted 440 MPa (Ex. 6-14, p. 311): 440/6.894757 = 63.82 kpsi; Table A-20's printed US value not checked"}, "sy_ksi": {"source": "shig8_ch6", "locator": "converted from the quoted 370 MPa (Ex. 6-14, p. 311): 370/6.894757 = 53.66 kpsi; Table A-20's printed US value not checked"}}},
+    {"steel": "aisi_1020_hr", "sut_mpa": 380, "sy_mpa": 210, "sut_ksi": 55, "sy_ksi": 30, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10200, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1020_cd", "sut_mpa": 468.8, "sy_mpa": 393.0, "sut_ksi": 68, "sy_ksi": 57, "source": "shig8_ch7", "locator": "Ch. 7, Ex. 7-2, pp. 363-365: '1020 CD, with Sut = 68 kpsi'; yield check n_y = Sy/... with Sy = 57 000 psi", "confidence": "high", "cell_sources": {"sut_mpa": {"source": "shig8_ch7", "locator": "converted from the quoted 68 kpsi (Ex. 7-2): 68*6.894757 = 468.8 MPa; Table A-20's printed SI value not checked"}, "sy_mpa": {"source": "shig8_ch7", "locator": "converted from the quoted 57 kpsi (Ex. 7-2): 57*6.894757 = 393.0 MPa; Table A-20's printed SI value not checked"}}},
+    {"steel": "aisi_1030_hr", "sut_mpa": 470, "sy_mpa": 260, "sut_ksi": 68, "sy_ksi": 37.5, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10300, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1030_cd", "sut_mpa": 520, "sy_mpa": 440, "sut_ksi": 76, "sy_ksi": 64, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10300, CD); from memory, not checked against the printed table"},
+    {"steel": "aisi_1035_hr", "sut_mpa": 500, "sy_mpa": 270, "sut_ksi": 72, "sy_ksi": 39.5, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10350, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1035_cd", "sut_mpa": 550, "sy_mpa": 460, "sut_ksi": 80, "sy_ksi": 67, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10350, CD); from memory, not checked against the printed table"},
+    {"steel": "aisi_1040_hr", "sut_mpa": 520, "sy_mpa": 290, "sut_ksi": 76, "sy_ksi": 42, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10400, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1040_cd", "sut_mpa": 590, "sy_mpa": 490, "sut_ksi": 85, "sy_ksi": 71, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10400, CD); from memory, not checked against the printed table"},
+    {"steel": "aisi_1045_hr", "sut_mpa": 570, "sy_mpa": 310, "sut_ksi": 82, "sy_ksi": 45, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10450, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1045_cd", "sut_mpa": 630, "sy_mpa": 530, "sut_ksi": 91, "sy_ksi": 77, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10450, CD); from memory, not checked against the printed table"},
+    {"steel": "aisi_1050_hr", "sut_mpa": 620, "sy_mpa": 340, "sut_ksi": 90, "sy_ksi": 49.5, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10500, HR); from memory, not checked against the printed table (its Sut = 90 kpsi matches Ch. 6 Ex. 6-2, p. 278; Sy and SI values unconfirmed)"},
+    {"steel": "aisi_1050_cd", "sut_mpa": 690, "sy_mpa": 580, "sut_ksi": 100, "sy_ksi": 84, "source": "shig8_ch6", "locator": "Ch. 6, Ex. 6-9, p. 291 ('From Table A-20 we find Sut = 690 MPa and Sy = 580 MPa') and Ex. 6-10, p. 300 ('From Table A-20, Sut = 100 kpsi and Sy = 84 kpsi')", "confidence": "high"},
+    {"steel": "aisi_1060_hr", "sut_mpa": 680, "sy_mpa": 370, "sut_ksi": 98, "sy_ksi": 54, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10600, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1080_hr", "sut_mpa": 770, "sy_mpa": 420, "sut_ksi": 112, "sy_ksi": 61.5, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10800, HR); from memory, not checked against the printed table"},
+    {"steel": "aisi_1095_hr", "sut_mpa": 830, "sy_mpa": 460, "sut_ksi": 120, "sy_ksi": 66, "source": "shig8", "locator": "App. A, Table A-20 (UNS G10950, HR); from memory, not checked against the printed table"}
+  ],
+  "checks": [
+    {"where": {"steel": "aisi_1050_cd"}, "column": "sut_mpa", "expected": 690, "source": "Shigley 8e Ex. 6-9, p. 291: 'From Table A-20 we find Sut = 690 MPa and Sy = 580 MPa'"},
+    {"where": {"steel": "aisi_1050_cd"}, "column": "sy_ksi", "expected": 84, "source": "Shigley 8e Ex. 6-10, p. 300: 'From Table A-20, Sut = 100 kpsi and Sy = 84 kpsi'"},
+    {"where": {"steel": "aisi_1018_cd"}, "column": "sy_mpa", "expected": 370, "source": "Shigley 8e Ex. 6-14, p. 311: 'Sut = 440 MPa and Sy = 370 MPa'"},
+    {"where": {"steel": "aisi_1020_cd"}, "column": "sy_ksi", "expected": 57, "source": "Shigley 8e Ex. 7-2, p. 365: n_y = 57 000/(...)"},
+    {"where": {"steel": "aisi_1015_hr"}, "column": "sut_ksi", "expected": 50, "include_unverified": true, "source": "Shigley 8e Ex. 6-8, p. 290: 'From Table A-20, Sut = 50 kpsi' (row otherwise UNVERIFIED)"},
+    {"where": {"steel": "aisi_1018_cd"}, "column": "sut_ksi", "expected": "440 MPa", "rel_tol": 0.0001, "source": "exact conversion of the Ex. 6-14 value 440 MPa"}
+  ]
+}

@@ -1,0 +1,95 @@
+{
+ "id": "acoustics.osha_reference_duration",
+ "title": "OSHA 29 CFR 1910.95 reference duration vs A-weighted level (Table G-16a, 5-dB exchange)",
+ "description": "Reference duration T (hours) for which an A-weighted level gives 100 % noise dose under OSHA (criterion 90 dBA for 8 h, 5-dB exchange rate). Log interpolation between rows reproduces T = 8 / 2^((L-90)/5) exactly.",
+ "confidence": "high",
+ "key": [],
+ "axis": "level",
+ "interpolation": "log",
+ "valid_range": "80 - 120 dBA (rows checked); the regulation tabulates 80 - 130 dBA",
+ "columns": {
+  "level": {
+   "unit": "dB",
+   "description": "A-weighted sound level (slow response), dBA"
+  },
+  "duration": {
+   "unit": "h",
+   "description": "reference duration T giving 100 % dose",
+   "interp": "log"
+  }
+ },
+ "sources": {
+  "osha": {
+   "citation": "U.S. OSHA, 29 CFR 1910.95 Occupational noise exposure, Appendix A (accessed 2026-11-27)",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95AppA"
+  }
+ },
+ "notes": [
+  "Rows checked against the OSHA web text of Appendix A (2026-11-27)."
+ ],
+ "rows": [
+  {
+   "level": 80,
+   "duration": 32,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (80 dBA)"
+  },
+  {
+   "level": 85,
+   "duration": 16,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (85 dBA)"
+  },
+  {
+   "level": 90,
+   "duration": 8,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (90 dBA)"
+  },
+  {
+   "level": 95,
+   "duration": 4,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (95 dBA)"
+  },
+  {
+   "level": 100,
+   "duration": 2,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (100 dBA)"
+  },
+  {
+   "level": 105,
+   "duration": 1,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (105 dBA)"
+  },
+  {
+   "level": 110,
+   "duration": 0.5,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (110 dBA)"
+  },
+  {
+   "level": 115,
+   "duration": 0.25,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (115 dBA)"
+  },
+  {
+   "level": 120,
+   "duration": 0.125,
+   "source": "osha",
+   "locator": "Appendix A, Table G-16a (120 dBA)"
+  }
+ ],
+ "checks": [
+  {
+   "at": 92.5,
+   "column": "duration",
+   "expected": 5.656854249492381,
+   "rel_tol": 1e-09,
+   "source": "hand: T = 8 / 2^(2.5/5) = 8 / 1.41421356 = 5.6568542 h (log interpolation between 90 and 95 dBA is exact)"
+  }
+ ]
+}

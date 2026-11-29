@@ -1,0 +1,1115 @@
+{
+ "roles": {
+  "mechanical": {
+   "Qwen3.5-4B-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 0.84,
+    "fails": [
+     {
+      "job": "cad0",
+      "why": [
+       "runs: AttributeError: 'Workplane' object has no attribute 'arc'"
+      ]
+     },
+     {
+      "job": "cad0",
+      "why": [
+       "runs: AttributeError: 'Workplane' object has no attribute 'arc'"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "runs: AttributeError: 'Workplane' object has no attribute 'arc'"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "safe to run: does not parse: invalid syntax (line 4)"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3.8-27B-GGUF": {
+    "passed": "1/6",
+    "rate": 0.17,
+    "median_s": 22.42,
+    "fails": [
+     {
+      "job": "cad0",
+      "why": [
+       "safe to run: imports cq (only cadquery and math)"
+      ]
+     },
+     {
+      "job": "cad0",
+      "why": [
+       "runs: ValueError: Workplane object must have at least one solid on the stack to union!"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "safe to run: imports cq (only cadquery and math)"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "stays in its envelope: x -1..30, z -86..11 mm; allowed x -9..41, z -83..19"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "user.CadQuery-Coder-7B": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 1.14,
+    "fails": [
+     {
+      "job": "cad0",
+      "why": [
+       "an arm, not a block: solid 10 mm off the arm at (4, -18): a block, not a finger",
+       "volume: 10.6 cm3 against 5.1 cm3 parametric (0.6 to 1.6 x)"
+      ]
+     },
+     {
+      "job": "cad0",
+      "why": [
+       "stays in its envelope: x -1..27, z -76..11 mm; allowed x -9..42, z -70..19",
+       "an arm, not a block: solid 10 mm off the arm at (4, -18): a block, not a finger"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "an arm, not a block: solid 10 mm off the arm at (24, -16): a block, not a finger"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "an arm, not a block: solid 10 mm off the arm at (4, -21): a block, not a finger",
+       "volume: 12.1 cm3 against 5.8 cm3 parametric (0.6 to 1.6 x)"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3.5-9B-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 40.25,
+    "fails": [
+     {
+      "job": "cad0",
+      "why": [
+       "answer: no code came back"
+      ]
+     },
+     {
+      "job": "cad0",
+      "why": [
+       "answer: no code came back"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "answer: no code came back"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "answer: no code came back"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3-Coder-30B-A3B-Instruct-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 1.34,
+    "fails": [
+     {
+      "job": "cad0",
+      "why": [
+       "volume: 2.6 cm3 against 5.1 cm3 parametric (0.6 to 1.6 x)"
+      ]
+     },
+     {
+      "job": "cad0",
+      "why": [
+       "stays in its envelope: x -1..27, z -76..11 mm; allowed x -9..42, z -70..19"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "volume: 3.0 cm3 against 5.8 cm3 parametric (0.6 to 1.6 x)"
+      ]
+     },
+     {
+      "job": "cad1",
+      "why": [
+       "one solid: 2 solids after joining the gear hub"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   }
+  },
+  "pcb": {
+   "Qwen3.5-4B-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 1.0,
+    "fails": [
+     {
+      "job": "pcb0",
+      "why": [
+       "+5V: model 0.32 mm, ok; engcalc 0.06 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.18 mm, ok; engcalc 0.01 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb0",
+      "why": [
+       "+5V: model 0.31 mm, ok; engcalc 0.06 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.11 mm, ok; engcalc 0.01 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb1",
+      "why": [
+       "+5V: model 0.36 mm, ok; engcalc 0.10 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.22 mm, ok; engcalc 0.02 mm, ok (within 25 % counts as the same chart reading)",
+       "ESC tap: model 1.98 mm, ok; engcalc 4.09 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb1",
+      "why": [
+       "+5V: model 0.17 mm, ok; engcalc 0.10 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.17 mm, ok; engcalc 0.02 mm, ok (within 25 % counts as the same chart reading)",
+       "ESC tap: model 1.92 mm, ok; engcalc 4.09 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3.8-27B-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 1.45,
+    "fails": [
+     {
+      "job": "pcb0",
+      "why": [
+       "+5V: model 0.22 mm, ok; engcalc 0.06 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.11 mm, ok; engcalc 0.01 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb0",
+      "why": [
+       "+5V: model 0.23 mm, ok; engcalc 0.06 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.11 mm, ok; engcalc 0.01 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb1",
+      "why": [
+       "+5V: model 0.15 mm, ok; engcalc 0.10 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.05 mm, ok; engcalc 0.02 mm, ok (within 25 % counts as the same chart reading)",
+       "ESC tap: model 2.50 mm, ok; engcalc 4.09 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb1",
+      "why": [
+       "+5V: model 0.15 mm, ok; engcalc 0.10 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.08 mm, ok; engcalc 0.02 mm, ok (within 25 % counts as the same chart reading)",
+       "ESC tap: model 2.80 mm, ok; engcalc 4.09 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3.5-9B-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 1.33,
+    "fails": [
+     {
+      "job": "pcb0",
+      "why": [
+       "+5V: model 0.11 mm, ok; engcalc 0.06 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.04 mm, ok; engcalc 0.01 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb0",
+      "why": [
+       "+5V: model 0.32 mm, ok; engcalc 0.06 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.14 mm, ok; engcalc 0.01 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb1",
+      "why": [
+       "+5V: model 0.17 mm, ok; engcalc 0.10 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.08 mm, ok; engcalc 0.02 mm, ok (within 25 % counts as the same chart reading)",
+       "ESC tap: model 2.84 mm, ok; engcalc 4.09 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     },
+     {
+      "job": "pcb1",
+      "why": [
+       "+5V: model 0.17 mm, ok; engcalc 0.10 mm, ok (within 25 % counts as the same chart reading)",
+       "VBAT feed: model 0.09 mm, ok; engcalc 0.02 mm, ok (within 25 % counts as the same chart reading)",
+       "ESC tap: model 1.02 mm, ok; engcalc 4.09 mm, ok (within 25 % counts as the same chart reading)"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   }
+  },
+  "coding": {
+   "Qwen3.5-4B-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 0.97,
+    "fails": [
+     {
+      "job": "fw0",
+      "why": [
+       "ARM_GRIPPER_SERVO: not a parameter this wiring uses",
+       "ARM_GRIPPER_GRAB_PULSE_US: not a parameter this wiring uses",
+       "ARM_GRIPPER_RELEASE_PULSE_US: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw0",
+      "why": [
+       "ARM_GRIPPER: not a parameter this wiring uses",
+       "ARM_GRIPPER_GRAB_PULSE: not a parameter this wiring uses",
+       "ARM_GRIPPER_RELEASE_PULSE: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw1",
+      "why": [
+       "ARM_GRIPPER_LIB: not a parameter this wiring uses",
+       "ARM_GRIPPER_SERVO: not a parameter this wiring uses",
+       "ARM_GRIPPER_GRAB_PULSE_US: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw1",
+      "why": [
+       "ARM_SERVO_GRIPPER_ENABLE: not a parameter this wiring uses",
+       "ARM_SERVO_GRIPPER_SERVO_OUTPUT: not a parameter this wiring uses",
+       "ARM_SERVO_GRIPPER_GRAB_PULSE_US: not a parameter this wiring uses"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3.8-27B-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 2.15,
+    "fails": [
+     {
+      "job": "fw0",
+      "why": [
+       "SERVO9_FUNCTION: 100, must be 28",
+       "SERVO9_MIN: not a parameter this wiring uses",
+       "SERVO9_MAX: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw0",
+      "why": [
+       "SERVO9_FUNCTION: 100, must be 28",
+       "SERVO9_MIN: not a parameter this wiring uses",
+       "SERVO9_MAX: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw1",
+      "why": [
+       "SERVO9_FUNCTION: 100, must be 28",
+       "SERVO9_MIN: not a parameter this wiring uses",
+       "SERVO9_MAX: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw1",
+      "why": [
+       "SERVO9_FUNCTION: 100, must be 28",
+       "SERVO9_MIN: not a parameter this wiring uses",
+       "SERVO9_MAX: not a parameter this wiring uses"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3.5-9B-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 1.47,
+    "fails": [
+     {
+      "job": "fw0",
+      "why": [
+       "SERVO_GRIPPER_ENABLE: not a parameter this wiring uses",
+       "SERVO_GRIPPER_OUTPUT: not a parameter this wiring uses",
+       "SERVO_GRIPPER_MIN_PULSE: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw0",
+      "why": [
+       "SERVO_GRIPPER_ENABLE: not a parameter this wiring uses",
+       "SERVO_GRIPPER_MIN_PULSE: not a parameter this wiring uses",
+       "SERVO_GRIPPER_MAX_PULSE: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw1",
+      "why": [
+       "SERVO_GRIPPER_ENABLE: not a parameter this wiring uses",
+       "SERVO_GRIPPER_GRAB: not a parameter this wiring uses",
+       "SERVO_GRIPPER_RELEASE: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw1",
+      "why": [
+       "SERVO_GRIPPER_ENABLE: not a parameter this wiring uses",
+       "SERVO_GRIPPER_GRAB: not a parameter this wiring uses",
+       "SERVO_GRIPPER_RELEASE: not a parameter this wiring uses"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3-Coder-30B-A3B-Instruct-GGUF": {
+    "passed": "0/6",
+    "rate": 0.0,
+    "median_s": 0.7,
+    "fails": [
+     {
+      "job": "fw0",
+      "why": [
+       "GRIPPER_TYPE: not a parameter this wiring uses",
+       "GRIPPER_SERVO_OUT: not a parameter this wiring uses",
+       "GRIPPER_GRAB_PULSE: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw0",
+      "why": [
+       "GRIPPER_TYPE: not a parameter this wiring uses",
+       "GRIPPER_SERVO_OUT: not a parameter this wiring uses",
+       "GRIPPER_GRAB_PULSE: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw1",
+      "why": [
+       "GRIPPER_TYPE: not a parameter this wiring uses",
+       "GRIPPER_SERVO_OUT: not a parameter this wiring uses",
+       "GRIPPER_GRAB_PULSE: not a parameter this wiring uses"
+      ]
+     },
+     {
+      "job": "fw1",
+      "why": [
+       "GRIPPER_TYPE: not a parameter this wiring uses",
+       "GRIPPER_SERVO_OUT: not a parameter this wiring uses",
+       "GRIPPER_GRAB_PULSE: not a parameter this wiring uses"
+      ]
+     }
+    ],
+    "looks_scores": {}
+   }
+  },
+  "general": {
+   "Qwen3.5-4B-GGUF": {
+    "passed": "3/3",
+    "rate": 1.0,
+    "median_s": 1.87,
+    "fails": [],
+    "looks_scores": {}
+   },
+   "Qwen3.8-27B-GGUF": {
+    "passed": "3/3",
+    "rate": 1.0,
+    "median_s": 2.82,
+    "fails": [],
+    "looks_scores": {}
+   },
+   "Qwen3.5-9B-GGUF": {
+    "passed": "3/3",
+    "rate": 1.0,
+    "median_s": 2.14,
+    "fails": [],
+    "looks_scores": {}
+   }
+  },
+  "helper": {
+   "Qwen3.5-4B-GGUF": {
+    "passed": "3/3",
+    "rate": 1.0,
+    "median_s": 0.35,
+    "fails": [],
+    "looks_scores": {}
+   },
+   "Qwen3.8-27B-GGUF": {
+    "passed": "3/3",
+    "rate": 1.0,
+    "median_s": 0.71,
+    "fails": [],
+    "looks_scores": {}
+   },
+   "LFM3-1.7B-GGUF": {
+    "passed": "2/3",
+    "rate": 0.67,
+    "median_s": 0.17,
+    "fails": [
+     {
+      "job": "wt0",
+      "why": [
+       "valid weights: {'cost': 5, 'looks': 4, 'mass': 0.8, 'performance': 3}",
+       "cost weighs most: "
+      ]
+     }
+    ],
+    "looks_scores": {}
+   },
+   "Qwen3-4B-Instruct-2507-GGUF": {
+    "passed": "3/3",
+    "rate": 1.0,
+    "median_s": 0.2,
+    "fails": [],
+    "looks_scores": {}
+   },
+   "Qwen3.5-9B-GGUF": {
+    "passed": "3/3",
+    "rate": 1.0,
+    "median_s": 0.45,
+    "fails": [],
+    "looks_scores": {}
+   }
+  },
+  "vision": {
+   "Qwen3.5-4B-GGUF": {
+    "passed": "4/4",
+    "rate": 1.0,
+    "median_s": 0.91,
+    "fails": [],
+    "looks_scores": {
+     "look0": [
+      "3",
+      "3"
+     ],
+     "look1": [
+      "2",
+      "3"
+     ]
+    }
+   },
+   "Qwen3.8-27B-GGUF": {
+    "passed": "4/4",
+    "rate": 1.0,
+    "median_s": 1.79,
+    "fails": [],
+    "looks_scores": {
+     "look0": [
+      "3",
+      "3"
+     ],
+     "look1": [
+      "3",
+      "3"
+     ]
+    }
+   },
+   "MiniCPM-V-4.6-GGUF": {
+    "passed": "4/4",
+    "rate": 1.0,
+    "median_s": 0.38,
+    "fails": [],
+    "looks_scores": {
+     "look0": [
+      "8.0",
+      "8.0"
+     ],
+     "look1": [
+      "8.0",
+      "8.0"
+     ]
+    }
+   },
+   "Qwen3.5-9B-GGUF": {
+    "passed": "4/4",
+    "rate": 1.0,
+    "median_s": 1.01,
+    "fails": [],
+    "looks_scores": {
+     "look0": [
+      "2.1",
+      "2.1"
+     ],
+     "look1": [
+      "3.2",
+      "2.9"
+     ]
+    }
+   }
+  }
+ },
+ "profiles": [
+  {
+   "kind": "sequence",
+   "profile": "gpu-8gb",
+   "max_loaded_models": 1,
+   "calls": 9,
+   "loads": 3,
+   "load_s": 11.33,
+   "answer_s": 11.0,
+   "wall_s": 22.35,
+   "steps": [
+    {
+     "role": "general",
+     "model": "Qwen3.5-4B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 3.01,
+     "evicted": [],
+     "answer_seconds": 2.11,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.5-4B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.9,
+     "ok": true
+    },
+    {
+     "role": "helper",
+     "model": "Qwen3.5-4B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 0.44,
+     "ok": true
+    },
+    {
+     "role": "mechanical",
+     "model": "user.CadQuery-Coder-7B",
+     "loaded": "cold",
+     "load_seconds": 4.06,
+     "evicted": [
+      "Qwen3.5-4B-GGUF"
+     ],
+     "answer_seconds": 1.2,
+     "ok": true
+    },
+    {
+     "role": "coding",
+     "model": "Qwen3.5-4B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 4.26,
+     "evicted": [
+      "CadQuery-Coder-7B"
+     ],
+     "answer_seconds": 1.04,
+     "ok": true
+    },
+    {
+     "role": "pcb",
+     "model": "Qwen3.5-4B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 0.88,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.5-4B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 0.85,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.5-4B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 0.77,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.5-4B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.81,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "kind": "sequence",
+   "profile": "gpu-16gb",
+   "max_loaded_models": 3,
+   "calls": 9,
+   "loads": 3,
+   "load_s": 6.0,
+   "answer_s": 12.89,
+   "wall_s": 18.91,
+   "steps": [
+    {
+     "role": "general",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 2.54,
+     "evicted": [],
+     "answer_seconds": 2.35,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.16,
+     "ok": true
+    },
+    {
+     "role": "helper",
+     "model": "LFM3-1.7B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 1.7,
+     "evicted": [],
+     "answer_seconds": 0.23,
+     "ok": true
+    },
+    {
+     "role": "mechanical",
+     "model": "user.CadQuery-Coder-7B",
+     "loaded": "cold",
+     "load_seconds": 1.77,
+     "evicted": [],
+     "answer_seconds": 1.11,
+     "ok": true
+    },
+    {
+     "role": "coding",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.32,
+     "ok": true
+    },
+    {
+     "role": "pcb",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.3,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.03,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 0.99,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.4,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "kind": "sequence",
+   "profile": "gpu-24gb",
+   "max_loaded_models": 4,
+   "calls": 9,
+   "loads": 4,
+   "load_s": 9.23,
+   "answer_s": 11.91,
+   "wall_s": 21.17,
+   "steps": [
+    {
+     "role": "general",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 2.47,
+     "evicted": [],
+     "answer_seconds": 2.21,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.06,
+     "ok": true
+    },
+    {
+     "role": "helper",
+     "model": "Qwen3-4B-Instruct-2507-GGUF",
+     "loaded": "cold",
+     "load_seconds": 2.36,
+     "evicted": [],
+     "answer_seconds": 0.25,
+     "ok": true
+    },
+    {
+     "role": "mechanical",
+     "model": "user.CadQuery-Coder-7B",
+     "loaded": "cold",
+     "load_seconds": 1.98,
+     "evicted": [],
+     "answer_seconds": 1.26,
+     "ok": true
+    },
+    {
+     "role": "coding",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.43,
+     "ok": true
+    },
+    {
+     "role": "pcb",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.32,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "MiniCPM-V-4.6-GGUF",
+     "loaded": "cold",
+     "load_seconds": 2.43,
+     "evicted": [],
+     "answer_seconds": 0.54,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "MiniCPM-V-4.6-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 0.34,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.5-9B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "kind": "sequence",
+   "profile": "gpu-24gb-single",
+   "max_loaded_models": 1,
+   "calls": 9,
+   "loads": 1,
+   "load_s": 6.86,
+   "answer_s": 34.33,
+   "wall_s": 41.21,
+   "steps": [
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 6.86,
+     "evicted": [],
+     "answer_seconds": 3.16,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.66,
+     "ok": true
+    },
+    {
+     "role": "helper",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 0.69,
+     "ok": true
+    },
+    {
+     "role": "mechanical",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 17.78,
+     "ok": true
+    },
+    {
+     "role": "coding",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.16,
+     "ok": true
+    },
+    {
+     "role": "pcb",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.39,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.62,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.13,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.74,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "kind": "sequence",
+   "profile": "gpu-32gb",
+   "max_loaded_models": 3,
+   "calls": 9,
+   "loads": 3,
+   "load_s": 8.22,
+   "answer_s": 16.76,
+   "wall_s": 24.99,
+   "steps": [
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 5.04,
+     "evicted": [],
+     "answer_seconds": 3.12,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.84,
+     "ok": true
+    },
+    {
+     "role": "helper",
+     "model": "LFM3-1.7B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 1.29,
+     "evicted": [],
+     "answer_seconds": 0.21,
+     "ok": true
+    },
+    {
+     "role": "mechanical",
+     "model": "user.CadQuery-Coder-7B",
+     "loaded": "cold",
+     "load_seconds": 1.89,
+     "evicted": [],
+     "answer_seconds": 1.23,
+     "ok": true
+    },
+    {
+     "role": "coding",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.13,
+     "ok": true
+    },
+    {
+     "role": "pcb",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.42,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.71,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.47,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.63,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "kind": "sequence",
+   "profile": "gpu-64gb",
+   "max_loaded_models": 4,
+   "calls": 9,
+   "loads": 4,
+   "load_s": 12.52,
+   "answer_s": 16.76,
+   "wall_s": 29.31,
+   "steps": [
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 4.54,
+     "evicted": [],
+     "answer_seconds": 2.97,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.77,
+     "ok": true
+    },
+    {
+     "role": "helper",
+     "model": "LFM3-1.7B-GGUF",
+     "loaded": "cold",
+     "load_seconds": 1.29,
+     "evicted": [],
+     "answer_seconds": 0.23,
+     "ok": true
+    },
+    {
+     "role": "mechanical",
+     "model": "user.CadQuery-Coder-7B",
+     "loaded": "cold",
+     "load_seconds": 1.64,
+     "evicted": [],
+     "answer_seconds": 1.17,
+     "ok": true
+    },
+    {
+     "role": "coding",
+     "model": "Qwen3-Coder-30B-A3B-Instruct-GGUF",
+     "loaded": "cold",
+     "load_seconds": 5.05,
+     "evicted": [],
+     "answer_seconds": 1.69,
+     "ok": true
+    },
+    {
+     "role": "pcb",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.49,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.75,
+     "ok": true
+    },
+    {
+     "role": "vision",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 1.98,
+     "ok": true
+    },
+    {
+     "role": "general",
+     "model": "Qwen3.8-27B-GGUF",
+     "loaded": "warm",
+     "answer_seconds": 2.71,
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "loads": [
+  {
+   "kind": "load",
+   "model": "Qwen3.5-4B-GGUF",
+   "seconds": 3.0
+  },
+  {
+   "kind": "load",
+   "model": "Qwen3.8-27B-GGUF",
+   "seconds": 5.41
+  },
+  {
+   "kind": "load",
+   "model": "LFM3-1.7B-GGUF",
+   "seconds": 1.49
+  },
+  {
+   "kind": "load",
+   "model": "Qwen3-4B-Instruct-2507-GGUF",
+   "seconds": 1.59
+  },
+  {
+   "kind": "load",
+   "model": "MiniCPM-V-4.6-GGUF",
+   "seconds": 2.21
+  },
+  {
+   "kind": "load",
+   "model": "user.CadQuery-Coder-7B",
+   "seconds": 2.4
+  },
+  {
+   "kind": "load",
+   "model": "Qwen3.5-9B-GGUF",
+   "seconds": 4.18
+  },
+  {
+   "kind": "load",
+   "model": "Qwen3-Coder-30B-A3B-Instruct-GGUF",
+   "seconds": 5.33
+  }
+ ]
+}

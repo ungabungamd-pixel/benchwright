@@ -1,0 +1,60 @@
+{
+ "weights": {
+  "cost": 2.0,
+  "performance": 3.0,
+  "mass": 2.0,
+  "looks": 3.0,
+  "source": "model"
+ },
+ "scores": {
+  "base": {
+   "cost_usd": 595.3,
+   "performance": 8.76,
+   "mass_g": 1670.0,
+   "looks": 6.0,
+   "looks_why": "electronics under a canopy, tight motor circle",
+   "looks_source": "rule",
+   "errors": 0,
+   "flight_min": 22.8,
+   "tw": 2.25,
+   "overall": 8.34
+  },
+  "cheaper": {
+   "cost_usd": 594.97,
+   "performance": 8.91,
+   "mass_g": 1603.7,
+   "looks": 7.0,
+   "looks_why": "electronics under a canopy, tight motor circle, ASA prints with a matte finish",
+   "looks_source": "rule",
+   "errors": 0,
+   "flight_min": 24.2,
+   "tw": 2.35,
+   "overall": 8.77
+  },
+  "better": {
+   "cost_usd": 601.7,
+   "performance": 8.93,
+   "mass_g": 1598.5,
+   "looks": 6.8,
+   "looks_why": "electronics under a canopy, tight motor circle, nylon-carbon prints with a matte carbon finish",
+   "looks_source": "rule",
+   "errors": 0,
+   "flight_min": 24.3,
+   "tw": 2.36,
+   "overall": 8.7
+  },
+  "sexier": {
+   "cost_usd": 594.97,
+   "performance": 8.91,
+   "mass_g": 1603.7,
+   "looks": 7.0,
+   "looks_why": "electronics under a canopy, tight motor circle, ASA prints with a matte finish",
+   "looks_source": "rule",
+   "errors": 0,
+   "flight_min": 24.2,
+   "tw": 2.35,
+   "overall": 8.77
+  }
+ },
+ "chosen": "cheaper"
+}

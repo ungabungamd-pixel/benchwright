@@ -1,0 +1,55 @@
+{
+ "id": "units_constants_math.reference_conditions",
+ "title": "Standard / normal reference conditions (temperature, pressure) used for gas volumes and dimensions",
+ "description": "The reference temperature and pressure behind 'standard', 'normal' and 'reference' quantities (Nm^3, standard litres, SCFM, gauge calibration). Always state which one a number refers to: they differ by up to 8 % in gas volume.",
+ "confidence": "medium",
+ "key": ["condition"],
+ "columns": {
+  "condition": {"type": "text", "description": "row key"},
+  "name": {"type": "text", "description": "common name"},
+  "temperature": {"unit": "K", "description": "reference temperature"},
+  "pressure": {"unit": "Pa", "description": "reference absolute pressure (null = not part of the definition)"},
+  "relative_humidity": {"unit": "%", "description": "reference relative humidity where the definition fixes one"},
+  "used_for": {"type": "text", "description": "typical use"}
+ },
+ "sources": {
+  "iupac": {"citation": "IUPAC Compendium of Chemical Terminology (Gold Book), entries 'standard conditions for gases' (STP, 1982 recommendation) and 'standard ambient temperature and pressure' (SATP), 2nd ed. (1997), online version", "url": ""},
+  "din1343": {"citation": "DIN 1343:1990, Reference conditions, normal conditions, normal volume; concepts and values", "url": ""},
+  "iso2533": {"citation": "ISO 2533:1975, Standard Atmosphere (sea-level values)", "url": ""},
+  "iso13443": {"citation": "ISO 13443:1996, Natural gas - Standard reference conditions", "url": ""},
+  "iso1": {"citation": "ISO 1:2016, Geometrical product specifications (GPS) - Standard reference temperature for the specification of geometrical and dimensional properties", "url": ""},
+  "iso8778": {"citation": "ISO 8778:2003, Pneumatic fluid power - Standard reference atmosphere", "url": ""}
+ },
+ "notes": ["Values written from the cited standards as remembered (not re-read for this table), hence confidence medium; the numbers are the widely quoted definitions.",
+           "Engineering 'SCFM' in the US has several conflicting definitions (60 degF or 68 degF, 14.696 or 14.7 psia); it is deliberately not tabulated - ask the supplier."],
+ "rows": [
+  {"condition": "iupac_stp", "name": "STP (IUPAC, since 1982)", "temperature": 273.15, "pressure": 100000.0,
+   "relative_humidity": null, "used_for": "chemistry, gas properties", "source": "iupac",
+   "locator": "entry 'standard conditions for gases': 273.15 K, 10^5 Pa"},
+  {"condition": "satp", "name": "SATP (standard ambient temperature and pressure, IUPAC)", "temperature": 298.15,
+   "pressure": 100000.0, "relative_humidity": null, "used_for": "chemistry at room conditions", "source": "iupac",
+   "locator": "entry 'standard ambient temperature and pressure': 298.15 K, 10^5 Pa"},
+  {"condition": "din1343_normal", "name": "normal conditions (Normzustand, DIN 1343), basis of Nm^3",
+   "temperature": 273.15, "pressure": 101325.0, "relative_humidity": 0.0,
+   "used_for": "normal cubic metres Nm^3, gas flow meters (Europe)", "source": "din1343",
+   "locator": "normal temperature T_n = 273.15 K, normal pressure p_n = 101 325 Pa, dry gas"},
+  {"condition": "iso2533_sea_level", "name": "ISA standard atmosphere at mean sea level", "temperature": 288.15,
+   "pressure": 101325.0, "relative_humidity": 0.0, "used_for": "aerospace, engine and fan ratings",
+   "source": "iso2533", "locator": "sea-level values: T = 288.15 K, p = 101 325 Pa, dry air"},
+  {"condition": "iso13443_natural_gas", "name": "natural gas standard reference conditions", "temperature": 288.15,
+   "pressure": 101325.0, "relative_humidity": null, "used_for": "natural-gas volumes and calorific values",
+   "source": "iso13443", "locator": "standard reference conditions 288.15 K and 101.325 kPa"},
+  {"condition": "iso1_dimensional", "name": "standard reference temperature for dimensions (20 degC)",
+   "temperature": 293.15, "pressure": null, "relative_humidity": null,
+   "used_for": "length / gauge block / CMM measurements and drawings", "source": "iso1",
+   "locator": "Clause 3: standard reference temperature 20 degC"},
+  {"condition": "iso8778_anr", "name": "standard reference atmosphere for pneumatics (ANR)", "temperature": 293.15,
+   "pressure": 100000.0, "relative_humidity": 65.0,
+   "used_for": "compressed-air flow ratings (l/min ANR) of valves, cylinders, FRLs", "source": "iso8778",
+   "locator": "20 degC, 100 kPa, 65 % relative humidity"}
+ ],
+ "checks": [
+  {"where": {"condition": "iupac_stp"}, "column": "temperature", "expected": 273.15, "rel_tol": 1e-12,
+   "source": "IUPAC STP: 273.15 K"}
+ ]
+}

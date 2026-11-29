@@ -1,0 +1,28 @@
+{
+  "id": "machine_elements.preferred_fits",
+  "title": "Preferred ISO fits, basic-hole system (H11/c11 ... H7/u6) and what they are used for",
+  "description": "The ten preferred hole-basis fits with their names and typical uses (Shigley Table 7-9). The limits themselves come from machine_elements.iso286_fit.",
+  "confidence": "high",
+  "key": ["fit"],
+  "columns": {
+    "fit": {"type": "text", "description": "fit designation hole/shaft"},
+    "name": {"type": "text", "description": "fit name"},
+    "fit_type": {"type": "text", "description": "clearance, transition or interference"},
+    "use": {"type": "text", "description": "typical application"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "rows": [
+    {"fit": "H11/c11", "name": "loose running", "fit_type": "clearance", "use": "wide commercial tolerances or allowances on external members", "source": "shigley", "locator": "Table 7-9 (Descriptions of Preferred Fits Using the Basic Hole System)"},
+    {"fit": "H9/d9", "name": "free running", "fit_type": "clearance", "use": "not for accuracy; large temperature variations, high running speeds or heavy journal pressures", "source": "shigley", "locator": "Table 7-9"},
+    {"fit": "H8/f7", "name": "close running", "fit_type": "clearance", "use": "running on accurate machines and accurate location at moderate speeds and journal pressures", "source": "shigley", "locator": "Table 7-9"},
+    {"fit": "H7/g6", "name": "sliding", "fit_type": "clearance", "use": "parts not intended to run freely but to move and turn freely and locate accurately", "source": "shigley", "locator": "Table 7-9"},
+    {"fit": "H7/h6", "name": "locational clearance", "fit_type": "clearance", "use": "snug fit for locating stationary parts that can be freely assembled and disassembled", "source": "shigley", "locator": "Table 7-9"},
+    {"fit": "H7/k6", "name": "locational transition", "fit_type": "transition", "use": "accurate location, a compromise between clearance and interference", "source": "shigley", "locator": "Table 7-9"},
+    {"fit": "H7/n6", "name": "locational transition", "fit_type": "transition", "use": "more accurate location where greater interference is permissible", "source": "shigley", "locator": "Table 7-9"},
+    {"fit": "H7/p6", "name": "locational interference", "fit_type": "interference", "use": "rigidity and alignment are prime requirements, no special bore-pressure requirements", "source": "shigley", "locator": "Table 7-9"},
+    {"fit": "H7/s6", "name": "medium drive", "fit_type": "interference", "use": "ordinary steel parts or shrink fits on light sections; tightest fit usable with cast iron", "source": "shigley", "locator": "Table 7-9"},
+    {"fit": "H7/u6", "name": "force", "fit_type": "interference", "use": "parts that can be highly stressed, or shrink fits where heavy pressing forces are impractical", "source": "shigley", "locator": "Table 7-9"}
+  ]
+}

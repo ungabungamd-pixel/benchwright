@@ -1,0 +1,51 @@
+{
+  "id": "machine_elements.iso286_it_grades",
+  "title": "ISO 286-1 standard tolerance grades IT5 to IT16 (micrometres) for sizes up to 500 mm",
+  "description": "Values of the standard tolerance grades IT5-IT16 in micrometres by nominal size band ('over' < D <= 'to'). Used by the ISO 286 limits-and-fits calculators.",
+  "confidence": "high",
+  "key": ["band"],
+  "columns": {
+    "band": {"type": "text", "description": "size band label, over_<a>_to_<b> (mm)"},
+    "over": {"unit": "mm", "description": "band lower limit (exclusive; 0 for the first band)"},
+    "to": {"unit": "mm", "description": "band upper limit (inclusive)"},
+    "it5": {"unit": "um", "description": "IT5"},
+    "it6": {"unit": "um", "description": "IT6"},
+    "it7": {"unit": "um", "description": "IT7"},
+    "it8": {"unit": "um", "description": "IT8"},
+    "it9": {"unit": "um", "description": "IT9"},
+    "it10": {"unit": "um", "description": "IT10"},
+    "it11": {"unit": "um", "description": "IT11"},
+    "it12": {"unit": "um", "description": "IT12"},
+    "it13": {"unit": "um", "description": "IT13"},
+    "it14": {"unit": "um", "description": "IT14"},
+    "it15": {"unit": "um", "description": "IT15"},
+    "it16": {"unit": "um", "description": "IT16"}
+  },
+  "sources": {
+    "iso286": {"citation": "ISO 286-1:2010, Geometrical product specifications (GPS) - ISO code system for tolerances on linear sizes - Part 1: Basis of tolerances, deviations and fits", "url": ""},
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": [
+    "Transcribed from ISO 286-1 Table 1 (from memory); IT6-IT11 up to 400 mm also appear in Shigley Table A-11. tests/domains/test_machine_elements.py cross-checks every value against the ISO 286-1 tolerance-factor rule IT = k * i, i = 0.45 D^(1/3) + 0.001 D, and checks monotonic growth.",
+    "IT14-IT16 are not used for sizes up to 1 mm (ISO 286-1)."
+  ],
+  "rows": [
+    {"band": "over_0_to_3", "over": 0, "to": 3, "it5": 4, "it6": 6, "it7": 10, "it8": 14, "it9": 25, "it10": 40, "it11": 60, "it12": 100, "it13": 140, "it14": 250, "it15": 400, "it16": 600, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_3_to_6", "over": 3, "to": 6, "it5": 5, "it6": 8, "it7": 12, "it8": 18, "it9": 30, "it10": 48, "it11": 75, "it12": 120, "it13": 180, "it14": 300, "it15": 480, "it16": 750, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_6_to_10", "over": 6, "to": 10, "it5": 6, "it6": 9, "it7": 15, "it8": 22, "it9": 36, "it10": 58, "it11": 90, "it12": 150, "it13": 220, "it14": 360, "it15": 580, "it16": 900, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_10_to_18", "over": 10, "to": 18, "it5": 8, "it6": 11, "it7": 18, "it8": 27, "it9": 43, "it10": 70, "it11": 110, "it12": 180, "it13": 270, "it14": 430, "it15": 700, "it16": 1100, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_18_to_30", "over": 18, "to": 30, "it5": 9, "it6": 13, "it7": 21, "it8": 33, "it9": 52, "it10": 84, "it11": 130, "it12": 210, "it13": 330, "it14": 520, "it15": 840, "it16": 1300, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_30_to_50", "over": 30, "to": 50, "it5": 11, "it6": 16, "it7": 25, "it8": 39, "it9": 62, "it10": 100, "it11": 160, "it12": 250, "it13": 390, "it14": 620, "it15": 1000, "it16": 1600, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_50_to_80", "over": 50, "to": 80, "it5": 13, "it6": 19, "it7": 30, "it8": 46, "it9": 74, "it10": 120, "it11": 190, "it12": 300, "it13": 460, "it14": 740, "it15": 1200, "it16": 1900, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_80_to_120", "over": 80, "to": 120, "it5": 15, "it6": 22, "it7": 35, "it8": 54, "it9": 87, "it10": 140, "it11": 220, "it12": 350, "it13": 540, "it14": 870, "it15": 1400, "it16": 2200, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_120_to_180", "over": 120, "to": 180, "it5": 18, "it6": 25, "it7": 40, "it8": 63, "it9": 100, "it10": 160, "it11": 250, "it12": 400, "it13": 630, "it14": 1000, "it15": 1600, "it16": 2500, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_180_to_250", "over": 180, "to": 250, "it5": 20, "it6": 29, "it7": 46, "it8": 72, "it9": 115, "it10": 185, "it11": 290, "it12": 460, "it13": 720, "it14": 1150, "it15": 1850, "it16": 2900, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_250_to_315", "over": 250, "to": 315, "it5": 23, "it6": 32, "it7": 52, "it8": 81, "it9": 130, "it10": 210, "it11": 320, "it12": 520, "it13": 810, "it14": 1300, "it15": 2100, "it16": 3200, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_315_to_400", "over": 315, "to": 400, "it5": 25, "it6": 36, "it7": 57, "it8": 89, "it9": 140, "it10": 230, "it11": 360, "it12": 570, "it13": 890, "it14": 1400, "it15": 2300, "it16": 3600, "source": "iso286", "locator": "Table 1"},
+    {"band": "over_400_to_500", "over": 400, "to": 500, "it5": 27, "it6": 40, "it7": 63, "it8": 97, "it9": 155, "it10": 250, "it11": 400, "it12": 630, "it13": 970, "it14": 1550, "it15": 2500, "it16": 4000, "source": "iso286", "locator": "Table 1"}
+  ],
+  "checks": [
+    {"where": {"band": "over_30_to_50"}, "column": "it11", "expected": 160, "source": "Shigley 10e Table A-11: IT11, 30-50 mm = 0.160 mm"},
+    {"where": {"band": "over_6_to_10"}, "column": "it7", "expected": 15, "source": "local-harness CAD_RULES.md 12.4: H7 at 6-10 mm = +15/0 um"}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "machine_elements.roller_chain_pitches",
+  "title": "Roller chain pitches: ANSI numbers 25-160 and ISO 606 B-series 04B-16B",
+  "description": "Pitch of standard roller chains. The ANSI chain number gives the pitch in eighths of an inch (number / 80 in); ISO 606 B-series codes give the pitch in sixteenths of an inch.",
+  "confidence": "high",
+  "key": ["chain"],
+  "columns": {
+    "chain": {"type": "text", "description": "chain designation"},
+    "pitch": {"unit": "mm", "description": "chain pitch"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""},
+    "iso606": {"citation": "ISO 606:2015, Short-pitch transmission precision roller and bush chains, attachments and associated chain sprockets", "url": ""}
+  },
+  "notes": ["ANSI pitches are exact inch values (No. 40 = 1/2 in); Shigley Table 17-19 lists ANSI chain dimensions."],
+  "rows": [
+    {"chain": "ANSI_25", "pitch": 6.35, "source": "shigley", "locator": "Table 17-19 (No. 25, 1/4 in)"},
+    {"chain": "ANSI_35", "pitch": 9.525, "source": "shigley", "locator": "Table 17-19 (No. 35, 3/8 in)"},
+    {"chain": "ANSI_40", "pitch": 12.7, "source": "shigley", "locator": "Table 17-19 (No. 40, 1/2 in)"},
+    {"chain": "ANSI_41", "pitch": 12.7, "source": "shigley", "locator": "Table 17-19 (No. 41, 1/2 in)"},
+    {"chain": "ANSI_50", "pitch": 15.875, "source": "shigley", "locator": "Table 17-19 (No. 50, 5/8 in)"},
+    {"chain": "ANSI_60", "pitch": 19.05, "source": "shigley", "locator": "Table 17-19 (No. 60, 3/4 in)"},
+    {"chain": "ANSI_80", "pitch": 25.4, "source": "shigley", "locator": "Table 17-19 (No. 80, 1 in)"},
+    {"chain": "ANSI_100", "pitch": 31.75, "source": "shigley", "locator": "Table 17-19 (No. 100, 1 1/4 in)"},
+    {"chain": "ANSI_120", "pitch": 38.1, "source": "shigley", "locator": "Table 17-19 (No. 120, 1 1/2 in)"},
+    {"chain": "ANSI_140", "pitch": 44.45, "source": "shigley", "locator": "Table 17-19 (No. 140, 1 3/4 in)"},
+    {"chain": "ANSI_160", "pitch": 50.8, "source": "shigley", "locator": "Table 17-19 (No. 160, 2 in)"},
+    {"chain": "ISO_04B", "pitch": 6.0, "source": "iso606", "locator": "chain 04B (6.0 mm)", "confidence": "medium"},
+    {"chain": "ISO_05B", "pitch": 8.0, "source": "iso606", "locator": "chain 05B (8.0 mm)", "confidence": "medium"},
+    {"chain": "ISO_06B", "pitch": 9.525, "source": "iso606", "locator": "chain 06B (3/8 in)"},
+    {"chain": "ISO_08B", "pitch": 12.7, "source": "iso606", "locator": "chain 08B (1/2 in)"},
+    {"chain": "ISO_10B", "pitch": 15.875, "source": "iso606", "locator": "chain 10B (5/8 in)"},
+    {"chain": "ISO_12B", "pitch": 19.05, "source": "iso606", "locator": "chain 12B (3/4 in)"},
+    {"chain": "ISO_16B", "pitch": 25.4, "source": "iso606", "locator": "chain 16B (1 in)"}
+  ],
+  "checks": [{"where": {"chain": "ANSI_40"}, "column": "pitch", "expected": 12.7, "rel_tol": 1e-12, "source": "hand: No. 40 -> 40/80 in = 0.5 in = 12.7 mm"}]
+}

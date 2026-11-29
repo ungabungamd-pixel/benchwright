@@ -1,0 +1,784 @@
+{
+ "id": "pcb_signal.ipc2221_spacing",
+ "title": "IPC-2221B Table 6-1: minimum electrical conductor spacing (mm) by voltage and conductor category",
+ "description": "Minimum spacing between conductors on a printed board for a voltage between them (DC or AC peak). Categories: B1 internal; B2 external uncoated to 3050 m; B3 external uncoated above 3050 m; B4 external with permanent polymer coating; A5 external with conformal coating over the assembly; A6 external component lead uncoated to 3050 m; A7 external component lead with conformal coating. Above 500 V add per_volt_above_500 * (V - 500) to the 301-500 V value.",
+ "confidence": "medium",
+ "key": [
+  "category",
+  "band"
+ ],
+ "columns": {
+  "category": {
+   "type": "text",
+   "description": "IPC-2221B spacing category: B1: internal conductors; B2: external conductors, uncoated, sea level to 3050 m; B3: external conductors, uncoated, above 3050 m; B4: external conductors with permanent polymer coating (any elevation); A5: external conductors with conformal coating over the assembly (any elevation); A6: external component lead/termination, uncoated, sea level to 3050 m; A7: external component lead/termination with conformal coating (any elevation)"
+  },
+  "band": {
+   "type": "text",
+   "description": "voltage band between conductors (V, DC or AC peak)"
+  },
+  "v_max": {
+   "unit": "V",
+   "description": "upper voltage of the band (inclusive)"
+  },
+  "spacing": {
+   "unit": "mm",
+   "description": "minimum conductor spacing for the band"
+  },
+  "per_volt_above_500": {
+   "unit": "mm/V",
+   "description": "the category's '> 500 V' increment per volt, added to the 301-500 V value above 500 V"
+  }
+ },
+ "sources": {
+  "ipc2221b": {
+   "citation": "IPC-2221B (2012), Generic Standard on Printed Board Design, IPC, Bannockburn IL",
+   "url": ""
+  },
+  "ti_slup419": {
+   "citation": "Texas Instruments SLUP419, 'Demystifying Clearance and Creepage Distance for High-Voltage End Equipment', Power Supply Design Seminar (March 2024)",
+   "url": "https://www.ti.com/lit/pdf/slup419"
+  }
+ },
+ "notes": [
+  "mm values of IPC-2221B (2012); the standard also prints inch values (e.g. B2 31-50 V: 0.6 mm = 0.025 in, which some reproductions convert to 0.64 mm)",
+  "IPC-2221C (2023) reorganised the coated-conductor columns; check the current revision for new designs",
+  "columns B4 and A7 are tagged low confidence: not cross-checked against an independent reproduction",
+  "these are electrical spacings for reliability; product safety standards (IEC 62368-1, IEC 60664-1) may require more"
+ ],
+ "rows": [
+  {
+   "category": "B1",
+   "band": "0-15",
+   "v_max": 15,
+   "spacing": 0.05,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 0-15 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B1",
+   "band": "16-30",
+   "v_max": 30,
+   "spacing": 0.05,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 16-30 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B1",
+   "band": "31-50",
+   "v_max": 50,
+   "spacing": 0.1,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 31-50 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B1",
+   "band": "51-100",
+   "v_max": 100,
+   "spacing": 0.1,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 51-100 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B1",
+   "band": "101-150",
+   "v_max": 150,
+   "spacing": 0.2,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 101-150 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B1",
+   "band": "151-170",
+   "v_max": 170,
+   "spacing": 0.2,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 151-170 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B1",
+   "band": "171-250",
+   "v_max": 250,
+   "spacing": 0.2,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 171-250 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B1",
+   "band": "251-300",
+   "v_max": 300,
+   "spacing": 0.2,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 251-300 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B1",
+   "band": "301-500",
+   "v_max": 500,
+   "spacing": 0.25,
+   "per_volt_above_500": 0.0025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B1, 301-500 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)",
+   "cell_sources": {
+    "spacing": {
+     "source": "ti_slup419",
+     "locator": "text accompanying Fig. 7: at 400 V peak IPC-2221B requires 0.25 mm on inner layers and 2.5 mm on uncoated external layers"
+    }
+   }
+  },
+  {
+   "category": "B2",
+   "band": "0-15",
+   "v_max": 15,
+   "spacing": 0.1,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 0-15 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B2",
+   "band": "16-30",
+   "v_max": 30,
+   "spacing": 0.1,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 16-30 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B2",
+   "band": "31-50",
+   "v_max": 50,
+   "spacing": 0.6,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 31-50 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B2",
+   "band": "51-100",
+   "v_max": 100,
+   "spacing": 0.6,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 51-100 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B2",
+   "band": "101-150",
+   "v_max": 150,
+   "spacing": 0.6,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 101-150 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B2",
+   "band": "151-170",
+   "v_max": 170,
+   "spacing": 1.25,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 151-170 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B2",
+   "band": "171-250",
+   "v_max": 250,
+   "spacing": 1.25,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 171-250 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B2",
+   "band": "251-300",
+   "v_max": 300,
+   "spacing": 1.25,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 251-300 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)"
+  },
+  {
+   "category": "B2",
+   "band": "301-500",
+   "v_max": 500,
+   "spacing": 2.5,
+   "per_volt_above_500": 0.005,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B2, 301-500 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table; 301-500 V value also confirmed by TI SLUP419 (400 V peak)",
+   "cell_sources": {
+    "spacing": {
+     "source": "ti_slup419",
+     "locator": "text accompanying Fig. 7: at 400 V peak IPC-2221B requires 0.25 mm on inner layers and 2.5 mm on uncoated external layers"
+    }
+   }
+  },
+  {
+   "category": "B3",
+   "band": "0-15",
+   "v_max": 15,
+   "spacing": 0.1,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 0-15 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B3",
+   "band": "16-30",
+   "v_max": 30,
+   "spacing": 0.1,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 16-30 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B3",
+   "band": "31-50",
+   "v_max": 50,
+   "spacing": 0.6,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 31-50 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B3",
+   "band": "51-100",
+   "v_max": 100,
+   "spacing": 1.5,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 51-100 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B3",
+   "band": "101-150",
+   "v_max": 150,
+   "spacing": 3.2,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 101-150 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B3",
+   "band": "151-170",
+   "v_max": 170,
+   "spacing": 3.2,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 151-170 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B3",
+   "band": "171-250",
+   "v_max": 250,
+   "spacing": 6.4,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 171-250 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B3",
+   "band": "251-300",
+   "v_max": 300,
+   "spacing": 12.5,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 251-300 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B3",
+   "band": "301-500",
+   "v_max": 500,
+   "spacing": 12.5,
+   "per_volt_above_500": 0.025,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B3, 301-500 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "B4",
+   "band": "0-15",
+   "v_max": 15,
+   "spacing": 0.05,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 0-15 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "B4",
+   "band": "16-30",
+   "v_max": 30,
+   "spacing": 0.05,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 16-30 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "B4",
+   "band": "31-50",
+   "v_max": 50,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 31-50 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "B4",
+   "band": "51-100",
+   "v_max": 100,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 51-100 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "B4",
+   "band": "101-150",
+   "v_max": 150,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 101-150 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "B4",
+   "band": "151-170",
+   "v_max": 170,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 151-170 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "B4",
+   "band": "171-250",
+   "v_max": 250,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 171-250 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "B4",
+   "band": "251-300",
+   "v_max": 300,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 251-300 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "B4",
+   "band": "301-500",
+   "v_max": 500,
+   "spacing": 0.8,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column B4, 301-500 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A5",
+   "band": "0-15",
+   "v_max": 15,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 0-15 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A5",
+   "band": "16-30",
+   "v_max": 30,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 16-30 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A5",
+   "band": "31-50",
+   "v_max": 50,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 31-50 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A5",
+   "band": "51-100",
+   "v_max": 100,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 51-100 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A5",
+   "band": "101-150",
+   "v_max": 150,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 101-150 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A5",
+   "band": "151-170",
+   "v_max": 170,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 151-170 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A5",
+   "band": "171-250",
+   "v_max": 250,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 171-250 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A5",
+   "band": "251-300",
+   "v_max": 300,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 251-300 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A5",
+   "band": "301-500",
+   "v_max": 500,
+   "spacing": 0.8,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A5, 301-500 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "0-15",
+   "v_max": 15,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 0-15 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "16-30",
+   "v_max": 30,
+   "spacing": 0.25,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 16-30 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "31-50",
+   "v_max": 50,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 31-50 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "51-100",
+   "v_max": 100,
+   "spacing": 0.5,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 51-100 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "101-150",
+   "v_max": 150,
+   "spacing": 0.8,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 101-150 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "151-170",
+   "v_max": 170,
+   "spacing": 0.8,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 151-170 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "171-250",
+   "v_max": 250,
+   "spacing": 0.8,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 171-250 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "251-300",
+   "v_max": 300,
+   "spacing": 0.8,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 251-300 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A6",
+   "band": "301-500",
+   "v_max": 500,
+   "spacing": 1.5,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A6, 301-500 V; per-volt value from the '> 500 V' row",
+   "confidence": "medium",
+   "note": "transcribed from IPC-2221B Table 6-1; column agrees with an independent reproduction of the table"
+  },
+  {
+   "category": "A7",
+   "band": "0-15",
+   "v_max": 15,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 0-15 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A7",
+   "band": "16-30",
+   "v_max": 30,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 16-30 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A7",
+   "band": "31-50",
+   "v_max": 50,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 31-50 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A7",
+   "band": "51-100",
+   "v_max": 100,
+   "spacing": 0.13,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 51-100 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A7",
+   "band": "101-150",
+   "v_max": 150,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 101-150 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A7",
+   "band": "151-170",
+   "v_max": 170,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 151-170 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A7",
+   "band": "171-250",
+   "v_max": 250,
+   "spacing": 0.4,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 171-250 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A7",
+   "band": "251-300",
+   "v_max": 300,
+   "spacing": 0.8,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 251-300 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  },
+  {
+   "category": "A7",
+   "band": "301-500",
+   "v_max": 500,
+   "spacing": 0.8,
+   "per_volt_above_500": 0.00305,
+   "source": "ipc2221b",
+   "locator": "Table 6-1 (Electrical Conductor Spacing), column A7, 301-500 V; per-volt value from the '> 500 V' row",
+   "confidence": "low",
+   "note": "transcribed from IPC-2221B Table 6-1; NOT cross-checked against an independent reproduction"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "category": "B2",
+    "band": "301-500"
+   },
+   "column": "spacing",
+   "expected": 2.5,
+   "source": "TI SLUP419 (2024): IPC-2221B requires 2.5 mm at 400 V peak on uncoated external layers"
+  },
+  {
+   "where": {
+    "category": "B1",
+    "band": "301-500"
+   },
+   "column": "spacing",
+   "expected": 0.25,
+   "source": "TI SLUP419 (2024): 0.25 mm at 400 V peak on inner layers"
+  },
+  {
+   "where": {
+    "category": "B1",
+    "band": "301-500"
+   },
+   "column": "per_volt_above_500",
+   "expected": 0.0025,
+   "source": "B1 600 V worked example (Altair / Siemens): 0.25 mm + 100 V x 0.0025 mm/V = 0.50 mm"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "id": "acoustics.iso717_airborne",
+ "title": "ISO 717-1 airborne sound insulation: reference values and C / Ctr spectra, 100 - 3150 Hz",
+ "description": "One-third-octave reference curve for the weighted sound reduction index Rw (shifted in 1-dB steps until the sum of unfavourable deviations is as large as possible but <= 32.0 dB; Rw is its value at 500 Hz) and the A-weighted normalized sound level spectra for the spectrum adaptation terms C (No. 1, pink noise) and Ctr (No. 2, urban traffic).",
+ "confidence": "medium",
+ "key": [],
+ "axis": "frequency",
+ "interpolation": "none",
+ "columns": {
+  "frequency": {
+   "unit": "Hz",
+   "description": "one-third-octave band nominal mid-frequency"
+  },
+  "reference": {
+   "unit": "dB",
+   "description": "reference value for airborne sound (rating curve at 0 shift)"
+  },
+  "spectrum_c": {
+   "unit": "dB",
+   "description": "sound level spectrum No. 1 (A-weighted pink noise) for C"
+  },
+  "spectrum_ctr": {
+   "unit": "dB",
+   "description": "sound level spectrum No. 2 (A-weighted urban traffic) for Ctr"
+  }
+ },
+ "sources": {
+  "iso717": {
+   "citation": "ISO 717-1:2013, Acoustics - Rating of sound insulation in buildings and of building elements - Part 1: Airborne sound insulation",
+   "url": ""
+  }
+ },
+ "notes": [
+  "Transcribed from memory of ISO 717-1 and checked for internal consistency only: the reference curve equals the ASTM E413 contour shape + 52 dB, spectrum No. 1 equals A-weighted pink noise normalized to 0 dB within rounding, and both spectra sum to 0 dB within 0.02 dB (tests/domains/test_acoustics.py). Not checked against the printed standard, hence 'medium'."
+ ],
+ "rows": [
+  {
+   "frequency": 100,
+   "reference": 33,
+   "spectrum_c": -29,
+   "spectrum_ctr": -20,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 100 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 125,
+   "reference": 36,
+   "spectrum_c": -26,
+   "spectrum_ctr": -20,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 125 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 160,
+   "reference": 39,
+   "spectrum_c": -23,
+   "spectrum_ctr": -18,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 160 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 200,
+   "reference": 42,
+   "spectrum_c": -21,
+   "spectrum_ctr": -16,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 200 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 250,
+   "reference": 45,
+   "spectrum_c": -19,
+   "spectrum_ctr": -15,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 250 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 315,
+   "reference": 48,
+   "spectrum_c": -17,
+   "spectrum_ctr": -14,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 315 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 400,
+   "reference": 51,
+   "spectrum_c": -15,
+   "spectrum_ctr": -13,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 400 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 500,
+   "reference": 52,
+   "spectrum_c": -13,
+   "spectrum_ctr": -12,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 500 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 630,
+   "reference": 53,
+   "spectrum_c": -12,
+   "spectrum_ctr": -11,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 630 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 800,
+   "reference": 54,
+   "spectrum_c": -11,
+   "spectrum_ctr": -9,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 800 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 1000,
+   "reference": 55,
+   "spectrum_c": -10,
+   "spectrum_ctr": -8,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 1000 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 1250,
+   "reference": 56,
+   "spectrum_c": -9,
+   "spectrum_ctr": -9,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 1250 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 1600,
+   "reference": 56,
+   "spectrum_c": -9,
+   "spectrum_ctr": -10,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 1600 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 2000,
+   "reference": 56,
+   "spectrum_c": -9,
+   "spectrum_ctr": -11,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 2000 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 2500,
+   "reference": 56,
+   "spectrum_c": -9,
+   "spectrum_ctr": -13,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 2500 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  },
+  {
+   "frequency": 3150,
+   "reference": 56,
+   "spectrum_c": -9,
+   "spectrum_ctr": -15,
+   "source": "iso717",
+   "locator": "Table 3 (reference values, 3150 Hz) and Table 4 (sound level spectra No. 1 and No. 2)"
+  }
+ ],
+ "checks": [
+  {
+   "at": "500 Hz",
+   "column": "reference",
+   "expected": 52,
+   "abs_tol": 1e-12,
+   "source": "ISO 717-1 Table 3: reference value at 500 Hz = 52 dB"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "fatigue_fracture.marin_temperature_factors_degc",
+  "title": "Effect of operating temperature on steel tensile strength, S_T/S_RT vs degC (Shigley 8e Table 6-4)",
+  "description": "Ratio of tensile strength at operating temperature to room-temperature tensile strength for carbon and alloy steels, Celsius column of Table 6-4.",
+  "confidence": "high",
+  "key": [],
+  "axis": "t",
+  "interpolation": "linear",
+  "valid_range": "20 to 600 degC",
+  "columns": {
+    "t": {"unit": "degC", "description": "operating temperature"},
+    "st_over_srt": {"unit": "1", "description": "S_T / S_RT"}
+  },
+  "sources": {
+    "shig8": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008)", "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter06.pdf"}
+  },
+  "notes": ["Same data as the degF table (Shigley Fig. 2-9); the two columns are tabulated independently and agree to rounding."],
+  "rows": [
+    {"t": 20, "st_over_srt": 1.000, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 50, "st_over_srt": 1.010, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 100, "st_over_srt": 1.020, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 150, "st_over_srt": 1.025, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 200, "st_over_srt": 1.020, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 250, "st_over_srt": 1.000, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 300, "st_over_srt": 0.975, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 350, "st_over_srt": 0.943, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 400, "st_over_srt": 0.900, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 450, "st_over_srt": 0.843, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 500, "st_over_srt": 0.768, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 550, "st_over_srt": 0.672, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"},
+    {"t": 600, "st_over_srt": 0.549, "source": "shig8", "locator": "Ch. 6, Table 6-4, p. 283"}
+  ],
+  "checks": [
+    {"at": "300 degC", "column": "st_over_srt", "expected": 0.975, "source": "Shigley 8e Table 6-4"},
+    {"at": "225 degC", "column": "st_over_srt", "expected": 1.010, "rel_tol": 1e-9, "source": "hand: (1.020 + 1.000)/2 = 1.010"}
+  ]
+}

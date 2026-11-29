@@ -1,0 +1,564 @@
+{
+ "checked": "2026-11-28",
+ "hits": {
+  "Base Wheels": {
+   "found": {},
+   "terms": [
+    "wheel",
+    "motor"
+   ]
+  },
+  "Camera Module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "camera",
+     "photograph",
+     "image"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "camera",
+     "photograph",
+     "image"
+    ]
+   },
+   "terms": [
+    "camera",
+    "photograph",
+    "image",
+    "module"
+   ]
+  },
+  "Distance Sensor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "sensor",
+     "distance"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "distance"
+    ]
+   },
+   "terms": [
+    "sensor",
+    "distance"
+   ]
+  },
+  "Flash Memory": {
+   "found": {},
+   "terms": [
+    "memory",
+    "storage",
+    "log"
+   ]
+  },
+  "Flashlight": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "light",
+     "led"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "light"
+    ]
+   },
+   "terms": [
+    "light",
+    "illuminat",
+    "led"
+   ]
+  },
+  "Fluid Actuator": {
+   "found": {},
+   "terms": [
+    "pump",
+    "fluid",
+    "actuator"
+   ]
+  },
+  "LCD Screen": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "display",
+     "screen"
+    ]
+   },
+   "terms": [
+    "display",
+    "screen"
+   ]
+  },
+  "LED Light": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "light",
+     "led"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "light"
+    ]
+   },
+   "terms": [
+    "light",
+    "illuminat",
+    "led"
+   ]
+  },
+  "Laser Sensor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "sensor",
+     "laser"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "laser"
+    ]
+   },
+   "terms": [
+    "sensor",
+    "laser"
+   ]
+  },
+  "Main Frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "mount",
+     "position",
+     "tripod",
+     "frame"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "mount",
+     "position",
+     "tripod",
+     "frame"
+    ]
+   },
+   "terms": [
+    "mount",
+    "position",
+    "tripod",
+    "frame",
+    "housing",
+    "stand"
+   ]
+  },
+  "Mainboard": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software",
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "computer",
+     "software",
+     "control",
+     "electronic"
+    ]
+   },
+   "terms": [
+    "computer",
+    "software",
+    "control",
+    "microcontroller",
+    "controller",
+    "electronic"
+   ]
+  },
+  "Microcontroller": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software",
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "computer",
+     "software",
+     "control",
+     "electronic"
+    ]
+   },
+   "terms": [
+    "computer",
+    "software",
+    "control",
+    "microcontroller",
+    "controller",
+    "electronic"
+   ]
+  },
+  "Motor Mount": {
+   "found": {},
+   "terms": [
+    "turntable",
+    "rotat",
+    "motor"
+   ]
+  },
+  "Power Management": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "power"
+    ]
+   },
+   "terms": [
+    "clock",
+    "timer",
+    "power",
+    "management"
+   ]
+  },
+  "Power Supply": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "power"
+    ]
+   },
+   "terms": [
+    "power",
+    "battery",
+    "supply"
+   ]
+  },
+  "RTC Module": {
+   "found": {},
+   "terms": [
+    "clock",
+    "timer"
+   ]
+  },
+  "Readout Screen": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "display",
+     "screen"
+    ]
+   },
+   "terms": [
+    "display",
+    "screen",
+    "readout"
+   ]
+  },
+  "Start/Stop Button": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "control",
+     "start"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "control"
+    ]
+   },
+   "terms": [
+    "button",
+    "control",
+    "start",
+    "stop"
+   ]
+  },
+  "Status LED": {
+   "found": {},
+   "terms": [
+    "alarm",
+    "alert",
+    "buzzer",
+    "status"
+   ]
+  },
+  "Strain Gauge Cell": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "cell"
+    ]
+   },
+   "terms": [
+    "load cell",
+    "strain gauge",
+    "strain",
+    "gauge",
+    "cell"
+   ]
+  },
+  "Wall Mount Brackets": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "bolt",
+     "wall",
+     "mount"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "anchor",
+     "wall",
+     "mount"
+    ]
+   },
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "wall",
+    "mount",
+    "brackets"
+   ]
+  },
+  "Weight Sensor Interface": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "sensor",
+     "interface"
+    ]
+   },
+   "terms": [
+    "sensor",
+    "weight",
+    "interface"
+   ]
+  },
+  "X-Axis Clamp": {
+   "found": {},
+   "terms": [
+    "servo",
+    "actuator"
+   ]
+  },
+  "Z-Axis Motor": {
+   "found": {},
+   "terms": [
+    "rail",
+    "track",
+    "linear",
+    "slide"
+   ]
+  },
+  "base": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "case"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "case"
+    ]
+   },
+   "terms": [
+    "base",
+    "housing",
+    "enclosure",
+    "case",
+    "box"
+   ]
+  },
+  "battery": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "power"
+    ]
+   },
+   "terms": [
+    "power",
+    "battery",
+    "supply"
+   ]
+  },
+  "button": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "control"
+    ]
+   },
+   "terms": [
+    "button",
+    "control"
+   ]
+  },
+  "camera": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "camera",
+     "photograph",
+     "image"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "camera",
+     "photograph",
+     "image"
+    ]
+   },
+   "terms": [
+    "camera",
+    "photograph",
+    "image"
+   ]
+  },
+  "camera mount": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "mount",
+     "position",
+     "tripod",
+     "frame",
+     "camera"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "mount",
+     "position",
+     "tripod",
+     "frame",
+     "camera"
+    ]
+   },
+   "terms": [
+    "mount",
+    "position",
+    "tripod",
+    "frame",
+    "housing",
+    "stand",
+    "camera"
+   ]
+  },
+  "controller": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software",
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "computer",
+     "software",
+     "control",
+     "electronic"
+    ]
+   },
+   "terms": [
+    "computer",
+    "software",
+    "control",
+    "microcontroller",
+    "controller",
+    "electronic"
+   ]
+  },
+  "laser_sensor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "sensor",
+     "laser"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "laser"
+    ]
+   },
+   "terms": [
+    "sensor",
+    "laser"
+   ]
+  },
+  "lighting": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "light",
+     "led",
+     "lighting"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "light"
+    ]
+   },
+   "terms": [
+    "light",
+    "illuminat",
+    "led",
+    "lighting"
+   ]
+  },
+  "mainboard": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software",
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "computer",
+     "software",
+     "control",
+     "electronic"
+    ]
+   },
+   "terms": [
+    "computer",
+    "software",
+    "control",
+    "microcontroller",
+    "controller",
+    "electronic"
+   ]
+  },
+  "power": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "power"
+    ]
+   },
+   "terms": [
+    "power",
+    "battery",
+    "supply"
+   ]
+  },
+  "scanner_frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "mount",
+     "position",
+     "tripod",
+     "frame"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "mount",
+     "position",
+     "tripod",
+     "frame"
+    ]
+   },
+   "terms": [
+    "mount",
+    "position",
+    "tripod",
+    "frame",
+    "housing",
+    "stand"
+   ]
+  },
+  "screen": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "display",
+     "screen"
+    ]
+   },
+   "terms": [
+    "display",
+    "screen"
+   ]
+  },
+  "turntable": {
+   "found": {},
+   "terms": [
+    "turntable",
+    "rotat",
+    "motor"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/3D_scanning",
+  "https://en.wikipedia.org/wiki/Photogrammetry"
+ ]
+}

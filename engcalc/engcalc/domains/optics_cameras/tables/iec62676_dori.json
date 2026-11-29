@@ -1,0 +1,32 @@
+{
+  "id": "optics_cameras.iec62676_dori",
+  "title": "Video surveillance DORI levels (IEC 62676-4:2014): minimum pixel density on the target",
+  "description": "Minimum horizontal pixel density on the target (pixels per metre at the object) for the four IEC 62676-4:2014 observation categories detection, observation, recognition and identification (DORI). The densities follow from 4 / 10 / 20 / 40 pixels across a 16 cm wide human face.",
+  "confidence": "medium",
+  "key": ["task"],
+  "columns": {
+    "task": {"type": "text", "description": "observation category"},
+    "pixel_density": {"unit": "1/m", "description": "minimum pixel density at the target, pixels per metre"},
+    "px_per_face": {"type": "int", "description": "pixels across a 16 cm face width"},
+    "meaning": {"type": "text", "description": "what an operator can do at this level"}
+  },
+  "sources": {
+    "iec": {"citation": "IEC 62676-4:2014, Video surveillance systems for use in security applications - Part 4: Application guidelines", "url": ""},
+    "axis": {"citation": "Axis Communications, white paper 'Pixel density based on IEC 62676-4:2014' (retrieved 2026)", "url": "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2014"}
+  },
+  "notes": [
+    "MEDIUM confidence: transcribed from a manufacturer white paper that quotes IEC 62676-4:2014 (the standard itself was not available). Axis rounds observation to 63 px/m; 10 px / 0.16 m = 62.5 px/m is used here.",
+    "IEC 62676-4:2025 (2nd edition) replaces these four categories with seven new levels; those are NOT in this table.",
+    "Pixel density is taken horizontally at the target plane; optics blur, compression and lighting reduce what is really resolvable."
+  ],
+  "rows": [
+    {"task": "detection", "pixel_density": 25.0, "px_per_face": 4, "meaning": "reliably see whether a person or vehicle is present", "source": "axis", "locator": "DORI table: Detection 4 px/face = 25 px/m (8 px/ft)"},
+    {"task": "observation", "pixel_density": 62.5, "px_per_face": 10, "meaning": "see characteristic details such as clothing and actions", "source": "axis", "locator": "DORI table: Observation 10 px/face = 63 px/m (rounded; 10/0.16 = 62.5)"},
+    {"task": "recognition", "pixel_density": 125.0, "px_per_face": 20, "meaning": "determine with a high degree of certainty whether a shown person is someone seen before", "source": "axis", "locator": "DORI table: Recognition 20 px/face = 125 px/m"},
+    {"task": "identification", "pixel_density": 250.0, "px_per_face": 40, "meaning": "identify a person beyond reasonable doubt", "source": "axis", "locator": "DORI table: Identification 40 px/face = 250 px/m"}
+  ],
+  "checks": [
+    {"where": {"task": "identification"}, "column": "pixel_density", "expected": 250.0, "source": "IEC 62676-4:2014 via Axis white paper: identification 250 px/m"},
+    {"where": {"task": "detection"}, "column": "pixel_density", "expected": 25.0, "source": "IEC 62676-4:2014 via Axis white paper: detection 25 px/m"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "machine_elements.thread_engagement_guidelines",
+  "title": "Minimum thread engagement in tapped holes (rule of thumb, multiples of d)",
+  "description": "Rule-of-thumb minimum length of thread engagement in a tapped hole, as a multiple of the nominal screw diameter d, by internal-thread material. These are the values used by the local-harness CAD rule FAST-ENG-01.",
+  "confidence": "low",
+  "key": ["material"],
+  "columns": {
+    "material": {"type": "text", "description": "internal-thread (tapped part) material"},
+    "factor": {"unit": "1", "description": "minimum engagement length / nominal diameter"}
+  },
+  "sources": {
+    "nordlock": {"citation": "Nord-Lock Group, The experts: thread engagement in a tapped hole (2015)", "url": "https://www.nord-lock.com/insights/bolting-tips/2015/the-experts-thread-engagement-in-a-tapped-hole/"},
+    "projmat": {"citation": "Project Materials blog, Thread engagement (accessed 2026)", "url": "https://blog.projectmaterials.com/quick-answers/gaskets-bolts/thread-engagement/"},
+    "ejot": {"citation": "EJOT DELTA PT screw flyer 08.23 (2023)", "url": "https://www.ejot.de/medias/sys_master/Industry_Flyer/Industry_Flyer/h11/hc7/9331662782494/EJOT-DELTA-PT-Flyer-08.23-en.pdf"}
+  },
+  "notes": ["Rules of thumb only; for a real joint check thread stripping with machine_elements.thread_stripping_strength."],
+  "rows": [
+    {"material": "steel", "factor": 1.0, "source": "nordlock", "locator": "tapped steel: engagement >= 1 x d"},
+    {"material": "cast_iron", "factor": 1.5, "source": "projmat", "locator": "cast iron: engagement >= 1.5 x d"},
+    {"material": "aluminium", "factor": 2.0, "source": "nordlock", "locator": "aluminium: engagement >= 2 x d"},
+    {"material": "plastic_self_tapping", "factor": 2.0, "source": "ejot", "locator": "DELTA PT design guidance: engagement >= 2 x d"}
+  ]
+}

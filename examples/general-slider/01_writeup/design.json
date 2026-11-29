@@ -1,0 +1,1340 @@
+{
+ "spec": {
+  "request": "a motorized camera slider with 60 cm travel for a 1.5 kg camera",
+  "title": "motorized camera slider",
+  "needs": [
+   {
+    "id": "REQ-TRAVEL",
+    "kind": "travel_mm",
+    "value": 600.0,
+    "unit": "mm",
+    "op": ">=",
+    "label": "Travel",
+    "text": "60 cm travel for a 1.5 kg camera",
+    "source": "rules"
+   },
+   {
+    "id": "REQ-LOAD",
+    "kind": "load_kg",
+    "value": 1.5,
+    "unit": "kg",
+    "op": ">=",
+    "label": "Load it carries or holds",
+    "text": "60 cm travel for a 1.5 kg camera",
+    "source": "rules"
+   }
+  ],
+  "flags": [],
+  "budget_usd": null,
+  "source": {
+   "title": "rules",
+   "needs": "rules",
+   "flags": "rules"
+  },
+  "notes": []
+ },
+ "parts": {
+  "rail and carriage": [
+   {
+    "role": "motor",
+    "id": "stepperonline-17hs08-1004s-nema17-pancake",
+    "name": "STEPPERONLINE/OYOSTEPPER 17HS08-1004S NEMA 17 pancake stepper, 42x42x20 mm, 1.0 A, 13 N*cm",
+    "qty": 1,
+    "unit_price": 11.17,
+    "why": "cheapest stepper giving 4.93 N*cm"
+   },
+   {
+    "role": "motor driver",
+    "id": "pololu-1182-a4988-carrier",
+    "name": "Pololu #1182 A4988 Stepper Motor Driver Carrier",
+    "qty": 1,
+    "unit_price": 8.95,
+    "why": "drives the stepper"
+   },
+   {
+    "role": "rail",
+    "id": "vslot-2020-1500mm-printedsolid",
+    "name": "V-Slot 2020 aluminium extrusion, 1.5 m, silver (Printed Solid V-Rail, EOL)",
+    "qty": 1,
+    "unit_price": 22.0,
+    "why": "696 mm of rail"
+   },
+   {
+    "role": "carriage wheels",
+    "id": "openbuilds-solid-v-wheel-kit-delrin",
+    "name": "OpenBuilds Solid V Wheel Kit, Delrin (MakerTechStore, 1 kit)",
+    "qty": 4,
+    "unit_price": 5.19,
+    "why": "carriage rolls on four wheels"
+   },
+   {
+    "role": "eccentric spacers",
+    "id": "openbuilds-eccentric-spacer-mini-6mm",
+    "name": "OpenBuilds Eccentric Spacer, Mini size, 6 mm height (MakerTechStore)",
+    "qty": 2,
+    "unit_price": 2.0,
+    "why": "two wheels on eccentrics take up the play"
+   },
+   {
+    "role": "belt",
+    "id": "gt2-belt-6mm-5m-servocity",
+    "name": "GT2 2 mm pitch timing belt, 6 mm wide, 5 m cut length (ServoCity 3426-0006-0005)",
+    "qty": 1,
+    "unit_price": 14.99,
+    "why": "closed loop round the pulley and the idler"
+   },
+   {
+    "role": "pulley",
+    "id": "gt2-pulley-20t-5mm-servocity",
+    "name": "GT2 pinion pulley 20T, 5 mm bore (ServoCity 3422-0005-0020)",
+    "qty": 1,
+    "unit_price": 7.99,
+    "why": "20 teeth on the motor shaft"
+   },
+   {
+    "role": "idler",
+    "id": "gt2-idler-6mm-servocity-4pk",
+    "name": "GT2 timing belt idler pulley for 6 mm belt, 4-pack (ServoCity 3427-0002-0001)",
+    "qty": 1,
+    "unit_price": 16.99,
+    "why": "returns the belt at the far end"
+   }
+  ],
+  "end plates and feet": [],
+  "controller": [
+   {
+    "role": "controller board",
+    "id": "seeed-xiao-esp32c3",
+    "name": "Seeed Studio XIAO ESP32C3",
+    "qty": 1,
+    "unit_price": 4.9,
+    "why": "cheapest board with the pins, buses and radio needed"
+   }
+  ],
+  "controls": [
+   {
+    "role": "buttons",
+    "id": "adafruit-tactile-6mm-20pk-367",
+    "name": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+    "qty": 2,
+    "unit_price": 2.5,
+    "why": "2 push buttons"
+   }
+  ],
+  "power": [
+   {
+    "role": "wall supply",
+    "id": "adafruit-12v-1a-adapter-798",
+    "name": "Adafruit 12V DC 1000mA regulated switching power adapter, UL listed (#798)",
+    "qty": 1,
+    "unit_price": 8.95,
+    "why": "12 V for the motor; the logic runs from a 5 V buck"
+   },
+   {
+    "role": "DC jack",
+    "id": "adafruit-panel-dc-jack-2-1mm-610",
+    "name": "Adafruit Panel Mount 2.1mm DC barrel jack (#610)",
+    "qty": 1,
+    "unit_price": 2.95,
+    "why": "the supply plugs in here"
+   },
+   {
+    "role": "5 V regulator",
+    "id": "pololu-d36v28f5-buck-5v",
+    "name": "Pololu 5V, 3.2A Step-Down Voltage Regulator D36V28F5 (#3782)",
+    "qty": 1,
+    "unit_price": 23.95,
+    "why": "5 V for the logic from the 12 V supply"
+   }
+  ],
+  "electronics box": []
+ },
+ "numbers": {
+  "vision": {
+   "score": 3,
+   "issues": [
+    "The motor mount (orange plate) is positioned too close to the center, creating a large unsupported span on either side which will cause significant deflection a",
+    "The blue block appears to be a separate component floating in the air with no visible mounting holes or connection points to the rail.",
+    "The blue L-brackets at the ends are extremely thin and lack any visible mounting holes or thickness, making them highly susceptible to bending under load.",
+    "The overall scale of the rail and brackets seems inconsistent; the brackets appear disproportionately small for a 60cm travel rail.",
+    "There is no visible mechanism shown for how the motorized slider moves along the rail (e.g., a carriage, rail, or track)."
+   ]
+  },
+  "subassemblies": {
+   "rail and carriage": {
+    "travel_mm": 600.0,
+    "load_kg": 1.5,
+    "force_n": 3.483,
+    "speed_mps": 0.5,
+    "torque_need_sf_ncm": 4.927,
+    "motor_rpm": 750.1411300482105,
+    "vertical": false,
+    "resolution_mm": 0.0125,
+    "steps_per_mm": 80.0,
+    "rail_len_mm": 696.0
+   },
+   "end plates and feet": {},
+   "controller": {
+    "pins_needed": 5,
+    "adc_needed": 0,
+    "wifi": false,
+    "ble": false,
+    "camera_host": null,
+    "controller": "Seeed Studio XIAO ESP32C3",
+    "logic_v": 3.3
+   },
+   "controls": {},
+   "power": {
+    "rails_v": [
+     3.3,
+     5,
+     12
+    ],
+    "peak_ma_by_rail": {
+     "3.3": 0,
+     "5": 75,
+     "12": 686
+    },
+    "peak_w": 8.607
+   },
+   "electronics box": {}
+  },
+  "assumptions": [
+   {
+    "key": "carriage_mass",
+    "value": 0.25,
+    "unit": "kg",
+    "why": "carriage plate, wheels and camera mount",
+    "source": ""
+   },
+   {
+    "key": "linear_speed",
+    "value": 0.5,
+    "unit": "m/s",
+    "why": "the planner model's estimate for this project (moderate speed for smooth panning)",
+    "source": "planner (estimate)"
+   },
+   {
+    "key": "linear_accel",
+    "value": 1.5,
+    "unit": "m/s^2",
+    "why": "the planner model's estimate for this project (smooth motion for camera stability)",
+    "source": "planner (estimate)"
+   },
+   {
+    "key": "rail_rolling_mu",
+    "value": 0.05,
+    "unit": "1",
+    "why": "rolling resistance of V-slot wheels on an aluminium rail, taken high to cover wheel preload and the belt",
+    "source": ""
+   },
+   {
+    "key": "motor_torque_sf",
+    "value": 2.0,
+    "unit": "1",
+    "why": "torque margin over the worked-out need",
+    "source": ""
+   }
+  ],
+  "not_grounded": [],
+  "layout": {
+   "material": "petg",
+   "lid": "screws",
+   "ports_face": "front",
+   "mount": "feet",
+   "vents": true,
+   "_source": {
+    "material": "model",
+    "lid": "model (agrees with the rules)",
+    "ports_face": "model",
+    "mount": "model (agrees with the rules)",
+    "vents": "model"
+   }
+  },
+  "pins": {
+   "board": "Seeed Studio XIAO ESP32C3",
+   "board_id": "xiao-esp32c3",
+   "pins": [
+    {
+     "block": "linear_axis",
+     "device": "Pololu #1182 A4988 Stepper Motor Driver Carrier STEP/DIR/EN",
+     "signal": "STEP",
+     "pin": "D0",
+     "bus": "GPIO",
+     "logic_v": 3.3
+    },
+    {
+     "block": "linear_axis",
+     "device": "Pololu #1182 A4988 Stepper Motor Driver Carrier STEP/DIR/EN",
+     "signal": "DIR",
+     "pin": "D1",
+     "bus": "GPIO",
+     "logic_v": 3.3
+    },
+    {
+     "block": "linear_axis",
+     "device": "Pololu #1182 A4988 Stepper Motor Driver Carrier STEP/DIR/EN",
+     "signal": "EN",
+     "pin": "D2",
+     "bus": "GPIO",
+     "logic_v": 3.3
+    },
+    {
+     "block": "user_input",
+     "device": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+     "signal": "button 1",
+     "pin": "D3",
+     "bus": "GPIO",
+     "logic_v": 3.3
+    },
+    {
+     "block": "user_input",
+     "device": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+     "signal": "button 2",
+     "pin": "D6",
+     "bus": "GPIO",
+     "logic_v": 3.3
+    }
+   ],
+   "source": "Seeed Studio XIAO ESP32C3 wiki, pinout",
+   "logic_v": 3.3,
+   "fqbn": "esp32:esp32:XIAO_ESP32C3"
+  },
+  "printed": [
+   {
+    "name": "enclosure_box",
+    "title": "printed enclosure box",
+    "sub": "enclosure",
+    "material": "petg",
+    "qty": 1,
+    "step": 2,
+    "color": "#2d9cdb",
+    "pos": [
+     0,
+     -78.3,
+     0
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "inner_mm": [
+     91.6,
+     21.8,
+     24.0
+    ],
+    "outer_mm": [
+     96.4,
+     26.6,
+     26.4
+    ],
+    "wall_mm": 2.4,
+    "floor_mm": 2.4,
+    "openings": [
+     {
+      "what": "USB",
+      "face": "front",
+      "size_mm": [
+       14,
+       9
+      ]
+     },
+     {
+      "what": "cable: STEPPERONLINE/OYOSTEPPER 17HS08-1004S NEMA 17 pancake stepper, 42x42x20 mm, 1.0 A, 13 N*cm",
+      "face": "front",
+      "d_mm": 7
+     },
+     {
+      "what": "vent slots",
+      "face": "left and right"
+     }
+    ],
+    "standoffs": [],
+    "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\enclosure_box.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\enclosure_box.stl",
+    "volume_cm3": 23.53,
+    "mass_g": 29.3,
+    "price_each": 0.7,
+    "infill": 0.25,
+    "bbox_mm": [
+     96.4,
+     26.6,
+     26.4
+    ],
+    "wall_measured_mm": 2.0
+   },
+   {
+    "name": "enclosure_lid",
+    "title": "printed enclosure lid",
+    "sub": "enclosure",
+    "material": "petg",
+    "qty": 1,
+    "step": 6,
+    "color": "#56ccf2",
+    "pos": [
+     0,
+     -78.3,
+     26.4
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "lid_t_mm": 2.4,
+    "screw_clearance_mm": 3.4,
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\enclosure_lid.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\enclosure_lid.stl",
+    "volume_cm3": 6.81,
+    "mass_g": 8.5,
+    "price_each": 0.2,
+    "infill": 0.25,
+    "bbox_mm": [
+     96.4,
+     26.6,
+     5.4
+    ],
+    "wall_measured_mm": 2.4
+   },
+   {
+    "name": "motor_end",
+    "title": "printed motor end plate",
+    "sub": "end plates and feet",
+    "material": "petg",
+    "qty": 1,
+    "step": 2,
+    "color": "#2d9cdb",
+    "pos": [
+     -352.0,
+     0,
+     0
+    ],
+    "rot": 90.0,
+    "kind": "print",
+    "motor_hole_spacing_mm": 31,
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\motor_end.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\motor_end.stl",
+    "volume_cm3": 48.56,
+    "mass_g": 34.7,
+    "price_each": 0.83,
+    "infill": 0.25,
+    "bbox_mm": [
+     80.0,
+     30.0,
+     108.0
+    ],
+    "wall_measured_mm": 2.48
+   },
+   {
+    "name": "idler_end",
+    "title": "printed idler end plate",
+    "sub": "end plates and feet",
+    "material": "petg",
+    "qty": 1,
+    "step": 2,
+    "color": "#2d9cdb",
+    "pos": [
+     352.0,
+     0,
+     0
+    ],
+    "rot": 90.0,
+    "kind": "print",
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\idler_end.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\idler_end.stl",
+    "volume_cm3": 33.56,
+    "mass_g": 24.1,
+    "price_each": 0.58,
+    "infill": 0.25,
+    "bbox_mm": [
+     80.0,
+     30.0,
+     60.0
+    ],
+    "wall_measured_mm": 2.1
+   },
+   {
+    "name": "carriage",
+    "title": "printed carriage plate with 1/4-20 camera hole",
+    "sub": "end plates and feet",
+    "material": "petg",
+    "qty": 1,
+    "step": 4,
+    "color": "#ff8a1f",
+    "pos": [
+     0,
+     0,
+     52
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "wheel_spacing_mm": 39.9,
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\carriage.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\cad\\carriage.stl",
+    "volume_cm3": 31.98,
+    "mass_g": 25.1,
+    "price_each": 0.6,
+    "infill": 0.25,
+    "bbox_mm": [
+     80.0,
+     70.0,
+     6.0
+    ],
+    "wall_measured_mm": 6.0
+   }
+  ],
+  "learned_used": [],
+  "requirements": [
+   {
+    "id": "REQ-TRAVEL",
+    "label": "Travel",
+    "words": "60 cm travel for a 1.5 kg camera",
+    "rule": ">= 600 mm",
+    "measured": 600.0,
+    "unit": "mm",
+    "by": "rail length less the carriage and end plates",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-LOAD",
+    "label": "Load it carries or holds",
+    "words": "60 cm travel for a 1.5 kg camera",
+    "rule": ">= 1.5 kg",
+    "measured": 1.5,
+    "unit": "kg",
+    "by": "linear axis motor sized for this load (SEL torque check)",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "FUNC-RAIL-AND-CARRIAGE",
+    "label": "Function: rail and carriage",
+    "words": "a straight rail the camera carriage rolls along, driven by a belt",
+    "rule": "a part that does it, passing its checks",
+    "measured": "STEPPERONLINE/OYOSTEPPER 17HS08-1004S NEMA 17 pancake stepper, 42x42x20 mm, 1.0 A, 13 N*cm, Pololu #1182 A4988 Stepper Motor Driver Carrier",
+    "unit": "",
+    "by": "linear_axis",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-END-PLATES-AND-FEET",
+    "label": "Function: end plates and feet",
+    "words": "hold the motor and the idler at the rail ends and stand the slider on a table or tripods",
+    "rule": "printed parts that pass their strength and print checks",
+    "measured": "printed motor end plate, printed idler end plate, printed carriage plate with 1/4-20 camera hole",
+    "unit": "",
+    "by": "structure",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-CONTROLS",
+    "label": "Function: controls",
+    "words": "start, stop and speed",
+    "rule": "a part that does it, passing its checks",
+    "measured": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+    "unit": "",
+    "by": "user_input",
+    "ok": true,
+    "source": "breakdown"
+   }
+  ],
+  "unpriced": []
+ },
+ "bom": [
+  {
+   "ref": "motor",
+   "name": "STEPPERONLINE/OYOSTEPPER 17HS08-1004S NEMA 17 pancake stepper, 42x42x20 mm, 1.0 A, 13 N*cm",
+   "qty": 1,
+   "unit_price": 11.17,
+   "mass_g": 150,
+   "source": "https://oyostepper.com/goods-31-Nema-17-Stepper-Motor-Bipolar-18-deg-13Ncm-184ozin-1A-35V-42x42x20mm-4-Wires.html",
+   "kind": "buy",
+   "note": "cheapest stepper giving 4.93 N*cm",
+   "total": 11.17
+  },
+  {
+   "ref": "motor driver",
+   "name": "Pololu #1182 A4988 Stepper Motor Driver Carrier",
+   "qty": 1,
+   "unit_price": 8.95,
+   "mass_g": 1.3,
+   "source": "https://www.pololu.com/product/1182",
+   "kind": "buy",
+   "note": "drives the stepper",
+   "total": 8.95
+  },
+  {
+   "ref": "rail",
+   "name": "V-Slot 2020 aluminium extrusion, 1.5 m, silver (Printed Solid V-Rail, EOL)",
+   "qty": 1,
+   "unit_price": 22.0,
+   "mass_g": 0.0,
+   "source": "https://www.printedsolid.com/products/v-slot-extrusion",
+   "kind": "buy",
+   "note": "696 mm of rail",
+   "total": 22.0
+  },
+  {
+   "ref": "carriage wheels",
+   "name": "OpenBuilds Solid V Wheel Kit, Delrin (MakerTechStore, 1 kit)",
+   "qty": 4,
+   "unit_price": 5.19,
+   "mass_g": 0.0,
+   "source": "https://www.makertechstore.com/products/v-wheel-kits",
+   "kind": "buy",
+   "note": "carriage rolls on four wheels",
+   "total": 20.76
+  },
+  {
+   "ref": "eccentric spacers",
+   "name": "OpenBuilds Eccentric Spacer, Mini size, 6 mm height (MakerTechStore)",
+   "qty": 2,
+   "unit_price": 2.0,
+   "mass_g": 0.0,
+   "source": "https://www.makertechstore.com/products/eccentric-spacer",
+   "kind": "buy",
+   "note": "two wheels on eccentrics take up the play",
+   "total": 4.0
+  },
+  {
+   "ref": "belt",
+   "name": "GT2 2 mm pitch timing belt, 6 mm wide, 5 m cut length (ServoCity 3426-0006-0005)",
+   "qty": 1,
+   "unit_price": 14.99,
+   "mass_g": 458.4,
+   "source": "https://www.servocity.com/2mm-pitch-gt2-timing-belt-6mm-width-5-meter-cut-length/",
+   "kind": "buy",
+   "note": "closed loop round the pulley and the idler",
+   "total": 14.99
+  },
+  {
+   "ref": "pulley",
+   "name": "GT2 pinion pulley 20T, 5 mm bore (ServoCity 3422-0005-0020)",
+   "qty": 1,
+   "unit_price": 7.99,
+   "mass_g": 12,
+   "source": "https://www.servocity.com/2mm-pitch-gt2-pinion-timing-pulley-5mm-bore-20-tooth",
+   "kind": "buy",
+   "note": "20 teeth on the motor shaft",
+   "total": 7.99
+  },
+  {
+   "ref": "idler",
+   "name": "GT2 timing belt idler pulley for 6 mm belt, 4-pack (ServoCity 3427-0002-0001)",
+   "qty": 1,
+   "unit_price": 16.99,
+   "mass_g": 5.7,
+   "source": "https://www.servocity.com/timing-belt-idler-pulley-for-2mm-pitch-gt2-6mm-width-belt-4-pack/",
+   "kind": "buy",
+   "note": "returns the belt at the far end",
+   "total": 16.99
+  },
+  {
+   "ref": "controller board",
+   "name": "Seeed Studio XIAO ESP32C3",
+   "qty": 1,
+   "unit_price": 4.9,
+   "mass_g": 0.0,
+   "source": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
+   "kind": "buy",
+   "note": "cheapest board with the pins, buses and radio needed",
+   "total": 4.9
+  },
+  {
+   "ref": "buttons",
+   "name": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+   "qty": 2,
+   "unit_price": 2.5,
+   "mass_g": 0.0,
+   "source": "https://www.adafruit.com/product/367",
+   "kind": "buy",
+   "note": "2 push buttons",
+   "total": 5.0
+  },
+  {
+   "ref": "wall supply",
+   "name": "Adafruit 12V DC 1000mA regulated switching power adapter, UL listed (#798)",
+   "qty": 1,
+   "unit_price": 8.95,
+   "mass_g": 89,
+   "source": "https://www.adafruit.com/product/798",
+   "kind": "buy",
+   "note": "12 V for the motor; the logic runs from a 5 V buck",
+   "total": 8.95
+  },
+  {
+   "ref": "DC jack",
+   "name": "Adafruit Panel Mount 2.1mm DC barrel jack (#610)",
+   "qty": 1,
+   "unit_price": 2.95,
+   "mass_g": 0.0,
+   "source": "https://www.adafruit.com/product/610",
+   "kind": "buy",
+   "note": "the supply plugs in here",
+   "total": 2.95
+  },
+  {
+   "ref": "5 V regulator",
+   "name": "Pololu 5V, 3.2A Step-Down Voltage Regulator D36V28F5 (#3782)",
+   "qty": 1,
+   "unit_price": 23.95,
+   "mass_g": 0.0,
+   "source": "https://www.pololu.com/product/3782",
+   "kind": "buy",
+   "note": "5 V for the logic from the 12 V supply",
+   "total": 23.95
+  },
+  {
+   "ref": "enclosure_box",
+   "name": "printed enclosure box (PETG, 29 g)",
+   "qty": 1,
+   "unit_price": 0.7,
+   "mass_g": 29.3,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.7
+  },
+  {
+   "ref": "enclosure_lid",
+   "name": "printed enclosure lid (PETG, 8 g)",
+   "qty": 1,
+   "unit_price": 0.2,
+   "mass_g": 8.5,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.2
+  },
+  {
+   "ref": "motor_end",
+   "name": "printed motor end plate (PETG, 35 g)",
+   "qty": 1,
+   "unit_price": 0.83,
+   "mass_g": 34.7,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.83
+  },
+  {
+   "ref": "idler_end",
+   "name": "printed idler end plate (PETG, 24 g)",
+   "qty": 1,
+   "unit_price": 0.58,
+   "mass_g": 24.1,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.58
+  },
+  {
+   "ref": "carriage",
+   "name": "printed carriage plate with 1/4-20 camera hole (PETG, 25 g)",
+   "qty": 1,
+   "unit_price": 0.6,
+   "mass_g": 25.1,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.6
+  },
+  {
+   "ref": "M3 HEAT-SET INSERT",
+   "name": "Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255)",
+   "qty": 1,
+   "unit_price": 5.95,
+   "mass_g": 0,
+   "source": "https://www.adafruit.com/product/4255",
+   "kind": "hardware",
+   "note": "4 used (lid screw inserts in the box corners); a pack of 50",
+   "total": 5.95
+  },
+  {
+   "ref": "M3X8",
+   "name": "M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",
+   "qty": 1,
+   "unit_price": 2.38,
+   "mass_g": 0,
+   "source": "https://www.pololu.com/product/1076/specs",
+   "kind": "hardware",
+   "note": "4 used (4 lid screws); a pack of 25",
+   "total": 2.38
+  },
+  {
+   "ref": "RUBBER FEET",
+   "name": "Little rubber bumper feet, pack of 4 (Adafruit 550)",
+   "qty": 1,
+   "unit_price": 0.95,
+   "mass_g": 0,
+   "source": "https://www.adafruit.com/product/550",
+   "kind": "hardware",
+   "note": "4 used (under the box); a pack of 4",
+   "total": 0.95
+  },
+  {
+   "ref": "M5",
+   "name": "OpenBuilds Low Profile M5 x 8 mm screws, 10-pack (MakerTechStore)",
+   "qty": 1,
+   "unit_price": 0.99,
+   "mass_g": 0,
+   "source": "https://www.makertechstore.com/products/low-profile-m5-screws",
+   "kind": "hardware",
+   "note": "8 used (rail end and wheel bolts); a pack of 10",
+   "total": 0.99
+  },
+  {
+   "ref": "M3X12",
+   "name": "M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",
+   "qty": 1,
+   "unit_price": 2.38,
+   "mass_g": 0,
+   "source": "https://www.pololu.com/product/2696/specs",
+   "kind": "hardware",
+   "note": "4 used (motor screws); a pack of 25",
+   "total": 2.38
+  }
+ ],
+ "cost_usd": 168.16,
+ "checks": [
+  {
+   "id": "SEL-RAIL-AND-CARRI-TORQUE",
+   "ok": true,
+   "message": "rail and carriage: STEPPERONLINE/OYOSTEPPER 17HS08-1004S NEMA 17 pancake stepper, 42x42x20 mm, 1.0 A, 13 N*cm meets 4.93 N*cm",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "SEL-CONTROLLER",
+   "ok": true,
+   "message": "Seeed Studio XIAO ESP32C3: 5 GPIO and 0 ADC needed",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "SEL-POWER",
+   "ok": true,
+   "message": "wall supply for 8.6 W peak",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SIZE-ADAFRUIT PANEL MOU",
+   "ok": false,
+   "message": "Adafruit Panel Mount 2.1mm DC barrel jack (#610): no page gave its size, so the box was drawn without it; measure the board and add its size to the catalog",
+   "stage": "housing",
+   "severity": "warn",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-ENCLOSURE_BOX",
+   "ok": true,
+   "message": "printed enclosure box: 96.4 x 26.6 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-ENCLOSURE_BOX",
+   "ok": true,
+   "message": "printed enclosure box: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-ENCLOSURE_BOX",
+   "ok": true,
+   "message": "printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-ENCLOSURE_LID",
+   "ok": true,
+   "message": "printed enclosure lid: 96.4 x 26.6 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-ENCLOSURE_LID",
+   "ok": true,
+   "message": "printed enclosure lid: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-ENCLOSURE_LID",
+   "ok": true,
+   "message": "printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-MOTOR_END",
+   "ok": true,
+   "message": "printed motor end plate: 80 x 30 x 108 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-MOTOR_END",
+   "ok": true,
+   "message": "printed motor end plate: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-MOTOR_END",
+   "ok": true,
+   "message": "printed motor end plate: thinnest measured wall 2.48 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-IDLER_END",
+   "ok": true,
+   "message": "printed idler end plate: 80 x 30 x 60 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-IDLER_END",
+   "ok": true,
+   "message": "printed idler end plate: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-IDLER_END",
+   "ok": true,
+   "message": "printed idler end plate: thinnest measured wall 2.10 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-CARRIAGE",
+   "ok": true,
+   "message": "printed carriage plate with 1/4-20 camera hole: 80 x 70 x 6 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-CARRIAGE",
+   "ok": true,
+   "message": "printed carriage plate with 1/4-20 camera hole: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-CARRIAGE",
+   "ok": true,
+   "message": "printed carriage plate with 1/4-20 camera hole: thinnest measured wall 6.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-FIT-BOARDS",
+   "ok": true,
+   "message": "every board inside the box has 1 mm or more to the walls and lid",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-HOLES",
+   "ok": true,
+   "message": "no board with published mounting holes; boards sit on the floor on foam tape",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-INT",
+   "ok": true,
+   "message": "no two placed parts overlap",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-VISION",
+   "ok": false,
+   "message": "vision model scored the renders 3/10: The motor mount (orange plate) is positioned too close to the center, creating a large unsupported span on either side which will cause significant deflection a; The blue block appears to be a separate component floating in the air with no visible mounting holes or connection points to the rail.; The blue L-brackets at the ends are extremely thin and lack any visible mounting holes or thickness, making them highly susceptible to bending under load.; The overall scale of the rail and brackets seems inconsistent; the brackets appear disproportionately small for a 60cm travel rail.; There is no visible mechanism shown for how the motorized slider moves along the rail (e.g., a carriage, rail, or track).",
+   "stage": "review",
+   "severity": "warn",
+   "value": null,
+   "limit": null
+  }
+ ],
+ "files": {
+  "render_iso": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\assembly_iso.png",
+  "render_front": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\assembly_front.png",
+  "render_top": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\assembly_top.png",
+  "render_exploded": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\part_enclosure_lid.png",
+  "render_part_motor_end": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\part_motor_end.png",
+  "render_part_idler_end": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\part_idler_end.png",
+  "render_part_carriage": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\renders\\part_carriage.png",
+  "firmware": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\firmware\\firmware.ino",
+  "report": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\project_report.pdf",
+  "build_book": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\slider\\manual\\build_book.pdf"
+ },
+ "breakdown": [
+  {
+   "name": "rail and carriage",
+   "block": "linear_axis",
+   "purpose": "a straight rail the camera carriage rolls along, driven by a belt",
+   "origin": "archetype: camera slider; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "model_name": "travel_mechanism",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Camera_dolly": [
+      "track",
+      "rail",
+      "dolly"
+     ]
+    },
+    "terms": [
+     "track",
+     "rail",
+     "slide",
+     "dolly",
+     "linear",
+     "carriage"
+    ]
+   },
+   "args": {
+    "accel_mps2": {
+     "value": 1.5,
+     "source": "estimate",
+     "words": "smooth motion for camera stability"
+    },
+    "load_kg": {
+     "value": 1.5,
+     "source": "estimate",
+     "words": "1.5 kg camera mass"
+    },
+    "speed_mps": {
+     "value": 0.5,
+     "source": "estimate",
+     "words": "moderate speed for smooth panning"
+    },
+    "travel_mm": {
+     "value": 600.0,
+     "source": "request",
+     "words": "60 cm travel"
+    },
+    "vertical": {
+     "value": 0.0,
+     "source": "estimate",
+     "words": "straight rail, no lift"
+    }
+   }
+  },
+  {
+   "name": "end plates and feet",
+   "block": "structure",
+   "purpose": "hold the motor and the idler at the rail ends and stand the slider on a table or tripods",
+   "origin": "archetype: camera slider; model agrees",
+   "required": true,
+   "shape": "rail_ends",
+   "params": {},
+   "model_name": "slider_frame",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "frame"
+     ]
+    },
+    "terms": [
+     "mount",
+     "tripod",
+     "stand",
+     "frame",
+     "housing",
+     "feet"
+    ]
+   },
+   "args": {
+    "height_mm": {
+     "value": 50.0,
+     "source": "estimate",
+     "words": "standard end plate thickness for a 60cm slider"
+    },
+    "load_kg": {
+     "value": 1.5,
+     "source": "estimate",
+     "words": "camera weight specified in request"
+    },
+    "safety_factor": {
+     "value": 2.0,
+     "source": "estimate",
+     "words": "standard factor for camera rigging to ensure stability"
+    }
+   }
+  },
+  {
+   "name": "controller",
+   "block": "controller",
+   "purpose": "moves the carriage at a set speed between the ends",
+   "origin": "archetype: camera slider; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "model_name": "motion_controller",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Camera_dolly": [
+      "control"
+     ],
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "control",
+      "motion",
+      "computer"
+     ]
+    },
+    "terms": [
+     "motor",
+     "control",
+     "motion",
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   }
+  },
+  {
+   "name": "controls",
+   "block": "user_input",
+   "purpose": "start, stop and speed",
+   "origin": "archetype: camera slider",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Camera_dolly": [
+      "control"
+     ],
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "control"
+     ]
+    },
+    "terms": [
+     "control",
+     "button",
+     "controls"
+    ]
+   },
+   "args": {}
+  },
+  {
+   "name": "power",
+   "block": "power",
+   "purpose": "supplies the motor and the electronics",
+   "origin": "archetype: camera slider; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "model_name": "power_supply",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "power"
+     ]
+    },
+    "terms": [
+     "power",
+     "battery",
+     "supply"
+    ]
+   },
+   "args": {
+    "duty": {
+     "value": 0.5,
+     "source": "estimate",
+     "words": "assumed moderate usage pattern"
+    },
+    "runtime_h": {
+     "value": 2.0,
+     "source": "estimate",
+     "words": "typical continuous shooting session"
+    }
+   }
+  },
+  {
+   "name": "electronics box",
+   "block": "enclosure",
+   "purpose": "houses the controller and driver",
+   "origin": "archetype: camera slider",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "not named in the sources read",
+    "found": {},
+    "terms": [
+     "box",
+     "housing",
+     "enclosure",
+     "case"
+    ]
+   }
+  }
+ ],
+ "parts_functions": [
+  {
+   "subassembly": "rail and carriage",
+   "block": "linear_axis",
+   "part": "rail",
+   "function": "guides the carriage straight",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "rail and carriage",
+   "block": "linear_axis",
+   "part": "carriage and wheels",
+   "function": "carries the load along the rail",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "rail and carriage",
+   "block": "linear_axis",
+   "part": "motor",
+   "function": "the force and speed the carriage needs",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "rail and carriage",
+   "block": "linear_axis",
+   "part": "motor driver",
+   "function": "switches the motor current",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "rail and carriage",
+   "block": "linear_axis",
+   "part": "belt or lead screw",
+   "function": "turns the motor's rotation into travel",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "end plates and feet",
+   "block": "structure",
+   "part": "printed frame",
+   "function": "the load path: sized from the forces on it by beam bending",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "end plates and feet",
+   "block": "structure",
+   "part": "fasteners",
+   "function": "join the printed parts and hold bought parts to them",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "controller",
+   "block": "controller",
+   "part": "microcontroller board",
+   "function": "the cheapest board with the pins, buses and radio the design needs",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "controls",
+   "block": "user_input",
+   "part": "buttons",
+   "function": "one per action",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "power",
+   "block": "power",
+   "part": "battery or supply",
+   "function": "energy for the runtime, or a wall supply",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "power",
+   "block": "power",
+   "part": "regulator or charger",
+   "function": "makes the rails the parts need, charges the battery",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "electronics box",
+   "block": "enclosure",
+   "part": "printed box and lid",
+   "function": "walls, standoffs and lid drawn around the chosen boards",
+   "model": "not in the model's list",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "electronics box",
+   "block": "enclosure",
+   "part": "screws and inserts",
+   "function": "hold the lid and the boards",
+   "model": "not in the model's list",
+   "validation": "not named in the sources read"
+  }
+ ]
+}

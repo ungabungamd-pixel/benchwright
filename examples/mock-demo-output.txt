@@ -1,0 +1,51 @@
+(mock Lemonade at http://127.0.0.1:<port>: scripted model turns, real engcalc numbers)
+
+==============================================================================
+1. One Lemonade server, one Router: each request goes to the right model
+==============================================================================
+  mech-to-mechanical   -> Qwen3.6-35B-A3B-GGUF                 What torque for a zinc-plated M8 bolt at 12 kN p
+  pcb-to-pcb           -> gpt-oss-20b-mxfp4-GGUF               Trace width for 3 A on an external layer, 1 oz c
+  code-to-coding       -> Qwen3-Coder-30B-A3B-Instruct-GGUF    Write a CadQuery script for a 40 x 5 mm flat bar
+  image-to-vision      -> Qwen3.6-35B-A3B-GGUF                 Is this bracket strong enough?
+  default              -> Qwen3.5-4B-GGUF                      What's a good name for my workshop?
+
+==============================================================================
+2. Fastener torque, with a tool-call repair
+==============================================================================
+Q: What torque for a zinc-plated M8 bolt at 12 kN preload?
+step 1: route=mech-to-mechanical model=Qwen3.6-35B-A3B-GGUF, 50.0 tok/s
+    calc_search('bolt tightening torque for preload') -> machine_elements.bolt_torque_preload, machine_elements.bolt_preload_from_class, machine_elements.bolt_torque_coefficient
+step 2: route=mech-to-mechanical model=Qwen3.6-35B-A3B-GGUF, 50.0 tok/s
+    calc_run(machine_elements.bolt_torque_preload) -> CONSTRAINT_VIOLATED: give exactly 1 of: torque_coefficient, condition (the others are calculated)
+step 3: route=mech-to-mechanical model=Qwen3.6-35B-A3B-GGUF, 50.0 tok/s
+    calc_run(machine_elements.bolt_torque_preload: thread=M8, condition=zinc_plated, preload=12 kN) -> torque=19.2 N*m, preload=12000 N, k=0.2, preload_stress=327.79 MPa  [R. G. Budynas]
+step 4: route=mech-to-mechanical model=Qwen3.6-35B-A3B-GGUF, 50.0 tok/s
+
+A: Tighten it to 19.2 N*m (K = 0.2 for zinc-plated threads). That puts the bolt at 327.79 MPa preload stress. Source: machine_elements.bolt_torque_preload, Shigley's Mechanical Engineering Design.
+   (0.4s)
+
+==============================================================================
+3. PCB trace width
+==============================================================================
+Q: Trace width for 3 A on an external layer, 1 oz copper, 10 K rise?
+step 1: route=pcb-to-pcb model=gpt-oss-20b-mxfp4-GGUF, 50.0 tok/s
+    calc_search('pcb trace width for current') -> pcb_signal.trace_current_ipc2221, pcb_signal.trace_fusing_current, pcb_signal.trace_resistance
+step 2: route=pcb-to-pcb model=gpt-oss-20b-mxfp4-GGUF, 50.0 tok/s
+    calc_run(pcb_signal.trace_current_ipc2221: current=3 A, temp_rise=10 K, copper_weight=1 oz/ft^2, layer=external) -> current=3 A, width=1.3455 mm, width_mil=52.973 mil, temp_rise=10 delta_K, area=74.162 mil^2, +2 more  [IPC-2221B (2012)]
+step 3: route=pcb-to-pcb model=gpt-oss-20b-mxfp4-GGUF, 50.0 tok/s
+
+A: Use at least 1.3455 mm (52.973 mil) for 3 A with a 10 K rise on an external 1 oz layer. Source: IPC-2221 via pcb_signal.trace_current_ipc2221.
+   (0.0s)
+
+==============================================================================
+4. Drawing -> vision model reads it -> engcalc checks it
+==============================================================================
+route: image-to-vision
+FAIL: Aluminum 6061-T6 / T651 bracket, 40 mm x 5 mm section, 120 mm long, 150 N at the tip: bending stress 108 MPa, safety factor 2.5556 on yield (need 2), tip deflection 3.0096 mm (limit L/100 = 1.2 mm). Fails: deflects more than the limit.
+Check these readings first (low confidence): thickness
+Trace:
+  calc_run(materials.metal_properties: material=al_6061_t6) -> name=Aluminum 6061-T6 / T651, basis=typical, density=2700 kg/m^3, youngs_modulus=68.9 GPa, yield_strength=276 MPa, +6 more  [ASM Aerospace Specification Metals Inc.]
+  calc_run(mechanics_solids.section_rectangle: width=40 mm, height=5 mm) -> area=0.0002 m^2, i_x=4.1667e-10 m^4, i_y=2.6667e-8 m^4, s_x=1.6667e-7 m^3, s_y=1.3333e-6 m^3, +5 more  [J. M. Gere]
+  calc_run(mechanics_solids.beam_cantilever_point_load: load=150 N, length=120 mm, youngs_modulus=68.9 GPa, i=4.1667e-10 m^4) -> reaction=150 N, m_max=18 N*m, delta_tip=3.0096 mm, delta_load=3.0096 mm, slope_tip=0.037619 rad  [J. M. Gere]
+  calc_run(mechanics_solids.bending_stress: moment=18 N*m, section_modulus=1.6667e-7 m^3) -> stress=108 MPa, section_modulus_used=1.6667e-7 m^3  [J. M. Gere]
+  calc_run(mechanics_solids.yield_safety_factor_ductile: sigma_x=108 MPa, yield_strength=276 MPa) -> von_mises=1.08e8 Pa, tau_max=5.4e7 Pa, n_von_mises=2.5556, n_tresca=2.5556, yields=false  [R. G. Budynas]

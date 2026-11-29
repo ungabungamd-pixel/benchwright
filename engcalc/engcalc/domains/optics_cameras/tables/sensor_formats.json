@@ -1,0 +1,51 @@
+{
+  "id": "optics_cameras.sensor_formats",
+  "title": "Image sensor formats: active area width x height, pixel pitch and resolution",
+  "description": "Nominal active-area dimensions of common photographic and 'optical format' (inch-type) image sensors, plus the Raspberry Pi camera modules (sensor area, pixel size and resolution from the official documentation). Used by the field-of-view, coverage and depth-of-field calculators.",
+  "confidence": "low",
+  "key": ["sensor_format"],
+  "columns": {
+    "sensor_format": {"type": "text", "description": "format / module identifier"},
+    "width": {"unit": "mm", "description": "active image area width (long side)"},
+    "height": {"unit": "mm", "description": "active image area height (short side)"},
+    "pixel_pitch": {"unit": "um", "description": "pixel pitch (square pixels); null for generic formats"},
+    "h_px": {"type": "int", "description": "active pixels horizontally; null for generic formats"},
+    "v_px": {"type": "int", "description": "active pixels vertically; null for generic formats"},
+    "optical_format": {"type": "text", "description": "optical-format (type) designation or format name"},
+    "sensor": {"type": "text", "description": "image sensor model, where specific"}
+  },
+  "sources": {
+    "rpi": {"citation": "Raspberry Pi Ltd, Camera documentation, Hardware specification table (retrieved 2026)", "url": "https://www.raspberrypi.com/documentation/accessories/camera.html"},
+    "isf": {"citation": "Image sensor format, table of sensor sizes (Wikipedia compilation of manufacturer data, retrieved 2026)", "url": "https://en.wikipedia.org/wiki/Image_sensor_format"},
+    "ray3": {"citation": "S. F. Ray, Applied Photographic Optics, 3rd ed., Focal Press (2002)", "url": ""}
+  },
+  "notes": [
+    "Inch-type 'optical format' names (1/2.3 inch, 2/3 inch, ...) are a legacy of video camera tubes and are NOT the sensor diagonal; actual sensors of the same type differ by several percent. LOW confidence: use the sensor datasheet's active area for real designs.",
+    "APS-C sizes vary by maker and model (about 22.2-23.7 mm wide).",
+    "Raspberry Pi rows are MEDIUM confidence (manufacturer documentation). Camera Module 2 units made from November 2026 use a Sony IMX355 instead of the IMX219 (per the same page); check the sensor of your unit."
+  ],
+  "rows": [
+    {"sensor_format": "full_frame_35mm", "width": 36.0, "height": 24.0, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "35 mm full frame (135 format)", "sensor": "", "source": "ray3", "locator": "chapter on camera formats (24 mm x 36 mm frame)", "confidence": "medium", "cell_sources": {"height": {"source": "isf", "locator": "table row '35 mm full frame' (35.8-36 x 23.9-24 mm)"}}},
+    {"sensor_format": "aps_c_nikon_sony", "width": 23.6, "height": 15.6, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "APS-C (Nikon DX / Sony / Pentax)", "sensor": "", "source": "isf", "locator": "table row 'APS-C (Nikon DX, Sony, Pentax)' (23.6-23.7 x 15.60 mm)"},
+    {"sensor_format": "aps_c_canon", "width": 22.3, "height": 14.9, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "APS-C (Canon)", "sensor": "", "source": "isf", "locator": "table row 'APS-C (Canon)' (22.30 x 14.90 mm)"},
+    {"sensor_format": "micro_four_thirds", "width": 17.3, "height": 13.0, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "Four Thirds / Micro Four Thirds", "sensor": "", "source": "isf", "locator": "table row 'Four Thirds' (17.30 x 13 mm)"},
+    {"sensor_format": "one_inch_type", "width": 13.2, "height": 8.8, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "1-inch type", "sensor": "", "source": "isf", "locator": "table row '1-inch' (13.20 x 8.80 mm)"},
+    {"sensor_format": "type_2_3_inch", "width": 8.8, "height": 6.6, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "2/3-inch type", "sensor": "", "source": "isf", "locator": "table row '2/3-inch' (8.80 x 6.60 mm)"},
+    {"sensor_format": "type_1_1_8_inch", "width": 7.18, "height": 5.32, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "1/1.8-inch type", "sensor": "", "source": "isf", "locator": "table row '1/1.8-inch' (7.18 x 5.32 mm)"},
+    {"sensor_format": "type_1_2_inch", "width": 6.4, "height": 4.8, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "1/2-inch type", "sensor": "", "source": "isf", "locator": "table row '1/2-inch' (6.40 x 4.80 mm)"},
+    {"sensor_format": "type_1_2_3_inch", "width": 6.17, "height": 4.55, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "1/2.3-inch type", "sensor": "", "source": "isf", "locator": "table row '1/2.3-inch' (6.17 x 4.55 mm)"},
+    {"sensor_format": "type_1_2_5_inch", "width": 5.76, "height": 4.29, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "1/2.5-inch type", "sensor": "", "source": "isf", "locator": "table row '1/2.5-inch' (5.76 x 4.29 mm)"},
+    {"sensor_format": "type_1_3_inch", "width": 4.8, "height": 3.6, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "1/3-inch type", "sensor": "", "source": "isf", "locator": "table row '1/3-inch' (4.80 x 3.60 mm)"},
+    {"sensor_format": "type_1_4_inch", "width": 3.6, "height": 2.7, "pixel_pitch": null, "h_px": null, "v_px": null, "optical_format": "1/4-inch type", "sensor": "", "source": "isf", "locator": "table row '1/4-inch' (3.60 x 2.70 mm)"},
+    {"sensor_format": "rpi_camera_module_2", "width": 3.68, "height": 2.76, "pixel_pitch": 1.12, "h_px": 3280, "v_px": 2464, "optical_format": "1/4-inch", "sensor": "Sony IMX219", "source": "rpi", "locator": "Hardware specification table, Camera Module 2 (3.68 x 2.76 mm, 1.12 um, 3280 x 2464)", "confidence": "medium"},
+    {"sensor_format": "rpi_camera_module_3", "width": 6.45, "height": 3.63, "pixel_pitch": 1.4, "h_px": 4608, "v_px": 2592, "optical_format": "1/2.43-inch", "sensor": "Sony IMX708", "source": "rpi", "locator": "Hardware specification table, Camera Module 3 and 3 Wide (6.45 x 3.63 mm, 1.4 um, 4608 x 2592)", "confidence": "medium"},
+    {"sensor_format": "rpi_hq_camera", "width": 6.287, "height": 4.712, "pixel_pitch": 1.55, "h_px": 4056, "v_px": 3040, "optical_format": "1/2.3-inch", "sensor": "Sony IMX477", "source": "rpi", "locator": "Hardware specification table, HQ Camera (6.287 x 4.712 mm, 1.55 um, 4056 x 3040)", "confidence": "medium"},
+    {"sensor_format": "rpi_ai_camera", "width": 6.287, "height": 4.712, "pixel_pitch": 1.55, "h_px": 4056, "v_px": 3040, "optical_format": "1/2.3-inch", "sensor": "Sony IMX500", "source": "rpi", "locator": "Hardware specification table, AI Camera (6.287 x 4.712 mm, 1.55 um, 4056 x 3040)", "confidence": "medium"},
+    {"sensor_format": "rpi_global_shutter_camera", "width": 5.0232, "height": 3.7536, "pixel_pitch": 3.45, "h_px": 1456, "v_px": 1088, "optical_format": "1/2.9-inch", "sensor": "Sony IMX296", "source": "rpi", "locator": "Hardware specification table, GS Camera (1456 x 1088 px, 3.45 um, 6.3 mm diagonal)", "confidence": "medium", "note": "width and height computed as pixels x pitch (1456 x 3.45 um = 5.0232 mm; 1088 x 3.45 um = 3.7536 mm; diagonal 6.27 mm vs 6.3 mm stated)"}
+  ],
+  "checks": [
+    {"where": {"sensor_format": "rpi_hq_camera"}, "column": "width", "expected": 6.287, "source": "Raspberry Pi documentation: HQ Camera 6.287 x 4.712 mm"},
+    {"where": {"sensor_format": "rpi_camera_module_2"}, "column": "pixel_pitch", "expected": 1.12, "source": "Raspberry Pi documentation: Camera Module 2 pixel size 1.12 um"},
+    {"where": {"sensor_format": "full_frame_35mm"}, "column": "width", "expected": 36.0, "source": "35 mm full-frame format 36 x 24 mm"}
+  ]
+}

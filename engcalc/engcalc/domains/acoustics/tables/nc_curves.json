@@ -1,0 +1,238 @@
+{
+ "id": "acoustics.nc_curves",
+ "title": "Noise Criterion (NC) curves NC-15 to NC-70, octave bands 63 Hz - 8 kHz",
+ "description": "Octave-band sound pressure levels defining the classic (1957) Noise Criterion curves used to rate steady background noise (HVAC and similar) in buildings. Linear interpolation between curves gives intermediate NC values, as in the tangency rating method.",
+ "confidence": "medium",
+ "key": [],
+ "axis": "nc",
+ "interpolation": "linear",
+ "valid_range": "NC-15 to NC-70",
+ "columns": {
+  "nc": {
+   "unit": "1",
+   "description": "NC curve number"
+  },
+  "l63": {
+   "unit": "dB",
+   "description": "octave-band sound pressure level of the curve at 63 Hz (dB re 20 uPa)"
+  },
+  "l125": {
+   "unit": "dB",
+   "description": "octave-band sound pressure level of the curve at 125 Hz (dB re 20 uPa)"
+  },
+  "l250": {
+   "unit": "dB",
+   "description": "octave-band sound pressure level of the curve at 250 Hz (dB re 20 uPa)"
+  },
+  "l500": {
+   "unit": "dB",
+   "description": "octave-band sound pressure level of the curve at 500 Hz (dB re 20 uPa)"
+  },
+  "l1000": {
+   "unit": "dB",
+   "description": "octave-band sound pressure level of the curve at 1000 Hz (dB re 20 uPa)"
+  },
+  "l2000": {
+   "unit": "dB",
+   "description": "octave-band sound pressure level of the curve at 2000 Hz (dB re 20 uPa)"
+  },
+  "l4000": {
+   "unit": "dB",
+   "description": "octave-band sound pressure level of the curve at 4000 Hz (dB re 20 uPa)"
+  },
+  "l8000": {
+   "unit": "dB",
+   "description": "octave-band sound pressure level of the curve at 8000 Hz (dB re 20 uPa)"
+  }
+ },
+ "sources": {
+  "beranek1957": {
+   "citation": "L. L. Beranek, Revised criteria for noise in buildings, Noise Control 3(1), 19-27 (1957)",
+   "url": ""
+  },
+  "etb": {
+   "citation": "The Engineering ToolBox, NC - Noise Criterion (accessed 2026-11-27)",
+   "url": "https://www.engineeringtoolbox.com/nc-noise-criterion-d_725.html"
+  }
+ },
+ "notes": [
+  "NC-15 .. NC-65 match a secondary reproduction value by value (2026-11-27); not checked against the 1957 paper, hence 'medium'.",
+  "ANSI/ASA S12.2-2008 revised the NC curves (16 Hz - 8 kHz, decimal values); this table is the classic 1957 set still quoted by many design guides."
+ ],
+ "rows": [
+  {
+   "nc": 15,
+   "l63": 47,
+   "l125": 36,
+   "l250": 29,
+   "l500": 22,
+   "l1000": 17,
+   "l2000": 14,
+   "l4000": 12,
+   "l8000": 11,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-15 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 20,
+   "l63": 51,
+   "l125": 40,
+   "l250": 33,
+   "l500": 26,
+   "l1000": 22,
+   "l2000": 19,
+   "l4000": 17,
+   "l8000": 16,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-20 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 25,
+   "l63": 54,
+   "l125": 44,
+   "l250": 37,
+   "l500": 31,
+   "l1000": 27,
+   "l2000": 24,
+   "l4000": 22,
+   "l8000": 21,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-25 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 30,
+   "l63": 57,
+   "l125": 48,
+   "l250": 41,
+   "l500": 35,
+   "l1000": 31,
+   "l2000": 29,
+   "l4000": 28,
+   "l8000": 27,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-30 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 35,
+   "l63": 60,
+   "l125": 52,
+   "l250": 45,
+   "l500": 40,
+   "l1000": 36,
+   "l2000": 34,
+   "l4000": 33,
+   "l8000": 32,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-35 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 40,
+   "l63": 64,
+   "l125": 56,
+   "l250": 50,
+   "l500": 45,
+   "l1000": 41,
+   "l2000": 39,
+   "l4000": 38,
+   "l8000": 37,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-40 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 45,
+   "l63": 67,
+   "l125": 60,
+   "l250": 54,
+   "l500": 49,
+   "l1000": 46,
+   "l2000": 44,
+   "l4000": 43,
+   "l8000": 42,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-45 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 50,
+   "l63": 71,
+   "l125": 64,
+   "l250": 58,
+   "l500": 54,
+   "l1000": 51,
+   "l2000": 49,
+   "l4000": 48,
+   "l8000": 47,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-50 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 55,
+   "l63": 74,
+   "l125": 67,
+   "l250": 62,
+   "l500": 58,
+   "l1000": 56,
+   "l2000": 54,
+   "l4000": 53,
+   "l8000": 52,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-55 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 60,
+   "l63": 77,
+   "l125": 71,
+   "l250": 67,
+   "l500": 63,
+   "l1000": 61,
+   "l2000": 59,
+   "l4000": 58,
+   "l8000": 57,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-60 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 65,
+   "l63": 80,
+   "l125": 75,
+   "l250": 71,
+   "l500": 68,
+   "l1000": 66,
+   "l2000": 64,
+   "l4000": 63,
+   "l8000": 62,
+   "source": "beranek1957",
+   "locator": "NC curve table, row NC-65 (octave bands 63 Hz - 8 kHz)"
+  },
+  {
+   "nc": 70,
+   "l63": 83,
+   "l125": 79,
+   "l250": 75,
+   "l500": 72,
+   "l1000": 71,
+   "l2000": 70,
+   "l4000": 69,
+   "l8000": 68,
+   "source": "etb",
+   "locator": "NC table, row NC-70",
+   "confidence": "low",
+   "note": "NC-70 is taken from a secondary reproduction only"
+  }
+ ],
+ "checks": [
+  {
+   "at": 40,
+   "column": "l500",
+   "expected": 45,
+   "abs_tol": 1e-12,
+   "source": "NC-40 at 500 Hz = 45 dB (Beranek 1957 NC table)"
+  },
+  {
+   "at": 42.5,
+   "column": "l1000",
+   "expected": 43.5,
+   "abs_tol": 1e-09,
+   "source": "hand: linear between NC-40 (41 dB) and NC-45 (46 dB): 41 + 0.5*5 = 43.5 dB"
+  }
+ ]
+}

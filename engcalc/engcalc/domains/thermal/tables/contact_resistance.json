@@ -1,0 +1,47 @@
+{
+  "id": "thermal.contact_resistance",
+  "title": "Thermal contact resistance R_tc'' of representative interfaces (per unit area)",
+  "description": "Area-specific thermal contact resistance ranges for metallic interfaces in vacuum, aluminum interfaces with interstitial fluids, and solid/solid interfaces with fillers (Incropera 7e Tables 3.1 and 3.2). Divide by the contact area to get K/W.",
+  "confidence": "medium",
+  "key": ["interface"],
+  "valid_range": "conditions in the 'condition' column only; contact resistance depends strongly on pressure, roughness, flatness and filler",
+  "columns": {
+    "interface": {"type": "text", "description": "interface identifier"},
+    "r_min": {"unit": "m^2*K/W", "description": "lower end of the tabulated range of R_tc''"},
+    "r_max": {"unit": "m^2*K/W", "description": "upper end of the tabulated range of R_tc'' (equal to r_min where one value is given)"},
+    "condition": {"type": "text", "description": "contact pressure / filler / environment of the tabulated value"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "notes": [
+    "Table 3.1 rows are 'medium' (transcribed, not re-read from the print); Table 3.2 rows are 'low' (approximate values, transcription less certain)",
+    "use these only for order-of-magnitude estimates; measure or use the TIM data sheet for design"
+  ],
+  "rows": [
+    {"interface": "stainless_vacuum_100kpa", "r_min": 0.0006, "r_max": 0.0025, "condition": "vacuum interface, contact pressure 100 kN/m^2", "source": "inc7", "locator": "Table 3.1(a), stainless steel, 100 kN/m^2"},
+    {"interface": "stainless_vacuum_10mpa", "r_min": 7e-05, "r_max": 0.0004, "condition": "vacuum interface, contact pressure 10000 kN/m^2", "source": "inc7", "locator": "Table 3.1(a), stainless steel, 10000 kN/m^2"},
+    {"interface": "copper_vacuum_100kpa", "r_min": 0.0001, "r_max": 0.001, "condition": "vacuum interface, contact pressure 100 kN/m^2", "source": "inc7", "locator": "Table 3.1(a), copper, 100 kN/m^2"},
+    {"interface": "copper_vacuum_10mpa", "r_min": 1e-05, "r_max": 5e-05, "condition": "vacuum interface, contact pressure 10000 kN/m^2", "source": "inc7", "locator": "Table 3.1(a), copper, 10000 kN/m^2"},
+    {"interface": "magnesium_vacuum_100kpa", "r_min": 0.00015, "r_max": 0.00035, "condition": "vacuum interface, contact pressure 100 kN/m^2", "source": "inc7", "locator": "Table 3.1(a), magnesium, 100 kN/m^2"},
+    {"interface": "magnesium_vacuum_10mpa", "r_min": 2e-05, "r_max": 4e-05, "condition": "vacuum interface, contact pressure 10000 kN/m^2", "source": "inc7", "locator": "Table 3.1(a), magnesium, 10000 kN/m^2"},
+    {"interface": "aluminum_vacuum_100kpa", "r_min": 0.00015, "r_max": 0.0005, "condition": "vacuum interface, contact pressure 100 kN/m^2", "source": "inc7", "locator": "Table 3.1(a), aluminum, 100 kN/m^2"},
+    {"interface": "aluminum_vacuum_10mpa", "r_min": 2e-05, "r_max": 4e-05, "condition": "vacuum interface, contact pressure 10000 kN/m^2", "source": "inc7", "locator": "Table 3.1(a), aluminum, 10000 kN/m^2"},
+    {"interface": "aluminum_air_filled", "r_min": 0.000275, "r_max": 0.000275, "condition": "aluminum/aluminum, ~10 um roughness, 100 kN/m^2, gap filled with air", "source": "inc7", "locator": "Table 3.1(b), interfacial fluid: air"},
+    {"interface": "aluminum_helium_filled", "r_min": 0.000105, "r_max": 0.000105, "condition": "aluminum/aluminum, ~10 um roughness, 100 kN/m^2, gap filled with helium", "source": "inc7", "locator": "Table 3.1(b), interfacial fluid: helium"},
+    {"interface": "aluminum_hydrogen_filled", "r_min": 7.2e-05, "r_max": 7.2e-05, "condition": "aluminum/aluminum, ~10 um roughness, 100 kN/m^2, gap filled with hydrogen", "source": "inc7", "locator": "Table 3.1(b), interfacial fluid: hydrogen"},
+    {"interface": "aluminum_silicone_oil_filled", "r_min": 5.25e-05, "r_max": 5.25e-05, "condition": "aluminum/aluminum, ~10 um roughness, 100 kN/m^2, gap filled with silicone oil", "source": "inc7", "locator": "Table 3.1(b), interfacial fluid: silicone oil"},
+    {"interface": "aluminum_glycerine_filled", "r_min": 2.65e-05, "r_max": 2.65e-05, "condition": "aluminum/aluminum, ~10 um roughness, 100 kN/m^2, gap filled with glycerine", "source": "inc7", "locator": "Table 3.1(b), interfacial fluid: glycerine"},
+    {"interface": "silicon_chip_lapped_aluminum_air", "r_min": 3e-05, "r_max": 6e-05, "condition": "silicon chip on lapped aluminum in air, 27-500 kN/m^2", "source": "inc7", "locator": "Table 3.2, silicon chip/lapped aluminum in air", "confidence": "low"},
+    {"interface": "aluminum_indium_foil", "r_min": 7e-06, "r_max": 7e-06, "condition": "aluminum/aluminum with indium foil filler, ~100 kN/m^2", "source": "inc7", "locator": "Table 3.2, aluminum/aluminum with indium foil filler", "confidence": "low", "note": "source gives ~0.07e-4 (approximate)"},
+    {"interface": "stainless_indium_foil", "r_min": 4e-06, "r_max": 4e-06, "condition": "stainless/stainless with indium foil filler, ~3500 kN/m^2", "source": "inc7", "locator": "Table 3.2, stainless/stainless with indium foil filler", "confidence": "low", "note": "source gives ~0.04e-4 (approximate)"},
+    {"interface": "aluminum_lead_coating", "r_min": 1e-06, "r_max": 1e-05, "condition": "aluminum/aluminum with metallic (Pb) coating", "source": "inc7", "locator": "Table 3.2, aluminum/aluminum with metallic (Pb) coating", "confidence": "low"},
+    {"interface": "aluminum_silicone_grease", "r_min": 7e-06, "r_max": 7e-06, "condition": "aluminum/aluminum with Dow Corning 340 grease, ~100 kN/m^2", "source": "inc7", "locator": "Table 3.2, aluminum/aluminum with Dow Corning 340 grease", "confidence": "low", "note": "source gives ~0.07e-4 (approximate)"},
+    {"interface": "stainless_silicone_grease", "r_min": 4e-06, "r_max": 4e-06, "condition": "stainless/stainless with Dow Corning 340 grease, ~3500 kN/m^2", "source": "inc7", "locator": "Table 3.2, stainless/stainless with Dow Corning 340 grease", "confidence": "low", "note": "source gives ~0.04e-4 (approximate)"},
+    {"interface": "silicon_chip_aluminum_epoxy_20um", "r_min": 2e-05, "r_max": 9e-05, "condition": "silicon chip/aluminum bonded with 0.02 mm epoxy", "source": "inc7", "locator": "Table 3.2, silicon chip/aluminum with 0.02-mm epoxy", "confidence": "low"},
+    {"interface": "brass_tin_solder_15um", "r_min": 2.5e-06, "r_max": 1.4e-05, "condition": "brass/brass with 15 um tin solder", "source": "inc7", "locator": "Table 3.2, brass/brass with 15-um tin solder", "confidence": "low"}
+  ],
+  "checks": [
+    {"where": {"interface": "aluminum_air_filled"}, "column": "r_min", "expected": 0.000275, "rel_tol": 1e-12, "source": "Incropera 7e Table 3.1(b): air, 2.75e-4 m^2*K/W"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fatigue_fracture.fatigue_ratio_classes",
+  "title": "Approximate mean fatigue ratio S'e/Sut for classes of ferrous metals (Shigley 8e Table 6-9)",
+  "description": "Mean rotating-beam fatigue ratio phi_0.30 = S'e / mean Sut (0.30-in R. R. Moore specimen) for several classes of ferrous materials. Mean values from a stochastic study; scatter (coefficient of variation) is of order 0.10-0.15.",
+  "confidence": "high",
+  "key": ["material_class"],
+  "columns": {
+    "material_class": {"type": "text", "description": "class of ferrous material"},
+    "fatigue_ratio": {"unit": "1", "description": "mean fatigue ratio phi_0.30 = S'e / Sut"}
+  },
+  "sources": {
+    "shig8": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008)", "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter06.pdf"}
+  },
+  "notes": ["These are MEAN ratios against MEAN Sut (Sec. 6-17). The deterministic Shigley estimate for steels is S'e = 0.5 Sut (minimum Sut), capped at 700 MPa (Eq. 6-8).",
+            "Wrought steels with mean Sut > 212 kpsi (1460 MPa): S'e = 107 kpsi (740 MPa) mean (Eq. 6-70)."],
+  "rows": [
+    {"material_class": "wrought_steel", "fatigue_ratio": 0.50, "source": "shig8", "locator": "Ch. 6, Table 6-9, p. 324"},
+    {"material_class": "cast_steel", "fatigue_ratio": 0.40, "source": "shig8", "locator": "Ch. 6, Table 6-9, p. 324"},
+    {"material_class": "powdered_steel", "fatigue_ratio": 0.38, "source": "shig8", "locator": "Ch. 6, Table 6-9, p. 324"},
+    {"material_class": "gray_cast_iron", "fatigue_ratio": 0.35, "source": "shig8", "locator": "Ch. 6, Table 6-9, p. 324"},
+    {"material_class": "malleable_cast_iron", "fatigue_ratio": 0.40, "source": "shig8", "locator": "Ch. 6, Table 6-9, p. 324"},
+    {"material_class": "normalized_nodular_cast_iron", "fatigue_ratio": 0.33, "source": "shig8", "locator": "Ch. 6, Table 6-9, p. 324"}
+  ],
+  "checks": [
+    {"where": {"material_class": "cast_steel"}, "column": "fatigue_ratio", "expected": 0.40, "source": "Shigley 8e Table 6-9"}
+  ]
+}

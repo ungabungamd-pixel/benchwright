@@ -1,0 +1,37 @@
+{
+  "id": "mechanics_solids.plate_rect_ss_uniform",
+  "title": "Rectangular plate, all edges simply supported, uniform pressure: Roark coefficients",
+  "description": "Coefficients for a flat rectangular plate a x b (a = longer side, b = shorter side) with all edges simply supported under uniform pressure q, Poisson's ratio 0.3: sigma_max = beta q b^2 / t^2 (at the centre), y_max = alpha q b^4 / (E t^3) (at the centre), R_max = gamma q b (edge reaction per unit length, middle of the long edge).",
+  "confidence": "high",
+  "key": [],
+  "axis": "a_over_b",
+  "interpolation": "linear",
+  "valid_range": "1 <= a/b <= 5, nu = 0.3, small deflection (y_max < t/2)",
+  "columns": {
+    "a_over_b": {"unit": "1", "description": "aspect ratio a/b (longer over shorter side)"},
+    "beta": {"unit": "1", "description": "stress coefficient beta"},
+    "alpha": {"unit": "1", "description": "deflection coefficient alpha"},
+    "gamma": {"unit": "1", "description": "edge-reaction coefficient gamma"}
+  },
+  "sources": {
+    "roark8": {"citation": "W. C. Young, R. G. Budynas, A. M. Sadegh, Roark's Formulas for Stress and Strain, 8th ed., McGraw-Hill (2012)", "url": ""}
+  },
+  "notes": ["Values checked digit-by-digit against a published reproduction of the Roark 7th-edition table (7th ed. Table 26 case 1a; same coefficients in the 8th edition).",
+            "For a/b > 5 the infinite-strip values (table plate_rect_infinite_strip) apply within 0.4%.",
+            "Linear interpolation between tabulated a/b is customary practice."],
+  "rows": [
+    {"a_over_b": 1.0, "beta": 0.2874, "alpha": 0.0444, "gamma": 0.420, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 1.0"},
+    {"a_over_b": 1.2, "beta": 0.3762, "alpha": 0.0616, "gamma": 0.455, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 1.2"},
+    {"a_over_b": 1.4, "beta": 0.4530, "alpha": 0.0770, "gamma": 0.478, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 1.4"},
+    {"a_over_b": 1.6, "beta": 0.5172, "alpha": 0.0906, "gamma": 0.491, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 1.6"},
+    {"a_over_b": 1.8, "beta": 0.5688, "alpha": 0.1017, "gamma": 0.499, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 1.8"},
+    {"a_over_b": 2.0, "beta": 0.6102, "alpha": 0.1110, "gamma": 0.503, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 2.0"},
+    {"a_over_b": 3.0, "beta": 0.7134, "alpha": 0.1335, "gamma": 0.505, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 3.0"},
+    {"a_over_b": 4.0, "beta": 0.7410, "alpha": 0.1400, "gamma": 0.502, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 4.0"},
+    {"a_over_b": 5.0, "beta": 0.7476, "alpha": 0.1417, "gamma": 0.501, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = 5.0"}
+  ],
+  "checks": [
+    {"where": {}, "at": 1.0, "column": "beta", "expected": 0.2874, "source": "Roark 7e Table 26 / 8e Table 11.4 case 1a: a/b = 1, beta = 0.2874"},
+    {"where": {}, "at": 1.1, "column": "alpha", "expected": 0.0530, "rel_tol": 1e-9, "source": "hand: (0.0444 + 0.0616)/2 = 0.0530"}
+  ]
+}

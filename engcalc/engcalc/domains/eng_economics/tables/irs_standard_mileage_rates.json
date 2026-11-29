@@ -1,0 +1,46 @@
+{
+ "id": "eng_economics.irs_standard_mileage_rates",
+ "title": "IRS standard mileage rates 2011-2026 (business, charity, medical/military moving)",
+ "description": "U.S. Internal Revenue Service optional standard mileage rates in cents per mile for the business use of a car, for charitable driving, and for medical or (since 2018, armed-forces) moving purposes, by period.",
+ "confidence": "high",
+ "key": ["period"],
+ "interpolation": "none",
+ "valid_range": "periods listed (Jan 2011 - Dec 2026); a year split into two periods has _h1 (Jan-Jun) and _h2 (Jul-Dec) rows",
+ "columns": {
+  "period": {"type": "text", "description": "year, or year_h1 (Jan 1 - Jun 30) / year_h2 (Jul 1 - Dec 31)"},
+  "business": {"unit": "cent/mi", "description": "business use rate"},
+  "charity": {"unit": "cent/mi", "description": "charitable organization rate"},
+  "medical_moving": {"unit": "cent/mi", "description": "medical or military moving rate"}
+ },
+ "sources": {"irs": {"citation": "Internal Revenue Service, Standard mileage rates, 'Mileage rates for all years' (web page, read 2026-11)",
+                     "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates"}},
+ "notes": ["Rates are set by IRS notices each year; check the IRS page for periods after 2026.",
+           "From 2018 the moving rate applies only to active-duty armed forces moves (TCJA)."],
+ "rows": [
+  {"period": "2026_h2", "business": 76, "charity": 14, "medical_moving": 23.5, "source": "irs", "locator": "row 2026 (July 1 - Dec. 31)", "confidence": "medium", "note": "read once from the IRS page; not cross-checked against the IRS notice"},
+  {"period": "2026_h1", "business": 72.5, "charity": 14, "medical_moving": 20.5, "source": "irs", "locator": "row 2026 (Jan. 1 - June 30)", "confidence": "medium", "note": "read once from the IRS page; not cross-checked against the IRS notice"},
+  {"period": "2025", "business": 70, "charity": 14, "medical_moving": 21, "source": "irs", "locator": "row 2025"},
+  {"period": "2024", "business": 67, "charity": 14, "medical_moving": 21, "source": "irs", "locator": "row 2024"},
+  {"period": "2023", "business": 65.5, "charity": 14, "medical_moving": 22, "source": "irs", "locator": "row 2023"},
+  {"period": "2022_h2", "business": 62.5, "charity": 14, "medical_moving": 22, "source": "irs", "locator": "row 7/1/2022-12/31/2022"},
+  {"period": "2022_h1", "business": 58.5, "charity": 14, "medical_moving": 18, "source": "irs", "locator": "row 1/1/2022-6/30/2022"},
+  {"period": "2021", "business": 56, "charity": 14, "medical_moving": 16, "source": "irs", "locator": "row 2021"},
+  {"period": "2020", "business": 57.5, "charity": 14, "medical_moving": 17, "source": "irs", "locator": "row 2020"},
+  {"period": "2019", "business": 58, "charity": 14, "medical_moving": 20, "source": "irs", "locator": "row 2019"},
+  {"period": "2018", "business": 54.5, "charity": 14, "medical_moving": 18, "source": "irs", "locator": "row 2018 (TCJA note)"},
+  {"period": "2017", "business": 53.5, "charity": 14, "medical_moving": 17, "source": "irs", "locator": "row 2017"},
+  {"period": "2016", "business": 54, "charity": 14, "medical_moving": 19, "source": "irs", "locator": "row 2016"},
+  {"period": "2015", "business": 57.5, "charity": 14, "medical_moving": 23, "source": "irs", "locator": "row 2015"},
+  {"period": "2014", "business": 56, "charity": 14, "medical_moving": 23.5, "source": "irs", "locator": "row 2014"},
+  {"period": "2013", "business": 56.5, "charity": 14, "medical_moving": 24, "source": "irs", "locator": "row 2013"},
+  {"period": "2012", "business": 55.5, "charity": 14, "medical_moving": 23, "source": "irs", "locator": "row 2012"},
+  {"period": "2011_h2", "business": 55.5, "charity": 14, "medical_moving": 23.5, "source": "irs", "locator": "row 7/1/2011-12/31/2011"},
+  {"period": "2011_h1", "business": 51, "charity": 14, "medical_moving": 19, "source": "irs", "locator": "row 1/1/2011-6/30/2011"}
+ ],
+ "checks": [
+  {"where": {"period": "2025"}, "column": "business", "expected": 70, "rel_tol": 1e-12,
+   "source": "IRS standard mileage rates page: 2025 business 70 cents/mile"},
+  {"where": {"period": "2022_h2"}, "column": "business", "expected": 62.5, "rel_tol": 1e-12,
+   "source": "IRS standard mileage rates page: 7/1/2022-12/31/2022 business 62.5 cents/mile"}
+ ]
+}

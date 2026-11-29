@@ -1,0 +1,40 @@
+{
+  "id": "manufacturing.snap_fit_friction",
+  "title": "Friction coefficient of plastics on steel (snap-fit mating force guide data)",
+  "description": "Guide ranges of the coefficient of friction mu of plastics sliding on steel, with the multiplication factor to apply when both mating parts are the same plastic (Bayer snap-fit guide, Table 3). Used for the snap-fit mating force W = P*(mu + tan a)/(1 - mu*tan a).",
+  "confidence": "medium",
+  "key": ["plastic"],
+  "columns": {
+    "plastic": {"type": "text", "description": "row key (polymer family)"},
+    "name": {"type": "text", "description": "polymer name"},
+    "mu_min": {"unit": "1", "description": "lower guide value of mu, plastic on steel"},
+    "mu_max": {"unit": "1", "description": "upper guide value of mu, plastic on steel"},
+    "same_material_factor": {"unit": "1", "description": "multiply mu by this when both parts are this plastic (null = not given)"}
+  },
+  "sources": {
+    "bayer": {"citation": "Bayer MaterialScience LLC, Snap-Fit Joints for Plastics - A Design Guide, Pittsburgh PA (copy hosted by MIT, accessed 2026)", "url": "https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf"}
+  },
+  "notes": [
+    "Guide data from literature for plastics on steel; values depend on sliding speed, contact pressure and surface quality.",
+    "Friction between two different plastics gives values equal to or slightly below the table; two parts of the same plastic give higher friction (apply same_material_factor).",
+    "Bayer's calculation example I uses mu = 0.50 x 1.2 = 0.6 for PC on PC (mid-range value times the factor)."
+  ],
+  "rows": [
+    {"plastic": "abs", "name": "ABS", "mu_min": 0.50, "mu_max": 0.65, "same_material_factor": 1.2, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pa", "name": "polyamide (nylon)", "mu_min": 0.30, "mu_max": 0.40, "same_material_factor": 1.5, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pbt", "name": "PBT", "mu_min": 0.35, "mu_max": 0.40, "same_material_factor": null, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pc", "name": "polycarbonate", "mu_min": 0.45, "mu_max": 0.55, "same_material_factor": 1.2, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pe_flexible", "name": "polyethylene, flexible", "mu_min": 0.55, "mu_max": 0.60, "same_material_factor": 1.2, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pe_rigid", "name": "polyethylene, rigid", "mu_min": 0.20, "mu_max": 0.25, "same_material_factor": 2.0, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pmma", "name": "PMMA (acrylic)", "mu_min": 0.50, "mu_max": 0.60, "same_material_factor": 1.2, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pom", "name": "POM (acetal)", "mu_min": 0.20, "mu_max": 0.35, "same_material_factor": 1.5, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pp", "name": "polypropylene", "mu_min": 0.25, "mu_max": 0.30, "same_material_factor": 1.5, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "ps", "name": "polystyrene", "mu_min": 0.40, "mu_max": 0.50, "same_material_factor": 1.2, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "ptfe", "name": "PTFE", "mu_min": 0.12, "mu_max": 0.22, "same_material_factor": null, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "pvc", "name": "PVC", "mu_min": 0.55, "mu_max": 0.60, "same_material_factor": 1.0, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"},
+    {"plastic": "san", "name": "SAN", "mu_min": 0.45, "mu_max": 0.55, "same_material_factor": null, "source": "bayer", "locator": "Table 3: Friction coefficient mu, p. 15"}
+  ],
+  "checks": [
+    {"where": {"plastic": "pc"}, "column": "mu_min", "expected": 0.45, "source": "Bayer snap-fit guide Table 3: PC 0.45-0.55 (x 1.2)"}
+  ]
+}

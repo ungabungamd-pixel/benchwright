@@ -1,0 +1,30 @@
+{
+  "id": "electrical_circuits.renard_r10",
+  "title": "Renard R10 preferred numbers (rated currents of miniature fuses)",
+  "description": "Rounded values of the R10 basic series of preferred numbers (10 steps per decade, ratio 10^(1/10)). Miniature-fuse rated currents (e.g. 5 x 20 mm cartridges: 100 mA, 125 mA, 160 mA, 200 mA, 250 mA, 315 mA, 400 mA, 500 mA, 630 mA, 800 mA, 1 A, 1.25 A ...) follow this series.",
+  "confidence": "high",
+  "key": ["position"],
+  "columns": {
+    "position": {"type": "int", "description": "position within the decade (1 = 1.00)"},
+    "value": {"unit": "1", "description": "R10 preferred number (multiply by a power of ten)"}
+  },
+  "sources": {
+    "iso3": {"citation": "ISO 3:1973, Preferred numbers - Series of preferred numbers", "url": ""}
+  },
+  "notes": ["That a particular fuse family is offered in every R10 value is a property of the maker's range: confirm availability in the fuse datasheet."],
+  "rows": [
+    {"position": 1, "value": 1.00, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 2, "value": 1.25, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 3, "value": 1.60, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 4, "value": 2.00, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 5, "value": 2.50, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 6, "value": 3.15, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 7, "value": 4.00, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 8, "value": 5.00, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 9, "value": 6.30, "source": "iso3", "locator": "Table 1 (basic series R10)"},
+    {"position": 10, "value": 8.00, "source": "iso3", "locator": "Table 1 (basic series R10)"}
+  ],
+  "checks": [
+    {"where": {"position": 6}, "column": "value", "expected": 3.15, "rel_tol": 1e-12, "source": "ISO 3 Table 1: R10 value 3.15 (10^(5/10) = 3.1623 rounded)"}
+  ]
+}

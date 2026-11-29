@@ -1,0 +1,43 @@
+{
+ "id": "eng_economics.macrs_asset_classes",
+ "title": "MACRS asset classes: class life, GDS and ADS recovery periods (IRS Pub 946 Table B-1)",
+ "description": "Class life and recovery periods (years) for the specific depreciable assets used in all business activities (IRS Pub 946 Appendix B, Table B-1), plus asset class 37.11 from Table B-2. The GDS period selects the MACRS percentage column (eng_economics.macrs_gds_percentages).",
+ "confidence": "high",
+ "key": ["asset"],
+ "interpolation": "none",
+ "valid_range": "the listed asset classes only; activity-specific classes (Table B-2) are mostly not included",
+ "columns": {
+  "asset": {"type": "text", "description": "short asset name (row key)"},
+  "asset_class": {"type": "text", "description": "IRS asset class number"},
+  "description": {"type": "text", "description": "condensed IRS description of the assets included"},
+  "class_life": {"unit": "yr", "description": "class life in years"},
+  "gds_years": {"type": "int", "description": "GDS (MACRS) recovery period in years"},
+  "ads_years": {"unit": "yr", "description": "ADS recovery period in years"}
+ },
+ "sources": {"irs946": {"citation": "Internal Revenue Service, Publication 946 (2025), How To Depreciate Property, Appendix B", "url": "https://www.irs.gov/pub/irs-pdf/p946.pdf"}},
+ "notes": ["Values read from the IRS PDF text layer (class life / GDS / ADS columns).",
+           "The class decides the recovery period; check the full IRS description (and Table B-2 for activity-specific classes, which take precedence for assets used in that activity)."],
+ "rows": [
+  {"asset": "office_furniture_fixtures_equipment", "asset_class": "00.11", "description": "office furniture and fixtures that are not structural components of a building: desks, files, safes, communications equipment", "class_life": 10, "gds_years": 7, "ads_years": 10, "source": "irs946", "locator": "Table B-1, asset class 00.11"},
+  {"asset": "information_systems_computers", "asset_class": "00.12", "description": "information systems: computers and their peripheral equipment (printers, drives, terminals, plotters) used for business records; not process-control or POS computers", "class_life": 6, "gds_years": 5, "ads_years": 5, "source": "irs946", "locator": "Table B-1, asset class 00.12"},
+  {"asset": "data_handling_equipment_except_computers", "asset_class": "00.13", "description": "typewriters, calculators, adding and accounting machines, copiers and duplicating equipment", "class_life": 6, "gds_years": 5, "ads_years": 6, "source": "irs946", "locator": "Table B-1, asset class 00.13"},
+  {"asset": "airplanes_noncommercial_and_helicopters", "asset_class": "00.21", "description": "airplanes (airframes and engines) except those used in commercial or contract carrying of passengers or freight, and all helicopters", "class_life": 6, "gds_years": 5, "ads_years": 6, "source": "irs946", "locator": "Table B-1, asset class 00.21"},
+  {"asset": "automobiles_taxis", "asset_class": "00.22", "description": "automobiles, taxis", "class_life": 3, "gds_years": 5, "ads_years": 5, "source": "irs946", "locator": "Table B-1, asset class 00.22"},
+  {"asset": "buses", "asset_class": "00.23", "description": "buses", "class_life": 9, "gds_years": 5, "ads_years": 9, "source": "irs946", "locator": "Table B-1, asset class 00.23"},
+  {"asset": "light_general_purpose_trucks", "asset_class": "00.241", "description": "trucks for use over the road, actual unloaded weight less than 13,000 pounds", "class_life": 4, "gds_years": 5, "ads_years": 5, "source": "irs946", "locator": "Table B-1, asset class 00.241", "confidence": "medium", "note": "this row's text is rotated in the PDF and its three digits were read in reverse order (5, 5, 4); the GDS period of 5 years agrees with the Pub 946 ch. 4 list of 5-year property (trucks)"},
+  {"asset": "heavy_general_purpose_trucks", "asset_class": "00.242", "description": "heavy general purpose trucks, concrete ready-mix trucks and ore trucks for use over the road, actual unloaded weight 13,000 pounds or more", "class_life": 6, "gds_years": 5, "ads_years": 6, "source": "irs946", "locator": "Table B-1, asset class 00.242"},
+  {"asset": "railroad_cars_locomotives_non_railroad", "asset_class": "00.25", "description": "railroad cars and locomotives, except those owned by railroad transportation companies", "class_life": 15, "gds_years": 7, "ads_years": 15, "source": "irs946", "locator": "Table B-1, asset class 00.25"},
+  {"asset": "tractor_units_over_the_road", "asset_class": "00.26", "description": "tractor units for use over-the-road", "class_life": 4, "gds_years": 3, "ads_years": 4, "source": "irs946", "locator": "Table B-1, asset class 00.26"},
+  {"asset": "trailers_and_trailer_mounted_containers", "asset_class": "00.27", "description": "trailers and trailer-mounted containers", "class_life": 6, "gds_years": 5, "ads_years": 6, "source": "irs946", "locator": "Table B-1, asset class 00.27"},
+  {"asset": "vessels_barges_tugs", "asset_class": "00.28", "description": "vessels, barges, tugs and similar water transportation equipment, except those used in marine construction", "class_life": 18, "gds_years": 10, "ads_years": 18, "source": "irs946", "locator": "Table B-1, asset class 00.28"},
+  {"asset": "land_improvements", "asset_class": "00.3", "description": "depreciable improvements to land: sidewalks, roads, canals, drainage, sewers (not municipal), wharves, bridges, fences, landscaping, radio/TV towers; not buildings", "class_life": 20, "gds_years": 15, "ads_years": 20, "source": "irs946", "locator": "Table B-1, asset class 00.3"},
+  {"asset": "industrial_steam_and_electric_generation", "asset_class": "00.4", "description": "industrial steam and electric generation and/or distribution systems (over 500 kW or 12,500 lb/h of steam) for the taxpayer's own manufacturing use", "class_life": 22, "gds_years": 15, "ads_years": 22, "source": "irs946", "locator": "Table B-1, asset class 00.4"},
+  {"asset": "manufacture_of_motor_vehicles", "asset_class": "37.11", "description": "assets used to manufacture and assemble finished automobiles, trucks, trailers, motor homes and buses", "class_life": 12, "gds_years": 7, "ads_years": 12, "source": "irs946", "locator": "Table B-2, asset class 37.11"}
+ ],
+ "checks": [
+  {"where": {"asset": "office_furniture_fixtures_equipment"}, "column": "gds_years", "expected": 7, "rel_tol": 0,
+   "source": "IRS Pub 946 (2025) Appendix B Example 3: office furniture, asset class 00.11, 7-year GDS recovery period"},
+  {"where": {"asset": "land_improvements"}, "column": "ads_years", "expected": 20, "rel_tol": 0,
+   "source": "IRS Pub 946 (2025) Appendix B Example 2: land improvements, asset class 00.3, class life 20 years, ADS 20"}
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "id": "electrical_circuits.capacitor_rated_voltages",
+ "title": "Common rated DC voltages of aluminium electrolytic and multilayer ceramic capacitors",
+ "description": "The rated voltages makers commonly offer, by family. Used to round a minimum required rating up to a part you can buy.",
+ "confidence": "low",
+ "key": [
+  "step"
+ ],
+ "columns": {
+  "step": {
+   "type": "text",
+   "description": "rated voltage as written on the part"
+  },
+  "v_rated": {
+   "unit": "V",
+   "description": "rated DC voltage"
+  },
+  "electrolytic": {
+   "type": "bool",
+   "description": "offered in aluminium electrolytic ranges"
+  },
+  "ceramic": {
+   "type": "bool",
+   "description": "offered in multilayer ceramic (class II) ranges"
+  }
+ },
+ "sources": {
+  "practice": {
+   "citation": "Benchwright compilation (2026) of the rated-voltage steps offered by common aluminium electrolytic and class II multilayer ceramic catalogue ranges; a series may skip a step",
+   "url": ""
+  }
+ },
+ "notes": [
+  "A rated voltage missing from a given family is the next one up; confirm against the series you order from."
+ ],
+ "rows": [
+  {
+   "v_rated": 6.3,
+   "electrolytic": true,
+   "ceramic": false,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "6.3 V"
+  },
+  {
+   "v_rated": 10,
+   "electrolytic": true,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "10 V"
+  },
+  {
+   "v_rated": 16,
+   "electrolytic": true,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "16 V"
+  },
+  {
+   "v_rated": 25,
+   "electrolytic": true,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "25 V"
+  },
+  {
+   "v_rated": 35,
+   "electrolytic": true,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "35 V"
+  },
+  {
+   "v_rated": 50,
+   "electrolytic": true,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "50 V"
+  },
+  {
+   "v_rated": 63,
+   "electrolytic": true,
+   "ceramic": false,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "63 V"
+  },
+  {
+   "v_rated": 80,
+   "electrolytic": true,
+   "ceramic": false,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "80 V"
+  },
+  {
+   "v_rated": 100,
+   "electrolytic": true,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "100 V"
+  },
+  {
+   "v_rated": 160,
+   "electrolytic": true,
+   "ceramic": false,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "160 V"
+  },
+  {
+   "v_rated": 200,
+   "electrolytic": true,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "200 V"
+  },
+  {
+   "v_rated": 250,
+   "electrolytic": true,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "250 V"
+  },
+  {
+   "v_rated": 400,
+   "electrolytic": true,
+   "ceramic": false,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "400 V"
+  },
+  {
+   "v_rated": 450,
+   "electrolytic": true,
+   "ceramic": false,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "450 V"
+  },
+  {
+   "v_rated": 500,
+   "electrolytic": false,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "500 V"
+  },
+  {
+   "v_rated": 630,
+   "electrolytic": false,
+   "ceramic": true,
+   "source": "practice",
+   "locator": "catalogue rated-voltage steps",
+   "step": "630 V"
+  }
+ ]
+}

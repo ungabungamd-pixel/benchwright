@@ -1,0 +1,24 @@
+{
+  "id": "template.solids_300k",
+  "title": "Selected metallic solids at 300 K: density, specific heat, thermal conductivity",
+  "description": "Thermophysical properties of a few metals at 300 K. Template example: copy the format, not the scope.",
+  "confidence": "high",
+  "key": ["material"],
+  "columns": {
+    "material": {"type": "text", "description": "material identifier (snake_case)"},
+    "rho": {"unit": "kg/m^3", "description": "density at 300 K"},
+    "cp": {"unit": "J/(kg*K)", "description": "specific heat at 300 K"},
+    "k": {"unit": "W/(m*K)", "description": "thermal conductivity at 300 K"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "rows": [
+    {"material": "copper_pure", "rho": 8933, "cp": 385, "k": 401, "source": "inc7", "locator": "Appendix A, Table A.1 (Copper, pure; 300 K)"},
+    {"material": "aluminum_pure", "rho": 2702, "cp": 903, "k": 237, "source": "inc7", "locator": "Appendix A, Table A.1 (Aluminum, pure; 300 K)"},
+    {"material": "stainless_aisi304", "rho": 7900, "cp": 477, "k": 14.9, "source": "inc7", "locator": "Appendix A, Table A.1 (Stainless steel, AISI 304; 300 K)"}
+  ],
+  "checks": [
+    {"where": {"material": "copper_pure"}, "column": "k", "expected": 401, "source": "Incropera 7e Table A.1"}
+  ]
+}

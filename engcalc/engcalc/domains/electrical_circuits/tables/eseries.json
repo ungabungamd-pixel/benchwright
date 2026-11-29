@@ -1,0 +1,1381 @@
+{
+ "id": "electrical_circuits.eseries",
+ "title": "E-series preferred values for resistors and capacitors (E3 ... E96)",
+ "description": "Preferred-number mantissas (1.0 <= m < 10) of the IEC 60063 E series. A standard part value is m * 10^k. E3/E6/E12/E24 have 2 significant figures (E24 = typical 5 % resistors, E12/E6 = typical capacitors); E48/E96 have 3 significant figures (E96 = 1 % resistors).",
+ "confidence": "high",
+ "key": [
+  "series",
+  "position"
+ ],
+ "columns": {
+  "series": {
+   "type": "text",
+   "description": "series name: E3, E6, E12, E24, E48 or E96"
+  },
+  "position": {
+   "type": "int",
+   "description": "position of the value within the decade (1 = 1.0)"
+  },
+  "value": {
+   "unit": "1",
+   "description": "mantissa of the preferred value (multiply by a power of ten)"
+  }
+ },
+ "sources": {
+  "iec60063": {
+   "citation": "IEC 60063:2015, Preferred number series for resistors and capacitors",
+   "url": ""
+  }
+ },
+ "notes": [
+  "E24 deviates from the rounded formula 10^(i/24) at 2.7, 3.0, 3.3, 3.6, 3.9, 4.3, 4.7 and 8.2 (historical values kept by the standard); E48 and E96 equal 10^(i/n) rounded to 3 significant figures (cross-checked by tests/domains/test_electrical_circuits.py).",
+  "E192 is not included."
+ ],
+ "rows": [
+  {
+   "series": "E3",
+   "position": 1,
+   "value": 1.0,
+   "source": "iec60063",
+   "locator": "Table 1 (E3 series)"
+  },
+  {
+   "series": "E3",
+   "position": 2,
+   "value": 2.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E3 series)"
+  },
+  {
+   "series": "E3",
+   "position": 3,
+   "value": 4.7,
+   "source": "iec60063",
+   "locator": "Table 1 (E3 series)"
+  },
+  {
+   "series": "E6",
+   "position": 1,
+   "value": 1.0,
+   "source": "iec60063",
+   "locator": "Table 1 (E6 series)"
+  },
+  {
+   "series": "E6",
+   "position": 2,
+   "value": 1.5,
+   "source": "iec60063",
+   "locator": "Table 1 (E6 series)"
+  },
+  {
+   "series": "E6",
+   "position": 3,
+   "value": 2.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E6 series)"
+  },
+  {
+   "series": "E6",
+   "position": 4,
+   "value": 3.3,
+   "source": "iec60063",
+   "locator": "Table 1 (E6 series)"
+  },
+  {
+   "series": "E6",
+   "position": 5,
+   "value": 4.7,
+   "source": "iec60063",
+   "locator": "Table 1 (E6 series)"
+  },
+  {
+   "series": "E6",
+   "position": 6,
+   "value": 6.8,
+   "source": "iec60063",
+   "locator": "Table 1 (E6 series)"
+  },
+  {
+   "series": "E12",
+   "position": 1,
+   "value": 1.0,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 2,
+   "value": 1.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 3,
+   "value": 1.5,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 4,
+   "value": 1.8,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 5,
+   "value": 2.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 6,
+   "value": 2.7,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 7,
+   "value": 3.3,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 8,
+   "value": 3.9,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 9,
+   "value": 4.7,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 10,
+   "value": 5.6,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 11,
+   "value": 6.8,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E12",
+   "position": 12,
+   "value": 8.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E12 series)"
+  },
+  {
+   "series": "E24",
+   "position": 1,
+   "value": 1.0,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 2,
+   "value": 1.1,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 3,
+   "value": 1.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 4,
+   "value": 1.3,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 5,
+   "value": 1.5,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 6,
+   "value": 1.6,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 7,
+   "value": 1.8,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 8,
+   "value": 2.0,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 9,
+   "value": 2.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 10,
+   "value": 2.4,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 11,
+   "value": 2.7,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 12,
+   "value": 3.0,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 13,
+   "value": 3.3,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 14,
+   "value": 3.6,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 15,
+   "value": 3.9,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 16,
+   "value": 4.3,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 17,
+   "value": 4.7,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 18,
+   "value": 5.1,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 19,
+   "value": 5.6,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 20,
+   "value": 6.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 21,
+   "value": 6.8,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 22,
+   "value": 7.5,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 23,
+   "value": 8.2,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E24",
+   "position": 24,
+   "value": 9.1,
+   "source": "iec60063",
+   "locator": "Table 1 (E24 series)"
+  },
+  {
+   "series": "E48",
+   "position": 1,
+   "value": 1.0,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 2,
+   "value": 1.05,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 3,
+   "value": 1.1,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 4,
+   "value": 1.15,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 5,
+   "value": 1.21,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 6,
+   "value": 1.27,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 7,
+   "value": 1.33,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 8,
+   "value": 1.4,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 9,
+   "value": 1.47,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 10,
+   "value": 1.54,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 11,
+   "value": 1.62,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 12,
+   "value": 1.69,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 13,
+   "value": 1.78,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 14,
+   "value": 1.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 15,
+   "value": 1.96,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 16,
+   "value": 2.05,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 17,
+   "value": 2.15,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 18,
+   "value": 2.26,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 19,
+   "value": 2.37,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 20,
+   "value": 2.49,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 21,
+   "value": 2.61,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 22,
+   "value": 2.74,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 23,
+   "value": 2.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 24,
+   "value": 3.01,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 25,
+   "value": 3.16,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 26,
+   "value": 3.32,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 27,
+   "value": 3.48,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 28,
+   "value": 3.65,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 29,
+   "value": 3.83,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 30,
+   "value": 4.02,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 31,
+   "value": 4.22,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 32,
+   "value": 4.42,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 33,
+   "value": 4.64,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 34,
+   "value": 4.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 35,
+   "value": 5.11,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 36,
+   "value": 5.36,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 37,
+   "value": 5.62,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 38,
+   "value": 5.9,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 39,
+   "value": 6.19,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 40,
+   "value": 6.49,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 41,
+   "value": 6.81,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 42,
+   "value": 7.15,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 43,
+   "value": 7.5,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 44,
+   "value": 7.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 45,
+   "value": 8.25,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 46,
+   "value": 8.66,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 47,
+   "value": 9.09,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E48",
+   "position": 48,
+   "value": 9.53,
+   "source": "iec60063",
+   "locator": "Table 2 (E48 series)"
+  },
+  {
+   "series": "E96",
+   "position": 1,
+   "value": 1.0,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 2,
+   "value": 1.02,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 3,
+   "value": 1.05,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 4,
+   "value": 1.07,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 5,
+   "value": 1.1,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 6,
+   "value": 1.13,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 7,
+   "value": 1.15,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 8,
+   "value": 1.18,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 9,
+   "value": 1.21,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 10,
+   "value": 1.24,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 11,
+   "value": 1.27,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 12,
+   "value": 1.3,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 13,
+   "value": 1.33,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 14,
+   "value": 1.37,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 15,
+   "value": 1.4,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 16,
+   "value": 1.43,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 17,
+   "value": 1.47,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 18,
+   "value": 1.5,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 19,
+   "value": 1.54,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 20,
+   "value": 1.58,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 21,
+   "value": 1.62,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 22,
+   "value": 1.65,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 23,
+   "value": 1.69,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 24,
+   "value": 1.74,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 25,
+   "value": 1.78,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 26,
+   "value": 1.82,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 27,
+   "value": 1.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 28,
+   "value": 1.91,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 29,
+   "value": 1.96,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 30,
+   "value": 2.0,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 31,
+   "value": 2.05,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 32,
+   "value": 2.1,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 33,
+   "value": 2.15,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 34,
+   "value": 2.21,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 35,
+   "value": 2.26,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 36,
+   "value": 2.32,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 37,
+   "value": 2.37,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 38,
+   "value": 2.43,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 39,
+   "value": 2.49,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 40,
+   "value": 2.55,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 41,
+   "value": 2.61,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 42,
+   "value": 2.67,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 43,
+   "value": 2.74,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 44,
+   "value": 2.8,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 45,
+   "value": 2.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 46,
+   "value": 2.94,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 47,
+   "value": 3.01,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 48,
+   "value": 3.09,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 49,
+   "value": 3.16,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 50,
+   "value": 3.24,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 51,
+   "value": 3.32,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 52,
+   "value": 3.4,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 53,
+   "value": 3.48,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 54,
+   "value": 3.57,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 55,
+   "value": 3.65,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 56,
+   "value": 3.74,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 57,
+   "value": 3.83,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 58,
+   "value": 3.92,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 59,
+   "value": 4.02,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 60,
+   "value": 4.12,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 61,
+   "value": 4.22,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 62,
+   "value": 4.32,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 63,
+   "value": 4.42,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 64,
+   "value": 4.53,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 65,
+   "value": 4.64,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 66,
+   "value": 4.75,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 67,
+   "value": 4.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 68,
+   "value": 4.99,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 69,
+   "value": 5.11,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 70,
+   "value": 5.23,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 71,
+   "value": 5.36,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 72,
+   "value": 5.49,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 73,
+   "value": 5.62,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 74,
+   "value": 5.76,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 75,
+   "value": 5.9,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 76,
+   "value": 6.04,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 77,
+   "value": 6.19,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 78,
+   "value": 6.34,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 79,
+   "value": 6.49,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 80,
+   "value": 6.65,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 81,
+   "value": 6.81,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 82,
+   "value": 6.98,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 83,
+   "value": 7.15,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 84,
+   "value": 7.32,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 85,
+   "value": 7.5,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 86,
+   "value": 7.68,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 87,
+   "value": 7.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 88,
+   "value": 8.06,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 89,
+   "value": 8.25,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 90,
+   "value": 8.45,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 91,
+   "value": 8.66,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 92,
+   "value": 8.87,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 93,
+   "value": 9.09,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 94,
+   "value": 9.31,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 95,
+   "value": 9.53,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  },
+  {
+   "series": "E96",
+   "position": 96,
+   "value": 9.76,
+   "source": "iec60063",
+   "locator": "Table 2 (E96 series)"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "series": "E24",
+    "position": 17
+   },
+   "column": "value",
+   "expected": 4.7,
+   "rel_tol": 1e-12,
+   "source": "IEC 60063 Table 1: 17th E24 value = 4.7"
+  },
+  {
+   "where": {
+    "series": "E96",
+    "position": 68
+   },
+   "column": "value",
+   "expected": 4.99,
+   "rel_tol": 1e-12,
+   "source": "IEC 60063 Table 2: 68th E96 value = 4.99 (10^(67/96) = 4.9888 -> 4.99)"
+  }
+ ]
+}

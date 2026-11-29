@@ -1,0 +1,38 @@
+{
+  "id": "power_motors.poe_types",
+  "title": "Power over Ethernet (IEEE 802.3) Types 1-4: operational limits (loop resistance, PSE and PD voltage and power)",
+  "description": "Per PoE Type: maximum power loop resistance of the cable, minimum PSE output power and static output voltage, maximum PD input power and the static PD input voltage range (for PD power up to 13 W and above 13 W). Used to check a PoE cable-loss result against the standard.",
+  "confidence": "medium",
+  "key": ["poe_type"],
+  "columns": {
+    "poe_type": {"type": "text", "description": "PoE type: type1 (802.3af / Type 1), type2 (802.3at Type 2, and 802.3bt Type 3 powered over 2 pairs), type3 (802.3bt Type 3 over 4 pairs), type4 (802.3bt Type 4, 4 pairs)"},
+    "pairs": {"type": "int", "description": "number of powered pairs the limits apply to (2 or 4)"},
+    "loop_resistance_max": {"unit": "ohm", "description": "maximum power loop resistance of the channel (for 4-pair powering: the two pairsets in parallel)"},
+    "pse_power_min": {"unit": "W", "description": "minimum PSE output power"},
+    "pse_voltage_min": {"unit": "V", "description": "minimum PSE static output voltage"},
+    "pd_power_max": {"unit": "W", "description": "maximum PD input power"},
+    "pd_voltage_min_low_power": {"unit": "V", "description": "minimum static PD input voltage when the PD power is <= 13 W (null: not applicable)"},
+    "pd_voltage_min_high_power": {"unit": "V", "description": "minimum static PD input voltage when the PD power is > 13 W (null: not applicable)"},
+    "pd_voltage_max": {"unit": "V", "description": "maximum static PD input voltage"}
+  },
+  "sources": {
+    "ti_slvser7": {"citation": "Texas Instruments, TPS23731 (IEEE 802.3bt PoE PD controller) data sheet, SLVSER7 (October 2020), Sec. 8.4.1 'PoE Overview'", "url": "https://www.ti.com/document-viewer/lit/html/SLVSER7/GUID-BCD10938-C807-42CB-A573-E01336120831"}
+  },
+  "notes": [
+    "MEDIUM confidence: values read from TI's summary table of the IEEE 802.3 limits (TPS23731 SLVSER7 Table 8-3; the same values are in TPS2373 SLUSCD1C Table 6), not from the IEEE 802.3 text itself.",
+    "TI writes the Type 1 PD power as 13 W; IEEE 802.3 class 0/3 PD power is 12.95 W (table power_motors.poe_classes).",
+    "The rows are self-consistent: the cable current at minimum PSE power and voltage, I = P_PSE / V_PSE (0.35 A Type 1, 0.6 A Type 2, 1.2 A Type 3 4-pair, 1.73 A Type 4 4-pair), gives P_PSE - P_PD = I^2 R_loop (2.45 W, 4.5 W, 9 W, 18.7 W).",
+    "For Type 3 PDs and PSEs operating over 2 pairs (class 0-4) use the type2 row (TI lists them together)."
+  ],
+  "rows": [
+    {"poe_type": "type1", "pairs": 2, "loop_resistance_max": 20.0, "pse_power_min": 15.4, "pse_voltage_min": 44.0, "pd_power_max": 13.0, "pd_voltage_min_low_power": 37.0, "pd_voltage_min_high_power": null, "pd_voltage_max": 57.0, "source": "ti_slvser7", "locator": "Table 8-3 'Comparison of Operational Limits', row IEEE802.3-2012 802.3at (Type 1): 20 ohm, 15.4 W, 44 V, 13 W, 37 V - 57 V (power <= 13 W), N/A (> 13 W)"},
+    {"poe_type": "type2", "pairs": 2, "loop_resistance_max": 12.5, "pse_power_min": 30.0, "pse_voltage_min": 50.0, "pd_power_max": 25.5, "pd_voltage_min_low_power": 37.0, "pd_voltage_min_high_power": 42.5, "pd_voltage_max": 57.0, "source": "ti_slvser7", "locator": "Table 8-3, row 802.3at (Type 2) / 802.3bt (Type 3): 12.5 ohm, 30 W, 50 V, 25.5 W, 37 V - 57 V (<= 13 W), 42.5 V - 57 V (> 13 W)"},
+    {"poe_type": "type3", "pairs": 4, "loop_resistance_max": 6.25, "pse_power_min": 60.0, "pse_voltage_min": 50.0, "pd_power_max": 51.0, "pd_voltage_min_low_power": null, "pd_voltage_min_high_power": 42.5, "pd_voltage_max": 57.0, "source": "ti_slvser7", "locator": "Table 8-3, row 802.3bt (Type 3): 6.25 ohm (4-pair), 60 W, 50 V, 51 W, N/A (<= 13 W), 42.5 V - 57 V (> 13 W)"},
+    {"poe_type": "type4", "pairs": 4, "loop_resistance_max": 6.25, "pse_power_min": 90.0, "pse_voltage_min": 52.0, "pd_power_max": 71.3, "pd_voltage_min_low_power": null, "pd_voltage_min_high_power": 41.2, "pd_voltage_max": 57.0, "source": "ti_slvser7", "locator": "Table 8-3, row 802.3bt (Type 4): 6.25 ohm (4-pair), 90 W, 52 V, 71.3 W, N/A (<= 13 W), 41.2 V - 57 V (> 13 W)"}
+  ],
+  "checks": [
+    {"where": {"poe_type": "type1"}, "column": "pd_voltage_min_low_power", "expected": 37.0, "source": "TI SLVSER7 Table 8-3: Type 1 static PD input voltage 37 V - 57 V"},
+    {"where": {"poe_type": "type2"}, "column": "pd_voltage_min_high_power", "expected": 42.5, "source": "TI SLVSER7 Table 8-3: Type 2 PD input voltage 42.5 V - 57 V above 13 W"},
+    {"where": {"poe_type": "type1"}, "column": "loop_resistance_max", "expected": 20.0, "source": "TI SLVSER7 Table 8-3: Type 1 power loop resistance 20 ohm"}
+  ]
+}

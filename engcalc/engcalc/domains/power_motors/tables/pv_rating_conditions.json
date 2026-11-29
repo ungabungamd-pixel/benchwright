@@ -1,0 +1,35 @@
+{
+  "id": "power_motors.pv_rating_conditions",
+  "title": "Photovoltaic module rating conditions: STC and NOCT",
+  "description": "Reference irradiance, temperature and wind speed of the two conditions under which PV module datasheets are rated: Standard Test Conditions (STC, a cell temperature) and Nominal Operating Cell Temperature conditions (NOCT, an ambient temperature).",
+  "confidence": "high",
+  "key": ["condition"],
+  "columns": {
+    "condition": {"type": "text", "description": "rating condition (stc or noct)"},
+    "irradiance": {"unit": "W/m^2", "description": "total irradiance in the plane of the module"},
+    "temperature": {"unit": "degC", "description": "reference temperature (cell temperature for STC, ambient air temperature for NOCT)"},
+    "temperature_of": {"type": "text", "description": "what the reference temperature refers to: 'cell' or 'ambient'"},
+    "wind_speed": {"unit": "m/s", "description": "wind speed of the rating condition (null: not part of the definition)"},
+    "air_mass": {"unit": "1", "description": "air mass of the reference spectrum (null: not part of the definition)"}
+  },
+  "sources": {
+    "iec60904_3": {"citation": "IEC 60904-3:2019, Photovoltaic devices - Part 3: Measurement principles for terrestrial photovoltaic (PV) solar devices with reference spectral irradiance data", "url": ""},
+    "iec61215": {"citation": "IEC 61215:2005, Crystalline silicon terrestrial photovoltaic (PV) modules - Design qualification and type approval", "url": ""}
+  },
+  "notes": [
+    "STC (1000 W/m^2, 25 degC CELL temperature, AM1.5G spectrum) is where the nameplate power P_max is measured.",
+    "NOCT conditions (800 W/m^2, 20 degC AMBIENT, 1 m/s wind, open circuit, open rack) define the module's NOCT value; IEC 61215-2:2016 replaced NOCT with NMOT (same conditions but under load at maximum power)."
+  ],
+  "rows": [
+    {"condition": "stc", "irradiance": 1000, "temperature": 25, "temperature_of": "cell", "wind_speed": null, "air_mass": 1.5,
+     "source": "iec60904_3", "locator": "reference spectral irradiance AM1.5G, 1000 W/m^2 total",
+     "cell_sources": {"temperature": {"source": "iec61215", "locator": "definition of standard test conditions (STC): cell temperature 25 degC"}}},
+    {"condition": "noct", "irradiance": 800, "temperature": 20, "temperature_of": "ambient", "wind_speed": 1, "air_mass": null,
+     "source": "iec61215", "locator": "Clause 10.5 (measurement of NOCT: 800 W/m^2, ambient 20 degC, wind 1 m/s)", "confidence": "medium",
+     "note": "values are the well-known NOCT reference conditions; the clause number was not re-checked against the standard text"}
+  ],
+  "checks": [
+    {"where": {"condition": "stc"}, "column": "irradiance", "expected": 1000, "source": "IEC 60904-3: AM1.5G reference total irradiance 1000 W/m^2"},
+    {"where": {"condition": "noct"}, "column": "temperature", "expected": 20, "source": "IEC 61215 NOCT ambient 20 degC"}
+  ]
+}

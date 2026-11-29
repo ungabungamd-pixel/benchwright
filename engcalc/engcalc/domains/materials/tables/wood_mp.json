@@ -1,0 +1,31 @@
+{
+  "id": "materials.wood_mp",
+  "title": "Wood intersection moisture content Mp for moisture adjustment (Wood Handbook Table 5-13)",
+  "description": "Moisture content Mp at which clear-wood mechanical properties begin to change when wood is dried from the green condition; used in the moisture-content adjustment P = P12 (P12/Pg)^((12-M)/(Mp-12)). For species not listed the Wood Handbook says Mp = 25 % may be assumed.",
+  "confidence": "high",
+  "key": ["species"],
+  "columns": {
+    "species": {"type": "text", "description": "species key (matches materials.wood_clear where the species is listed there)"},
+    "name": {"type": "text", "description": "Wood Handbook species name"},
+    "mp": {"unit": "%", "description": "intersection moisture content Mp"}
+  },
+  "sources": {
+    "wh2010": {"citation": "D. E. Kretschmann, Mechanical Properties of Wood, Ch. 5 in: Wood Handbook - Wood as an Engineering Material, General Technical Report FPL-GTR-190, USDA Forest Service, Forest Products Laboratory (2010)", "url": "https://research.fs.usda.gov/download/treesearch/37427.pdf"}
+  },
+  "notes": ["Table 5-13 lists Douglas-fir and redwood without sub-type; the keys douglas_fir and redwood apply to all Douglas-fir and redwood rows of materials.wood_clear."],
+  "rows": [
+    {"species": "ash_white", "name": "Ash, white", "mp": 24, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "birch_yellow", "name": "Birch, yellow", "mp": 27, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "chestnut_american", "name": "Chestnut, American", "mp": 24, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "douglas_fir", "name": "Douglas-fir", "mp": 24, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "hemlock_western", "name": "Hemlock, western", "mp": 28, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "larch_western", "name": "Larch, western", "mp": 28, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "pine_loblolly", "name": "Pine, loblolly", "mp": 21, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "pine_longleaf", "name": "Pine, longleaf", "mp": 21, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "pine_red", "name": "Pine, red", "mp": 24, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "redwood", "name": "Redwood", "mp": 21, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "spruce_red", "name": "Spruce, red", "mp": 27, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "spruce_sitka", "name": "Spruce, Sitka", "mp": 27, "source": "wh2010", "locator": "Table 5-13"},
+    {"species": "tamarack", "name": "Tamarack", "mp": 24, "source": "wh2010", "locator": "Table 5-13"}
+  ]
+}

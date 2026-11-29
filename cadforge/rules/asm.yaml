@@ -1,0 +1,325 @@
+# cadforge rule rows, family 'asm' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: ASM-PLACE-01
+  alias: A0
+  statement: Every part is placed from mates and reachable from ground
+  level: asm
+  process: [all]
+  sev:
+    ERROR: unreachable > 0 or loop_mismatch > 0
+  params: {}
+  inputs:
+    unreachable: parts not reachable from ground through mates
+    loop_mismatch: loop-closing mates that disagree (judged with the ASM-CONTACT-01 tolerances)
+  check: cadforge.checks.asm.placed
+  src: [assemcad, harness]
+  conf: V (method tested locally)
+  waivable: true
+  fix_hint: connect every part to ground with mates; fix the loop-closing mate
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-INT-01
+  alias: A1
+  statement: 'No overlap between any two solids: parts, fixed references and synthetic fasteners'
+  level: asm
+  process: [all]
+  sev:
+    ERROR: overlap_mm3 > volume_max_mm3 and not (press_fit and press_fit_ratio_min * expected_overlap_mm3 <= overlap_mm3
+      <= press_fit_ratio_max * expected_overlap_mm3)
+  params:
+    volume_max_mm3: 0.001
+    press_fit_ratio_min: 0.8
+    press_fit_ratio_max: 1.2
+    fuzzy_value: 1.0e-05
+    mesh_tess: 0.01
+  inputs:
+    overlap_mm3: common volume of the pair (OCCT, or manifold3d fallback marked mesh-checked)
+    press_fit: the pair is a declared press_fit mate
+    expected_overlap_mm3: engine-computed analytic overlap for that press fit (0 if none)
+  check: cadforge.checks.asm.overlap
+  src: [harness, assemcad]
+  conf: 'V (method tested locally: a standoff 2 mm low gives 46.73 mm³ = π(3² − 1.25²)·2)'
+  waivable: false
+  fix_hint: move or resize the part so the pair does not overlap; never waivable
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-CONTACT-01
+  alias: A2
+  statement: Declared mates are realised, and touching happens only on declared mates
+  level: asm
+  process: [all]
+  sev:
+    ERROR: (declared and (origin_dist >= origin_tol or z_dot >= antiparallel_dot_max or min_dist >= distance_tol)) or (not
+      declared and min_dist <= eps)
+  params:
+    origin_tol: 0.01
+    antiparallel_dot_max: -0.99996
+    distance_tol: 0.01
+  inputs:
+    declared: the pair has a declared face mate
+    origin_dist: distance between the mated port origins
+    z_dot: port z . port z in world
+    min_dist: BRepExtrema minimum distance of the pair (mm)
+  check: cadforge.checks.asm.contact
+  src: [harness, prusa_kb]
+  conf: D
+  waivable: true
+  fix_hint: realise the declared mate exactly; never let undeclared pairs touch (±0.2 print accuracy)
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-CLR-01
+  alias: A3
+  statement: Unmated neighbours keep their clearance
+  level: asm
+  process: [all]
+  sev:
+    ERROR: min_dist < (c_static if pair_class == 'static' else c_moving if pair_class == 'moving' else c_pcb if pair_class
+      == 'pcb' else machined_stack + machined_margin) - eps
+  params:
+    c_static: ${profile.clearance_static}
+    c_moving: ${profile.gap_per_side.running}
+    c_moving_target: 0.5
+    c_pcb: ${profile.clearance_pcb}
+    machined_margin: 0.1
+  inputs:
+    pair_class: '''static'' | ''moving'' | ''pcb'' | ''machined'''
+    min_dist: minimum distance of the pair (mm)
+    machined_stack: 'machined: worst-case ISO 2768-m stack (mm)'
+  enums:
+    pair_class: [static, moving, pcb, machined]
+  check: cadforge.checks.asm.clearance
+  src: [prusa_kb, uzh_fdm, iso2768]
+  conf: D
+  waivable: true
+  fix_hint: move the neighbours apart to c_req, or declare the contact as a mate
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-COAX-01
+  alias: A4
+  statement: Fastened, coaxial, fit and press-fit axes line up
+  level: asm
+  process: [all]
+  sev:
+    ERROR: axis_offset > offset_max + eps or axis_angle_deg > angle_max_deg + eps
+  params:
+    offset_max: 0.05
+    angle_max_deg: 0.5
+  inputs:
+    axis_offset: axis offset (mm)
+    axis_angle_deg: axis angle (deg)
+  check: cadforge.checks.asm.coaxial
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: snap the interface param back to the owner's value (AF-6)
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-HOLEPAT-01
+  alias: A4b
+  statement: Hole-pattern position tolerance
+  level: asm
+  process: [all]
+  sev:
+    WARN: position_error > ((hole_d - fastener_d) if floating else (hole_d - fastener_d) / fixed_divisor) + eps
+  params:
+    fixed_divisor: 2
+  inputs:
+    position_error: hole-centre position error (mm)
+    hole_d: clearance hole diameter H (mm)
+    fastener_d: fastener diameter F (mm)
+    floating: floating (True) or fixed (False) fastener
+  check: cadforge.checks.asm.hole_pattern
+  src: [asme_y14_5]
+  conf: U
+  waivable: true
+  fix_hint: read hole positions from the shared interface params
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-FAST-01
+  alias: A5
+  statement: Fastener stacks work
+  level: asm
+  process: [all]
+  sev:
+    ERROR: length_violation or head_unseated or engagement_violation or screw_clash
+  params: {}
+  inputs:
+    length_violation: FAST-LEN-01 fails for the stack
+    head_unseated: head not seated on a face or in a counterbore (FAST-CBORE-01)
+    engagement_violation: FAST-ENG-01 fails
+    screw_clash: the synthetic screw solid fails ASM-INT-01
+  check: cadforge.checks.asm.fasteners_installed
+  src: [iso4762, din974, mh31, nordlock, ejot_pt, cnck, shigley]
+  conf: S
+  waivable: true
+  fix_hint: AF-2 for the length; seat the head on the cbore port
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-DOF-01
+  alias: A6
+  statement: Degrees of freedom match the declared motions
+  level: asm
+  process: [all]
+  sev:
+    ERROR: underconstrained_undeclared > 0 or contradictory > 0
+  params: {}
+  inputs:
+    underconstrained_undeclared: under-constrained parts with no declared motion
+    contradictory: contradictory mates
+  check: cadforge.checks.asm.dof
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: add the missing mate or declare the motion (revolute/slider)
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-SEQ-01
+  alias: A7
+  statement: The assembly can be put together
+  level: asm
+  process: [all]
+  sev:
+    ERROR: stuck_parts > 0
+    WARN: insertion_dirs > max_insertion_dirs
+  params:
+    sweep_steps: 20
+    max_insertion_dirs: 2
+    axis_dirs: [+X, -X, +Y, -Y, +Z, -Z]
+  inputs:
+    stuck_parts: parts that cannot translate out (reverse order) along their insertion axis or ±X/±Y/±Z
+    insertion_dirs: distinct insertion directions used
+  check: cadforge.checks.asm.sequence
+  src: [bdk]
+  conf: D
+  waivable: true
+  fix_hint: AF-5 takes the order from the disassembly search; prefer one top-down axis
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-ACCESS-01
+  alias: A8
+  statement: Every screw can be reached by a tool
+  level: asm
+  process: [all]
+  sev:
+    WARN: tool_overlap_mm3 > volume_max_mm3
+  params:
+    tool_d_add: 2.0
+    tool_length: 60.0
+    volume_max_mm3: 0.001
+  inputs:
+    tool_overlap_mm3: common volume of the tool cylinder (dk + 2, 60 long, beyond the head) with any part
+  check: cadforge.checks.asm.tool_access
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: open a tool path above the screw head
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-MOTION-01
+  alias: A9
+  statement: Moving joints are clear through their whole range
+  level: asm
+  process: [all]
+  sev:
+    ERROR: clash_poses > 0 or clearance_violations > 0 or missing_end_contacts > 0
+  params:
+    revolute_step_deg: 5
+    slider_step_mm: 1.0
+  inputs:
+    clash_poses: poses with an ASM-INT-01 hit
+    clearance_violations: poses with an ASM-CLR-01 moving-class violation
+    missing_end_contacts: declared end-pose contacts that are missing
+  check: cadforge.checks.asm.motion
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: add clearance along the motion range or limit the range
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-KEEPOUT-01
+  alias: A10
+  statement: Keepouts stay empty
+  level: asm
+  process: [all]
+  sev:
+    ERROR: overlap_mm3 > volume_max_mm3
+  params:
+    volume_max_mm3: 0.001
+  inputs:
+    overlap_mm3: common volume of a keepout with a part other than its owner
+  check: cadforge.checks.asm.keepout
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: clear the keepout (connector opening, PCB component zone, swept volume, cable channel)
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-ENV-01
+  alias: A11
+  statement: Subassemblies stay inside the envelope budget their parent gave them
+  level: asm
+  process: [all]
+  sev:
+    ERROR: excess_mm > tol + eps or plan_overlaps > 0
+  params:
+    tol: 0.05
+  inputs:
+    excess_mm: largest distance a leaf solid lies outside its allocated budget (mm)
+    plan_overlaps: 'plan time: overlapping unmated sibling envelopes not declared nested_in'
+  check: cadforge.checks.asm.envelope_budget
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: stay inside the budget the parent allocated, or request a new budget
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-STACK-01
+  alias: A12
+  statement: Functional gaps survive worst-case tolerances
+  level: asm
+  process: [all]
+  sev:
+    ERROR: nominal - sum_tol < -eps
+    INFO: 'True'
+  params:
+    fdm_feature_tol: ${profile.accuracy}
+    machined_class: m
+  inputs:
+    nominal: nominal functional gap (mm)
+    sum_tol: sum of worst-case tolerances in the chain (mm)
+  check: cadforge.checks.asm.stack
+  src: [prusa_kb, iso2768, shigley]
+  conf: D / U (RSS)
+  waivable: true
+  fix_hint: widen the functional gap or shorten the tolerance chain; the RSS value is reported as INFO (U)
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-DFA-01
+  alias: A13
+  statement: Minimum part count (DFA)
+  level: asm
+  process: [all]
+  sev:
+    WARN: n_parts > n_ratio_max * n_min
+  params:
+    n_ratio_max: 1.5
+    efficiency_factor: 3
+  inputs:
+    n_parts: part count N
+    n_min: theoretical minimum part count Nmin (BD questions)
+  check: cadforge.checks.asm.dfa
+  src: [bdk]
+  conf: V criteria / D threshold
+  waivable: true
+  fix_hint: merge parts whose three Boothroyd-Dewhurst answers are all 'no' (R-DEC-3)
+  tests: [golden/test_rule_thresholds.py]
+- id: ASM-PCB-01
+  alias: A14
+  statement: The PCB sits right
+  level: asm
+  process: [all]
+  sev:
+    ERROR: min_wall_dist < wall_clearance - eps or keepout_center_offset > keepout_center_tol + eps or holes_not_coaxial
+      > 0
+  params:
+    wall_clearance: ${profile.clearance_pcb}
+    keepout_center_tol: 0.3
+  inputs:
+    min_wall_dist: PCB to nearest printed wall (mm)
+    keepout_center_offset: connector keepout centre offset from the connector (mm)
+    holes_not_coaxial: mounting holes failing ASM-COAX-01
+  check: cadforge.checks.asm.pcb
+  src: [harness]
+  conf: D
+  waivable: true
+  fix_hint: keep 1.0 mm from the PCB to every wall; read connector keepouts from iface.json
+  tests: [golden/test_rule_thresholds.py]

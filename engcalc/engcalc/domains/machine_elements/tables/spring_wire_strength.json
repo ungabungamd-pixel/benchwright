@@ -1,0 +1,35 @@
+{
+  "id": "machine_elements.spring_wire_strength",
+  "title": "Spring wire minimum tensile strength constants (Sut = A / d^m), static torsional yield fraction",
+  "description": "Constants for the minimum tensile strength of spring wire Sut = A / d^m with d in mm and A in MPa*mm^m (Shigley Table 10-4), wire size range, the allowable static torsional stress fraction Ssy/Sut before set removal (Shigley Table 10-6) and relative cost.",
+  "confidence": "medium",
+  "key": ["grade"],
+  "columns": {
+    "grade": {"type": "text", "description": "row id (material, with size band where the constants change)"},
+    "material": {"type": "text", "description": "wire material"},
+    "d_min": {"unit": "mm", "description": "smallest wire diameter the constants apply to"},
+    "d_max": {"unit": "mm", "description": "largest wire diameter the constants apply to"},
+    "m": {"unit": "1", "description": "exponent m"},
+    "a": {"unit": "1", "description": "intercept A in MPa*mm^m (use with d in mm)"},
+    "ssy_frac": {"unit": "1", "description": "Ssy / Sut for static compression springs before set removal (Table 10-6)"},
+    "relative_cost": {"unit": "1", "description": "relative cost of wire (hard-drawn = 1.0); null if a range"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Transcribed from memory of Shigley Tables 10-4 and 10-6; the music-wire constants reproduce Shigley Example 10-1 (Sut = 324 kpsi for 0.037 in wire).",
+            "Phosphor bronze rows are UNVERIFIED (hidden by default)."],
+  "rows": [
+    {"grade": "music_wire_a228", "material": "music_wire_a228", "d_min": 0.10, "d_max": 6.5, "m": 0.145, "a": 2211, "ssy_frac": 0.45, "relative_cost": 2.6, "source": "shigley", "locator": "Table 10-4; Table 10-6"},
+    {"grade": "oil_tempered_a229", "material": "oil_tempered_a229", "d_min": 0.5, "d_max": 12.7, "m": 0.187, "a": 1855, "ssy_frac": 0.50, "relative_cost": 1.3, "source": "shigley", "locator": "Table 10-4; Table 10-6"},
+    {"grade": "hard_drawn_a227", "material": "hard_drawn_a227", "d_min": 0.7, "d_max": 12.7, "m": 0.190, "a": 1783, "ssy_frac": 0.45, "relative_cost": 1.0, "source": "shigley", "locator": "Table 10-4; Table 10-6"},
+    {"grade": "chrome_vanadium_a232", "material": "chrome_vanadium_a232", "d_min": 0.8, "d_max": 11.1, "m": 0.168, "a": 2005, "ssy_frac": 0.50, "relative_cost": 3.1, "source": "shigley", "locator": "Table 10-4; Table 10-6"},
+    {"grade": "chrome_silicon_a401", "material": "chrome_silicon_a401", "d_min": 1.6, "d_max": 9.5, "m": 0.108, "a": 1974, "ssy_frac": 0.50, "relative_cost": 4.0, "source": "shigley", "locator": "Table 10-4; Table 10-6"},
+    {"grade": "stainless_302_a313_0.3_2.5mm", "material": "stainless_302_a313", "d_min": 0.3, "d_max": 2.5, "m": 0.146, "a": 1867, "ssy_frac": 0.35, "relative_cost": null, "source": "shigley", "locator": "Table 10-4 (0.013-0.10 in); Table 10-6"},
+    {"grade": "stainless_302_a313_2.5_5mm", "material": "stainless_302_a313", "d_min": 2.5, "d_max": 5.0, "m": 0.263, "a": 2065, "ssy_frac": 0.35, "relative_cost": null, "source": "shigley", "locator": "Table 10-4 (0.10-0.20 in); Table 10-6"},
+    {"grade": "stainless_302_a313_5_10mm", "material": "stainless_302_a313", "d_min": 5.0, "d_max": 10.0, "m": 0.478, "a": 2911, "ssy_frac": 0.35, "relative_cost": null, "source": "shigley", "locator": "Table 10-4 (0.20-0.40 in); Table 10-6"},
+    {"grade": "phosphor_bronze_b159_0.1_0.6mm", "material": "phosphor_bronze_b159", "d_min": 0.1, "d_max": 0.6, "m": 0.0, "a": 1000, "ssy_frac": 0.35, "relative_cost": 8.0, "source": "shigley", "locator": "Table 10-4 (not checked)", "confidence": "unverified"},
+    {"grade": "phosphor_bronze_b159_0.6_2mm", "material": "phosphor_bronze_b159", "d_min": 0.6, "d_max": 2.0, "m": 0.028, "a": 913, "ssy_frac": 0.35, "relative_cost": 8.0, "source": "shigley", "locator": "Table 10-4 (not checked)", "confidence": "unverified"},
+    {"grade": "phosphor_bronze_b159_2_7.5mm", "material": "phosphor_bronze_b159", "d_min": 2.0, "d_max": 7.5, "m": 0.064, "a": 932, "ssy_frac": 0.35, "relative_cost": 8.0, "source": "shigley", "locator": "Table 10-4 (not checked)", "confidence": "unverified"}
+  ]
+}

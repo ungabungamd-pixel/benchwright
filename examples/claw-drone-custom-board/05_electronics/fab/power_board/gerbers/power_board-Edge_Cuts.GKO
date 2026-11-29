@@ -1,0 +1,15 @@
+%TF.GenerationSoftware,Benchwright,benchwright,0.1*%
+%TF.FileFunction,Profile,NP*%
+%TF.FilePolarity,Positive*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+%ADD10C,0.1000*%
+G01*
+D10*
+X0Y0D02*
+X36000000Y0D01*
+X36000000Y43000000D01*
+X0Y43000000D01*
+X0Y0D01*
+M02*

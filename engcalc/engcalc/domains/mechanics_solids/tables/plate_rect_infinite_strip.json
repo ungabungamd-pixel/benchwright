@@ -1,0 +1,24 @@
+{
+  "id": "mechanics_solids.plate_rect_infinite_strip",
+  "title": "Very long rectangular plate (a/b -> infinity), uniform pressure: Roark limiting coefficients",
+  "description": "Limiting coefficients of the Roark rectangular-plate tables for a/b -> infinity (plate bends as a strip of width b; nu = 0.3). Same formulas as the finite tables: sigma = beta q b^2 / t^2, y = alpha q b^4 / (E t^3).",
+  "confidence": "high",
+  "key": ["edge"],
+  "columns": {
+    "edge": {"type": "text", "description": "edge condition"},
+    "beta_max": {"unit": "1", "description": "maximum-stress coefficient (simply supported: centre; fixed: long edge)"},
+    "beta_center": {"unit": "1", "description": "centre stress coefficient"},
+    "alpha": {"unit": "1", "description": "deflection coefficient"}
+  },
+  "sources": {
+    "roark8": {"citation": "W. C. Young, R. G. Budynas, A. M. Sadegh, Roark's Formulas for Stress and Strain, 8th ed., McGraw-Hill (2012)", "url": ""}
+  },
+  "notes": ["These equal the beam-strip results: simply supported beta = 6/8 = 0.75, alpha = 5*12*(1 - 0.3^2)/384 = 0.1422; fixed beta1 = 6/12 = 0.5, beta2 = 6/24 = 0.25, alpha = 12*(1 - 0.3^2)/384 = 0.0284."],
+  "rows": [
+    {"edge": "simply_supported", "beta_max": 0.7500, "beta_center": 0.7500, "alpha": 0.1421, "source": "roark8", "locator": "Table 11.4, case 1a, a/b = infinity"},
+    {"edge": "fixed", "beta_max": 0.5000, "beta_center": 0.2500, "alpha": 0.0284, "source": "roark8", "locator": "Table 11.4, case 8a, a/b = infinity"}
+  ],
+  "checks": [
+    {"where": {"edge": "fixed"}, "column": "alpha", "expected": 0.0284, "source": "Roark Table 11.4 case 8a, a/b = infinity: alpha = 0.0284"}
+  ]
+}

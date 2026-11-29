@@ -1,0 +1,267 @@
+# Citation keys for rule rows (`src`) and table provenance. Generated once from CAD_RULES.md §1
+# (rules-2026.11.26-draft1); cad_rules_s1: false marks keys with no §1 row (prose citations, the coupon print)
+# cadforge/tests/test_rules_drift.py keeps this file equal to §1. Files starting with '_' are not rule files.
+shigley:
+  title: Budynas & Nisbett, Shigley's Mechanical Engineering Design, 11th ed. (McGraw-Hill 2020). Ch. 3 press/shrink fits
+    (Lamé); ch. 7 limits, fits, tolerance stacks; ch. 8 fasteners. Values here are from memory or the secondary slides https://www.slideshare.net/paralafakyou/ch04-section17-pressandshrinkfits,
+    so they need checking against an owned copy
+  urls:
+  - https://www.slideshare.net/paralafakyou/ch04-section17-pressandshrinkfits
+  used_for: FIT-PRESS-01, FAST-LT-01, FAST-PRELOAD-01, ASM-STACK-01
+  cad_rules_s1: true
+mh31:
+  title: 'Machinery''s Handbook, 31st ed. (Industrial Press 2020). p. 285 states ASME B18.2.8 metric clearance holes agree
+    with ISO 273: https://online.flippingbook.com/view/954046886/285'
+  urls:
+  - https://online.flippingbook.com/view/954046886/285
+  used_for: FAST-CLR-01, FAST-TAP-01, FAST-CBORE-01
+  cad_rules_s1: true
+iso273:
+  title: ISO 273 clearance holes (https://www.iso.org/standard/4183.html), via the AMES chart https://amesweb.info/Screws/Metric-Clearance-Hole-Chart.aspx
+    and Albany County Fasteners (H12/H13/H14) https://www.albanycountyfasteners.com/media/6b/b8/g0/1764944339/clearance-hole-chart.pdf
+  urls:
+  - https://www.iso.org/standard/4183.html
+  - https://amesweb.info/Screws/Metric-Clearance-Hole-Chart.aspx
+  - https://www.albanycountyfasteners.com/media/6b/b8/g0/1764944339/clearance-hole-chart.pdf
+  used_for: FAST-CLR-01
+  cad_rules_s1: true
+iso286:
+  title: ISO 286-1/-2 (https://www.iso.org/standard/54915.html), via SimplyBearings https://simplybearings.co.uk/shop/Info-Pages-ISO-Limits/c4746_4779/index.html,
+    https://en.wikipedia.org/wiki/Engineering_fit and AMES https://amesweb.info/fits-tolerances/preferred-tolerances-table.aspx
+  urls:
+  - https://www.iso.org/standard/54915.html
+  - https://simplybearings.co.uk/shop/Info-Pages-ISO-Limits/c4746_4779/index.html
+  - https://en.wikipedia.org/wiki/Engineering_fit
+  - https://amesweb.info/fits-tolerances/preferred-tolerances-table.aspx
+  used_for: FIT-ISO286-01
+  cad_rules_s1: true
+iso2768:
+  title: ISO 2768-1 general tolerances, via AMES https://amesweb.info/fits-tolerances/iso-2768-linear-dimensions-tolerances.aspx
+  urls:
+  - https://amesweb.info/fits-tolerances/iso-2768-linear-dimensions-tolerances.aspx
+  used_for: CNC-TOL-01, ASM-STACK-01
+  cad_rules_s1: true
+iso4762:
+  title: ISO 4762 socket head cap screws, via https://engineersedge.com/iso_socket_head_screw.htm
+  urls:
+  - https://engineersedge.com/iso_socket_head_screw.htm
+  used_for: FAST-LEN-01, ASM-FAST-01
+  cad_rules_s1: true
+iso4032:
+  title: ISO 4032 hex nuts, via https://wermac.org/bolts/dimensions_hex-nuts_across-flats-and-heights_din-iso.html
+  urls:
+  - https://wermac.org/bolts/dimensions_hex-nuts_across-flats-and-heights_din-iso.html
+  used_for: FAST-NUT-01
+  cad_rules_s1: true
+din974:
+  title: DIN 974-1 counterbores, via AMES https://amesweb.info/Screws/Metric-Counterbore-Hole-Dimensions-Chart.aspx (the AMES
+    chart gives Machinery's Handbook values)
+  urls:
+  - https://amesweb.info/Screws/Metric-Counterbore-Hole-Dimensions-Chart.aspx
+  used_for: FAST-CBORE-01
+  cad_rules_s1: true
+tap:
+  title: 'Tap drill = D − P: https://www.physics.wisc.edu/ishop/metrictapdrillchart.html, https://www.engineeringtoolbox.com/iso-metric-thread-drill-tap-size-d_2045.html
+    (ISO 2306)'
+  urls:
+  - https://www.physics.wisc.edu/ishop/metrictapdrillchart.html
+  - https://www.engineeringtoolbox.com/iso-metric-thread-drill-tap-size-d_2045.html
+  used_for: FAST-TAP-01
+  cad_rules_s1: true
+asme_y14_5:
+  title: ASME Y14.5 floating/fixed fastener formulas (not fetched)
+  urls: []
+  used_for: ASM-HOLEPAT-01
+  cad_rules_s1: true
+bdk:
+  title: Boothroyd, Dewhurst & Knight, Product Design for Manufacture and Assembly, 3rd ed. (CRC 2011), via https://www.dfma.com/forum/2014pdf/MeekerDewhurstPaper.pdf,
+    HKUST notes https://ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf and https://en.wikipedia.org/wiki/Design_for_assembly
+  urls:
+  - https://www.dfma.com/forum/2014pdf/MeekerDewhurstPaper.pdf
+  - https://ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf
+  - https://en.wikipedia.org/wiki/Design_for_assembly
+  used_for: ASM-DFA-01, ASM-SEQ-01
+  cad_rules_s1: true
+bayer:
+  title: 'Bayer, Snap-Fit Joints for Plastics: A Design Guide: https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf'
+  urls:
+  - https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf
+  used_for: FDM-SNAP-01
+  cad_rules_s1: true
+malloy:
+  title: Malloy, Plastic Part Design for Injection Molding, 2nd ed. (Hanser 2010). Not read; the cross-check target for the
+    IM- rules
+  urls: []
+  used_for: IM-*
+  cad_rules_s1: true
+wiki_plastic:
+  title: https://en.wikipedia.org/wiki/Design_of_plastic_components
+  urls:
+  - https://en.wikipedia.org/wiki/Design_of_plastic_components
+  used_for: IM-*
+  cad_rules_s1: true
+protolabs_boss:
+  title: https://www.protolabs.com/resources/design-tips/plastic-boss-design-on-molded-parts/
+  urls:
+  - https://www.protolabs.com/resources/design-tips/plastic-boss-design-on-molded-parts/
+  used_for: IM-BOSS-01
+  cad_rules_s1: true
+hubs_fdm:
+  title: https://www.hubs.com/knowledge-base/key-design-considerations-3d-printing/ and https://www.hubs.com/knowledge-base/how-design-parts-fdm-3d-printing/
+  urls:
+  - https://www.hubs.com/knowledge-base/key-design-considerations-3d-printing/
+  - https://www.hubs.com/knowledge-base/how-design-parts-fdm-3d-printing/
+  used_for: FDM-*
+  cad_rules_s1: true
+uzh_fdm:
+  title: 'UZH AMF Design Guideline FDM: https://www.amf.uzh.ch/dam/jcr:fd1ee024-1a98-488b-89ec-ffd85befa786/Design-Guideline-FDM.pdf'
+  urls:
+  - https://www.amf.uzh.ch/dam/jcr:fd1ee024-1a98-488b-89ec-ffd85befa786/Design-Guideline-FDM.pdf
+  used_for: FDM-*
+  cad_rules_s1: true
+prusa_kb:
+  title: https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135 (line width 0.45, overhang 45-60°, ±0.2
+    accuracy, ≥0.3 moving clearance)
+  urls:
+  - https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135
+  used_for: FDM-*, ASM-STACK-01
+  cad_rules_s1: true
+hydra_fff:
+  title: 'Hydra Research Design Rules for FFF: https://john-kray.squarespace.com/design-rules'
+  urls:
+  - https://john-kray.squarespace.com/design-rules
+  used_for: FDM-*
+  cad_rules_s1: true
+xometry_fdm:
+  title: https://www.xometry.com/blog/fdm-mini-guide
+  urls:
+  - https://www.xometry.com/blog/fdm-mini-guide
+  used_for: FDM-WALL-01, FDM-TEXT-01
+  cad_rules_s1: true
+printpal:
+  title: https://printpal.io/docs/3d-printing-design-guide
+  urls:
+  - https://printpal.io/docs/3d-printing-design-guide
+  used_for: FDM-HOLE-02, FDM-BASE-01
+  cad_rules_s1: true
+snapmaker:
+  title: https://www.snapmaker.com/blog/45-degree-rule-3d-printing/
+  urls:
+  - https://www.snapmaker.com/blog/45-degree-rule-3d-printing/
+  used_for: FDM-HOLE-02
+  cad_rules_s1: true
+orca_tol:
+  title: https://www.orcaslicer.com/wiki/calibration/tolerance_calib
+  urls:
+  - https://www.orcaslicer.com/wiki/calibration/tolerance_calib
+  used_for: FIT-FDM-01, coupon
+  cad_rules_s1: true
+bambu_comp:
+  title: https://wiki.bambulab.com/en/software/bambu-studio/xy-hole-contour-compensation
+  urls:
+  - https://wiki.bambulab.com/en/software/bambu-studio/xy-hole-contour-compensation
+  used_for: FDM-HOLE-03
+  cad_rules_s1: true
+cnck:
+  title: 'CNC Kitchen heat-set insert table, via 3DJake: https://www.3djake.com/cnc-kitchen/threaded-inserts-set-standard
+    and https://www.3djake.com/cnc-kitchen/threaded-inserts-m3-standard'
+  urls:
+  - https://www.3djake.com/cnc-kitchen/threaded-inserts-set-standard
+  - https://www.3djake.com/cnc-kitchen/threaded-inserts-m3-standard
+  used_for: FDM-INS-01, FAST-BOSS-01
+  cad_rules_s1: true
+ejot_pt:
+  title: 'EJOT DELTA PT flyer: https://www.ejot.de/medias/sys_master/Industry_Flyer/Industry_Flyer/h11/hc7/9331662782494/EJOT-DELTA-PT-Flyer-08.23-en.pdf'
+  urls:
+  - https://www.ejot.de/medias/sys_master/Industry_Flyer/Industry_Flyer/h11/hc7/9331662782494/EJOT-DELTA-PT-Flyer-08.23-en.pdf
+  used_for: FAST-SELFTAP-01, FAST-BOSS-01
+  cad_rules_s1: true
+trf:
+  title: 'TR Fastenings Plas-Tech: https://www.trfastenings.com/knowledge-base/fasteners-for-plastic/plas-tech-30-installation-guide'
+  urls:
+  - https://www.trfastenings.com/knowledge-base/fasteners-for-plastic/plas-tech-30-installation-guide
+  used_for: FAST-SELFTAP-01
+  cad_rules_s1: true
+nordlock:
+  title: https://www.nord-lock.com/insights/bolting-tips/2015/the-experts-thread-engagement-in-a-tapped-hole/
+  urls:
+  - https://www.nord-lock.com/insights/bolting-tips/2015/the-experts-thread-engagement-in-a-tapped-hole/
+  used_for: FAST-ENG-01
+  cad_rules_s1: true
+projmat:
+  title: https://blog.projectmaterials.com/quick-answers/gaskets-bolts/thread-engagement/
+  urls:
+  - https://blog.projectmaterials.com/quick-answers/gaskets-bolts/thread-engagement/
+  used_for: FAST-ENG-01
+  cad_rules_s1: true
+hubs_cnc:
+  title: https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/
+  urls:
+  - https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/
+  used_for: CNC-*, FAST-BLIND-01
+  cad_rules_s1: true
+xometry_cnc:
+  title: https://xometry.com/resources/machining/10-tips-improve-cad-cnc-design
+  urls:
+  - https://xometry.com/resources/machining/10-tips-improve-cad-cnc-design
+  used_for: FAST-BLIND-01
+  cad_rules_s1: true
+protolabs_sm:
+  title: https://protolabs.com/services/sheet-metal-fabrication/design-guidelines
+  urls:
+  - https://protolabs.com/services/sheet-metal-fabrication/design-guidelines
+  used_for: SM-*
+  cad_rules_s1: true
+xometry_sm:
+  title: https://www.xometry.com/resources/industry-design-tips/stamping-design-tips/
+  urls:
+  - https://www.xometry.com/resources/industry-design-tips/stamping-design-tips/
+  used_for: SM-*
+  cad_rules_s1: true
+sw_dfmx:
+  title: https://help.solidworks.com/2025/English/SolidWorks/dfmxpress/c_rules_sheet_metal_bend_radius.htm
+  urls:
+  - https://help.solidworks.com/2025/English/SolidWorks/dfmxpress/c_rules_sheet_metal_bend_radius.htm
+  used_for: SM-BENDR-01
+  cad_rules_s1: true
+en1993:
+  title: 'EN 1993-1-8 Table 3.3, secondary only: https://steelcalculator.pages.dev/reference/uk-bolt-spacing/'
+  urls:
+  - https://steelcalculator.pages.dev/reference/uk-bolt-spacing/
+  used_for: FAST-EDGE-01
+  cad_rules_s1: true
+assemcad:
+  title: AssemCAD, arXiv 2607.05123 (typed ports and mates; overlap only expected for press-fit/thread/gear)
+  urls: []
+  used_for: ASM-INT-01, PART-PORT-01
+  cad_rules_s1: true
+thick_art:
+  title: arXiv 2609.15245 (mesh thickness method artifacts)
+  urls: []
+  used_for: FDM-WALL-01
+  cad_rules_s1: true
+harness:
+  title: The owner's requirement ("no overlap error"), and harness bookkeeping rules
+  urls: []
+  used_for: PART-*, ASM-*, EXP-*
+  cad_rules_s1: true
+iso10642:
+  title: ISO 10642 hexagon socket countersunk head screws (countersink table not yet filled)
+  urls: []
+  used_for: FAST-CSK-01
+  cad_rules_s1: false
+cadquery_changes:
+  title: CadQuery 2.8 changes.md (Assembly.save deprecated)
+  urls: []
+  used_for: PART-HYG-01
+  cad_rules_s1: false
+freecad_testcore:
+  title: FreeCAD TestCore.py 1.0 / 1.1 (Assembly joint Reference format)
+  urls: []
+  used_for: EXP-FCSTD-01
+  cad_rules_s1: false
+coupon:
+  title: The owner's calibration coupon print (cadforge coupon, CAD_RULES §2); values measured on his printer + filament
+  urls: []
+  used_for: profiles/printers/*.yaml
+  cad_rules_s1: false

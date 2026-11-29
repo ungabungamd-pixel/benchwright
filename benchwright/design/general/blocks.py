@@ -1,0 +1,153 @@
+"""The sub-assembly vocabulary: every block type the general path can size, what it is for, the parts it is made of
+and what each part does, and the request words that call for it when no archetype or model names it.
+
+A planner model's breakdown must use these block types (its schema is an enum of them), so every sub-assembly it
+names is one the harness has a sizer and CAD for. The part roles are the "parts and functions" stage: a block's
+parts are the roles below, each filled by a catalog part, a printed part or a stock item in selection.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+
+# block -> title, what it does, part roles (role, function), trigger words (regex) for the rule breakdown
+BLOCKS: dict[str, dict] = {
+    "structure": {
+        "title": "frame or structure", "does": "carries the loads and holds the other parts where they work",
+        "parts": [("printed frame", "the load path: sized from the forces on it by beam bending"),
+                  ("fasteners", "join the printed parts and hold bought parts to them")],
+        "trigger": r"\bframe|stand|mount|bracket|holder|base|chassis|hook|rack|shelf|tower|hopper|lamp|arm\b"},
+    "enclosure": {
+        "title": "electronics enclosure", "does": "holds and protects the electronics, with openings for ports, "
+                                                   "controls, sensors and air",
+        "parts": [("printed box and lid", "walls, standoffs and lid drawn around the chosen boards"),
+                  ("screws and inserts", "hold the lid and the boards")],
+        "trigger": None},
+    "controller": {
+        "title": "controller", "does": "reads the inputs and drives the outputs; runs the firmware",
+        "parts": [("microcontroller board", "the cheapest board with the pins, buses and radio the design needs")],
+        "trigger": None},
+    "power": {
+        "title": "power", "does": "supplies every rail for as long as the request asks",
+        "parts": [("battery or supply", "energy for the runtime, or a wall supply"),
+                  ("regulator or charger", "makes the rails the parts need, charges the battery")],
+        "trigger": None},
+    "rotary_axis": {
+        "title": "rotary axis", "does": "turns a load to a position or at a speed",
+        "parts": [("motor", "the torque and step size the load needs"), ("motor driver", "switches the motor current"),
+                  ("bearing", "carries the load so the motor only turns it"),
+                  ("printed platter or rotor", "the part that turns")],
+        "trigger": r"\brotat|turntable|spin|turns?\b|dispens|auger|wind(?:s|er)?\b|crank"},
+    "linear_axis": {
+        "title": "linear axis", "does": "moves a carriage along a straight line",
+        "parts": [("rail", "guides the carriage straight"), ("carriage and wheels", "carries the load along the rail"),
+                  ("motor", "the force and speed the carriage needs"), ("motor driver", "switches the motor current"),
+                  ("belt or lead screw", "turns the motor's rotation into travel")],
+        "trigger": r"\bslider|slides?|linear|travel|rail|gantry|lift(?:s|er)?\b|actuator"},
+    "wheel_drive": {
+        "title": "wheel drive", "does": "drives a vehicle on its wheels",
+        "parts": [("gearmotors", "torque at the wheels for the speed and slope"), ("wheels", "grip and size"),
+                  ("motor driver", "switches the motor current")],
+        "trigger": r"\bwheels?|drives? around|robot car|rover\b"},
+    "positioner": {
+        "title": "positioner (servo)", "does": "moves a flap, latch or arm to a set angle",
+        "parts": [("servo", "the torque at the arm length"), ("printed horn or arm", "the moving part")],
+        "trigger": r"\blatch|flap|lid that opens|opens? and closes?|lock|unlock|point(?:s|ing)? at|tilt|pan\b"},
+    "sensing": {
+        "title": "sensors", "does": "measures what the request names",
+        "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
+        "trigger": r"\bsens|measur|monitor|detect|temperature|humidity|pressure|distance|motion|moisture|light level|"
+                   r"current|tilt|vibration|thermometer|hygrometer|barometer|walks? (?:in|by|past)|someone|intruder|"
+                   r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*\b"},
+    "weighing": {
+        "title": "weighing", "does": "measures a weight with a strain-gauge load cell",
+        "parts": [("load cell", "capacity at or above the heaviest load"),
+                  ("load-cell amplifier", "reads the bridge with enough resolution")],
+        "trigger": r"\bweigh|scale\b|load cell"},
+    "imaging": {
+        "title": "camera", "does": "takes images with the resolution the job needs",
+        "parts": [("camera module", "pixels and field of view for the detail asked for")],
+        "trigger": r"\bcamera|photo|image|picture|video|scan\b"},
+    "illumination": {
+        "title": "lighting", "does": "lights the subject or the room",
+        "parts": [("LEDs", "light where it is needed")],
+        "trigger": r"\blamp|light(?:ing|s)?\b|led\b|glow|illuminat"},
+    "display": {
+        "title": "display", "does": "shows readings to the user",
+        "parts": [("display module", "enough characters or pixels for the readings")],
+        "trigger": r"\bdisplay|screen|shows?|readout\b"},
+    "user_input": {
+        "title": "controls", "does": "lets the user start, stop, set or zero it",
+        "parts": [("buttons", "one per action")],
+        "trigger": r"\bbuttons?|knob|switch(?:es)?\b|control panel|tare|dimm(?:er|able|ing)|adjustable brightness|door ?bell|"
+                   r"speed control|press(?:es)?\b"},
+    "alert": {
+        "title": "alert", "does": "makes a sound or sends a message when something happens",
+        "parts": [("buzzer", "sound at the device")],
+        "trigger": r"\balarm|alert|beep|buzz|warns?|door ?bell|chime|rings?\b"},
+    "timekeeping": {
+        "title": "clock", "does": "keeps the time through a power cut",
+        "parts": [("real-time clock", "keeps time on a coin cell")],
+        "trigger": r"\bschedul|times? a day|every day|daily|at \d+ ?(?:am|pm)|clock|alarm clock\b"},
+    "storage": {
+        "title": "data storage", "does": "stores readings on a memory card",
+        "parts": [("microSD module", "writes the readings to a card")],
+        "trigger": None},
+    "fluid_pump": {
+        "title": "pump", "does": "moves liquid at the flow and head asked for",
+        "parts": [("pump", "flow at the head"), ("tubing", "carries the water"),
+                  ("MOSFET switch", "lets a 3.3 V pin switch the pump current")],
+        "trigger": r"\bpump|water(?:s|ing)?\b|irrigat|aquarium|fountain"},
+    "heater": {
+        "title": "heater", "does": "keeps something warm at a set temperature",
+        "parts": [("heater pad", "power for the heat it loses at that temperature"),
+                  ("MOSFET switch", "lets the controller switch the heater"),
+                  ("temperature sensor", "closes the loop")],
+        "trigger": r"\bwarm(?:er|s|ing)?\b|heat(?:er|ed|s|ing)?\b|keeps? .* hot"},
+    "fan": {
+        "title": "fan", "does": "moves air",
+        "parts": [("fan", "airflow"), ("MOSFET switch", "switches the fan")],
+        "trigger": r"\bfans?\b|air ?flow|ventilat|cool(?:s|ing|er)?\b"},
+    "elastic_launcher": {
+        "title": "elastic launcher", "does": "stores energy in stretched elastic and gives it to a projectile",
+        "parts": [("elastic bands", "stretched at full draw, store the shot's energy"),
+                  ("pouch", "holds the shot and releases it")],
+        "trigger": r"\bslingshot|catapult|launcher|elastic|rubber band\b"},
+    "ammo": {
+        "title": "ammunition", "does": "the projectile",
+        "parts": [("shot", "mass and size the bands are matched to")],
+        "trigger": None},
+    "fixings": {
+        "title": "wall fixings", "does": "fasten the project to a wall or a stud",
+        "parts": [("wood screws", "withdrawal strength in the stud above the pull-out force")],
+        "trigger": None},
+}
+
+CONTROL_NEEDED = {"heater", "rotary_axis", "linear_axis", "wheel_drive", "positioner", "sensing", "weighing", "imaging",
+                  "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
+
+
+def archetypes() -> list[dict]:
+    return json.loads((DATA / "archetypes.json").read_text(encoding="utf-8"))["archetypes"]
+
+
+def match_archetype(text: str) -> dict | None:
+    t = text.lower()
+    best = None
+    for a in archetypes():
+        m = re.search(a["match"], t)
+        if m and (best is None or len(m.group(0)) > best[1]):
+            best = (a, len(m.group(0)))
+    return best[0] if best else None
+
+
+def triggered(text: str) -> list[str]:
+    t = text.lower()
+    return [b for b, d in BLOCKS.items() if d.get("trigger") and re.search(d["trigger"], t)]
+
+
+def needs_electronics(blocks: list[str]) -> bool:
+    return any(b in CONTROL_NEEDED for b in blocks)

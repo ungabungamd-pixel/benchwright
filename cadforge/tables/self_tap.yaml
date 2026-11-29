@@ -1,0 +1,12 @@
+# CAD_RULES §12.2 self-tapping screws into plastic (rules-2026.11.26-draft1). Factors are multiples of the screw
+# nominal diameter d. Pinned by cadforge/tests/golden/test_self_tap_table.py.
+meta:
+  table: self_tap
+  cad_rules: "§12.2"
+src: [ejot_pt, trf]
+conf: V
+pilot_factor: 0.8                    # pilot = 0.8 d (EJOT)
+pilot_factor_high_strength: 0.88     # option for high-strength plastics
+boss_od_factor: 2.0                  # boss_od_min = 2.0 d (EJOT)
+boss_od_factor_trf_pilot: [2.5, 3.0] # TR Fastenings alternative: boss OD = 2.5-3 x pilot (reference only)
+engagement_factor: 2.0               # engagement_min = 2 d

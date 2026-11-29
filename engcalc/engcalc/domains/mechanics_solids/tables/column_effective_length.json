@@ -1,0 +1,30 @@
+{
+  "id": "mechanics_solids.column_effective_length",
+  "title": "Column effective-length factors K for idealized end conditions (AISC)",
+  "description": "Theoretical K values (from the elastic buckled shapes) and the recommended design values that allow for imperfect end fixity, for the six idealized end conditions of a single column. Effective length L_e = K L.",
+  "confidence": "high",
+  "key": ["end_condition"],
+  "columns": {
+    "end_condition": {"type": "text", "description": "end conditions: first end _ second end"},
+    "k_theoretical": {"unit": "1", "description": "theoretical K value"},
+    "k_recommended": {"unit": "1", "description": "recommended design K value when ideal conditions are approximated"},
+    "description": {"type": "text", "description": "what the two ends do"}
+  },
+  "sources": {
+    "aisc360": {"citation": "ANSI/AISC 360-16, Specification for Structural Steel Buildings, American Institute of Steel Construction (2016)", "url": ""}
+  },
+  "notes": ["fixed = rotation and translation fixed; pinned = rotation free, translation fixed; guided = rotation fixed, translation free; free = rotation and translation free.",
+            "For members of frames (sway / non-sway) use alignment charts or a stability analysis, not this table."],
+  "rows": [
+    {"end_condition": "fixed_fixed", "k_theoretical": 0.5, "k_recommended": 0.65, "description": "both ends fixed (case a)", "source": "aisc360", "locator": "Commentary App. 7, Table C-A-7.1, case (a)"},
+    {"end_condition": "fixed_pinned", "k_theoretical": 0.7, "k_recommended": 0.80, "description": "one end fixed, other pinned (case b)", "source": "aisc360", "locator": "Commentary App. 7, Table C-A-7.1, case (b)"},
+    {"end_condition": "fixed_guided", "k_theoretical": 1.0, "k_recommended": 1.2, "description": "one end fixed, other rotation fixed but free to translate (sway) (case c)", "source": "aisc360", "locator": "Commentary App. 7, Table C-A-7.1, case (c)"},
+    {"end_condition": "pinned_pinned", "k_theoretical": 1.0, "k_recommended": 1.0, "description": "both ends pinned (case d)", "source": "aisc360", "locator": "Commentary App. 7, Table C-A-7.1, case (d)"},
+    {"end_condition": "fixed_free", "k_theoretical": 2.0, "k_recommended": 2.1, "description": "one end fixed, other completely free: flagpole (case e)", "source": "aisc360", "locator": "Commentary App. 7, Table C-A-7.1, case (e)"},
+    {"end_condition": "pinned_guided", "k_theoretical": 2.0, "k_recommended": 2.0, "description": "one end pinned, other rotation fixed but free to translate (case f)", "source": "aisc360", "locator": "Commentary App. 7, Table C-A-7.1, case (f)"}
+  ],
+  "checks": [
+    {"where": {"end_condition": "fixed_fixed"}, "column": "k_recommended", "expected": 0.65, "source": "AISC 360-16 Table C-A-7.1 case (a): recommended K = 0.65"},
+    {"where": {"end_condition": "fixed_free"}, "column": "k_theoretical", "expected": 2.0, "source": "AISC 360-16 Table C-A-7.1 case (e): theoretical K = 2.0"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "power_motors.poe_classes",
+  "title": "Power over Ethernet (IEEE 802.3) classes: PSE output power and PD input power",
+  "description": "Minimum power the power sourcing equipment (PSE) must supply per class, and the maximum average power available at the powered device (PD) input after worst-case cable loss, for IEEE 802.3 Type 1-4 PoE.",
+  "confidence": "medium",
+  "key": ["poe_class"],
+  "columns": {
+    "poe_class": {"type": "int", "description": "PoE class (0-8)"},
+    "pse_power": {"unit": "W", "description": "minimum PSE output power for the class"},
+    "pd_power": {"unit": "W", "description": "maximum average PD input power for the class (after worst-case channel loss)"},
+    "poe_type": {"type": "text", "description": "PoE types that support the class (Type 1 = 802.3af, 2 = 802.3at, 3/4 = 802.3bt)"}
+  },
+  "sources": {
+    "ieee8023": {"citation": "IEEE Std 802.3-2022, IEEE Standard for Ethernet", "url": ""}
+  },
+  "notes": [
+    "MEDIUM confidence: values transcribed from the widely published IEEE 802.3 class power tables; the exact table numbers in the 2022 consolidation were not re-checked.",
+    "Class 0 is the default class of a PD that does not signal a class (Type 1 power level)."
+  ],
+  "rows": [
+    {"poe_class": 0, "pse_power": 15.4, "pd_power": 12.95, "poe_type": "Type 1, 2, 3, 4", "source": "ieee8023", "locator": "Clause 33 (Type 1 / Type 2 PSE and PD class power)"},
+    {"poe_class": 1, "pse_power": 4.0, "pd_power": 3.84, "poe_type": "Type 1, 2, 3, 4", "source": "ieee8023", "locator": "Clause 33 (Type 1 / Type 2 PSE and PD class power)"},
+    {"poe_class": 2, "pse_power": 7.0, "pd_power": 6.49, "poe_type": "Type 1, 2, 3, 4", "source": "ieee8023", "locator": "Clause 33 (Type 1 / Type 2 PSE and PD class power)"},
+    {"poe_class": 3, "pse_power": 15.4, "pd_power": 12.95, "poe_type": "Type 1, 2, 3, 4", "source": "ieee8023", "locator": "Clause 33 (Type 1 / Type 2 PSE and PD class power)"},
+    {"poe_class": 4, "pse_power": 30.0, "pd_power": 25.5, "poe_type": "Type 2, 3, 4", "source": "ieee8023", "locator": "Clause 33 (Type 2 PSE and PD class power)"},
+    {"poe_class": 5, "pse_power": 45.0, "pd_power": 40.0, "poe_type": "Type 3, 4", "source": "ieee8023", "locator": "Clause 145 (Type 3 PSE and PD class power)"},
+    {"poe_class": 6, "pse_power": 60.0, "pd_power": 51.0, "poe_type": "Type 3, 4", "source": "ieee8023", "locator": "Clause 145 (Type 3 PSE and PD class power)"},
+    {"poe_class": 7, "pse_power": 75.0, "pd_power": 62.0, "poe_type": "Type 4", "source": "ieee8023", "locator": "Clause 145 (Type 4 PSE and PD class power)"},
+    {"poe_class": 8, "pse_power": 90.0, "pd_power": 71.3, "poe_type": "Type 4", "source": "ieee8023", "locator": "Clause 145 (Type 4 PSE and PD class power)"}
+  ],
+  "checks": [
+    {"where": {"poe_class": 4}, "column": "pd_power", "expected": 25.5, "source": "IEEE 802.3 Type 2 (802.3at) class 4 PD power 25.5 W"},
+    {"where": {"poe_class": 0}, "column": "pse_power", "expected": 15.4, "source": "IEEE 802.3 Type 1 (802.3af) PSE power 15.4 W"}
+  ]
+}

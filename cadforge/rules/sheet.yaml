@@ -1,0 +1,163 @@
+# cadforge rule rows, family 'sheet' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: SM-BENDR-01
+  statement: Inside bend radius
+  level: part
+  process: [sheet]
+  sev:
+    ERROR: r < min_r_t * t - eps
+  params:
+    min_r_t: 1.0
+  inputs:
+    r: inside bend radius R (mm)
+    t: sheet thickness T (mm)
+  check: cadforge.checks.sheet.bend_radius
+  src: [protolabs_sm, xometry_sm, sw_dfmx]
+  conf: V
+  waivable: true
+  fix_hint: inside bend radius >= T
+  tests: [golden/test_rule_thresholds.py]
+- id: SM-HOLE-01
+  statement: Hole and slot size
+  level: part
+  process: [sheet]
+  sev:
+    ERROR: (feature == 'hole' and size < min_hole_t * t - eps) or (feature == 'slot' and size < min_slot_t * t - eps)
+  params:
+    min_hole_t: 1.0
+    xometry_ductile_t: 1.2
+    xometry_stainless_t: 2.0
+    min_slot_t: 1.5
+  inputs:
+    feature: '''hole'' | ''slot'''
+    size: hole diameter or slot width (mm)
+    t: sheet thickness T (mm)
+  enums:
+    feature: [hole, slot]
+  check: cadforge.checks.sheet.hole_size
+  src: [protolabs_sm, xometry_sm]
+  conf: V
+  waivable: true
+  fix_hint: hole Ø >= T (1.2 T ductile, 2 T stainless per Xometry); slot width >= 1.5 T
+  tests: [golden/test_rule_thresholds.py]
+- id: SM-HOLEEDGE-01
+  statement: Hole to edge
+  level: part
+  process: [sheet]
+  sev:
+    ERROR: edge_dist < min_edge_t * t - eps
+  params:
+    min_edge_t: 2.0
+    protolabs_t_break: 0.914
+    protolabs_min_thin: 1.574
+    protolabs_min_thick: 3.175
+  inputs:
+    edge_dist: hole to edge distance in the flat pattern (mm)
+    t: sheet thickness T (mm)
+  check: cadforge.checks.sheet.hole_edge
+  src: [xometry_sm, protolabs_sm]
+  conf: V
+  waivable: true
+  fix_hint: hole to edge >= 2 T
+  tests: [golden/test_rule_thresholds.py]
+- id: SM-BEND-01
+  statement: Hole to bend
+  level: part
+  process: [sheet]
+  sev:
+    ERROR: (feature_size < small_feature_max and dist < small_t_factor * t + r - eps) or (feature_size >= small_feature_max
+      and dist < large_t_factor * t + r - eps)
+    WARN: dist < distort_t_factor * t - eps
+  params:
+    small_feature_max: 2.54
+    small_t_factor: 2.0
+    large_t_factor: 2.5
+    distort_t_factor: 4.0
+  inputs:
+    dist: hole to bend tangent line distance (mm)
+    feature_size: hole/feature size (mm)
+    t: sheet thickness T (mm)
+    r: inside bend radius R (mm)
+  check: cadforge.checks.sheet.hole_bend
+  src: [xometry_sm, protolabs_sm]
+  conf: V
+  waivable: true
+  fix_hint: 'move the hole away from the bend: >= 2 T + R (features < 2.54 mm), else >= 2.5 T + R'
+  tests: [golden/test_rule_thresholds.py]
+- id: SM-FLANGE-01
+  statement: Flange length
+  level: part
+  process: [sheet]
+  sev:
+    ERROR: flange_len < max(flange_t_factor * t, flange_t_factor_r * t + r) - eps
+  params:
+    flange_t_factor: 4.0
+    flange_t_factor_r: 2.5
+  inputs:
+    flange_len: flange length (mm)
+    t: sheet thickness T (mm)
+    r: inside bend radius R (mm)
+  check: cadforge.checks.sheet.flange_length
+  src: [protolabs_sm, xometry_sm]
+  conf: V
+  waivable: true
+  fix_hint: flange >= max(4 T, 2.5 T + R)
+  tests: [golden/test_rule_thresholds.py]
+- id: SM-RELIEF-01
+  statement: Bend relief
+  level: part
+  process: [sheet]
+  sev:
+    WARN: relief_width < relief_width_t * t - eps or relief_length < r + t - eps or corner_r < relief_corner_t * t - eps
+  params:
+    relief_width_t: 2.0
+    relief_corner_t: 0.5
+  inputs:
+    relief_width: bend relief width (mm)
+    relief_length: bend relief length (mm)
+    corner_r: relief corner radius (mm)
+    t: sheet thickness T (mm)
+    r: inside bend radius R (mm)
+  check: cadforge.checks.sheet.bend_relief
+  src: [xometry_sm]
+  conf: V
+  waivable: true
+  fix_hint: relief width >= 2 T, length >= R + T, corner radius >= 0.5 T
+  tests: [golden/test_rule_thresholds.py]
+- id: SM-TAB-01
+  statement: Tabs, notches, hems
+  level: part
+  process: [sheet]
+  sev:
+    ERROR: (feature == 'tab' and (width < max(tab_width_t * t, tab_width_min) - eps or length > tab_length_width_max * width
+      + eps)) or (feature == 'notch' and width < max(notch_t * t, notch_min) - eps) or (feature == 'hem' and (hem_id < hem_id_t
+      * t - eps or hem_return < hem_return_t * t - eps))
+    INFO: feature == 'bend' and bend_r not in standard_radii
+  params:
+    tab_width_t: 2.0
+    tab_width_min: 3.2
+    notch_t: 1.0
+    notch_min: 1.016
+    tab_length_width_max: 5.0
+    hem_id_t: 1.0
+    hem_return_t: 6.0
+    standard_radii: [0.762, 1.524, 2.286, 3.048]
+  inputs:
+    feature: '''tab'' | ''notch'' | ''hem'' | ''bend'''
+    width: tab or notch width (mm)
+    length: tab length (mm)
+    hem_id: hem inside diameter (mm)
+    hem_return: hem return length (mm)
+    t: sheet thickness T (mm)
+    bend_r: bend radius (mm), feature == 'bend'
+  enums:
+    feature: [tab, notch, hem, bend]
+  check: cadforge.checks.sheet.tabs_notches_hems
+  src: [protolabs_sm]
+  conf: V
+  waivable: true
+  fix_hint: tab width >= max(2 T, 3.2), notch >= max(T, 1.016), tab length <= 5 x width; hem ID >= T, return >= 6 T
+  tests: [golden/test_rule_thresholds.py]

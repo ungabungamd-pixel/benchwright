@@ -1,0 +1,29 @@
+{
+  "id": "fatigue_fracture.shaft_kt_first_iteration",
+  "title": "First-iteration estimates of shaft stress concentration factors Kt (Shigley 8e Table 7-1)",
+  "description": "Typical Kt for common shaft features, for the FIRST design iteration only, before the actual dimensions are known. Shigley warns: do not use these once actual dimensions are available; use the geometry-specific Kt calculators instead.",
+  "confidence": "high",
+  "key": ["feature"],
+  "columns": {
+    "feature": {"type": "text", "description": "shaft feature"},
+    "kt_bending": {"unit": "1", "description": "Kt in bending"},
+    "kts_torsion": {"unit": "1", "description": "Kts in torsion"},
+    "kt_axial": {"unit": "1", "description": "Kt in axial loading"}
+  },
+  "sources": {
+    "shig8": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008)", "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter07.pdf"}
+  },
+  "notes": ["null = not readily available (as stated under Shigley 8e Table 7-1).",
+            "Later Shigley editions print 2.14 for the end-mill keyseat in bending; the 8th edition prints 2.2."],
+  "rows": [
+    {"feature": "shoulder_fillet_sharp", "kt_bending": 2.7, "kts_torsion": 2.2, "kt_axial": 3.0, "source": "shig8", "locator": "Ch. 7, Table 7-1, p. 361 (shoulder fillet, sharp, r/d = 0.02)"},
+    {"feature": "shoulder_fillet_well_rounded", "kt_bending": 1.7, "kts_torsion": 1.5, "kt_axial": 1.9, "source": "shig8", "locator": "Ch. 7, Table 7-1, p. 361 (shoulder fillet, well rounded, r/d = 0.1)"},
+    {"feature": "end_mill_keyseat", "kt_bending": 2.2, "kts_torsion": 3.0, "kt_axial": null, "source": "shig8", "locator": "Ch. 7, Table 7-1, p. 361 (end-mill keyseat, r/d = 0.02)"},
+    {"feature": "sled_runner_keyseat", "kt_bending": 1.7, "kts_torsion": null, "kt_axial": null, "source": "shig8", "locator": "Ch. 7, Table 7-1, p. 361 (sled runner keyseat)"},
+    {"feature": "retaining_ring_groove", "kt_bending": 5.0, "kts_torsion": 3.0, "kt_axial": 5.0, "source": "shig8", "locator": "Ch. 7, Table 7-1, p. 361 (retaining ring groove)"}
+  ],
+  "checks": [
+    {"where": {"feature": "shoulder_fillet_sharp"}, "column": "kt_bending", "expected": 2.7, "source": "Shigley 8e Table 7-1"},
+    {"where": {"feature": "retaining_ring_groove"}, "column": "kts_torsion", "expected": 3.0, "source": "Shigley 8e Table 7-1"}
+  ]
+}

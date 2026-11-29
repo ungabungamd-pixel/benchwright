@@ -1,0 +1,544 @@
+{
+ "spec": {
+  "request": "a small RC car toy, remote controlled or autonomous, made from commercially available parts, that dogs chase in fields; it has to be faster than a dog",
+  "kind": "car",
+  "control": "remote",
+  "terrain": "field",
+  "outrun": "dog",
+  "min_speed_kmh": 53.1,
+  "speed_basis": "faster than the fastest common breeds (border collie, German shepherd, boxer): 48.3 km/h, plus 10 %, on the terrain asked for; greyhounds (72 km/h), vizslas (64 km/h) and other sighthound-fast breeds are not covered unless the request names them",
+  "budget_usd": null,
+  "toy": true,
+  "dog_safe": true,
+  "commercial_parts": true,
+  "grass_mm": 50,
+  "source": {
+   "kind": "rules",
+   "control": "rules",
+   "terrain": "rules",
+   "outrun": "rules",
+   "speed_kmh": "rules",
+   "budget_usd": "rules",
+   "toy": "rules",
+   "dog_safe": "rules",
+   "grass_mm": "rules"
+  },
+  "notes": [
+   "remote control or autonomous were both allowed; remote control is used, because every ready-to-run car comes with its radio and autonomy adds a computer, GPS and obstacle sensing, which cost more and don't make it run faster"
+  ]
+ },
+ "variant": "arrma-granite-v3-3s",
+ "parts": {
+  "vehicle": {
+   "id": "arrma-granite-v3-3s",
+   "name": "ARRMA Granite 4X4 V3 3S BLX 1/10 brushless monster truck, RTR (ARA4302V3T2)",
+   "price": 329.99,
+   "currency": "USD",
+   "price_source": "islandhobbynut.com/products/arrma-ara4302v3t2-1-10-granite-4x4-v3-3s-blx-brushless-monster-truck-rtr-red: $329.99, stock not shown; adventurehobbiesandtoys.com lists $329.99, sold out (read 2026-11-28)",
+   "drive": "4WD",
+   "scale": "1/10",
+   "motor": "Spektrum Firma 3660 brushless",
+   "kv": 3200,
+   "esc": "BLX100 2S/3S, waterproof*",
+   "cells": 3,
+   "battery_included": null,
+   "battery_need": {
+    "cells": [
+     2,
+     3
+    ],
+    "hardcase": true,
+    "connector": "IC5"
+   },
+   "battery_note": "'2S LiPo or 3S Hardcase LiPo Battery' and a charger are needed (modelflight.com.au, islandhobbynut.com)",
+   "charger_included": false,
+   "mass_g": 2830,
+   "mass_note": "6.23 lb (2.83 kg), modelflight.com.au spec table; battery not included",
+   "size_mm": [
+    476,
+    342,
+    207
+   ],
+   "size_source": "modelflight.com.au lists 18.74 in (476 mm), 13.46 in (342 mm, track), 11.3 in (287 mm) and 8.15 in (207 mm); the length and height labels were lost when read, so 476 mm is taken as the length and 207 mm as the height",
+   "track_mm": 342,
+   "track_source": "modelflight.com.au: front and rear track 13.46 in (342 mm)",
+   "tyre_mm": 130,
+   "tyre_source": "modelflight.com.au: tire diameter 5.12 in (130 mm)",
+   "ground_clearance_mm": 47,
+   "clearance_source": "modelflight.com.au: ground clearance 1.85 in (47 mm)",
+   "speed_kmh": {
+    "measured": null,
+    "claim": 80,
+    "claim_cells": 3,
+    "source": "arrma-rc.com/4x4/blx/granite: '50+ MPH (80+ km/h) speed achievable in optimum driving conditions on 3S LiPo'; the 2018 version listed 45 mph on 3S, 29 mph on 2S (bigsquidrc.com review)"
+   },
+   "throttle_limit": [
+    0.5,
+    0.75
+   ],
+   "throttle_source": "arrma-rc.com: throttle limits of 50% and 75% for beginners",
+   "failsafe": null,
+   "waterproof": "ESC, servo and receiver box marked waterproof* (standards in the manual)",
+   "gears": "metal-geared differentials, 37T 1.35 mod (adventurehobbiesandtoys.com)",
+   "radio": "Spektrum SLT3 3-channel 2.4 GHz with SLR300 receiver",
+   "body_pins": true
+  },
+  "battery": {
+   "id": "spektrum-3s-5000-50c-hc-ic5",
+   "name": "Spektrum 11.1 V 5000 mAh 3S 50C Smart LiPo, hard case, IC5 (SPMX50003S50H5)",
+   "cells": 3,
+   "mah": 5000,
+   "c": 50,
+   "hardcase": true,
+   "connector": "IC5",
+   "price": 82.99,
+   "mass_g": 425,
+   "mass_note": "425 g is the shipping weight of the 30C version of this pack (hobbyetc.com), used as an upper bound",
+   "price_source": "reach.dog/shop/adrenaline-rc-racing (Spektrum 3S 5000 50C Smart LiPo Hardcase IC5): $82.99, stock not shown (read 2026-11-28)",
+   "included": false
+  },
+  "charger": {
+   "id": "spektrum-s155-g2",
+   "name": "Spektrum S155 G2 55 W AC smart charger, 2-4S LiPo, IC3/IC5 (SPMXC2050)",
+   "connectors": [
+    "IC3",
+    "IC5"
+   ],
+   "cells": [
+    1,
+    4
+   ],
+   "watts": 55,
+   "price": 53.99,
+   "price_source": "gofasthobbies.com/products/spmxc2050: $53.99 on sale (regular $74.99), sold out (read 2026-11-28)"
+  }
+ },
+ "numbers": {
+  "priced": true,
+  "price_gaps": [],
+  "mass_known": true,
+  "mass_kg": 3.31,
+  "speed_basis": "the maker's 80 km/h claim on 3S times 0.908 (arrma-rc.com/4x4/blx/granite: '50+ MPH (80+ km/h) speed achievable in optimum driving conditions on 3S LiPo'; the 2018 version listed 45 mph on 3S, 29 mph on 2S (bigsquidrc.com review))",
+  "v_grass_half_drag_kmh": 64.2,
+  "v_pavement_kmh": 72.6,
+  "wheel_power_w": 323.3,
+  "v_grass_kmh": 68.4,
+  "grass_power_check_w": 323.3,
+  "drag_share": 0.97,
+  "limited": {
+   "50%": 34.2,
+   "75%": 51.3
+  },
+  "v_field_kmh": 68.4,
+  "field": {
+   "tyre_mm": 130,
+   "tyre_need_mm": 100,
+   "clearance_mm": 47,
+   "clearance_need_mm": 40.0
+  },
+  "launch_s": 2.51,
+  "launch_m": 18.5,
+  "launch_grip_frac": 1.0,
+  "tip_g": 2.07,
+  "impact": {
+   "speed_kmh": 68.4,
+   "energy_j": 597.5,
+   "force_n": 23901.0,
+   "limited": {
+    "limit": "50%",
+    "speed_kmh": 34.2,
+    "energy_j": 149.4
+   }
+  },
+  "battery": {
+   "amps_full": 41.6,
+   "wh_usable": 44.4,
+   "minutes_full": 5.8
+  },
+  "requirements": [
+   {
+    "id": "REQ-SPEED",
+    "label": "Top speed on grass",
+    "want": 53.1,
+    "measured": 68.4,
+    "unit": "km/h",
+    "ok": true,
+    "allowed": false,
+    "margin": 0.288,
+    "note": "68.4 km/h against 53.1 km/h; from the maker's 80 km/h claim on 3S times 0.908 (arrma-rc.com/4x4/blx/granite: '50+ MPH (80+ km/h) speed achievable in optimum driving conditions on 3S LiPo'; the 2018 version listed 45 mph on 3S, 29 mph on 2S (bigsquidrc.com review))"
+   },
+   {
+    "id": "REQ-FIELD",
+    "label": "Rides over field grass",
+    "want": 40.0,
+    "measured": 47,
+    "unit": "mm",
+    "ok": true,
+    "allowed": false,
+    "margin": 0.175,
+    "note": "tyres 130 mm (need 100 mm), clearance 47 mm (need 40 mm) for 50 mm grass"
+   },
+   {
+    "id": "REQ-CONTROL",
+    "label": "Remote controlled",
+    "want": "radio",
+    "measured": "Spektrum SLT3 3-channel 2.4 GHz with SLR300 receiver",
+    "unit": "",
+    "ok": true,
+    "allowed": false,
+    "margin": null,
+    "note": "Spektrum SLT3 3-channel 2.4 GHz with SLR300 receiver"
+   }
+  ],
+  "concept": {
+   "vehicle": "a ready-to-run RC car bought whole, with printed dog-safety parts",
+   "why_bought": "the request asks for commercially available parts, and a ready-to-run car is the cheapest way to buy a matched motor, ESC, servo, radio and chassis",
+   "why": "A field-capable RC car on remote control; the top speed target is 53.1 km/h on the terrain asked for (faster than the fastest common breeds (border collie, German shepherd, boxer): 48.3 km/h, plus 10 %, on the terrain asked for; greyhounds (72 km/h), vizslas (64 km/h) and other sighthound-fast breeds are not covered unless the request names them)."
+  },
+  "candidates": [
+   {
+    "id": "mjx-14209",
+    "name": "MJX Hyper Go 14209 1/14 4WD brushless truck, RTR",
+    "cost_usd": 1.28,
+    "priced": false,
+    "price_gaps": [
+     "vehicle price in USD",
+     "the battery's mass",
+     "whether a charger is in the box (assumed yes)"
+    ],
+    "currency": "AUD",
+    "list_price": 239.99,
+    "v_field_kmh": null,
+    "v_pavement_kmh": 39.0,
+    "failed": [
+     {
+      "id": "REQ-SPEED",
+      "message": "Top speed on grass: 39 km/h even on pavement, against 53.1 km/h; from the maker's 43 km/h claim on 2S times 0.908 (hobbyco.com.au: 'speeds up to 43km/h on the included 2S 3000mah Lipo Battery'). Grass is slower still"
+     },
+     {
+      "id": "REQ-FIELD",
+      "message": "Rides over field grass: tyres 75 mm (need 100 mm), clearance not published (need 40 mm) for 50 mm grass"
+     },
+     {
+      "id": "PRICED",
+      "message": "not fully priced, missing vehicle price in USD, the battery's mass, whether a charger is in the box (assumed yes)"
+     }
+    ],
+    "chosen": false
+   },
+   {
+    "id": "wltoys-144010",
+    "name": "WLtoys 144010 1/14 4WD brushless buggy, RTR",
+    "cost_usd": 170.3,
+    "priced": true,
+    "price_gaps": [
+     "whether a charger is in the box (assumed yes)"
+    ],
+    "currency": "USD",
+    "list_price": 168.99,
+    "v_field_kmh": 63.4,
+    "v_pavement_kmh": 68.1,
+    "failed": [
+     {
+      "id": "REQ-FIELD",
+      "message": "Rides over field grass: tyres 72 mm (need 100 mm), clearance not published (need 40 mm) for 50 mm grass"
+     },
+     {
+      "id": "DOG-BATTERY",
+      "message": "hard-case LiPo under the body: not shown (the pack's case is not stated); a chewed lithium cell can burn (a dog chewing a lithium-ion battery started a house fire in Chapel Hill, NC, on 14 Oct 2025, ctif.org)"
+     }
+    ],
+    "chosen": false
+   },
+   {
+    "id": "traxxas-stampede-2wd-bl",
+    "name": "Traxxas Stampede 2WD Brushless 1/10 monster truck, RTR (136454-4)",
+    "cost_usd": 331.72,
+    "priced": false,
+    "price_gaps": [
+     "a battery that fits",
+     "a charger"
+    ],
+    "currency": "USD",
+    "list_price": 329.95,
+    "v_field_kmh": null,
+    "v_pavement_kmh": null,
+    "failed": [
+     {
+      "id": "REQ-SPEED",
+      "message": "Top speed on grass: not shown: no page read gave the running weight (no battery that fits is in the catalog)"
+     },
+     {
+      "id": "REQ-FIELD",
+      "message": "Rides over field grass: tyres not published (need 100 mm), clearance 90 mm (need 40 mm) for 50 mm grass"
+     },
+     {
+      "id": "PRICED",
+      "message": "not fully priced, missing a battery that fits, a charger"
+     }
+    ],
+    "chosen": false
+   },
+   {
+    "id": "arrma-granite-v3-3s",
+    "name": "ARRMA Granite 4X4 V3 3S BLX 1/10 brushless monster truck, RTR (ARA4302V3T2)",
+    "cost_usd": 468.71,
+    "priced": true,
+    "price_gaps": [],
+    "currency": "USD",
+    "list_price": 329.99,
+    "v_field_kmh": 68.4,
+    "v_pavement_kmh": 72.6,
+    "failed": [],
+    "chosen": true
+   }
+  ],
+  "selection_rule": "no budget in the request: the cheapest design that meets every requirement"
+ },
+ "chassis": {
+  "bumper_cover": {
+   "title": "TPU bumper cover, zip-tied over the front bumper",
+   "qty": 1,
+   "step": "runs/rc-car/cad/track_342/bumper_cover.step",
+   "stl": "runs/rc-car/cad/track_342/bumper_cover.stl",
+   "volume_cm3": 39.52,
+   "mass_g": 47.4,
+   "price_each": 1.42,
+   "material": "tpu",
+   "width_mm": 154,
+   "depth_mm": 30.4,
+   "height_mm": 40.0,
+   "crush_mm": 25.0,
+   "edge_r_mm": 8.0,
+   "wall_mm": 2.4
+  },
+  "pin_tether": {
+   "title": "TPU body-pin tether",
+   "qty": 4,
+   "step": "runs/rc-car/cad/track_342/pin_tether.step",
+   "stl": "runs/rc-car/cad/track_342/pin_tether.stl",
+   "volume_cm3": 0.82,
+   "mass_g": 1.0,
+   "price_each": 0.03,
+   "material": "tpu",
+   "length_mm": 70.0,
+   "thick_mm": 1.6,
+   "post_hole_mm": 7.0,
+   "pin_hole_mm": 3.2
+  }
+ },
+ "bom": [
+  {
+   "ref": "vehicle",
+   "name": "ARRMA Granite 4X4 V3 3S BLX 1/10 brushless monster truck, RTR (ARA4302V3T2)",
+   "qty": 1,
+   "unit_price": 329.99,
+   "mass_g": 2830,
+   "source": "islandhobbynut.com/products/arrma-ara4302v3t2-1-10-granite-4x4-v3-3s-blx-brushless-monster-truck-rtr-red: $329.99, stock not shown; adventurehobbiesandtoys.com lists $329.99, sold out (read 2026-11-28)",
+   "kind": "buy",
+   "note": "",
+   "total": 329.99
+  },
+  {
+   "ref": "battery",
+   "name": "Spektrum 11.1 V 5000 mAh 3S 50C Smart LiPo, hard case, IC5 (SPMX50003S50H5)",
+   "qty": 1,
+   "unit_price": 82.99,
+   "mass_g": 425,
+   "source": "reach.dog/shop/adrenaline-rc-racing (Spektrum 3S 5000 50C Smart LiPo Hardcase IC5): $82.99, stock not shown (read 2026-11-28)",
+   "kind": "buy",
+   "note": "",
+   "total": 82.99
+  },
+  {
+   "ref": "charger",
+   "name": "Spektrum S155 G2 55 W AC smart charger, 2-4S LiPo, IC3/IC5 (SPMXC2050)",
+   "qty": 1,
+   "unit_price": 53.99,
+   "mass_g": 0,
+   "source": "gofasthobbies.com/products/spmxc2050: $53.99 on sale (regular $74.99), sold out (read 2026-11-28)",
+   "kind": "buy",
+   "note": "not carried on the car",
+   "total": 53.99
+  },
+  {
+   "ref": "bumper_cover",
+   "name": "TPU bumper cover, zip-tied over the front bumper",
+   "qty": 1,
+   "unit_price": 1.42,
+   "mass_g": 47.4,
+   "source": "printed",
+   "kind": "print",
+   "note": "",
+   "total": 1.42
+  },
+  {
+   "ref": "pin_tether",
+   "name": "TPU body-pin tether",
+   "qty": 4,
+   "unit_price": 0.03,
+   "mass_g": 1.0,
+   "source": "printed",
+   "kind": "print",
+   "note": "",
+   "total": 0.12
+  },
+  {
+   "ref": "hw-zip-tie-200",
+   "name": "zip tie, 4.8 x 200 mm, nylon",
+   "qty": 4,
+   "unit_price": 0.05,
+   "mass_g": 1.0,
+   "source": "catalog (typical)",
+   "kind": "hardware",
+   "note": "holds the bumper cover on",
+   "total": 0.2
+  }
+ ],
+ "cost_usd": 468.71,
+ "mass_g": 3310.4,
+ "checks": [
+  {
+   "id": "REQ-SPEED",
+   "ok": true,
+   "message": "Top speed on grass: 68.4 km/h against 53.1 km/h; from the maker's 80 km/h claim on 3S times 0.908 (arrma-rc.com/4x4/blx/granite: '50+ MPH (80+ km/h) speed achievable in optimum driving conditions on 3S LiPo'; the 2018 version listed 45 mph on 3S, 29 mph on 2S (bigsquidrc.com review))",
+   "stage": "requirements",
+   "severity": "info",
+   "value": 68.4,
+   "limit": 53.1
+  },
+  {
+   "id": "REQ-FIELD",
+   "ok": true,
+   "message": "Rides over field grass: tyres 130 mm (need 100 mm), clearance 47 mm (need 40 mm) for 50 mm grass",
+   "stage": "requirements",
+   "severity": "info",
+   "value": 47,
+   "limit": 40.0
+  },
+  {
+   "id": "REQ-CONTROL",
+   "ok": true,
+   "message": "Remote controlled: Spektrum SLT3 3-channel 2.4 GHz with SLR300 receiver",
+   "stage": "requirements",
+   "severity": "info",
+   "value": "Spektrum SLT3 3-channel 2.4 GHz with SLR300 receiver",
+   "limit": "radio"
+  },
+  {
+   "id": "FAILSAFE",
+   "ok": false,
+   "message": "failsafe not stated by the pages read: the build book has you test it (transmitter off, wheels must stop) before any run near a dog",
+   "stage": "safety",
+   "severity": "warn",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "DURABLE",
+   "ok": true,
+   "message": "4WD, gears: metal-geared differentials, 37T 1.35 mod (adventurehobbiesandtoys.com), waterproofing: ESC, servo and receiver box marked waterproof* (standards in the manual)",
+   "stage": "durability",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "LAUNCH",
+   "ok": true,
+   "message": "0 to 53.1 km/h in 2.5 s over 18 m at grass grip (all four wheels)",
+   "stage": "dynamics",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "TURN-SLIDES-FIRST",
+   "ok": true,
+   "message": "tips at 2.07 g, grass grip 0.6 g: slides before it rolls",
+   "stage": "dynamics",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "DOG-IMPACT",
+   "ok": false,
+   "message": "598 J at 68.4 km/h, about 23.9 kN through the 25 mm bumper: enough to hurt a dog, so it is driven away from dogs, never at them; 34.2 km/h at the 50% throttle limit for close play",
+   "stage": "dog",
+   "severity": "warn",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "DOG-BATTERY",
+   "ok": true,
+   "message": "hard-case LiPo under the body: yes; a chewed lithium cell can burn (a dog chewing a lithium-ion battery started a house fire in Chapel Hill, NC, on 14 Oct 2025, ctif.org)",
+   "stage": "dog",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "DOG-PINS",
+   "ok": true,
+   "message": "body pins tethered to the body posts with printed TPU straps, so none falls in the grass to be swallowed",
+   "stage": "dog",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "DOG-BUMPER",
+   "ok": true,
+   "message": "TPU bumper cover over the front bumper, edges rounded to 8 mm",
+   "stage": "dog",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "DOG-SLOW-MODE",
+   "ok": true,
+   "message": "transmitter throttle limits 50%, 75%",
+   "stage": "dog",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "BAT-CRATE",
+   "ok": true,
+   "message": "42 A at full speed on grass, pack limit 200 A (80 % of 50C)",
+   "stage": "battery",
+   "severity": "info",
+   "value": 41.6,
+   "limit": 200.0
+  },
+  {
+   "id": "PRICED",
+   "ok": true,
+   "message": "whole bill priced in USD",
+   "stage": "cost",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  }
+ ],
+ "scores": {
+  "cost_usd": 468.71,
+  "errors": 0,
+  "unmet": []
+ },
+ "files": {
+  "render_iso": "runs/rc-car/renders/assembly_iso.png",
+  "render_front": "runs/rc-car/renders/assembly_front.png",
+  "render_bumper_cover": "runs/rc-car/renders/bumper_cover.png",
+  "render_pin_tether": "runs/rc-car/renders/pin_tether.png",
+  "build_book": "runs/rc-car/manual/build_book.pdf",
+  "wiring_md": "runs/rc-car/wiring.md",
+  "radio_setup_md": "runs/rc-car/radio_setup.md",
+  "project_report": "runs/rc-car/project_report.pdf",
+  "report_md": "runs/rc-car/report.md"
+ }
+}

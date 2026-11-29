@@ -1,0 +1,9 @@
+# engcalc needs NOTHING beyond the Python standard library. Installing is optional: run it from the
+# repository root (python -m engcalc ...) or put the repository root on PYTHONPATH.
+[project]
+name = "engcalc"
+version = "0.1.0"
+description = "Cited engineering calculators, units engine and lookup tables for a local-AI harness (stdlib only)"
+requires-python = ">=3.10"
+dependencies = []
+readme = "README.md"

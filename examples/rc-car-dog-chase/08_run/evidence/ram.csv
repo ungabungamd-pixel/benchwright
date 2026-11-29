@@ -1,0 +1,5 @@
+t_s,system_used_mb,pipeline_mb,model_server_mb,model_procs
+0.3,1021,484,0,
+2.0,1044,514,0,
+3.0,1139,637,0,
+4.0,1210,699,0,

@@ -1,0 +1,93 @@
+{
+ "checked": "2026-11-29",
+ "hits": {
+  "bracket": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bracket",
+     "frame",
+     "mount",
+     "stand"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "bracket",
+     "arm",
+     "mount"
+    ]
+   },
+   "terms": [
+    "bracket",
+    "hook",
+    "arm",
+    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
+  "hook_arm": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bracket",
+     "frame",
+     "mount",
+     "stand"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "bracket",
+     "arm",
+     "mount"
+    ]
+   },
+   "terms": [
+    "bracket",
+    "hook",
+    "arm",
+    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
+  "wall fixings": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bolt",
+     "anchor",
+     "wall"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "wall"
+    ]
+   },
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "fasten",
+    "wall",
+    "fixings"
+   ]
+  },
+  "wall_mount": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bolt",
+     "anchor"
+    ]
+   },
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "fasten"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bracket_(architecture)",
+  "https://en.wikipedia.org/wiki/Bicycle_parking_rack"
+ ]
+}

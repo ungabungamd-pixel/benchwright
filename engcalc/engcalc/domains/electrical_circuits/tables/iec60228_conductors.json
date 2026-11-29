@@ -1,0 +1,65 @@
+{
+  "id": "electrical_circuits.iec60228_conductors",
+  "title": "IEC 60228 metric cable conductors: maximum DC resistance at 20 degC (plain copper)",
+  "description": "Nominal cross-sections of metric cable conductors and the maximum DC resistance per km at 20 degC for plain (un-tinned) annealed copper: class 2 = stranded (fixed installation), class 5 = flexible (cords, flexible cables).",
+  "confidence": "medium",
+  "key": ["conductor_class"],
+  "axis": "area",
+  "interpolation": "none",
+  "columns": {
+    "conductor_class": {"type": "text", "description": "class_2 (stranded) or class_5 (flexible)"},
+    "area": {"unit": "mm^2", "description": "nominal cross-sectional area"},
+    "r_max_20": {"unit": "ohm/km", "description": "maximum DC resistance of the conductor at 20 degC"}
+  },
+  "sources": {
+    "iec60228": {"citation": "IEC 60228:2004, Conductors of insulated cables", "url": ""}
+  },
+  "notes": [
+    "Transcribed from memory of IEC 60228 Table 2 (class 2) and Table 3 (class 5) and NOT yet checked digit-by-digit against the printed standard: confidence medium.",
+    "These are MAXIMUM values (the standard specifies conductors by resistance, not by exact area); real conductors are slightly better.",
+    "Tinned-copper and aluminium columns of the standard are not included."
+  ],
+  "rows": [
+    {"conductor_class": "class_2", "area": 0.5, "r_max_20": 36.0, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 0.75, "r_max_20": 24.5, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 1.0, "r_max_20": 18.1, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 1.5, "r_max_20": 12.1, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 2.5, "r_max_20": 7.41, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 4.0, "r_max_20": 4.61, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 6.0, "r_max_20": 3.08, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 10.0, "r_max_20": 1.83, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 16.0, "r_max_20": 1.15, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 25.0, "r_max_20": 0.727, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 35.0, "r_max_20": 0.524, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 50.0, "r_max_20": 0.387, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 70.0, "r_max_20": 0.268, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 95.0, "r_max_20": 0.193, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 120.0, "r_max_20": 0.153, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 150.0, "r_max_20": 0.124, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 185.0, "r_max_20": 0.0991, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 240.0, "r_max_20": 0.0754, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_2", "area": 300.0, "r_max_20": 0.0601, "source": "iec60228", "locator": "Table 2 (class 2, plain copper)"},
+    {"conductor_class": "class_5", "area": 0.5, "r_max_20": 39.0, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 0.75, "r_max_20": 26.0, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 1.0, "r_max_20": 19.5, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 1.5, "r_max_20": 13.3, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 2.5, "r_max_20": 7.98, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 4.0, "r_max_20": 4.95, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 6.0, "r_max_20": 3.30, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 10.0, "r_max_20": 1.91, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 16.0, "r_max_20": 1.21, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 25.0, "r_max_20": 0.780, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 35.0, "r_max_20": 0.554, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 50.0, "r_max_20": 0.386, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 70.0, "r_max_20": 0.272, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 95.0, "r_max_20": 0.206, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 120.0, "r_max_20": 0.161, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 150.0, "r_max_20": 0.129, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 185.0, "r_max_20": 0.106, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 240.0, "r_max_20": 0.0801, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"},
+    {"conductor_class": "class_5", "area": 300.0, "r_max_20": 0.0641, "source": "iec60228", "locator": "Table 3 (class 5, plain copper)"}
+  ],
+  "checks": [
+    {"where": {"conductor_class": "class_2"}, "at": "2.5 mm^2", "column": "r_max_20", "expected": 7.41, "rel_tol": 1e-12, "source": "IEC 60228 Table 2: 2.5 mm^2 class 2 plain copper, 7.41 ohm/km max at 20 degC"}
+  ]
+}

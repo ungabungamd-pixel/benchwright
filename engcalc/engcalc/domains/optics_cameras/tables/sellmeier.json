@@ -1,0 +1,43 @@
+{
+  "id": "optics_cameras.sellmeier",
+  "title": "Sellmeier dispersion coefficients of optical materials (n vs wavelength)",
+  "description": "Three-term Sellmeier coefficients n^2 - 1 = sum B_i lambda^2 / (lambda^2 - C_i), lambda in um, C_i in um^2, for common lens, window and fibre materials, with the wavelength range over which each fit is valid.",
+  "confidence": "high",
+  "key": ["material"],
+  "columns": {
+    "material": {"type": "text", "description": "material identifier"},
+    "b1": {"unit": "1", "description": "Sellmeier coefficient B1"},
+    "b2": {"unit": "1", "description": "Sellmeier coefficient B2"},
+    "b3": {"unit": "1", "description": "Sellmeier coefficient B3"},
+    "c1": {"unit": "um^2", "description": "Sellmeier coefficient C1 (square of a resonance wavelength)"},
+    "c2": {"unit": "um^2", "description": "Sellmeier coefficient C2"},
+    "c3": {"unit": "um^2", "description": "Sellmeier coefficient C3"},
+    "lambda_min": {"unit": "um", "description": "shortest wavelength of the fit's validity range"},
+    "lambda_max": {"unit": "um", "description": "longest wavelength of the fit's validity range"},
+    "description": {"type": "text", "description": "what the material is"}
+  },
+  "sources": {
+    "schott": {"citation": "SCHOTT AG, optical glass data sheet N-BK7 / SCHOTT Zemax catalog 2017-01-20b (coefficients cross-checked on refractiveindex.info)", "url": "https://refractiveindex.info/?shelf=specs&book=SCHOTT-optical&page=N-BK7"},
+    "malitson1965": {"citation": "I. H. Malitson, Interspecimen comparison of the refractive index of fused silica, J. Opt. Soc. Am. 55, 1205-1208 (1965)", "url": "https://doi.org/10.1364/JOSA.55.001205"},
+    "malitson1963": {"citation": "I. H. Malitson, A redetermination of some optical properties of calcium fluoride, Appl. Opt. 2, 1103-1107 (1963)", "url": "https://doi.org/10.1364/AO.2.001103"},
+    "malitson1972": {"citation": "I. H. Malitson, M. J. Dodge, Refractive index and birefringence of synthetic sapphire, J. Opt. Soc. Am. 62 (1972); formula as given in M. J. Dodge, Handbook of Laser Science and Technology Vol. IV, CRC Press (1986), p. 30", "url": ""},
+    "sultanova2009": {"citation": "N. Sultanova, S. Kasarova, I. Nikolov, Dispersion properties of optical polymers, Acta Physica Polonica A 116, 585-587 (2009); one-term Sellmeier fit by M. Polyanskiy (refractiveindex.info)", "url": "https://refractiveindex.info/?shelf=3d&book=plastics&page=pmma"}
+  },
+  "notes": [
+    "Malitson-style formulas give resonance wavelengths lambda_i (um); the table stores C_i = lambda_i^2 (exact squares of the published values).",
+    "Never use a fit outside lambda_min..lambda_max: the calculator refuses it.",
+    "Polymer rows (PMMA, polycarbonate) are MEDIUM confidence: one-term fits to measured data at room temperature; moulded / printed parts vary with grade and processing."
+  ],
+  "rows": [
+    {"material": "n_bk7", "b1": 1.03961212, "b2": 0.231792344, "b3": 1.01046945, "c1": 0.00600069867, "c2": 0.0200179144, "c3": 103.560653, "lambda_min": 0.3, "lambda_max": 2.5, "description": "SCHOTT N-BK7 borosilicate crown glass (n_d = 1.5168, V_d = 64.17)", "source": "schott", "locator": "N-BK7 Sellmeier coefficients B1-B3, C1-C3 (um^2), range 0.3-2.5 um"},
+    {"material": "fused_silica", "b1": 0.6961663, "b2": 0.4079426, "b3": 0.8974794, "c1": 0.00467914825849, "c2": 0.01351206307396, "c3": 97.934002537921, "lambda_min": 0.21, "lambda_max": 3.71, "description": "fused silica (amorphous SiO2)", "source": "malitson1965", "locator": "dispersion formula (resonances 0.0684043, 0.1162414, 9.896161 um), range 0.21-3.71 um"},
+    {"material": "calcium_fluoride", "b1": 0.5675888, "b2": 0.4710914, "b3": 3.8484723, "c1": 0.002526429987596025, "c2": 0.01007833280281, "c3": 1200.5559729216, "lambda_min": 0.23, "lambda_max": 9.7, "description": "calcium fluoride (CaF2) crystal", "source": "malitson1963", "locator": "dispersion formula (resonances 0.050263605, 0.1003909, 34.649040 um), range 0.23-9.7 um"},
+    {"material": "sapphire_ordinary", "b1": 1.4313493, "b2": 0.65054713, "b3": 5.3414021, "c1": 0.00527992610161, "c2": 0.01423826470564, "c3": 325.017834119001, "lambda_min": 0.2, "lambda_max": 5.0, "description": "synthetic sapphire (alpha-Al2O3), ordinary ray, 20 degC", "source": "malitson1972", "locator": "ordinary-ray dispersion formula (resonances 0.0726631, 0.1193242, 18.028251 um), range 0.20-5.0 um", "confidence": "medium", "note": "coefficients cross-checked; the journal page number of the 1972 abstract was not confirmed"},
+    {"material": "pmma_acrylic", "b1": 1.1819, "b2": 0.0, "b3": 0.0, "c1": 0.011313, "c2": 0.0, "c3": 0.0, "lambda_min": 0.4368, "lambda_max": 1.052, "description": "PMMA (acrylic, Plexiglas / Perspex), room temperature", "source": "sultanova2009", "locator": "PMMA one-term fit n^2 - 1 = 1.1819 lambda^2/(lambda^2 - 0.011313), range 0.4368-1.052 um", "confidence": "medium"},
+    {"material": "polycarbonate", "b1": 1.4182, "b2": 0.0, "b3": 0.0, "c1": 0.021304, "c2": 0.0, "c3": 0.0, "lambda_min": 0.4368, "lambda_max": 1.052, "description": "polycarbonate (PC), room temperature", "source": "sultanova2009", "locator": "PC one-term fit n^2 - 1 = 1.4182 lambda^2/(lambda^2 - 0.021304), range 0.4368-1.052 um", "confidence": "medium", "cell_sources": {"b1": {"source": "sultanova2009", "locator": "PC page of the same dataset (refractiveindex.info shelf 3d, book plastics, page pc)"}}}
+  ],
+  "checks": [
+    {"where": {"material": "n_bk7"}, "column": "b1", "expected": 1.03961212, "source": "SCHOTT N-BK7 data sheet B1 = 1.03961212"},
+    {"where": {"material": "fused_silica"}, "column": "c3", "expected": 97.934002537921, "rel_tol": 1e-12, "source": "hand: 9.896161^2 = 97.934002537921 (Malitson 1965 third resonance)"}
+  ]
+}

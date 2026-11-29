@@ -1,0 +1,38 @@
+{
+ "id": "eng_economics.macrs_nonresidential_39yr",
+ "title": "MACRS nonresidential real property, 39-year straight line, mid-month (IRS Table A-7a)",
+ "description": "Depreciation rate (% of unadjusted basis) for nonresidential real property (commercial buildings, not land) under GDS: 39-year straight line with the mid-month convention, by month placed in service. Year 1 depends on the month; years 2-39 are 2.564 %; year 40 is the remainder.",
+ "confidence": "high",
+ "key": ["month"],
+ "interpolation": "none",
+ "valid_range": "nonresidential real property with the 39-year GDS recovery period (Table A-7a; Table A-7 covers the older 31.5-year period); months 1-12",
+ "columns": {
+  "month": {"type": "int", "description": "month of the tax year the property was placed in service (1 = first)"},
+  "year_1": {"unit": "%", "description": "rate for recovery year 1"},
+  "years_2_to_39": {"unit": "%", "description": "rate for each recovery year 2 through 39"},
+  "year_40": {"unit": "%", "description": "rate for recovery year 40"}
+ },
+ "sources": {"irs946": {"citation": "Internal Revenue Service, Publication 946 (2025), How To Depreciate Property, Appendix A, Table A-7a", "url": "https://www.irs.gov/pub/irs-pdf/p946.pdf"}},
+ "notes": ["Digits extracted from the IRS PDF; for every month year_1 + 38 x 2.564 + year_40 = 100.000 %.",
+           "Land is not depreciable: use the building's basis only (Pub 946 ch. 4, Example 1)."],
+ "rows": [
+  {"month": 1, "year_1": 2.461, "years_2_to_39": 2.564, "year_40": 0.107, "source": "irs946", "locator": "Table A-7a, month 1"},
+  {"month": 2, "year_1": 2.247, "years_2_to_39": 2.564, "year_40": 0.321, "source": "irs946", "locator": "Table A-7a, month 2"},
+  {"month": 3, "year_1": 2.033, "years_2_to_39": 2.564, "year_40": 0.535, "source": "irs946", "locator": "Table A-7a, month 3"},
+  {"month": 4, "year_1": 1.819, "years_2_to_39": 2.564, "year_40": 0.749, "source": "irs946", "locator": "Table A-7a, month 4"},
+  {"month": 5, "year_1": 1.605, "years_2_to_39": 2.564, "year_40": 0.963, "source": "irs946", "locator": "Table A-7a, month 5"},
+  {"month": 6, "year_1": 1.391, "years_2_to_39": 2.564, "year_40": 1.177, "source": "irs946", "locator": "Table A-7a, month 6"},
+  {"month": 7, "year_1": 1.177, "years_2_to_39": 2.564, "year_40": 1.391, "source": "irs946", "locator": "Table A-7a, month 7"},
+  {"month": 8, "year_1": 0.963, "years_2_to_39": 2.564, "year_40": 1.605, "source": "irs946", "locator": "Table A-7a, month 8"},
+  {"month": 9, "year_1": 0.749, "years_2_to_39": 2.564, "year_40": 1.819, "source": "irs946", "locator": "Table A-7a, month 9"},
+  {"month": 10, "year_1": 0.535, "years_2_to_39": 2.564, "year_40": 2.033, "source": "irs946", "locator": "Table A-7a, month 10"},
+  {"month": 11, "year_1": 0.321, "years_2_to_39": 2.564, "year_40": 2.247, "source": "irs946", "locator": "Table A-7a, month 11"},
+  {"month": 12, "year_1": 0.107, "years_2_to_39": 2.564, "year_40": 2.461, "source": "irs946", "locator": "Table A-7a, month 12"}
+ ],
+ "checks": [
+  {"where": {"month": 3}, "column": "year_1", "expected": 2.033, "rel_tol": 1e-12,
+   "source": "IRS Pub 946 (2025) ch. 4 Example 1 (nonresidential building placed in service March 8): 1st year 2.033 %"},
+  {"where": {"month": 3}, "column": "years_2_to_39", "expected": 2.564, "rel_tol": 1e-12,
+   "source": "IRS Pub 946 (2025) ch. 4 Example 1: 2nd and 3rd year 2.564 %"}
+ ]
+}

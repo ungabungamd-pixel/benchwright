@@ -1,0 +1,256 @@
+{
+ "checked": "2026-11-28",
+ "hits": {
+  "Battery Pack": {
+   "found": {},
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "Bike Hook": {
+   "found": {},
+   "terms": [
+    "button",
+    "control"
+   ]
+  },
+  "Buzzer": {
+   "found": {},
+   "terms": [
+    "alarm",
+    "alert",
+    "buzzer"
+   ]
+  },
+  "Hook Handle": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "handle"
+    ]
+   },
+   "terms": [
+    "button",
+    "control",
+    "hook",
+    "handle"
+   ]
+  },
+  "LCD Screen": {
+   "found": {},
+   "terms": [
+    "display",
+    "screen"
+   ]
+  },
+  "LED Indicator": {
+   "found": {},
+   "terms": [
+    "display",
+    "screen",
+    "indicator"
+   ]
+  },
+  "LED Strip": {
+   "found": {},
+   "terms": [
+    "light",
+    "led"
+   ]
+  },
+  "Lifting Arm": {
+   "found": {},
+   "terms": [
+    "motor",
+    "rotat",
+    "turntable"
+   ]
+  },
+  "Load Cell": {
+   "found": {},
+   "terms": [
+    "sensor"
+   ]
+  },
+  "Memory Card": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "storage"
+    ]
+   },
+   "terms": [
+    "memory",
+    "storage",
+    "log",
+    "card"
+   ]
+  },
+  "Motor Controller": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "Motor Mount": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "wheel",
+     "mount"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "mount"
+    ]
+   },
+   "terms": [
+    "wheel",
+    "motor",
+    "mount"
+   ]
+  },
+  "Spring": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "rubber",
+     "spring"
+    ]
+   },
+   "terms": [
+    "elastic",
+    "rubber",
+    "band",
+    "spring"
+   ]
+  },
+  "Wall Anchors": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bolt",
+     "anchor"
+    ]
+   },
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "fasten"
+   ]
+  },
+  "Wall Mount Bracket": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bracket",
+     "frame",
+     "mount",
+     "stand"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "bracket",
+     "arm",
+     "mount"
+    ]
+   },
+   "terms": [
+    "bracket",
+    "hook",
+    "arm",
+    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
+  "Watch": {
+   "found": {},
+   "terms": [
+    "clock",
+    "timer"
+   ]
+  },
+  "bracket": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bracket",
+     "frame",
+     "mount",
+     "stand"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "bracket",
+     "arm",
+     "mount"
+    ]
+   },
+   "terms": [
+    "bracket",
+    "hook",
+    "arm",
+    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
+  "controller": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "electronics enclosure": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "box"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box"
+   ]
+  },
+  "power": {
+   "found": {},
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "wall fixings": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bolt",
+     "anchor",
+     "wall"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "wall"
+    ]
+   },
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "fasten",
+    "wall",
+    "fixings"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bracket_(architecture)",
+  "https://en.wikipedia.org/wiki/Bicycle_parking_rack"
+ ]
+}

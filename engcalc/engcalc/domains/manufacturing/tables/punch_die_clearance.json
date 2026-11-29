@@ -1,0 +1,27 @@
+{
+  "id": "manufacturing.punch_die_clearance",
+  "title": "Punch-die clearance allowance Ac for blanking and punching (c = Ac * t per side)",
+  "description": "Clearance allowance Ac for three sheet-metal groups (Groover 4e Table 20.1). The clearance per side between punch and die is c = Ac * t. Blanking: die = blank size, punch = blank size - 2c. Punching (piercing): punch = hole size, die = hole size + 2c.",
+  "confidence": "medium",
+  "key": ["group"],
+  "columns": {
+    "group": {"type": "text", "description": "row key"},
+    "materials": {"type": "text", "description": "sheet metals in the group"},
+    "ac": {"unit": "1", "description": "clearance allowance Ac (clearance per side / thickness)"}
+  },
+  "sources": {
+    "groover": {"citation": "M. P. Groover, Fundamentals of Modern Manufacturing: Materials, Processes, and Systems, 4th ed., John Wiley & Sons (2010)", "url": ""}
+  },
+  "notes": [
+    "Transcribed from memory of Groover 4e Table 20.1 and not re-checked against the printed table (medium). The group-3 value reproduces the textbook's blanking example (c = 0.075 x 3.2 mm = 0.24 mm).",
+    "Clearance is a compromise: too small raises the force and tool wear, too large gives rough edges and large burrs."
+  ],
+  "rows": [
+    {"group": "group_1_soft_aluminum", "materials": "1100S and 5052S aluminum alloys, all tempers", "ac": 0.045, "source": "groover", "locator": "Sec. 20.1, Table 20.1"},
+    {"group": "group_2_medium", "materials": "2024ST and 6061ST aluminum alloys; brass, all tempers; soft cold-rolled steel; soft stainless steel", "ac": 0.060, "source": "groover", "locator": "Sec. 20.1, Table 20.1"},
+    {"group": "group_3_hard_steel", "materials": "cold-rolled steel, half hard; stainless steel, half hard and full hard", "ac": 0.075, "source": "groover", "locator": "Sec. 20.1, Table 20.1"}
+  ],
+  "checks": [
+    {"where": {"group": "group_3_hard_steel"}, "column": "ac", "expected": 0.075, "source": "Groover 4e Table 20.1: group 3 Ac = 0.075"}
+  ]
+}

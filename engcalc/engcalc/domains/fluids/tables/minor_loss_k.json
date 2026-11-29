@@ -1,0 +1,251 @@
+{
+ "id": "fluids.minor_loss_k",
+ "title": "Minor (local) loss coefficients K_L of pipe fittings, valves, inlets and exits",
+ "description": "Typical loss coefficients for h_L = K_L V^2/(2 g). V is the mean velocity in the pipe (for expansions/contractions the velocity in the SMALLER pipe). Values are representative averages for turbulent flow; manufacturer data vary.",
+ "confidence": "high",
+ "key": [
+  "fitting"
+ ],
+ "columns": {
+  "fitting": {
+   "type": "text",
+   "description": "fitting / component"
+  },
+  "k": {
+   "unit": "1",
+   "description": "loss coefficient K_L"
+  }
+ },
+ "sources": {
+  "cengel4": {
+   "citation": "Y. A. Cengel, J. M. Cimbala, Fluid Mechanics: Fundamentals and Applications, 4th ed., McGraw-Hill Education (2018); table reproduced in J. M. Cimbala, ME 320 Lesson 08F notes, Penn State (accessed 2026-11-27)",
+   "url": "https://www.me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_08F.pdf"
+  }
+ },
+ "notes": [
+  "Loss coefficients are representative (scatter of tens of percent); they depend on manufacturer, size and Reynolds number. Use manufacturer K or Cv data when available.",
+  "Sudden expansion / contraction: use fluids.sudden_area_change."
+ ],
+ "rows": [
+  {
+   "fitting": "inlet_reentrant",
+   "k": 0.8,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), pipe inlet, reentrant (t << D, l ~ 0.1D): K_L = 0.80"
+  },
+  {
+   "fitting": "inlet_sharp_edged",
+   "k": 0.5,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), pipe inlet, sharp-edged: K_L = 0.50"
+  },
+  {
+   "fitting": "inlet_slightly_rounded",
+   "k": 0.12,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), pipe inlet, slightly rounded (r/D = 0.1): K_L = 0.12"
+  },
+  {
+   "fitting": "inlet_well_rounded",
+   "k": 0.03,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), pipe inlet, well-rounded (r/D > 0.2): K_L = 0.03"
+  },
+  {
+   "fitting": "exit_laminar",
+   "k": 2.0,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), pipe exit (any shape): K_L = alpha; alpha = 2 for fully developed laminar flow"
+  },
+  {
+   "fitting": "exit_turbulent",
+   "k": 1.05,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), pipe exit (any shape): K_L = alpha; alpha ~ 1.05 for fully developed turbulent flow (value used in the Lesson 08F worked example)",
+   "confidence": "medium",
+   "note": "alpha ~ 1.05 is approximate; many texts use K_L = 1.0 for a turbulent exit"
+  },
+  {
+   "fitting": "elbow_90_smooth_flanged",
+   "k": 0.3,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), 90 deg smooth bend, flanged: K_L = 0.3"
+  },
+  {
+   "fitting": "elbow_90_smooth_threaded",
+   "k": 0.9,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), 90 deg smooth bend, threaded: K_L = 0.9"
+  },
+  {
+   "fitting": "miter_bend_90_no_vanes",
+   "k": 1.1,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), 90 deg miter bend without vanes: K_L = 1.1"
+  },
+  {
+   "fitting": "miter_bend_90_with_vanes",
+   "k": 0.2,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), 90 deg miter bend with vanes: K_L = 0.2"
+  },
+  {
+   "fitting": "elbow_45_threaded",
+   "k": 0.4,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), 45 deg threaded elbow: K_L = 0.4"
+  },
+  {
+   "fitting": "return_bend_180_flanged",
+   "k": 0.2,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), 180 deg return bend, flanged: K_L = 0.2"
+  },
+  {
+   "fitting": "return_bend_180_threaded",
+   "k": 1.5,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), 180 deg return bend, threaded: K_L = 1.5"
+  },
+  {
+   "fitting": "tee_branch_flow_flanged",
+   "k": 1.0,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), tee, branch flow, flanged: K_L = 1.0"
+  },
+  {
+   "fitting": "tee_branch_flow_threaded",
+   "k": 2.0,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), tee, branch flow, threaded: K_L = 2.0"
+  },
+  {
+   "fitting": "tee_line_flow_flanged",
+   "k": 0.2,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), tee, line flow, flanged: K_L = 0.2"
+  },
+  {
+   "fitting": "tee_line_flow_threaded",
+   "k": 0.9,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), tee, line flow, threaded: K_L = 0.9"
+  },
+  {
+   "fitting": "union_threaded",
+   "k": 0.08,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), threaded union: K_L = 0.08"
+  },
+  {
+   "fitting": "globe_valve_open",
+   "k": 10.0,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), globe valve, fully open: K_L = 10"
+  },
+  {
+   "fitting": "angle_valve_open",
+   "k": 5.0,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), angle valve, fully open: K_L = 5"
+  },
+  {
+   "fitting": "ball_valve_open",
+   "k": 0.05,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), ball valve, fully open: K_L = 0.05"
+  },
+  {
+   "fitting": "swing_check_valve",
+   "k": 2.0,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), swing check valve: K_L = 2"
+  },
+  {
+   "fitting": "gate_valve_open",
+   "k": 0.2,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gate valve, fully open: K_L = 0.2"
+  },
+  {
+   "fitting": "gate_valve_quarter_closed",
+   "k": 0.3,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gate valve, 1/4 closed: K_L = 0.3"
+  },
+  {
+   "fitting": "gate_valve_half_closed",
+   "k": 2.1,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gate valve, 1/2 closed: K_L = 2.1"
+  },
+  {
+   "fitting": "gate_valve_three_quarter_closed",
+   "k": 17.0,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gate valve, 3/4 closed: K_L = 17"
+  },
+  {
+   "fitting": "gradual_expansion_20deg_d_over_D_0_2",
+   "k": 0.3,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gradual expansion, theta = 20 deg, d/D = 0.2: K_L = 0.30 (small-pipe velocity)"
+  },
+  {
+   "fitting": "gradual_expansion_20deg_d_over_D_0_4",
+   "k": 0.25,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gradual expansion, theta = 20 deg, d/D = 0.4: K_L = 0.25 (small-pipe velocity)"
+  },
+  {
+   "fitting": "gradual_expansion_20deg_d_over_D_0_6",
+   "k": 0.15,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gradual expansion, theta = 20 deg, d/D = 0.6: K_L = 0.15 (small-pipe velocity)"
+  },
+  {
+   "fitting": "gradual_expansion_20deg_d_over_D_0_8",
+   "k": 0.1,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gradual expansion, theta = 20 deg, d/D = 0.8: K_L = 0.10 (small-pipe velocity)"
+  },
+  {
+   "fitting": "gradual_contraction_30deg",
+   "k": 0.02,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gradual contraction, theta = 30 deg: K_L = 0.02 (small-pipe velocity)"
+  },
+  {
+   "fitting": "gradual_contraction_45deg",
+   "k": 0.04,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gradual contraction, theta = 45 deg: K_L = 0.04 (small-pipe velocity)"
+  },
+  {
+   "fitting": "gradual_contraction_60deg",
+   "k": 0.07,
+   "source": "cengel4",
+   "locator": "Table 8-4 (loss coefficients K_L of pipe components), gradual contraction, theta = 60 deg: K_L = 0.07 (small-pipe velocity)"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "fitting": "globe_valve_open"
+   },
+   "column": "k",
+   "expected": 10,
+   "rel_tol": 1e-12,
+   "source": "Cengel & Cimbala 4e Table 8-4: globe valve fully open K_L = 10"
+  },
+  {
+   "where": {
+    "fitting": "Elbow 90 smooth threaded"
+   },
+   "column": "k",
+   "expected": 0.9,
+   "rel_tol": 1e-12,
+   "source": "Cengel & Cimbala 4e Table 8-4: 90 deg smooth bend threaded K_L = 0.9 (key matching is case/space-insensitive)"
+  }
+ ]
+}

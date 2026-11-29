@@ -1,0 +1,34 @@
+{
+  "id": "fatigue_fracture.fracture_toughness_kic",
+  "title": "Plane-strain fracture toughness KIc of some engineering alloys at room temperature (Shigley Table 5-1; UNVERIFIED)",
+  "description": "Representative room-temperature plane-strain fracture toughness KIc with the yield strength Sy of the tested condition, intended to follow Shigley's Table 5-1. UNVERIFIED: the values were transcribed from memory and could not be checked against the printed table, so every row is excluded from defaults (pass include_unverified=true knowingly). KIc depends strongly on heat treatment, product form, crack orientation, temperature and loading rate: use certified test data (ASTM E399) for design.",
+  "confidence": "unverified",
+  "key": ["material"],
+  "columns": {
+    "material": {"type": "text", "description": "alloy and condition (yield strength distinguishes heat treatments)"},
+    "kic_si": {"unit": "MPa*m^0.5", "description": "plane-strain fracture toughness KIc"},
+    "sy_si": {"unit": "MPa", "description": "yield strength of the tested condition"}
+  },
+  "sources": {
+    "shig": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008)", "url": ""}
+  },
+  "notes": [
+    "UNVERIFIED: transcribed from memory of Shigley's Table 5-1 (8th-10th eds.). Table 5-1 is in Chapter 5, which is not in the publisher's free sample chapters (only Chs. 6 and 7 are), and no other public copy was found (searched 2026-11-27). Chapter 6 quotes no Table 5-1 value.",
+    "The former US columns (kic_us, sy_us) were dropped: they equalled the SI values divided by 1.0988 or 6.895 and rounded, i.e. conversions, not confirmed table entries. engcalc converts units itself.",
+    "The temper suffixes in the row keys (T851, T651) are part of the unconfirmed transcription.",
+    "Values are single representative numbers, not minimums.",
+    "To promote a row: check it against the printed Table 5-1 (or another citable source), then set its confidence."
+  ],
+  "rows": [
+    {"material": "aluminum_2024_t851", "kic_si": 26, "sy_si": 455, "source": "shig", "locator": "Ch. 5, Table 5-1 (aluminum 2024 T851); from memory, not checked against the printed page"},
+    {"material": "aluminum_7075_t651", "kic_si": 24, "sy_si": 495, "source": "shig", "locator": "Ch. 5, Table 5-1 (aluminum 7075 T651); from memory, not checked against the printed page"},
+    {"material": "titanium_ti6al4v_sy910", "kic_si": 115, "sy_si": 910, "source": "shig", "locator": "Ch. 5, Table 5-1 (titanium Ti-6Al-4V, Sy = 910 MPa); from memory, not checked against the printed page"},
+    {"material": "titanium_ti6al4v_sy1035", "kic_si": 55, "sy_si": 1035, "source": "shig", "locator": "Ch. 5, Table 5-1 (titanium Ti-6Al-4V, Sy = 1035 MPa); from memory, not checked against the printed page"},
+    {"material": "steel_4340_sy860", "kic_si": 99, "sy_si": 860, "source": "shig", "locator": "Ch. 5, Table 5-1 (steel 4340, Sy = 860 MPa); from memory, not checked against the printed page"},
+    {"material": "steel_4340_sy1515", "kic_si": 60, "sy_si": 1515, "source": "shig", "locator": "Ch. 5, Table 5-1 (steel 4340, Sy = 1515 MPa); from memory, not checked against the printed page"},
+    {"material": "steel_52100", "kic_si": 14, "sy_si": 2070, "source": "shig", "locator": "Ch. 5, Table 5-1 (steel 52100); from memory, not checked against the printed page"}
+  ],
+  "checks": [
+    {"where": {"material": "steel_4340_sy860"}, "column": "kic_si", "expected": 99, "include_unverified": true, "source": "file integrity only: the UNVERIFIED transcription of Shigley Table 5-1 (steel 4340, Sy = 860 MPa)"}
+  ]
+}

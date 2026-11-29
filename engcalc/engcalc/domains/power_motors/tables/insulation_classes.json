@@ -1,0 +1,32 @@
+{
+  "id": "power_motors.insulation_classes",
+  "title": "Electrical insulation thermal classes (IEC 60085): maximum continuous temperature",
+  "description": "Thermal class letters of electrical insulation systems (motor and transformer windings) and the temperature in degC assigned to each class: the maximum continuous temperature the insulation system is rated for.",
+  "confidence": "medium",
+  "key": ["insulation_class"],
+  "columns": {
+    "insulation_class": {"type": "text", "description": "thermal class letter"},
+    "max_temperature": {"unit": "degC", "description": "thermal class temperature (maximum continuous hot-spot temperature of the insulation system)"}
+  },
+  "sources": {
+    "iec60085": {"citation": "IEC 60085:2007, Electrical insulation - Thermal evaluation and designation", "url": ""}
+  },
+  "notes": [
+    "MEDIUM confidence: the class letters and temperatures are the long-established IEC 60085 designations, transcribed without re-checking the standard text.",
+    "The class temperature applies to the HOTTEST spot. IEC 60034-1 sets lower permissible average winding temperature rises (measured by resistance) for each class, so compare an average winding temperature with a margin below these values."
+  ],
+  "rows": [
+    {"insulation_class": "Y", "max_temperature": 90, "source": "iec60085", "locator": "thermal class 90 (letter Y)"},
+    {"insulation_class": "A", "max_temperature": 105, "source": "iec60085", "locator": "thermal class 105 (letter A)"},
+    {"insulation_class": "E", "max_temperature": 120, "source": "iec60085", "locator": "thermal class 120 (letter E)"},
+    {"insulation_class": "B", "max_temperature": 130, "source": "iec60085", "locator": "thermal class 130 (letter B)"},
+    {"insulation_class": "F", "max_temperature": 155, "source": "iec60085", "locator": "thermal class 155 (letter F)"},
+    {"insulation_class": "H", "max_temperature": 180, "source": "iec60085", "locator": "thermal class 180 (letter H)"},
+    {"insulation_class": "N", "max_temperature": 200, "source": "iec60085", "locator": "thermal class 200 (letter N)"},
+    {"insulation_class": "R", "max_temperature": 220, "source": "iec60085", "locator": "thermal class 220 (letter R)"}
+  ],
+  "checks": [
+    {"where": {"insulation_class": "F"}, "column": "max_temperature", "expected": 155, "source": "IEC 60085 thermal class 155 = F"},
+    {"where": {"insulation_class": "B"}, "column": "max_temperature", "expected": 130, "source": "IEC 60085 thermal class 130 = B"}
+  ]
+}

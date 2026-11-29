@@ -1,0 +1,30 @@
+{
+  "id": "electrical_circuits.conductor_materials",
+  "title": "Conductor materials: resistivity and temperature coefficient at 20 degC",
+  "description": "Standard resistivity at 20 degC and the constant-mass temperature coefficient of resistance at 20 degC, for R(T) = rho_20 * (1 + alpha_20 * (T - 20 degC)) * L / A.",
+  "confidence": "high",
+  "key": ["material"],
+  "columns": {
+    "material": {"type": "text", "description": "conductor material"},
+    "rho_20": {"unit": "ohm*m", "description": "volume resistivity at 20 degC"},
+    "alpha_20": {"unit": "1/K", "description": "temperature coefficient of resistance at 20 degC"},
+    "conductivity_iacs": {"unit": "%", "description": "conductivity relative to the International Annealed Copper Standard"}
+  },
+  "sources": {
+    "iec60028": {"citation": "IEC 60028:1925, International standard of resistance for copper", "url": ""},
+    "iec60889": {"citation": "IEC 60889:1987, Hard-drawn aluminium wire for overhead line conductors", "url": ""}
+  },
+  "notes": [
+    "copper = annealed copper at 100 % IACS: rho_20 = 1/58 ohm*mm^2/m = 1.7241e-8 ohm*m, alpha_20 = 0.00393 1/K. This is the basis of the AWG resistance tables (ASTM B258, NEC Chapter 9 Table 8).",
+    "aluminium = hard-drawn electrical aluminium (61.0 % IACS). Values transcribed from memory of IEC 60889 and not yet checked against the printed standard (row confidence medium).",
+    "The linear model is a good fit from about -100 degC to +250 degC."
+  ],
+  "rows": [
+    {"material": "copper", "rho_20": 1.7241e-8, "alpha_20": 0.00393, "conductivity_iacs": 100.0, "source": "iec60028", "locator": "standard values for annealed copper at 20 degC (resistivity 1/58 ohm*mm^2/m, constant-mass temperature coefficient 0.00393 per K)"},
+    {"material": "aluminium", "rho_20": 2.8264e-8, "alpha_20": 0.00403, "conductivity_iacs": 61.0, "source": "iec60889", "locator": "resistivity 0.028264 ohm*mm^2/m at 20 degC (61.0 % IACS), temperature coefficient 0.00403 per K", "confidence": "medium", "note": "transcribed from memory; verify against IEC 60889"}
+  ],
+  "checks": [
+    {"where": {"material": "copper"}, "column": "rho_20", "expected": 1.7241e-8, "rel_tol": 1e-9, "source": "IEC 60028: 1/58 ohm*mm^2/m = 0.017241 ohm*mm^2/m = 1.7241e-8 ohm*m"},
+    {"where": {"material": "aluminium"}, "column": "rho_20", "expected": 2.8264e-8, "rel_tol": 1e-3, "source": "61 % IACS: 1.7241e-8 / 0.61 = 2.8264e-8 ohm*m"}
+  ]
+}

@@ -1,0 +1,140 @@
+{
+ "checked": "2026-11-28",
+ "hits": {
+  "battery or supply": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "elastic bands": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch",
+     "bands"
+    ]
+   },
+   "terms": [
+    "rubber",
+    "band",
+    "elastic",
+    "pouch",
+    "bands"
+   ]
+  },
+  "fasteners": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "frame",
+     "fork",
+     "handle",
+     "y-shaped"
+    ]
+   },
+   "terms": [
+    "frame",
+    "fork",
+    "handle",
+    "y-shaped",
+    "housing",
+    "mount",
+    "stand",
+    "fasteners"
+   ]
+  },
+  "microcontroller board": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software",
+    "board"
+   ]
+  },
+  "pouch": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch"
+    ]
+   },
+   "terms": [
+    "rubber",
+    "band",
+    "elastic",
+    "pouch"
+   ]
+  },
+  "printed frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "frame",
+     "fork",
+     "handle",
+     "y-shaped"
+    ]
+   },
+   "terms": [
+    "frame",
+    "fork",
+    "handle",
+    "y-shaped",
+    "housing",
+    "mount",
+    "stand",
+    "printed"
+   ]
+  },
+  "regulator or charger": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply",
+    "regulator",
+    "charger"
+   ]
+  },
+  "sensor": {
+   "found": {},
+   "terms": [
+    "sensor"
+   ]
+  },
+  "shot": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "projectile",
+     "ball"
+    ]
+   },
+   "terms": [
+    "projectile",
+    "stone",
+    "ball",
+    "shot",
+    "ammunition"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Slingshot"
+ ]
+}

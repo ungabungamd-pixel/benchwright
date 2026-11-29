@@ -1,0 +1,102 @@
+# cadforge rule rows, family 'cnc' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: CNC-WALL-01
+  statement: Minimum wall
+  level: part
+  process: [cnc]
+  sev:
+    ERROR: (material_class == 'metal' and t < metal_hard_min - eps) or (material_class == 'plastic' and t < plastic_hard_min
+      - eps)
+    WARN: (material_class == 'metal' and t < metal_warn_min - eps) or (material_class == 'plastic' and t < plastic_warn_min
+      - eps)
+  params:
+    metal_hard_min: 0.5
+    metal_warn_min: 0.8
+    plastic_hard_min: 1.0
+    plastic_warn_min: 1.5
+  inputs:
+    t: wall thickness (mm)
+    material_class: '''metal'' | ''plastic'''
+  enums:
+    material_class: [metal, plastic]
+  check: cadforge.checks.cnc.wall
+  src: [hubs_cnc]
+  conf: V
+  waivable: true
+  fix_hint: thicken the wall
+  tests: [golden/test_rule_thresholds.py]
+- id: CNC-POCKET-01
+  statement: Pocket depth
+  level: part
+  process: [cnc]
+  sev:
+    WARN: depth > depth_width_max * width + eps
+  params:
+    depth_width_max: 4
+  inputs:
+    depth: cavity depth (mm)
+    width: pocket width from the inscribed circle of its outline (mm)
+  check: cadforge.checks.cnc.pocket_depth
+  src: [hubs_cnc]
+  conf: V
+  waivable: true
+  fix_hint: make the pocket shallower or wider (depth <= 4 x width)
+  tests: [golden/test_rule_thresholds.py]
+- id: CNC-CORNER-01
+  statement: Internal vertical corners need a tool radius
+  level: part
+  process: [cnc]
+  sev:
+    ERROR: sharp
+    WARN: not sharp and fillet_r < depth / depth_divisor - eps
+  params:
+    depth_divisor: 3
+  inputs:
+    sharp: a sharp concave edge parallel to the tool axis
+    fillet_r: corner fillet radius (mm)
+    depth: pocket depth at the corner (mm)
+  check: cadforge.checks.cnc.internal_corner
+  src: [hubs_cnc]
+  conf: V rule / U API names
+  waivable: true
+  fix_hint: fillet internal vertical corners with r >= depth / 3
+  tests: [golden/test_rule_thresholds.py]
+- id: CNC-HOLE-01
+  statement: Drilled hole depth and size
+  level: part
+  process: [cnc]
+  sev:
+    ERROR: depth > max_depth_d * d + eps or d < min_d - eps
+    WARN: depth > warn_depth_d * d + eps
+  params:
+    warn_depth_d: 4
+    max_depth_d: 10
+    min_d: 1.0
+    special_tooling_depth_d: 40
+  inputs:
+    depth: hole depth (mm)
+    d: hole diameter (mm)
+  check: cadforge.checks.cnc.hole
+  src: [hubs_cnc]
+  conf: V
+  waivable: true
+  fix_hint: depth <= 4 D recommended, 10 D typical maximum; Ø >= 1
+  tests: [golden/test_rule_thresholds.py]
+- id: CNC-TOL-01
+  statement: Untoleranced dimensions
+  level: part
+  process: [cnc]
+  sev:
+    INFO: 'True'
+  params:
+    default_class: m
+  inputs: {}
+  check: cadforge.checks.cnc.tolerance
+  src: [iso2768]
+  conf: S
+  waivable: true
+  fix_hint: untoleranced dimensions are ISO 2768-m; call out tighter tolerances
+  tests: [golden/test_rule_thresholds.py]

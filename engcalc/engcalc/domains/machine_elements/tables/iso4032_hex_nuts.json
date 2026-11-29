@@ -1,0 +1,35 @@
+{
+  "id": "machine_elements.iso4032_hex_nuts",
+  "title": "ISO 4032 hexagon regular nuts (style 1): width across flats and nut height",
+  "description": "Width across flats s and maximum height m of ISO 4032 hexagon nuts. ISO widths differ from DIN 934 for M10, M12, M14 and M22.",
+  "confidence": "medium",
+  "key": ["size"],
+  "columns": {
+    "size": {"type": "text", "description": "nominal thread size"},
+    "s": {"unit": "mm", "description": "width across flats (nominal = max)"},
+    "m": {"unit": "mm", "description": "nut height, max"}
+  },
+  "sources": {
+    "iso4032": {"citation": "ISO 4032:2012, Hexagon regular nuts (style 1) - Product grades A and B; as reproduced by Wermac (accessed 2026)", "url": "https://wermac.org/bolts/dimensions_hex-nuts_across-flats-and-heights_din-iso.html"}
+  },
+  "notes": ["Transcribed from memory (not checked against the page); M2-M8 agree with local-harness CAD_RULES.md 12.1."],
+  "rows": [
+    {"size": "M1.6", "s": 3.2, "m": 1.3, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M2", "s": 4.0, "m": 1.6, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M2.5", "s": 5.0, "m": 2.0, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M3", "s": 5.5, "m": 2.4, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M4", "s": 7.0, "m": 3.2, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M5", "s": 8.0, "m": 4.7, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M6", "s": 10.0, "m": 5.2, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M8", "s": 13.0, "m": 6.8, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M10", "s": 16.0, "m": 8.4, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M12", "s": 18.0, "m": 10.8, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M14", "s": 21.0, "m": 12.8, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M16", "s": 24.0, "m": 14.8, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M20", "s": 30.0, "m": 18.0, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M24", "s": 36.0, "m": 21.5, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M30", "s": 46.0, "m": 25.6, "source": "iso4032", "locator": "Table 1"},
+    {"size": "M36", "s": 55.0, "m": 31.0, "source": "iso4032", "locator": "Table 1"}
+  ],
+  "checks": [{"where": {"size": "M4"}, "column": "s", "expected": 7.0, "source": "local-harness CAD_RULES.md 12.1 (ISO 4032): M4 nut s 7.0 mm"}]
+}

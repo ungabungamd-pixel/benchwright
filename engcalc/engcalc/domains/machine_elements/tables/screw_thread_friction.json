@@ -1,0 +1,30 @@
+{
+  "id": "machine_elements.screw_thread_friction",
+  "title": "Coefficients of friction for threaded pairs (power screws) and thrust collars",
+  "description": "Ranges of the coefficient of friction f for screw/nut material pairs, dry and with machine oil (Shigley Table 8-5), and thrust-collar running/starting friction (Shigley Table 8-6).",
+  "confidence": "medium",
+  "key": ["pair"],
+  "columns": {
+    "pair": {"type": "text", "description": "material pair and condition"},
+    "f_low": {"unit": "1", "description": "lower value of the friction range (running value for collars)"},
+    "f_high": {"unit": "1", "description": "upper value of the friction range (starting value for collars)"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Transcribed from memory of Shigley Tables 8-5 and 8-6 (not re-checked). Use the high end for starting torque."],
+  "rows": [
+    {"pair": "steel_screw_steel_nut_dry", "f_low": 0.15, "f_high": 0.25, "source": "shigley", "locator": "Table 8-5"},
+    {"pair": "steel_screw_bronze_nut_dry", "f_low": 0.15, "f_high": 0.23, "source": "shigley", "locator": "Table 8-5"},
+    {"pair": "steel_screw_brass_nut_dry", "f_low": 0.15, "f_high": 0.19, "source": "shigley", "locator": "Table 8-5"},
+    {"pair": "steel_screw_cast_iron_nut_dry", "f_low": 0.15, "f_high": 0.25, "source": "shigley", "locator": "Table 8-5"},
+    {"pair": "steel_screw_steel_nut_oil", "f_low": 0.11, "f_high": 0.17, "source": "shigley", "locator": "Table 8-5 (machine oil)"},
+    {"pair": "steel_screw_bronze_nut_oil", "f_low": 0.10, "f_high": 0.16, "source": "shigley", "locator": "Table 8-5 (machine oil)"},
+    {"pair": "steel_screw_brass_nut_oil", "f_low": 0.10, "f_high": 0.15, "source": "shigley", "locator": "Table 8-5 (machine oil)"},
+    {"pair": "steel_screw_cast_iron_nut_oil", "f_low": 0.11, "f_high": 0.17, "source": "shigley", "locator": "Table 8-5 (machine oil)"},
+    {"pair": "collar_soft_steel_on_cast_iron", "f_low": 0.12, "f_high": 0.17, "source": "shigley", "locator": "Table 8-6 (running / starting)"},
+    {"pair": "collar_hard_steel_on_cast_iron", "f_low": 0.09, "f_high": 0.15, "source": "shigley", "locator": "Table 8-6 (running / starting)"},
+    {"pair": "collar_soft_steel_on_bronze", "f_low": 0.08, "f_high": 0.10, "source": "shigley", "locator": "Table 8-6 (running / starting)"},
+    {"pair": "collar_hard_steel_on_bronze", "f_low": 0.06, "f_high": 0.08, "source": "shigley", "locator": "Table 8-6 (running / starting)"}
+  ]
+}

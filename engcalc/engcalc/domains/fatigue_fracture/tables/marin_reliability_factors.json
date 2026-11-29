@@ -1,0 +1,32 @@
+{
+  "id": "fatigue_fracture.marin_reliability_factors",
+  "title": "Marin reliability factor k_e for an 8% standard deviation of the endurance limit (Shigley 8e Table 6-5)",
+  "description": "Transformation variate z_a and reliability factor k_e = 1 - 0.08 z_a for standard specified reliabilities. Exact rows only (use calculator marin_reliability_factor for other reliabilities).",
+  "confidence": "high",
+  "key": [],
+  "axis": "reliability",
+  "interpolation": "none",
+  "columns": {
+    "reliability": {"unit": "%", "description": "specified reliability"},
+    "z_a": {"unit": "1", "description": "standard normal transformation variate"},
+    "k_e": {"unit": "1", "description": "reliability modification factor k_e = 1 - 0.08 z_a"}
+  },
+  "sources": {
+    "shig8": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008)", "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter06.pdf"}
+  },
+  "notes": ["Basis: standard deviation of endurance strengths below 8 percent (Haugen and Wirsching 1975), Eq. (6-29).",
+            "The 90% row prints z_a = 1.288 (the standard normal value is 1.2816); k_e = 0.897 either way."],
+  "rows": [
+    {"reliability": 50, "z_a": 0.0, "k_e": 1.000, "source": "shig8", "locator": "Ch. 6, Table 6-5, p. 285"},
+    {"reliability": 90, "z_a": 1.288, "k_e": 0.897, "source": "shig8", "locator": "Ch. 6, Table 6-5, p. 285"},
+    {"reliability": 95, "z_a": 1.645, "k_e": 0.868, "source": "shig8", "locator": "Ch. 6, Table 6-5, p. 285"},
+    {"reliability": 99, "z_a": 2.326, "k_e": 0.814, "source": "shig8", "locator": "Ch. 6, Table 6-5, p. 285"},
+    {"reliability": 99.9, "z_a": 3.091, "k_e": 0.753, "source": "shig8", "locator": "Ch. 6, Table 6-5, p. 285"},
+    {"reliability": 99.99, "z_a": 3.719, "k_e": 0.702, "source": "shig8", "locator": "Ch. 6, Table 6-5, p. 285"},
+    {"reliability": 99.999, "z_a": 4.265, "k_e": 0.659, "source": "shig8", "locator": "Ch. 6, Table 6-5, p. 285"},
+    {"reliability": 99.9999, "z_a": 4.753, "k_e": 0.620, "source": "shig8", "locator": "Ch. 6, Table 6-5, p. 285"}
+  ],
+  "checks": [
+    {"at": "99 %", "column": "k_e", "expected": 0.814, "source": "Shigley 8e Table 6-5"}
+  ]
+}

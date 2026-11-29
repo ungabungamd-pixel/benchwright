@@ -1,0 +1,36 @@
+{
+  "id": "power_motors.winding_materials",
+  "title": "Winding conductor materials: resistivity, temperature coefficient, resistance-method constant",
+  "description": "Electrical resistivity and temperature coefficient of resistance at 20 degC of annealed copper (IEC 60028) and the reciprocal-temperature constant k used by the IEC 60034-1 resistance method of winding temperature determination.",
+  "confidence": "high",
+  "key": ["material"],
+  "columns": {
+    "material": {"type": "text", "description": "winding conductor material"},
+    "resistivity_20c": {"unit": "ohm*m", "description": "electrical resistivity at 20 degC"},
+    "alpha_20c": {"unit": "1/K", "description": "temperature coefficient of resistance at 20 degC"},
+    "k_resistance_method": {"unit": "delta_K", "description": "IEC 60034-1 constant k in (theta2 + k)/(theta1 + k) = R2/R1 (degC scale)"}
+  },
+  "sources": {
+    "iec60028": {"citation": "IEC 60028:1925, International standard of resistance for copper", "url": ""},
+    "iec60034_1": {"citation": "IEC 60034-1:2017, Rotating electrical machines - Part 1: Rating and performance", "url": ""},
+    "iec60889": {"citation": "IEC 60889:1987, Hard-drawn aluminium wire for overhead line conductors", "url": ""}
+  },
+  "notes": [
+    "Copper: resistivity 1/58 ohm*mm^2/m = 1.7241e-8 ohm*m and alpha = 0.00393 1/K at 20 degC (International Annealed Copper Standard, 100 % IACS).",
+    "The IEC 60034-1 constants k = 235 (copper) and 225 (aluminium) are the conventional rounded reciprocal coefficients used for winding temperature rise by resistance."
+  ],
+  "rows": [
+    {"material": "copper", "resistivity_20c": 1.7241e-8, "alpha_20c": 0.00393, "k_resistance_method": 235,
+     "source": "iec60028", "locator": "annealed copper standard: 1/58 ohm*mm^2/m and 0.00393 1/K at 20 degC",
+     "cell_sources": {"k_resistance_method": {"source": "iec60034_1", "locator": "Clause 8.6 (resistance method, k = 235 for copper)"}}},
+    {"material": "aluminium", "resistivity_20c": 2.8264e-8, "alpha_20c": 0.00403, "k_resistance_method": 225,
+     "source": "iec60889", "locator": "hard-drawn aluminium: resistivity 0.028264 ohm*mm^2/m and temperature coefficient 0.00403 1/K at 20 degC",
+     "confidence": "medium",
+     "note": "hard-drawn aluminium values transcribed without re-checking the standard text",
+     "cell_sources": {"k_resistance_method": {"source": "iec60034_1", "locator": "Clause 8.6 (resistance method, k = 225 for aluminium)"}}}
+  ],
+  "checks": [
+    {"where": {"material": "copper"}, "column": "alpha_20c", "expected": 0.00393, "source": "IEC 60028: alpha20 = 0.00393 1/K"},
+    {"where": {"material": "copper"}, "column": "resistivity_20c", "expected": 1.7241e-8, "rel_tol": 1e-4, "source": "IEC 60028: 1/58 ohm*mm^2/m = 1.72414e-8 ohm*m"}
+  ]
+}

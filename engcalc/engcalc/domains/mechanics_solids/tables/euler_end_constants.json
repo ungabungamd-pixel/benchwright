@@ -1,0 +1,27 @@
+{
+  "id": "mechanics_solids.euler_end_constants",
+  "title": "End-condition constants C for Euler columns (Shigley Table 4-2)",
+  "description": "End-fixity coefficient C in P_cr = C pi^2 E I / l^2 (C = 1/K^2): theoretical value, conservative value, and recommended value for design.",
+  "confidence": "medium",
+  "key": ["end_condition"],
+  "columns": {
+    "end_condition": {"type": "text", "description": "column end conditions"},
+    "c_theoretical": {"unit": "1", "description": "theoretical value of C"},
+    "c_conservative": {"unit": "1", "description": "conservative value of C"},
+    "c_recommended": {"unit": "1", "description": "recommended value of C for design"}
+  },
+  "sources": {
+    "shig10": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Transcribed from memory of the printed table (medium). Shigley notes that ends are rarely truly fixed; the recommended C = 1.2 for fixed ends corresponds to K = 0.91.",
+            "Shigley calls pinned ends 'rounded'."],
+  "rows": [
+    {"end_condition": "fixed_free", "c_theoretical": 0.25, "c_conservative": 0.25, "c_recommended": 0.25, "source": "shig10", "locator": "Table 4-2, fixed-free"},
+    {"end_condition": "pinned_pinned", "c_theoretical": 1.0, "c_conservative": 1.0, "c_recommended": 1.0, "source": "shig10", "locator": "Table 4-2, rounded-rounded (pinned-pinned)"},
+    {"end_condition": "fixed_pinned", "c_theoretical": 2.0, "c_conservative": 1.0, "c_recommended": 1.2, "source": "shig10", "locator": "Table 4-2, fixed-rounded (fixed-pinned)"},
+    {"end_condition": "fixed_fixed", "c_theoretical": 4.0, "c_conservative": 1.0, "c_recommended": 1.2, "source": "shig10", "locator": "Table 4-2, fixed-fixed"}
+  ],
+  "checks": [
+    {"where": {"end_condition": "fixed_fixed"}, "column": "c_theoretical", "expected": 4.0, "source": "Shigley 10e Table 4-2: fixed-fixed theoretical C = 4 (= 1/0.5^2)"}
+  ]
+}

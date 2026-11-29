@@ -1,0 +1,36 @@
+{
+  "id": "thermal.latent_heats",
+  "title": "Latent heats of fusion and vaporization, melting and boiling points (1 atm)",
+  "description": "Melting point, latent heat of fusion, normal boiling point and latent heat of vaporization of selected substances at 1 atm (Serway & Jewett 9e Table 20.2). Temperatures in degC.",
+  "confidence": "medium",
+  "key": ["substance"],
+  "columns": {
+    "substance": {"type": "text", "description": "substance"},
+    "melting_point": {"unit": "degC", "description": "melting point at 1 atm"},
+    "l_fusion": {"unit": "J/kg", "description": "latent heat of fusion"},
+    "boiling_point": {"unit": "degC", "description": "normal boiling point (1 atm)"},
+    "l_vaporization": {"unit": "J/kg", "description": "latent heat of vaporization at the normal boiling point"}
+  },
+  "sources": {
+    "serway9": {"citation": "R. A. Serway, J. W. Jewett, Physics for Scientists and Engineers, 9th ed., Brooks/Cole Cengage Learning (2014)", "url": ""}
+  },
+  "notes": [
+    "transcribed from an introductory-physics table (3 significant figures); use a property handbook for precision work"
+  ],
+  "rows": [
+    {"substance": "helium", "melting_point": -269.65, "l_fusion": 5230.0, "boiling_point": -268.93, "l_vaporization": 20900.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (helium)"},
+    {"substance": "nitrogen", "melting_point": -209.97, "l_fusion": 25500.0, "boiling_point": -195.81, "l_vaporization": 201000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (nitrogen)"},
+    {"substance": "oxygen", "melting_point": -218.79, "l_fusion": 13800.0, "boiling_point": -182.97, "l_vaporization": 213000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (oxygen)"},
+    {"substance": "ethyl_alcohol", "melting_point": -114.0, "l_fusion": 104000.0, "boiling_point": 78.0, "l_vaporization": 854000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (ethyl alcohol)"},
+    {"substance": "water", "melting_point": 0.0, "l_fusion": 333000.0, "boiling_point": 100.0, "l_vaporization": 2260000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (water)"},
+    {"substance": "sulfur", "melting_point": 119.0, "l_fusion": 38100.0, "boiling_point": 444.6, "l_vaporization": 326000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (sulfur)"},
+    {"substance": "lead", "melting_point": 327.3, "l_fusion": 24500.0, "boiling_point": 1750.0, "l_vaporization": 870000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (lead)"},
+    {"substance": "aluminum", "melting_point": 660.0, "l_fusion": 397000.0, "boiling_point": 2450.0, "l_vaporization": 11400000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (aluminum)"},
+    {"substance": "silver", "melting_point": 960.8, "l_fusion": 88200.0, "boiling_point": 2193.0, "l_vaporization": 2330000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (silver)"},
+    {"substance": "gold", "melting_point": 1063.0, "l_fusion": 64400.0, "boiling_point": 2660.0, "l_vaporization": 1580000.0, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (gold)"},
+    {"substance": "copper", "melting_point": 1083.0, "l_fusion": 134000.0, "boiling_point": null, "l_vaporization": null, "source": "serway9", "locator": "Sec. 20.3, Table 20.2 (copper)", "note": "boiling point and L_v not transcribed (uncertain)"}
+  ],
+  "checks": [
+    {"where": {"substance": "water"}, "column": "l_fusion", "expected": 333000.0, "source": "Serway & Jewett 9e Table 20.2: water L_f = 3.33e5 J/kg"}
+  ]
+}

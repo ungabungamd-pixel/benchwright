@@ -1,0 +1,29 @@
+{
+  "id": "thermal.typical_h",
+  "title": "Typical ranges of the convection heat transfer coefficient h",
+  "description": "Order-of-magnitude ranges of h by process (Incropera 7e Table 1.1). For estimates only: use a correlation for design.",
+  "confidence": "medium",
+  "key": ["process"],
+  "columns": {
+    "process": {"type": "text", "description": "convection process"},
+    "h_min": {"unit": "W/(m^2*K)", "description": "low end of the typical range"},
+    "h_max": {"unit": "W/(m^2*K)", "description": "high end of the typical range"},
+    "description": {"type": "text", "description": "process description"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "notes": [
+    "rule-of-thumb ranges; the true h of a given problem can lie outside them"
+  ],
+  "rows": [
+    {"process": "free_convection_gas", "h_min": 2.0, "h_max": 25.0, "description": "free (natural) convection, gases", "source": "inc7", "locator": "Sec. 1.2.2, Table 1.1"},
+    {"process": "free_convection_liquid", "h_min": 50.0, "h_max": 1000.0, "description": "free (natural) convection, liquids", "source": "inc7", "locator": "Sec. 1.2.2, Table 1.1"},
+    {"process": "forced_convection_gas", "h_min": 25.0, "h_max": 250.0, "description": "forced convection, gases", "source": "inc7", "locator": "Sec. 1.2.2, Table 1.1"},
+    {"process": "forced_convection_liquid", "h_min": 100.0, "h_max": 20000.0, "description": "forced convection, liquids", "source": "inc7", "locator": "Sec. 1.2.2, Table 1.1"},
+    {"process": "boiling_or_condensation", "h_min": 2500.0, "h_max": 100000.0, "description": "convection with phase change (boiling or condensation)", "source": "inc7", "locator": "Sec. 1.2.2, Table 1.1"}
+  ],
+  "checks": [
+    {"where": {"process": "forced_convection_gas"}, "column": "h_max", "expected": 250, "source": "Incropera 7e Table 1.1: forced convection of gases 25-250 W/(m^2*K)"}
+  ]
+}

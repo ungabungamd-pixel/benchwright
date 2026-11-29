@@ -1,0 +1,39 @@
+{
+  "id": "electrical_circuits.resistor_color_code",
+  "title": "Resistor colour code: digits, multipliers and tolerances",
+  "description": "Colour bands of leaded resistors. 4-band: digit, digit, multiplier, tolerance. 5-band: digit, digit, digit, multiplier, tolerance. 3-band: digit, digit, multiplier (tolerance +/-20 %). null = this colour has no meaning in that position (or is not tabulated here).",
+  "confidence": "high",
+  "key": ["color"],
+  "columns": {
+    "color": {"type": "text", "description": "band colour (grey = gray)"},
+    "digit": {"type": "int", "description": "significant-figure value of the colour"},
+    "multiplier": {"unit": "1", "description": "multiplier band value (power of ten)"},
+    "tolerance": {"unit": "%", "description": "tolerance band value, +/- percent"}
+  },
+  "sources": {
+    "iec60062": {"citation": "IEC 60062:2016, Marking codes for resistors and capacitors", "url": ""}
+  },
+  "notes": [
+    "Tolerance colours tabulated here are the long-established ones (brown 1 %, red 2 %, green 0.5 %, blue 0.25 %, violet 0.1 %, gold 5 %, silver 10 %, no band 20 %). Other tolerance and temperature-coefficient colours are not tabulated (null): read them from the part datasheet.",
+    "Accepted spellings: gray = grey, purple = violet (handled by the colour-code calculator)."
+  ],
+  "rows": [
+    {"color": "black", "digit": 0, "multiplier": 1, "tolerance": null, "source": "iec60062", "locator": "colour code table (digits and multipliers)"},
+    {"color": "brown", "digit": 1, "multiplier": 10, "tolerance": 1, "source": "iec60062", "locator": "colour code table (digits, multipliers, tolerances)"},
+    {"color": "red", "digit": 2, "multiplier": 100, "tolerance": 2, "source": "iec60062", "locator": "colour code table (digits, multipliers, tolerances)"},
+    {"color": "orange", "digit": 3, "multiplier": 1000, "tolerance": null, "source": "iec60062", "locator": "colour code table (digits and multipliers)"},
+    {"color": "yellow", "digit": 4, "multiplier": 10000, "tolerance": null, "source": "iec60062", "locator": "colour code table (digits and multipliers)"},
+    {"color": "green", "digit": 5, "multiplier": 100000, "tolerance": 0.5, "source": "iec60062", "locator": "colour code table (digits, multipliers, tolerances)"},
+    {"color": "blue", "digit": 6, "multiplier": 1000000, "tolerance": 0.25, "source": "iec60062", "locator": "colour code table (digits, multipliers, tolerances)"},
+    {"color": "violet", "digit": 7, "multiplier": 10000000, "tolerance": 0.1, "source": "iec60062", "locator": "colour code table (digits, multipliers, tolerances)"},
+    {"color": "grey", "digit": 8, "multiplier": 100000000, "tolerance": null, "source": "iec60062", "locator": "colour code table (digits and multipliers)"},
+    {"color": "white", "digit": 9, "multiplier": 1000000000, "tolerance": null, "source": "iec60062", "locator": "colour code table (digits and multipliers)"},
+    {"color": "gold", "digit": null, "multiplier": 0.1, "tolerance": 5, "source": "iec60062", "locator": "colour code table (multipliers and tolerances)"},
+    {"color": "silver", "digit": null, "multiplier": 0.01, "tolerance": 10, "source": "iec60062", "locator": "colour code table (multipliers and tolerances)"},
+    {"color": "none", "digit": null, "multiplier": null, "tolerance": 20, "source": "iec60062", "locator": "colour code table (no tolerance band = +/-20 %)"}
+  ],
+  "checks": [
+    {"where": {"color": "violet"}, "column": "digit", "expected": 7, "rel_tol": 0, "source": "IEC 60062: violet = 7"},
+    {"where": {"color": "gold"}, "column": "tolerance", "expected": 5, "rel_tol": 0, "source": "IEC 60062: gold tolerance band = +/-5 %"}
+  ]
+}

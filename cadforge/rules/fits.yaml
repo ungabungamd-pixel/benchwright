@@ -1,0 +1,65 @@
+# cadforge rule rows, family 'fits' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: FIT-FDM-01
+  statement: Printed fits have the gap modelled in the geometry (a printer cannot read a tolerance callout)
+  level: asm
+  process: [fdm]
+  sev:
+    ERROR: abs(gap - gap_per_side[fit]) > tol + eps
+  params:
+    gap_per_side: ${profile.gap_per_side}
+    tol: 0.02
+  inputs:
+    gap: measured per-side (radial) gap between the mated surfaces (mm)
+    fit: declared fit class, a key of gap_per_side
+  check: cadforge.checks.fits.fdm_gap
+  src: [hydra_fff, prusa_kb, uzh_fdm, orca_tol]
+  conf: V values / D per-side reading / U press
+  waivable: true
+  fix_hint: AF-7 corrects a gap off by <= 0.1 on the fit-owner part; stamped bores use d + 2 x gap (AF-1)
+  tests: [golden/test_rule_thresholds.py]
+- id: FIT-ISO286-01
+  statement: Machined fits are modelled at a shared nominal, with the class as metadata
+  level: asm
+  process: [cnc]
+  sev:
+    ERROR: nominal_mismatch > eps or axis_offset > coax_offset_max + eps or axis_angle_deg > coax_angle_max_deg + eps or
+      declared_category != computed_category
+  params:
+    coax_offset_max: 0.02
+    coax_angle_max_deg: 0.1
+  inputs:
+    nominal_mismatch: abs(hole nominal - shaft nominal) (mm)
+    axis_offset: axis offset (mm)
+    axis_angle_deg: axis angle (deg)
+    declared_category: clearance | transition | interference
+    computed_category: from cadforge.tables.iso286_fit (pass its conf!)
+  enums:
+    declared_category: [clearance, transition, interference]
+    computed_category: [clearance, transition, interference]
+  check: cadforge.checks.fits.iso286
+  src: [iso286, shigley]
+  conf: S
+  waivable: true
+  fix_hint: model hole and shaft at the shared nominal; carry the ISO 286 class as metadata
+  tests: [golden/test_rule_thresholds.py]
+- id: FIT-PRESS-01
+  statement: Machined press fits are not over-stressed
+  level: asm
+  process: [cnc]
+  sev:
+    WARN: hoop_stress > yield_strength / safety_factor
+  params:
+    safety_factor: 1.5
+  inputs:
+    hoop_stress: hub hoop stress from the Lame interface pressure (MPa)
+    yield_strength: hub yield strength S_y (MPa)
+  check: cadforge.checks.fits.press_fit_stress
+  src: [shigley]
+  conf: S formula / D factor 1.5
+  waivable: true
+  fix_hint: reduce the interference class or thicken the hub
+  tests: [golden/test_rule_thresholds.py]

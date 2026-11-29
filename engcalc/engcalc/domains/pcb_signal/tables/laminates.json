@@ -1,0 +1,81 @@
+{
+ "id": "pcb_signal.laminates",
+ "title": "Relative permittivity (er) of common PCB laminate materials (generic values)",
+ "description": "Generic dielectric constants of PCB laminates from National Semiconductor AN-905 Appendix D. Real laminates vary with resin content and frequency: use the laminate datasheet value at your frequency for controlled-impedance designs.",
+ "confidence": "low",
+ "key": [
+  "material"
+ ],
+ "columns": {
+  "material": {
+   "type": "text",
+   "description": "material identifier"
+  },
+  "description": {
+   "type": "text",
+   "description": "material as named in the source"
+  },
+  "er_nominal": {
+   "unit": "1",
+   "description": "nominal relative permittivity"
+  },
+  "quoted": {
+   "type": "text",
+   "description": "the value exactly as quoted in the source (with tolerance if given)"
+  }
+ },
+ "sources": {
+  "an905": {
+   "citation": "J. A. Mears, National Semiconductor Application Note AN-905, Transmission Line RAPIDESIGNER Operation and Applications Guide (May 1996)",
+   "url": "https://www.ti.com/lit/pdf/snla035"
+  }
+ },
+ "notes": [
+  "generic 1996 values with no frequency stated; low confidence by design",
+  "AN-905 also lists polysulfone at 3.5-3.9 (not tabulated here: range only)"
+ ],
+ "rows": [
+  {
+   "material": "fr4",
+   "description": "Epoxy/glass FR-4, generic",
+   "er_nominal": 4.3,
+   "quoted": "4.3",
+   "source": "an905",
+   "locator": "Appendix D (values of er for common materials): 4.3"
+  },
+  {
+   "material": "g10",
+   "description": "Epoxy/glass G-10, generic",
+   "er_nominal": 4.3,
+   "quoted": "4.3 +/- 0.05",
+   "source": "an905",
+   "locator": "Appendix D (values of er for common materials): 4.3 +/- 0.05"
+  },
+  {
+   "material": "polyimide",
+   "description": "Polyimide G-30",
+   "er_nominal": 4.2,
+   "quoted": "4.2",
+   "source": "an905",
+   "locator": "Appendix D (values of er for common materials): 4.2"
+  },
+  {
+   "material": "ptfe_glass",
+   "description": "PTFE/glass, nominal",
+   "er_nominal": 2.4,
+   "quoted": "2.4 nom",
+   "source": "an905",
+   "locator": "Appendix D (values of er for common materials): 2.4 nom"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "material": "fr4"
+   },
+   "column": "er_nominal",
+   "expected": 4.3,
+   "source": "AN-905 Appendix D: FR-4 generic er = 4.3"
+  }
+ ]
+}

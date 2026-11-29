@@ -1,0 +1,211 @@
+{
+ "checked": "2026-11-29",
+ "hits": {
+  "battery or supply": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "solar"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "solar"
+    ]
+   },
+   "terms": [
+    "power",
+    "solar",
+    "battery",
+    "supply"
+   ]
+  },
+  "display module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "screen"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "display",
+     "screen"
+    ]
+   },
+   "terms": [
+    "display",
+    "screen",
+    "module"
+   ]
+  },
+  "fasteners": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "shelter",
+     "screen",
+     "shield"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "shelter",
+     "screen"
+    ]
+   },
+   "terms": [
+    "shelter",
+    "screen",
+    "shield",
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "fasteners"
+   ]
+  },
+  "microSD module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "log"
+    ]
+   },
+   "terms": [
+    "memory",
+    "storage",
+    "log",
+    "microsd",
+    "module"
+   ]
+  },
+  "microcontroller board": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "data",
+     "board"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "data",
+     "record",
+     "computer",
+     "software"
+    ]
+   },
+   "terms": [
+    "logger",
+    "data",
+    "record",
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software",
+    "board"
+   ]
+  },
+  "printed box and lid": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "enclosure",
+     "box"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "box"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "box",
+    "housing",
+    "case",
+    "printed"
+   ]
+  },
+  "printed frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "shelter",
+     "screen",
+     "shield"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "shelter",
+     "screen"
+    ]
+   },
+   "terms": [
+    "shelter",
+    "screen",
+    "shield",
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "printed"
+   ]
+  },
+  "regulator or charger": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "solar"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "solar"
+    ]
+   },
+   "terms": [
+    "power",
+    "solar",
+    "battery",
+    "supply",
+    "regulator",
+    "charger"
+   ]
+  },
+  "screws and inserts": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "enclosure",
+     "box"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "box"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "box",
+    "housing",
+    "case",
+    "screws",
+    "inserts"
+   ]
+  },
+  "sensor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Stevenson_screen": [
+     "thermometer",
+     "hygrometer",
+     "barometer",
+     "temperature",
+     "humidity",
+     "pressure"
+    ],
+    "https://en.wikipedia.org/wiki/Weather_station": [
+     "thermometer",
+     "hygrometer",
+     "barometer",
+     "sensor",
+     "temperature",
+     "humidity",
+     "pressure"
+    ]
+   },
+   "terms": [
+    "thermometer",
+    "hygrometer",
+    "barometer",
+    "sensor",
+    "temperature",
+    "humidity",
+    "pressure"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Weather_station",
+  "https://en.wikipedia.org/wiki/Stevenson_screen"
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "materials.polymers_bulk",
+  "title": "Common bulk (moulded/extruded) polymers: room-temperature mechanical property RANGES, Tg and Tm",
+  "description": "Specific gravity, tensile modulus, tensile strength, yield strength and elongation at break as min-max ranges, plus glass transition and melting temperatures, for polyethylene (LDPE, HDPE), PVC, PTFE, polypropylene, polystyrene, PMMA (acrylic), phenolic, nylon 6,6, PET and polycarbonate. Bulk material, NOT 3D-printed parts (see materials.fdm_filaments).",
+  "confidence": "medium",
+  "key": ["material"],
+  "valid_range": "room temperature",
+  "columns": {
+    "material": {"type": "text", "description": "row key"},
+    "name": {"type": "text", "description": "polymer name"},
+    "sg_min": {"unit": "1", "description": "specific gravity, low end"},
+    "sg_max": {"unit": "1", "description": "specific gravity, high end"},
+    "modulus_min": {"unit": "GPa", "description": "tensile modulus, low end"},
+    "modulus_max": {"unit": "GPa", "description": "tensile modulus, high end"},
+    "ts_min": {"unit": "MPa", "description": "tensile strength, low end"},
+    "ts_max": {"unit": "MPa", "description": "tensile strength, high end"},
+    "ys_min": {"unit": "MPa", "description": "yield strength, low end (null = not given)"},
+    "ys_max": {"unit": "MPa", "description": "yield strength, high end (null = not given)"},
+    "elong_min": {"unit": "%", "description": "elongation at break, low end"},
+    "elong_max": {"unit": "%", "description": "elongation at break, high end"},
+    "tg": {"unit": "degC", "description": "glass transition temperature (null = not given)"},
+    "tm": {"unit": "degC", "description": "melting temperature (null = not given / thermoset)"}
+  },
+  "sources": {
+    "callister9": {"citation": "W. D. Callister Jr., D. G. Rethwisch, Materials Science and Engineering: An Introduction, 9th ed., John Wiley & Sons (2014)", "url": ""}
+  },
+  "notes": [
+    "Ranges cover different grades and processing; a single grade's data sheet is more precise.",
+    "Transcribed from the cited textbook tables without a second check against the printed page (confidence medium)."
+  ],
+  "rows": [
+    {"material": "pe_low_density", "name": "Polyethylene, low density (LDPE)", "sg_min": 0.917, "sg_max": 0.932, "modulus_min": 0.17, "modulus_max": 0.28, "ts_min": 8.3, "ts_max": 31.4, "ys_min": 9.0, "ys_max": 14.5, "elong_min": 100, "elong_max": 650, "tg": -110, "tm": 115,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}},
+    {"material": "pe_high_density", "name": "Polyethylene, high density (HDPE)", "sg_min": 0.952, "sg_max": 0.965, "modulus_min": 1.06, "modulus_max": 1.09, "ts_min": 22.1, "ts_max": 31.0, "ys_min": 26.2, "ys_max": 33.1, "elong_min": 10, "elong_max": 1200, "tg": -90, "tm": 137,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}},
+    {"material": "pvc", "name": "Poly(vinyl chloride) (PVC)", "sg_min": 1.30, "sg_max": 1.58, "modulus_min": 2.4, "modulus_max": 4.1, "ts_min": 40.7, "ts_max": 51.7, "ys_min": 40.7, "ys_max": 44.8, "elong_min": 40, "elong_max": 80, "tg": 87, "tm": 212,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}},
+    {"material": "ptfe", "name": "Polytetrafluoroethylene (PTFE, Teflon)", "sg_min": 2.14, "sg_max": 2.20, "modulus_min": 0.40, "modulus_max": 0.55, "ts_min": 20.7, "ts_max": 34.5, "ys_min": 13.8, "ys_max": 15.2, "elong_min": 200, "elong_max": 400, "tg": -97, "tm": 327,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}},
+    {"material": "polypropylene", "name": "Polypropylene (PP)", "sg_min": 0.90, "sg_max": 0.91, "modulus_min": 1.14, "modulus_max": 1.55, "ts_min": 31, "ts_max": 41.4, "ys_min": 31.0, "ys_max": 37.2, "elong_min": 100, "elong_max": 600, "tg": -18, "tm": 175,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}},
+    {"material": "polystyrene", "name": "Polystyrene (PS)", "sg_min": 1.04, "sg_max": 1.05, "modulus_min": 2.28, "modulus_max": 3.28, "ts_min": 35.9, "ts_max": 51.7, "ys_min": 25.0, "ys_max": 69.0, "elong_min": 1.2, "elong_max": 2.5, "tg": 100, "tm": 240,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}},
+    {"material": "pmma_acrylic", "name": "Poly(methyl methacrylate) (PMMA, acrylic)", "sg_min": 1.17, "sg_max": 1.20, "modulus_min": 2.24, "modulus_max": 3.24, "ts_min": 48.3, "ts_max": 72.4, "ys_min": 53.8, "ys_max": 73.1, "elong_min": 2.0, "elong_max": 5.5, "tg": null, "tm": null,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)"},
+    {"material": "phenolic", "name": "Phenol-formaldehyde (phenolic, thermoset)", "sg_min": 1.24, "sg_max": 1.32, "modulus_min": 2.76, "modulus_max": 4.83, "ts_min": 34.5, "ts_max": 62.1, "ys_min": null, "ys_max": null, "elong_min": 1.5, "elong_max": 2.0, "tg": null, "tm": null,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)"},
+    {"material": "nylon_66", "name": "Nylon 6,6 (PA66)", "sg_min": 1.13, "sg_max": 1.15, "modulus_min": 1.58, "modulus_max": 3.80, "ts_min": 75.9, "ts_max": 94.5, "ys_min": 44.8, "ys_max": 82.8, "elong_min": 15, "elong_max": 300, "tg": 57, "tm": 265,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}},
+    {"material": "pet", "name": "Poly(ethylene terephthalate) (PET, polyester)", "sg_min": 1.29, "sg_max": 1.40, "modulus_min": 2.8, "modulus_max": 4.1, "ts_min": 48.3, "ts_max": 72.4, "ys_min": 59.3, "ys_max": 59.3, "elong_min": 30, "elong_max": 300, "tg": 69, "tm": 265,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}},
+    {"material": "polycarbonate", "name": "Polycarbonate (PC)", "sg_min": 1.20, "sg_max": 1.20, "modulus_min": 2.38, "modulus_max": 2.38, "ts_min": 62.8, "ts_max": 72.4, "ys_min": 62.1, "ys_max": 62.1, "elong_min": 110, "elong_max": 150, "tg": 150, "tm": 265,
+     "source": "callister9", "locator": "Table 15.1 (room-temperature mechanical characteristics of common polymers)", "cell_sources": {"tg": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}, "tm": {"source": "callister9", "locator": "Table 15.2 (melting and glass transition temperatures)"}}}
+  ]
+}

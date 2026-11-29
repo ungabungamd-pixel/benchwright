@@ -1,0 +1,47 @@
+{
+  "id": "mechanics_solids.elastic_constants",
+  "title": "Elastic constants and unit weight of common engineering materials (Shigley Table A-5)",
+  "description": "Modulus of elasticity E, modulus of rigidity G, Poisson's ratio and unit (specific) weight of common engineering materials at room temperature, as printed in Shigley's Table A-5 (SI columns). Representative values for a material family, not a specification minimum.",
+  "confidence": "medium",
+  "key": ["material"],
+  "columns": {
+    "material": {"type": "text", "description": "material family (snake_case)"},
+    "e": {"unit": "GPa", "description": "modulus of elasticity (Young's modulus) E"},
+    "g": {"unit": "GPa", "description": "modulus of rigidity (shear modulus) G"},
+    "nu": {"unit": "1", "description": "Poisson's ratio"},
+    "w": {"unit": "kN/m^3", "description": "unit weight (specific weight) w = rho g"}
+  },
+  "sources": {
+    "shig10": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": [
+    "Values transcribed from the builder's memory of the printed table (medium confidence): every row was cross-checked for internal consistency (Mpsi column x 6.895 = GPa column, lbf/in^3 column x 271.45 = kN/m^3 column) but not digit-checked against the book.",
+    "titanium_alloys is UNVERIFIED: its remembered G (6.2 Mpsi vs 42.4 GPa) is not self-consistent.",
+    "Alloys of one family vary: E of steels 190-210 GPa, aluminium alloys 68-73 GPa. Use datasheet values for design.",
+    "Density = w / g0."
+  ],
+  "rows": [
+    {"material": "aluminum_alloys", "e": 71.7, "g": 26.9, "nu": 0.333, "w": 26.6, "source": "shig10", "locator": "Table A-5, Aluminum (all alloys)"},
+    {"material": "beryllium_copper", "e": 124.0, "g": 48.3, "nu": 0.285, "w": 80.6, "source": "shig10", "locator": "Table A-5, Beryllium copper"},
+    {"material": "brass", "e": 106.0, "g": 40.1, "nu": 0.324, "w": 83.8, "source": "shig10", "locator": "Table A-5, Brass"},
+    {"material": "carbon_steel", "e": 207.0, "g": 79.3, "nu": 0.292, "w": 76.5, "source": "shig10", "locator": "Table A-5, Carbon steel"},
+    {"material": "cast_iron_gray", "e": 100.0, "g": 41.4, "nu": 0.211, "w": 70.6, "source": "shig10", "locator": "Table A-5, Cast iron (gray)"},
+    {"material": "copper", "e": 119.0, "g": 44.7, "nu": 0.326, "w": 87.3, "source": "shig10", "locator": "Table A-5, Copper"},
+    {"material": "douglas_fir", "e": 11.0, "g": 4.1, "nu": 0.33, "w": 4.3, "source": "shig10", "locator": "Table A-5, Douglas fir", "note": "wood: strongly anisotropic, E along the grain"},
+    {"material": "glass", "e": 46.2, "g": 18.6, "nu": 0.245, "w": 25.4, "source": "shig10", "locator": "Table A-5, Glass"},
+    {"material": "inconel", "e": 214.0, "g": 75.8, "nu": 0.290, "w": 83.3, "source": "shig10", "locator": "Table A-5, Inconel"},
+    {"material": "lead", "e": 36.5, "g": 13.1, "nu": 0.425, "w": 111.5, "source": "shig10", "locator": "Table A-5, Lead"},
+    {"material": "magnesium", "e": 44.8, "g": 16.5, "nu": 0.350, "w": 17.6, "source": "shig10", "locator": "Table A-5, Magnesium"},
+    {"material": "molybdenum", "e": 331.0, "g": 117.0, "nu": 0.307, "w": 100.0, "source": "shig10", "locator": "Table A-5, Molybdenum"},
+    {"material": "monel_metal", "e": 179.0, "g": 65.5, "nu": 0.320, "w": 86.6, "source": "shig10", "locator": "Table A-5, Monel metal"},
+    {"material": "nickel_silver", "e": 127.0, "g": 48.3, "nu": 0.322, "w": 85.8, "source": "shig10", "locator": "Table A-5, Nickel silver"},
+    {"material": "nickel_steel", "e": 207.0, "g": 79.3, "nu": 0.291, "w": 76.0, "source": "shig10", "locator": "Table A-5, Nickel steel"},
+    {"material": "phosphor_bronze", "e": 111.0, "g": 41.4, "nu": 0.349, "w": 80.1, "source": "shig10", "locator": "Table A-5, Phosphor bronze"},
+    {"material": "stainless_steel_18_8", "e": 190.0, "g": 73.1, "nu": 0.305, "w": 76.0, "source": "shig10", "locator": "Table A-5, Stainless steel (18-8)"},
+    {"material": "titanium_alloys", "e": 114.0, "g": 42.4, "nu": 0.340, "w": 43.4, "source": "shig10", "locator": "Table A-5, Titanium alloys", "confidence": "unverified", "note": "G digit uncertain (6.2 Mpsi would be 42.7 GPa); check the book or a datasheet"}
+  ],
+  "checks": [
+    {"where": {"material": "carbon_steel"}, "column": "e", "expected": 207.0, "source": "Shigley 10e Table A-5: carbon steel E = 207 GPa (30.0 Mpsi)"},
+    {"where": {"material": "aluminum_alloys"}, "column": "g", "expected": 26.9, "source": "Shigley 10e Table A-5: aluminum G = 26.9 GPa (3.90 Mpsi)"}
+  ]
+}

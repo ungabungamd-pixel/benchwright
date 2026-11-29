@@ -1,0 +1,33 @@
+{
+  "id": "machine_elements.ball_bearing_xy_factors",
+  "title": "Deep-groove ball bearing equivalent radial load factors e and Y2 vs Fa/C0",
+  "description": "Equivalent radial load factors for ball bearings (Shigley Table 11-1): for Fa/(V Fr) <= e use X1 = 1, Y1 = 0; otherwise X2 = 0.56 and Y2 from this table. Linear interpolation in Fa/C0 as in the source's worked examples.",
+  "confidence": "high",
+  "key": [],
+  "axis": "fa_c0",
+  "interpolation": "linear",
+  "valid_range": "Fa/C0 = 0.014 to 0.56",
+  "columns": {
+    "fa_c0": {"unit": "1", "description": "Fa / C0 (axial load over basic static load rating)"},
+    "e": {"unit": "1", "description": "limit e of Fa/(V Fr)"},
+    "y2": {"unit": "1", "description": "axial factor Y2 (with X2 = 0.56)"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "rows": [
+    {"fa_c0": 0.014, "e": 0.19, "y2": 2.30, "source": "shigley", "locator": "Table 11-1 (Equivalent Radial Load Factors for Ball Bearings)"},
+    {"fa_c0": 0.021, "e": 0.21, "y2": 2.15, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.028, "e": 0.22, "y2": 1.99, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.042, "e": 0.24, "y2": 1.85, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.056, "e": 0.26, "y2": 1.71, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.070, "e": 0.27, "y2": 1.63, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.084, "e": 0.28, "y2": 1.55, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.110, "e": 0.30, "y2": 1.45, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.17, "e": 0.34, "y2": 1.31, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.28, "e": 0.38, "y2": 1.15, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.42, "e": 0.42, "y2": 1.04, "source": "shigley", "locator": "Table 11-1"},
+    {"fa_c0": 0.56, "e": 0.44, "y2": 1.00, "source": "shigley", "locator": "Table 11-1"}
+  ],
+  "checks": [{"at": 0.097, "column": "y2", "expected": 1.50, "rel_tol": 1e-9, "source": "hand: midpoint of 0.084 and 0.110 -> (1.55 + 1.45)/2 = 1.50"}]
+}

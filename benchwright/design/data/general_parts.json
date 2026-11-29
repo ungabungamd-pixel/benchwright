@@ -1,0 +1,3480 @@
+{
+ "_about": "Benchwright general parts catalog: real, purchasable hobby parts (controllers, SBCs, cameras, motors, drivers, sensors, load cells, displays, inputs, power, lights, pumps, fans, bearings, motion parts, slingshot elastics and ammo, fasteners, hardware and raw stock) for designing DIY hardware projects. Every number was read in November 2026 from the page cited in that entry: dimensions, masses and electrical/mechanical specs from the maker's datasheet, drawing or product page ('datasheet'), and the single-unit list price from the shop page ('price_source'). Nothing was estimated; where no fetched page stated a value it is null and 'notes' says why. Unit conversions (kg*cm to N*cm, inches to mm, etc.) and hole centres derived from dimensioned, symmetric drawings are shown in each entry's notes. Prices are a snapshot (some items were out of stock or on sale when read, noted per entry) and should be re-checked before buying; mount_holes are measured from the board's lower-left corner.",
+ "parts": [
+  {
+   "id": "esp32-devkitc-v4-wroom-32e",
+   "name": "Espressif ESP32-DevKitC V4 (ESP32-WROOM-32E, 4 MB)",
+   "family": "controller",
+   "dims_mm": [
+    55.3,
+    28.0,
+    12.9
+   ],
+   "mount_holes": null,
+   "mass_g": 9.6,
+   "price_usd": 15.0,
+   "price_source": "https://www.adafruit.com/product/3269",
+   "datasheet": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+   "read": "2026-11",
+   "specs": {
+    "logic_v": 3.3,
+    "gpio": null,
+    "adc": 18,
+    "pwm": 16,
+    "i2c": true,
+    "spi": true,
+    "uart": 3,
+    "wifi": true,
+    "ble": true,
+    "usb": "micro",
+    "flash_mb": 4,
+    "ram_kb": 520,
+    "active_ma": 100,
+    "deep_sleep_ua": 10,
+    "camera_interface": false
+   },
+   "notes": "Dims/mass from Adafruit 3269 (55.3 x 28.0 x 12.9 mm incl. headers, 9.6 g; Adafruit says it has shipped with the WROOM-32E since Oct 2023; Adafruit says the on-board regulator supplies 3.3 V). Espressif dimension drawing: PCB 48.26 x 27.94 mm, antenna overhangs 6.04 mm past the PCB end, header rows 25.40 mm apart at 2.54 mm pitch. The board has NO mounting holes. Micro-USB and 4 MB flash are from the Espressif DevKitC user guide (https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html). adc/pwm/uart/ram are ESP32 chip figures from ESP32 Series Datasheet v5.3 (https://documentation.espressif.com/esp32_datasheet_en.pdf): 18-ch 12-bit SAR ADC, LED PWM up to 16 ch, 3 UART, 2 I2C, 4 SPI, 520 KB SRAM, 34 programmable GPIOs on the chip. The user guide gives no total GPIO count for the board headers, so gpio=null. active_ma=100 is the chip's typical 'Receive 802.11b/g/n 95~100 mA' (3.3 V, 25 C). TX draws up to 240 mA (802.11b at 19.5 dBm). Modem-sleep is 30~68 mA at 240 MHz dual-core. deep_sleep_ua=10 is the chip's 'RTC timer + RTC memory' figure; the whole board draws more (LDO, USB-UART bridge, power LED). DigiKey ESP32-DEVKITC-32E is $10.00 qty 1 (https://www.digikey.com/en/products/detail/espressif-systems/ESP32-DEVKITC-32E/12091810). Power from exactly one of: micro-USB, 5V pin, or 3V3 pin."
+  },
+  {
+   "id": "seeed-xiao-esp32c3",
+   "name": "Seeed Studio XIAO ESP32C3",
+   "family": "controller",
+   "dims_mm": [
+    21,
+    17.8,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 4.9,
+   "price_source": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
+   "datasheet": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+   "read": "2026-11",
+   "specs": {
+    "logic_v": null,
+    "gpio": 11,
+    "adc": 4,
+    "pwm": 11,
+    "i2c": true,
+    "spi": true,
+    "uart": 1,
+    "wifi": true,
+    "ble": true,
+    "usb": "c",
+    "flash_mb": 4,
+    "ram_kb": 400,
+    "active_ma": 75,
+    "deep_sleep_ua": 44,
+    "camera_interface": false
+   },
+   "notes": "Neither the wiki nor the shop page publishes height or mass (null). No mounting holes (castellated module). The wiki's spec table says 1x UART but its Features list says '2xUART', so Seeed's own page conflicts. A3 is on ADC2, and Seeed recommends A0-A2 for analog reads. active_ma 75 is Wi-Fi active mode. Modem-sleep is 25 mA and light-sleep 4 mA; BLE modem-sleep is 27 mA. Deep sleep is 44 uA in the spec table (the Features list says about 43 uA), measured with 3.8 V on the BAT pin. Input is 5 V via VIN or a 3.7 V Li-ion on BAT. The shop page gives the on-board charger as 380 mA fast / 40 mA trickle and the 3V3 output as max 500 mA. The fetched pages do not state the logic level, so logic_v is null. The $4.90 price is shown next to a pin-header option selector."
+  },
+  {
+   "id": "arduino-nano-every",
+   "name": "Arduino Nano Every (ABX00028, ATmega4809)",
+   "family": "controller",
+   "dims_mm": [
+    43.18,
+    17.78,
+    null
+   ],
+   "mount_holes": {
+    "d_mm": 1.65,
+    "at_mm": [
+     [
+      1.27,
+      1.27
+     ],
+     [
+      41.91,
+      1.27
+     ],
+     [
+      1.27,
+      16.51
+     ],
+     [
+      41.91,
+      16.51
+     ]
+    ]
+   },
+   "mass_g": null,
+   "price_usd": 13.29,
+   "price_source": "https://www.digikey.com/en/products/detail/arduino/ABX00028/10239971",
+   "datasheet": "https://docs.arduino.cc/resources/datasheets/ABX00028-datasheet.pdf",
+   "read": "2026-11",
+   "specs": {
+    "logic_v": 5,
+    "gpio": null,
+    "adc": null,
+    "pwm": 5,
+    "i2c": true,
+    "spi": true,
+    "uart": null,
+    "wifi": false,
+    "ble": false,
+    "usb": "micro",
+    "flash_mb": 0.048,
+    "ram_kb": 6,
+    "active_ma": null,
+    "deep_sleep_ua": null,
+    "camera_interface": false
+   },
+   "notes": "Board outline drawing (datasheet sec. 7.1): 43.18 x 17.78 mm, 4 holes of dia 1.65 mm, each 1.27 mm in from the edges, so hole spacing is 40.64 x 15.24 mm (coordinates are 1.27, 43.18-1.27 = 41.91, and 17.78-1.27 = 16.51). Height and mass are not given. ATmega4809: 48 kB flash (= 0.048 MB), 6 kB SRAM, 256 B EEPROM, 20 MHz, 1 SPI, 1 TWI (I2C). The chip has 4 USARTs, but the datasheet does not state a board UART count. The datasheet says the board 'is 5V compatible' and is a drop-in replacement for the standard Nano. The 5 PWM pins are counted from the datasheet pin table (D3, D5, D6, D9, D10). The datasheet text I parsed gives no total GPIO or analog counts, so those are null. Every row of the datasheet's power consumption table is 'TBC', so active and sleep currents are null. USB is micro (J1). VIN takes up to 21 V via the MPM3610 buck; the 3.3 V LDO is recommended for max 200 mA. The Arduino store pages returned HTTP 429, so the price is from DigiKey (3,311 in stock)."
+  },
+  {
+   "id": "raspberry-pi-pico-w",
+   "name": "Raspberry Pi Pico W (RP2040 + CYW43439)",
+   "family": "controller",
+   "dims_mm": [
+    51,
+    21,
+    1
+   ],
+   "mount_holes": {
+    "d_mm": 2.1,
+    "at_mm": [
+     [
+      2.0,
+      4.8
+     ],
+     [
+      2.0,
+      16.2
+     ],
+     [
+      49.0,
+      4.8
+     ],
+     [
+      49.0,
+      16.2
+     ]
+    ]
+   },
+   "mass_g": null,
+   "price_usd": 6.0,
+   "price_source": "https://www.adafruit.com/product/5526",
+   "datasheet": "https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-3-pico-w-datasheet.pdf",
+   "read": "2026-11",
+   "specs": {
+    "logic_v": 3.3,
+    "gpio": 26,
+    "adc": 3,
+    "pwm": 16,
+    "i2c": true,
+    "spi": true,
+    "uart": 2,
+    "wifi": true,
+    "ble": true,
+    "usb": "micro",
+    "flash_mb": 2,
+    "ram_kb": 264,
+    "active_ma": null,
+    "deep_sleep_ua": null,
+    "camera_interface": false
+   },
+   "notes": "Datasheet Fig. 3: PCB 51 x 21 x 1 mm. The 1 mm is PCB thickness only; the micro-USB overhangs the top edge, so add headers and components for real height. Four drilled holes of 2.1 mm (+/-0.05). The drawing gives 11.4 mm between holes across the 21 mm width and 2 mm from each short edge to the hole centres. Coordinates here: x runs along the 51 mm length and y across the 21 mm width. y = (21-11.4)/2 = 4.8 and 16.2, since the holes are drawn symmetric about the centreline. x = 2 and 51-2 = 49 (48.26 mm is the pin-row length, not the hole spacing). Keep material away from the antenna at the end opposite the USB (a 14 x 9 mm cutout is recommended). VSYS 1.8-5.5 V; VBUS 5 V +/-10%; keep the 3V3 pin load under 300 mA. 26 GPIO exposed, 3 usable as ADC (GPIO26-28); 2x UART, 2x I2C, 2x SPI, 16 PWM channels; 2 MB QSPI flash; 264 kB SRAM; 802.11n 2.4 GHz + Bluetooth 5.2. This datasheet revision gives no typical or sleep current figures, so active_ma and deep_sleep_ua are null. The Adafruit page does not list mass."
+  },
+  {
+   "id": "arduino-uno-r4-minima",
+   "name": "Arduino UNO R4 Minima (ABX00080, Renesas RA4M1)",
+   "family": "controller",
+   "dims_mm": [
+    68.58,
+    53.34,
+    null
+   ],
+   "mount_holes": {
+    "d_mm": 3.2,
+    "at_mm": [
+     [
+      13.97,
+      2.54
+     ],
+     [
+      15.24,
+      50.8
+     ],
+     [
+      66.04,
+      7.62
+     ],
+     [
+      66.04,
+      35.56
+     ]
+    ]
+   },
+   "mass_g": null,
+   "price_usd": 20.0,
+   "price_source": "https://www.digikey.com/en/products/detail/arduino/ABX00080/20371542",
+   "datasheet": "https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf",
+   "read": "2026-11",
+   "specs": {
+    "logic_v": 5,
+    "gpio": 14,
+    "adc": 6,
+    "pwm": 6,
+    "i2c": true,
+    "spi": true,
+    "uart": 1,
+    "wifi": false,
+    "ble": false,
+    "usb": "c",
+    "flash_mb": 0.256,
+    "ram_kb": 32,
+    "active_ma": 33.39,
+    "deep_sleep_ua": null,
+    "camera_interface": false
+   },
+   "notes": "Datasheet sec. 11 drawing: board 68.58 x 53.34 mm, PCB 1 mm, holes '4x R1.6 mm' (dia 3.2). Origin is the lower-left corner with the USB-C and barrel jack on the left edge, as drawn. Hole positions read from the drawing: lower-left hole 13.97 mm from the left edge and 2.54 mm from the bottom. Upper-left hole 15.24 mm from the left and 2.54 mm from the top (y = 53.34-2.54 = 50.8). Both right holes are 2.54 mm from the right edge (x = 68.58-2.54 = 66.04). Lower-right hole 7.62 mm above the bottom; upper-right hole 17.78 mm below the top (y = 53.34-17.78 = 35.56). The drawing's dimension leaders are dense, so verify against the CAD zip before drilling. Overall height is not stated (the side view shows an 8.5 mm component-height dimension). I/O: 14 digital (D0-D13), 6 analog (A0-A5, up to 14-bit), 6 PWM (D3, 5, 6, 9, 10, 11), 1 UART, 1 SPI, 1 I2C, CAN (needs a transceiver), 12-bit DAC. Memory: 256 kB flash, 32 kB SRAM, 8 kB EEPROM. active_ma is typ 33.39 mA (min 29.71, max 36.98) running the default blink firmware on USB-C power. Recommended VIN is 6-24 V. The Arduino store pages returned HTTP 429, so the price is from DigiKey ($20.00, 4,270 in stock). A search snippet shows store-usa.arduino.cc at $20.00 too."
+  },
+  {
+   "id": "raspberry-pi-zero-2-w",
+   "name": "Raspberry Pi Zero 2 W",
+   "family": "sbc",
+   "dims_mm": [
+    65.0,
+    30.0,
+    5.3
+   ],
+   "mount_holes": {
+    "d_mm": null,
+    "at_mm": [
+     [
+      3.5,
+      3.5
+     ],
+     [
+      61.5,
+      3.5
+     ],
+     [
+      3.5,
+      26.5
+     ],
+     [
+      61.5,
+      26.5
+     ]
+    ]
+   },
+   "mass_g": 10.0,
+   "price_usd": 19.05,
+   "price_source": "https://www.adafruit.com/product/5291",
+   "datasheet": "https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008359-DS-1-raspberry-pi-zero-2-w-product-brief.pdf",
+   "read": "2026-11",
+   "specs": {
+    "logic_v": null,
+    "gpio": "40-pin HAT-compatible footprint (unpopulated)",
+    "wifi": true,
+    "ble": true,
+    "usb": "micro (1x USB 2.0 OTG)",
+    "csi_camera": true,
+    "supply_v": 5,
+    "supply_a": 2.5,
+    "idle_w": null,
+    "load_w": null
+   },
+   "notes": "Product brief drawing: 65 x 30 mm, holes 3.5 mm in from each edge, so spacing is 58 mm (65-3.5-3.5) x 23 mm. The product brief does not dimension the hole diameter (d_mm null). Height 5.3 mm and mass 10.0 g are from Adafruit (no header). The fetched pages do not state the logic level, so logic_v is null. The brief says 'Input power: 5V DC 2.5A'. The Raspberry Pi docs power table (https://www.raspberrypi.com/documentation/computers/raspberry-pi.html) gives a recommended PSU of 2A and a typical bare-board active current of 350 mA (= 1.75 W at 5 V). That figure is neither idle nor load, so it is kept out of idle_w/load_w. The camera needs the narrower Zero FPC cable. Adafruit lists the board OUT OF STOCK at $19.05 (the with-header variant 6008 is also out of stock)."
+  },
+  {
+   "id": "raspberry-pi-5-2gb",
+   "name": "Raspberry Pi 5 (2 GB)",
+   "family": "sbc",
+   "dims_mm": [
+    85,
+    56,
+    null
+   ],
+   "mount_holes": {
+    "d_mm": 2.7,
+    "at_mm": [
+     [
+      3.5,
+      3.5
+     ],
+     [
+      61.5,
+      3.5
+     ],
+     [
+      3.5,
+      52.5
+     ],
+     [
+      61.5,
+      52.5
+     ]
+    ]
+   },
+   "mass_g": null,
+   "price_usd": 77.5,
+   "price_source": "https://www.pishop.us/product/raspberry-pi-5-2gb/",
+   "datasheet": "https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008348-DS-10-raspberry-pi-5-product-brief.pdf",
+   "read": "2026-11",
+   "specs": {
+    "logic_v": null,
+    "gpio": "40-pin header",
+    "wifi": true,
+    "ble": true,
+    "usb": "2x USB 3.0 + 2x USB 2.0 (power via USB-C)",
+    "csi_camera": true,
+    "supply_v": 5,
+    "supply_a": 5,
+    "idle_w": null,
+    "load_w": null
+   },
+   "notes": "Product brief physical spec: board 85 x 56 mm. Mounting holes are dia 2.7; the separate dia 3 hole near the top-right is the fan/other hole. Holes are 58 x 49 mm apart, and the left holes are 3.5 mm from the left edge (x = 3.5, 61.5). The vertical offset of the bottom holes is not dimensioned: y = (56-49)/2 = 3.5 and 52.5 assumes the hole pattern is centred, which matches the drawing but is a derivation. Overall height is not given. The brief says '5V/5A DC power via USB-C, with Power Delivery support'. It has 2x 4-lane MIPI camera/display transceivers; the Pi 5 uses the 22-pin mini FPC, so a Camera Module needs an adapter cable. Radios: dual-band 802.11ac, Bluetooth 5.0/BLE. Also PCIe 2.0 x1. The brief's list price for 2GB is $77.50, matching PiShop's $77.50. PiShop shows it OUT OF STOCK, max 1 per order. SparkFun lists DEV-26125 at $70.00, also out of stock with backorders paused. Raspberry Pi docs power table (https://www.raspberrypi.com/documentation/computers/raspberry-pi.html): typical bare-board active current 800 mA (= 4.0 W at 5 V); USB peripheral limit 1.6 A (600 mA on a 3 A supply). The docs also say it 'consumes around 1 W to 1.4 W of power when turned off' by default. No idle or load W is published, so both are null. The fetched brief does not state the logic level."
+  },
+  {
+   "id": "rpi-camera-module-3",
+   "name": "Raspberry Pi Camera Module 3 (standard, IMX708, autofocus)",
+   "family": "camera",
+   "dims_mm": [
+    25,
+    24,
+    11.5
+   ],
+   "mount_holes": {
+    "d_mm": 2.2,
+    "at_mm": [
+     [
+      2.0,
+      2.0
+     ],
+     [
+      23.0,
+      2.0
+     ],
+     [
+      2.0,
+      14.5
+     ],
+     [
+      23.0,
+      14.5
+     ]
+    ]
+   },
+   "mass_g": null,
+   "price_usd": 29.25,
+   "price_source": "https://www.adafruit.com/product/5657",
+   "datasheet": "https://pip-assets.raspberrypi.com/categories/786-raspberry-pi-camera-module-3/documents/RP-008151-DS-1-camera-module-3-product-brief.pdf",
+   "read": "2026-11",
+   "specs": {
+    "sensor": "Sony IMX708",
+    "resolution_mp": 11.9,
+    "interface": "csi",
+    "fov_deg": 75,
+    "fov_basis": "diagonal",
+    "focal_mm": 4.74,
+    "pixel_um": 1.4,
+    "focus": "auto"
+   },
+   "notes": "Product brief: 25 x 24 x 11.5 mm (the drawing shows a 25 x 23.862 mm PCB, 1.12 mm thick, 11.3 mm overall). Optics: FOV 75 deg diagonal, 66 deg horizontal, 41 deg vertical; F1.8; focus range 10 cm to infinity (PDAF); 4608 x 2592 px; 7.4 mm sensor diagonal. Cable: 15 x 1 mm FPC, 200 mm. Holes are dia 2.2 mm. The drawing dimensions the hole centres 2.0 mm from the right edge and 2.0 mm from the bottom edge, with the top holes 14.5 mm above the bottom edge. The left holes are taken as 2.0 mm from the left edge by symmetry (21 mm hole spacing across 25 mm). Origin is the lower-left corner with the FPC connector at the bottom. Same PCB and holes as Camera Module 2. Pi 5 and Zero need adapter cables."
+  },
+  {
+   "id": "rpi-camera-module-3-wide",
+   "name": "Raspberry Pi Camera Module 3 Wide (IMX708, 120 deg)",
+   "family": "camera",
+   "dims_mm": [
+    25,
+    24,
+    12.4
+   ],
+   "mount_holes": {
+    "d_mm": 2.2,
+    "at_mm": [
+     [
+      2.0,
+      2.0
+     ],
+     [
+      23.0,
+      2.0
+     ],
+     [
+      2.0,
+      14.5
+     ],
+     [
+      23.0,
+      14.5
+     ]
+    ]
+   },
+   "mass_g": null,
+   "price_usd": 38.5,
+   "price_source": "https://www.adafruit.com/product/5658",
+   "datasheet": "https://pip-assets.raspberrypi.com/categories/786-raspberry-pi-camera-module-3/documents/RP-008151-DS-1-camera-module-3-product-brief.pdf",
+   "read": "2026-11",
+   "specs": {
+    "sensor": "Sony IMX708",
+    "resolution_mp": 11.9,
+    "interface": "csi",
+    "fov_deg": 120,
+    "fov_basis": "diagonal",
+    "focal_mm": 2.75,
+    "pixel_um": 1.4,
+    "focus": "auto"
+   },
+   "notes": "Same board and holes as the standard Camera Module 3 (see that entry for how the holes were derived). Wide lens: focal 2.75 mm, F2.2, 120 deg diagonal / 102 deg horizontal / 67 deg vertical, focus 5 cm to infinity. Height is 12.4 mm per the brief text (the drawing shows 12 overall). Adafruit lists it OUT OF STOCK at $38.50."
+  },
+  {
+   "id": "esp32-cam-ai-thinker",
+   "name": "ESP32-CAM (AI-Thinker, OV2640) - CANADUINO 26387",
+   "family": "controller",
+   "dims_mm": [
+    40.5,
+    27,
+    4.5
+   ],
+   "mount_holes": null,
+   "mass_g": 10,
+   "price_usd": 19.99,
+   "price_source": "https://www.digikey.com/en/products/detail/canaduino/26387/14319859",
+   "datasheet": "https://www.universal-solder.ca/downloads/ESP32-CAM.pdf",
+   "read": "2026-11",
+   "specs": {
+    "logic_v": null,
+    "gpio": 9,
+    "adc": null,
+    "pwm": null,
+    "i2c": true,
+    "spi": true,
+    "uart": null,
+    "wifi": true,
+    "ble": true,
+    "usb": null,
+    "flash_mb": 4,
+    "ram_kb": 520,
+    "active_ma": 180,
+    "deep_sleep_ua": 6000,
+    "camera_interface": true
+   },
+   "notes": "AI-Thinker ESP32-CAM sold by CANADUINO via DigiKey ($19.99 qty 1, 4 in stock, Active). Vendor datasheet: size 27 x 40.5 x 4.5 +/-0.2 mm. That is the board only; the OV2640 module on its flex adds height, which is not given. Memory: 32 Mbit (4 MB) SPI flash, 520 KB SRAM + 8 MB PSRAM. Supply 4.75-5.25 V. Current: 180 mA at 5 V with the flash LED off, 310 mA at 5 V with the flash LED at full. Deep sleep is 6 mA at 5 V (= 6000 uA), a board-level figure far above a bare ESP32. The board has no USB (program it via a UART adapter), so usb is null. IO count 9 and weight 10 g come from the DFRobot DFR0602 datasheet for the same AI-Thinker board (https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/694/DFR0602_Web.pdf). That datasheet also says to use a supply of at least 5V 2A to avoid ripple in the image. DigiKey marks DFR0602 itself Obsolete, and Waveshare's ESP32-CAM is discontinued. Camera: OV2640, 2 MP (1600 x 1200), DVP. These vendors do not publish the lens FOV. No mounting holes."
+  },
+  {
+   "id": "adafruit-ov5640-72deg-af",
+   "name": "Adafruit OV5640 Camera Breakout - 72 Degree Lens with Autofocus (5840)",
+   "family": "camera",
+   "dims_mm": [
+    35.7,
+    23.0,
+    17.5
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 9.95,
+   "price_source": "https://www.adafruit.com/product/5840",
+   "datasheet": "https://learn.adafruit.com/adafruit-ov5640-camera-breakout",
+   "read": "2026-11",
+   "specs": {
+    "sensor": "OmniVision OV5640",
+    "resolution_mp": 5,
+    "interface": "dvp",
+    "fov_deg": 72,
+    "fov_basis": null,
+    "focal_mm": null,
+    "pixel_um": null,
+    "focus": "auto"
+   },
+   "notes": "Adafruit page: 35.7 x 23.0 x 17.5 mm. The 72-degree lens is described as 'non-distorting', but the page does not say diagonal or horizontal, so fov_basis is null. Autofocus motor: it needs AF firmware loaded over I2C and the VM jumper shorted, which puts 3.3 V on DATA1. 8-bit parallel data (DVP) with I2C control. 2x9 header plus a breadboard-friendly duplicate strip 0.3 in apart. Internal or external 24 MHz XCLK. The page gives no focal length or pixel size (the OV5640 datasheet was not fetched). Mounting holes are not published. OUT OF STOCK at Adafruit ($9.95 for 1-9 pcs). The 120 deg fisheye AF version (product 5838) is $14.95 and also out of stock."
+  },
+  {
+   "id": "pololu-2267-nema17-42x38-1p7a",
+   "name": "Pololu #2267 Stepper Motor: Bipolar, 200 Steps/Rev, 42x38mm, 2.8V, 1.7 A/Phase (SOYO SY42STH38-1684A)",
+   "family": "motor_stepper",
+   "dims_mm": [
+    42.3,
+    42.3,
+    38
+   ],
+   "mount_holes": {
+    "d_mm": 3.0,
+    "at_mm": [
+     [
+      5.65,
+      5.65
+     ],
+     [
+      36.65,
+      5.65
+     ],
+     [
+      5.65,
+      36.65
+     ],
+     [
+      36.65,
+      36.65
+     ]
+    ]
+   },
+   "mass_g": 285,
+   "price_usd": 35.12,
+   "price_source": "https://www.pololu.com/product/2267/specs",
+   "datasheet": "https://www.pololu.com/file/0J714/SY42STH38-1684A.pdf",
+   "read": "2026-11",
+   "specs": {
+    "frame": "NEMA 17",
+    "step_deg": 1.8,
+    "holding_torque_ncm": 36,
+    "rated_current_a": 1.68,
+    "phase_resistance_ohm": 1.65,
+    "rotor_inertia_gcm2": null,
+    "shaft_d_mm": 5,
+    "shaft_len_mm": 24,
+    "body_len_mm": 38,
+    "mount_hole_spacing_mm": 31,
+    "mount_thread": "M3, 4.5 mm deep (4 holes)"
+   },
+   "notes": "Values from Pololu specs page and the SOYO drawing PDF (rated 2.8 V, 1.68 A, 1.65 ohm, 3.2 mH, holding torque 36 N*cm; Pololu page says 51 oz*in: 51*0.7062 = 36.0 N*cm). Drawing: 42.3 max square face, 38+/-1 body, 5 mm D-shaft 24+/-1 mm from flange, 22 mm pilot boss (~2 mm tall per typical NEMA17, not dimensioned here), 4x M3 tapped 4.5 deep on 31+/-0.2 mm square. mount_holes at_mm computed from drawing: face centre 21.15 +/- 15.5 mm; d_mm is the M3 tapped thread nominal, not a clearance hole. Rotor inertia not given on page or drawing. Weight 285 g from Pololu page (not on drawing). 4 leads, 300 mm."
+  },
+  {
+   "id": "pololu-1200-nema17-42x48-1p2a",
+   "name": "Pololu #1200 Stepper Motor: Unipolar/Bipolar, 200 Steps/Rev, 42x48mm, 4V, 1.2 A/Phase (SOYO SY42STH47-1206A)",
+   "family": "motor_stepper",
+   "dims_mm": [
+    42.3,
+    42.3,
+    47
+   ],
+   "mount_holes": {
+    "d_mm": 3.0,
+    "at_mm": [
+     [
+      5.65,
+      5.65
+     ],
+     [
+      36.65,
+      5.65
+     ],
+     [
+      5.65,
+      36.65
+     ],
+     [
+      36.65,
+      36.65
+     ]
+    ]
+   },
+   "mass_g": 350,
+   "price_usd": 43.12,
+   "price_source": "https://www.pololu.com/product/1200/specs",
+   "datasheet": "https://www.pololu.com/file/0J685/SY42STH47-1206A.pdf",
+   "read": "2026-11",
+   "specs": {
+    "frame": "NEMA 17",
+    "step_deg": 1.8,
+    "holding_torque_ncm": 31.1,
+    "rated_current_a": 1.2,
+    "phase_resistance_ohm": 3.3,
+    "rotor_inertia_gcm2": 68,
+    "shaft_d_mm": 5,
+    "shaft_len_mm": 24,
+    "body_len_mm": 47,
+    "mount_hole_spacing_mm": 31,
+    "mount_thread": "M3, 4.5 mm min depth (4 holes)"
+   },
+   "notes": "Datasheet holding torque 3.17 kg*cm * 9.807 = 31.1 N*cm (Pololu page: 44 oz*in = 31.1 N*cm). 6-lead unipolar/bipolar. Pololu page lists 42.3 x 48 mm body and 350 g; the SOYO drawing shows body 47+/-1 mm and weight 0.365 kg - dims use drawing 47, mass uses Pololu page 350 g (datasheet says 365 g). Rotor inertia 68 g*cm2 and detent 200 g*cm from datasheet. mount_holes at_mm computed from drawing (42.3 square, 31 mm hole square centred); d_mm = M3 tapped thread nominal."
+  },
+  {
+   "id": "stepperonline-17hs08-1004s-nema17-pancake",
+   "name": "STEPPERONLINE/OYOSTEPPER 17HS08-1004S NEMA 17 pancake stepper, 42x42x20 mm, 1.0 A, 13 N*cm",
+   "family": "motor_stepper",
+   "dims_mm": [
+    42,
+    42,
+    20
+   ],
+   "mount_holes": {
+    "d_mm": 3.0,
+    "at_mm": [
+     [
+      5.5,
+      5.5
+     ],
+     [
+      36.5,
+      5.5
+     ],
+     [
+      5.5,
+      36.5
+     ],
+     [
+      36.5,
+      36.5
+     ]
+    ]
+   },
+   "mass_g": 150,
+   "price_usd": 11.17,
+   "price_source": "https://oyostepper.com/goods-31-Nema-17-Stepper-Motor-Bipolar-18-deg-13Ncm-184ozin-1A-35V-42x42x20mm-4-Wires.html",
+   "datasheet": "https://www.oyostepper.com/images/upload/File/17HS08-1004S.pdf",
+   "read": "2026-11",
+   "specs": {
+    "frame": "NEMA 17",
+    "step_deg": 1.8,
+    "holding_torque_ncm": 13,
+    "rated_current_a": 1.0,
+    "phase_resistance_ohm": 3.5,
+    "rotor_inertia_gcm2": 15,
+    "shaft_d_mm": 5,
+    "shaft_len_mm": 20,
+    "body_len_mm": 20,
+    "mount_hole_spacing_mm": 31,
+    "mount_thread": "M3, 4.5 mm min depth (4 holes)"
+   },
+   "notes": "omc-stepperonline.com returned HTTP 403 to every fetch, so this uses StepperOnline's sister store OYOSTEPPER (same part number) page + its drawing PDF. Drawing: 42 max square, 31+/-0.1 hole square, 4-M3 depth 4.5 min, 22 mm pilot, 5 mm shaft 20+/-1 from flange (D-flat 16.5 long, 4.5 across flat), body 20, 3.5 V, 1.0 A, 3.5 ohm, 4.5 mH, 0.13 N*m = 13 N*cm, rotor inertia 15 g*cm2, 0.15 kg. Page text says 140 g in description and 150 g in spec table; used 150 (matches drawing). NOTE: StepperOnline's own listing (search snippet only, not fetched) quotes 16 N*cm for this part number - treat torque as ~13-16 N*cm. mount_holes at_mm computed from drawing (21 +/- 15.5); d_mm is M3 thread nominal."
+  },
+  {
+   "id": "adafruit-324-nema17-12v-350ma",
+   "name": "Adafruit #324 Stepper motor - NEMA-17 size - 200 steps/rev, 12V 350mA",
+   "family": "motor_stepper",
+   "dims_mm": [
+    42,
+    42,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 14.0,
+   "price_source": "https://www.adafruit.com/product/324",
+   "datasheet": "https://cdn-shop.adafruit.com/product-files/324/P324+C140-A+datasheet.jpg",
+   "read": "2026-11",
+   "specs": {
+    "frame": "NEMA 17",
+    "step_deg": 1.8,
+    "holding_torque_ncm": 20,
+    "rated_current_a": 0.35,
+    "phase_resistance_ohm": 35,
+    "rotor_inertia_gcm2": null,
+    "shaft_d_mm": 5,
+    "shaft_len_mm": 24,
+    "body_len_mm": null,
+    "mount_hole_spacing_mm": 31,
+    "mount_thread": "M3"
+   },
+   "notes": "High-resistance 12 V winding (35 ohm) - good match for L298N/TB6612/DRV8833-class H-bridges and Adafruit Motor Shield rather than chopper drivers. Page: 42 mm square body, 31 mm square M3 holes, 5 mm shaft 24 mm long with flat, 28 oz*in / 20 N*cm / 2 kg*cm. Body length and weight not stated on the product page; datasheet is a JPG I did not read, so body_len_mm, mass_g, mount_holes left null (hole spacing is from the page text only)."
+  },
+  {
+   "id": "adafruit-858-28byj48-5v-1-16",
+   "name": "Adafruit #858 Small Reduction Stepper Motor - 5VDC 32-Step 1/16 Gearing (28BYJ-48 type)",
+   "family": "stepper_geared",
+   "dims_mm": [
+    28,
+    28,
+    20
+   ],
+   "mount_holes": null,
+   "mass_g": 37,
+   "price_usd": 4.95,
+   "price_source": "https://www.adafruit.com/product/858",
+   "datasheet": "https://cdn-shop.adafruit.com/datasheets/28byj48dimension.jpg",
+   "read": "2026-11",
+   "specs": {
+    "supply_v": 5,
+    "steps_per_rev_output": "516 (32 full steps/rev motor x 16.128 gearing, per Adafruit page)",
+    "gear_ratio": 16.128,
+    "pull_in_torque_ncm": null,
+    "holding_torque_ncm": 1.47,
+    "max_rpm": 6
+   },
+   "notes": "IMPORTANT: Adafruit's current 28BYJ-48 has 1/16.128 gearing (page: 1/64 units shipped Jan-Nov 2021, back to 1/16 since Nov 2021) - most generic 28BYJ-48s are ~1/64 (~2048 steps/rev). Holding torque 150 gf*cm = 0.150 kg*cm * 9.807 = 1.47 N*cm (page also says 15 N*mm). ~6 RPM at 5 V, ~12 RPM overdriven at 9 V. Unipolar, 5-wire, ~42 ohm per winding. Body 28 mm dia x 20 mm tall plus 9 mm shaft (5 mm dia, flatted). Dimension drawing (JPG, read): mounting ears 2x dia 4.2+/-0.15 holes at 35+/-0.2 mm spacing, ears R3.5 / 7 mm wide, shaft offset 8 mm from body centre, shaft 5 mm with 3 mm across flats, 10+/-0.5 mm shaft protrusion (6 mm flatted); mount_holes left null because hole positions relative to a rectangular body corner are not meaningful for this round body - use 35 mm spacing on the body-centre line. Needs a driver (e.g. ULN2003 board)."
+  },
+  {
+   "id": "adafruit-918-28byj48-12v-1-16",
+   "name": "Adafruit #918 Small Reduction Stepper Motor - 12VDC 32-Step 1/16 Gearing (28BYJ-48 type)",
+   "family": "stepper_geared",
+   "dims_mm": [
+    28,
+    28,
+    20
+   ],
+   "mount_holes": null,
+   "mass_g": 37,
+   "price_usd": 4.95,
+   "price_source": "https://www.adafruit.com/product/918",
+   "datasheet": "https://cdn-shop.adafruit.com/datasheets/28byj48dimension.jpg",
+   "read": "2026-11",
+   "specs": {
+    "supply_v": "5-12",
+    "steps_per_rev_output": "page inconsistent: spec says 2052; description says 32 steps x 1/16.128 (~516)",
+    "gear_ratio": 16.128,
+    "pull_in_torque_ncm": null,
+    "holding_torque_ncm": 0.61,
+    "max_rpm": 20
+   },
+   "notes": "Holding torque at 12 V: 62 gf*cm = 0.062 kg*cm * 9.807 = 0.61 N*cm (page: 6 N*mm). ~20 RPM at 12 V, ~12 RPM at 9 V per description. Adafruit page lists both 2052 steps/rev and 1/16.128 gearing - the two disagree; verify on your unit. Same mechanical drawing as #858 (2x dia 4.2 ears at 35 mm, 5 mm flatted shaft offset 8 mm). Weight 37 g."
+  },
+  {
+   "id": "protosupplies-28byj48-uln2003a-board",
+   "name": "ProtoSupplies MOT-1 Stepper Motor (28BYJ-48, 5V, 64:1) with ULN2003A Driver Board",
+   "family": "motor_driver",
+   "dims_mm": [
+    25,
+    18,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 2.95,
+   "price_source": "https://protosupplies.com/product/stepper-motor-with-uln2003a-driver-board/",
+   "datasheet": "https://protosupplies.com/product/stepper-motor-with-uln2003a-driver-board/",
+   "read": "2026-11",
+   "specs": {
+    "motor_type": "stepper",
+    "supply_v_min": null,
+    "supply_v_max": null,
+    "current_a_cont": null,
+    "current_a_peak": null,
+    "channels": 4,
+    "microstep_max": null,
+    "logic_v": null
+   },
+   "notes": "Kit price $2.95 is motor + ULN2003A board together, and the page showed SOLD OUT at read time. Board: 25 x 18 mm per page (as stated - many generic ULN2003 boards are larger, ~35 x 32 mm, so measure yours), ULN2003A 7-channel Darlington with 4 channels used, 1x6 header (VDD, IN1-IN4, GND), 5-pin keyed motor connector, 4 LEDs. Motor (per page): 5 VDC, 240 mA typical, 4-phase unipolar, 64:1 gearing, 28 mm dia x 20 mm, 42 mm across mounting ears, 5 mm shaft (3 mm across flats) 8 mm long. No supply range, current rating, mounting holes or weight published for the board; no datasheet linked (ULN2003A chip datasheet not fetched). I could not find a ULN2003 board at Adafruit/SparkFun/Pololu/DigiKey/Seeed (Seeed's Gear Stepper Motor Driver Pack is listed as retired)."
+  },
+  {
+   "id": "pololu-1101-micro-metal-gearmotor-100-1-hp-6v",
+   "name": "Pololu #1101 100:1 Micro Metal Gearmotor HP 6V",
+   "family": "motor_dc_gear",
+   "dims_mm": [
+    25.6,
+    12,
+    10
+   ],
+   "mount_holes": null,
+   "mass_g": 9.5,
+   "price_usd": 23.95,
+   "price_source": "https://www.pololu.com/product/1101/specs",
+   "datasheet": "https://www.pololu.com/file/0J949/micro-metal-gearmotors-dimensions.pdf",
+   "read": "2026-11",
+   "specs": {
+    "supply_v": 6,
+    "no_load_rpm": 310,
+    "stall_torque_ncm": 16.7,
+    "stall_current_a": 1.6,
+    "no_load_current_a": 0.1,
+    "gear_ratio": 100.37,
+    "shaft_d_mm": 3
+   },
+   "notes": "Stall torque 1.7 kg*cm * 9.807 = 16.7 N*cm (Pololu: theoretical extrapolation at 6 V; stall current 1.6 A also extrapolated - don't stall HP motors for long). Pololu specs: 10 x 12 x 25 mm, 9.5 g, 3 mm D-shaft. Dimension PDF (HP/LP/MP no-encoder sheet): gearbox face 12.0 x 10.0 mm, overall length max 25.6 mm (gearbox L = 9 mm + 15 mm motor), output shaft 10 mm long, 3.0 mm with D-flat (2.5 mm across flat), shaft collar 4.0 mm dia. Gearbox face has 2x M1.6 tapped holes 4.5 mm either side of the shaft centre (9.0 mm spacing); vertical position not dimensioned, so mount_holes left null. Usually mounted with Pololu micro metal gearmotor brackets. Same body as N20-style motors."
+  },
+  {
+   "id": "pololu-2208-micro-metal-gearmotor-298-1-lp-6v-ext",
+   "name": "Pololu #2208 298:1 Micro Metal Gearmotor LP 6V with Extended Motor Shaft",
+   "family": "motor_dc_gear",
+   "dims_mm": [
+    25.6,
+    12,
+    10
+   ],
+   "mount_holes": null,
+   "mass_g": 9.5,
+   "price_usd": 24.95,
+   "price_source": "https://www.pololu.com/product/2208/specs",
+   "datasheet": "https://www.pololu.com/file/0J949/micro-metal-gearmotors-dimensions.pdf",
+   "read": "2026-11",
+   "specs": {
+    "supply_v": 6,
+    "no_load_rpm": 45,
+    "stall_torque_ncm": 19.6,
+    "stall_current_a": 0.36,
+    "no_load_current_a": 0.04,
+    "gear_ratio": 297.92,
+    "shaft_d_mm": 3
+   },
+   "notes": "Low-power (LP) winding: slow, high torque, low current. Stall torque 2.0 kg*cm * 9.807 = 19.6 N*cm (theoretical). Extended rear motor shaft (1 mm dia, ~5 mm, per drawing) for a magnetic encoder; rear shaft is extra length beyond the 25.6 mm OL max. Same gearbox face as #1101: 12 x 10 mm, 2x M1.6 holes 4.5 mm either side of shaft (9 mm spacing), output shaft 3 mm D, 10 mm long."
+  },
+  {
+   "id": "adafruit-3777-tt-gearmotor-200rpm",
+   "name": "Adafruit #3777 DC Gearbox Motor - \"TT Motor\" - 200RPM - 3 to 6VDC",
+   "family": "motor_dc_gear",
+   "dims_mm": [
+    70,
+    22.4,
+    18.6
+   ],
+   "mount_holes": null,
+   "mass_g": 30.6,
+   "price_usd": 2.95,
+   "price_source": "https://www.adafruit.com/product/3777",
+   "datasheet": "https://cdn-shop.adafruit.com/product-files/3777/3777_diagram.jpg",
+   "read": "2026-11",
+   "specs": {
+    "supply_v": "3-6",
+    "no_load_rpm": 200,
+    "stall_torque_ncm": 7.85,
+    "stall_current_a": 1.5,
+    "no_load_current_a": 0.16,
+    "gear_ratio": 48,
+    "shaft_d_mm": 5.4
+   },
+   "notes": "Adafruit page: 70 x 22 x 18 mm, 30.6 g, 1:48, rated 200 +/-10% RPM at 6 V (90 RPM at 3 V), stall torque 0.8 kg*cm at 6 V = 0.8*9.807 = 7.85 N*cm (0.4 kg*cm at 3 V = 3.92 N*cm). Stall current 1.5 A and no-load 160 mA (250 RPM) are Adafruit's bench measurements at 6 V; rated no-load current 150 mA +/-10%. Diagram (JPG, read): 70.00 overall, gearbox 48.2, body 22.44 tall, 18.6 thick (36.6 across both shaft ends), dual output shaft 5.40 with flats to 3.70 (double-D TT shaft), 2x dia 3.00 through-holes in the gearbox plus a dia 3.00 tab hole at the end; hole positions are dimensioned from feature to feature (37.0 / 11.3 / 11.25 / 14.0 / 17.33) rather than from a corner, so mount_holes left null - use the drawing. dims_mm H uses 18.6 body thickness from the diagram (page says 18)."
+  },
+  {
+   "id": "adafruit-169-micro-servo-sg92r",
+   "name": "Adafruit #169 Micro Servo - TowerPro SG92R",
+   "family": "servo",
+   "dims_mm": [
+    23,
+    11,
+    29
+   ],
+   "mount_holes": null,
+   "mass_g": 9,
+   "price_usd": 5.95,
+   "price_source": "https://www.adafruit.com/product/169",
+   "datasheet": "https://www.adafruit.com/product/169",
+   "read": "2026-11",
+   "specs": {
+    "supply_v_min": 3,
+    "supply_v_max": 6,
+    "stall_torque_ncm": 24.5,
+    "stall_torque_at_v": null,
+    "speed_s_per_60deg": 0.1,
+    "rotation_deg": 180,
+    "stall_current_a": null
+   },
+   "notes": "Adafruit #169 is the TowerPro SG92R (carbon-fibre-reinforced POM gears), the better-made sibling of the SG90; same 9 g micro footprint. Page: 23 x 11 x 29 mm, 9 g, 4.8 V nominal (3-6 V), 0.1 s/60 deg at 4.8 V, torque 2.5 kg*cm = 2.5*9.807 = 24.5 N*cm (page does not state the voltage for this figure, so stall_torque_at_v null), ~180 deg total. Stall current not published. Out of stock at read time. I did not use an SG90 entry because no maker (TowerPro) page was fetchable - only datasheet mirrors."
+  },
+  {
+   "id": "sparkfun-rob-09065-sub-micro-servo",
+   "name": "SparkFun ROB-09065 Servo - Generic (Sub-Micro Size)",
+   "family": "servo",
+   "dims_mm": [
+    31.8,
+    11.7,
+    29
+   ],
+   "mount_holes": null,
+   "mass_g": 9,
+   "price_usd": 12.95,
+   "price_source": "https://www.sparkfun.com/servo-generic-sub-micro-size.html",
+   "datasheet": "https://cdn.sparkfun.com/datasheets/Robotics/Small%20Servo%20-%20ROB-09065.pdf",
+   "read": "2026-11",
+   "specs": {
+    "supply_v_min": 4.8,
+    "supply_v_max": 6.0,
+    "stall_torque_ncm": 14.7,
+    "stall_torque_at_v": 6.0,
+    "speed_s_per_60deg": 0.1,
+    "rotation_deg": 160,
+    "stall_current_a": null
+   },
+   "notes": "SG90-class 9 g nylon-gear servo. Torque 20.8 oz*in at 6.0 V * 0.7062 = 14.7 N*cm (16.6 oz*in = 11.7 N*cm at 4.8 V); speed 0.10 s/60 deg at 6 V (0.15 at 4.8 V). Rated 180 deg but SparkFun says it actually reaches ~160 deg. 31.8 mm length includes mounting tabs. Current not listed; datasheet PDF not read."
+  },
+  {
+   "id": "adafruit-1143-micro-servo-mg90d",
+   "name": "Adafruit #1143 Micro Servo - MG90D High Torque Metal Gear",
+   "family": "servo",
+   "dims_mm": [
+    22.8,
+    12.2,
+    28.5
+   ],
+   "mount_holes": null,
+   "mass_g": 13.4,
+   "price_usd": 9.95,
+   "price_source": "https://www.adafruit.com/product/1143",
+   "datasheet": "https://www.adafruit.com/product/1143",
+   "read": "2026-11",
+   "specs": {
+    "supply_v_min": 4.8,
+    "supply_v_max": 6.0,
+    "stall_torque_ncm": 23.5,
+    "stall_torque_at_v": 6.0,
+    "speed_s_per_60deg": 0.08,
+    "rotation_deg": 90,
+    "stall_current_a": null
+   },
+   "notes": "MG90D (digital, metal gear, double ball bearing; Adafruit says updated Nov 2018) - closest metal-gear micro at Adafruit; not an MG90S. Torque 2.4 kg*cm at 6 V * 9.807 = 23.5 N*cm (2.1 kg*cm = 20.6 N*cm at 4.8 V). Speed 0.08 s/60 deg at 6 V (0.1 at 4.8 V). Adafruit states only ~90 deg total travel (45 each way) at default pulses; wider pulses (0.75-2.25 ms) give more. 20-tooth spline. Holds position with no signal. Current not listed; no datasheet linked."
+  },
+  {
+   "id": "adafruit-1142-standard-servo-high-torque-metal-gear",
+   "name": "Adafruit #1142 Standard Size - High Torque - Metal Gear Servo",
+   "family": "servo",
+   "dims_mm": [
+    40.7,
+    19.7,
+    42.9
+   ],
+   "mount_holes": null,
+   "mass_g": 62.41,
+   "price_usd": 19.95,
+   "price_source": "https://www.adafruit.com/product/1142",
+   "datasheet": "https://www.adafruit.com/product/1142",
+   "read": "2026-11",
+   "specs": {
+    "supply_v_min": 4.8,
+    "supply_v_max": 6.0,
+    "stall_torque_ncm": 98.1,
+    "stall_torque_at_v": 6.0,
+    "speed_s_per_60deg": 0.16,
+    "rotation_deg": 120,
+    "stall_current_a": null
+   },
+   "notes": "MG996R-class standard servo (Adafruit does not name the model). Torque 10 kg*cm at 6 V * 9.807 = 98.1 N*cm (8.5 kg*cm = 83.4 N*cm at 4.8 V). Speed 0.16 s/60 deg at 6 V, 0.20 at 4.8 V. Rotation: Adafruit says at least 120 deg (60 each way) at standard pulses, up to ~170 deg with extended pulses (varies by unit). 25-tooth spline. Current draw not listed (expect >1 A stall for this class - not published, so null). No datasheet linked."
+  },
+  {
+   "id": "pololu-3426-feetech-fs5115m",
+   "name": "Pololu #3426 FEETECH High-Torque Servo FS5115M",
+   "family": "servo",
+   "dims_mm": [
+    40.1,
+    20.1,
+    38.9
+   ],
+   "mount_holes": {
+    "d_mm": 4.5,
+    "at_mm": [
+     [
+      2.25,
+      5.05
+     ],
+     [
+      51.75,
+      5.05
+     ],
+     [
+      2.25,
+      15.05
+     ],
+     [
+      51.75,
+      15.05
+     ]
+    ]
+   },
+   "mass_g": 62,
+   "price_usd": 32.06,
+   "price_source": "https://www.pololu.com/product/3426/specs",
+   "datasheet": "https://www.pololu.com/file/0J1270/FS5115M-specs.pdf",
+   "read": "2026-11",
+   "specs": {
+    "supply_v_min": 4.0,
+    "supply_v_max": 8.4,
+    "stall_torque_ncm": 152.0,
+    "stall_torque_at_v": 6.0,
+    "speed_s_per_60deg": 0.2,
+    "rotation_deg": 180,
+    "stall_current_a": 1.7
+   },
+   "notes": "FEETECH spec sheet (A/0, 2021-08-02): input voltage 4-8.4 V; at 4.8/6 V: no-load 0.25/0.2 s/60 deg, running current 180/220 mA, stall torque 14/15.5 kg*cm, stall current 1.3/1.7 A, idle 6 mA. 15.5 kg*cm * 9.807 = 152.0 N*cm. Analog, copper gears, ball bearings, 1/300 gear ratio, 25T/5.9 mm spline with M3 horn screw, 180 deg over 500-2500 us (200 deg mechanical limit), 30 cm JR lead. Pololu notes bursts >3 A at 6 V - size the supply accordingly. Size: datasheet body 40.1 x 20.1 x 38.9 mm (44.3 incl. spline; Pololu page lists 40.8 x 20.1 x 39). Mass: Pololu page 62 g, datasheet 60.7 +/- 1 g. mount_holes from datasheet drawing: flange 54 x 20.1 mm, 4x dia 4.5 holes on 49.5 x 10 mm pitch; at_mm computed from flange lower-left assuming holes centred on the flange (as drawn): x = (54-49.5)/2 = 2.25, y = (20.1-10)/2 = 5.05. Flange top is 30 mm above the case bottom per drawing."
+  },
+  {
+   "id": "pololu-1182-a4988-carrier",
+   "name": "Pololu #1182 A4988 Stepper Motor Driver Carrier",
+   "family": "motor_driver",
+   "dims_mm": [
+    15.24,
+    20.32,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 1.3,
+   "price_usd": 8.95,
+   "price_source": "https://www.pololu.com/product/1182",
+   "datasheet": "https://www.pololu.com/file/0J450/A4988.pdf",
+   "read": "2026-11",
+   "specs": {
+    "motor_type": "stepper",
+    "supply_v_min": 8,
+    "supply_v_max": 35,
+    "current_a_cont": 1.0,
+    "current_a_peak": 2.0,
+    "channels": 1,
+    "microstep_max": 16,
+    "logic_v": "3-5.5"
+   },
+   "notes": "Pololu specs: 0.6 x 0.8 in = 15.24 x 20.32 mm, 1.3 g without headers. 1 A/phase continuous without heatsink or airflow; 2 A/phase max with sufficient additional cooling. Full to 1/16 step. Board has no mounting holes listed - it plugs into 0.1 in headers (StepStick footprint). Height depends on headers/heatsink, so null. Set current limit with the trimpot before connecting a motor; 1 channel = one bipolar stepper."
+  },
+  {
+   "id": "pololu-2133-drv8825-carrier",
+   "name": "Pololu #2133 DRV8825 Stepper Motor Driver Carrier, High Current",
+   "family": "motor_driver",
+   "dims_mm": [
+    15.24,
+    20.32,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 1.6,
+   "price_usd": 15.95,
+   "price_source": "https://www.pololu.com/product/2133/specs",
+   "datasheet": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+   "read": "2026-11",
+   "specs": {
+    "motor_type": "stepper",
+    "supply_v_min": 8.2,
+    "supply_v_max": 45,
+    "current_a_cont": 1.5,
+    "current_a_peak": 2.2,
+    "channels": 1,
+    "microstep_max": 32,
+    "logic_v": "2.5-5.25"
+   },
+   "notes": "Pololu specs: 0.6 x 0.8 in = 15.24 x 20.32 mm, 1.6 g without headers. 1.5 A/phase without heatsink/airflow, 2.2 A/phase with sufficient cooling. Full to 1/32 step. No separate logic supply needed (internal regulator); works with 3.3 V and 5 V logic. Pin-compatible with the A4988 carrier but note the different current-limit formula. No mounting holes listed (header-mounted); height null."
+  },
+  {
+   "id": "adafruit-6121-tmc2209-breakout",
+   "name": "Adafruit #6121 TMC2209 Stepper Motor Driver Breakout Board",
+   "family": "motor_driver",
+   "dims_mm": [
+    26.6,
+    24.1,
+    10.3
+   ],
+   "mount_holes": null,
+   "mass_g": 4.4,
+   "price_usd": 8.95,
+   "price_source": "https://www.adafruit.com/product/6121",
+   "datasheet": "https://www.analog.com/en/products/tmc2209.html",
+   "read": "2026-11",
+   "specs": {
+    "motor_type": "stepper",
+    "supply_v_min": 5,
+    "supply_v_max": 29,
+    "current_a_cont": null,
+    "current_a_peak": 2.0,
+    "channels": 1,
+    "microstep_max": 256,
+    "logic_v": "3-5"
+   },
+   "notes": "Adafruit page: 26.6 x 24.1 x 10.3 mm, 4.4 g, VMotor 5-29 V, logic 3-5 V, 'up to 2A max' set by trimpot; default 1/8, MS1/MS2 give 1/16, 1/32, 1/64; 1-256 microsteps via UART. Screw terminals for motor. Four mounting holes exist but positions/diameter are not published (no fab print linked), so mount_holes null. Continuous RMS rating not stated by Adafruit and the Analog Devices TMC2209 datasheet failed to fetch (connection reset), so current_a_cont null. (BigTreeTech's TMC2209 V1.2 GitHub states 2 A continuous / 2.8 A peak for their StepStick module - different board.) Out of stock at read time. A StepStick-format TMC2209 (BTT) is the drop-in alternative for A4988/DRV8825 sockets; not catalogued here because no price page was fetched."
+  },
+  {
+   "id": "pololu-2130-drv8833-carrier",
+   "name": "Pololu #2130 DRV8833 Dual Motor Driver Carrier",
+   "family": "motor_driver",
+   "dims_mm": [
+    12.7,
+    20.32,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 1.0,
+   "price_usd": 10.95,
+   "price_source": "https://www.pololu.com/product/2130/specs",
+   "datasheet": "https://www.ti.com/lit/ds/symlink/drv8833.pdf",
+   "read": "2026-11",
+   "specs": {
+    "motor_type": "brushed dual",
+    "supply_v_min": 2.7,
+    "supply_v_max": 10.8,
+    "current_a_cont": 1.2,
+    "current_a_peak": 2.0,
+    "channels": 2,
+    "microstep_max": null,
+    "logic_v": "3 V and 5 V compatible (no numeric range given)"
+   },
+   "notes": "Pololu specs: 0.5 x 0.8 in = 12.7 x 20.32 mm, 1.0 g. 1.2 A/channel continuous (typical, room temp), 2 A peak for a few seconds; 2.4 A continuous with channels paralleled. Reverse-voltage protection. Drives two DC motors or one bipolar stepper. Good fit for N20 / TT gearmotors at 3-9 V. No mounting holes listed (header-mounted)."
+  },
+  {
+   "id": "pololu-713-tb6612fng-carrier",
+   "name": "Pololu #713 TB6612FNG Dual Motor Driver Carrier",
+   "family": "motor_driver",
+   "dims_mm": [
+    15.24,
+    20.32,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 1.5,
+   "price_usd": 4.95,
+   "price_source": "https://www.pololu.com/product/713/specs",
+   "datasheet": "https://www.pololu.com/file/0J86/TB6612FNG.pdf",
+   "read": "2026-11",
+   "specs": {
+    "motor_type": "brushed dual",
+    "supply_v_min": 4.5,
+    "supply_v_max": 13.5,
+    "current_a_cont": 1.0,
+    "current_a_peak": 3.0,
+    "channels": 2,
+    "microstep_max": null,
+    "logic_v": "2.7-5.5"
+   },
+   "notes": "Pololu specs: 0.60 x 0.80 in = 15.24 x 20.32 mm, 1.5 g. VMOT 4.5-13.5 V (can run down to 2.5 V with reduced current), logic 2.7-5.5 V, 1 A continuous / 3 A peak per channel, 2 A continuous paralleled, PWM to 100 kHz, reverse-voltage protection. Two DC motors or one bipolar stepper. No mounting holes listed."
+  },
+  {
+   "id": "sparkfun-bob-09540-l298n-breakout",
+   "name": "SparkFun BOB-09540 Full-Bridge Motor Driver Breakout - L298N",
+   "family": "motor_driver",
+   "dims_mm": [
+    40.64,
+    21.59,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 4.5,
+   "price_source": "https://www.sparkfun.com/sparkfun-full-bridge-motor-driver-breakout-l298n.html",
+   "datasheet": "https://cdn.sparkfun.com/assets/2/0/a/9/9/L298N.pdf",
+   "read": "2026-11",
+   "specs": {
+    "motor_type": "brushed dual",
+    "supply_v_min": null,
+    "supply_v_max": 46,
+    "current_a_cont": 2.0,
+    "current_a_peak": 3.0,
+    "channels": 2,
+    "microstep_max": null,
+    "logic_v": "4.5-7 (VSS logic supply); inputs TTL, VIH min 2.3 V"
+   },
+   "notes": "SparkFun page: 1.6 x 0.85 in = 40.64 x 21.59 mm, two mounting holes (size/position not listed), all L298N pins to a 15-pin 0.1 in header. The page does not clearly say whether the L298N chip is included - SparkFun also sells the IC separately (COM-09479, $4.95), so budget for it if needed. ST L298 datasheet (Jan 2000): Vs up to 46 V operating (min = VIH + 2.5 V, so supply_v_min left null as it depends on logic level), VSS 4.5-7 V, DC output 2 A per channel, 2.5 A repetitive, 3 A non-repetitive (100 us) peak, total DC 4 A. Bipolar output stage drops ~1.8-3.2 V total at 1 A (up to 4.9 V at 2 A) - poor for low-voltage motors; external flyback diodes required. Generic red 'L298N module' boards (~43 x 43 mm with heatsink) were not catalogued because no reputable shop page with price was fetched (Pimoroni returned HTTP 429)."
+  },
+  {
+   "id": "adafruit-bme280-2652",
+   "name": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+   "family": "sensor",
+   "dims_mm": [
+    25.2,
+    18.0,
+    4.6
+   ],
+   "mount_holes": {
+    "d_mm": null,
+    "at_mm": [
+     [
+      2.54,
+      15.24
+     ],
+     [
+      22.86,
+      15.24
+     ]
+    ]
+   },
+   "mass_g": null,
+   "price_usd": 14.95,
+   "price_source": "https://www.adafruit.com/product/2652",
+   "datasheet": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "temperature",
+     "humidity",
+     "pressure"
+    ],
+    "interface": "i2c",
+    "supply_v_min": null,
+    "supply_v_max": null,
+    "range": "300-1100 hPa; -40 to 85 C (Bosch product page)",
+    "accuracy": "+-3 %RH; +-1.0 hPa absolute (300-1100 hPa, 0-65 C); +-0.5 C (0-65 C) (Bosch datasheet)",
+    "resolution": "0.01 C temperature output resolution (Bosch datasheet)",
+    "active_ma": 0.0036,
+    "sleep_ua": 0.1
+   },
+   "notes": "Breakout also supports SPI. Adafruit page gives no numeric supply range: board has 3.3V regulator + level shifting, works with 3V or 5V logic (chip itself VDD 1.71-3.6 V). active_ma = 3.6 uA average at 1 Hz humidity+pressure+temperature (Bosch product page), not peak; datasheet table lists per-measurement currents of a few hundred uA (340/714/350 uA max figures; table text extraction was garbled so not used). Adafruit page lists dims 25.2x18.0x4.6 mm; Adafruit fab print shows board 1.00 x 0.70 in with 2 holes 0.80 in apart, hole centres 0.10 in from top edge; x positions derived assuming the holes are symmetric as drawn: (1.00-0.80)/2 = 0.10 in = 2.54 mm; y = 0.70-0.10 = 0.60 in = 15.24 mm. Hole diameter not dimensioned. Mass not listed. Fab print: https://cdn-learn.adafruit.com/assets/assets/000/097/134/medium800/adafruit_products_BME280_fab_print.png"
+  },
+  {
+   "id": "adafruit-sht40-4885",
+   "name": "Adafruit Sensirion SHT40 Temp & Humidity Sensor - STEMMA QT (#4885)",
+   "family": "sensor",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 5.95,
+   "price_source": "https://www.adafruit.com/product/4885",
+   "datasheet": "https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "temperature",
+     "humidity"
+    ],
+    "interface": "i2c",
+    "supply_v_min": 3.3,
+    "supply_v_max": 5.0,
+    "range": "0 to 100 %RH, -40 to 125 C",
+    "accuracy": "+-1.8 %RH typ, +-0.2 C typ (Sensirion SHT4x datasheet)",
+    "resolution": "repeatability 1.0 %RH / 0.07 C typ (high repeatability, Sensirion)",
+    "active_ma": 0.32,
+    "sleep_ua": 0.08
+   },
+   "notes": "Board supply 3.3-5V per Adafruit; chip VDD 1.08-3.6 V. active_ma = 320 uA typ supply current during measurement (heater off), idle 0.08 uA typ at 25 C, average 0.4 uA at 1 meas/s (Sensirion datasheet). Adafruit page showed out of stock and lists no dimensions/weight/holes; I2C addr 0x44. Cheapest precise T/RH option here."
+  },
+  {
+   "id": "adafruit-dht22-385",
+   "name": "DHT22 / AM2302 Temperature-Humidity Sensor + extras (Adafruit #385)",
+   "family": "sensor",
+   "dims_mm": [
+    27,
+    59,
+    13.5
+   ],
+   "mount_holes": null,
+   "mass_g": 2.4,
+   "price_usd": 9.95,
+   "price_source": "https://www.adafruit.com/product/385",
+   "datasheet": "https://cdn-shop.adafruit.com/datasheets/Digital+humidity+and+temperature+sensor+AM2302.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "temperature",
+     "humidity"
+    ],
+    "interface": "gpio",
+    "supply_v_min": 3.3,
+    "supply_v_max": 5.5,
+    "range": "0-100 %RH; -40 to 80 C",
+    "accuracy": "+-2 %RH (max +-5 %RH); +-0.5 C (Aosong AM2302 datasheet)",
+    "resolution": "0.1 %RH; 0.1 C",
+    "active_ma": 2.5,
+    "sleep_ua": null
+   },
+   "notes": "Proprietary single-wire protocol, NOT Dallas 1-Wire; one data pin per sensor, 4.7-10k pullup (included). Max 0.5 Hz sampling (one reading per 2 s). active_ma = 2.5 mA max during conversion (Adafruit page). Adafruit page says supply 3-5 V; Aosong datasheet says 3.3-5.5 V DC (datasheet used for spec fields). Standby current not given in either fetched source. Adafruit page says product is no longer stocked and suggests DHT20/AHT20 (#5183) instead; price is the last listed price."
+  },
+  {
+   "id": "adafruit-ds18b20-waterproof-381",
+   "name": "Waterproof 1-Wire DS18B20 Temperature Probe (Adafruit #381)",
+   "family": "sensor",
+   "dims_mm": [
+    30,
+    6,
+    6
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 9.95,
+   "price_source": "https://www.adafruit.com/product/381",
+   "datasheet": "https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "temperature"
+    ],
+    "interface": "onewire",
+    "supply_v_min": 3.0,
+    "supply_v_max": 5.5,
+    "range": "-55 to 125 C (keep under 100 C because of PVC jacket per Adafruit)",
+    "accuracy": "+-0.5 C from -10 C to +85 C",
+    "resolution": "9-12 bit selectable (0.5 / 0.25 / 0.125 / 0.0625 C)",
+    "active_ma": 1.0,
+    "sleep_ua": 0.75
+   },
+   "notes": "dims_mm = stainless probe tube 30 mm long x 6 mm dia; cable 91 cm (36 in), 4 mm dia PVC. Needs 4.7k pullup DATA->VCC (included). Multiple sensors can share one pin (64-bit IDs). Conversion <750 ms at 12-bit. Not IP rated, not for salt water. Currents from Maxim DS18B20 datasheet (Adafruit-hosted copy; analog.com fetch failed with connection reset): active 1 mA typ (1.5 max), standby 750 nA typ (1000 nA max). Adafruit page showed out of stock."
+  },
+  {
+   "id": "adafruit-vl53l0x-3317",
+   "name": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
+   "family": "sensor",
+   "dims_mm": [
+    21.0,
+    18.0,
+    2.8
+   ],
+   "mount_holes": null,
+   "mass_g": 1.3,
+   "price_usd": 14.95,
+   "price_source": "https://www.adafruit.com/product/3317",
+   "datasheet": "https://www.pololu.com/file/0J1187/vl53l0x.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "distance"
+    ],
+    "interface": "i2c",
+    "supply_v_min": 3.0,
+    "supply_v_max": 5.0,
+    "range": "~30 mm to 1.2 m default; ~1.5-2 m long-range mode on white target (Adafruit)",
+    "accuracy": "3% to 12% depending on lighting/distance/surface (Adafruit); ST Table 12: 4% at 120 cm white indoor, 7% at 70 cm grey indoor",
+    "resolution": "1 mm (mm output)",
+    "active_ma": 19,
+    "sleep_ua": 5
+   },
+   "notes": "Board has regulator + level shifting (3-5 V power/logic); chip AVDD 2.6-3.5 V (2.8 typ). Currents from ST datasheet (Pololu-hosted copy; st.com refused connection): active ranging 19 mA average, HW standby 5 uA typ. ~35 deg sensing cone. 4 mounting holes, diameter/positions not published on page. 'resolution' is the API output unit (mm), not a precision figure."
+  },
+  {
+   "id": "adafruit-vl53l1x-3967",
+   "name": "Adafruit VL53L1X Time of Flight Distance Sensor ~30-4000 mm (#3967)",
+   "family": "sensor",
+   "dims_mm": [
+    25.5,
+    17.5,
+    4.6
+   ],
+   "mount_holes": null,
+   "mass_g": 1.8,
+   "price_usd": 14.95,
+   "price_source": "https://www.adafruit.com/product/3967",
+   "datasheet": "https://www.pololu.com/file/0J1506/vl53l1x.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "distance"
+    ],
+    "interface": "i2c",
+    "supply_v_min": 3.0,
+    "supply_v_max": 5.0,
+    "range": "~30 to 4000 mm (up to 400 cm), up to 50 Hz",
+    "accuracy": "ranging error +-20 to +-25 mm (ST datasheet performance tables)",
+    "resolution": "1 mm (mm output)",
+    "active_ma": 16,
+    "sleep_ua": 5
+   },
+   "notes": "FoV 27 deg typ, programmable ROI down to ~15 deg. 940 nm Class 1 laser. Board has regulator + level shifting for 3-5 V; chip AVDD 2.6-3.5 V. ST datasheet (Pololu-hosted copy): ranging average 16 mA typ / 18 max, peak up to 40 mA, HW standby 5 uA typ. I2C default addr 0x29. Mounting holes not described on page."
+  },
+  {
+   "id": "adafruit-hc-sr04-3942",
+   "name": "HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942)",
+   "family": "sensor",
+   "dims_mm": [
+    45.5,
+    20,
+    15.5
+   ],
+   "mount_holes": null,
+   "mass_g": 8.7,
+   "price_usd": 3.95,
+   "price_source": "https://www.adafruit.com/product/3942",
+   "datasheet": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "distance"
+    ],
+    "interface": "gpio",
+    "supply_v_min": 5.0,
+    "supply_v_max": 5.0,
+    "range": "about 2 cm to 400 cm (best 10-250 cm)",
+    "accuracy": null,
+    "resolution": null,
+    "active_ma": 15,
+    "sleep_ua": null
+   },
+   "notes": "5 V only. Trig: 10 us high pulse (3 V or 5 V OK); Echo is 5 V logic - use the two included 10k resistors as a divider (~2.5 V) for 3.3 V MCUs. 40 kHz, 15 deg measuring angle. Dims exclude header pins. Adafruit gives no accuracy figure (SparkFun page states up to 3 mm, see sparkfun-hc-sr04-sen-15569). Datasheet field points to SparkFun-hosted HC-SR04 sheet (no maker datasheet exists for this generic module)."
+  },
+  {
+   "id": "sparkfun-hc-sr04-sen-15569",
+   "name": "SparkFun Ultrasonic Distance Sensor - 5V (HC-SR04) SEN-15569",
+   "family": "sensor",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 5.25,
+   "price_source": "https://www.sparkfun.com/ultrasonic-distance-sensor-hc-sr04.html",
+   "datasheet": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "distance"
+    ],
+    "interface": "gpio",
+    "supply_v_min": 5.0,
+    "supply_v_max": 5.0,
+    "range": "2 cm to 4 m",
+    "accuracy": "ranging accuracy up to 3 mm",
+    "resolution": null,
+    "active_ma": 15,
+    "sleep_ua": null
+   },
+   "notes": "Same generic module as Adafruit #3942 (which lists 45.5x20x15.5 mm, 8.7 g); SparkFun page lists no dimensions, so left null here. Echo is 5 V - divide down for 3.3 V MCUs."
+  },
+  {
+   "id": "adafruit-lsm6dsox-4438",
+   "name": "Adafruit LSM6DSOX 6-DoF Accelerometer + Gyroscope - STEMMA QT (#4438)",
+   "family": "sensor",
+   "dims_mm": [
+    25.6,
+    17.8,
+    4.6
+   ],
+   "mount_holes": null,
+   "mass_g": 1.7,
+   "price_usd": 11.95,
+   "price_source": "https://www.adafruit.com/product/4438",
+   "datasheet": "https://cdn.sparkfun.com/assets/6/f/b/6/b/lsm6dsox.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "acceleration",
+     "angular_rate"
+    ],
+    "interface": "i2c",
+    "supply_v_min": null,
+    "supply_v_max": null,
+    "range": "accel +-2/4/8/16 g (1.6 Hz-6.7 kHz); gyro +-125/250/500/1000/2000 dps (12.5 Hz-6.7 kHz)",
+    "accuracy": null,
+    "resolution": "16-bit outputs; gyro noise density 3.8 mdps/sqrt(Hz), accel 75 ug/sqrt(Hz) high-performance (ST datasheet)",
+    "active_ma": 0.55,
+    "sleep_ua": 3
+   },
+   "notes": "Board has regulator + level shifting: works with 3V or 5V devices (no numeric range on page); chip Vdd 1.71-3.6 V. Also SPI-capable, 2 interrupt pins. Currents from ST DS12814 Rev 3 (SparkFun-hosted copy; st.com refused connection): 0.55 mA accel+gyro high-performance, 3 uA power-down. Adafruit learn image notes 2 mounting holes; positions not published. Page showed out of stock. Preferred over MPU-6050."
+  },
+  {
+   "id": "adafruit-mpu6050-3886",
+   "name": "Adafruit MPU-6050 6-DoF Accel and Gyro Sensor - STEMMA QT (#3886)",
+   "family": "sensor",
+   "dims_mm": [
+    26.0,
+    17.8,
+    4.6
+   ],
+   "mount_holes": null,
+   "mass_g": 1.8,
+   "price_usd": 12.95,
+   "price_source": "https://www.adafruit.com/product/3886",
+   "datasheet": null,
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "acceleration",
+     "angular_rate",
+     "temperature"
+    ],
+    "interface": "i2c",
+    "supply_v_min": null,
+    "supply_v_max": null,
+    "range": null,
+    "accuracy": null,
+    "resolution": null,
+    "active_ma": null,
+    "sleep_ua": null
+   },
+   "notes": "Adafruit page: works with 3.3V or 5V logic, 4 mounting holes of 2.5 mm (positions not given), out of stock, no ranges/datasheet listed. TDK InvenSense MPU-6050 product URL returned 404 and only third-party mirrors of the datasheet were found, so chip ranges/currents left null rather than taken from mirrors. Prefer the LSM6DSOX entry."
+  },
+  {
+   "id": "adafruit-bh1750-4681",
+   "name": "Adafruit BH1750 Light Sensor - STEMMA QT (#4681)",
+   "family": "sensor",
+   "dims_mm": [
+    25.3,
+    17.7,
+    4.5
+   ],
+   "mount_holes": {
+    "d_mm": null,
+    "at_mm": [
+     [
+      2.54,
+      2.54
+     ],
+     [
+      22.86,
+      2.54
+     ],
+     [
+      2.54,
+      15.24
+     ],
+     [
+      22.86,
+      15.24
+     ]
+    ]
+   },
+   "mass_g": null,
+   "price_usd": 4.5,
+   "price_source": "https://www.adafruit.com/product/4681",
+   "datasheet": "https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "illuminance"
+    ],
+    "interface": "i2c",
+    "supply_v_min": null,
+    "supply_v_max": null,
+    "range": "0 to 65K+ lux (to ~100,000 lux with calibration/adjusted measurement time)",
+    "accuracy": null,
+    "resolution": "16-bit",
+    "active_ma": null,
+    "sleep_ua": null
+   },
+   "notes": "Board has regulator + level shifting; works with 3.3V or 5V devices (no numeric range on page). ROHM datasheet link (from Adafruit downloads page) could not be fetched (Mouser connection reset; rohm.com URL 404; LCSC returned only a title), so accuracy/currents are null. Mounting holes: Adafruit fab print shows board 1.00 x 0.70 in with 4 holes on a 0.80 x 0.50 in rectangle; positions derived assuming symmetric placement as drawn: (1.00-0.80)/2 = 0.10 in = 2.54 mm, (0.70-0.50)/2 = 0.10 in; 0.90 in = 22.86 mm, 0.60 in = 15.24 mm. Hole diameter not dimensioned. Fab print: https://cdn-learn.adafruit.com/assets/assets/000/092/717/medium800/adafruit_products_x_downloads_fab.png"
+  },
+  {
+   "id": "adafruit-stemma-soil-4026",
+   "name": "Adafruit STEMMA Soil Sensor - I2C Capacitive Moisture (#4026)",
+   "family": "sensor",
+   "dims_mm": [
+    76.2,
+    14.0,
+    7.0
+   ],
+   "mount_holes": null,
+   "mass_g": 4.0,
+   "price_usd": 7.5,
+   "price_source": "https://www.adafruit.com/product/4026",
+   "datasheet": "https://learn.adafruit.com/adafruit-stemma-soil-sensor-i2c-capacitive-moisture-sensor",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "soil_moisture",
+     "temperature"
+    ],
+    "interface": "i2c",
+    "supply_v_min": 3.0,
+    "supply_v_max": 5.0,
+    "range": "moisture reading ~200 (very dry) to ~2000 (very wet)",
+    "accuracy": "temperature ~+-2 C; moisture uncalibrated",
+    "resolution": null,
+    "active_ma": null,
+    "sleep_ua": null
+   },
+   "notes": "4-pin JST-PH (2 mm) connector, not STEMMA QT; JST-PH cable sold separately. No datasheet on page; learn guide used as datasheet link. Current not published."
+  },
+  {
+   "id": "dfrobot-capacitive-soil-sen0193",
+   "name": "DFRobot Gravity Analog Capacitive Soil Moisture Sensor (SEN0193)",
+   "family": "sensor",
+   "dims_mm": [
+    98,
+    23,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 15,
+   "price_usd": 5.9,
+   "price_source": "https://www.dfrobot.com/product-1385.html",
+   "datasheet": "https://wiki.dfrobot.com/sen0193/",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "soil_moisture"
+    ],
+    "interface": "analog",
+    "supply_v_min": 3.3,
+    "supply_v_max": 5.5,
+    "range": "output 1.2 to 2.5 V",
+    "accuracy": null,
+    "resolution": null,
+    "active_ma": null,
+    "sleep_ua": null
+   },
+   "notes": "Corrosion-resistant capacitive probe, PH2.0-3P Gravity connector. Thickness not listed. Current not published on product page. Needs per-soil calibration (dry/wet readings)."
+  },
+  {
+   "id": "adafruit-pir-189",
+   "name": "PIR (motion) Sensor (Adafruit #189)",
+   "family": "sensor",
+   "dims_mm": [
+    24.03,
+    32.34,
+    24.66
+   ],
+   "mount_holes": null,
+   "mass_g": 5.87,
+   "price_usd": 9.95,
+   "price_source": "https://www.adafruit.com/product/189",
+   "datasheet": "https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "motion"
+    ],
+    "interface": "gpio",
+    "supply_v_min": 5.0,
+    "supply_v_max": 12.0,
+    "range": "about 7 m, 120 deg cone",
+    "accuracy": null,
+    "resolution": null,
+    "active_ma": null,
+    "sleep_ua": null
+   },
+   "notes": "3.3 V digital output. Can run on 3 V by bypassing regulator (soldering). Adjustable trigger delay (~2-4 s) and sensitivity. Height 24.66 mm includes lens. Two 2 mm screw holes 28 mm apart (absolute positions not given, so mount_holes null). Includes 30 cm cable. Current draw not stated; no datasheet linked (learn guide used)."
+  },
+  {
+   "id": "adafruit-ina219-904",
+   "name": "Adafruit INA219 High Side DC Current Sensor - 26V +-3.2A - STEMMA QT (#904)",
+   "family": "sensor",
+   "dims_mm": [
+    25.6,
+    20.4,
+    4.7
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 9.95,
+   "price_source": "https://www.adafruit.com/product/904",
+   "datasheet": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+   "read": "2026-11",
+   "specs": {
+    "measures": [
+     "current",
+     "bus_voltage",
+     "power"
+    ],
+    "interface": "i2c",
+    "supply_v_min": 3.0,
+    "supply_v_max": 5.5,
+    "range": "+-3.2 A with 0.1 ohm shunt (+-400 mA at highest gain); bus 0-26 V",
+    "accuracy": "INA219A +-1% max over temp (+-0.5% at 25 C); INA219B +-0.5% max (+-0.3% at 25 C)",
+    "resolution": "0.8 mA at +-3.2 A range; 0.1 mA at +-400 mA range; 12-bit ADC",
+    "active_ma": 0.7,
+    "sleep_ua": 6
+   },
+   "notes": "Adafruit page: supply 3-5 VDC; TI datasheet: 3-5.5 V (TI used for supply_v_max). Quiescent 0.7 mA typ (1 mA max), power-down 6 uA typ (TI). 0.1 ohm 1% 2 W shunt. I2C addr 0x40/41/44/45. Four mounting holes, positions not published. Mass not listed."
+  },
+  {
+   "id": "sparkfun-hx711-sen-13879",
+   "name": "SparkFun Load Cell Amplifier - HX711 (SEN-13879)",
+   "family": "adc_amp",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 4.95,
+   "price_source": "https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html",
+   "datasheet": "https://cdn.sparkfun.com/assets/b/f/5/a/e/hx711F_EN.pdf",
+   "read": "2026-11",
+   "specs": {
+    "channels": 2,
+    "bits": 24,
+    "rate_hz": "10 or 80 (selectable)",
+    "supply_v": "2.7-5 V (SparkFun); chip 2.6-5.5 V (Avia datasheet)"
+   },
+   "notes": "Avia HX711 datasheet: 2 selectable differential channels (A: gain 128 or 64 = +-20 mV / +-40 mV full scale at 5 V AVDD; B: fixed gain 32), 24-bit, <1.5 mA normal, <1 uA power-down. Simple 2-wire DOUT/PD_SCK interface (not I2C). SparkFun page gives no board dimensions or holes."
+  },
+  {
+   "id": "adafruit-load-cell-1kg-4540",
+   "name": "Strain Gauge Load Cell - 4 Wires - 1 kg (Adafruit #4540)",
+   "family": "load_cell",
+   "dims_mm": [
+    80.0,
+    12.7,
+    12.7
+   ],
+   "mount_holes": {
+    "d_mm": null,
+    "at_mm": [
+     [
+      5,
+      6.35
+     ],
+     [
+      20,
+      6.35
+     ],
+     [
+      60,
+      6.35
+     ],
+     [
+      75,
+      6.35
+     ]
+    ]
+   },
+   "mass_g": 29.0,
+   "price_usd": 3.95,
+   "price_source": "https://www.adafruit.com/product/4540",
+   "datasheet": "https://cdn-shop.adafruit.com/product-files/4540/Datasheet.pdf",
+   "read": "2026-11",
+   "specs": {
+    "capacity_kg": 1,
+    "rated_output_mv_v": null,
+    "nonlinearity_pct_fs": null,
+    "excitation_v_max": null
+   },
+   "notes": "Adafruit 'datasheet' is only a top-view drawing: 80 mm long, 12.7 mm, holes 5 mm and 15 mm apart from each end (x = 5, 20, 60, 75 mm); one end 2x M4x0.7 THRU, other end 2x M5x0.8 THRU (tapped, not clearance). y = 6.35 assumes holes on the bar centreline as drawn (12.7/2). Electrical specs (mV/V, nonlinearity, excitation) not published for this 1 kg part. Page showed out of stock. No ADC included - pair with HX711; calibrate with known weights."
+  },
+  {
+   "id": "adafruit-load-cell-5kg-4541",
+   "name": "Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541)",
+   "family": "load_cell",
+   "dims_mm": [
+    75.0,
+    12.7,
+    12.7
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 3.95,
+   "price_source": "https://www.adafruit.com/product/4541",
+   "datasheet": "https://cdn-shop.adafruit.com/product-files/4541/C14641+C14642+C14643+datasheet.png",
+   "read": "2026-11",
+   "specs": {
+    "capacity_kg": 5,
+    "rated_output_mv_v": 1.0,
+    "nonlinearity_pct_fs": 0.03,
+    "excitation_v_max": null
+   },
+   "notes": "Spec image (covers 1-10 kg, 75x12.7x12.7 mm family): rated output 1.0+-0.1 mV/V, nonlinearity 0.03% FS, hysteresis 0.03% FS, repeatability 0.03% FS, creep 0.05% FS/3 min, zero output -0.15+-0.05 mV/V, output impedance 1000+-10 ohm, 4x M4 holes: pairs 10 mm apart, inner holes 44 mm apart (end offset not dimensioned, so mount_holes null). Wire 0.8 mm x 200 mm. Excitation voltage not stated. Apply load in arrow direction. Mass not listed."
+  },
+  {
+   "id": "adafruit-load-cell-10kg-4542",
+   "name": "Strain Gauge Load Cell - 4 Wires - 10 kg (Adafruit #4542)",
+   "family": "load_cell",
+   "dims_mm": [
+    75.0,
+    12.7,
+    12.7
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 3.95,
+   "price_source": "https://www.adafruit.com/product/4542",
+   "datasheet": "https://cdn-shop.adafruit.com/product-files/4542/C14641+C14642+C14643+datasheet.png",
+   "read": "2026-11",
+   "specs": {
+    "capacity_kg": 10,
+    "rated_output_mv_v": 1.0,
+    "nonlinearity_pct_fs": 0.03,
+    "excitation_v_max": null
+   },
+   "notes": "#4542 page links the same-named C14641/C14642/C14643 spec image as #4541; values read from the #4541 copy of that image (range 1-10 kg): 1.0+-0.1 mV/V, nonlinearity 0.03% FS, 4x M4, hole pairs 10 mm apart with 44 mm between inner holes (end offset not dimensioned). Excitation not stated. Mass not listed. Page also lists an 80 mm 10 kg version at $2.95 as no longer stocked."
+  },
+  {
+   "id": "adafruit-ssd1306-128x64-326",
+   "name": "Adafruit Monochrome 0.96\" 128x64 OLED (SSD1306) - STEMMA QT (#326)",
+   "family": "display",
+   "dims_mm": [
+    29.2,
+    26.7,
+    6.2
+   ],
+   "mount_holes": null,
+   "mass_g": 4.5,
+   "price_usd": 17.5,
+   "price_source": "https://www.adafruit.com/product/326",
+   "datasheet": "http://www.adafruit.com/datasheets/SSD1306.pdf",
+   "read": "2026-11",
+   "specs": {
+    "type": "OLED monochrome (SSD1306)",
+    "resolution": "128x64",
+    "interface": "i2c (default) or spi (cut jumpers)",
+    "supply_v": "3-5 V logic ('5V-ready', onboard regulator + boost); no numeric range stated",
+    "active_area_mm": [
+     26.6,
+     19
+    ]
+   },
+   "notes": "I2C addr 0x3C/0x3D. Four mounting holes spaced 24 mm apart (page); exact positions not given so mount_holes null. Datasheet links from Adafruit learn downloads page (SSD1306 controller)."
+  },
+  {
+   "id": "dfrobot-lcd1602-i2c-dfr0063",
+   "name": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
+   "family": "display",
+   "dims_mm": [
+    80,
+    36,
+    20
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 11.9,
+   "price_source": "https://www.dfrobot.com/product-135.html",
+   "datasheet": "https://wiki.dfrobot.com/dfr0063/",
+   "read": "2026-11",
+   "specs": {
+    "type": "character LCD 16x2",
+    "resolution": "16 chars x 2 lines",
+    "interface": "i2c",
+    "supply_v": 5,
+    "active_area_mm": null
+   },
+   "notes": "I2C addr 0x20-0x27 (default 0x20). Also has 2 Gadgeteer ports. 5 V supply - use level shifting or check I2C pullups with 3.3 V MCUs. Weight, holes, active area not listed on product page."
+  },
+  {
+   "id": "adafruit-tactile-6mm-20pk-367",
+   "name": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+   "family": "input",
+   "dims_mm": [
+    6.0,
+    6.0,
+    5.0
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 2.5,
+   "price_source": "https://www.adafruit.com/product/367",
+   "datasheet": "https://cdn-shop.adafruit.com/datasheets/B3F-1000-Omron.pdf",
+   "read": "2026-11",
+   "specs": {
+    "type": "momentary tactile pushbutton, SPST-NO, through-hole",
+    "rating": "1 to 50 mA, 5 to 24 VDC resistive (Omron B3F example datasheet)"
+   },
+   "notes": "Price is per 20-pack ($0.125 each = 2.50/20). Adafruit calls the Omron B3F sheet an example datasheet for dimensions, so rating is for B3F-1000, not guaranteed for the exact supplied switch."
+  },
+  {
+   "id": "adafruit-rotary-encoder-377",
+   "name": "Rotary Encoder + Extras, 24 detent with push switch (Adafruit #377, Bourns PEC11)",
+   "family": "input",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 5,
+   "price_usd": 4.5,
+   "price_source": "https://www.adafruit.com/product/377",
+   "datasheet": "https://cdn-shop.adafruit.com/datasheets/pec11.pdf",
+   "read": "2026-11",
+   "specs": {
+    "type": "incremental quadrature encoder, 24 pulses / 24 detents, push switch",
+    "rating": "encoder contact 1 mA @ 5 VDC; switch 10 mA @ 5 VDC resistive (Bourns PEC11)"
+   },
+   "notes": "Part PEC11-4215F-S24. Continuous rotation. mass_g = 5 g maximum per Bourns datasheet. Dims not given in text on Adafruit page (see Bourns drawing). Panel-mount or breadboard after bending tabs. Includes knob (6 mm D-shaft). Page showed out of stock."
+  },
+  {
+   "id": "adafruit-i2c-encoder-breakout-4991",
+   "name": "Adafruit I2C STEMMA QT Rotary Encoder Breakout with NeoPixel (#4991, no encoder)",
+   "family": "input",
+   "dims_mm": [
+    25.6,
+    25.3,
+    4.6
+   ],
+   "mount_holes": null,
+   "mass_g": 2.4,
+   "price_usd": 5.95,
+   "price_source": "https://www.adafruit.com/product/4991",
+   "datasheet": "https://learn.adafruit.com/adafruit-i2c-qt-rotary-encoder",
+   "read": "2026-11",
+   "specs": {
+    "type": "I2C (seesaw) rotary-encoder breakout, accepts PEC11-pinout encoder",
+    "rating": "3-5 V DC supply; I2C 0x36-0x3D"
+   },
+   "notes": "Encoder NOT included at $5.95 - add #377 ($4.50) or buy #5880 with encoder soldered ($7.95). Up to 8 on one bus. INT pin. Mounting holes not described."
+  },
+  {
+   "id": "adafruit-slide-switch-spdt-805",
+   "name": "Breadboard-friendly SPDT Slide Switch (Adafruit #805)",
+   "family": "input",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 0.07,
+   "price_usd": 0.95,
+   "price_source": "https://www.adafruit.com/product/805",
+   "datasheet": "https://cdn-shop.adafruit.com/product-files/805/SS-12E17G2-revised.pdf",
+   "read": "2026-11",
+   "specs": {
+    "type": "SPDT slide switch, 0.1 in pin pitch",
+    "rating": "DC 50 V 0.5 A (datasheet)"
+   },
+   "notes": "Dims not listed on Adafruit page (datasheet drawing only). Weight 0.07 g as listed by Adafruit (seems low; as stated)."
+  },
+  {
+   "id": "sparkfun-rocker-spst-round-com-11138",
+   "name": "SparkFun Rocker Switch - SPST (round) COM-11138",
+   "family": "input",
+   "dims_mm": [
+    23,
+    23,
+    25.7
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 0.75,
+   "price_source": "https://www.sparkfun.com/products/11138",
+   "datasheet": "http://cdn.sparkfun.com/datasheets/Components/General/KCD1-105.jpg",
+   "read": "2026-11",
+   "specs": {
+    "type": "SPST rocker, round panel mount (KCD1-105)",
+    "rating": null
+   },
+   "notes": "Panel cutout 20 mm dia (page). Drawing: bezel 23 mm dia, body 19.8 mm dia, overall height 25.7 mm (17.8 mm below bezel incl. terminals per drawing), 4.8 mm quick-connect tabs, panel thickness 1.0-2.5 mm. Electrical rating not shown on the fetched product page or drawing, so null (a search snippet claimed 10 A @ 125 VAC but this was not seen on a fetched page)."
+  },
+  {
+   "id": "molicel-p28a-18650",
+   "name": "Molicel INR-18650-P28A 18650 Li-ion cell (2800 mAh, 35 A)",
+   "family": "battery",
+   "dims_mm": [
+    65.2,
+    18.6,
+    18.6
+   ],
+   "mount_holes": null,
+   "mass_g": 46,
+   "price_usd": 9.95,
+   "price_source": "https://www.batteriesinaflash.com/regular-rechargeable-batteries/molicel-inr-18650-p28a-3-6-volt-2800mah-lithium-ion-cell",
+   "datasheet": "https://www.molicel.com/product/inr-18650-p28a/",
+   "read": "2026-11",
+   "specs": {
+    "chemistry": "Li-ion (INR)",
+    "cells": 1,
+    "nominal_v": 3.6,
+    "capacity_mah": 2800,
+    "max_discharge_a": 35,
+    "connector": "none (bare cell; flat top per retailer listings)"
+   },
+   "notes": "Specs come from the Molicel maker product page: 3.6 V nominal, 2.8 Ah typical, 'Discharge Current 35 A', charge current 2.8 A, diameter 18.6 mm (max), height 65.2 mm (max), weight 46 g (max). dims_mm are length x diameter x diameter. The full PDF datasheet on molicel.com sits behind a download form, so it was not read. The price is from Batteries in a Flash: $9.95 special price (regular $14.95), shown out of stock. That page gives minimum capacity as 2600 mAh. I could not read the price at 18650batterystore.com, IMRbatteries or Liion Wholesale: each returned HTTP 429 on every attempt. The cell is unprotected (no PCB), so the pack needs a BMS or protected charger."
+  },
+  {
+   "id": "adafruit-lipo-1200mah-258",
+   "name": "Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258)",
+   "family": "battery",
+   "dims_mm": [
+    62,
+    34,
+    5
+   ],
+   "mount_holes": null,
+   "mass_g": 23,
+   "price_usd": 9.95,
+   "price_source": "https://www.adafruit.com/product/258",
+   "datasheet": "https://www.adafruit.com/product/258",
+   "read": "2026-11",
+   "specs": {
+    "chemistry": "LiPo",
+    "cells": 1,
+    "nominal_v": 3.7,
+    "capacity_mah": 1200,
+    "max_discharge_a": null,
+    "connector": "JST-PH 2-pin"
+   },
+   "notes": "Adafruit #258 is currently listed as 1200 mAh (about 4.5 Wh), not 2000 mAh. For a 2000 mAh pack see #2011. The page lists 34 x 62 x 5 mm and 23 g. It recommends charging at 500 mA max. Built-in protection covers overcharge, over-discharge (cutoff at 3.0 V) and output short. The page gives no maximum discharge current: the 2 A figure on the page is the cable rating, so max_discharge_a is null. No thermistor."
+  },
+  {
+   "id": "adafruit-liion-2000mah-2011",
+   "name": "Adafruit Lithium Ion Battery 3.7 V 2000 mAh (#2011)",
+   "family": "battery",
+   "dims_mm": [
+    60,
+    36,
+    7
+   ],
+   "mount_holes": null,
+   "mass_g": 34,
+   "price_usd": 12.5,
+   "price_source": "https://www.adafruit.com/product/2011",
+   "datasheet": "https://www.adafruit.com/product/2011",
+   "read": "2026-11",
+   "specs": {
+    "chemistry": "Li-ion polymer pouch",
+    "cells": 1,
+    "nominal_v": 3.7,
+    "capacity_mah": 2000,
+    "max_discharge_a": null,
+    "connector": "JST-PH 2-pin"
+   },
+   "notes": "The page gives 2000 mAh +/-2%, 4.2 V charge cutoff and 3.0 V protection cutoff. Standard charge and discharge are each '~0.2C / 0.5A'. The page advises charging at 2 A or less (500 mA best) and lists no maximum discharge rating, so max_discharge_a is null. Includes protection against overcharge, over-discharge and output short."
+  },
+  {
+   "id": "sparkfun-18650-holder-prt12899",
+   "name": "SparkFun Battery Holder - 1x18650 (wire leads) PRT-12899",
+   "family": "battery_holder",
+   "dims_mm": [
+    74.5,
+    21.5,
+    17.7
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 1.25,
+   "price_source": "https://www.sparkfun.com/battery-holder-1x18650-wire-leads.html",
+   "datasheet": "https://www.sparkfun.com/battery-holder-1x18650-wire-leads.html",
+   "read": "2026-11",
+   "specs": {
+    "cells": 1,
+    "cell_type": "18650",
+    "connector": "two 6 in bare wire leads",
+    "switch": null
+   },
+   "notes": "The holder body measures 74.5 x 21.5 x 17.7 mm, and overall length with leads is 379.3 mm. The page lists no weight and does not mention a switch, so switch is null. The page also lists no mounting holes."
+  },
+  {
+   "id": "keystone-1042-18650-holder-smt",
+   "name": "Keystone 1042 18650 single-cell holder, SMT tabs",
+   "family": "battery_holder",
+   "dims_mm": [
+    null,
+    null,
+    14.86
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 5.99,
+   "price_source": "https://www.digikey.com/en/products/detail/keystone-electronics/1042/2745668",
+   "datasheet": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9029/Lithium-Ion-Battery_Holders.pdf",
+   "read": "2026-11",
+   "specs": {
+    "cells": 1,
+    "cell_type": "18650",
+    "connector": "PCB surface-mount (SMD) tabs",
+    "switch": null
+   },
+   "notes": "DigiKey's listing gives only the height (0.585 in = 14.86 mm). Length, width, footprint and weight are not on the listing. They should be in the Keystone datasheet PDF linked above, which I did not read, so those values are null. This is a PCB-mount holder with no wire leads."
+  },
+  {
+   "id": "adafruit-4xaa-holder-switch-830",
+   "name": "Adafruit 4 x AA Battery Holder with On/Off Switch (#830)",
+   "family": "battery_holder",
+   "dims_mm": [
+    63.5,
+    69.85,
+    19.05
+   ],
+   "mount_holes": null,
+   "mass_g": 34.9,
+   "price_usd": 2.95,
+   "price_source": "https://www.adafruit.com/product/830",
+   "datasheet": "https://www.adafruit.com/product/830",
+   "read": "2026-11",
+   "specs": {
+    "cells": 4,
+    "cell_type": "AA (series; alkaline or rechargeable)",
+    "connector": "6 in leads with 0.1 in male dupont header ends",
+    "switch": true
+   },
+   "notes": "The page gives the box as 2.5 x 2.75 x 0.75 in (+/-0.1 in), which converts to 63.5 x 69.85 x 19.05 mm (x 25.4). Output is about 6 V with alkaline cells or 4.8 V with NiMH (4 cells in series). This voltage figure comes from series cell count, not from the page."
+  },
+  {
+   "id": "adafruit-micro-lipo-usbc-4410",
+   "name": "Adafruit Micro-Lipo Charger for LiPoly, USB Type-C (#4410)",
+   "family": "charger",
+   "dims_mm": [
+    24.0,
+    19.0,
+    7.2
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 5.95,
+   "price_source": "https://www.adafruit.com/product/4410",
+   "datasheet": "https://www.adafruit.com/product/4410",
+   "read": "2026-11",
+   "specs": {
+    "input_v": 5,
+    "charge_ma": 100,
+    "protection": null
+   },
+   "notes": "The default charge current is 100 mA, and soldering a jumper closed raises it to 500 mA. The board is for single-cell 3.7/4.2 V Li-ion/LiPo and charges in preconditioning, constant-current and constant-voltage stages. It has a red charging LED, a green done LED, a JST battery plug and 0.1 in pads (5V, D-, D+, GND, VBAT). The page lists no weight and no protection features (no load-sharing or battery protection is stated), so protection is null. Rely on the cell's own protection PCB."
+  },
+  {
+   "id": "sparkfun-lipo-charger-plus-prt15217",
+   "name": "SparkFun LiPo Charger Plus (USB-C, MCP73833) PRT-15217",
+   "family": "charger",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 11.75,
+   "price_source": "https://www.sparkfun.com/sparkfun-lipo-charger-plus.html",
+   "datasheet": "https://www.sparkfun.com/sparkfun-lipo-charger-plus.html",
+   "read": "2026-11",
+   "specs": {
+    "input_v": "3.75-6",
+    "charge_ma": 1000,
+    "protection": true
+   },
+   "notes": "The page gives 'Programmable Charge Current: 1A Maximum' with a selectable current ratio. The charger IC is MCP73833. protection=true reflects the page's 'Integrated Reverse Discharge Protection', thermal regulation at about 95 C die temperature, and an optional NTC thermistor input. This is charger protection, not cell over-discharge protection. Connectors are USB-C input and a 2-pin JST battery connector. The page lists no dimensions, weight or mounting holes."
+  },
+  {
+   "id": "pololu-u3v40f5-boost-5v",
+   "name": "Pololu 5V Step-Up Voltage Regulator U3V40F5 (#4012)",
+   "family": "regulator",
+   "dims_mm": [
+    15.2,
+    15.2,
+    5.6
+   ],
+   "mount_holes": null,
+   "mass_g": 1.5,
+   "price_usd": 9.95,
+   "price_source": "https://www.pololu.com/product/4012",
+   "datasheet": "https://www.pololu.com/product/4012",
+   "read": "2026-11",
+   "specs": {
+    "type": "boost (step-up)",
+    "vin_min": 1.3,
+    "vin_max": 5,
+    "vout": 5,
+    "iout_a": null,
+    "quiescent_ua": 2000,
+    "efficiency_note": "Typical 90% to 95%, depending on input voltage, output voltage and load"
+   },
+   "notes": "The input range is 1.3-5 V, but minimum start-up voltage is 2.7 V. It handles input currents up to 4 A for prolonged durations. Output current depends on Vin and is shown only on a graph, so iout_a is null. Quiescent current is 'under 2 mA' (entered as 2000 uA upper bound). If Vin rises above Vout, the input passes through to the output. The mounting holes and dimension-diagram link did not appear in the fetched page text."
+  },
+  {
+   "id": "pololu-d24v22f5-buck-5v",
+   "name": "Pololu 5V, 2.5A Step-Down Voltage Regulator D24V22F5 (#2858)",
+   "family": "regulator",
+   "dims_mm": [
+    17.8,
+    17.8,
+    8
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 26.95,
+   "price_source": "https://www.pololu.com/product/2858",
+   "datasheet": "https://www.pololu.com/file/0J1031/d24v22fx-step-down-voltage-regulator-dimension-diagram.pdf",
+   "read": "2026-11",
+   "specs": {
+    "type": "buck (step-down)",
+    "vin_min": 5.3,
+    "vin_max": 36,
+    "vout": 5,
+    "iout_a": 2.5,
+    "quiescent_ua": 1000,
+    "efficiency_note": "Typical 85% to 95%, depending on input voltage, output voltage and load"
+   },
+   "notes": "2.5 A is the typical maximum continuous output at 24 V in and is thermally limited. Quiescent current is 1 mA typical; with the board disabled it draws about 5-10 uA per volt on VIN. It has two 0.086 in (2.18 mm) holes for #2/M2 screws at opposite corners, 0.52 in (13.21 mm) apart horizontally and vertically. Hole coordinates from the board corner were not stated in the page text, so mount_holes is null; see the dimension-diagram PDF (not parsed). The page lists no weight. 5.3 V minimum input is subject to dropout."
+  },
+  {
+   "id": "pololu-d36v28f5-buck-5v",
+   "name": "Pololu 5V, 3.2A Step-Down Voltage Regulator D36V28F5 (#3782)",
+   "family": "regulator",
+   "dims_mm": [
+    17.8,
+    20.3,
+    8.8
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 23.95,
+   "price_source": "https://www.pololu.com/product/3782",
+   "datasheet": "https://www.pololu.com/product/3782",
+   "read": "2026-11",
+   "specs": {
+    "type": "buck (step-down)",
+    "vin_min": 5.3,
+    "vin_max": 50,
+    "vout": 5,
+    "iout_a": 3.2,
+    "quiescent_ua": 2000,
+    "efficiency_note": "Typical 80% to 90%, depending on input voltage, output voltage and load"
+   },
+   "notes": "3.2 A is the typical maximum output at 36 V in, and the page gives a range of 2.5-4 A depending on conditions. Quiescent current is '2 mA to 3 mA typical' (entered as the 2000 uA low end). It has two 0.086 in holes for #2/M2 screws, but positions are not in the page text, so mount_holes is null. The page lists no weight."
+  },
+  {
+   "id": "rpi-27w-usbc-psu",
+   "name": "Raspberry Pi 27W USB-C Power Supply (5.1 V 5 A, PD)",
+   "family": "power_supply",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 12.95,
+   "price_source": "https://www.pishop.us/product/raspberry-pi-27w-usb-c-power-supply-white-us/",
+   "datasheet": "https://www.raspberrypi.com/products/27w-power-supply/",
+   "read": "2026-11",
+   "specs": {
+    "output_v": 5.1,
+    "output_a": 5.0,
+    "connector": "USB-C (captive 1.2 m 17 AWG cable)"
+   },
+   "notes": "Values are from the raspberrypi.com product page: base output 5.1 V 5.0 A (25.5 W), plus PD profiles of 9 V 3 A, 12 V 2.25 A and 15 V 1.8 A, all limited to 27 W. This is the recommended supply for Pi 5. The price is for the US white unit at PiShop.us. The product brief PDF (https://datasheets.raspberrypi.com/power-supply/27w-usb-c-power-supply-product-brief.pdf) was fetched but its text could not be extracted, so dimensions and weight are null."
+  },
+  {
+   "id": "rpi-15w-usbc-psu",
+   "name": "Raspberry Pi 15W USB-C Power Supply (5.1 V 3 A)",
+   "family": "power_supply",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 8.8,
+   "price_source": "https://www.pishop.us/product/raspberry-pi-15w-power-supply-us-black/",
+   "datasheet": "https://www.raspberrypi.com/products/type-c-power-supply/",
+   "read": "2026-11",
+   "specs": {
+    "output_v": 5.1,
+    "output_a": 3.0,
+    "connector": "USB-C (captive 1.5 m cable; 18 AWG per PiShop)"
+   },
+   "notes": "The raspberrypi.com product page gives 'output of 5.1V / 3.0A DC via a USB-C connector' with a 1.5 m captive cable. The price is for the US black unit at PiShop.us. It is intended for Pi 4 and Pi 400 and is not enough for a fully loaded Pi 5 (use the 27 W unit). The product brief PDF (https://datasheets.raspberrypi.com/power-supply/usb-c-power-supply-product-brief.pdf) was fetched but its text could not be extracted, so dimensions and weight are null."
+  },
+  {
+   "id": "adafruit-12v-1a-adapter-798",
+   "name": "Adafruit 12V DC 1000mA regulated switching power adapter, UL listed (#798)",
+   "family": "power_supply",
+   "dims_mm": [
+    71,
+    48,
+    31
+   ],
+   "mount_holes": null,
+   "mass_g": 89,
+   "price_usd": 8.95,
+   "price_source": "https://www.adafruit.com/product/798",
+   "datasheet": "https://www.adafruit.com/product/798",
+   "read": "2026-11",
+   "specs": {
+    "output_v": 12,
+    "output_a": 1.0,
+    "connector": "5.5 mm / 2.1 mm barrel, center positive"
+   },
+   "notes": "#798 is 12 V 1 A, not the 12 V 2 A in the request. A search found no 12 V 2 A Adafruit wall adapter (they list 12 V 1 A #798 and 12 V 5 A #352). Input is 100-240 VAC and the cable is 178 cm. Out of stock when read."
+  },
+  {
+   "id": "adafruit-panel-dc-jack-2-1mm-610",
+   "name": "Adafruit Panel Mount 2.1mm DC barrel jack (#610)",
+   "family": "misc",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 2.95,
+   "price_source": "https://www.adafruit.com/product/610",
+   "datasheet": "https://www.adafruit.com/product/610",
+   "read": "2026-11",
+   "specs": {
+    "barrel_id_mm": 2.1,
+    "max_panel_thickness_mm": 8,
+    "current_rating_a": null,
+    "panel_hole_d_mm": null
+   },
+   "notes": "The page says the jack attaches to 'a panel up to 8mm thick'. The panel cutout diameter, current rating and dimensions are not on the page; they are in the linked datasheet, which was not read. The brief named #373, but that is the breadboard/PCB thin-pin jack ($0.95), not a panel mount. Out of stock when read."
+  },
+  {
+   "id": "adafruit-neopixel-ring-16-1463",
+   "name": "Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463)",
+   "family": "led",
+   "dims_mm": [
+    44.5,
+    44.5,
+    6.7
+   ],
+   "mount_holes": null,
+   "mass_g": 3.03,
+   "price_usd": 9.95,
+   "price_source": "https://www.adafruit.com/product/1463",
+   "datasheet": "https://www.adafruit.com/product/1463",
+   "read": "2026-11",
+   "specs": {
+    "count": 16,
+    "supply_v": 5,
+    "ma_per_led_max": 60
+   },
+   "notes": "Outer diameter is 44.5 mm, inner diameter 31.7 mm and thickness 6.7 mm. The page says to power it with '5VDC (4-7V works)' and gives '~18mA constant current drive'. In WS2812 parts that drive figure is usually per colour channel, so full-white draw per LED could be higher. The page does not state a full-white figure; the NeoPixel strip page gives 60 mA per LED at full white. [Merged edit: ma_per_led_max set to 60 mA (full white, all three channels), the figure Adafruit's NeoPixel strip page (https://www.adafruit.com/product/1376) gives for the same 5050 NeoPixel; the ring's own page gives only '~18mA constant current drive', which is per colour channel. Budget 60 mA x count at full white.]"
+  },
+  {
+   "id": "adafruit-neopixel-ring-24-1586",
+   "name": "Adafruit NeoPixel Ring - 24 x 5050 RGB LED (#1586)",
+   "family": "led",
+   "dims_mm": [
+    65.5,
+    65.5,
+    3.2
+   ],
+   "mount_holes": null,
+   "mass_g": 6.5,
+   "price_usd": 16.95,
+   "price_source": "https://www.adafruit.com/product/1586",
+   "datasheet": "https://www.adafruit.com/product/1586",
+   "read": "2026-11",
+   "specs": {
+    "count": 24,
+    "supply_v": 5,
+    "ma_per_led_max": 60
+   },
+   "notes": "Outer diameter is 65.5 mm and inner diameter 52.3 mm. The page gives '~18mA constant current drive' with no full-white per-LED figure (see the note on the 16-LED ring). [Merged edit: ma_per_led_max set to 60 mA (full white, all three channels), the figure Adafruit's NeoPixel strip page (https://www.adafruit.com/product/1376) gives for the same 5050 NeoPixel; the ring's own page gives only '~18mA constant current drive', which is per colour channel. Budget 60 mA x count at full white.]"
+  },
+  {
+   "id": "adafruit-neopixel-strip-30m-5m-1376",
+   "name": "Adafruit NeoPixel Digital RGB LED Strip, White PCB, 30 LED/m - 5 m reel (#1376)",
+   "family": "led",
+   "dims_mm": [
+    null,
+    12.5,
+    4
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 44.95,
+   "price_source": "https://www.adafruit.com/product/1376",
+   "datasheet": "https://www.adafruit.com/product/1376",
+   "read": "2026-11",
+   "specs": {
+    "count": 150,
+    "supply_v": 5,
+    "ma_per_led_max": 60
+   },
+   "notes": "The strip has 30 LEDs per metre and is sold by the metre: 2 m $19.95, 3 m $29.95, 4 m $34.95, 5 m $44.95. The 1 m option was out of stock. price_usd is for the 5 m reel, so count is 150 (30 x 5). Each segment is 33 mm long, 12.5 mm wide and 4 mm thick with casing. The page gives 'Maximum 5V @ 60mA draw per 1.3\" strip segment' (one LED per segment, at full white). Do not exceed 6 VDC; there is no polarity protection. Weight is not listed."
+  },
+  {
+   "id": "adafruit-line-laser-650nm-5mw-1057",
+   "name": "Adafruit Line Laser Diode - 5mW 650nm Red (#1057)",
+   "family": "laser_line",
+   "dims_mm": [
+    32.82,
+    10.11,
+    10.11
+   ],
+   "mount_holes": null,
+   "mass_g": 11.85,
+   "price_usd": 8.95,
+   "price_source": "https://www.adafruit.com/product/1057",
+   "datasheet": "https://www.adafruit.com/product/1057",
+   "read": "2026-11",
+   "specs": {
+    "wavelength_nm": 650,
+    "power_mw": 5,
+    "laser_class": "IIIa",
+    "supply_v": "2.8-5.2",
+    "fan_angle_deg": 120
+   },
+   "notes": "This is a cylindrical module, 10.11 mm diameter by 32.82 mm long (dims are L x D x D). The diode has an integrated driver and draws 25 mA max. The page says 'The line beam spread is 120\u00b0'. Class IIIa: avoid eye exposure."
+  },
+  {
+   "id": "adafruit-buzzer-5v-active-1536",
+   "name": "Adafruit Buzzer 5V - Breadboard friendly (#1536)",
+   "family": "audio",
+   "dims_mm": [
+    12,
+    12,
+    9.7
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 0.95,
+   "price_source": "https://www.adafruit.com/product/1536",
+   "datasheet": "https://www.adafruit.com/product/1536",
+   "read": "2026-11",
+   "specs": {
+    "type": "active piezo buzzer (internal driver, fixed 2 kHz)",
+    "supply_v": "3-5",
+    "spl_db": null
+   },
+   "notes": "The body is 12 mm diameter and 9.7 mm tall, excluding the pins. Pins are 6 mm long at 0.3 in spacing. The page says there is a piezo plus driver circuitry that oscillates at 2 kHz, so it needs DC only, not an AC/PWM signal. The page does not use the word 'active'; that label is my reading of the description. The page lists no SPL or weight. dims_mm are diameter x diameter x height."
+  },
+  {
+   "id": "adafruit-large-piezo-element-1739",
+   "name": "Adafruit Large Enclosed Piezo Element w/Wires (#1739)",
+   "family": "audio",
+   "dims_mm": [
+    30,
+    30,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 4.3,
+   "price_usd": 0.95,
+   "price_source": "https://www.adafruit.com/product/1739",
+   "datasheet": "https://www.adafruit.com/product/1739",
+   "read": "2026-11",
+   "specs": {
+    "type": "passive piezo element (buzzer or knock sensor)",
+    "supply_v": "1-30 Vp-p (rated 12 Vp-p square wave)",
+    "spl_db": 85
+   },
+   "notes": "The 85 dB SPL is the page's 'Min. Sound Output at ten cm'. Resonant frequency is 1300 Hz +/-500 or 4000 Hz +/-500. The body is 30 mm in diameter and the mounting-tab width is 41 mm. Height is not listed. This is a passive element, so it needs an AC/PWM drive signal."
+  },
+  {
+   "id": "adafruit-mini-oval-speaker-8ohm-1w-4227",
+   "name": "Adafruit Mini Oval Speaker with Short Wires - 8 Ohm 1 Watt (#4227)",
+   "family": "audio",
+   "dims_mm": [
+    30,
+    20,
+    5
+   ],
+   "mount_holes": null,
+   "mass_g": 3,
+   "price_usd": 1.95,
+   "price_source": "https://www.adafruit.com/product/4227",
+   "datasheet": "https://www.adafruit.com/product/4227",
+   "read": "2026-11",
+   "specs": {
+    "type": "dynamic speaker, 8 ohm, 1 W",
+    "supply_v": null,
+    "spl_db": null
+   },
+   "notes": "This is a passive speaker, so supply_v does not apply; drive it from a class-D amplifier. The page lists no SPL."
+  },
+  {
+   "id": "adafruit-ds3231-rtc-3013",
+   "name": "Adafruit DS3231 Precision RTC Breakout (#3013)",
+   "family": "misc",
+   "dims_mm": [
+    23,
+    17.6,
+    7.2
+   ],
+   "mount_holes": null,
+   "mass_g": 2.1,
+   "price_usd": 17.5,
+   "price_source": "https://www.adafruit.com/product/3013",
+   "datasheet": "https://www.adafruit.com/product/3013",
+   "read": "2026-11",
+   "specs": {
+    "interface": "i2c",
+    "supply_v": null,
+    "backup_battery": "CR1220 3 V coin cell (not included)",
+    "accuracy": null
+   },
+   "notes": "The page describes the part as an 'Extremely Accurate I2C-Integrated RTC/TCXO/Crystal' but gives no numeric accuracy or supply range on the product page. The DS3231 chip datasheet would give these, but it was not read. The page lists no mounting holes. A CR1220 is required for battery backup."
+  },
+  {
+   "id": "adafruit-microsd-breakout-254",
+   "name": "Adafruit MicroSD card breakout board+ (#254)",
+   "family": "misc",
+   "dims_mm": [
+    31.85,
+    25.4,
+    3.75
+   ],
+   "mount_holes": null,
+   "mass_g": 3.43,
+   "price_usd": 7.5,
+   "price_source": "https://www.adafruit.com/product/254",
+   "datasheet": "https://www.adafruit.com/product/254",
+   "read": "2026-11",
+   "specs": {
+    "interface": "spi (CLK, DO, DI, CS)",
+    "supply_v": "3-5 (onboard 5V->3V regulator, 150 mA)",
+    "level_shifting": true
+   },
+   "notes": "Dimensions exclude the header. The board has 'Four #2 mounting holes', but positions are not given, so mount_holes is null. The page names CLK/DO/DI/CS pins without saying 'SPI' explicitly. Level shifting uses a proper chip, not resistors."
+  },
+  {
+   "id": "seeed-grove-relay-103020005",
+   "name": "Seeed Grove - Relay 5V/10A, 1-way (SKU 103020005)",
+   "family": "misc",
+   "dims_mm": [
+    42,
+    24,
+    18.5
+   ],
+   "mount_holes": null,
+   "mass_g": 19,
+   "price_usd": 2.9,
+   "price_source": "https://www.seeedstudio.com/Grove-Relay.html",
+   "datasheet": "https://www.seeedstudio.com/Grove-Relay.html",
+   "read": "2026-11",
+   "specs": {
+    "supply_v": "3.3-5",
+    "interface": "digital (Grove)",
+    "contact_rating": "5A@250VAC, 5A@30VDC",
+    "relay": "HLS8-T73 series (per linked datasheet title)"
+   },
+   "notes": "The 19 g weight is the page's 'G.W' (gross weight, likely including packaging). The title says 10 A, but the rated load is listed as 5 A at 250 VAC or 30 VDC; design to 5 A. The page lists no mounting-hole positions."
+  },
+  {
+   "id": "adafruit-mosfet-driver-stemma-5648",
+   "name": "Adafruit MOSFET Driver - STEMMA JST PH (#5648, AO3406)",
+   "family": "misc",
+   "dims_mm": [
+    25.4,
+    17.7,
+    7.2
+   ],
+   "mount_holes": null,
+   "mass_g": 2.4,
+   "price_usd": 3.95,
+   "price_source": "https://www.adafruit.com/product/5648",
+   "datasheet": "https://www.adafruit.com/product/5648",
+   "read": "2026-11",
+   "specs": {
+    "mosfet": "AO3406 N-channel + 1N4007 flyback diode",
+    "load_v_max": 30,
+    "current_a_cont": 1.5,
+    "current_a_peak": 3,
+    "logic_v": "3-20"
+   },
+   "notes": "The JST PH input connector is rated only for 2 A continuous. Load power is 3-30 V. The page lists no mounting-hole positions."
+  },
+  {
+   "id": "adafruit-peristaltic-pump-12v-1150",
+   "name": "Adafruit Peristaltic Liquid Pump with Silicone Tubing - 12V DC (#1150)",
+   "family": "pump",
+   "dims_mm": [
+    72,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 200,
+   "price_usd": 24.95,
+   "price_source": "https://www.adafruit.com/product/1150",
+   "datasheet": "https://www.adafruit.com/product/1150",
+   "read": "2026-11",
+   "specs": {
+    "type": "peristaltic",
+    "supply_v": 12,
+    "flow_l_min": 0.1,
+    "head_m": null,
+    "current_a": 0.3
+   },
+   "notes": "Flow is 'up to 100 mL/min' (0.1 L/min). Motor current is 200-300 mA, entered as the 0.3 A upper bound. Total length is 72 mm and the motor is 27 mm in diameter; the pump-head width and height are not listed. Mounting holes are 2.7 mm diameter at 50 mm centre-to-centre, but no positions are given, so mount_holes is null. Tubing is about 4 mm OD and 2 mm ID silicone; Adafruit warns the size has changed, so measure it. No head or pressure rating is given."
+  },
+  {
+   "id": "adafruit-submersible-pump-3v-4546",
+   "name": "Adafruit Submersible 3V DC Water Pump, Horizontal Type, 1 m wire (#4546)",
+   "family": "pump",
+   "dims_mm": [
+    46,
+    23.5,
+    23.5
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 2.95,
+   "price_source": "https://www.adafruit.com/product/4546",
+   "datasheet": "https://www.adafruit.com/product/4546",
+   "read": "2026-11",
+   "specs": {
+    "type": "submersible DC (centrifugal)",
+    "supply_v": 3,
+    "flow_l_min": null,
+    "head_m": null,
+    "current_a": 0.1
+   },
+   "notes": "This is a 3 V pump, not 5 V. A search found no 5 V Adafruit submersible pump (the vertical #4547 is also 3 V). Body is 46 mm long and 23.5 mm in diameter. The page gives no flow, head or weight. Tubing is not included. Out of stock when read. 'Centrifugal' is my reading; the page only calls it 'a DC motor'."
+  },
+  {
+   "id": "adafruit-usb-fan-40mm-5v-6101",
+   "name": "Adafruit 5V Square USB Fan - 4 cm (#6101)",
+   "family": "fan",
+   "dims_mm": [
+    40,
+    40,
+    10.6
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 4.95,
+   "price_source": "https://www.adafruit.com/product/6101",
+   "datasheet": "https://www.adafruit.com/product/6101",
+   "read": "2026-11",
+   "specs": {
+    "size_mm": 40,
+    "supply_v": 5,
+    "airflow_cfm": null,
+    "current_a": 0.2
+   },
+   "notes": "The page gives the mounting-hole pattern as 32 mm x 32 mm with 3.3 mm diameter holes; mount_holes is left null because only spacing, not a drawing, is given. It has a USB-A plug on a cable about 1 m long that can be cut for direct 5 V wiring. The page lists no airflow or weight. Substituted for Noctua NF-A4x10 5V because noctua.at returned HTTP 429 or a Vercel bot checkpoint on every fetch."
+  },
+  {
+   "id": "adafruit-half-breadboard-64",
+   "name": "Adafruit Half Sized Premium Breadboard - 400 Tie Points (#64)",
+   "family": "misc",
+   "dims_mm": [
+    82.6,
+    55,
+    9.3
+   ],
+   "mount_holes": null,
+   "mass_g": 38,
+   "price_usd": 4.95,
+   "price_source": "https://www.adafruit.com/product/64",
+   "datasheet": "https://www.adafruit.com/product/64",
+   "read": "2026-11",
+   "specs": {
+    "tie_points": 400
+   },
+   "notes": "The 9.3 mm thickness includes the adhesive foam backing."
+  },
+  {
+   "id": "adafruit-perma-proto-half-1609",
+   "name": "Adafruit Perma-Proto Half-sized Breadboard PCB - Single (#1609)",
+   "family": "misc",
+   "dims_mm": [
+    81,
+    51,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": 12,
+   "price_usd": 4.5,
+   "price_source": "https://www.adafruit.com/product/1609",
+   "datasheet": "https://www.adafruit.com/product/1609",
+   "read": "2026-11",
+   "specs": {
+    "layout": "breadboard-style, 30 rows of double 5-hole rows plus power rails",
+    "mount_hole_spacing_mm": 73.7
+   },
+   "notes": "There are two mounting holes 73.7 mm apart; positions relative to the board edge are not given, so mount_holes is null. The page does not state PCB thickness."
+  },
+  {
+   "id": "adafruit-jumper-mm-40x150-758",
+   "name": "Adafruit Premium Male/Male Jumper Wires - 40 x 6 in (150 mm) (#758)",
+   "family": "misc",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 3.95,
+   "price_source": "https://www.adafruit.com/product/758",
+   "datasheet": "https://www.adafruit.com/product/758",
+   "read": "2026-11",
+   "specs": {
+    "count": 40,
+    "length_mm": 150,
+    "wire_awg": 28,
+    "ends": "0.1 in male / male"
+   },
+   "notes": "The strip has 40 wires, 4 of each of ten colours. Wire is 28 AWG (7 strands of 36 AWG). Adafruit notes the length is sometimes a bit longer than listed (one place says 160 mm). Out of stock when read."
+  },
+  {
+   "id": "adafruit-hookup-wire-22awg-solid-3174",
+   "name": "Adafruit Hook-up Wire Spool Set - 22AWG Solid Core - 10 x 25 ft (#3174)",
+   "family": "misc",
+   "dims_mm": [
+    241.3,
+    50.8,
+    57.15
+   ],
+   "mount_holes": null,
+   "mass_g": 535,
+   "price_usd": 29.95,
+   "price_source": "https://www.adafruit.com/product/3174",
+   "datasheet": "https://www.adafruit.com/product/3174",
+   "read": "2026-11",
+   "specs": {
+    "wire_awg": 22,
+    "core": "solid",
+    "length_per_spool_ft": 25,
+    "rating": "80 C, 300 V (UL AWM 1007)",
+    "insulation_od_mm": 1.5
+   },
+   "notes": "The box is 9.5 x 2 x 2.25 in, which converts to 241.3 x 50.8 x 57.15 mm (x 25.4). The page is inconsistent on spool count: the title says 10 spools, but the body text says 'contains 6 spools'. Weight is about 50 g per spool and 535 g for the set."
+  },
+  {
+   "id": "adafruit-usbc-breakout-downstream-4090",
+   "name": "Adafruit USB Type C Breakout Board - Downstream Connection (#4090)",
+   "family": "misc",
+   "dims_mm": [
+    20.4,
+    14.2,
+    5.0
+   ],
+   "mount_holes": null,
+   "mass_g": 1.3,
+   "price_usd": 2.95,
+   "price_source": "https://www.adafruit.com/product/4090",
+   "datasheet": "https://www.adafruit.com/product/4090",
+   "read": "2026-11",
+   "specs": {
+    "connector": "USB-C receptacle",
+    "signals": "VBUS, GND, D+, D-, CC1, SBU",
+    "cc_resistors": "5.1k on CC1 (requests 5 V up to 1.5 A)",
+    "supply_v": 5
+   },
+   "notes": "The 5.1 k CC resistors request 5 V at up to 1.5 A from the upstream port. It does not negotiate USB PD, so it gets 5 V only. The page does not give a full pin list."
+  },
+  {
+   "id": "bearing-608-2z",
+   "name": "608-2Z / 608ZZ deep groove ball bearing 8x22x7 mm (shielded)",
+   "family": "bearing",
+   "dims_mm": [
+    22,
+    22,
+    7
+   ],
+   "mass_g": 12.5,
+   "price_usd": 0.81,
+   "price_source": "https://www.digikey.com/en/products/detail/olimex-ltd/BEARING-608ZZ/21662391",
+   "datasheet": "https://www.electrokit.com/upload/quick/5c/fe/e8cc_41024551-tds.pdf",
+   "specs": {
+    "bore_mm": 8,
+    "od_mm": 22,
+    "width_mm": 7,
+    "dynamic_load_n": 3400,
+    "static_load_n": 1400,
+    "limiting_speed_rpm": 38000,
+    "reference_speed_rpm": 75000,
+    "fatigue_load_limit_n": 57
+   },
+   "notes": "Dimensions, load ratings and mass are from the SKF Explorer 608-2Z product datasheet (SKF-generated PDF hosted by Electrokit; the skf.com product page returned no content to the fetcher). C 3.4 kN = 3400 N, C0 1.4 kN = 1400 N, Pu 0.057 kN = 57 N, mass 0.0125 kg = 12.5 g. Price is a DIFFERENT maker's 608ZZ: Olimex BEARING-608ZZ on DigiKey, $0.81 at qty 1 (8x22x7 mm, shielded); DigiKey gives no load ratings for it, so a generic 608ZZ may rate lower than SKF Explorer. dims_mm given as OD x OD x width.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "bearing-lm8uu",
+   "name": "LM8UU linear ball bearing, 8 mm shaft (Adafruit 1181)",
+   "family": "bearing",
+   "dims_mm": [
+    24,
+    15,
+    15
+   ],
+   "mass_g": null,
+   "price_usd": 2.95,
+   "price_source": "https://www.adafruit.com/product/1181",
+   "datasheet": "https://www.adafruit.com/product/1181",
+   "specs": {
+    "bore_mm": 8,
+    "od_mm": 15,
+    "width_mm": 24,
+    "dynamic_load_n": 260,
+    "static_load_n": 400,
+    "ball_races": 4,
+    "retaining_groove_od_mm": 14.5
+   },
+   "notes": "Adafruit: '24mm long x 15mm outer diameter x 8mm inner diameter', dynamic C 260 N, static C0 400 N, 4 ball races, 2 grooves of 14.5 mm OD (1-1.25 mm wide). width_mm here = length along the shaft. Page says 'No longer stocked'. Weight not listed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "lazy-susan-6in-square-rockler",
+   "name": "Rockler 6\" square low-profile lazy Susan bearing (Item #28977)",
+   "family": "bearing",
+   "dims_mm": [
+    152.4,
+    152.4,
+    7.9
+   ],
+   "mass_g": null,
+   "price_usd": 10.99,
+   "price_source": "https://rockler.com/low-profile-lazy-susans",
+   "datasheet": "https://rockler.com/low-profile-lazy-susans",
+   "specs": {
+    "bore_mm": 117.5,
+    "od_mm": 152.4,
+    "width_mm": 7.9,
+    "dynamic_load_n": null,
+    "static_load_n": null,
+    "weight_rating_lb": 500,
+    "bearing_circle_mm": 139.7,
+    "mount_screw": "#6, 5/32\" pilot holes"
+   },
+   "notes": "Rockler: external 6\" square, central opening 4 5/8\" dia, bearing circle 5 1/2\", drill 5/32\" holes and use #6 screws, weight rating 500 lbs; range is 5/16\" thick (recessable to a 1/8\" visible profile); zinc plated. Conversions: 6 in = 152.4 mm; 4.625 in = 117.5 mm; 5.5 in = 139.7 mm; 5/16 in = 7.94 mm; 500 lb = 226.8 kgf. No N-based dynamic/static rating is published (only 'weight rating'), so those are null. Mounting hole positions not published.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "lazy-susan-4in-square-rockler",
+   "name": "Rockler 4\" square low-profile lazy Susan bearing (Item #28969)",
+   "family": "bearing",
+   "dims_mm": [
+    101.6,
+    101.6,
+    7.9
+   ],
+   "mass_g": null,
+   "price_usd": 9.99,
+   "price_source": "https://rockler.com/low-profile-lazy-susans",
+   "datasheet": "https://rockler.com/low-profile-lazy-susans",
+   "specs": {
+    "bore_mm": 54.0,
+    "od_mm": 101.6,
+    "width_mm": 7.9,
+    "dynamic_load_n": null,
+    "static_load_n": null,
+    "weight_rating_lb": 300,
+    "bearing_circle_mm": 76.2,
+    "mount_screw": "#6, 5/32\" pilot holes"
+   },
+   "notes": "Rockler: external 4\" square, central opening 2 1/8\" dia, bearing circle 3\", drill 5/32\" holes, #6 screws, weight rating 300 lbs. The 5/16\" thickness is stated for the low-profile range on the same page. Conversions: 4 in = 101.6 mm; 2.125 in = 53.98 mm; 3 in = 76.2 mm; 300 lb = 136.1 kgf. No N ratings published.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "gt2-belt-6mm-5m-servocity",
+   "name": "GT2 2 mm pitch timing belt, 6 mm wide, 5 m cut length (ServoCity 3426-0006-0005)",
+   "family": "motion",
+   "dims_mm": [
+    5000,
+    6,
+    null
+   ],
+   "mass_g": 458.4,
+   "price_usd": 14.99,
+   "price_source": "https://www.servocity.com/2mm-pitch-gt2-timing-belt-6mm-width-5-meter-cut-length/",
+   "datasheet": "https://www.servocity.com/2mm-pitch-gt2-timing-belt-6mm-width-5-meter-cut-length/",
+   "specs": {
+    "profile": "GT2",
+    "pitch_mm": 2,
+    "width_mm": 6,
+    "length_mm": 5000,
+    "material": "Neoprene with fiberglass cords",
+    "price_per_m_usd": 3.0
+   },
+   "notes": "Price is for the 5 m length; per metre 14.99 / 5 = $3.00. Belt thickness and tensile strength not listed. OpenBuilds (openbuilds.com / us.openbuilds.com) could not be reached (DNS failure) and no Gates spec page was fetched, so thickness is null.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "gt2-pulley-20t-5mm-servocity",
+   "name": "GT2 pinion pulley 20T, 5 mm bore (ServoCity 3422-0005-0020)",
+   "family": "motion",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mass_g": 12,
+   "price_usd": 7.99,
+   "price_source": "https://www.servocity.com/2mm-pitch-gt2-pinion-timing-pulley-5mm-bore-20-tooth",
+   "datasheet": "https://www.servocity.com/content/spec_sheets/3422-0005-0020_spec-sheet.pdf",
+   "specs": {
+    "profile": "GT2",
+    "pitch_mm": 2,
+    "teeth": 20,
+    "bore_mm": 5,
+    "belt_width_mm": 6,
+    "material": "Aluminum and steel",
+    "set_screws": "yes (thread not stated)"
+   },
+   "notes": "ServoCity page and spec sheet give teeth, bore, pitch, weight 12 g and material; the spec sheet shows views only with no dimensions, so OD, length and pitch diameter are null. Reference only (different product): Adafruit 1251 20T 5 mm GT2 pulley is 16 mm long x 16 mm flange OD, 12.2 mm tooth-tip dia, 6 g, but is 'No longer stocked'.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "gt2-idler-6mm-servocity-4pk",
+   "name": "GT2 timing belt idler pulley for 6 mm belt, 4-pack (ServoCity 3427-0002-0001)",
+   "family": "motion",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mass_g": 5.7,
+   "price_usd": 16.99,
+   "price_source": "https://www.servocity.com/timing-belt-idler-pulley-for-2mm-pitch-gt2-6mm-width-belt-4-pack/",
+   "datasheet": "https://www.servocity.com/timing-belt-idler-pulley-for-2mm-pitch-gt2-6mm-width-belt-4-pack/",
+   "specs": {
+    "profile": "GT2",
+    "pitch_mm": 2,
+    "belt_width_mm": 6,
+    "teeth": null,
+    "bore_mm": null,
+    "pack_qty": 4,
+    "material": "Steel"
+   },
+   "notes": "Price is per 4-pack; mass 5.7 g per pulley. Page says its bearings provide a smooth surface for 'either the toothed or smooth side of a 6mm wide belt' (toothless running surface implied; tooth count not stated). Bore, OD and width not listed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "lead-screw-8mm-lead-300mm-servocity",
+   "name": "Lead screw 8 mm, 8 mm lead, 4-start, 300 mm (ServoCity 3501-0804-0300)",
+   "family": "motion",
+   "dims_mm": [
+    300,
+    8,
+    8
+   ],
+   "mass_g": null,
+   "price_usd": 9.99,
+   "price_source": "https://www.servocity.com/lead-screws",
+   "datasheet": "https://www.servocity.com/11-81-300mm-8mm-lead-screw/",
+   "specs": {
+    "length_mm": 300,
+    "od_mm": 8,
+    "lead_mm": 8,
+    "pitch_mm": 2,
+    "starts": 4,
+    "material": null
+   },
+   "notes": "From ServoCity lead-screw listing page: 8 mm lead, 4 start, 2 mm pitch, OD 'just under 8mm', 300 mm $9.99. Nut sold separately (lead-screw-nut-8mm-bronze-servocity). Material and weight not listed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "lead-screw-nut-8mm-bronze-servocity",
+   "name": "8 mm lead screw barrel nut, bronze (ServoCity 545314)",
+   "family": "motion",
+   "dims_mm": [
+    12.7,
+    12.7,
+    12.7
+   ],
+   "mass_g": 9.4,
+   "price_usd": 4.99,
+   "price_source": "https://www.servocity.com/8mm-lead-screw-barrel-nut/",
+   "datasheet": "https://www.servocity.com/8mm-lead-screw-barrel-nut/",
+   "specs": {
+    "bore_mm": 8,
+    "od_mm": 12.7,
+    "length_mm": 12.7,
+    "pitch_mm": 2,
+    "starts": 4,
+    "material": "Bronze"
+   },
+   "notes": "OD 0.50\" and length 0.50\" = 12.7 mm; weight 0.33 oz (9.4 g). Cylindrical barrel nut with no flange: needs a clamping mount. Matches ServoCity 3501 series 8 mm-lead screws. Brief asked for brass; this one is bronze.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "t8-lead-screw-300mm-brass-nut-olimex",
+   "name": "T8x8 trapezoidal lead screw 300 mm with brass flange nut (Olimex SCREW-T8X8-300MM)",
+   "family": "motion",
+   "dims_mm": [
+    300,
+    8,
+    8
+   ],
+   "mass_g": null,
+   "price_usd": 5.8,
+   "price_source": "https://www.digikey.com/en/products/detail/olimex-ltd/SCREW-T8X8-300MM/21662384",
+   "datasheet": "https://www.olimex.com/Products/Robot-CNC-Parts/Linear-Guides/SCREW-T8X8-300MM/",
+   "specs": {
+    "length_mm": 300,
+    "od_mm": null,
+    "lead_mm": 8,
+    "pitch_mm": 2,
+    "starts": null,
+    "material": "304 stainless steel",
+    "nut": "brass, 4 mount holes 3.5 mm dia"
+   },
+   "notes": "Olimex page: 'Trapezoidal screw 300 mm with brass nut', thread lead 8 mm per revolution, thread step 2 mm, rod 304 stainless, brass nut with 4 mount holes of 3.5 mm. Diameter not stated in text (T8 = 8 mm nominal from the name only, so od_mm null; the 8 in dims_mm is that nominal). Price $5.80 qty 1 at DigiKey (Olimex lists 5.00 EUR). Nut flange dimensions are only in a drawing image that could not be read. Brief's 2 mm-lead single-start T8 variant was not found on a fetchable page.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "shaft-8mm-300mm-ss-gobilda",
+   "name": "8 mm stainless steel shaft, 300 mm (goBILDA/ServoCity 2100-0008-0300)",
+   "family": "motion",
+   "dims_mm": [
+    300,
+    8,
+    8
+   ],
+   "mass_g": 118,
+   "price_usd": 6.49,
+   "price_source": "https://www.gobilda.com/2100-series-stainless-steel-round-shaft-8mm-diameter-300mm-length/",
+   "datasheet": "https://www.gobilda.com/2100-series-stainless-steel-round-shaft-8mm-diameter-300mm-length/",
+   "specs": {
+    "diameter_mm": 8,
+    "length_mm": 300,
+    "material": "Stainless steel",
+    "tolerance": null,
+    "hardness": null
+   },
+   "notes": "goBILDA page: 8 mm x 300 mm stainless, 118 g, $6.49. Finish, tolerance and hardness not listed on this page, so suitability as a hardened linear rod for LM8UU is unconfirmed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "vslot-2020-1500mm-printedsolid",
+   "name": "V-Slot 2020 aluminium extrusion, 1.5 m, silver (Printed Solid V-Rail, EOL)",
+   "family": "motion",
+   "dims_mm": [
+    1500,
+    20,
+    20
+   ],
+   "mass_g": null,
+   "price_usd": 22.0,
+   "price_source": "https://www.printedsolid.com/products/v-slot-extrusion",
+   "datasheet": "https://www.printedsolid.com/products/v-slot-extrusion",
+   "specs": {
+    "profile": "V-Slot 2020",
+    "length_mm": 1500,
+    "width_mm": 20,
+    "material": null
+   },
+   "notes": "Printed Solid lists '2020 / Silver / 1.5 Meter' at $22 (product marked EOL / Last Chance). Profile drawing, alloy and weight per metre are NOT on the page. OpenBuilds (originator, with profile drawings) could not be fetched (openbuilds.com DNS failure) and Rat Rig pages returned 429, so no profile drawing was sourced. 20 x 20 mm cross-section is from the '2020' designation.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "latex-sheet-0p7mm-simpleshot",
+   "name": "SimpleShot Premium latex sheet 0.7 mm, 2 m x 150 mm",
+   "family": "elastic",
+   "dims_mm": [
+    2000,
+    150,
+    0.7
+   ],
+   "mass_g": null,
+   "price_usd": 14.99,
+   "price_source": "https://simple-shot.com/products/premium-latex-sheet",
+   "datasheet": "https://simple-shot.com/products/premium-latex-sheet",
+   "specs": {
+    "material": "Latex (SimpleShot Black Premium)",
+    "thickness_mm": 0.7,
+    "width_mm": 150,
+    "length_mm": 2000,
+    "draw_force": null,
+    "elongation": null
+   },
+   "notes": "Read from the store's product data for this page (simple-shot.com/products/premium-latex-sheet.js): sheet '2 meters by 150mm'; thickness/price 0.4 mm $12.99, 0.5 $12.99, 0.6 $13.99, 0.7 $14.99, 0.8 $16.99, 1.0 $17.99. Store variant weight field for 0.7 mm is 215 (Shopify grams, probably shipping weight), so mass_g left null. SimpleShot publishes no draw-force-vs-stretch or elongation data. Theraband Gold not sourced.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "flatband-heavy-duty-simpleshot-5pk",
+   "name": "SimpleShot Heavy Duty flat bands (7/16\" ammo), 5-pack",
+   "family": "elastic",
+   "dims_mm": [
+    null,
+    22,
+    0.7
+   ],
+   "mass_g": null,
+   "price_usd": 14.99,
+   "price_source": "https://simple-shot.com/products/heavy-duty-flat-bands",
+   "datasheet": "https://simple-shot.com/products/heavy-duty-flat-bands",
+   "specs": {
+    "material": "Latex",
+    "thickness_mm": 0.7,
+    "width_mm": "taper 18 x 22",
+    "length_mm": null,
+    "draw_force": null,
+    "elongation": null,
+    "recommended_ammo": "7/16\" (11 mm) steel",
+    "pack_qty": 5
+   },
+   "notes": "0.7 mm latex, taper 18 mm x 22 mm; $14.99 for the 5-pack (sale, regular $19.99); single sets also offered. Cut length not listed (trim to draw length). No draw force or elongation published.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "latex-tube-1745-simpleshot-10m",
+   "name": "SimpleShot Premium latex tube 1745, 10 m",
+   "family": "elastic",
+   "dims_mm": [
+    10000,
+    4.5,
+    4.5
+   ],
+   "mass_g": null,
+   "price_usd": 8.99,
+   "price_source": "https://simple-shot.com/products/premium-latex-tube",
+   "datasheet": "https://simple-shot.com/products/premium-latex-tube",
+   "specs": {
+    "material": "Latex",
+    "thickness_mm": 1.4,
+    "od_mm": 4.5,
+    "id_mm": 1.7,
+    "length_mm": 10000,
+    "draw_force": null,
+    "elongation": null
+   },
+   "notes": "'1745 is 1.7mm across the hole and 4.5mm across the tube'; wall = (4.5 - 1.7) / 2 = 1.4 mm. 10 m length. $8.99 is a Black Friday price (regular $11.99); all variants showed 'sold out or unavailable' when read. Sizes 1632/1842/2040 same price (ID/OD not stated explicitly). Only qualitative power guidance ('1745 hits heavy'); no draw-force data. Dankung tubing not sourced.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "ammo-steel-3-8in-keepshooting-75",
+   "name": "3/8\" (9.5 mm) steel slingshot ammo, 75-count (Keep Shooting)",
+   "family": "ammo",
+   "dims_mm": [
+    9.5,
+    9.5,
+    9.5
+   ],
+   "mass_g": 3.5,
+   "price_usd": 5.0,
+   "price_source": "https://www.keepshooting.com/3-8-steel-slingshot-ammo.html",
+   "datasheet": "https://www.keepshooting.com/3-8-steel-slingshot-ammo.html",
+   "specs": {
+    "material": "Solid steel",
+    "diameter_mm": 9.5,
+    "mass_g": 3.5,
+    "count": 75
+   },
+   "notes": "Page: 'Each ball measures 0.375\" (9.5mm)'; 'roughly 55 grains (about 3.5 g)'. mass_g is per ball, stated as approximate. SimpleShot's ammo page returned 429 (rate limited). Alternative read: Daisy 3/8\" steel 200 ct $5.99 at Pyramyd AIR (no mass stated).",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "screw-m3x8-pan-phillips-pololu-25",
+   "name": "M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",
+   "family": "fastener",
+   "dims_mm": [
+    8,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 2.38,
+   "price_source": "https://www.pololu.com/product/1076/specs",
+   "datasheet": "https://www.pololu.com/product/1076/specs",
+   "specs": {
+    "thread": "M3",
+    "length_mm": 8,
+    "pack_qty": 25,
+    "head": "pan, Phillips",
+    "material": "Steel, zinc-plated"
+   },
+   "notes": "SUBSTITUTE: brief asked for socket head cap screws, but Bolt Depot, McMaster, Zoro, Grainger and Accu all blocked automated fetches, and Pololu only sells pan-head Phillips M3. Head diameter not listed. Stock: backorders allowed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "screw-m3x12-pan-phillips-pololu-25",
+   "name": "M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",
+   "family": "fastener",
+   "dims_mm": [
+    12,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 2.38,
+   "price_source": "https://www.pololu.com/product/2696/specs",
+   "datasheet": "https://www.pololu.com/product/2696/specs",
+   "specs": {
+    "thread": "M3",
+    "length_mm": 12,
+    "pack_qty": 25,
+    "head": "pan, Phillips",
+    "material": "Steel, zinc-plated"
+   },
+   "notes": "SUBSTITUTE for M3x12 SHCS (see M3x8 note). Head diameter not listed. Backorders allowed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "nut-m3-hex-pololu-25",
+   "name": "M3 hex nut, 25-pack (Pololu 1069)",
+   "family": "fastener",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 2.97,
+   "price_source": "https://www.pololu.com/product/1069",
+   "datasheet": "https://www.pololu.com/product/1069",
+   "specs": {
+    "thread": "M3",
+    "length_mm": null,
+    "pack_qty": 25,
+    "material": "Steel, zinc-plated",
+    "width_across_flats_mm": null
+   },
+   "notes": "Width across flats and thickness not listed on the page, so null. Backorders allowed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "insert-heatset-m3x4-adafruit-50",
+   "name": "Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255)",
+   "family": "fastener",
+   "dims_mm": [
+    4,
+    4.2,
+    4.2
+   ],
+   "mass_g": null,
+   "price_usd": 5.95,
+   "price_source": "https://www.adafruit.com/product/4255",
+   "datasheet": "https://www.adafruit.com/product/4255",
+   "specs": {
+    "thread": "M3",
+    "length_mm": 4,
+    "pack_qty": 50,
+    "od_mm": 4.2,
+    "material": "Brass",
+    "hole_d_mm": null
+   },
+   "notes": "OD 4.2 mm, height 4 mm. Recommended printed hole size is not published on the page (null). Adafruit recommends its heat-set insert soldering-iron tip.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "insert-wood-1-4-20-brass-rockler-25",
+   "name": "E-Z Knife brass threaded insert for hardwood, 1/4-20, pack of 25 (Rockler #73842)",
+   "family": "fastener",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 16.99,
+   "price_source": "https://rockler.com/e-z-knife-threaded-insert-for-hard-wood-brass-pack-of-25",
+   "datasheet": "https://rockler.com/e-z-knife-threaded-insert-for-hard-wood-brass-pack-of-25",
+   "specs": {
+    "thread": "1/4-20",
+    "length_mm": null,
+    "pack_qty": 25,
+    "material": "Brass",
+    "wood": "hardwood (oak, cherry, maple); not recommended for plywood"
+   },
+   "notes": "$16.99 per pack of 25. Length and drill size are in an E-Z LOK drill chart linked from the page that was not read, so null. Page: 'Not recommended for use in plywood'. McMaster blocked automated fetch.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "screw-wood-8x1-rockler-100",
+   "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
+   "family": "fastener",
+   "dims_mm": [
+    25.4,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 11.99,
+   "price_source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
+   "datasheet": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
+   "specs": {
+    "thread": "#8 wood",
+    "length_mm": 25.4,
+    "pack_qty": 100,
+    "head": "flat, Square-X (square/Phillips combo), self-countersinking nibs",
+    "finish": "lube"
+   },
+   "notes": "1 in = 25.4 mm. Home Depot blocked automated fetch (403).",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "standoff-m3-brass-10mm-mf-keystone-24313",
+   "name": "Keystone 24313 M3 brass hex standoff, 10 mm, male-female",
+   "family": "hardware",
+   "dims_mm": [
+    18,
+    5,
+    5
+   ],
+   "mass_g": null,
+   "price_usd": 1.39,
+   "price_source": "https://www.digikey.com/en/products/detail/keystone-electronics/24313/303888",
+   "datasheet": "https://www.keyelco.com/userAssets/file/K75p87.pdf",
+   "specs": {
+    "thread": "M3",
+    "length_mm": 10,
+    "length_overall_mm": 18,
+    "pack_qty": 1,
+    "material": "Brass, nickel plated",
+    "gender": "male-female",
+    "hex_mm": 5
+   },
+   "notes": "DigiKey: 'HEX STANDOFF M3 BRASS 10MM', overall length 18.00 mm (incl. male stud), 5.00 mm hex, $1.39 each. Adafruit #3299 is actually a black nylon M2.5 kit, so it was not used. Keystone datasheet PDF link taken from DigiKey, not opened.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "kit-m3-nylon-screw-standoff-adafruit-4685",
+   "name": "Black nylon M3 screw, nut and standoff set, 420 pcs (Adafruit 4685)",
+   "family": "hardware",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 16.95,
+   "price_source": "https://www.adafruit.com/product/4685",
+   "datasheet": "https://www.adafruit.com/product/4685",
+   "specs": {
+    "thread": "M3",
+    "length_mm": null,
+    "pack_qty": 420,
+    "material": "Nylon (black)",
+    "contents": "80x M3x4 screw, 80x M3x6, 40x M3x10, 120x M3 nut, F-F standoffs 20x6/20x8/20x10/10x12 mm, M-F standoffs 20x6/10x12 mm"
+   },
+   "notes": "Non-conductive alternative to brass standoffs. Out of stock when read.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "feet-rubber-bumper-adafruit-550",
+   "name": "Little rubber bumper feet, pack of 4 (Adafruit 550)",
+   "family": "hardware",
+   "dims_mm": [
+    8,
+    8,
+    4
+   ],
+   "mass_g": null,
+   "price_usd": 0.95,
+   "price_source": "https://www.adafruit.com/product/550",
+   "datasheet": "https://www.adafruit.com/product/550",
+   "specs": {
+    "thread": null,
+    "length_mm": 4,
+    "pack_qty": 4,
+    "material": "Polyurethane, adhesive-backed",
+    "diameter_mm": 8
+   },
+   "notes": "'approx 8mm diameter and 4mm tall'; style may vary.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "zip-tie-4in-panduit-plt1m-c",
+   "name": "Panduit PLT1M-C cable tie 3.9\", natural nylon 6/6, 18 lb",
+   "family": "hardware",
+   "dims_mm": [
+    99.06,
+    2.5,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 0.25,
+   "price_source": "https://www.digikey.com/en/products/detail/panduit-corp/PLT1M-C/280033",
+   "datasheet": "https://media.digikey.com/pdf/Data%20Sheets/Panduit%20PDFs/Material%20&%20Color%20Availability%20Chart.pdf",
+   "specs": {
+    "thread": null,
+    "length_mm": 99.06,
+    "pack_qty": 1,
+    "material": "Polyamide (PA66), Nylon 6/6",
+    "width_mm": 2.5,
+    "bundle_d_mm": 22.1,
+    "tensile_lb": 18
+   },
+   "notes": "$0.25 each at qty 1, $0.2123 each at qty 100. Tensile 18 lb (8.16 kg). Bundle diameter 22.1 mm as listed (not labelled max). No Adafruit zip-tie product found; McMaster blocked.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "magnet-ndfeb-12x4p8-adafruit-9",
+   "name": "Rare-earth disc magnet 12 mm x 4.8 mm (Adafruit 9)",
+   "family": "hardware",
+   "dims_mm": [
+    12,
+    12,
+    4.8
+   ],
+   "mass_g": 4,
+   "price_usd": 2.5,
+   "price_source": "https://www.adafruit.com/product/9",
+   "datasheet": "https://www.adafruit.com/product/9",
+   "specs": {
+    "thread": null,
+    "length_mm": 4.8,
+    "pack_qty": 1,
+    "material": "Rare earth (grade not stated)",
+    "diameter_mm": 12,
+    "pull_force": null
+   },
+   "notes": "Grade and pull force not stated by Adafruit. K&J Magnetics (full specs) returned 403 to automated fetch.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "filament-prusament-pla-1kg",
+   "name": "Prusament PLA 1.75 mm, 1 kg (Galaxy Black)",
+   "family": "stock",
+   "dims_mm": null,
+   "mass_g": 1000,
+   "price_usd": 23.99,
+   "price_source": "https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/",
+   "datasheet": "https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/",
+   "specs": {
+    "material": "PLA",
+    "description": "1 kg spool, 1.75 mm, +/-0.02 mm",
+    "nozzle_c": 215,
+    "bed_c": "50-60"
+   },
+   "notes": "$23.99 is a discounted price (list $29.99, '-21 %') shown for US. mass_g = 1 kg net filament per the title. Density not stated.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "filament-prusament-petg-1kg",
+   "name": "Prusament PETG 1.75 mm, 1 kg (Jet Black)",
+   "family": "stock",
+   "dims_mm": null,
+   "mass_g": 1000,
+   "price_usd": 23.99,
+   "price_source": "https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/",
+   "datasheet": "https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/",
+   "specs": {
+    "material": "PETG",
+    "description": "1 kg spool, 1.75 mm",
+    "nozzle_c": "250+/-10",
+    "bed_c": "80+/-10"
+   },
+   "notes": "$23.99 discounted from $29.99. Polymaker and Bambu store pages returned 429/402 to the fetcher, so only Prusament is listed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "plywood-baltic-birch-3mm-12x24-ocooch",
+   "name": "Baltic birch plywood 1/8\" (3 mm, 3-ply) 12\" x 24\", B/BB (Ocooch)",
+   "family": "stock",
+   "dims_mm": [
+    609.6,
+    304.8,
+    3
+   ],
+   "mass_g": null,
+   "price_usd": 2.76,
+   "price_source": "https://ocoochhardwoods.com/plywood/baltic-birch-plywood/",
+   "datasheet": "https://ocoochhardwoods.com/plywood/baltic-birch-plywood/",
+   "specs": {
+    "material": "Baltic birch plywood, B/BB, 3 ply",
+    "description": "1/8\" nominal = 3 mm, 12\" x 24\""
+   },
+   "notes": "Ocooch: '1/8\" - 3ply - 3mm', 'Sizes are nominal', all sheets B/BB, no added formaldehyde. 12 in = 304.8 mm, 24 in = 609.6 mm. Other 1/8\" sizes: 12x12 $1.38, 12x20 $2.30, 20x30 $5.74.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "plywood-baltic-birch-18mm-12x24-ocooch",
+   "name": "Baltic birch plywood 3/4\" (18 mm, 13-ply) 12\" x 24\", B/BB (Ocooch)",
+   "family": "stock",
+   "dims_mm": [
+    609.6,
+    304.8,
+    18
+   ],
+   "mass_g": null,
+   "price_usd": 6.38,
+   "price_source": "https://ocoochhardwoods.com/plywood/baltic-birch-plywood/",
+   "datasheet": "https://ocoochhardwoods.com/plywood/baltic-birch-plywood/",
+   "specs": {
+    "material": "Baltic birch plywood, B/BB, 13 ply",
+    "description": "3/4\" nominal = 18 mm, 12\" x 24\""
+   },
+   "notes": "Ocooch: '3/4\" - 13ply - 18mm' (nominal). Other 3/4\" sizes: 12x12 $3.19, 12x20 $5.32, 20x20 $8.86, 20x30 $13.29; custom sizes by quote.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "aluminum-flat-6061-1-8x1-12in-speedymetals",
+   "name": "6061-T6511 aluminium flat bar 1/8\" x 1\" x 12\" (Speedy Metals)",
+   "family": "stock",
+   "dims_mm": [
+    304.8,
+    25.4,
+    3.175
+   ],
+   "mass_g": 68.0,
+   "price_usd": 3.5,
+   "price_source": "https://speedymetals.com/p-2225-18-x-1-6061-t6511-aluminum-extruded.aspx",
+   "datasheet": "https://speedymetals.com/p-2225-18-x-1-6061-t6511-aluminum-extruded.aspx",
+   "specs": {
+    "material": "6061-T6511 aluminium, extruded",
+    "description": "1/8\" x 1\" flat; 12\" length +/-1/4\""
+   },
+   "notes": "Speedy Metals: 12\" $3.50 (0.1500 lb), 24\" $5.25, 36\" $7.00, 48\" $8.40, 72\" $10.50; by the inch $0.19. Conversions: 1/8 in = 3.175 mm, 1 in = 25.4 mm, 12 in = 304.8 mm, 0.15 lb x 453.6 = 68.0 g. McMaster/OnlineMetals blocked; Metals Depot product page not located.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "dowel-oak-3-8x36-rockler",
+   "name": "Oak dowel rod 3/8\" x 36\" (Rockler #20933)",
+   "family": "stock",
+   "dims_mm": [
+    914.4,
+    9.525,
+    9.525
+   ],
+   "mass_g": null,
+   "price_usd": 3.99,
+   "price_source": "https://rockler.com/dowel-rods-oak-36-choose-size",
+   "datasheet": "https://rockler.com/dowel-rods-oak-36-choose-size",
+   "specs": {
+    "material": "Oak",
+    "description": "3/8\" dia x 36\" dowel rod"
+   },
+   "notes": "3/8 in = 9.525 mm, 36 in = 914.4 mm. Other diameters on the same page: 1/2\" $4.99, 5/8\" $4.99, 3/4\" $6.99, 1\" $8.99; 10% off 10+, 20% off 25+.",
+   "read": "2026-11",
+   "mount_holes": null
+  }
+ ]
+}

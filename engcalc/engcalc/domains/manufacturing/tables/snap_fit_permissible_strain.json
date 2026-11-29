@@ -1,0 +1,30 @@
+{
+  "id": "manufacturing.snap_fit_permissible_strain",
+  "title": "Permissible short-term strain for snap joints at 23 degC (Bayer/Covestro polycarbonate-family resins)",
+  "description": "General guide data for the allowable short-term outer-fibre strain of a snap-fit arm for a SINGLE joining operation (Bayer snap-fit guide, Table 2). For frequent separation and rejoining use about 60 % of these values. Brand-specific: Apec (high-heat PC), Bayblend (PC/ABS), Makroblend (PC blends), Makrolon (PC, unreinforced and glass-filled).",
+  "confidence": "medium",
+  "key": ["resin"],
+  "columns": {
+    "resin": {"type": "text", "description": "row key (brand and type)"},
+    "name": {"type": "text", "description": "trade name and polymer type"},
+    "strain": {"unit": "%", "description": "permissible short-term strain, single joining operation"}
+  },
+  "sources": {
+    "bayer": {"citation": "Bayer MaterialScience LLC, Snap-Fit Joints for Plastics - A Design Guide, Pittsburgh PA (copy hosted by MIT, accessed 2026)", "url": "https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf"}
+  },
+  "notes": [
+    "The guide states that, during a single brief snap-fitting operation, partially crystalline materials may be stressed almost to the yield point and amorphous ones up to about 70 % of the yield strain; glass-fibre-reinforced grades without a distinct yield point use about half the elongation at break.",
+    "Rows confirmed by the guide's own calculation examples (Makrolon PC 4 %, Bayblend PC/ABS 2.5 %) are tagged high; the other rows were read from the table text layer and are medium."
+  ],
+  "rows": [
+    {"resin": "makrolon_pc", "name": "Makrolon polycarbonate (PC), unreinforced", "strain": 4.0, "source": "bayer", "locator": "Table 2 (p. 12) and Calculation example I (p. 16)", "confidence": "high"},
+    {"resin": "bayblend_pc_abs", "name": "Bayblend PC/ABS, unreinforced", "strain": 2.5, "source": "bayer", "locator": "Table 2 (p. 12) and Calculation example II (p. 17)", "confidence": "high"},
+    {"resin": "apec_high_heat_pc", "name": "Apec high-heat PC, unreinforced", "strain": 4.0, "source": "bayer", "locator": "Table 2 (p. 12)"},
+    {"resin": "makroblend_pc_blend", "name": "Makroblend PC blends, unreinforced", "strain": 3.5, "source": "bayer", "locator": "Table 2 (p. 12)"},
+    {"resin": "makrolon_pc_gf10", "name": "Makrolon PC, 10 % glass fibre", "strain": 2.2, "source": "bayer", "locator": "Table 2 (p. 12)"},
+    {"resin": "makrolon_pc_gf20", "name": "Makrolon PC, 20 % glass fibre", "strain": 2.0, "source": "bayer", "locator": "Table 2 (p. 12)"}
+  ],
+  "checks": [
+    {"where": {"resin": "makrolon_pc"}, "column": "strain", "expected": 4.0, "source": "Bayer snap-fit guide Calculation example I: permissible strain from Table 2 = 4 %"}
+  ]
+}

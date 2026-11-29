@@ -1,0 +1,173 @@
+{
+ "_about": "Archetype notes for the general design path: the sub-assemblies a kind of project is usually broken into, each mapped to a block type the harness can size, with the sources that describe that breakdown. They are a reference the planner model's breakdown is checked against and the rule fallback when no model runs; a project with no archetype is broken down from the block trigger words. 'required' sub-assemblies are added when a model leaves them out. Sources were read 2026-11; each run re-checks the names against them online when it can (benchwright/design/general/sources.py) and caches what it found.",
+ "archetypes": [
+  {
+   "id": "slingshot",
+   "match": "\\b(slingshot|sling shot|catapult \\(hand\\)|wrist ?rocket)\\b",
+   "title": "slingshot",
+   "subassemblies": [
+    {"name": "frame and fork", "block": "structure", "shape": "y_fork", "required": true,
+     "purpose": "the Y-shaped frame held in the hand; the fork tips carry the bands"},
+    {"name": "bands and pouch", "block": "elastic_launcher", "required": true,
+     "purpose": "two elastic bands stretched at full draw store the energy; the pouch holds the shot"},
+    {"name": "ammunition", "block": "ammo", "required": true,
+     "purpose": "the projectile the pouch releases"}
+   ],
+   "terms": {"structure": ["frame", "fork", "handle", "y-shaped"], "elastic_launcher": ["rubber", "band", "elastic", "pouch"],
+             "ammo": ["projectile", "stone", "ball", "shot", "ammunition"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/Slingshot", "title": "Slingshot (Wikipedia)"}]
+  },
+  {
+   "id": "3d_scanner",
+   "match": "\\b(3d ?scanner|3-d scanner|photogrammetry|turntable scanner|object scanner)\\b",
+   "title": "3D scanner",
+   "subassemblies": [
+    {"name": "turntable", "block": "rotary_axis", "required": true,
+     "purpose": "turns the object in steps so the camera sees every side"},
+    {"name": "camera", "block": "imaging", "required": true,
+     "purpose": "takes the overlapping photos the 3D model is reconstructed from (photogrammetry)"},
+    {"name": "camera mount", "block": "structure", "shape": "camera_tower", "required": true,
+     "purpose": "holds the camera at the distance and height that fits the object in frame"},
+    {"name": "lighting", "block": "illumination", "required": false,
+     "purpose": "even light without hard shadows, so the photos match from view to view"},
+    {"name": "controller", "block": "controller", "required": true,
+     "purpose": "steps the turntable and triggers each photo"},
+    {"name": "power", "block": "power", "required": true, "purpose": "supplies the motor and the electronics"},
+    {"name": "base", "block": "enclosure", "required": true,
+     "purpose": "houses the motor and electronics under the turntable"}
+   ],
+   "terms": {"rotary_axis": ["turntable", "rotat"], "imaging": ["camera", "photograph", "image"],
+             "illumination": ["light", "illuminat"], "structure": ["mount", "position", "tripod"],
+             "controller": ["computer", "software", "control"], "power": ["power"], "enclosure": ["base", "housing"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/3D_scanning", "title": "3D scanning (Wikipedia)"},
+               {"url": "https://en.wikipedia.org/wiki/Photogrammetry", "title": "Photogrammetry (Wikipedia)"}]
+  },
+  {
+   "id": "camera_slider",
+   "match": "\\b(camera slider|slider for (?:a |my )?camera|camera dolly|motori[sz]ed slider|timelapse slider)\\b",
+   "title": "camera slider",
+   "subassemblies": [
+    {"name": "rail and carriage", "block": "linear_axis", "required": true,
+     "purpose": "a straight rail the camera carriage rolls along, driven by a belt"},
+    {"name": "end plates and feet", "block": "structure", "shape": "rail_ends", "required": true,
+     "purpose": "hold the motor and the idler at the rail ends and stand the slider on a table or tripods"},
+    {"name": "controller", "block": "controller", "required": true,
+     "purpose": "moves the carriage at a set speed between the ends"},
+    {"name": "controls", "block": "user_input", "required": true, "purpose": "start, stop and speed"},
+    {"name": "power", "block": "power", "required": true, "purpose": "supplies the motor and the electronics"},
+    {"name": "electronics box", "block": "enclosure", "required": true, "purpose": "houses the controller and driver"}
+   ],
+   "terms": {"linear_axis": ["track", "rail", "slide", "dolly"], "structure": ["mount", "tripod", "stand"],
+             "controller": ["motor", "control", "motion"], "user_input": ["control"], "power": ["power", "battery"],
+             "enclosure": ["box", "housing"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/Camera_dolly", "title": "Camera dolly (Wikipedia)"},
+               {"url": "https://en.wikipedia.org/wiki/Motion_control_photography", "title": "Motion control photography (Wikipedia)"}]
+  },
+  {
+   "id": "weather_station",
+   "match": "\\b(weather station|weather monitor|weather logger|climate logger)\\b",
+   "title": "weather station",
+   "subassemblies": [
+    {"name": "sensors", "block": "sensing", "required": true,
+     "purpose": "measure the weather values the request names", "params": {"measures": ["temperature", "humidity", "pressure"]}},
+    {"name": "radiation shield", "block": "structure", "shape": "radiation_shield", "required": true,
+     "purpose": "keeps sun and rain off the sensor while air flows past it, so it reads air temperature"},
+    {"name": "controller", "block": "controller", "required": true,
+     "purpose": "reads the sensors on a schedule and sends or stores the readings"},
+    {"name": "power", "block": "power", "required": true, "purpose": "battery or supply sized for the runtime"},
+    {"name": "electronics box", "block": "enclosure", "required": true, "purpose": "weatherproof box for the electronics"}
+   ],
+   "terms": {"sensing": ["thermometer", "hygrometer", "barometer", "sensor", "temperature", "humidity", "pressure"],
+             "structure": ["shelter", "screen", "shield"], "controller": ["logger", "data", "record"],
+             "power": ["power", "solar", "battery"], "enclosure": ["enclosure", "box", "housing"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/Weather_station", "title": "Weather station (Wikipedia)"},
+               {"url": "https://en.wikipedia.org/wiki/Stevenson_screen", "title": "Stevenson screen (Wikipedia)"}]
+  },
+  {
+   "id": "scale",
+   "match": "\\b(kitchen scale|weighing scale|digital scale|\\bscale\\b(?! model)|weighs? (?:things|objects|food|parcels))",
+   "title": "scale",
+   "subassemblies": [
+    {"name": "load cell", "block": "weighing", "required": true,
+     "purpose": "a strain-gauge bar that bends slightly under the weight; its amplifier turns that into a reading"},
+    {"name": "platform and base", "block": "structure", "shape": "scale_platform", "required": true,
+     "purpose": "the pan the load sits on and the base, joined only through the load cell"},
+    {"name": "controller", "block": "controller", "required": true, "purpose": "reads the amplifier, tares and converts to grams"},
+    {"name": "display", "block": "display", "required": true, "purpose": "shows the weight"},
+    {"name": "tare button", "block": "user_input", "required": true, "purpose": "zeroes the scale"},
+    {"name": "power", "block": "power", "required": true, "purpose": "battery or USB supply"},
+    {"name": "electronics box", "block": "enclosure", "required": true, "purpose": "houses the electronics in the base"}
+   ],
+   "terms": {"weighing": ["load cell", "strain gauge", "spring"], "structure": ["platform", "pan", "base"],
+             "controller": ["microcontroller", "electronic", "digital"], "display": ["display", "readout"],
+             "user_input": ["tare", "button"], "power": ["battery", "power"], "enclosure": ["housing", "case"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/Weighing_scale", "title": "Weighing scale (Wikipedia)"},
+               {"url": "https://en.wikipedia.org/wiki/Load_cell", "title": "Load cell (Wikipedia)"}]
+  },
+  {
+   "id": "wall_bracket",
+   "match": "\\b(wall[- ]mounted|wall)\\b.*\\b(hook|hanger|bracket|holder|rack|mount)\\b|\\b(bike hook|bike hanger|shelf bracket|coat hook|wall hook|tool hanger)\\b",
+   "title": "wall bracket",
+   "subassemblies": [
+    {"name": "bracket", "block": "structure", "shape": "wall_bracket", "required": true,
+     "purpose": "a cantilever arm off a wall plate that carries the load"},
+    {"name": "wall fixings", "block": "fixings", "required": true,
+     "purpose": "screws into a wall stud (or anchors) that hold the plate to the wall"}
+   ],
+   "terms": {"structure": ["bracket", "hook", "arm", "cantilever"], "fixings": ["screw", "bolt", "anchor", "fasten"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/Bracket_(architecture)", "title": "Bracket (architecture) (Wikipedia)"},
+               {"url": "https://en.wikipedia.org/wiki/Bicycle_parking_rack", "title": "Bicycle parking rack (Wikipedia)"}]
+  },
+  {
+   "id": "pet_feeder",
+   "match": "\\b(pet feeder|cat feeder|dog feeder|fish feeder|food dispenser|treat dispenser|automatic feeder)\\b",
+   "title": "pet feeder",
+   "subassemblies": [
+    {"name": "hopper", "block": "structure", "shape": "hopper", "required": true, "purpose": "holds the dry food"},
+    {"name": "dispenser", "block": "rotary_axis", "required": true,
+     "purpose": "a paddle wheel under the hopper turns one pocket per portion", "params": {"continuous": true}},
+    {"name": "controller", "block": "controller", "required": true, "purpose": "keeps the time and runs the feeds"},
+    {"name": "clock", "block": "timekeeping", "required": true, "purpose": "keeps the feed times through a power cut"},
+    {"name": "power", "block": "power", "required": true, "purpose": "supplies the motor and the electronics"},
+    {"name": "electronics box", "block": "enclosure", "required": true, "purpose": "houses the electronics"}
+   ],
+   "terms": {"structure": ["hopper", "container", "reservoir"], "rotary_axis": ["auger", "wheel", "motor", "dispens"],
+             "controller": ["timer", "programm", "schedule"], "timekeeping": ["timer", "clock", "schedule"],
+             "power": ["battery", "power"], "enclosure": ["housing"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/Automatic_pet_feeder", "title": "Automatic pet feeder (Wikipedia)"}]
+  },
+  {
+   "id": "plant_waterer",
+   "match": "\\b(plant water(?:er|ing)|watering system|self[- ]watering|irrigation)\\b",
+   "title": "plant waterer",
+   "subassemblies": [
+    {"name": "soil sensor", "block": "sensing", "required": true, "purpose": "reads how dry the soil is",
+     "params": {"measures": ["soil_moisture"]}},
+    {"name": "pump", "block": "fluid_pump", "required": true, "purpose": "moves water from the tank to the pot"},
+    {"name": "controller", "block": "controller", "required": true, "purpose": "runs the pump when the soil is dry"},
+    {"name": "power", "block": "power", "required": true, "purpose": "supplies the pump and the electronics"},
+    {"name": "electronics box", "block": "enclosure", "required": true, "purpose": "keeps the electronics dry"}
+   ],
+   "terms": {"sensing": ["sensor", "moisture", "soil"], "fluid_pump": ["pump", "drip", "pipe", "hose", "water"],
+             "controller": ["timer", "controller", "automat"], "power": ["power"], "enclosure": ["box"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/Irrigation", "title": "Irrigation (Wikipedia)"},
+               {"url": "https://en.wikipedia.org/wiki/Drip_irrigation", "title": "Drip irrigation (Wikipedia)"}]
+  },
+  {
+   "id": "robot_car",
+   "match": "\\b(robot car|robot rover|line[- ]follow\\w*|obstacle avoid\\w*|robot that drives|wheeled robot|mobile robot)\\b",
+   "title": "robot car",
+   "subassemblies": [
+    {"name": "drive", "block": "wheel_drive", "required": true, "purpose": "two driven wheels and a caster"},
+    {"name": "sensors", "block": "sensing", "required": true, "purpose": "sees obstacles ahead", "params": {"measures": ["distance"]}},
+    {"name": "chassis", "block": "structure", "shape": "chassis_plate", "required": true, "purpose": "carries everything"},
+    {"name": "controller", "block": "controller", "required": true, "purpose": "drives the motors from the sensors"},
+    {"name": "power", "block": "power", "required": true, "purpose": "battery pack"}
+   ],
+   "terms": {"wheel_drive": ["wheel", "motor", "drive"], "sensing": ["sensor", "ultrasonic", "lidar", "infrared"],
+             "structure": ["chassis", "body", "frame"], "controller": ["microcontroller", "computer", "control"],
+             "power": ["battery", "power"]},
+   "sources": [{"url": "https://en.wikipedia.org/wiki/Mobile_robot", "title": "Mobile robot (Wikipedia)"}]
+  }
+ ]
+}

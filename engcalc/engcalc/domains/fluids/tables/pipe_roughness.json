@@ -1,0 +1,139 @@
+{
+ "id": "fluids.pipe_roughness",
+ "title": "Equivalent sand-grain roughness of new commercial pipes (Moody chart values)",
+ "description": "Absolute equivalent roughness epsilon of NEW commercial pipe materials for the Colebrook equation / Moody chart. Aged, corroded or scaled pipes can be much rougher.",
+ "confidence": "high",
+ "key": [
+  "material"
+ ],
+ "columns": {
+  "material": {
+   "type": "text",
+   "description": "pipe material"
+  },
+  "roughness": {
+   "unit": "mm",
+   "description": "equivalent roughness epsilon (null where only a range is published)"
+  },
+  "roughness_min": {
+   "unit": "mm",
+   "description": "lower end of the published range (= roughness if a single value)"
+  },
+  "roughness_max": {
+   "unit": "mm",
+   "description": "upper end of the published range (= roughness if a single value)"
+  }
+ },
+ "sources": {
+  "cengel4": {
+   "citation": "Y. A. Cengel, J. M. Cimbala, Fluid Mechanics: Fundamentals and Applications, 4th ed., McGraw-Hill Education (2018); values reproduced in J. M. Cimbala, ME 320 Lesson 08E notes, Penn State (accessed 2026-11-27)",
+   "url": "https://www.me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_08E.pdf"
+  }
+ },
+ "notes": [
+  "Values originate from Moody (1944); the Moody chart itself is accurate to roughly +/-15%, and the equivalent roughness of a given material scatters widely.",
+  "Values are for NEW pipes; aged pipes typically show a large increase in apparent roughness."
+ ],
+ "rows": [
+  {
+   "material": "glass_plastic",
+   "roughness": 0.0,
+   "roughness_min": 0.0,
+   "roughness_max": 0.0,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Glass, plastic: 0 (hydraulically smooth)"
+  },
+  {
+   "material": "concrete",
+   "roughness": null,
+   "roughness_min": 0.9,
+   "roughness_max": 9.0,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Concrete: 0.003-0.03 ft = 0.9-9 mm (range only; give the roughness explicitly)"
+  },
+  {
+   "material": "wood_stave",
+   "roughness": 0.5,
+   "roughness_min": 0.5,
+   "roughness_max": 0.5,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Wood stave: 0.0016 ft = 0.5 mm"
+  },
+  {
+   "material": "rubber_smoothed",
+   "roughness": 0.01,
+   "roughness_min": 0.01,
+   "roughness_max": 0.01,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Rubber, smoothed: 0.000033 ft = 0.01 mm"
+  },
+  {
+   "material": "copper_brass_tubing",
+   "roughness": 0.0015,
+   "roughness_min": 0.0015,
+   "roughness_max": 0.0015,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Copper or brass tubing: 0.000005 ft = 0.0015 mm"
+  },
+  {
+   "material": "cast_iron",
+   "roughness": 0.26,
+   "roughness_min": 0.26,
+   "roughness_max": 0.26,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Cast iron: 0.00085 ft = 0.26 mm"
+  },
+  {
+   "material": "galvanized_iron",
+   "roughness": 0.15,
+   "roughness_min": 0.15,
+   "roughness_max": 0.15,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Galvanized iron: 0.0005 ft = 0.15 mm"
+  },
+  {
+   "material": "wrought_iron",
+   "roughness": 0.046,
+   "roughness_min": 0.046,
+   "roughness_max": 0.046,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Wrought iron: 0.00015 ft = 0.046 mm"
+  },
+  {
+   "material": "stainless_steel",
+   "roughness": 0.002,
+   "roughness_min": 0.002,
+   "roughness_max": 0.002,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Stainless steel: 0.000007 ft = 0.002 mm"
+  },
+  {
+   "material": "commercial_steel",
+   "roughness": 0.045,
+   "roughness_min": 0.045,
+   "roughness_max": 0.045,
+   "source": "cengel4",
+   "locator": "Table 8-2 (equivalent roughness values for new commercial pipes), row: Commercial steel: 0.00015 ft = 0.045 mm"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "material": "commercial_steel"
+   },
+   "column": "roughness",
+   "expected": "0.045 mm",
+   "rel_tol": 1e-12,
+   "source": "Cengel & Cimbala 4e Table 8-2: commercial steel 0.045 mm"
+  },
+  {
+   "where": {
+    "material": "cast_iron"
+   },
+   "column": "roughness",
+   "expected": "0.00085 ft",
+   "rel_tol": 0.005,
+   "source": "Cengel & Cimbala 4e Table 8-2: cast iron 0.00085 ft (= 0.259 mm, printed 0.26 mm)"
+  }
+ ]
+}

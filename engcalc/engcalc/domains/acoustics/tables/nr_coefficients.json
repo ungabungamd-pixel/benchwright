@@ -1,0 +1,107 @@
+{
+ "id": "acoustics.nr_coefficients",
+ "title": "Noise Rating (NR) curve coefficients L = A + B * NR (octave bands 31.5 Hz - 8 kHz)",
+ "description": "Coefficients of the Noise Rating curves of ISO/R 1996:1971: the octave-band level of curve NR at each band is L = A + B * NR. Used for building-services noise rating in Europe.",
+ "confidence": "medium",
+ "key": [],
+ "axis": "frequency",
+ "interpolation": "none",
+ "columns": {
+  "frequency": {
+   "unit": "Hz",
+   "description": "octave-band nominal mid-frequency"
+  },
+  "a": {
+   "unit": "dB",
+   "description": "coefficient A (dB)"
+  },
+  "b": {
+   "unit": "1",
+   "description": "coefficient B (dB per NR step)"
+  }
+ },
+ "sources": {
+  "strutt": {
+   "citation": "Arup, Strutt acoustics software help, NR Curve (coefficients from ISO R 1996:1971; accessed 2026-11-27)",
+   "url": "https://strutt.arup.com/help/Curves/NRCurve.htm"
+  }
+ },
+ "notes": [
+  "The reproduction states that BS 8233:1999 contains an error in these coefficients (notably at 500 Hz) and uses the ISO R 1996 values, as does this table.",
+  "Transcribed from a web reproduction, not from ISO/R 1996 itself, hence 'medium'. Check: NR-50 gives 75/66/59/54/50/47/45/44 dB at 63 Hz - 8 kHz after rounding."
+ ],
+ "rows": [
+  {
+   "frequency": 31.5,
+   "a": 55.4,
+   "b": 0.681,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 31.5 Hz row (A and B from ISO R 1996)"
+  },
+  {
+   "frequency": 63,
+   "a": 35.4,
+   "b": 0.79,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 63 Hz row (A and B from ISO R 1996)"
+  },
+  {
+   "frequency": 125,
+   "a": 22.0,
+   "b": 0.87,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 125 Hz row (A and B from ISO R 1996)"
+  },
+  {
+   "frequency": 250,
+   "a": 12.0,
+   "b": 0.93,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 250 Hz row (A and B from ISO R 1996)"
+  },
+  {
+   "frequency": 500,
+   "a": 4.8,
+   "b": 0.974,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 500 Hz row (A and B from ISO R 1996)"
+  },
+  {
+   "frequency": 1000,
+   "a": 0.0,
+   "b": 1.0,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 1000 Hz row (A and B from ISO R 1996)"
+  },
+  {
+   "frequency": 2000,
+   "a": -3.5,
+   "b": 1.015,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 2000 Hz row (A and B from ISO R 1996)"
+  },
+  {
+   "frequency": 4000,
+   "a": -6.1,
+   "b": 1.025,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 4000 Hz row (A and B from ISO R 1996)"
+  },
+  {
+   "frequency": 8000,
+   "a": -8.0,
+   "b": 1.03,
+   "source": "strutt",
+   "locator": "NR curve coefficient table, 8000 Hz row (A and B from ISO R 1996)"
+  }
+ ],
+ "checks": [
+  {
+   "at": "500 Hz",
+   "column": "a",
+   "expected": 4.8,
+   "abs_tol": 1e-12,
+   "source": "ISO R 1996 via Arup Strutt: A(500 Hz) = 4.8"
+  }
+ ]
+}

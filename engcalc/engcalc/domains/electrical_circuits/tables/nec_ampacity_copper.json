@@ -1,0 +1,49 @@
+{
+  "id": "electrical_circuits.nec_ampacity_copper",
+  "title": "NEC Table 310.16 ampacity of insulated copper conductors (30 degC, <= 3 in raceway)",
+  "description": "Allowable ampacity of insulated copper conductors rated up to 2000 V, not more than three current-carrying conductors in a raceway, cable or earth (directly buried), based on an ambient of 30 degC, for 60, 75 and 90 degC insulation. Also the small-conductor overcurrent-protection limit of Sec. 240.4(D).",
+  "confidence": "medium",
+  "key": ["size"],
+  "columns": {
+    "size": {"type": "text", "description": "conductor size: AWG number (1/0 ... 4/0 for 0 ... 0000) or 'NNN kcmil'"},
+    "a60": {"unit": "A", "description": "ampacity, 60 degC insulation (TW, UF)"},
+    "a75": {"unit": "A", "description": "ampacity, 75 degC insulation (RHW, THHW, THW, THWN, XHHW, USE, ZW)"},
+    "a90": {"unit": "A", "description": "ampacity, 90 degC insulation (THHN, THWN-2, XHHW-2, RHW-2, USE-2, ...)"},
+    "ocpd_max": {"unit": "A", "description": "maximum overcurrent-protective-device rating for copper per Sec. 240.4(D) (null = not limited by 240.4(D))"}
+  },
+  "sources": {
+    "nec2023": {"citation": "NFPA 70, National Electrical Code, 2023 ed., National Fire Protection Association (2022)", "url": ""}
+  },
+  "notes": [
+    "Transcribed from memory of NEC Table 310.16 (same values in the 2017-2023 editions; Table 310.15(B)(16) before 2020) and NOT yet checked digit-by-digit against the printed code: confidence medium. Verify against the edition adopted in your jurisdiction.",
+    "18 and 16 AWG are listed only for 90 degC insulation (60/75 degC columns null).",
+    "Building-wiring code values: conservative for short chassis or harness wiring in free air, which is not covered by this table.",
+    "Ampacity must also be checked against the termination temperature rating (Sec. 110.14(C)) and corrected for ambient and conductor bundling (Sec. 310.15)."
+  ],
+  "rows": [
+    {"size": "18", "a60": null, "a75": null, "a90": 14, "ocpd_max": 7, "source": "nec2023", "locator": "Table 310.16 (18 AWG, 90 degC column only)", "cell_sources": {"ocpd_max": {"source": "nec2023", "locator": "Sec. 240.4(D)(1) (18 AWG copper: 7 A)"}}},
+    {"size": "16", "a60": null, "a75": null, "a90": 18, "ocpd_max": 10, "source": "nec2023", "locator": "Table 310.16 (16 AWG, 90 degC column only)", "cell_sources": {"ocpd_max": {"source": "nec2023", "locator": "Sec. 240.4(D)(2) (16 AWG copper: 10 A)"}}},
+    {"size": "14", "a60": 15, "a75": 20, "a90": 25, "ocpd_max": 15, "source": "nec2023", "locator": "Table 310.16 (copper, 14 AWG)", "cell_sources": {"ocpd_max": {"source": "nec2023", "locator": "Sec. 240.4(D)(4) (14 AWG copper: 15 A; 2023 numbering, (3) is 14 AWG copper-clad aluminum)"}}},
+    {"size": "12", "a60": 20, "a75": 25, "a90": 30, "ocpd_max": 20, "source": "nec2023", "locator": "Table 310.16 (copper, 12 AWG)", "cell_sources": {"ocpd_max": {"source": "nec2023", "locator": "Sec. 240.4(D)(6) (12 AWG copper: 20 A; 2023 numbering)"}}},
+    {"size": "10", "a60": 30, "a75": 35, "a90": 40, "ocpd_max": 30, "source": "nec2023", "locator": "Table 310.16 (copper, 10 AWG)", "cell_sources": {"ocpd_max": {"source": "nec2023", "locator": "Sec. 240.4(D)(8) (10 AWG copper: 30 A; 2023 numbering)"}}},
+    {"size": "8", "a60": 40, "a75": 50, "a90": 55, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 8 AWG)"},
+    {"size": "6", "a60": 55, "a75": 65, "a90": 75, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 6 AWG)"},
+    {"size": "4", "a60": 70, "a75": 85, "a90": 95, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 4 AWG)"},
+    {"size": "3", "a60": 85, "a75": 100, "a90": 115, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 3 AWG)"},
+    {"size": "2", "a60": 95, "a75": 115, "a90": 130, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 2 AWG)"},
+    {"size": "1", "a60": 110, "a75": 130, "a90": 145, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 1 AWG)"},
+    {"size": "1/0", "a60": 125, "a75": 150, "a90": 170, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 1/0 AWG)"},
+    {"size": "2/0", "a60": 145, "a75": 175, "a90": 195, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 2/0 AWG)"},
+    {"size": "3/0", "a60": 165, "a75": 200, "a90": 225, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 3/0 AWG)"},
+    {"size": "4/0", "a60": 195, "a75": 230, "a90": 260, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 4/0 AWG)"},
+    {"size": "250 kcmil", "a60": 215, "a75": 255, "a90": 290, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 250 kcmil)"},
+    {"size": "300 kcmil", "a60": 240, "a75": 285, "a90": 320, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 300 kcmil)"},
+    {"size": "350 kcmil", "a60": 260, "a75": 310, "a90": 350, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 350 kcmil)"},
+    {"size": "400 kcmil", "a60": 280, "a75": 335, "a90": 380, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 400 kcmil)"},
+    {"size": "500 kcmil", "a60": 320, "a75": 380, "a90": 430, "ocpd_max": null, "source": "nec2023", "locator": "Table 310.16 (copper, 500 kcmil)"}
+  ],
+  "checks": [
+    {"where": {"size": "12"}, "column": "a90", "expected": 30, "rel_tol": 0, "source": "NEC 2023 Table 310.16: 12 AWG copper, 90 degC = 30 A"},
+    {"where": {"size": "14"}, "column": "ocpd_max", "expected": 15, "rel_tol": 0, "source": "NEC 2023 Sec. 240.4(D): 14 AWG copper limited to 15 A protection"}
+  ]
+}

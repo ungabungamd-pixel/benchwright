@@ -1,0 +1,30 @@
+{
+  "id": "thermal.fouling_factors",
+  "title": "Representative fouling factors R_f'' for heat exchanger surfaces",
+  "description": "Area-specific fouling resistances to add to the overall heat transfer coefficient (Incropera 7e Table 11.1).",
+  "confidence": "medium",
+  "key": ["fluid"],
+  "columns": {
+    "fluid": {"type": "text", "description": "fluid / service"},
+    "r_f_min": {"unit": "m^2*K/W", "description": "fouling factor (low end of range)"},
+    "r_f_max": {"unit": "m^2*K/W", "description": "fouling factor (high end of range; equal to r_f_min where one value is given)"},
+    "description": {"type": "text", "description": "service description"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "notes": [
+    "transcribed, not re-read from the printed page; fouling depends on velocity, temperature and maintenance"
+  ],
+  "rows": [
+    {"fluid": "seawater_below_50c", "r_f_min": 0.0001, "r_f_max": 0.0001, "description": "seawater and treated boiler feedwater, below 50 degC", "source": "inc7", "locator": "Sec. 11.2, Table 11.1"},
+    {"fluid": "seawater_above_50c", "r_f_min": 0.0002, "r_f_max": 0.0002, "description": "seawater and treated boiler feedwater, above 50 degC", "source": "inc7", "locator": "Sec. 11.2, Table 11.1"},
+    {"fluid": "river_water_below_50c", "r_f_min": 0.0002, "r_f_max": 0.001, "description": "river water, below 50 degC", "source": "inc7", "locator": "Sec. 11.2, Table 11.1"},
+    {"fluid": "fuel_oil", "r_f_min": 0.0009, "r_f_max": 0.0009, "description": "fuel oil", "source": "inc7", "locator": "Sec. 11.2, Table 11.1"},
+    {"fluid": "refrigerating_liquids", "r_f_min": 0.0002, "r_f_max": 0.0002, "description": "refrigerating liquids", "source": "inc7", "locator": "Sec. 11.2, Table 11.1"},
+    {"fluid": "steam_non_oil_bearing", "r_f_min": 0.0001, "r_f_max": 0.0001, "description": "steam, non-oil-bearing", "source": "inc7", "locator": "Sec. 11.2, Table 11.1"}
+  ],
+  "checks": [
+    {"where": {"fluid": "fuel_oil"}, "column": "r_f_min", "expected": 0.0009, "source": "Incropera 7e Table 11.1: fuel oil 0.0009 m^2*K/W"}
+  ]
+}

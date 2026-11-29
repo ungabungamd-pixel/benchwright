@@ -1,0 +1,57 @@
+{
+  "id": "machine_elements.iso273_clearance_holes",
+  "title": "ISO 273 clearance holes for metric bolts and screws (fine / medium / coarse series)",
+  "description": "Clearance hole diameters for metric screws: fine (close, H12), medium (normal, H13) and coarse (loose, H14) series.",
+  "confidence": "medium",
+  "key": ["size"],
+  "columns": {
+    "size": {"type": "text", "description": "nominal thread size, e.g. M3"},
+    "fine": {"unit": "mm", "description": "fine (close) series clearance hole diameter"},
+    "medium": {"unit": "mm", "description": "medium (normal) series clearance hole diameter"},
+    "coarse": {"unit": "mm", "description": "coarse (loose) series clearance hole diameter"}
+  },
+  "sources": {
+    "ames": {"citation": "AMES Web, Metric Clearance Hole Chart (cites ASME B18.2.8, which Machinery's Handbook 31st ed. p. 285 states agrees with ISO 273:1979), accessed 2026-11-27", "url": "https://amesweb.info/Screws/Metric-Clearance-Hole-Chart.aspx"},
+    "iso273": {"citation": "ISO 273:1979, Fasteners - Clearance holes for bolts and screws", "url": "https://www.iso.org/standard/4183.html"}
+  },
+  "notes": ["Rows M1.6-M100 were read from the AMES chart on 2026-11-27 (secondary source). Intermediate sizes recalled from ISO 273 without a source check are 'unverified' (hidden by default).",
+            "For FDM printing add the printer's hole compensation; printed holes come out undersize."],
+  "rows": [
+    {"size": "M1.6", "fine": 1.7, "medium": 1.8, "coarse": 2.0, "source": "ames", "locator": "chart row M1.6"},
+    {"size": "M2", "fine": 2.2, "medium": 2.4, "coarse": 2.6, "source": "ames", "locator": "chart row M2"},
+    {"size": "M2.5", "fine": 2.7, "medium": 2.9, "coarse": 3.1, "source": "ames", "locator": "chart row M2.5"},
+    {"size": "M3", "fine": 3.2, "medium": 3.4, "coarse": 3.6, "source": "ames", "locator": "chart row M3"},
+    {"size": "M4", "fine": 4.3, "medium": 4.5, "coarse": 4.8, "source": "ames", "locator": "chart row M4"},
+    {"size": "M5", "fine": 5.3, "medium": 5.5, "coarse": 5.8, "source": "ames", "locator": "chart row M5"},
+    {"size": "M6", "fine": 6.4, "medium": 6.6, "coarse": 7.0, "source": "ames", "locator": "chart row M6"},
+    {"size": "M8", "fine": 8.4, "medium": 9.0, "coarse": 10.0, "source": "ames", "locator": "chart row M8"},
+    {"size": "M10", "fine": 10.5, "medium": 11.0, "coarse": 12.0, "source": "ames", "locator": "chart row M10"},
+    {"size": "M12", "fine": 13.0, "medium": 13.5, "coarse": 14.5, "source": "ames", "locator": "chart row M12"},
+    {"size": "M14", "fine": 15.0, "medium": 15.5, "coarse": 16.5, "source": "ames", "locator": "chart row M14"},
+    {"size": "M16", "fine": 17.0, "medium": 17.5, "coarse": 18.5, "source": "ames", "locator": "chart row M16"},
+    {"size": "M20", "fine": 21.0, "medium": 22.0, "coarse": 24.0, "source": "ames", "locator": "chart row M20"},
+    {"size": "M24", "fine": 25.0, "medium": 26.0, "coarse": 28.0, "source": "ames", "locator": "chart row M24"},
+    {"size": "M30", "fine": 31.0, "medium": 33.0, "coarse": 35.0, "source": "ames", "locator": "chart row M30"},
+    {"size": "M36", "fine": 37.0, "medium": 39.0, "coarse": 42.0, "source": "ames", "locator": "chart row M36"},
+    {"size": "M42", "fine": 43.0, "medium": 45.0, "coarse": 48.0, "source": "ames", "locator": "chart row M42"},
+    {"size": "M48", "fine": 50.0, "medium": 52.0, "coarse": 56.0, "source": "ames", "locator": "chart row M48"},
+    {"size": "M56", "fine": 58.0, "medium": 62.0, "coarse": 66.0, "source": "ames", "locator": "chart row M56"},
+    {"size": "M64", "fine": 66.0, "medium": 70.0, "coarse": 74.0, "source": "ames", "locator": "chart row M64"},
+    {"size": "M72", "fine": 74.0, "medium": 78.0, "coarse": 82.0, "source": "ames", "locator": "chart row M72"},
+    {"size": "M80", "fine": 82.0, "medium": 86.0, "coarse": 91.0, "source": "ames", "locator": "chart row M80"},
+    {"size": "M90", "fine": 93.0, "medium": 96.0, "coarse": 101.0, "source": "ames", "locator": "chart row M90"},
+    {"size": "M100", "fine": 104.0, "medium": 107.0, "coarse": 112.0, "source": "ames", "locator": "chart row M100"},
+    {"size": "M1", "fine": 1.1, "medium": 1.2, "coarse": 1.3, "source": "iso273", "locator": "Table (from memory, not checked)", "confidence": "unverified"},
+    {"size": "M1.2", "fine": 1.3, "medium": 1.4, "coarse": 1.5, "source": "iso273", "locator": "Table (from memory, not checked)", "confidence": "unverified"},
+    {"size": "M1.4", "fine": 1.5, "medium": 1.6, "coarse": 1.8, "source": "iso273", "locator": "Table (from memory, not checked)", "confidence": "unverified"},
+    {"size": "M3.5", "fine": 3.7, "medium": 3.9, "coarse": 4.2, "source": "iso273", "locator": "Table (from memory, not checked)", "confidence": "unverified"},
+    {"size": "M18", "fine": 19.0, "medium": 20.0, "coarse": 21.0, "source": "iso273", "locator": "Table (from memory, not checked)", "confidence": "unverified"},
+    {"size": "M22", "fine": 23.0, "medium": 24.0, "coarse": 26.0, "source": "iso273", "locator": "Table (from memory, not checked)", "confidence": "unverified"},
+    {"size": "M27", "fine": 28.0, "medium": 30.0, "coarse": 32.0, "source": "iso273", "locator": "Table (from memory, not checked)", "confidence": "unverified"},
+    {"size": "M33", "fine": 34.0, "medium": 36.0, "coarse": 38.0, "source": "iso273", "locator": "Table (from memory, not checked)", "confidence": "unverified"}
+  ],
+  "checks": [
+    {"where": {"size": "M3"}, "column": "medium", "expected": 3.4, "source": "local-harness CAD_RULES.md 12.1 (ISO 273 via Machinery's Handbook p. 285): M3 medium 3.4 mm"},
+    {"where": {"size": "M8"}, "column": "coarse", "expected": 10.0, "source": "local-harness CAD_RULES.md 12.1: M8 coarse 10.0 mm"}
+  ]
+}

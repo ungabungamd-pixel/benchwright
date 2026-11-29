@@ -1,0 +1,332 @@
+{
+ "id": "acoustics.absorption_coefficients",
+ "title": "Sound absorption coefficients of common building surfaces (octave bands 125 Hz - 4 kHz)",
+ "description": "Generic random-incidence absorption coefficients of common room surfaces and seating, for reverberation estimates. Generic textbook values: real products differ, so prefer the manufacturer's ASTM C423 / ISO 354 data when available.",
+ "confidence": "medium",
+ "key": [
+  "material"
+ ],
+ "columns": {
+  "material": {
+   "type": "text",
+   "description": "material identifier (snake_case)"
+  },
+  "name": {
+   "type": "text",
+   "description": "material as named in the source"
+  },
+  "a125": {
+   "unit": "1",
+   "description": "random-incidence (Sabine) absorption coefficient, 125 Hz octave band"
+  },
+  "a250": {
+   "unit": "1",
+   "description": "random-incidence (Sabine) absorption coefficient, 250 Hz octave band"
+  },
+  "a500": {
+   "unit": "1",
+   "description": "random-incidence (Sabine) absorption coefficient, 500 Hz octave band"
+  },
+  "a1000": {
+   "unit": "1",
+   "description": "random-incidence (Sabine) absorption coefficient, 1000 Hz octave band"
+  },
+  "a2000": {
+   "unit": "1",
+   "description": "random-incidence (Sabine) absorption coefficient, 2000 Hz octave band"
+  },
+  "a4000": {
+   "unit": "1",
+   "description": "random-incidence (Sabine) absorption coefficient, 4000 Hz octave band"
+  }
+ },
+ "sources": {
+  "hall": {
+   "citation": "D. E. Hall, Musical Acoustics, 2nd ed., Brooks/Cole (1991), as reproduced by C. R. Nave, HyperPhysics, Georgia State University (accessed 2026-11-27)",
+   "url": "https://hyperphysics.gsu.edu/hbase/Acoustic/revmod.html"
+  }
+ },
+ "notes": [
+  "Transcribed from the HyperPhysics reproduction of Hall 2nd ed. Table 15.1 and checked value by value against that page (2026-11-27); not checked against the printed book, hence 'medium'.",
+  "Generic values; typical scatter between published tables is about +/-0.05 to +/-0.1.",
+  "Values are rounded as in the source (1-2 decimals)."
+ ],
+ "rows": [
+  {
+   "material": "acoustic_tile_rigid",
+   "name": "Acoustic tile, rigid mount",
+   "a125": 0.2,
+   "a250": 0.4,
+   "a500": 0.7,
+   "a1000": 0.8,
+   "a2000": 0.6,
+   "a4000": 0.4,
+   "source": "hall",
+   "locator": "Table 15.1, row: Acoustic tile, rigid mount (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "acoustic_tile_suspended",
+   "name": "Acoustic tile, suspended",
+   "a125": 0.5,
+   "a250": 0.7,
+   "a500": 0.6,
+   "a1000": 0.7,
+   "a2000": 0.7,
+   "a4000": 0.5,
+   "source": "hall",
+   "locator": "Table 15.1, row: Acoustic tile, suspended (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "acoustical_plaster",
+   "name": "Acoustical plaster",
+   "a125": 0.1,
+   "a250": 0.2,
+   "a500": 0.5,
+   "a1000": 0.6,
+   "a2000": 0.7,
+   "a4000": 0.7,
+   "source": "hall",
+   "locator": "Table 15.1, row: Acoustical plaster (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "plaster_on_lath",
+   "name": "Ordinary plaster, on lath",
+   "a125": 0.2,
+   "a250": 0.15,
+   "a500": 0.1,
+   "a1000": 0.05,
+   "a2000": 0.04,
+   "a4000": 0.05,
+   "source": "hall",
+   "locator": "Table 15.1, row: Ordinary plaster, on lath (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "gypsum_board_on_studs",
+   "name": "Gypsum wallboard, 1/2 in on studs",
+   "a125": 0.3,
+   "a250": 0.1,
+   "a500": 0.05,
+   "a1000": 0.04,
+   "a2000": 0.07,
+   "a4000": 0.1,
+   "source": "hall",
+   "locator": "Table 15.1, row: Gypsum wallboard, 1/2 in on studs (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "plywood_on_studs",
+   "name": "Plywood sheet, 1/4 in on studs",
+   "a125": 0.6,
+   "a250": 0.3,
+   "a500": 0.1,
+   "a1000": 0.1,
+   "a2000": 0.1,
+   "a4000": 0.1,
+   "source": "hall",
+   "locator": "Table 15.1, row: Plywood sheet, 1/4 in on studs (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "concrete_block_unpainted",
+   "name": "Concrete block, unpainted",
+   "a125": 0.4,
+   "a250": 0.4,
+   "a500": 0.3,
+   "a1000": 0.3,
+   "a2000": 0.4,
+   "a4000": 0.3,
+   "source": "hall",
+   "locator": "Table 15.1, row: Concrete block, unpainted (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "concrete_block_painted",
+   "name": "Concrete block, painted",
+   "a125": 0.1,
+   "a250": 0.05,
+   "a500": 0.06,
+   "a1000": 0.07,
+   "a2000": 0.1,
+   "a4000": 0.1,
+   "source": "hall",
+   "locator": "Table 15.1, row: Concrete block, painted (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "concrete_poured",
+   "name": "Concrete, poured",
+   "a125": 0.01,
+   "a250": 0.01,
+   "a500": 0.02,
+   "a1000": 0.02,
+   "a2000": 0.02,
+   "a4000": 0.03,
+   "source": "hall",
+   "locator": "Table 15.1, row: Concrete, poured (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "brick",
+   "name": "Brick",
+   "a125": 0.03,
+   "a250": 0.03,
+   "a500": 0.03,
+   "a1000": 0.04,
+   "a2000": 0.05,
+   "a4000": 0.07,
+   "source": "hall",
+   "locator": "Table 15.1, row: Brick (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "vinyl_tile_on_concrete",
+   "name": "Vinyl tile on concrete",
+   "a125": 0.02,
+   "a250": 0.03,
+   "a500": 0.03,
+   "a1000": 0.03,
+   "a2000": 0.03,
+   "a4000": 0.02,
+   "source": "hall",
+   "locator": "Table 15.1, row: Vinyl tile on concrete (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "carpet_heavy_on_concrete",
+   "name": "Heavy carpet on concrete",
+   "a125": 0.02,
+   "a250": 0.06,
+   "a500": 0.15,
+   "a1000": 0.4,
+   "a2000": 0.6,
+   "a4000": 0.6,
+   "source": "hall",
+   "locator": "Table 15.1, row: Heavy carpet on concrete (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "carpet_heavy_on_felt",
+   "name": "Heavy carpet on felt backing",
+   "a125": 0.1,
+   "a250": 0.3,
+   "a500": 0.4,
+   "a1000": 0.5,
+   "a2000": 0.6,
+   "a4000": 0.7,
+   "source": "hall",
+   "locator": "Table 15.1, row: Heavy carpet on felt backing (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "wood_platform_floor",
+   "name": "Platform floor, wooden",
+   "a125": 0.4,
+   "a250": 0.3,
+   "a500": 0.2,
+   "a1000": 0.2,
+   "a2000": 0.15,
+   "a4000": 0.1,
+   "source": "hall",
+   "locator": "Table 15.1, row: Platform floor, wooden (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "glass_window",
+   "name": "Ordinary window glass",
+   "a125": 0.3,
+   "a250": 0.2,
+   "a500": 0.2,
+   "a1000": 0.1,
+   "a2000": 0.07,
+   "a4000": 0.04,
+   "source": "hall",
+   "locator": "Table 15.1, row: Ordinary window glass (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "glass_heavy_plate",
+   "name": "Heavy plate glass",
+   "a125": 0.2,
+   "a250": 0.06,
+   "a500": 0.04,
+   "a1000": 0.03,
+   "a2000": 0.02,
+   "a4000": 0.02,
+   "source": "hall",
+   "locator": "Table 15.1, row: Heavy plate glass (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "drapery_medium_velour",
+   "name": "Draperies, medium velour",
+   "a125": 0.07,
+   "a250": 0.3,
+   "a500": 0.5,
+   "a1000": 0.7,
+   "a2000": 0.7,
+   "a4000": 0.6,
+   "source": "hall",
+   "locator": "Table 15.1, row: Draperies, medium velour (as reproduced on the HyperPhysics page Modeling Reverberation Time)"
+  },
+  {
+   "material": "seating_upholstered_unoccupied",
+   "name": "Upholstered seating, unoccupied",
+   "a125": 0.2,
+   "a250": 0.4,
+   "a500": 0.6,
+   "a1000": 0.7,
+   "a2000": 0.6,
+   "a4000": 0.6,
+   "source": "hall",
+   "locator": "Table 15.1, row: Upholstered seating, unoccupied (as reproduced on the HyperPhysics page Modeling Reverberation Time)",
+   "note": "seating rows: apply to the floor area covered by the seating block (common practice); the reproduction does not state the basis"
+  },
+  {
+   "material": "seating_upholstered_occupied",
+   "name": "Upholstered seating, occupied",
+   "a125": 0.4,
+   "a250": 0.6,
+   "a500": 0.8,
+   "a1000": 0.9,
+   "a2000": 0.9,
+   "a4000": 0.9,
+   "source": "hall",
+   "locator": "Table 15.1, row: Upholstered seating, occupied (as reproduced on the HyperPhysics page Modeling Reverberation Time)",
+   "note": "seating rows: apply to the floor area covered by the seating block (common practice); the reproduction does not state the basis"
+  },
+  {
+   "material": "seating_wood_unoccupied",
+   "name": "Wood seating, unoccupied",
+   "a125": 0.02,
+   "a250": 0.03,
+   "a500": 0.03,
+   "a1000": 0.06,
+   "a2000": 0.06,
+   "a4000": 0.05,
+   "source": "hall",
+   "locator": "Table 15.1, row: Wood seating, unoccupied (as reproduced on the HyperPhysics page Modeling Reverberation Time)",
+   "note": "seating rows: apply to the floor area covered by the seating block (common practice); the reproduction does not state the basis"
+  },
+  {
+   "material": "pews_wood_occupied",
+   "name": "Wooden pews, occupied",
+   "a125": 0.4,
+   "a250": 0.4,
+   "a500": 0.7,
+   "a1000": 0.7,
+   "a2000": 0.8,
+   "a4000": 0.7,
+   "source": "hall",
+   "locator": "Table 15.1, row: Wooden pews, occupied (as reproduced on the HyperPhysics page Modeling Reverberation Time)",
+   "note": "seating rows: apply to the floor area covered by the seating block (common practice); the reproduction does not state the basis"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "material": "brick"
+   },
+   "column": "a4000",
+   "expected": 0.07,
+   "abs_tol": 1e-12,
+   "source": "Hall 2e Table 15.1 (HyperPhysics): brick 4 kHz = 0.07"
+  },
+  {
+   "where": {
+    "material": "carpet_heavy_on_concrete"
+   },
+   "column": "a1000",
+   "expected": 0.4,
+   "abs_tol": 1e-12,
+   "source": "Hall 2e Table 15.1 (HyperPhysics): heavy carpet on concrete 1 kHz = 0.4"
+  }
+ ]
+}

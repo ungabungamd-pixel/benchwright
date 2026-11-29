@@ -1,0 +1,51 @@
+{
+  "id": "power_motors.battery_chemistries",
+  "title": "Battery cell chemistries: typical nominal, charge-limit and cut-off voltages per cell",
+  "description": "Typical per-cell voltages of common rechargeable and primary chemistries, for first estimates of pack voltage windows. These are TYPICAL values that vary by manufacturer and cell design: the cell datasheet always overrides them.",
+  "confidence": "low",
+  "key": ["chemistry"],
+  "columns": {
+    "chemistry": {"type": "text", "description": "chemistry identifier"},
+    "nominal_voltage": {"unit": "V", "description": "typical nominal (mid-discharge) cell voltage"},
+    "max_charge_voltage": {"unit": "V", "description": "typical maximum charge voltage per cell (constant-voltage limit); null where the chemistry is not charged to a voltage limit"},
+    "min_discharge_voltage": {"unit": "V", "description": "typical end-of-discharge (cut-off) voltage per cell"},
+    "rechargeable": {"type": "bool", "description": "true for secondary (rechargeable) cells"}
+  },
+  "sources": {
+    "linden4": {"citation": "T. B. Reddy (ed.), Linden's Handbook of Batteries, 4th ed., McGraw-Hill (2011)", "url": ""}
+  },
+  "notes": [
+    "LOW confidence: typical values, not limits from a standard. Use the datasheet of the actual cell.",
+    "Li-ion cut-off voltages between 2.5 V and 3.0 V are all common; a higher cut-off trades capacity for cycle life."
+  ],
+  "rows": [
+    {"chemistry": "li_ion_nmc_nca", "nominal_voltage": 3.6, "max_charge_voltage": 4.2, "min_discharge_voltage": 2.5, "rechargeable": true,
+     "source": "linden4", "locator": "Ch. 26 'Lithium-Ion Batteries'",
+     "note": "graphite anode with NMC or NCA cathode (typical 18650/21700 cells); some cells allow 4.35 V; many designs stop at 3.0 V"},
+    {"chemistry": "li_ion_lco", "nominal_voltage": 3.7, "max_charge_voltage": 4.2, "min_discharge_voltage": 3.0, "rechargeable": true,
+     "source": "linden4", "locator": "Ch. 26 'Lithium-Ion Batteries'",
+     "note": "lithium cobalt oxide (typical pouch / 'LiPo' cells)"},
+    {"chemistry": "lifepo4", "nominal_voltage": 3.2, "max_charge_voltage": 3.65, "min_discharge_voltage": 2.5, "rechargeable": true,
+     "source": "linden4", "locator": "Ch. 26 'Lithium-Ion Batteries'",
+     "note": "lithium iron phosphate; some cells are rated 3.3 V nominal, 3.6 V charge and 2.0 V cut-off"},
+    {"chemistry": "lto", "nominal_voltage": 2.4, "max_charge_voltage": 2.8, "min_discharge_voltage": 1.5, "rechargeable": true,
+     "source": "linden4", "locator": "Ch. 26 'Lithium-Ion Batteries'",
+     "note": "lithium titanate anode"},
+    {"chemistry": "nimh", "nominal_voltage": 1.2, "max_charge_voltage": null, "min_discharge_voltage": 1.0, "rechargeable": true,
+     "source": "linden4", "locator": "Ch. 22 'Nickel-Metal Hydride Batteries'",
+     "note": "charged at constant current with -dV/dt or temperature termination, not to a voltage limit"},
+    {"chemistry": "nicd", "nominal_voltage": 1.2, "max_charge_voltage": null, "min_discharge_voltage": 1.0, "rechargeable": true,
+     "source": "linden4", "locator": "Ch. 21 'Portable Sealed Nickel-Cadmium Batteries'",
+     "note": "charged at constant current with -dV/dt or temperature termination, not to a voltage limit"},
+    {"chemistry": "lead_acid", "nominal_voltage": 2.0, "max_charge_voltage": 2.4, "min_discharge_voltage": 1.75, "rechargeable": true,
+     "source": "linden4", "locator": "Ch. 16 'Lead-Acid Batteries'; Ch. 17 'Valve-Regulated Lead-Acid Batteries'",
+     "note": "2.4 V/cell is a typical cyclic (absorption) charge voltage; float charging is lower; 1.75 V/cell is a typical end voltage at low discharge rates"},
+    {"chemistry": "alkaline_mno2", "nominal_voltage": 1.5, "max_charge_voltage": null, "min_discharge_voltage": 0.9, "rechargeable": false,
+     "source": "linden4", "locator": "Ch. 11 'Alkaline-Manganese Dioxide Batteries'",
+     "note": "primary cell, not rechargeable; the useful end voltage depends on the device"}
+  ],
+  "checks": [
+    {"where": {"chemistry": "li_ion_nmc_nca"}, "column": "max_charge_voltage", "expected": 4.2, "source": "table row li_ion_nmc_nca (Linden 4e Ch. 26)"},
+    {"where": {"chemistry": "lead_acid"}, "column": "nominal_voltage", "expected": 2.0, "source": "table row lead_acid (Linden 4e Ch. 16)"}
+  ]
+}

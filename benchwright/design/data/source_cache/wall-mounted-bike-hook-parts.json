@@ -1,0 +1,81 @@
+{
+ "checked": "2026-11-29",
+ "hits": {
+  "fasteners": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bracket",
+     "frame",
+     "mount",
+     "stand"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "bracket",
+     "arm",
+     "mount"
+    ]
+   },
+   "terms": [
+    "bracket",
+    "hook",
+    "arm",
+    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "fasteners"
+   ]
+  },
+  "printed frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bracket",
+     "frame",
+     "mount",
+     "stand"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "bracket",
+     "arm",
+     "mount"
+    ]
+   },
+   "terms": [
+    "bracket",
+    "hook",
+    "arm",
+    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "printed"
+   ]
+  },
+  "wood screws": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bolt",
+     "anchor",
+     "wood"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "wood"
+    ]
+   },
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "fasten",
+    "wood",
+    "screws"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bracket_(architecture)",
+  "https://en.wikipedia.org/wiki/Bicycle_parking_rack"
+ ]
+}

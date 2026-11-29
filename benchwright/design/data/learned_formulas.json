@@ -1,0 +1,114 @@
+{
+ "_about": "The learned formula table: relations engcalc's hand-checked tables do not have, each stored as the formula and its citations only (no copied page text, no data tables). An entry is used only while it passes its checks (benchwright/design/general/learned.py): the units check through engcalc's dimension engine, and a second source's form agreeing at three points across the valid range or a printed worked example reproduced. Entries found by a run's own web search say so in found_by; these first entries were found by a web search made while building the general path (2026-11-29) and pass the same checks. engcalc's own tables are not touched.",
+ "formulas": [
+  {
+   "id": "learned.neo_hookean_uniaxial_force",
+   "title": "Force in a rubber strip in uniaxial tension (incompressible neo-Hookean)",
+   "expression": "G * A0 * (lam - lam**-2)",
+   "output": {"name": "F", "unit": "N"},
+   "variables": [
+    {"name": "G", "unit": "Pa", "description": "small-strain shear modulus of the rubber"},
+    {"name": "A0", "unit": "m^2", "description": "unstretched cross-section area"},
+    {"name": "lam", "unit": "1", "description": "stretch ratio, stretched length / relaxed length"}
+   ],
+   "valid_range": {"G": [100000, 2000000], "A0": [1e-07, 0.001], "lam": [1.0, 5.5]},
+   "range_note": "Neo-Hookean is a fair fit for natural rubber at small and moderate stretch; against Treloar's natural-rubber data it reads within about 6 % from stretch 1.2 to 1.6, up to about 23 % high from 1.9 to 4, and low above about 5.5 (Destrade, Saccomandi and Sgura 2017, Table 1 and Fig. 2). Stretches above 5.5 are refused.",
+   "sources": [
+    {"url": "https://en.wikipedia.org/wiki/Neo-Hookean_solid", "title": "Neo-Hookean solid (Wikipedia)", "locator": "Uniaxial extension, incompressible: engineering stress 2 C1 (lambda - lambda^-2), C1 = mu/2"},
+    {"url": "https://maths.universityofgalway.ie/~destrade/Publis/destrade_110.pdf", "title": "Destrade, Saccomandi, Sgura (2017), Methodical fitting for mathematical models of rubber-like materials, Proc. R. Soc. A", "locator": "Eqs. 2.3, 2.7, 2.8 with W1 = mu0/2, W2 = 0"}
+   ],
+   "second_source": {"url": "https://reference.wolfram.com/language/PDEModels/tutorial/StructuralMechanics/ModelCollection/HyperelasticModelComparison.html", "title": "Wolfram, Hyperelastic model comparison", "locator": "Neo-Hookean: Cauchy stress 2 C1 (lambda^2 - 1/lambda); force = Cauchy stress x current area A0/lambda", "expression": "G * (lam**2 - 1/lam) * A0 / lam"},
+   "references": ["L. R. G. Treloar, The Physics of Rubber Elasticity, 3rd ed., Oxford, 1975"],
+   "added": "2026-11-29",
+   "found_by": "web search while building the general path; checked by learned.check",
+   "status": "validated"
+  },
+  {
+   "id": "learned.neo_hookean_uniaxial_energy",
+   "title": "Strain energy stored in a rubber strip in uniaxial tension (incompressible neo-Hookean)",
+   "expression": "G / 2 * (lam**2 + 2/lam - 3) * V0",
+   "output": {"name": "U", "unit": "J"},
+   "variables": [
+    {"name": "G", "unit": "Pa", "description": "small-strain shear modulus of the rubber"},
+    {"name": "V0", "unit": "m^3", "description": "unstretched volume of the strip"},
+    {"name": "lam", "unit": "1", "description": "stretch ratio"}
+   ],
+   "valid_range": {"G": [100000, 2000000], "V0": [1e-09, 0.0001], "lam": [1.0, 5.5]},
+   "range_note": "as for the force: the same model and the same fit limits",
+   "sources": [
+    {"url": "https://maths.universityofgalway.ie/~destrade/Publis/destrade_110.pdf", "title": "Destrade, Saccomandi, Sgura (2017)", "locator": "Eq. 2.3 W = (mu0/2)(I1 - 3) with Eq. 2.7 I1 = lambda^2 + 2/lambda"},
+    {"url": "https://en.wikipedia.org/wiki/Neo-Hookean_solid", "title": "Neo-Hookean solid (Wikipedia)", "locator": "strain energy density W = C1 (I1 - 3)"}
+   ],
+   "second_source": {"url": "https://maths.universityofgalway.ie/~destrade/Publis/destrade_110.pdf", "title": "work integral of the nominal stress P = mu0 (lambda - lambda^-2) (Eq. 2.8) over the stretch, times the volume", "locator": "integral from 1 to lambda of G A0 L0 (x - x^-2) dx", "expression": "G * V0 * (lam**2/2 + 1/lam - 3/2)"},
+   "references": ["L. R. G. Treloar, The Physics of Rubber Elasticity, 3rd ed., Oxford, 1975"],
+   "added": "2026-11-29",
+   "found_by": "web search while building the general path; checked by learned.check",
+   "status": "validated"
+  },
+  {
+   "id": "learned.wood_screw_withdrawal_nds",
+   "title": "Reference withdrawal design value of a wood screw in side grain, per inch of thread penetration (NDS 2018)",
+   "expression": "[2850 lbf/in] * Gs**2 * (D / [1 in])",
+   "output": {"name": "W", "unit": "lbf/in"},
+   "variables": [
+    {"name": "Gs", "unit": "1", "description": "specific gravity of the wood (NDS Table 12.3.3A)"},
+    {"name": "D", "unit": "in", "description": "unthreaded shank diameter of the screw"}
+   ],
+   "valid_range": {"Gs": [0.31, 0.73], "D": [0.099, 0.372]},
+   "range_note": "side grain only (NDS Sec. 12.2.2.3: wood screws are not loaded in withdrawal from end grain); a design value, before the adjustment factors of NDS Table 11.3.1; screw sizes #2 to #24",
+   "sources": [
+    {"url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf", "title": "AWC NDS 2018 with Commentary, Chapter 12 Dowel-Type Fasteners", "locator": "Sec. 12.2.2.1, Eq. 12.2-2"},
+    {"url": "https://www.engineeringtoolbox.com/wood-screws-allowable-withdrawal-load-d_1815.html", "title": "Engineering ToolBox, Wood screws allowable withdrawal load", "locator": "Eq. 1"}
+   ],
+   "worked_example": {"source": "NDS 2018 Table 12.2B (#8 wood screw, D = 0.164 in, G = 0.50: 117 lbs/in)", "url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf", "inputs": {"Gs": 0.5, "D": 0.164}, "output": 117, "rel_tol": 0.005},
+   "references": ["USDA FPL Wood Handbook (FPL-GTR-190), Ch. 8, Eq. 8-10: the ultimate-load form p = 108.25 G^2 D L (N, mm), about 5.5 times the design value"],
+   "added": "2026-11-29",
+   "found_by": "web search while building the general path; checked by learned.check",
+   "status": "validated"
+  },
+  {
+   "id": "learned.lag_screw_withdrawal_nds",
+   "title": "Reference withdrawal design value of a lag screw in side grain, per inch of thread penetration (NDS 2018)",
+   "expression": "[1800 lbf/in] * Gs**1.5 * (D / [1 in])**0.75",
+   "output": {"name": "W", "unit": "lbf/in"},
+   "variables": [
+    {"name": "Gs", "unit": "1", "description": "specific gravity of the wood (NDS Table 12.3.3A)"},
+    {"name": "D", "unit": "in", "description": "lag screw diameter"}
+   ],
+   "valid_range": {"Gs": [0.31, 0.73], "D": [0.25, 1.25]},
+   "range_note": "side grain; thread penetration excludes the tapered tip; end grain takes Ceg = 0.75",
+   "sources": [
+    {"url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf", "title": "AWC NDS 2018 with Commentary, Chapter 12", "locator": "Sec. 12.2.1.1, Eq. 12.2-1"},
+    {"url": "https://research.fs.usda.gov/treesearch/37424", "title": "USDA FPL Wood Handbook (FPL-GTR-190), Ch. 8", "locator": "Eq. 8-14 (ultimate form, same exponents)"}
+   ],
+   "worked_example": {"source": "NDS 2018 Table 12.2A (1/4 in lag screw, G = 0.50: 225 lbs/in)", "url": "https://awc.org/wp-content/uploads/2026/08/AWC_NDS2018-withCommentary_20240204_AWCWebsite_Chapter-12-Dowel-Type-Fasteners.pdf", "inputs": {"Gs": 0.5, "D": 0.25}, "output": 225, "rel_tol": 0.005},
+   "references": [],
+   "added": "2026-11-29",
+   "found_by": "web search while building the general path; checked by learned.check",
+   "status": "validated"
+  },
+  {
+   "id": "learned.noise_free_resolution_bridge",
+   "title": "Noise-free resolution of a bridge sensor (load cell) read through an ADC, in the sensor's own units",
+   "expression": "capacity * 6.6 * noise_rms / (sensitivity * excitation)",
+   "output": {"name": "resolution", "unit": "g"},
+   "variables": [
+    {"name": "capacity", "unit": "g", "description": "rated capacity of the load cell"},
+    {"name": "noise_rms", "unit": "uV", "description": "ADC input-referred rms noise at the gain and data rate used"},
+    {"name": "sensitivity", "unit": "mV/V", "description": "load cell rated output at capacity"},
+    {"name": "excitation", "unit": "V", "description": "bridge excitation voltage"}
+   ],
+   "valid_range": {"capacity": [10, 1000000], "noise_rms": [0.001, 10], "sensitivity": [0.3, 5], "excitation": [1, 12]},
+   "range_note": "peak-to-peak noise taken as 6.6 x rms (Analog Devices MT-004 Fig. 2); assumes the full-scale signal fits the ADC's input range and noise, not the ADC's code size, limits the resolution",
+   "sources": [
+    {"url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-004.pdf", "title": "Analog Devices MT-004, The Good, the Bad, and the Ugly Aspects of ADC Input Noise", "locator": "Eqs. 1-2 and Fig. 2 (peak-to-peak noise = 6.6 x rms)"},
+    {"url": "https://www.ti.com/document-viewer/lit/html/SBAS501D/GUID-6F09AA47-4DFB-4AD7-8C74-35B6E675B6F7", "title": "Texas Instruments ADS1220 datasheet, noise performance", "locator": "Sec. 7.1, Eq. 2 noise-free resolution = ln[FSR / V_pp noise] / ln 2"}
+   ],
+   "second_source": {"url": "https://www.ti.com/document-viewer/lit/html/SBAS501D/GUID-6F09AA47-4DFB-4AD7-8C74-35B6E675B6F7", "title": "TI ADS1220 Sec. 7.1 Eq. 2: noise-free bits = ln(full-scale signal / peak-to-peak noise) / ln 2; resolution = capacity / 2^bits", "locator": "Eq. 2 with V_pp = 6.6 x V_rms", "expression": "capacity / 2**(ln(sensitivity * excitation / (6.6 * noise_rms)) / ln(2))"},
+   "references": ["W. Kester, ed., The Data Conversion Handbook, Analog Devices / Newnes, 2005, Ch. 5"],
+   "added": "2026-11-29",
+   "found_by": "web search while building the general path; checked by learned.check",
+   "status": "validated"
+  }
+ ]
+}

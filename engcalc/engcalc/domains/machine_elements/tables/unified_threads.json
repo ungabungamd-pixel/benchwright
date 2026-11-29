@@ -1,0 +1,44 @@
+{
+  "id": "machine_elements.unified_threads",
+  "title": "Unified inch screw threads (UNC / UNF): sizes, basic major diameters and threads per inch",
+  "description": "Unified National Coarse and Fine thread series, numbered sizes #0-#12 and 1/4 in to 1-1/2 in, as tabulated in Shigley Table 8-2 (ASME B1.1). Stress areas are computed by machine_elements.unified_thread_geometry.",
+  "confidence": "high",
+  "key": ["size"],
+  "columns": {
+    "size": {"type": "text", "description": "size designation: #0..#12 or a fraction of an inch (1/4, 1 1/4)"},
+    "d": {"unit": "in", "description": "basic major diameter"},
+    "unc_tpi": {"type": "int", "description": "threads per inch, UNC (coarse) series; null if none"},
+    "unf_tpi": {"type": "int", "description": "threads per inch, UNF (fine) series; null if none"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Numbered sizes follow d = 0.060 + 0.013 N in (ASME B1.1:2003 numbered-size rule); the tabulated diameters agree with it."],
+  "rows": [
+    {"size": "#0", "d": 0.0600, "unc_tpi": null, "unf_tpi": 80, "source": "shigley", "locator": "Table 8-2 (Diameters and Areas of Unified Screw Threads UNC and UNF)"},
+    {"size": "#1", "d": 0.0730, "unc_tpi": 64, "unf_tpi": 72, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "#2", "d": 0.0860, "unc_tpi": 56, "unf_tpi": 64, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "#3", "d": 0.0990, "unc_tpi": 48, "unf_tpi": 56, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "#4", "d": 0.1120, "unc_tpi": 40, "unf_tpi": 48, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "#5", "d": 0.1250, "unc_tpi": 40, "unf_tpi": 44, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "#6", "d": 0.1380, "unc_tpi": 32, "unf_tpi": 40, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "#8", "d": 0.1640, "unc_tpi": 32, "unf_tpi": 36, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "#10", "d": 0.1900, "unc_tpi": 24, "unf_tpi": 32, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "#12", "d": 0.2160, "unc_tpi": 24, "unf_tpi": 28, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "1/4", "d": 0.2500, "unc_tpi": 20, "unf_tpi": 28, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "5/16", "d": 0.3125, "unc_tpi": 18, "unf_tpi": 24, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "3/8", "d": 0.3750, "unc_tpi": 16, "unf_tpi": 24, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "7/16", "d": 0.4375, "unc_tpi": 14, "unf_tpi": 20, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "1/2", "d": 0.5000, "unc_tpi": 13, "unf_tpi": 20, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "9/16", "d": 0.5625, "unc_tpi": 12, "unf_tpi": 18, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "5/8", "d": 0.6250, "unc_tpi": 11, "unf_tpi": 18, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "3/4", "d": 0.7500, "unc_tpi": 10, "unf_tpi": 16, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "7/8", "d": 0.8750, "unc_tpi": 9, "unf_tpi": 14, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "1", "d": 1.0000, "unc_tpi": 8, "unf_tpi": 12, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "1 1/4", "d": 1.2500, "unc_tpi": 7, "unf_tpi": 12, "source": "shigley", "locator": "Table 8-2"},
+    {"size": "1 1/2", "d": 1.5000, "unc_tpi": 6, "unf_tpi": 12, "source": "shigley", "locator": "Table 8-2"}
+  ],
+  "checks": [
+    {"where": {"size": "#10"}, "column": "d", "expected": 0.19, "rel_tol": 1e-12, "source": "hand: d = 0.060 + 0.013*10 = 0.190 in (ASME B1.1 numbered-size rule)"}
+  ]
+}

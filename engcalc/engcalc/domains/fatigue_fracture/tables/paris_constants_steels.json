@@ -1,0 +1,26 @@
+{
+  "id": "fatigue_fracture.paris_constants_steels",
+  "title": "Conservative Paris-law constants C and m for steels, R = 0 (Shigley 8e Table 6-1, after Barsom & Rolfe)",
+  "description": "Crack-growth law da/dN = C (dK)^m. c_si: da/dN in m/cycle with dK in MPa*sqrt(m); c_us: da/dN in in/cycle with dK in ksi*sqrt(in); m is the same in both systems. Conservative values for stress ratio R near 0.",
+  "confidence": "high",
+  "key": ["material_class"],
+  "columns": {
+    "material_class": {"type": "text", "description": "class of steel"},
+    "c_si": {"unit": "1", "description": "C in (m/cycle) / (MPa*sqrt(m))^m"},
+    "c_us": {"unit": "1", "description": "C in (in/cycle) / (ksi*sqrt(in))^m"},
+    "m": {"unit": "1", "description": "Paris exponent m"}
+  },
+  "sources": {
+    "shig8": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 8th ed., McGraw-Hill (2008); data from J. M. Barsom and S. T. Rolfe, Fatigue and Fracture Control in Structures, 2nd ed., Prentice Hall (1987), pp. 288-291", "url": "https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter06.pdf"}
+  },
+  "notes": ["The SI and US values are tabulated independently; they agree to rounding (1 ksi*sqrt(in) = 1.0988 MPa*sqrt(m))."],
+  "rows": [
+    {"material_class": "ferritic_pearlitic_steel", "c_si": 6.89e-12, "c_us": 3.60e-10, "m": 3.00, "source": "shig8", "locator": "Ch. 6, Table 6-1, p. 272 (ferritic-pearlitic steels)"},
+    {"material_class": "martensitic_steel", "c_si": 1.36e-10, "c_us": 6.60e-9, "m": 2.25, "source": "shig8", "locator": "Ch. 6, Table 6-1, p. 272 (martensitic steels)"},
+    {"material_class": "austenitic_stainless_steel", "c_si": 5.61e-12, "c_us": 3.00e-10, "m": 3.25, "source": "shig8", "locator": "Ch. 6, Table 6-1, p. 272 (austenitic stainless steels)"}
+  ],
+  "checks": [
+    {"where": {"material_class": "ferritic_pearlitic_steel"}, "column": "c_si", "expected": 6.89e-12, "source": "Shigley 8e Table 6-1"},
+    {"where": {"material_class": "martensitic_steel"}, "column": "m", "expected": 2.25, "source": "Shigley 8e Table 6-1"}
+  ]
+}

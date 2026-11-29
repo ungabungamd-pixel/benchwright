@@ -1,0 +1,135 @@
+{
+ "id": "acoustics.stc_contour",
+ "title": "ASTM E413 Sound Transmission Class (STC) reference contour, 125 Hz - 4 kHz",
+ "description": "Shape of the STC reference contour at the 16 one-third-octave bands 125 Hz - 4 kHz, relative to its value at 500 Hz (the contour for STC N is N + contour). The fitted contour must have a sum of deficiencies <= 32 dB and no single deficiency > 8 dB.",
+ "confidence": "high",
+ "key": [],
+ "axis": "frequency",
+ "interpolation": "none",
+ "columns": {
+  "frequency": {
+   "unit": "Hz",
+   "description": "one-third-octave band nominal mid-frequency"
+  },
+  "contour": {
+   "unit": "dB",
+   "description": "contour value relative to the 500 Hz value"
+  }
+ },
+ "sources": {
+  "astm_e413": {
+   "citation": "ASTM E413-22, Classification for Rating Sound Insulation, ASTM International (2022)",
+   "url": ""
+  }
+ },
+ "notes": [
+  "Values confirmed against a summary of ASTM E413-22 Table 1 and an ASTM E413-87 description (2026-11-27). ISO 717-1 uses the same shape (reference values = contour + 52 dB) over 100 - 3150 Hz."
+ ],
+ "rows": [
+  {
+   "frequency": 125,
+   "contour": -16,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 125 Hz)"
+  },
+  {
+   "frequency": 160,
+   "contour": -13,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 160 Hz)"
+  },
+  {
+   "frequency": 200,
+   "contour": -10,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 200 Hz)"
+  },
+  {
+   "frequency": 250,
+   "contour": -7,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 250 Hz)"
+  },
+  {
+   "frequency": 315,
+   "contour": -4,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 315 Hz)"
+  },
+  {
+   "frequency": 400,
+   "contour": -1,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 400 Hz)"
+  },
+  {
+   "frequency": 500,
+   "contour": 0,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 500 Hz)"
+  },
+  {
+   "frequency": 630,
+   "contour": 1,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 630 Hz)"
+  },
+  {
+   "frequency": 800,
+   "contour": 2,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 800 Hz)"
+  },
+  {
+   "frequency": 1000,
+   "contour": 3,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 1000 Hz)"
+  },
+  {
+   "frequency": 1250,
+   "contour": 4,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 1250 Hz)"
+  },
+  {
+   "frequency": 1600,
+   "contour": 4,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 1600 Hz)"
+  },
+  {
+   "frequency": 2000,
+   "contour": 4,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 2000 Hz)"
+  },
+  {
+   "frequency": 2500,
+   "contour": 4,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 2500 Hz)"
+  },
+  {
+   "frequency": 3150,
+   "contour": 4,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 3150 Hz)"
+  },
+  {
+   "frequency": 4000,
+   "contour": 4,
+   "source": "astm_e413",
+   "locator": "Table 1 (STC reference contour, 4000 Hz)"
+  }
+ ],
+ "checks": [
+  {
+   "at": "125 Hz",
+   "column": "contour",
+   "expected": -16,
+   "abs_tol": 1e-12,
+   "source": "ASTM E413 Table 1: 125 Hz = -16 dB"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+# CAD_RULES §12.1 (rules-2026.11.26-draft1), plus the insert OD note from §12.3. Units: mm.
+# Hand-encoded from CAD_RULES.md. Every number here is pinned by cadforge/tests/golden/test_fastener_table.py and
+# cross-checked against the markdown table itself by cadforge/tests/test_rules_drift.py.
+# Row keys are thread sizes (M2 ... M8). Lower-case top-level keys are metadata, never sizes.
+# A param `table:` reference addresses this file as fasteners.<size>.<column>[.<field>], e.g. fasteners.M3.insert.hole.
+meta:
+  table: fasteners
+  cad_rules: "§12.1"
+  columns:
+    d: nominal diameter (the M number)
+    P: ISO coarse thread pitch
+    tap: tap drill, about D - P (75 % thread); FAST-TAP-01
+    clr: ISO 273 clearance hole; fine / medium / coarse = H12 / H13 / H14; FAST-CLR-01
+    head: ISO 4762 socket head cap screw head, dk = head diameter, k = head height
+    cbore: counterbore diameter per DIN 974-1 (din974) and Machinery's Handbook via AMES (mh); depth = k + 0.4; FAST-CBORE-01
+    nut: ISO 4032 hex nut, s = across flats, m = height; FAST-NUT-01
+    insert: CNC Kitchen heat-set insert, hole / min_wall / L_std / L_short; od_std = outer diameter of the L_std insert (CAD_RULES §12.3)
+# Provenance per column (row-level `provenance` overrides it). conf letters as CAD_RULES §0: V S D U.
+provenance:
+  d: {src: [tap, mh31], conf: S}
+  P: {src: [tap, mh31], conf: S}
+  tap: {src: [mh31, tap], conf: S}
+  clr: {src: [iso273, mh31], conf: S}
+  head: {src: [iso4762], conf: S}
+  cbore: {src: [din974, mh31], conf: S}
+  cbore.depth: {src: [din974, mh31], conf: D, note: "depth = k + 0.4; the +0.4 margin is the harness's (FAST-CBORE-01 'D +0.4 depth margin')"}
+  nut: {src: [iso4032], conf: S}
+  insert: {src: [cnck], conf: V}
+  insert.od_std: {src: [cnck], conf: U, note: "CAD_RULES §12.3 gives only 'M3x5.7 ≈ 4.6'; approximate, not a table value"}
+  iso4762_lengths: {src: [iso4762], conf: S}
+  stock: {src: [harness], conf: D}
+# FAST-CLR-01 series names; the H-names are aliases.
+series_alias: {H12: fine, H13: medium, H14: coarse}
+fdm_default_series: medium          # FAST-CLR-01 "FDM default is medium"
+cbore_fdm_rule: max                 # §12.1 "FDM counterbore default: max(din974, mh)"
+# ISO 4762 preferred lengths used by FAST-LEN-01 / AF-2 (S)
+iso4762_lengths: [4, 5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40]
+# Stock fasteners: the planner may only use these unless the owner adds more.
+stock:
+  iso4762: [M2.5, M3, M4]
+  heat_set_insert: [CNCK-M3x5.7]
+  iso4032: [M3, M4]
+
+M2:
+  d: 2.0
+  P: 0.40
+  tap: 1.60
+  clr: {fine: 2.2, medium: 2.4, coarse: 2.6}
+  head: {dk: 3.8, k: 2.0}
+  cbore: {din974: null, mh: 4.40, depth: 2.4}
+  nut: {s: 4.0, m: 1.6}
+  insert: {hole: 3.2, min_wall: 1.3, L_std: 3.0, L_short: null}
+M2.5:
+  d: 2.5
+  P: 0.45
+  tap: 2.05
+  clr: {fine: 2.7, medium: 2.9, coarse: 3.1}
+  head: {dk: 4.5, k: 2.5}
+  cbore: {din974: null, mh: 5.40, depth: 2.9}
+  nut: {s: 5.0, m: 2.0}
+  insert: {hole: 4.0, min_wall: 1.6, L_std: 4.0, L_short: null}
+M3:
+  d: 3.0
+  P: 0.50
+  tap: 2.50
+  clr: {fine: 3.2, medium: 3.4, coarse: 3.6}
+  head: {dk: 5.5, k: 3.0}
+  cbore: {din974: 6.5, mh: 6.50, depth: 3.4}
+  nut: {s: 5.5, m: 2.4}
+  insert: {hole: 4.0, min_wall: 1.6, L_std: 5.7, L_short: 3.0, od_std: 4.6}
+M4:
+  d: 4.0
+  P: 0.70
+  tap: 3.30
+  clr: {fine: 4.3, medium: 4.5, coarse: 4.8}
+  head: {dk: 7.0, k: 4.0}
+  cbore: {din974: 8.0, mh: 8.25, depth: 4.4}
+  nut: {s: 7.0, m: 3.2}
+  insert: {hole: 5.6, min_wall: 2.1, L_std: 8.1, L_short: 4.0}
+M5:
+  d: 5.0
+  P: 0.80
+  tap: 4.20
+  clr: {fine: 5.3, medium: 5.5, coarse: 5.8}
+  head: {dk: 8.5, k: 5.0}
+  cbore: {din974: 10.0, mh: 9.75, depth: 5.4}
+  nut: {s: 8.0, m: 4.7}
+  insert: {hole: 6.4, min_wall: 2.6, L_std: 9.5, L_short: 5.8}
+M6:
+  d: 6.0
+  P: 1.00
+  tap: 5.00
+  clr: {fine: 6.4, medium: 6.6, coarse: 7.0}
+  head: {dk: 10.0, k: 6.0}
+  cbore: {din974: 11.0, mh: 11.25, depth: 6.4}
+  nut: {s: 10.0, m: 5.2}
+  insert: {hole: 8.0, min_wall: 3.3, L_std: 12.7, L_short: null}
+M8:
+  d: 8.0
+  P: 1.25
+  tap: 6.80                          # ISO 2306 drill size; D - P = 6.75 (within the FAST-TAP-01 ±0.05 band)
+  clr: {fine: 8.4, medium: 9.0, coarse: 10.0}
+  head: {dk: 13.0, k: 8.0}
+  cbore: {din974: 15.0, mh: 14.25, depth: 8.4}
+  nut: {s: 13.0, m: 6.8}
+  insert: {hole: 9.7, min_wall: 3.3, L_std: 12.7, L_short: null}
+  provenance:
+    insert: {src: [cnck], conf: U, note: "CAD_RULES §12.1: insert row suspect (extraction gave D2 > D1): verify. U -> FDM-INS-01 can only WARN for M8"}

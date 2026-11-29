@@ -1,0 +1,269 @@
+{
+ "id": "pcb_signal.iec60664_impulse",
+ "title": "IEC 60664-1 Table F.1: rated impulse voltage vs mains line-to-neutral voltage and overvoltage category",
+ "description": "Rated impulse (transient) withstand voltage for equipment energised directly from the low-voltage mains, by the line-to-neutral voltage derived from the nominal system voltage (AC rms or DC, up to and including the row value) and the overvoltage category I-IV.",
+ "confidence": "medium",
+ "key": [
+  "category"
+ ],
+ "axis": "voltage_ln",
+ "interpolation": "none",
+ "columns": {
+  "category": {
+   "type": "text",
+   "description": "overvoltage category I, II, III or IV"
+  },
+  "voltage_ln": {
+   "unit": "V",
+   "description": "line-to-neutral voltage derived from the nominal system voltage, up to and including"
+  },
+  "impulse": {
+   "unit": "V",
+   "description": "rated impulse voltage (peak, 1.2/50 us)"
+  }
+ },
+ "sources": {
+  "iec60664": {
+   "citation": "IEC 60664-1:2007 (Ed. 2.0), Insulation coordination for equipment within low-voltage systems - Part 1: Principles, requirements and tests",
+   "url": ""
+  },
+  "ti_slup419": {
+   "citation": "Texas Instruments SLUP419, 'Demystifying Clearance and Creepage Distance for High-Voltage End Equipment', Power Supply Design Seminar (March 2024)",
+   "url": "https://www.ti.com/lit/pdf/slup419"
+  }
+ },
+ "notes": [
+  "rows 50, 150, 300 and 600 V are confirmed by TI SLUP419 Table 4; rows 100 and 1000 V are low confidence",
+  "OVC I: protected special equipment; II: equipment fed from the fixed installation (appliances, plug-in power supplies); III: fixed installation; IV: origin of the installation",
+  "equipment not subject to mains transients: TI SLUP419 quotes IEC 60664-1 Sec. 5.3.3.2.3, impulse = nominal line-to-neutral voltage + 1200 V"
+ ],
+ "rows": [
+  {
+   "category": "I",
+   "voltage_ln": 50,
+   "impulse": 330,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 50 V, overvoltage category I",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "II",
+   "voltage_ln": 50,
+   "impulse": 500,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 50 V, overvoltage category II",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "III",
+   "voltage_ln": 50,
+   "impulse": 800,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 50 V, overvoltage category III",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "IV",
+   "voltage_ln": 50,
+   "impulse": 1500,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 50 V, overvoltage category IV",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "I",
+   "voltage_ln": 100,
+   "impulse": 500,
+   "source": "iec60664",
+   "locator": "Table F.1 (rated impulse voltage), line-to-neutral voltage up to 100 V, overvoltage category I",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.1 from memory; NOT cross-checked"
+  },
+  {
+   "category": "II",
+   "voltage_ln": 100,
+   "impulse": 800,
+   "source": "iec60664",
+   "locator": "Table F.1 (rated impulse voltage), line-to-neutral voltage up to 100 V, overvoltage category II",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.1 from memory; NOT cross-checked"
+  },
+  {
+   "category": "III",
+   "voltage_ln": 100,
+   "impulse": 1500,
+   "source": "iec60664",
+   "locator": "Table F.1 (rated impulse voltage), line-to-neutral voltage up to 100 V, overvoltage category III",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.1 from memory; NOT cross-checked"
+  },
+  {
+   "category": "IV",
+   "voltage_ln": 100,
+   "impulse": 2500,
+   "source": "iec60664",
+   "locator": "Table F.1 (rated impulse voltage), line-to-neutral voltage up to 100 V, overvoltage category IV",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.1 from memory; NOT cross-checked"
+  },
+  {
+   "category": "I",
+   "voltage_ln": 150,
+   "impulse": 800,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 150 V, overvoltage category I",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "II",
+   "voltage_ln": 150,
+   "impulse": 1500,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 150 V, overvoltage category II",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "III",
+   "voltage_ln": 150,
+   "impulse": 2500,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 150 V, overvoltage category III",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "IV",
+   "voltage_ln": 150,
+   "impulse": 4000,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 150 V, overvoltage category IV",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "I",
+   "voltage_ln": 300,
+   "impulse": 1500,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 300 V, overvoltage category I",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "II",
+   "voltage_ln": 300,
+   "impulse": 2500,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 300 V, overvoltage category II",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "III",
+   "voltage_ln": 300,
+   "impulse": 4000,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 300 V, overvoltage category III",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "IV",
+   "voltage_ln": 300,
+   "impulse": 6000,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 300 V, overvoltage category IV",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "I",
+   "voltage_ln": 600,
+   "impulse": 2500,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 600 V, overvoltage category I",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "II",
+   "voltage_ln": 600,
+   "impulse": 4000,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 600 V, overvoltage category II",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "III",
+   "voltage_ln": 600,
+   "impulse": 6000,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 600 V, overvoltage category III",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "IV",
+   "voltage_ln": 600,
+   "impulse": 8000,
+   "source": "ti_slup419",
+   "locator": "Table 4 (subset of IEC 60664-1 Table F.1), line-to-neutral voltage up to 600 V, overvoltage category IV",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 4, a subset of IEC 60664-1 Table F.1"
+  },
+  {
+   "category": "I",
+   "voltage_ln": 1000,
+   "impulse": 4000,
+   "source": "iec60664",
+   "locator": "Table F.1 (rated impulse voltage), line-to-neutral voltage up to 1000 V, overvoltage category I",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.1 from memory; NOT cross-checked"
+  },
+  {
+   "category": "II",
+   "voltage_ln": 1000,
+   "impulse": 6000,
+   "source": "iec60664",
+   "locator": "Table F.1 (rated impulse voltage), line-to-neutral voltage up to 1000 V, overvoltage category II",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.1 from memory; NOT cross-checked"
+  },
+  {
+   "category": "III",
+   "voltage_ln": 1000,
+   "impulse": 8000,
+   "source": "iec60664",
+   "locator": "Table F.1 (rated impulse voltage), line-to-neutral voltage up to 1000 V, overvoltage category III",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.1 from memory; NOT cross-checked"
+  },
+  {
+   "category": "IV",
+   "voltage_ln": 1000,
+   "impulse": 12000,
+   "source": "iec60664",
+   "locator": "Table F.1 (rated impulse voltage), line-to-neutral voltage up to 1000 V, overvoltage category IV",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.1 from memory; NOT cross-checked"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "category": "II"
+   },
+   "at": "300 V",
+   "column": "impulse",
+   "expected": 2500,
+   "source": "TI SLUP419 (2024) Table 4: 230 V line-to-neutral (row 300 V), OVC II -> 2500 V"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "mechanics_solids.torsion_rect_coefficients",
+  "title": "Coefficients for rectangular bars in torsion (c1 for stress, c2 for twist)",
+  "description": "St-Venant torsion of a solid a x b rectangular bar (a = longer side, b = shorter side): tau_max = T / (c1 a b^2) at the middle of the longer sides, phi = T L / (c2 a b^3 G). The torsion constant is J = c2 a b^3.",
+  "confidence": "high",
+  "key": [],
+  "axis": "a_over_b",
+  "interpolation": "linear",
+  "valid_range": "1 <= a/b <= 10 (c1 and c2 tend to 1/3 as a/b -> infinity)",
+  "columns": {
+    "a_over_b": {"unit": "1", "description": "aspect ratio a/b (longer side over shorter side)"},
+    "c1": {"unit": "1", "description": "stress coefficient c1"},
+    "c2": {"unit": "1", "description": "twist coefficient c2 (J = c2 a b^3)"}
+  },
+  "sources": {
+    "beer7": {"citation": "F. P. Beer, E. R. Johnston, J. T. DeWolf, D. F. Mazurek, Mechanics of Materials, 7th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Transcribed from memory; every row was cross-checked against the Roark 8e Table 10.7 case 4 closed forms (agreement within 0.5%).",
+            "Linear interpolation between rows is an engineering approximation (the coefficients vary smoothly)."],
+  "rows": [
+    {"a_over_b": 1.0, "c1": 0.208, "c2": 0.1406, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 1.0"},
+    {"a_over_b": 1.2, "c1": 0.219, "c2": 0.1661, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 1.2"},
+    {"a_over_b": 1.5, "c1": 0.231, "c2": 0.1958, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 1.5"},
+    {"a_over_b": 2.0, "c1": 0.246, "c2": 0.229, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 2.0"},
+    {"a_over_b": 2.5, "c1": 0.258, "c2": 0.249, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 2.5"},
+    {"a_over_b": 3.0, "c1": 0.267, "c2": 0.263, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 3.0"},
+    {"a_over_b": 4.0, "c1": 0.282, "c2": 0.281, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 4.0"},
+    {"a_over_b": 5.0, "c1": 0.291, "c2": 0.291, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 5.0"},
+    {"a_over_b": 10.0, "c1": 0.312, "c2": 0.312, "source": "beer7", "locator": "Sec. 3.12, Table 3.1, a/b = 10.0"}
+  ],
+  "checks": [
+    {"where": {}, "at": 2.0, "column": "c1", "expected": 0.246, "source": "Beer 7e Table 3.1: a/b = 2.0, c1 = 0.246"},
+    {"where": {}, "at": 1.75, "column": "c2", "expected": 0.2124, "rel_tol": 1e-9, "source": "hand: (0.1958 + 0.229)/2 = 0.2124"}
+  ]
+}

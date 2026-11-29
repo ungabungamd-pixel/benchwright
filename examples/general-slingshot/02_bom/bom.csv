@@ -1,0 +1,7 @@
+ref,part,qty,unit_price_usd,total_usd,mass_g_each,kind,price_source,note
+elastic bands,"SimpleShot Premium latex tube 1745, 10 m",1,8.99,8.99,0,buy,https://simple-shot.com/products/premium-latex-tube,cut two 267 mm lengths
+pouch,"SimpleShot Pit Microfiber Slingshot Pouch, 12-pack (Large, for 3/8 in ammo)",1,3.74,3.74,0,buy,https://simple-shot.com/products/pit-microfiber-pouch-by-simpleshot-12-pack,holds the shot
+safety glasses,"Liberty Safety 1715C iNOX Fuse I Rimless safety glasses, clear lens (Full Source)",1,1.19,1.19,0,buy,https://www.fullsource.com/liberty-safety-1715c/,a band or a shot can come back at the face
+shot,"3/8"" (9.5 mm) steel slingshot ammo, 75-count (Keep Shooting)",1,5.00,5.00,3.5,buy,https://www.keepshooting.com/3-8-steel-slingshot-ammo.html,75 per pack
+frame,"printed slingshot frame (print flat, 100 % infill) (PLA, 96 g)",1,2.30,2.30,96.0,print,printed: filament mass x the catalog filament price,100 % infill
+,TOTAL,,,21.22,99.5,,,

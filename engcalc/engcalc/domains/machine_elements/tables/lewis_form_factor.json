@@ -1,0 +1,49 @@
+{
+  "id": "machine_elements.lewis_form_factor",
+  "title": "Lewis form factor Y vs number of teeth (20 deg full-depth spur teeth)",
+  "description": "Lewis form factor Y for 20 deg normal pressure angle, full-depth involute teeth (Shigley Table 14-2), 12 to 400 teeth. Intermediate tooth counts are linearly interpolated; a rack has Y = 0.485.",
+  "confidence": "high",
+  "key": [],
+  "axis": "teeth",
+  "interpolation": "linear",
+  "valid_range": "12 to 400 teeth, 20 deg full depth",
+  "columns": {
+    "teeth": {"unit": "1", "description": "number of teeth N"},
+    "y": {"unit": "1", "description": "Lewis form factor Y (diametral pitch of unity)"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Linear interpolation between tabulated tooth counts is an engineering approximation (the table itself is not interpolated in the source)."],
+  "rows": [
+    {"teeth": 12, "y": 0.245, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 13, "y": 0.261, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 14, "y": 0.277, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 15, "y": 0.290, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 16, "y": 0.296, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 17, "y": 0.303, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 18, "y": 0.309, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 19, "y": 0.314, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 20, "y": 0.322, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 21, "y": 0.328, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 22, "y": 0.331, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 24, "y": 0.337, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 26, "y": 0.346, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 28, "y": 0.353, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 30, "y": 0.359, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 34, "y": 0.371, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 38, "y": 0.384, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 43, "y": 0.397, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 50, "y": 0.409, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 60, "y": 0.422, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 75, "y": 0.435, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 100, "y": 0.447, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 150, "y": 0.460, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 300, "y": 0.472, "source": "shigley", "locator": "Table 14-2"},
+    {"teeth": 400, "y": 0.480, "source": "shigley", "locator": "Table 14-2"}
+  ],
+  "checks": [
+    {"at": 16, "column": "y", "expected": 0.296, "source": "Shigley 10e Example 14-1: Y = 0.296 for 16 teeth"},
+    {"at": 23, "column": "y", "expected": 0.334, "rel_tol": 1e-9, "source": "hand: (0.331 + 0.337)/2 = 0.334"}
+  ]
+}

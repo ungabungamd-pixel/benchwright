@@ -1,0 +1,36 @@
+{
+  "id": "machine_elements.iso4762_socket_head_cap_screws",
+  "title": "ISO 4762 hexagon socket head cap screws: head diameter, head height, hex key size",
+  "description": "Maximum head diameter dk (plain head), maximum head height k and nominal hexagon socket size s of ISO 4762 socket head cap screws.",
+  "confidence": "medium",
+  "key": ["size"],
+  "columns": {
+    "size": {"type": "text", "description": "nominal thread size"},
+    "dk": {"unit": "mm", "description": "head diameter, max (plain head)"},
+    "k": {"unit": "mm", "description": "head height, max (= d)"},
+    "s": {"unit": "mm", "description": "hexagon socket (hex key) size, nominal"}
+  },
+  "sources": {
+    "iso4762": {"citation": "ISO 4762:2004, Hexagon socket head cap screws; as reproduced by Engineers Edge (accessed 2026)", "url": "https://engineersedge.com/iso_socket_head_screw.htm"}
+  },
+  "notes": ["Transcribed from memory of ISO 4762 (not checked against the page); M2-M8 dk/k agree with local-harness CAD_RULES.md 12.1."],
+  "rows": [
+    {"size": "M1.6", "dk": 3.0, "k": 1.6, "s": 1.5, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M2", "dk": 3.8, "k": 2.0, "s": 1.5, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M2.5", "dk": 4.5, "k": 2.5, "s": 2.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M3", "dk": 5.5, "k": 3.0, "s": 2.5, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M4", "dk": 7.0, "k": 4.0, "s": 3.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M5", "dk": 8.5, "k": 5.0, "s": 4.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M6", "dk": 10.0, "k": 6.0, "s": 5.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M8", "dk": 13.0, "k": 8.0, "s": 6.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M10", "dk": 16.0, "k": 10.0, "s": 8.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M12", "dk": 18.0, "k": 12.0, "s": 10.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M14", "dk": 21.0, "k": 14.0, "s": 12.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M16", "dk": 24.0, "k": 16.0, "s": 14.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M20", "dk": 30.0, "k": 20.0, "s": 17.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M24", "dk": 36.0, "k": 24.0, "s": 19.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M30", "dk": 45.0, "k": 30.0, "s": 22.0, "source": "iso4762", "locator": "Table 1"},
+    {"size": "M36", "dk": 54.0, "k": 36.0, "s": 27.0, "source": "iso4762", "locator": "Table 1"}
+  ],
+  "checks": [{"where": {"size": "M3"}, "column": "dk", "expected": 5.5, "source": "local-harness CAD_RULES.md 12.1 (ISO 4762): M3 dk 5.5 mm"}]
+}

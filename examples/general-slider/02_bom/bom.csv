@@ -1,0 +1,25 @@
+ref,part,qty,unit_price_usd,total_usd,mass_g_each,kind,price_source,note
+motor,"STEPPERONLINE/OYOSTEPPER 17HS08-1004S NEMA 17 pancake stepper, 42x42x20 mm, 1.0 A, 13 N*cm",1,11.17,11.17,150,buy,https://oyostepper.com/goods-31-Nema-17-Stepper-Motor-Bipolar-18-deg-13Ncm-184ozin-1A-35V-42x42x20mm-4-Wires.html,cheapest stepper giving 4.93 N*cm
+motor driver,Pololu #1182 A4988 Stepper Motor Driver Carrier,1,8.95,8.95,1.3,buy,https://www.pololu.com/product/1182,drives the stepper
+rail,"V-Slot 2020 aluminium extrusion, 1.5 m, silver (Printed Solid V-Rail, EOL)",1,22.00,22.00,0,buy,https://www.printedsolid.com/products/v-slot-extrusion,696 mm of rail
+carriage wheels,"OpenBuilds Solid V Wheel Kit, Delrin (MakerTechStore, 1 kit)",4,5.19,20.76,0,buy,https://www.makertechstore.com/products/v-wheel-kits,carriage rolls on four wheels
+eccentric spacers,"OpenBuilds Eccentric Spacer, Mini size, 6 mm height (MakerTechStore)",2,2.00,4.00,0,buy,https://www.makertechstore.com/products/eccentric-spacer,two wheels on eccentrics take up the play
+belt,"GT2 2 mm pitch timing belt, 6 mm wide, 5 m cut length (ServoCity 3426-0006-0005)",1,14.99,14.99,458.4,buy,https://www.servocity.com/2mm-pitch-gt2-timing-belt-6mm-width-5-meter-cut-length/,closed loop round the pulley and the idler
+pulley,"GT2 pinion pulley 20T, 5 mm bore (ServoCity 3422-0005-0020)",1,7.99,7.99,12,buy,https://www.servocity.com/2mm-pitch-gt2-pinion-timing-pulley-5mm-bore-20-tooth,20 teeth on the motor shaft
+idler,"GT2 timing belt idler pulley for 6 mm belt, 4-pack (ServoCity 3427-0002-0001)",1,16.99,16.99,5.7,buy,https://www.servocity.com/timing-belt-idler-pulley-for-2mm-pitch-gt2-6mm-width-belt-4-pack/,returns the belt at the far end
+controller board,Seeed Studio XIAO ESP32C3,1,4.90,4.90,0,buy,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,"cheapest board with the pins, buses and radio needed"
+buttons,Tactile Button switch (6mm) x 20 pack (Adafruit #367),2,2.50,5.00,0,buy,https://www.adafruit.com/product/367,2 push buttons
+wall supply,"Adafruit 12V DC 1000mA regulated switching power adapter, UL listed (#798)",1,8.95,8.95,89,buy,https://www.adafruit.com/product/798,12 V for the motor; the logic runs from a 5 V buck
+DC jack,Adafruit Panel Mount 2.1mm DC barrel jack (#610),1,2.95,2.95,0,buy,https://www.adafruit.com/product/610,the supply plugs in here
+5 V regulator,"Pololu 5V, 3.2A Step-Down Voltage Regulator D36V28F5 (#3782)",1,23.95,23.95,0,buy,https://www.pololu.com/product/3782,5 V for the logic from the 12 V supply
+enclosure_box,"printed enclosure box (PETG, 29 g)",1,0.70,0.70,29.3,print,printed: filament mass x the catalog filament price,25 % infill
+enclosure_lid,"printed enclosure lid (PETG, 8 g)",1,0.20,0.20,8.5,print,printed: filament mass x the catalog filament price,25 % infill
+motor_end,"printed motor end plate (PETG, 35 g)",1,0.83,0.83,34.7,print,printed: filament mass x the catalog filament price,25 % infill
+idler_end,"printed idler end plate (PETG, 24 g)",1,0.58,0.58,24.1,print,printed: filament mass x the catalog filament price,25 % infill
+carriage,"printed carriage plate with 1/4-20 camera hole (PETG, 25 g)",1,0.60,0.60,25.1,print,printed: filament mass x the catalog filament price,25 % infill
+M3 HEAT-SET INSERT,"Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255)",1,5.95,5.95,0,hardware,https://www.adafruit.com/product/4255,4 used (lid screw inserts in the box corners); a pack of 50
+M3X8,"M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/1076/specs,4 used (4 lid screws); a pack of 25
+RUBBER FEET,"Little rubber bumper feet, pack of 4 (Adafruit 550)",1,0.95,0.95,0,hardware,https://www.adafruit.com/product/550,4 used (under the box); a pack of 4
+M5,"OpenBuilds Low Profile M5 x 8 mm screws, 10-pack (MakerTechStore)",1,0.99,0.99,0,hardware,https://www.makertechstore.com/products/low-profile-m5-screws,8 used (rail end and wheel bolts); a pack of 10
+M3X12,"M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/2696/specs,4 used (motor screws); a pack of 25
+,TOTAL,,,168.16,838.1,,,

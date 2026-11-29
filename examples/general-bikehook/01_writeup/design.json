@@ -1,0 +1,413 @@
+{
+ "spec": {
+  "request": "a wall-mounted bike hook that holds a 15 kg bike",
+  "title": "wall-mounted bike hook",
+  "needs": [
+   {
+    "id": "REQ-LOAD",
+    "kind": "load_kg",
+    "value": 15.0,
+    "unit": "kg",
+    "op": ">=",
+    "label": "Load it carries or holds",
+    "text": "holds a 15 kg bike",
+    "source": "rules"
+   }
+  ],
+  "flags": [
+   "wall"
+  ],
+  "budget_usd": null,
+  "source": {
+   "title": "rules",
+   "needs": "rules",
+   "flags": "rules"
+  },
+  "notes": []
+ },
+ "parts": {
+  "bracket": [],
+  "wall fixings": [
+   {
+    "role": "wood screws",
+    "id": "screw-wood-8x1-rockler-100",
+    "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
+    "qty": 1,
+    "unit_price": 11.99,
+    "why": "two into the stud"
+   }
+  ]
+ },
+ "numbers": {
+  "vision": {
+   "score": 2,
+   "issues": [
+    "The vertical support beam is extremely thin (likely 10-15mm), which will flex and fail under the 15kg load.",
+    "The horizontal mounting plate is too small and lacks sufficient depth to securely grip a bike frame or handlebars.",
+    "The connection between the vertical and horizontal parts is a weak, unsupported fillet that will snap under stress.",
+    "The overall geometry is inefficient; a simple L-bracket or a single piece of extruded aluminum would be far stronger and easier to print.",
+    "There are no visible mounting holes or screw threads, making it impossible to attach to a wall without additional hardware."
+   ]
+  },
+  "subassemblies": {
+   "bracket": {},
+   "wall fixings": {
+    "withdrawal_per_screw_n": 367.1,
+    "pullout_n": 230.6
+   }
+  },
+  "assumptions": [
+   {
+    "key": "bracket_dynamic_factor",
+    "value": 2.0,
+    "unit": "1",
+    "why": "hanging a bike or bag drops it onto the hook: twice the static load",
+    "source": ""
+   },
+   {
+    "key": "hook_reach_mm",
+    "value": 70.0,
+    "unit": "mm",
+    "why": "the hook holds the load this far from the wall (a bike wheel's rim and tyre fit)",
+    "source": ""
+   },
+   {
+    "key": "sustained_load_factor",
+    "value": 0.5,
+    "unit": "1",
+    "why": "a load left hanging for months creeps a printed plastic; the hook is sized to half the short-term strength",
+    "source": ""
+   },
+   {
+    "key": "bracket_width_mm",
+    "value": 40.0,
+    "unit": "mm",
+    "why": "bracket width",
+    "source": ""
+   },
+   {
+    "key": "bracket_sf",
+    "value": 2.0,
+    "unit": "1",
+    "why": "the planner model's estimate for this project (standard for bike hooks)",
+    "source": "planner (estimate)"
+   },
+   {
+    "key": "stud_specific_gravity",
+    "value": 0.42,
+    "unit": "1",
+    "why": "spruce-pine-fir stud, the lowest common framing species (NDS Table 12.3.3A)",
+    "source": ""
+   },
+   {
+    "key": "screw_penetration_in",
+    "value": 1.0,
+    "unit": "in",
+    "why": "thread length in the stud behind 12.5 mm of drywall",
+    "source": ""
+   }
+  ],
+  "not_grounded": [],
+  "layout": {
+   "material": "petg",
+   "lid": "screws",
+   "ports_face": "front",
+   "mount": "wall",
+   "vents": false,
+   "_source": {
+    "material": "model",
+    "lid": "model (agrees with the rules)",
+    "ports_face": "model",
+    "mount": "model (agrees with the rules)",
+    "vents": "model (agrees with the rules)"
+   }
+  },
+  "pins": {
+   "board": null,
+   "pins": [],
+   "source": null
+  },
+  "printed": [
+   {
+    "name": "bracket",
+    "title": "printed wall hook (print on its side)",
+    "sub": "bracket",
+    "material": "petg",
+    "qty": 1,
+    "step": 1,
+    "color": "#ff6b2c",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "reach_mm": 70.0,
+    "thickness_mm": 16.5,
+    "width_mm": 40.0,
+    "plate_h_mm": 187.0,
+    "load_n": 294.1995,
+    "screw_hole_mm": 4.5,
+    "top_screw_lever_mm": 99.5,
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\cad\\bracket.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\cad\\bracket.stl",
+    "volume_cm3": 134.01,
+    "mass_g": 167.5,
+    "price_each": 4.02,
+    "infill": 1.0,
+    "bbox_mm": [
+     40.0,
+     94.5,
+     187.0
+    ],
+    "wall_measured_mm": 5.01
+   }
+  ],
+  "learned_used": [
+   "learned.wood_screw_withdrawal_nds"
+  ],
+  "requirements": [
+   {
+    "id": "REQ-LOAD",
+    "label": "Load it carries or holds",
+    "words": "holds a 15 kg bike",
+    "rule": ">= 15 kg",
+    "measured": 15.0,
+    "unit": "kg",
+    "by": "printed structure sized by beam bending; screws by withdrawal",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-WALL",
+    "label": "Feature: wall",
+    "words": "wall",
+    "rule": "present",
+    "measured": "yes",
+    "unit": "",
+    "by": "wall tabs or the wall bracket",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "FUNC-BRACKET",
+    "label": "Function: bracket",
+    "words": "a cantilever arm off a wall plate that carries the load",
+    "rule": "printed parts that pass their strength and print checks",
+    "measured": "printed wall hook (print on its side)",
+    "unit": "",
+    "by": "structure",
+    "ok": true,
+    "source": "breakdown"
+   }
+  ],
+  "unpriced": []
+ },
+ "bom": [
+  {
+   "ref": "wood screws",
+   "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
+   "qty": 1,
+   "unit_price": 11.99,
+   "mass_g": 0.0,
+   "source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
+   "kind": "hardware",
+   "note": "two into the stud",
+   "total": 11.99
+  },
+  {
+   "ref": "bracket",
+   "name": "printed wall hook (print on its side) (PETG, 168 g)",
+   "qty": 1,
+   "unit_price": 4.02,
+   "mass_g": 167.5,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "100 % infill",
+   "total": 4.02
+  }
+ ],
+ "cost_usd": 16.01,
+ "checks": [
+  {
+   "id": "STRUCT-HOOK ARM",
+   "ok": true,
+   "message": "hook arm: 40 x 16.5 mm section, 11.3 MPa at 20.59 N*m against 12.0 MPa (48 MPa / 4)",
+   "stage": "housing",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "SEL-FIXINGS",
+   "ok": true,
+   "message": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 231 N it takes",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-BRACKET",
+   "ok": true,
+   "message": "printed wall hook (print on its side): 40 x 94.5 x 187 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-BRACKET",
+   "ok": true,
+   "message": "printed wall hook (print on its side): 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-BRACKET",
+   "ok": true,
+   "message": "printed wall hook (print on its side): thinnest measured wall 5.01 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-INT",
+   "ok": true,
+   "message": "no two placed parts overlap",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-VISION",
+   "ok": false,
+   "message": "vision model scored the renders 2/10: The vertical support beam is extremely thin (likely 10-15mm), which will flex and fail under the 15kg load.; The horizontal mounting plate is too small and lacks sufficient depth to securely grip a bike frame or handlebars.; The connection between the vertical and horizontal parts is a weak, unsupported fillet that will snap under stress.; The overall geometry is inefficient; a simple L-bracket or a single piece of extruded aluminum would be far stronger and easier to print.; There are no visible mounting holes or screw threads, making it impossible to attach to a wall without additional hardware.",
+   "stage": "review",
+   "severity": "warn",
+   "value": null,
+   "limit": null
+  }
+ ],
+ "files": {
+  "render_iso": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\assembly_iso.png",
+  "render_front": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\assembly_front.png",
+  "render_top": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\assembly_top.png",
+  "render_exploded": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\assembly_exploded.png",
+  "render_part_bracket": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\part_bracket.png",
+  "report": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\project_report.pdf",
+  "build_book": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\manual\\build_book.pdf"
+ },
+ "breakdown": [
+  {
+   "name": "bracket",
+   "block": "structure",
+   "purpose": "a cantilever arm off a wall plate that carries the load",
+   "origin": "archetype: wall bracket; model agrees",
+   "required": true,
+   "shape": "wall_bracket",
+   "params": {},
+   "model_name": "hook_arm",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+      "bracket",
+      "arm",
+      "mount"
+     ],
+     "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+      "bracket",
+      "frame",
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "bracket",
+     "hook",
+     "arm",
+     "cantilever",
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "args": {
+    "load_kg": {
+     "value": 15.0,
+     "source": "estimate",
+     "words": "bike weight"
+    },
+    "safety_factor": {
+     "value": 2.0,
+     "source": "estimate",
+     "words": "standard for bike hooks"
+    }
+   }
+  },
+  {
+   "name": "wall fixings",
+   "block": "fixings",
+   "purpose": "screws into a wall stud (or anchors) that hold the plate to the wall",
+   "origin": "archetype: wall bracket; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "model_name": "wall_mount",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+      "wall"
+     ],
+     "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+      "bolt",
+      "anchor",
+      "wall"
+     ]
+    },
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor",
+     "fasten",
+     "wall",
+     "fixings"
+    ]
+   }
+  }
+ ],
+ "parts_functions": [
+  {
+   "subassembly": "bracket",
+   "block": "structure",
+   "part": "printed frame",
+   "function": "the load path: sized from the forces on it by beam bending",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "bracket",
+   "block": "structure",
+   "part": "fasteners",
+   "function": "join the printed parts and hold bought parts to them",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "wall fixings",
+   "block": "fixings",
+   "part": "wood screws",
+   "function": "withdrawal strength in the stud above the pull-out force",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  }
+ ]
+}

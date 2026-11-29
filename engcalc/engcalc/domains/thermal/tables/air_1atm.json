@@ -1,0 +1,55 @@
+{
+  "id": "thermal.air_1atm",
+  "title": "Air at 1 atm: density, cp, viscosity, conductivity, diffusivity, Prandtl (100-1200 K)",
+  "description": "Thermophysical properties of dry air at atmospheric pressure vs temperature, Incropera 7e Table A.4. Linear interpolation between rows (50-100 K spacing); outside 100-1200 K is refused.",
+  "confidence": "medium",
+  "key": [],
+  "axis": "T",
+  "interpolation": "linear",
+  "valid_range": "100-1200 K, p = 1 atm (101.325 kPa)",
+  "columns": {
+    "T": {"unit": "K", "description": "temperature"},
+    "rho": {"unit": "kg/m^3", "description": "density"},
+    "cp": {"unit": "J/(kg*K)", "description": "specific heat at constant pressure"},
+    "mu": {"unit": "Pa*s", "description": "dynamic viscosity"},
+    "nu": {"unit": "m^2/s", "description": "kinematic viscosity"},
+    "k": {"unit": "W/(m*K)", "description": "thermal conductivity"},
+    "alpha": {"unit": "m^2/s", "description": "thermal diffusivity"},
+    "pr": {"unit": "1", "description": "Prandtl number"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "notes": [
+    "confidence 'medium': rows transcribed (not re-read from the printed page), but every row was cross-checked for internal consistency: nu = mu/rho, alpha = k/(rho*cp) and Pr = cp*mu/k agree with the tabulated nu, alpha and Pr to better than 0.5 %",
+    "properties at 1 atm; for other pressures rho, nu and alpha scale with 1/p (ideal gas) while mu, k, cp and Pr are nearly pressure-independent (Incropera 7e Table A.4 footnote)"
+  ],
+  "rows": [
+    {"T": 100.0, "rho": 3.5562, "cp": 1032.0, "mu": 7.11e-06, "nu": 2e-06, "k": 0.00934, "alpha": 2.54e-06, "pr": 0.786, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 100 K)"},
+    {"T": 150.0, "rho": 2.3364, "cp": 1012.0, "mu": 1.034e-05, "nu": 4.426e-06, "k": 0.0138, "alpha": 5.84e-06, "pr": 0.758, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 150 K)"},
+    {"T": 200.0, "rho": 1.7458, "cp": 1007.0, "mu": 1.325e-05, "nu": 7.59e-06, "k": 0.0181, "alpha": 1.03e-05, "pr": 0.737, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 200 K)"},
+    {"T": 250.0, "rho": 1.3947, "cp": 1006.0, "mu": 1.596e-05, "nu": 1.144e-05, "k": 0.0223, "alpha": 1.59e-05, "pr": 0.72, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 250 K)"},
+    {"T": 300.0, "rho": 1.1614, "cp": 1007.0, "mu": 1.846e-05, "nu": 1.589e-05, "k": 0.0263, "alpha": 2.25e-05, "pr": 0.707, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 300 K)"},
+    {"T": 350.0, "rho": 0.995, "cp": 1009.0, "mu": 2.082e-05, "nu": 2.092e-05, "k": 0.03, "alpha": 2.99e-05, "pr": 0.7, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 350 K)"},
+    {"T": 400.0, "rho": 0.8711, "cp": 1014.0, "mu": 2.301e-05, "nu": 2.641e-05, "k": 0.0338, "alpha": 3.83e-05, "pr": 0.69, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 400 K)"},
+    {"T": 450.0, "rho": 0.774, "cp": 1021.0, "mu": 2.507e-05, "nu": 3.239e-05, "k": 0.0373, "alpha": 4.72e-05, "pr": 0.686, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 450 K)"},
+    {"T": 500.0, "rho": 0.6964, "cp": 1030.0, "mu": 2.701e-05, "nu": 3.879e-05, "k": 0.0407, "alpha": 5.67e-05, "pr": 0.684, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 500 K)"},
+    {"T": 550.0, "rho": 0.6329, "cp": 1040.0, "mu": 2.884e-05, "nu": 4.557e-05, "k": 0.0439, "alpha": 6.67e-05, "pr": 0.683, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 550 K)"},
+    {"T": 600.0, "rho": 0.5804, "cp": 1051.0, "mu": 3.058e-05, "nu": 5.269e-05, "k": 0.0469, "alpha": 7.69e-05, "pr": 0.685, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 600 K)"},
+    {"T": 650.0, "rho": 0.5356, "cp": 1063.0, "mu": 3.225e-05, "nu": 6.021e-05, "k": 0.0497, "alpha": 8.73e-05, "pr": 0.69, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 650 K)"},
+    {"T": 700.0, "rho": 0.4975, "cp": 1075.0, "mu": 3.388e-05, "nu": 6.81e-05, "k": 0.0524, "alpha": 9.8e-05, "pr": 0.695, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 700 K)"},
+    {"T": 750.0, "rho": 0.4643, "cp": 1087.0, "mu": 3.546e-05, "nu": 7.637e-05, "k": 0.0549, "alpha": 0.000109, "pr": 0.702, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 750 K)"},
+    {"T": 800.0, "rho": 0.4354, "cp": 1099.0, "mu": 3.698e-05, "nu": 8.493e-05, "k": 0.0573, "alpha": 0.00012, "pr": 0.709, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 800 K)"},
+    {"T": 850.0, "rho": 0.4097, "cp": 1110.0, "mu": 3.843e-05, "nu": 9.38e-05, "k": 0.0596, "alpha": 0.000131, "pr": 0.716, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 850 K)"},
+    {"T": 900.0, "rho": 0.3868, "cp": 1121.0, "mu": 3.981e-05, "nu": 0.0001029, "k": 0.062, "alpha": 0.000143, "pr": 0.72, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 900 K)"},
+    {"T": 950.0, "rho": 0.3666, "cp": 1131.0, "mu": 4.113e-05, "nu": 0.0001122, "k": 0.0643, "alpha": 0.000155, "pr": 0.723, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 950 K)"},
+    {"T": 1000.0, "rho": 0.3482, "cp": 1141.0, "mu": 4.244e-05, "nu": 0.0001219, "k": 0.0667, "alpha": 0.000168, "pr": 0.726, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 1000 K)"},
+    {"T": 1100.0, "rho": 0.3166, "cp": 1159.0, "mu": 4.49e-05, "nu": 0.0001418, "k": 0.0715, "alpha": 0.000195, "pr": 0.728, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 1100 K)"},
+    {"T": 1200.0, "rho": 0.2902, "cp": 1175.0, "mu": 4.73e-05, "nu": 0.0001629, "k": 0.0763, "alpha": 0.000224, "pr": 0.728, "source": "inc7", "locator": "Appendix A, Table A.4 (air, 1200 K)"}
+  ],
+  "checks": [
+    {"at": "325 K", "column": "nu", "expected": 1.8405e-05, "rel_tol": 1e-09, "source": "hand: (15.89 + 20.92)/2 = 18.405e-6 m^2/s"},
+    {"at": "300 K", "column": "pr", "expected": 0.707, "rel_tol": 1e-12, "source": "Incropera 7e Table A.4: Pr(300 K) = 0.707"},
+    {"at": "400 K", "column": "k", "expected": 0.0338, "rel_tol": 1e-12, "source": "Incropera 7e Table A.4: k(400 K) = 33.8e-3 W/(m*K)"}
+  ]
+}

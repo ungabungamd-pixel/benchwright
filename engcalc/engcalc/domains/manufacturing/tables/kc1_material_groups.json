@@ -1,0 +1,99 @@
+{
+  "id": "manufacturing.kc1_material_groups",
+  "title": "Specific cutting force kc1 and chip-thickness exponent mc by workpiece material group (VDI 3323)",
+  "description": "Kienzle constants for metal cutting power and force estimates: kc1 = specific cutting force for a chip of 1 mm^2 cross-section (1 mm thick, 1 mm wide), and mc = chip-thickness exponent in kc = kc1 * h^(-mc), by ISO 513 / VDI 3323 workpiece material group, with typical tensile strength and hardness. Tool-maker guidance values: use for power, torque and force ESTIMATES, not for exact machine sizing.",
+  "confidence": "medium",
+  "key": [
+    "material"
+  ],
+  "valid_range": "listed material groups only; values refer to the Kienzle law kc = kc1 * h^(-mc) with h in mm",
+  "columns": {
+    "material": {
+      "type": "text",
+      "description": "row key (material group)"
+    },
+    "iso_group": {
+      "type": "text",
+      "description": "ISO 513 main group: P steel, M stainless, K cast iron, N non-ferrous, S heat-resistant/titanium, H hardened"
+    },
+    "vdi3323_group": {
+      "type": "int",
+      "description": "VDI 3323 material group number"
+    },
+    "description": {
+      "type": "text",
+      "description": "material description as printed"
+    },
+    "condition": {
+      "type": "text",
+      "description": "condition / sub-group as printed"
+    },
+    "typical_strength_hardness": {
+      "type": "text",
+      "description": "typical tensile strength Rm and hardness as printed (blank if not given)"
+    },
+    "kc1": {
+      "unit": "N/mm^2",
+      "description": "specific cutting force for 1 mm^2 chip section"
+    },
+    "mc": {
+      "unit": "1",
+      "description": "chip-thickness exponent (null = not given)"
+    }
+  },
+  "sources": {
+    "iscar": {
+      "citation": "ISCAR Ltd., Material Groups according to DIN/ISO 513 and VDI 3323 (catalog page 1112, PDF, 2021)",
+      "url": "https://www.iscar.com/lms/wp-content/uploads/2021/04/Materials-group.pdf"
+    }
+  },
+  "notes": [
+    "Values transcribed digit-by-digit from the text layer of the ISCAR PDF (accessed 2026).",
+    "kc1 is taken as the value for a neutral (0 deg rake) tool; Sandvik Coromant states that kc1 refers to rake 0 deg and that a more positive rake lowers kc.",
+    "Groups 29-30 (non-metallic: duroplastics, fiber plastics, hard rubber) have no kc1/mc in the source and are not tabulated.",
+    "The ISCAR sheet gives no mc for the hardened (H) groups; Kienzle scaling cannot be used for them (give kc directly).",
+    "Tensile strength and hardness are kept as text (typical_strength_hardness) because the source gives them only for some groups."
+  ],
+  "rows": [
+    {"material": "steel_nonalloy_lowc_annealed", "iso_group": "P", "vdi3323_group": 1, "description": "Non-alloy steel and cast steel, free cutting steel, < 0.25 %C", "condition": "annealed", "typical_strength_hardness": "Rm 420 MPa, 125 HB", "kc1": 1350, "mc": 0.21, "source": "iscar", "locator": "Material Groups table, group 1"},
+    {"material": "steel_nonalloy_medc_annealed", "iso_group": "P", "vdi3323_group": 2, "description": "Non-alloy steel and cast steel, free cutting steel, >= 0.25 %C", "condition": "annealed", "typical_strength_hardness": "Rm 650 MPa, 190 HB", "kc1": 1500, "mc": 0.22, "source": "iscar", "locator": "Material Groups table, group 2"},
+    {"material": "steel_nonalloy_medc_qt", "iso_group": "P", "vdi3323_group": 3, "description": "Non-alloy steel and cast steel, < 0.55 %C", "condition": "quenched and tempered", "typical_strength_hardness": "Rm 850 MPa, 250 HB", "kc1": 1675, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 3"},
+    {"material": "steel_nonalloy_highc_annealed", "iso_group": "P", "vdi3323_group": 4, "description": "Non-alloy steel and cast steel, >= 0.55 %C", "condition": "annealed", "typical_strength_hardness": "Rm 750 MPa, 220 HB", "kc1": 1700, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 4"},
+    {"material": "steel_nonalloy_highc_qt", "iso_group": "P", "vdi3323_group": 5, "description": "Non-alloy steel and cast steel, >= 0.55 %C", "condition": "quenched and tempered", "typical_strength_hardness": "Rm 1000 MPa, 300 HB", "kc1": 1900, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 5"},
+    {"material": "steel_lowalloy_annealed", "iso_group": "P", "vdi3323_group": 6, "description": "Low alloy steel and cast steel (less than 5% of alloying elements)", "condition": "annealed", "typical_strength_hardness": "Rm 600 MPa, 200 HB", "kc1": 1775, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 6"},
+    {"material": "steel_lowalloy_qt_930mpa", "iso_group": "P", "vdi3323_group": 7, "description": "Low alloy steel and cast steel (less than 5% of alloying elements)", "condition": "quenched and tempered, 930 MPa", "typical_strength_hardness": "Rm 930 MPa, 275 HB", "kc1": 1675, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 7"},
+    {"material": "steel_lowalloy_qt_1000mpa", "iso_group": "P", "vdi3323_group": 8, "description": "Low alloy steel and cast steel (less than 5% of alloying elements)", "condition": "quenched and tempered, 1000 MPa", "typical_strength_hardness": "Rm 1000 MPa, 300 HB", "kc1": 1725, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 8"},
+    {"material": "steel_lowalloy_qt_1200mpa", "iso_group": "P", "vdi3323_group": 9, "description": "Low alloy steel and cast steel (less than 5% of alloying elements)", "condition": "quenched and tempered, 1200 MPa", "typical_strength_hardness": "Rm 1200 MPa, 350 HB", "kc1": 1800, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 9"},
+    {"material": "steel_highalloy_tool_annealed", "iso_group": "P", "vdi3323_group": 10, "description": "High alloyed steel, cast steel, and tool steel", "condition": "annealed", "typical_strength_hardness": "Rm 680 MPa, 200 HB", "kc1": 2450, "mc": 0.23, "source": "iscar", "locator": "Material Groups table, group 10"},
+    {"material": "steel_highalloy_tool_qt", "iso_group": "P", "vdi3323_group": 11, "description": "High alloyed steel, cast steel, and tool steel", "condition": "quenched and tempered", "typical_strength_hardness": "Rm 1100 MPa, 325 HB", "kc1": 2500, "mc": 0.23, "source": "iscar", "locator": "Material Groups table, group 11"},
+    {"material": "stainless_ferritic_martensitic", "iso_group": "P", "vdi3323_group": 12, "description": "Stainless steel and cast steel", "condition": "ferritic/martensitic", "typical_strength_hardness": "Rm 680 MPa, 200 HB", "kc1": 1875, "mc": 0.21, "source": "iscar", "locator": "Material Groups table, group 12"},
+    {"material": "stainless_martensitic", "iso_group": "P", "vdi3323_group": 13, "description": "Stainless steel and cast steel", "condition": "martensitic", "typical_strength_hardness": "Rm 820 MPa, 240 HB", "kc1": 1875, "mc": 0.21, "source": "iscar", "locator": "Material Groups table, group 13"},
+    {"material": "stainless_austenitic_duplex", "iso_group": "M", "vdi3323_group": 14, "description": "Stainless steel", "condition": "austenitic, duplex", "typical_strength_hardness": "Rm 600 MPa, 180 HB", "kc1": 2150, "mc": 0.2, "source": "iscar", "locator": "Material Groups table, group 14"},
+    {"material": "cast_iron_grey_ferritic_pearlitic", "iso_group": "K", "vdi3323_group": 15, "description": "Grey cast iron (GG)", "condition": "ferritic/pearlitic", "typical_strength_hardness": "180 HB", "kc1": 1150, "mc": 0.2, "source": "iscar", "locator": "Material Groups table, group 15"},
+    {"material": "cast_iron_grey_pearlitic", "iso_group": "K", "vdi3323_group": 16, "description": "Grey cast iron (GG)", "condition": "pearlitic", "typical_strength_hardness": "260 HB", "kc1": 1350, "mc": 0.28, "source": "iscar", "locator": "Material Groups table, group 16"},
+    {"material": "cast_iron_nodular_ferritic", "iso_group": "K", "vdi3323_group": 17, "description": "Nodular cast iron (GGG)", "condition": "ferritic", "typical_strength_hardness": "160 HB", "kc1": 1225, "mc": 0.25, "source": "iscar", "locator": "Material Groups table, group 17"},
+    {"material": "cast_iron_nodular_pearlitic", "iso_group": "K", "vdi3323_group": 18, "description": "Nodular cast iron (GGG)", "condition": "pearlitic", "typical_strength_hardness": "250 HB", "kc1": 1350, "mc": 0.28, "source": "iscar", "locator": "Material Groups table, group 18"},
+    {"material": "cast_iron_malleable_ferritic", "iso_group": "K", "vdi3323_group": 19, "description": "Malleable cast iron", "condition": "ferritic", "typical_strength_hardness": "130 HB", "kc1": 1225, "mc": 0.25, "source": "iscar", "locator": "Material Groups table, group 19"},
+    {"material": "cast_iron_malleable_pearlitic", "iso_group": "K", "vdi3323_group": 20, "description": "Malleable cast iron", "condition": "pearlitic", "typical_strength_hardness": "230 HB", "kc1": 1420, "mc": 0.3, "source": "iscar", "locator": "Material Groups table, group 20"},
+    {"material": "aluminum_wrought_non_hardenable", "iso_group": "N", "vdi3323_group": 21, "description": "Aluminum wrought alloy", "condition": "not hardenable", "typical_strength_hardness": "60 HB", "kc1": 700, "mc": 0.25, "source": "iscar", "locator": "Material Groups table, group 21"},
+    {"material": "aluminum_wrought_hardenable", "iso_group": "N", "vdi3323_group": 22, "description": "Aluminum wrought alloy (e.g. 6061, 7075 class)", "condition": "hardenable", "typical_strength_hardness": "100 HB", "kc1": 800, "mc": 0.25, "source": "iscar", "locator": "Material Groups table, group 22", "note": "the example alloy designations in the description are added for orientation; the source names only the group"},
+    {"material": "aluminum_cast_le12si_non_hardenable", "iso_group": "N", "vdi3323_group": 23, "description": "Aluminum-cast, alloyed, <= 12% Si", "condition": "not hardenable", "typical_strength_hardness": "75 HB", "kc1": 700, "mc": 0.25, "source": "iscar", "locator": "Material Groups table, group 23"},
+    {"material": "aluminum_cast_le12si_hardenable", "iso_group": "N", "vdi3323_group": 24, "description": "Aluminum-cast, alloyed, <= 12% Si", "condition": "hardenable", "typical_strength_hardness": "90 HB", "kc1": 700, "mc": 0.25, "source": "iscar", "locator": "Material Groups table, group 24"},
+    {"material": "aluminum_cast_gt12si", "iso_group": "N", "vdi3323_group": 25, "description": "Aluminum-cast, alloyed, > 12% Si", "condition": "high temperature", "typical_strength_hardness": "130 HB", "kc1": 750, "mc": 0.25, "source": "iscar", "locator": "Material Groups table, group 25"},
+    {"material": "copper_alloy_free_cutting_leaded", "iso_group": "N", "vdi3323_group": 26, "description": "Copper alloys, > 1% Pb", "condition": "free cutting", "typical_strength_hardness": "110 HB", "kc1": 700, "mc": 0.27, "source": "iscar", "locator": "Material Groups table, group 26"},
+    {"material": "brass", "iso_group": "N", "vdi3323_group": 27, "description": "Copper alloys", "condition": "brass", "typical_strength_hardness": "90 HB", "kc1": 700, "mc": 0.27, "source": "iscar", "locator": "Material Groups table, group 27"},
+    {"material": "copper_electrolytic", "iso_group": "N", "vdi3323_group": 28, "description": "Copper alloys", "condition": "electrolytic copper", "typical_strength_hardness": "100 HB", "kc1": 700, "mc": 0.27, "source": "iscar", "locator": "Material Groups table, group 28"},
+    {"material": "hrsa_fe_based_annealed", "iso_group": "S", "vdi3323_group": 31, "description": "High temperature alloys, Fe based", "condition": "annealed", "typical_strength_hardness": "200 HB", "kc1": 2600, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 31"},
+    {"material": "hrsa_fe_based_hardened", "iso_group": "S", "vdi3323_group": 32, "description": "High temperature alloys, Fe based", "condition": "hardened", "typical_strength_hardness": "280 HB", "kc1": 3100, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 32"},
+    {"material": "hrsa_ni_co_based_annealed", "iso_group": "S", "vdi3323_group": 33, "description": "High temperature alloys, Ni or Co based", "condition": "annealed", "typical_strength_hardness": "250 HB", "kc1": 3300, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 33"},
+    {"material": "hrsa_ni_co_based_hardened", "iso_group": "S", "vdi3323_group": 34, "description": "High temperature alloys, Ni or Co based", "condition": "hardened", "typical_strength_hardness": "350 HB", "kc1": 3300, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 34"},
+    {"material": "hrsa_ni_co_based_cast", "iso_group": "S", "vdi3323_group": 35, "description": "High temperature alloys, Ni or Co based", "condition": "cast", "typical_strength_hardness": "320 HB", "kc1": 3300, "mc": 0.24, "source": "iscar", "locator": "Material Groups table, group 35"},
+    {"material": "titanium_pure", "iso_group": "S", "vdi3323_group": 36, "description": "Titanium alloys", "condition": "pure (Rm 400 MPa)", "typical_strength_hardness": "Rm 400 MPa", "kc1": 1700, "mc": 0.23, "source": "iscar", "locator": "Material Groups table, group 36"},
+    {"material": "titanium_alpha_beta_hardened", "iso_group": "S", "vdi3323_group": 37, "description": "Titanium alloys, alpha+beta alloys (e.g. Ti-6Al-4V class)", "condition": "hardened (Rm 1050 MPa)", "typical_strength_hardness": "Rm 1050 MPa", "kc1": 2110, "mc": 0.22, "source": "iscar", "locator": "Material Groups table, group 37", "note": "the example alloy in the description is added for orientation; the source names only the group"},
+    {"material": "hardened_steel_55hrc", "iso_group": "H", "vdi3323_group": 38, "description": "Hardened steel", "condition": "hardened, 55 HRC", "typical_strength_hardness": "55 HRC", "kc1": 4600, "mc": null, "source": "iscar", "locator": "Material Groups table, group 38"},
+    {"material": "hardened_steel_60hrc", "iso_group": "H", "vdi3323_group": 39, "description": "Hardened steel", "condition": "hardened, 60 HRC", "typical_strength_hardness": "60 HRC", "kc1": 4700, "mc": null, "source": "iscar", "locator": "Material Groups table, group 39"},
+    {"material": "chilled_cast_iron", "iso_group": "H", "vdi3323_group": 40, "description": "Chilled cast iron", "condition": "cast", "typical_strength_hardness": "400 HB", "kc1": 4600, "mc": null, "source": "iscar", "locator": "Material Groups table, group 40"},
+    {"material": "cast_iron_hardened_55hrc", "iso_group": "H", "vdi3323_group": 41, "description": "Cast iron", "condition": "hardened, 55 HRC", "typical_strength_hardness": "55 HRC", "kc1": 4500, "mc": null, "source": "iscar", "locator": "Material Groups table, group 41"}
+  ],
+  "checks": [{"where": {"material": "steel_nonalloy_medc_annealed"}, "column": "kc1", "expected": 1500, "source": "ISCAR Material Groups, group 2: Kc1 = 1500 N/mm^2"}, {"where": {"material": "stainless_austenitic_duplex"}, "column": "mc", "expected": 0.2, "source": "ISCAR Material Groups, group 14: mc = 0.20"}]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "machine_elements.iso2768_linear",
+  "title": "ISO 2768-1 general tolerances for linear dimensions (classes f, m, c, v), +/- mm",
+  "description": "Permissible deviations (+/- mm) for linear dimensions without individual tolerance indication, by nominal size band ('over' < L <= 'to'; the first band starts at 0.5 mm, inclusive). null = no general tolerance in that class.",
+  "confidence": "medium",
+  "key": ["band"],
+  "columns": {
+    "band": {"type": "text", "description": "size band label"},
+    "over": {"unit": "mm", "description": "band lower limit (exclusive; the first band includes 0.5 mm)"},
+    "to": {"unit": "mm", "description": "band upper limit (inclusive)"},
+    "f": {"unit": "mm", "description": "class f (fine), +/-"},
+    "m": {"unit": "mm", "description": "class m (medium), +/-"},
+    "c": {"unit": "mm", "description": "class c (coarse), +/-"},
+    "v": {"unit": "mm", "description": "class v (very coarse), +/-"}
+  },
+  "sources": {
+    "iso2768": {"citation": "ISO 2768-1:1989, General tolerances - Part 1: Tolerances for linear and angular dimensions without individual tolerance indications", "url": ""},
+    "ames": {"citation": "AMES Web, ISO 2768-1 linear dimensions tolerances (secondary reproduction, cited in local-harness CAD_RULES.md), accessed 2026", "url": "https://amesweb.info/fits-tolerances/iso-2768-linear-dimensions-tolerances.aspx"}
+  },
+  "notes": ["Transcribed from memory of ISO 2768-1 Table 1; classes f and m up to 1000 mm agree with local-harness CAD_RULES.md 12.5 (secondary, conf S)."],
+  "rows": [
+    {"band": "0.5_to_3", "over": 0.5, "to": 3, "f": 0.05, "m": 0.1, "c": 0.2, "v": null, "source": "iso2768", "locator": "Table 1"},
+    {"band": "over_3_to_6", "over": 3, "to": 6, "f": 0.05, "m": 0.1, "c": 0.3, "v": 0.5, "source": "iso2768", "locator": "Table 1"},
+    {"band": "over_6_to_30", "over": 6, "to": 30, "f": 0.1, "m": 0.2, "c": 0.5, "v": 1.0, "source": "iso2768", "locator": "Table 1"},
+    {"band": "over_30_to_120", "over": 30, "to": 120, "f": 0.15, "m": 0.3, "c": 0.8, "v": 1.5, "source": "iso2768", "locator": "Table 1"},
+    {"band": "over_120_to_400", "over": 120, "to": 400, "f": 0.2, "m": 0.5, "c": 1.2, "v": 2.5, "source": "iso2768", "locator": "Table 1"},
+    {"band": "over_400_to_1000", "over": 400, "to": 1000, "f": 0.3, "m": 0.8, "c": 2.0, "v": 4.0, "source": "iso2768", "locator": "Table 1"},
+    {"band": "over_1000_to_2000", "over": 1000, "to": 2000, "f": 0.5, "m": 1.2, "c": 3.0, "v": 6.0, "source": "iso2768", "locator": "Table 1"},
+    {"band": "over_2000_to_4000", "over": 2000, "to": 4000, "f": null, "m": 2.0, "c": 4.0, "v": 8.0, "source": "iso2768", "locator": "Table 1"}
+  ],
+  "checks": [{"where": {"band": "over_30_to_120"}, "column": "m", "expected": 0.3, "source": "local-harness CAD_RULES.md 12.5: class m, 30-120 mm = +/-0.3 mm"}]
+}

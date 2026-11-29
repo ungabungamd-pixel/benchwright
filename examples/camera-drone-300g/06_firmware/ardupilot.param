@@ -1,0 +1,18 @@
+# ArduPilot starting parameters written by Benchwright. Load with the props OFF, then calibrate
+# the accelerometer, compass and radio, and check motor order and spin in the motor test.
+FRAME_CLASS,1
+FRAME_TYPE,1
+MOT_PWM_TYPE,6
+BATT_MONITOR,4
+# low-battery failsafe: by charge used, matching the flight-time model (85% of 9000 mAh usable), with a 3.10 V/cell loaded-voltage floor for liion. Calibrate the
+# current sensor (BATT_AMP_PERVLT) first, or the mAh count is wrong.
+BATT_LOW_MAH,1350
+BATT_CRT_MAH,675
+BATT_LOW_VOLT,18.6
+BATT_CRT_VOLT,17.4
+BATT_CAPACITY,9000
+MOT_BAT_VOLT_MAX,25.2
+MOT_BAT_VOLT_MIN,17.4
+MOT_THST_HOVER,0.37
+SERIAL1_PROTOCOL,23
+SERIAL2_PROTOCOL,5

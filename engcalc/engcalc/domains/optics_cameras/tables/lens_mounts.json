@@ -1,0 +1,46 @@
+{
+  "id": "optics_cameras.lens_mounts",
+  "title": "Lens mounts: flange focal distance (mount flange to image plane)",
+  "description": "Flange focal distance (register) of common machine-vision and camera lens mounts. A lens can be adapted to a body (and still focus to infinity) only if the lens mount's flange distance is LONGER than the body's; the adapter length is the difference.",
+  "confidence": "low",
+  "key": ["mount"],
+  "columns": {
+    "mount": {"type": "text", "description": "mount identifier"},
+    "flange_focal_distance": {"unit": "mm", "description": "distance from the mount reference flange to the image (sensor) plane, in air"},
+    "mount_type": {"type": "text", "description": "threaded or bayonet, with thread designation where known"}
+  },
+  "sources": {
+    "opto": {"citation": "Opto Engineering, Basics: camera mounts (manufacturer knowledge base, retrieved 2026)", "url": "https://www.opto-e.com/de/basics/camera-mounts"},
+    "tis": {"citation": "The Imaging Source, Glossary: C-Mount vs. CS-Mount vs. M12 (manufacturer, retrieved 2026)", "url": "https://www.theimagingsource.com/en-us/resource/glossary/c-mount-vs-cs-mount-vs-m12/"},
+    "ffd": {"citation": "Flange focal distance, table of mounts (Wikipedia compilation of manufacturer specifications, retrieved 2026)", "url": "https://en.wikipedia.org/wiki/Flange_focal_distance"}
+  },
+  "notes": [
+    "C and CS mounts are MEDIUM confidence (two manufacturer sources agree: 17.526 mm and 12.526 mm, both 1 inch x 32 TPI thread). All other rows are LOW confidence (secondary compilation of maker specifications): confirm with the mount maker before machining an adapter.",
+    "M12 (S-mount) board lenses have no standard flange focal distance (focus is set by screwing the lens in the holder), so they are not listed.",
+    "A cover glass or filter in front of the sensor moves the focus back by about t (n - 1)/n (see optics_cameras.window_focus_shift)."
+  ],
+  "rows": [
+    {"mount": "c_mount", "flange_focal_distance": 17.526, "mount_type": "thread 1 in x 32 TPI (1-32 UN)", "source": "opto", "locator": "section 'C-mount' (flange focal distance 17.526 mm, 1 in diameter, 32 threads per inch)", "confidence": "medium", "cell_sources": {"mount_type": {"source": "tis", "locator": "C-mount vs CS-mount: same thread, 5 mm shorter flange distance for CS"}}},
+    {"mount": "cs_mount", "flange_focal_distance": 12.526, "mount_type": "thread 1 in x 32 TPI (1-32 UN)", "source": "opto", "locator": "section 'CS-mount' (flange focal distance 12.526 mm, 5 mm shorter than C-mount)", "confidence": "medium"},
+    {"mount": "nikon_f", "flange_focal_distance": 46.5, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Nikon F-mount' (46.50 mm)"},
+    {"mount": "canon_ef", "flange_focal_distance": 44.0, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Canon EF' (44.00 mm)"},
+    {"mount": "canon_ef_m", "flange_focal_distance": 18.0, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Canon EF-M' (18.00 mm)"},
+    {"mount": "canon_rf", "flange_focal_distance": 20.0, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Canon RF' (20.00 mm)"},
+    {"mount": "nikon_z", "flange_focal_distance": 16.0, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Nikon Z' (16 mm)"},
+    {"mount": "sony_e", "flange_focal_distance": 18.0, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Sony E' (18.00 mm)"},
+    {"mount": "micro_four_thirds", "flange_focal_distance": 19.25, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Micro Four Thirds' (19.25 mm)"},
+    {"mount": "four_thirds", "flange_focal_distance": 38.67, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Four Thirds' (38.67 mm)"},
+    {"mount": "fujifilm_x", "flange_focal_distance": 17.7, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Fujifilm X' (17.7 mm)"},
+    {"mount": "l_mount", "flange_focal_distance": 20.0, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Leica L-Mount' (20.00 mm)"},
+    {"mount": "leica_m", "flange_focal_distance": 27.8, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Leica M' (27.8 mm inner rails to 27.95 mm outer rails)", "note": "27.8 mm (inner rails); 27.95 mm at the outer rails"},
+    {"mount": "m42", "flange_focal_distance": 45.46, "mount_type": "thread M42 x 1", "source": "ffd", "locator": "row 'M42' (45.46 mm)"},
+    {"mount": "pentax_k", "flange_focal_distance": 45.46, "mount_type": "bayonet", "source": "ffd", "locator": "row 'Pentax K' (45.46 mm)"},
+    {"mount": "m39_ltm", "flange_focal_distance": 28.8, "mount_type": "thread M39 x 26 TPI (Leica thread mount)", "source": "ffd", "locator": "row 'M39 Leica thread' (28.80 mm)"},
+    {"mount": "arri_pl", "flange_focal_distance": 52.0, "mount_type": "breech-lock", "source": "ffd", "locator": "row 'Arri PL' (52.00 mm)"},
+    {"mount": "t_mount", "flange_focal_distance": 55.0, "mount_type": "thread M42 x 0.75 (T-mount)", "source": "ffd", "locator": "row 'T-mount' (55.00 mm)"}
+  ],
+  "checks": [
+    {"where": {"mount": "c_mount"}, "column": "flange_focal_distance", "expected": 17.526, "source": "Opto Engineering: C-mount flange focal distance 17.526 mm"},
+    {"where": {"mount": "cs_mount"}, "column": "flange_focal_distance", "expected": 12.526, "source": "Opto Engineering: CS-mount flange focal distance 12.526 mm"}
+  ]
+}

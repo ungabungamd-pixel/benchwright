@@ -1,0 +1,182 @@
+{
+ "id": "electrical_circuits.tvs_smbj",
+ "title": "SMBJ series 600 W TVS diodes (unidirectional 'A' types): stand-off, breakdown and clamping voltage",
+ "description": "Reverse stand-off voltage V_R (the highest working voltage, leakage specified there), minimum breakdown voltage V_BR and maximum clamping voltage V_C at the rated 10/1000 us peak pulse current, for the common SMBJ part numbers. The same numbering and ratings are second-sourced by several makers (Littelfuse, ST, Diodes Inc., Bourns); check the maker's own sheet for the part you buy.",
+ "confidence": "medium",
+ "key": [
+  "part"
+ ],
+ "columns": {
+  "part": {
+   "type": "text",
+   "description": "part number"
+  },
+  "v_r": {
+   "unit": "V",
+   "description": "reverse stand-off voltage"
+  },
+  "v_br_min": {
+   "unit": "V",
+   "description": "minimum breakdown voltage"
+  },
+  "v_c_max": {
+   "unit": "V",
+   "description": "maximum clamping voltage at the rated peak pulse current"
+  }
+ },
+ "sources": {
+  "lf_smbj": {
+   "citation": "Littelfuse, SMBJ Series 600 W Transient Voltage Suppression Diodes, data sheet",
+   "url": "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj.aspx"
+  }
+ },
+ "notes": [
+  "Values transcribed from the SMBJ series table; the maker's site could not be opened from the build machine, so the table is confidence 'medium'. The SMBJ28A row (V_C 45.4 V at 13.3 A) was matched against distributor listings for Littelfuse, Bourns and SMC Diode Solutions parts."
+ ],
+ "rows": [
+  {
+   "part": "SMBJ12A",
+   "v_r": 12,
+   "v_br_min": 13.3,
+   "v_c_max": 19.9,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ15A",
+   "v_r": 15,
+   "v_br_min": 16.7,
+   "v_c_max": 24.4,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ18A",
+   "v_r": 18,
+   "v_br_min": 20.0,
+   "v_c_max": 29.2,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ20A",
+   "v_r": 20,
+   "v_br_min": 22.2,
+   "v_c_max": 32.4,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ22A",
+   "v_r": 22,
+   "v_br_min": 24.4,
+   "v_c_max": 35.5,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ24A",
+   "v_r": 24,
+   "v_br_min": 26.7,
+   "v_c_max": 38.9,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ26A",
+   "v_r": 26,
+   "v_br_min": 28.9,
+   "v_c_max": 42.1,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ28A",
+   "v_r": 28,
+   "v_br_min": 31.1,
+   "v_c_max": 45.4,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ30A",
+   "v_r": 30,
+   "v_br_min": 33.3,
+   "v_c_max": 48.4,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ33A",
+   "v_r": 33,
+   "v_br_min": 36.7,
+   "v_c_max": 53.3,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ36A",
+   "v_r": 36,
+   "v_br_min": 40.0,
+   "v_c_max": 58.1,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ40A",
+   "v_r": 40,
+   "v_br_min": 44.4,
+   "v_c_max": 64.5,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ43A",
+   "v_r": 43,
+   "v_br_min": 47.8,
+   "v_c_max": 69.4,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ45A",
+   "v_r": 45,
+   "v_br_min": 50.0,
+   "v_c_max": 72.7,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ48A",
+   "v_r": 48,
+   "v_br_min": 53.3,
+   "v_c_max": 77.4,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ51A",
+   "v_r": 51,
+   "v_br_min": 56.7,
+   "v_c_max": 82.4,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ54A",
+   "v_r": 54,
+   "v_br_min": 60.0,
+   "v_c_max": 87.1,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  },
+  {
+   "part": "SMBJ58A",
+   "v_r": 58,
+   "v_br_min": 64.4,
+   "v_c_max": 93.6,
+   "source": "lf_smbj",
+   "locator": "Electrical Characteristics table (reverse stand-off V_R, breakdown V_BR min at I_T, max clamping V_C at I_PP)"
+  }
+ ]
+}

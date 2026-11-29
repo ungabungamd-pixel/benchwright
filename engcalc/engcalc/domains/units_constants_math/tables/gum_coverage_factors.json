@@ -1,0 +1,82 @@
+{
+ "id": "units_constants_math.gum_coverage_factors",
+ "title": "GUM Table G.2: t_p(v) coverage factors for p = 68.27, 90, 95, 95.45, 99, 99.73 %",
+ "description": "Values of t_p(v) from the t-distribution that define an interval -t_p(v) .. +t_p(v) encompassing the fraction p of the distribution, used as the coverage factor k = t_p(v_eff) for an expanded uncertainty U = k u_c (GUM G.6.4).",
+ "confidence": "high",
+ "key": [],
+ "axis": "df",
+ "interpolation": "none",
+ "valid_range": "v = 1..20, 25, 30, 35, 40, 45, 50, 100 (as printed); v = infinity gives 1.000, 1.645, 1.960, 2.000, 2.576, 3.000",
+ "columns": {
+  "df": {
+   "unit": "1",
+   "description": "degrees of freedom v (effective degrees of freedom v_eff)"
+  },
+  "p68_27": {
+   "unit": "1",
+   "description": "t_p(v) for p = 68.27 % (k = 1 for a normal distribution)"
+  },
+  "p90": {
+   "unit": "1",
+   "description": "t_p(v) for p = 90 %"
+  },
+  "p95": {
+   "unit": "1",
+   "description": "t_p(v) for p = 95 %"
+  },
+  "p95_45": {
+   "unit": "1",
+   "description": "t_p(v) for p = 95.45 % (k = 2 for a normal distribution)"
+  },
+  "p99": {
+   "unit": "1",
+   "description": "t_p(v) for p = 99 %"
+  },
+  "p99_73": {
+   "unit": "1",
+   "description": "t_p(v) for p = 99.73 % (k = 3 for a normal distribution)"
+  }
+ },
+ "sources": {
+  "gum": {
+   "citation": "JCGM 100:2008, Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM), Joint Committee for Guides in Metrology (2008)",
+   "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf"
+  }
+ },
+ "notes": [
+  "Transcribed programmatically from the text of the JCGM PDF (decimal commas converted to points).",
+  "The printed values are rounded; a few differ from the exact t quantile by up to 0.01 (e.g. v = 35, 90 %: printed 1.70, exact 1.690). The calculators compute k exactly from the t distribution."
+ ],
+ "rows": [
+  {"df": 1, "p68_27": 1.84, "p90": 6.31, "p95": 12.71, "p95_45": 13.97, "p99": 63.66, "p99_73": 235.8, "source": "gum", "locator": "Annex G, Table G.2, row v = 1"},
+  {"df": 2, "p68_27": 1.32, "p90": 2.92, "p95": 4.3, "p95_45": 4.53, "p99": 9.92, "p99_73": 19.21, "source": "gum", "locator": "Annex G, Table G.2, row v = 2"},
+  {"df": 3, "p68_27": 1.2, "p90": 2.35, "p95": 3.18, "p95_45": 3.31, "p99": 5.84, "p99_73": 9.22, "source": "gum", "locator": "Annex G, Table G.2, row v = 3"},
+  {"df": 4, "p68_27": 1.14, "p90": 2.13, "p95": 2.78, "p95_45": 2.87, "p99": 4.6, "p99_73": 6.62, "source": "gum", "locator": "Annex G, Table G.2, row v = 4"},
+  {"df": 5, "p68_27": 1.11, "p90": 2.02, "p95": 2.57, "p95_45": 2.65, "p99": 4.03, "p99_73": 5.51, "source": "gum", "locator": "Annex G, Table G.2, row v = 5"},
+  {"df": 6, "p68_27": 1.09, "p90": 1.94, "p95": 2.45, "p95_45": 2.52, "p99": 3.71, "p99_73": 4.9, "source": "gum", "locator": "Annex G, Table G.2, row v = 6"},
+  {"df": 7, "p68_27": 1.08, "p90": 1.89, "p95": 2.36, "p95_45": 2.43, "p99": 3.5, "p99_73": 4.53, "source": "gum", "locator": "Annex G, Table G.2, row v = 7"},
+  {"df": 8, "p68_27": 1.07, "p90": 1.86, "p95": 2.31, "p95_45": 2.37, "p99": 3.36, "p99_73": 4.28, "source": "gum", "locator": "Annex G, Table G.2, row v = 8"},
+  {"df": 9, "p68_27": 1.06, "p90": 1.83, "p95": 2.26, "p95_45": 2.32, "p99": 3.25, "p99_73": 4.09, "source": "gum", "locator": "Annex G, Table G.2, row v = 9"},
+  {"df": 10, "p68_27": 1.05, "p90": 1.81, "p95": 2.23, "p95_45": 2.28, "p99": 3.17, "p99_73": 3.96, "source": "gum", "locator": "Annex G, Table G.2, row v = 10"},
+  {"df": 11, "p68_27": 1.05, "p90": 1.8, "p95": 2.2, "p95_45": 2.25, "p99": 3.11, "p99_73": 3.85, "source": "gum", "locator": "Annex G, Table G.2, row v = 11"},
+  {"df": 12, "p68_27": 1.04, "p90": 1.78, "p95": 2.18, "p95_45": 2.23, "p99": 3.05, "p99_73": 3.76, "source": "gum", "locator": "Annex G, Table G.2, row v = 12"},
+  {"df": 13, "p68_27": 1.04, "p90": 1.77, "p95": 2.16, "p95_45": 2.21, "p99": 3.01, "p99_73": 3.69, "source": "gum", "locator": "Annex G, Table G.2, row v = 13"},
+  {"df": 14, "p68_27": 1.04, "p90": 1.76, "p95": 2.14, "p95_45": 2.2, "p99": 2.98, "p99_73": 3.64, "source": "gum", "locator": "Annex G, Table G.2, row v = 14"},
+  {"df": 15, "p68_27": 1.03, "p90": 1.75, "p95": 2.13, "p95_45": 2.18, "p99": 2.95, "p99_73": 3.59, "source": "gum", "locator": "Annex G, Table G.2, row v = 15"},
+  {"df": 16, "p68_27": 1.03, "p90": 1.75, "p95": 2.12, "p95_45": 2.17, "p99": 2.92, "p99_73": 3.54, "source": "gum", "locator": "Annex G, Table G.2, row v = 16"},
+  {"df": 17, "p68_27": 1.03, "p90": 1.74, "p95": 2.11, "p95_45": 2.16, "p99": 2.9, "p99_73": 3.51, "source": "gum", "locator": "Annex G, Table G.2, row v = 17"},
+  {"df": 18, "p68_27": 1.03, "p90": 1.73, "p95": 2.1, "p95_45": 2.15, "p99": 2.88, "p99_73": 3.48, "source": "gum", "locator": "Annex G, Table G.2, row v = 18"},
+  {"df": 19, "p68_27": 1.03, "p90": 1.73, "p95": 2.09, "p95_45": 2.14, "p99": 2.86, "p99_73": 3.45, "source": "gum", "locator": "Annex G, Table G.2, row v = 19"},
+  {"df": 20, "p68_27": 1.03, "p90": 1.72, "p95": 2.09, "p95_45": 2.13, "p99": 2.85, "p99_73": 3.42, "source": "gum", "locator": "Annex G, Table G.2, row v = 20"},
+  {"df": 25, "p68_27": 1.02, "p90": 1.71, "p95": 2.06, "p95_45": 2.11, "p99": 2.79, "p99_73": 3.33, "source": "gum", "locator": "Annex G, Table G.2, row v = 25"},
+  {"df": 30, "p68_27": 1.02, "p90": 1.7, "p95": 2.04, "p95_45": 2.09, "p99": 2.75, "p99_73": 3.27, "source": "gum", "locator": "Annex G, Table G.2, row v = 30"},
+  {"df": 35, "p68_27": 1.01, "p90": 1.7, "p95": 2.03, "p95_45": 2.07, "p99": 2.72, "p99_73": 3.23, "source": "gum", "locator": "Annex G, Table G.2, row v = 35"},
+  {"df": 40, "p68_27": 1.01, "p90": 1.68, "p95": 2.02, "p95_45": 2.06, "p99": 2.7, "p99_73": 3.2, "source": "gum", "locator": "Annex G, Table G.2, row v = 40"},
+  {"df": 45, "p68_27": 1.01, "p90": 1.68, "p95": 2.01, "p95_45": 2.06, "p99": 2.69, "p99_73": 3.18, "source": "gum", "locator": "Annex G, Table G.2, row v = 45"},
+  {"df": 50, "p68_27": 1.01, "p90": 1.68, "p95": 2.01, "p95_45": 2.05, "p99": 2.68, "p99_73": 3.16, "source": "gum", "locator": "Annex G, Table G.2, row v = 50"},
+  {"df": 100, "p68_27": 1.005, "p90": 1.66, "p95": 1.984, "p95_45": 2.025, "p99": 2.626, "p99_73": 3.077, "source": "gum", "locator": "Annex G, Table G.2, row v = 100"}
+ ],
+ "checks": [
+  {"where": {}, "at": 16, "column": "p99", "expected": 2.92, "rel_tol": 1e-12, "source": "GUM H.1.6: U99 = t99(16) u_c = 2.92 x 32 nm"}
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "machine_elements.torque_factors",
+  "title": "Bolt torque coefficient K (T = K Fi d) by bolt condition / finish",
+  "description": "Torque factors K for the short-form torque-preload relation T = K Fi d (Shigley Table 8-15), plus the K = 0.20 default Shigley uses when the bolt condition is not stated.",
+  "confidence": "high",
+  "key": ["condition"],
+  "columns": {
+    "condition": {"type": "text", "description": "bolt condition / finish"},
+    "k": {"unit": "1", "description": "torque coefficient K"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["K scatters widely in practice; torque control gives only an approximate preload (Shigley Sec. 8-8)."],
+  "rows": [
+    {"condition": "nonplated_black_finish", "k": 0.30, "source": "shigley", "locator": "Table 8-15 (Torque Factors K for Use with Eq. 8-27)"},
+    {"condition": "zinc_plated", "k": 0.20, "source": "shigley", "locator": "Table 8-15"},
+    {"condition": "lubricated", "k": 0.18, "source": "shigley", "locator": "Table 8-15"},
+    {"condition": "cadmium_plated", "k": 0.16, "source": "shigley", "locator": "Table 8-15"},
+    {"condition": "bowman_anti_seize", "k": 0.12, "source": "shigley", "locator": "Table 8-15"},
+    {"condition": "bowman_grip_nuts", "k": 0.09, "source": "shigley", "locator": "Table 8-15"},
+    {"condition": "unspecified", "k": 0.20, "source": "shigley", "locator": "Sec. 8-8 text (K = 0.20 when the bolt condition is not stated)"}
+  ],
+  "checks": [{"where": {"condition": "lubricated"}, "column": "k", "expected": 0.18, "source": "Shigley 10e Table 8-15"}]
+}

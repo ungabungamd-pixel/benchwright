@@ -1,0 +1,105 @@
+# cadforge rule rows, family 'im' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: IM-DRAFT-01
+  statement: Draft on faces parallel to the pull
+  level: part
+  process: [im]
+  sev:
+    ERROR: draft_deg < min_draft_deg - eps
+  params:
+    min_draft_deg: 0.5
+    typical_draft_deg: 1.0
+    preferred_draft_deg: [2.0, 5.0]
+  inputs:
+    draft_deg: 90 - acos(abs(n . pull)) for a face parallel to the pull (deg)
+  check: cadforge.checks.im.draft
+  src: [wiki_plastic]
+  conf: V (cross-check malloy)
+  waivable: true
+  fix_hint: draft >= 0.5 deg (1 deg typical, 2-5 deg preferred)
+  tests: [golden/test_rule_thresholds.py]
+- id: IM-RIB-01
+  statement: Ribs
+  level: part
+  process: [im]
+  sev:
+    WARN: rib_t < rib_t_min * t - eps or rib_t > rib_t_max * t + eps or height > height_max_t * t + eps or root_r < root_r_min_t
+      * t - eps or root_r > root_r_max_t * t + eps or spacing < spacing_min_t * t - eps or draft_deg < draft_min_deg - eps
+  params:
+    rib_t_min: 0.4
+    rib_t_max: 0.6
+    height_max_t: 3.0
+    root_r_min_t: 0.25
+    root_r_max_t: 0.4
+    spacing_min_t: 2.0
+    draft_min_deg: 0.5
+  inputs:
+    rib_t: rib thickness (mm)
+    height: rib height (mm)
+    root_r: rib root radius (mm)
+    spacing: rib spacing (mm)
+    draft_deg: rib draft per side (deg)
+    t: nominal wall t (mm)
+  check: cadforge.checks.im.ribs
+  src: [wiki_plastic]
+  conf: V (cross-check malloy)
+  waivable: true
+  fix_hint: rib 0.4-0.6 t thick, <= 3 t high, root R 0.25-0.4 t, spacing >= 2 t, draft >= 0.5 deg/side
+  tests: [golden/test_rule_thresholds.py]
+- id: IM-BOSS-01
+  statement: Bosses
+  level: part
+  process: [im]
+  sev:
+    WARN: wall > wall_max_t * t + eps or height >= height_max_od * od or base_r < base_r_min_t * t - eps or base_r > base_r_max_t
+      * t + eps or outer_draft_deg < outer_draft_min_deg - eps or inner_draft_deg <= inner_draft_min_deg
+  params:
+    wall_max_t: 0.6
+    protolabs_wall_t: [0.4, 0.6]
+    height_max_od: 3.0
+    base_r_min_t: 0.25
+    base_r_max_t: 0.5
+    outer_draft_min_deg: 0.5
+    inner_draft_min_deg: 0.25
+  inputs:
+    wall: boss wall thickness (mm)
+    t: nominal wall t (mm)
+    height: boss height (mm)
+    od: boss outer diameter (mm)
+    base_r: boss base radius (mm)
+    outer_draft_deg: outer draft (deg)
+    inner_draft_deg: inner draft (deg)
+  check: cadforge.checks.im.bosses
+  src: [wiki_plastic, protolabs_boss]
+  conf: V
+  waivable: true
+  fix_hint: boss wall <= 0.6 t, height < 3 x OD, base R 0.25-0.5 t, outer draft >= 0.5 deg, inner draft > 0.25 deg
+  tests: [golden/test_rule_thresholds.py]
+- id: IM-RAD-01
+  statement: Corner radii
+  level: part
+  process: [im]
+  sev:
+    WARN: inside_r < inside_r_min_t * t - eps or abs(outside_r - (inside_r + t)) > eps or (abs_material and wall > abs_wall_max
+      + eps)
+  params:
+    inside_r_min_t: 0.5
+    abs_wall_max: 3.0
+  param_conf:
+    abs_wall_max: U
+  inputs:
+    inside_r: inside corner radius (mm)
+    outside_r: outside corner radius (mm)
+    t: nominal wall t (mm)
+    abs_material: the part material is ABS (a boolean the check derives from contract.material, so no spelling of
+      a material name can switch the ABS wall limit off)
+    wall: wall thickness (mm)
+  check: cadforge.checks.im.corner_radii
+  src: [wiki_plastic]
+  conf: V
+  waivable: true
+  fix_hint: inside R >= 0.5 t and outside R = inside R + t (1.5 t)
+  tests: [golden/test_rule_thresholds.py]

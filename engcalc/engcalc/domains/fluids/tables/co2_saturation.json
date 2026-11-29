@@ -1,0 +1,183 @@
+{
+ "id": "fluids.co2_saturation",
+ "title": "Carbon dioxide at saturation (vapour-liquid): pressure and densities, 220-250 K (NIST)",
+ "description": "Saturation (condensation / boiling) pressure and saturated liquid and vapour densities of carbon dioxide every 2.5 K from 220 K to 250 K, transcribed from the NIST Chemistry WebBook (Span-Wagner reference equation of state as implemented by NIST). Used by fluids.gas_properties to refuse CO2 states that are liquid (pressure at or above p_sat). Above 250 K p_sat exceeds 1.78 MPa.",
+ "confidence": "high",
+ "key": [],
+ "axis": "T",
+ "interpolation": "linear",
+ "valid_range": "220-250 K along the saturation line (triple point 216.59 K / 517.95 kPa; critical point 304.13 K / 7377 kPa are outside this table)",
+ "columns": {
+  "T": {
+   "unit": "K",
+   "description": "saturation temperature"
+  },
+  "p_sat": {
+   "unit": "kPa",
+   "description": "saturation (vapour) pressure",
+   "interp": "log"
+  },
+  "rho_l": {
+   "unit": "kg/m^3",
+   "description": "density of saturated liquid"
+  },
+  "rho_v": {
+   "unit": "kg/m^3",
+   "description": "density of saturated vapour",
+   "interp": "log"
+  }
+ },
+ "sources": {
+  "nist": {
+   "citation": "E. W. Lemmon, I. H. Bell, M. L. Huber, M. O. McLinden, Thermophysical Properties of Fluid Systems, in NIST Chemistry WebBook, NIST Standard Reference Database Number 69, Eds. P. J. Linstrom and W. G. Mallard, National Institute of Standards and Technology, Gaithersburg MD (data retrieved 2026-11-27; printed to 5 significant digits)",
+   "url": "https://webbook.nist.gov/chemistry/fluid/"
+  }
+ },
+ "notes": [
+  "NIST computes CO2 with the Span-Wagner equation of state (R. Span, W. Wagner, J. Phys. Chem. Ref. Data 25, 1509 (1996)).",
+  "p_sat and rho_v are interpolated linearly in ln(y) versus T; because ln(p_sat) is concave in T this slightly UNDERestimates p_sat between rows (observed -0.04%), which makes the liquid-state refusal conservative."
+ ],
+ "rows": [
+  {
+   "T": 220.0,
+   "p_sat": 599.13,
+   "rho_l": 1166.1,
+   "rho_v": 15.817,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 220.00 K"
+  },
+  {
+   "T": 222.5,
+   "p_sat": 664.5,
+   "rho_l": 1157.0,
+   "rho_v": 17.473,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 222.50 K"
+  },
+  {
+   "T": 225.0,
+   "p_sat": 735.09,
+   "rho_l": 1147.7,
+   "rho_v": 19.261,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 225.00 K"
+  },
+  {
+   "T": 227.5,
+   "p_sat": 811.14,
+   "rho_l": 1138.2,
+   "rho_v": 21.191,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 227.50 K"
+  },
+  {
+   "T": 230.0,
+   "p_sat": 892.91,
+   "rho_l": 1128.7,
+   "rho_v": 23.271,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 230.00 K"
+  },
+  {
+   "T": 232.5,
+   "p_sat": 980.67,
+   "rho_l": 1119.0,
+   "rho_v": 25.511,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 232.50 K"
+  },
+  {
+   "T": 235.0,
+   "p_sat": 1074.7,
+   "rho_l": 1109.1,
+   "rho_v": 27.921,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 235.00 K"
+  },
+  {
+   "T": 237.5,
+   "p_sat": 1175.2,
+   "rho_l": 1099.1,
+   "rho_v": 30.511,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 237.50 K"
+  },
+  {
+   "T": 240.0,
+   "p_sat": 1282.5,
+   "rho_l": 1088.9,
+   "rho_v": 33.295,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 240.00 K"
+  },
+  {
+   "T": 242.5,
+   "p_sat": 1396.8,
+   "rho_l": 1078.5,
+   "rho_v": 36.285,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 242.50 K"
+  },
+  {
+   "T": 245.0,
+   "p_sat": 1518.5,
+   "rho_l": 1067.9,
+   "rho_v": 39.496,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 245.00 K"
+  },
+  {
+   "T": 247.5,
+   "p_sat": 1647.8,
+   "rho_l": 1057.0,
+   "rho_v": 42.943,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 247.50 K"
+  },
+  {
+   "T": 250.0,
+   "p_sat": 1785.0,
+   "rho_l": 1046.0,
+   "rho_v": 46.644,
+   "source": "nist",
+   "locator": "Fluid data, carbon dioxide (CAS 124389), saturation properties (temperature increments), T = 250.00 K"
+  }
+ ],
+ "checks": [
+  {
+   "at": "226.09 K",
+   "column": "p_sat",
+   "expected": 767.62,
+   "rel_tol": 0.001,
+   "source": "NIST WebBook carbon dioxide saturation at 226.09 K: p_sat = 767.62 (interpolation-accuracy check between table rows)"
+  },
+  {
+   "at": "231.09 K",
+   "column": "p_sat",
+   "expected": 930.49,
+   "rel_tol": 0.001,
+   "source": "NIST WebBook carbon dioxide saturation at 231.09 K: p_sat = 930.49 (interpolation-accuracy check between table rows)"
+  },
+  {
+   "at": "233.09 K",
+   "column": "p_sat",
+   "expected": 1002.4,
+   "rel_tol": 0.001,
+   "source": "NIST WebBook carbon dioxide saturation at 233.09 K: p_sat = 1002.4 (interpolation-accuracy check between table rows)"
+  },
+  {
+   "at": "231.09 K",
+   "column": "rho_v",
+   "expected": 24.229,
+   "rel_tol": 0.001,
+   "source": "NIST WebBook carbon dioxide saturation at 231.09 K: rho_v = 24.229 (interpolation-accuracy check between table rows)"
+  },
+  {
+   "at": "226.09 K",
+   "column": "rho_l",
+   "expected": 1143.6,
+   "rel_tol": 0.0005,
+   "source": "NIST WebBook carbon dioxide saturation at 226.09 K: rho_l = 1143.6 (interpolation-accuracy check between table rows)"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "machine_elements.iso286_shaft_deviations",
+  "title": "ISO 286 fundamental deviations for shafts c, d, e, f, g, h, k, m, n, p, r, s, u (micrometres)",
+  "description": "Fundamental deviation of shaft tolerance positions by nominal size band ('over' < D <= 'to'), up to 400 mm. For c..h the value is the upper deviation es (<= 0); for k..u it is the lower deviation ei (>= 0). The k value applies to grades IT4-IT7 (ei = 0 otherwise). Hole deviations are derived from these by the ISO 286-1 rules.",
+  "confidence": "medium",
+  "key": ["band"],
+  "columns": {
+    "band": {"type": "text", "description": "size band label, over_<a>_to_<b> (mm)"},
+    "over": {"unit": "mm", "description": "band lower limit (exclusive; 0 for the first band)"},
+    "to": {"unit": "mm", "description": "band upper limit (inclusive)"},
+    "c": {"unit": "um", "description": "es of c"},
+    "d": {"unit": "um", "description": "es of d"},
+    "e": {"unit": "um", "description": "es of e"},
+    "f": {"unit": "um", "description": "es of f"},
+    "g": {"unit": "um", "description": "es of g"},
+    "h": {"unit": "um", "description": "es of h (always 0)"},
+    "k": {"unit": "um", "description": "ei of k (IT4-IT7)"},
+    "m": {"unit": "um", "description": "ei of m"},
+    "n": {"unit": "um", "description": "ei of n"},
+    "p": {"unit": "um", "description": "ei of p"},
+    "r": {"unit": "um", "description": "ei of r"},
+    "s": {"unit": "um", "description": "ei of s"},
+    "u": {"unit": "um", "description": "ei of u"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""},
+    "iso286": {"citation": "ISO 286-2:2010, Geometrical product specifications (GPS) - ISO code system for tolerances on linear sizes - Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts", "url": ""}
+  },
+  "notes": [
+    "c, d, f, g, h, k, n, p, s, u: Shigley Table A-12 (Fundamental Deviations for Shafts - Metric Series); e, m, r: ISO 286-2. All transcribed from memory, hence 'medium'.",
+    "tests/domains/test_machine_elements.py cross-checks the values against the ISO 286-1 formulae (d = 16 D^0.44, e = 11 D^0.41, f = 5.5 D^0.41, g = 2.5 D^0.34, k = 0.6 D^(1/3), m = IT7 - IT6, n = 5 D^0.34, p = IT7 + 0..5, r = geometric mean of p and s, s/u rules) within ISO rounding, and against local-harness CAD_RULES.md 12.4 (3-50 mm, secondary sources)."
+  ],
+  "rows": [
+    {"band": "over_0_to_3", "over": 0, "to": 3, "c": -60, "d": -20, "e": -14, "f": -6, "g": -2, "h": 0, "k": 0, "m": 2, "n": 4, "p": 6, "r": 10, "s": 14, "u": 18, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_3_to_6", "over": 3, "to": 6, "c": -70, "d": -30, "e": -20, "f": -10, "g": -4, "h": 0, "k": 1, "m": 4, "n": 8, "p": 12, "r": 15, "s": 19, "u": 23, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_6_to_10", "over": 6, "to": 10, "c": -80, "d": -40, "e": -25, "f": -13, "g": -5, "h": 0, "k": 1, "m": 6, "n": 10, "p": 15, "r": 19, "s": 23, "u": 28, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_10_to_14", "over": 10, "to": 14, "c": -95, "d": -50, "e": -32, "f": -16, "g": -6, "h": 0, "k": 1, "m": 7, "n": 12, "p": 18, "r": 23, "s": 28, "u": 33, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_14_to_18", "over": 14, "to": 18, "c": -95, "d": -50, "e": -32, "f": -16, "g": -6, "h": 0, "k": 1, "m": 7, "n": 12, "p": 18, "r": 23, "s": 28, "u": 33, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_18_to_24", "over": 18, "to": 24, "c": -110, "d": -65, "e": -40, "f": -20, "g": -7, "h": 0, "k": 2, "m": 8, "n": 15, "p": 22, "r": 28, "s": 35, "u": 41, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_24_to_30", "over": 24, "to": 30, "c": -110, "d": -65, "e": -40, "f": -20, "g": -7, "h": 0, "k": 2, "m": 8, "n": 15, "p": 22, "r": 28, "s": 35, "u": 48, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_30_to_40", "over": 30, "to": 40, "c": -120, "d": -80, "e": -50, "f": -25, "g": -9, "h": 0, "k": 2, "m": 9, "n": 17, "p": 26, "r": 34, "s": 43, "u": 60, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_40_to_50", "over": 40, "to": 50, "c": -130, "d": -80, "e": -50, "f": -25, "g": -9, "h": 0, "k": 2, "m": 9, "n": 17, "p": 26, "r": 34, "s": 43, "u": 70, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_50_to_65", "over": 50, "to": 65, "c": -140, "d": -100, "e": -60, "f": -30, "g": -10, "h": 0, "k": 2, "m": 11, "n": 20, "p": 32, "r": 41, "s": 53, "u": 87, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_65_to_80", "over": 65, "to": 80, "c": -150, "d": -100, "e": -60, "f": -30, "g": -10, "h": 0, "k": 2, "m": 11, "n": 20, "p": 32, "r": 43, "s": 59, "u": 102, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_80_to_100", "over": 80, "to": 100, "c": -170, "d": -120, "e": -72, "f": -36, "g": -12, "h": 0, "k": 3, "m": 13, "n": 23, "p": 37, "r": 51, "s": 71, "u": 124, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_100_to_120", "over": 100, "to": 120, "c": -180, "d": -120, "e": -72, "f": -36, "g": -12, "h": 0, "k": 3, "m": 13, "n": 23, "p": 37, "r": 54, "s": 79, "u": 144, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_120_to_140", "over": 120, "to": 140, "c": -200, "d": -145, "e": -85, "f": -43, "g": -14, "h": 0, "k": 3, "m": 15, "n": 27, "p": 43, "r": 63, "s": 92, "u": 170, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_140_to_160", "over": 140, "to": 160, "c": -210, "d": -145, "e": -85, "f": -43, "g": -14, "h": 0, "k": 3, "m": 15, "n": 27, "p": 43, "r": 65, "s": 100, "u": 190, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_160_to_180", "over": 160, "to": 180, "c": -230, "d": -145, "e": -85, "f": -43, "g": -14, "h": 0, "k": 3, "m": 15, "n": 27, "p": 43, "r": 68, "s": 108, "u": 210, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_180_to_200", "over": 180, "to": 200, "c": -240, "d": -170, "e": -100, "f": -50, "g": -15, "h": 0, "k": 4, "m": 17, "n": 31, "p": 50, "r": 77, "s": 122, "u": 236, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_200_to_225", "over": 200, "to": 225, "c": -260, "d": -170, "e": -100, "f": -50, "g": -15, "h": 0, "k": 4, "m": 17, "n": 31, "p": 50, "r": 80, "s": 130, "u": 258, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_225_to_250", "over": 225, "to": 250, "c": -280, "d": -170, "e": -100, "f": -50, "g": -15, "h": 0, "k": 4, "m": 17, "n": 31, "p": 50, "r": 84, "s": 140, "u": 284, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_250_to_280", "over": 250, "to": 280, "c": -300, "d": -190, "e": -110, "f": -56, "g": -17, "h": 0, "k": 4, "m": 20, "n": 34, "p": 56, "r": 94, "s": 158, "u": 315, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_280_to_315", "over": 280, "to": 315, "c": -330, "d": -190, "e": -110, "f": -56, "g": -17, "h": 0, "k": 4, "m": 20, "n": 34, "p": 56, "r": 98, "s": 170, "u": 350, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_315_to_355", "over": 315, "to": 355, "c": -360, "d": -210, "e": -125, "f": -62, "g": -18, "h": 0, "k": 4, "m": 21, "n": 37, "p": 62, "r": 108, "s": 190, "u": 390, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"},
+    {"band": "over_355_to_400", "over": 355, "to": 400, "c": -400, "d": -210, "e": -125, "f": -62, "g": -18, "h": 0, "k": 4, "m": 21, "n": 37, "p": 62, "r": 114, "s": 208, "u": 435, "source": "shigley", "locator": "Table A-12 (e, m, r: ISO 286-2 tables)"}
+  ],
+  "checks": [
+    {"where": {"band": "over_30_to_40"}, "column": "c", "expected": -120, "source": "Shigley 10e Example 7-7 (34 mm H11/c11 loose running fit): fundamental deviation of c = -0.120 mm"},
+    {"where": {"band": "over_6_to_10"}, "column": "g", "expected": -5, "source": "local-harness CAD_RULES.md 12.4: g6 at 6-10 mm = -5/-14 um"}
+  ]
+}

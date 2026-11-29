@@ -1,0 +1,50 @@
+# Calculations
+
+This run made 8 engcalc calculations with 4 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
+
+## What each calculator does
+
+### `power_motors.linear_axis_drive`: Lead screw or belt linear axis: motor torque, rpm and power for a force and speed
+
+Formula: `lead screw: T = F l / (2 pi eta)  (from e = F l / (2 pi T))  [1]`; `belt / rack: T = F (D/2) / eta  [2]`; `n = v / l (screw) or v / (pi D) (belt)`; `P = F v`
+
+Ran 1 time (stages: selection). Last result: motor_torque = 0.024633 N*m, motor_speed = 750.14 rpm, output_power = 1.7415 W, input_power = 1.935 W.
+
+Sources: R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill (2015), Sec. 8-2 'The Mechanics of Power Screws' (T0 = F l / (2 pi); efficiency e = F l / (2 pi T_R), Eqs. 8-1 to 8-4); D. Halliday, R. Resnick, J. Walker, Fundamentals of Physics, 10th ed., John Wiley & Sons (2014), Ch. 10, Module 10-1 (angular velocity), Module 10-3 (v = omega r), Module 10-4 (rotational kinetic energy), Module 10-6 (torque), Module 10-7 (Newton's second law for rotation, tau = I alpha), Table 10-2 (rotational inertias)
+
+### `power_motors.stepper_resolution`: Stepper steps per mm and linear resolution (lead screw or belt + pulley, microstepping)
+
+Formula: `full steps/rev = 360 deg / step_angle  [1]`; `microsteps/rev = full steps/rev * microsteps`; `travel/rev = lead (screw) or pulley_teeth * belt_pitch (belt)`; `steps/mm = microsteps/rev / travel/rev`
+
+Ran 1 time (stages: selection). Last result: full_steps_per_rev = 200, microsteps_per_rev = 3200, travel_per_rev = 40 mm, steps_per_mm = 80 1/mm.
+
+Sources: A. Hughes, B. Drury, Electric Motors and Drives: Fundamentals, Types and Applications, 4th ed., Newnes/Elsevier (2013), Ch. 10 'Stepping and Switched-Reluctance Motors' (step angle, steps per revolution, step rate); P. Acarnley, Stepping Motors: A Guide to Theory and Practice, 4th ed., IEE Control Engineering Series 63, The Institution of Electrical Engineers (2002), Ch. 1 (step angle and steps per revolution; step rate and speed)
+
+### `materials.filament_properties`: 3D-printing filament properties (PLA, PETG, ABS, ASA, PC, TPU, nylon): X-Y and Z strength
+
+Formula: `values = row(materials.fdm_filaments, material)`; `density [kg/m^3] = density [g/cm^3] * 1000`; `z_to_xy_strength_ratio = tensile_strength_z / tensile_strength_xy`
+
+Ran 1 time (stages: housing). Last result: name = Bambu Lab PETG Basic (TDS V2.0), density = 1250 kg/m^3, tensile_modulus_xy = 1460 MPa, tensile_strength_xy = 48 MPa.
+
+Sources: Bambu Lab, Bambu Filament Technical Data Sheets (PLA Basic V2.0, PETG Basic V2.0, PC V3.0, TPU 95A V3.0, PAHT-CF V2.0), Physical and Mechanical Properties tables <https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf>; Polymaker, Technical Data Sheets (PolyLite ABS V5.5, ASA V6.0, PolyMide CoPA V5.4), Physical, Thermal and Mechanical Properties tables <https://cdn.shopify.com/s/files/1/0548/7299/7945/files/PolyLite_ABS_TDS_EN_V5.4.pdf>
+
+### `manufacturing.fdm_part_mass_estimate`: 3D printed part: estimated plastic used, mass and filament length (shells + infill %)
+
+Formula: `V_shell = min(A_s * t_shell, V)`; `V_core = V - V_shell`; `V_dep = V_shell + f_infill * V_core  (infill % refers to the interior volume)  [1]`; `m = rho * V_dep  [3]`; `L = V_dep / (pi*d^2/4)`
+
+Ran 5 times (stages: housing). Last result: deposited_volume = 20.064 cm^3, mass = 25.08 g, filament_length = 8.3416 m, shell_volume = 16.09 cm^3.
+
+Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, sparse infill density 'is usually calculated as a percentage of the total infill volume, not the total print volume'; not all patterns interpret density the same way <https://github.com/SoftFever/OrcaSlicer/wiki/strength_settings_infill>; Slic3r Manual, Print settings (web page), accessed 2026, fill density from 0 % to 100 % <https://manual.slic3r.org/expert-mode/print-settings>; BIPM, The International System of Units (SI Brochure), 9th ed. (2019), Table 5 (mass density kg/m^3: mass = density x volume) <https://www.bipm.org/en/publications/si-brochure>
+
+## Every run, in order
+
+| # | stage | calculator | inputs | key outputs |
+|---|---|---|---|---|
+| 1 | selection | `power_motors.linear_axis_drive` | force=3.483081875 N, linear_speed=0.5 m/s, pulley_diameter=0.01273 m, efficiency=0.9 | motor_torque=0.024633 N*m, motor_speed=750.14 rpm, output_power=1.7415 W, input_power=1.935 W |
+| 2 | selection | `power_motors.stepper_resolution` | step_angle=1.8 deg, microsteps=16, pulley_teeth=20, belt_pitch=2 mm | full_steps_per_rev=200, microsteps_per_rev=3200, travel_per_rev=40 mm, steps_per_mm=80 1/mm |
+| 3 | housing | `materials.filament_properties` | material=petg_bambu_basic | name=Bambu Lab PETG Basic (TDS V2.0), density=1250 kg/m^3, tensile_modulus_xy=1460 MPa, tensile_strength_xy=48 MPa |
+| 4 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=23.526624 cm^3, surface_area=195.265086 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=23.456 cm^3, mass=29.319 g, filament_length=9.7517 m, shell_volume=23.432 cm^3 |
+| 5 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=6.813265 cm^3, surface_area=66.699950 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=6.8133 cm^3, mass=8.5166 g, filament_length=2.8326 m, shell_volume=6.8133 cm^3 |
+| 6 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=48.564762 cm^3, surface_area=173.858188 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=27.788 cm^3, mass=34.736 g, filament_length=11.553 m, shell_volume=20.863 cm^3 |
+| 7 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=33.557035 cm^3, surface_area=120.842588 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=19.265 cm^3, mass=24.081 g, filament_length=8.0095 m, shell_volume=14.501 cm^3 |
+| 8 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=31.984529 cm^3, surface_area=134.086071 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=20.064 cm^3, mass=25.08 g, filament_length=8.3416 m, shell_volume=16.09 cm^3 |

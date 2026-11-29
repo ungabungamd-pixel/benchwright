@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+bench/results/*-mock.*
+*.log
+bench/roles/tmp/
+
+# local machine profiles (may hold private addresses)
+configs/

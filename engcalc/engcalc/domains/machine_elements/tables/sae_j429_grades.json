@@ -1,0 +1,33 @@
+{
+  "id": "machine_elements.sae_j429_grades",
+  "title": "SAE J429 inch bolt grades: proof, tensile and yield strength, endurance strength",
+  "description": "SAE grades for steel bolts and screws (inch sizes) with their size ranges, minimum proof strength, tensile strength and yield strength (Shigley Table 8-9) and the fully corrected endurance strength of rolled threads (Shigley Table 8-17).",
+  "confidence": "medium",
+  "key": ["grade"],
+  "columns": {
+    "grade": {"type": "text", "description": "SAE grade (grades 2 and 5 split by size)"},
+    "d_min": {"unit": "in", "description": "smallest size the row applies to (inclusive)"},
+    "d_max": {"unit": "in", "description": "largest size the row applies to (inclusive)"},
+    "sp": {"unit": "ksi", "description": "minimum proof strength"},
+    "sut": {"unit": "ksi", "description": "minimum tensile strength"},
+    "sy": {"unit": "ksi", "description": "minimum yield strength"},
+    "se": {"unit": "ksi", "description": "fully corrected endurance strength, rolled threads; null if not tabulated"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Transcribed from memory of Shigley Tables 8-9 and 8-17; grades 5 and 8 are the most frequently quoted and are tagged high."],
+  "rows": [
+    {"grade": "1", "d_min": 0.25, "d_max": 1.5, "sp": 33, "sut": 60, "sy": 36, "se": null, "source": "shigley", "locator": "Table 8-9"},
+    {"grade": "2_small", "d_min": 0.25, "d_max": 0.75, "sp": 55, "sut": 74, "sy": 57, "se": null, "source": "shigley", "locator": "Table 8-9 (1/4-3/4 in)"},
+    {"grade": "2_large", "d_min": 0.875, "d_max": 1.5, "sp": 33, "sut": 60, "sy": 36, "se": null, "source": "shigley", "locator": "Table 8-9 (7/8-1 1/2 in)"},
+    {"grade": "4", "d_min": 0.25, "d_max": 1.5, "sp": 65, "sut": 115, "sy": 100, "se": null, "source": "shigley", "locator": "Table 8-9"},
+    {"grade": "5_small", "d_min": 0.25, "d_max": 1.0, "sp": 85, "sut": 120, "sy": 92, "se": 18.6, "source": "shigley", "locator": "Table 8-9 (1/4-1 in); Se: Table 8-17", "confidence": "high"},
+    {"grade": "5_large", "d_min": 1.125, "d_max": 1.5, "sp": 74, "sut": 105, "sy": 81, "se": 16.3, "source": "shigley", "locator": "Table 8-9 (1 1/8-1 1/2 in); Se: Table 8-17", "confidence": "high"},
+    {"grade": "7", "d_min": 0.25, "d_max": 1.5, "sp": 105, "sut": 133, "sy": 115, "se": 20.6, "source": "shigley", "locator": "Table 8-9; Se: Table 8-17"},
+    {"grade": "8", "d_min": 0.25, "d_max": 1.5, "sp": 120, "sut": 150, "sy": 130, "se": 23.2, "source": "shigley", "locator": "Table 8-9; Se: Table 8-17", "confidence": "high"}
+  ],
+  "checks": [
+    {"where": {"grade": "5_small"}, "column": "sp", "expected": 85, "source": "Shigley 10e Table 8-9: SAE grade 5, 1/4-1 in, Sp = 85 kpsi"}
+  ]
+}

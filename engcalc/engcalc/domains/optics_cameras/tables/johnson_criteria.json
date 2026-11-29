@@ -1,0 +1,31 @@
+{
+  "id": "optics_cameras.johnson_criteria",
+  "title": "Johnson criteria (1958): cycles across the target needed for detection ... identification",
+  "description": "Number of resolvable cycles (line pairs) across the target's critical (minimum) dimension needed for a 50 % probability of detection, orientation, recognition and identification by a trained observer (J. Johnson, 1958).",
+  "confidence": "medium",
+  "key": ["task"],
+  "columns": {
+    "task": {"type": "text", "description": "discrimination task"},
+    "cycles": {"unit": "1", "description": "cycles (line pairs) across the critical dimension, 50 % probability"},
+    "tolerance": {"unit": "1", "description": "spread of the experimental values (+/- cycles)"},
+    "meaning": {"type": "text", "description": "what the observer can tell"}
+  },
+  "sources": {
+    "johnson": {"citation": "J. Johnson, Analysis of image forming systems, Image Intensifier Symposium (AD 220160), Fort Belvoir VA (1958), pp. 244-273", "url": "https://home.cis.rit.edu/~cnspci/references/johnson1958.pdf"},
+    "wiki": {"citation": "Johnson's criteria (Wikipedia summary of Johnson 1958, retrieved 2026)", "url": "https://en.wikipedia.org/wiki/Johnson%27s_criteria"}
+  },
+  "notes": [
+    "MEDIUM confidence: values as widely reproduced from Johnson (1958) (checked against a secondary summary, not the scanned paper).",
+    "One cycle = one line pair = two pixels at best (Nyquist); optics blur, noise and contrast reduce the real number. Modern target-acquisition models (e.g. TTP) replace these criteria for military sensor design."
+  ],
+  "rows": [
+    {"task": "detection", "cycles": 1.0, "tolerance": 0.25, "meaning": "an object is present", "source": "johnson", "locator": "required resolution per discrimination task: detection 1.0 line pairs", "cell_sources": {"tolerance": {"source": "wiki", "locator": "list of criteria: detection 1.0 +/- 0.25 line pairs"}}},
+    {"task": "orientation", "cycles": 1.4, "tolerance": 0.35, "meaning": "symmetrical / asymmetric, horizontal or vertical", "source": "johnson", "locator": "orientation 1.4 +/- 0.35 line pairs", "cell_sources": {"tolerance": {"source": "wiki", "locator": "list of criteria: orientation 1.4 +/- 0.35 line pairs"}}},
+    {"task": "recognition", "cycles": 4.0, "tolerance": 0.8, "meaning": "the type of object (person vs car)", "source": "johnson", "locator": "recognition 4.0 +/- 0.8 line pairs", "cell_sources": {"tolerance": {"source": "wiki", "locator": "list of criteria: recognition 4 +/- 0.8 line pairs"}}},
+    {"task": "identification", "cycles": 6.4, "tolerance": 1.5, "meaning": "the specific object (which car, man vs woman)", "source": "johnson", "locator": "identification 6.4 +/- 1.5 line pairs", "cell_sources": {"tolerance": {"source": "wiki", "locator": "list of criteria: identification 6.4 +/- 1.5 line pairs"}}}
+  ],
+  "checks": [
+    {"where": {"task": "recognition"}, "column": "cycles", "expected": 4.0, "source": "Johnson 1958: recognition 4.0 line pairs"},
+    {"where": {"task": "identification"}, "column": "cycles", "expected": 6.4, "source": "Johnson 1958: identification 6.4 line pairs"}
+  ]
+}

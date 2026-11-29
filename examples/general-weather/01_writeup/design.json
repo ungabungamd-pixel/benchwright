@@ -1,0 +1,973 @@
+{
+ "spec": {
+  "request": "a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week",
+  "title": "WiFi weather station",
+  "needs": [
+   {
+    "id": "REQ-INTERVAL",
+    "kind": "interval_s",
+    "value": 300.0,
+    "unit": "s",
+    "op": "<=",
+    "label": "Reading interval",
+    "text": "pressure every 5 minutes",
+    "source": "rules"
+   },
+   {
+    "id": "REQ-RUNTIME",
+    "kind": "runtime_h",
+    "value": 168.0,
+    "unit": "h",
+    "op": ">=",
+    "label": "Battery runtime",
+    "text": "runs on battery for a week",
+    "source": "rules"
+   }
+  ],
+  "flags": [
+   "battery",
+   "logging",
+   "wifi"
+  ],
+  "budget_usd": null,
+  "source": {
+   "title": "rules",
+   "needs": "rules",
+   "flags": "rules"
+  },
+  "notes": []
+ },
+ "parts": {
+  "sensors": [
+   {
+    "role": "sensor",
+    "id": "adafruit-bme280-2652",
+    "name": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+    "qty": 1,
+    "unit_price": 14.95,
+    "why": "part of the cheapest set that covers the quantities; this one: humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads"
+   }
+  ],
+  "radiation shield": [],
+  "controller": [
+   {
+    "role": "controller board",
+    "id": "seeed-xiao-esp32c3",
+    "name": "Seeed Studio XIAO ESP32C3",
+    "qty": 1,
+    "unit_price": 4.9,
+    "why": "cheapest board with the pins, buses and radio needed"
+   }
+  ],
+  "power": [
+   {
+    "role": "battery",
+    "id": "adafruit-lipo-1200mah-258",
+    "name": "Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258)",
+    "qty": 1,
+    "unit_price": 9.95,
+    "why": "lasts 350 h at 2.74 mA average"
+   },
+   {
+    "role": "charger",
+    "id": "adafruit-micro-lipo-usbc-4410",
+    "name": "Adafruit Micro-Lipo Charger for LiPoly, USB Type-C (#4410)",
+    "qty": 1,
+    "unit_price": 5.95,
+    "why": "charges the cell over USB, with protection"
+   },
+   {
+    "role": "5 V boost",
+    "id": "pololu-u3v40f5-boost-5v",
+    "name": "Pololu 5V Step-Up Voltage Regulator U3V40F5 (#4012)",
+    "qty": 1,
+    "unit_price": 9.95,
+    "why": "5 V for the 5 V parts from the 3.7 V cell"
+   }
+  ],
+  "electronics box": []
+ },
+ "numbers": {
+  "vision": {
+   "score": 3,
+   "issues": [
+    "The cylindrical sensor housing lacks a defined top cap or mounting interface, making it impossible to seal or attach the electronics.",
+    "The blue enclosure has no visible mounting points, screws, or alignment features for the cylindrical unit.",
+    "The internal layout of the blue box shows components with no clear separation or standoff spacing, risking short circuits.",
+    "The green component (likely a battery) is placed directly on top of other components without any protective housing or thermal management.",
+    "The overall design lacks a clear assembly sequence, as the parts do not interlock or fit together in a logical manner."
+   ]
+  },
+  "subassemblies": {
+   "sensors": {
+    "measures": [
+     "temperature",
+     "humidity",
+     "pressure"
+    ]
+   },
+   "radiation shield": {},
+   "controller": {
+    "pins_needed": 2,
+    "adc_needed": 0,
+    "wifi": true,
+    "ble": false,
+    "camera_host": null,
+    "controller": "Seeed Studio XIAO ESP32C3",
+    "logic_v": 3.3
+   },
+   "power": {
+    "rails_v": [
+     3.3,
+     5
+    ],
+    "peak_ma_by_rail": {
+     "3.3": 0.0036,
+     "5": 75
+    },
+    "peak_w": 0.375,
+    "duty": 0.013333333333333334,
+    "avg_ma": 2.7422,
+    "runtime_h": 350.1
+   },
+   "electronics box": {}
+  },
+  "assumptions": [
+   {
+    "key": "awake_s_per_reading",
+    "value": 4.0,
+    "unit": "s",
+    "why": "time awake per reading: wake, read, join Wi-Fi and send (a Wi-Fi join takes 1 to 3 s)",
+    "source": ""
+   },
+   {
+    "key": "wifi_tx_avg_ma",
+    "value": 120,
+    "unit": "mA",
+    "why": "average extra current while the radio joins and sends (ESP32-class datasheets give 100 to 350 mA peaks)",
+    "source": ""
+   },
+   {
+    "key": "regulator_quiescent_ua",
+    "value": 100,
+    "unit": "uA",
+    "why": "the board's voltage regulator and power LED while asleep; development boards vary widely",
+    "source": ""
+   },
+   {
+    "key": "battery_margin",
+    "value": 1.25,
+    "unit": "1",
+    "why": "capacity margin for cold, ageing and the cutoff voltage",
+    "source": ""
+   },
+   {
+    "key": "shield_plates",
+    "value": 6,
+    "unit": "1",
+    "why": "a stack of six white plates 12 mm apart shades the sensor and lets air through (the pattern of commercial multi-plate shields)",
+    "source": ""
+   }
+  ],
+  "not_grounded": [],
+  "layout": {
+   "material": "petg",
+   "lid": "screws",
+   "ports_face": "front",
+   "mount": "none",
+   "vents": true,
+   "_source": {
+    "material": "model",
+    "lid": "model (agrees with the rules)",
+    "ports_face": "model",
+    "mount": "model",
+    "vents": "model (agrees with the rules)"
+   }
+  },
+  "pins": {
+   "board": "Seeed Studio XIAO ESP32C3",
+   "board_id": "xiao-esp32c3",
+   "pins": [
+    {
+     "block": "sensing",
+     "device": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+     "signal": "SDA",
+     "pin": "D4",
+     "bus": "I2C (shared)"
+    },
+    {
+     "block": "sensing",
+     "device": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+     "signal": "SCL",
+     "pin": "D5",
+     "bus": "I2C (shared)"
+    }
+   ],
+   "source": "Seeed Studio XIAO ESP32C3 wiki, pinout",
+   "logic_v": 3.3,
+   "fqbn": "esp32:esp32:XIAO_ESP32C3"
+  },
+  "printed": [
+   {
+    "name": "enclosure_box",
+    "title": "printed enclosure box",
+    "sub": "enclosure",
+    "material": "petg",
+    "qty": 1,
+    "step": 2,
+    "color": "#2d9cdb",
+    "pos": [
+     0,
+     -107.9,
+     0
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "inner_mm": [
+     90.2,
+     61.0,
+     24.0
+    ],
+    "outer_mm": [
+     95.0,
+     65.8,
+     26.4
+    ],
+    "wall_mm": 2.4,
+    "floor_mm": 2.4,
+    "openings": [
+     {
+      "what": "USB",
+      "face": "front",
+      "size_mm": [
+       14,
+       9
+      ]
+     },
+     {
+      "what": "cable: Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+      "face": "front",
+      "d_mm": 7
+     },
+     {
+      "what": "vent slots",
+      "face": "left and right"
+     }
+    ],
+    "standoffs": [],
+    "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\cad\\enclosure_box.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\cad\\enclosure_box.stl",
+    "volume_cm3": 36.24,
+    "mass_g": 45.3,
+    "price_each": 1.09,
+    "infill": 0.25,
+    "bbox_mm": [
+     95.0,
+     65.8,
+     26.4
+    ],
+    "wall_measured_mm": 2.0
+   },
+   {
+    "name": "enclosure_lid",
+    "title": "printed enclosure lid",
+    "sub": "enclosure",
+    "material": "petg",
+    "qty": 1,
+    "step": 6,
+    "color": "#56ccf2",
+    "pos": [
+     0,
+     -107.9,
+     26.4
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "lid_t_mm": 2.4,
+    "screw_clearance_mm": 3.4,
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\cad\\enclosure_lid.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\cad\\enclosure_lid.stl",
+    "volume_cm3": 16.3,
+    "mass_g": 20.4,
+    "price_each": 0.49,
+    "infill": 0.25,
+    "bbox_mm": [
+     95.0,
+     65.8,
+     5.4
+    ],
+    "wall_measured_mm": 2.4
+   },
+   {
+    "name": "radiation_shield",
+    "title": "printed multi-plate radiation shield (print in white)",
+    "sub": "radiation shield",
+    "material": "petg",
+    "qty": 1,
+    "step": 5,
+    "color": "#f2f2f2",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "plates": 6,
+    "plate_gap_mm": 12.0,
+    "diameter_mm": 100.0,
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\cad\\radiation_shield.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\cad\\radiation_shield.stl",
+    "volume_cm3": 113.85,
+    "mass_g": 142.3,
+    "price_each": 3.41,
+    "infill": 0.25,
+    "bbox_mm": [
+     100.5,
+     136.3,
+     72.3
+    ],
+    "wall_measured_mm": 1.98
+   }
+  ],
+  "learned_used": [],
+  "requirements": [
+   {
+    "id": "REQ-INTERVAL",
+    "label": "Reading interval",
+    "words": "pressure every 5 minutes",
+    "rule": "<= 300 s",
+    "measured": 300.0,
+    "unit": "s",
+    "by": "firmware wake interval (06_firmware)",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-RUNTIME",
+    "label": "Battery runtime",
+    "words": "runs on battery for a week",
+    "rule": ">= 168 h",
+    "measured": 350.1,
+    "unit": "h",
+    "by": "battery runtime at the average current",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-BATTERY",
+    "label": "Feature: battery",
+    "words": "battery",
+    "rule": "present",
+    "measured": "yes",
+    "unit": "",
+    "by": "battery in the bill",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-LOGGING",
+    "label": "Feature: logging",
+    "words": "logging",
+    "rule": "present",
+    "measured": "yes",
+    "unit": "",
+    "by": "readings sent over Wi-Fi",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-WIFI",
+    "label": "Feature: wifi",
+    "words": "wifi",
+    "rule": "present",
+    "measured": "yes",
+    "unit": "",
+    "by": "controller Seeed Studio XIAO ESP32C3 has Wi-Fi",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "FUNC-SENSORS",
+    "label": "Function: sensors",
+    "words": "measure the weather values the request names",
+    "rule": "a part that does it, passing its checks",
+    "measured": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+    "unit": "",
+    "by": "sensing",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-RADIATION-SHIELD",
+    "label": "Function: radiation shield",
+    "words": "keeps sun and rain off the sensor while air flows past it, so it reads air temperature",
+    "rule": "printed parts that pass their strength and print checks",
+    "measured": "printed multi-plate radiation shield (print in white)",
+    "unit": "",
+    "by": "structure",
+    "ok": true,
+    "source": "breakdown"
+   }
+  ],
+  "unpriced": []
+ },
+ "bom": [
+  {
+   "ref": "sensor",
+   "name": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+   "qty": 1,
+   "unit_price": 14.95,
+   "mass_g": 0.0,
+   "source": "https://www.adafruit.com/product/2652",
+   "kind": "buy",
+   "note": "part of the cheapest set that covers the quantities; this one: humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads",
+   "total": 14.95
+  },
+  {
+   "ref": "controller board",
+   "name": "Seeed Studio XIAO ESP32C3",
+   "qty": 1,
+   "unit_price": 4.9,
+   "mass_g": 0.0,
+   "source": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
+   "kind": "buy",
+   "note": "cheapest board with the pins, buses and radio needed",
+   "total": 4.9
+  },
+  {
+   "ref": "battery",
+   "name": "Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258)",
+   "qty": 1,
+   "unit_price": 9.95,
+   "mass_g": 23,
+   "source": "https://www.adafruit.com/product/258",
+   "kind": "buy",
+   "note": "lasts 350 h at 2.74 mA average",
+   "total": 9.95
+  },
+  {
+   "ref": "charger",
+   "name": "Adafruit Micro-Lipo Charger for LiPoly, USB Type-C (#4410)",
+   "qty": 1,
+   "unit_price": 5.95,
+   "mass_g": 0.0,
+   "source": "https://www.adafruit.com/product/4410",
+   "kind": "buy",
+   "note": "charges the cell over USB, with protection",
+   "total": 5.95
+  },
+  {
+   "ref": "5 V boost",
+   "name": "Pololu 5V Step-Up Voltage Regulator U3V40F5 (#4012)",
+   "qty": 1,
+   "unit_price": 9.95,
+   "mass_g": 1.5,
+   "source": "https://www.pololu.com/product/4012",
+   "kind": "buy",
+   "note": "5 V for the 5 V parts from the 3.7 V cell",
+   "total": 9.95
+  },
+  {
+   "ref": "enclosure_box",
+   "name": "printed enclosure box (PETG, 45 g)",
+   "qty": 1,
+   "unit_price": 1.09,
+   "mass_g": 45.3,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 1.09
+  },
+  {
+   "ref": "enclosure_lid",
+   "name": "printed enclosure lid (PETG, 20 g)",
+   "qty": 1,
+   "unit_price": 0.49,
+   "mass_g": 20.4,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.49
+  },
+  {
+   "ref": "radiation_shield",
+   "name": "printed multi-plate radiation shield (print in white) (PETG, 142 g)",
+   "qty": 1,
+   "unit_price": 3.41,
+   "mass_g": 142.3,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 3.41
+  },
+  {
+   "ref": "M3 HEAT-SET INSERT",
+   "name": "Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255)",
+   "qty": 1,
+   "unit_price": 5.95,
+   "mass_g": 0,
+   "source": "https://www.adafruit.com/product/4255",
+   "kind": "hardware",
+   "note": "4 used (lid screw inserts in the box corners); a pack of 50",
+   "total": 5.95
+  },
+  {
+   "ref": "M3X8",
+   "name": "M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",
+   "qty": 1,
+   "unit_price": 2.38,
+   "mass_g": 0,
+   "source": "https://www.pololu.com/product/1076/specs",
+   "kind": "hardware",
+   "note": "4 used (4 lid screws); a pack of 25",
+   "total": 2.38
+  }
+ ],
+ "cost_usd": 59.02,
+ "checks": [
+  {
+   "id": "SEL-SENSORS-COVER",
+   "ok": true,
+   "message": "sensors: Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652) measure temperature, humidity, pressure",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "SEL-CONTROLLER",
+   "ok": true,
+   "message": "Seeed Studio XIAO ESP32C3: 2 GPIO and 0 ADC needed",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "SEL-POWER",
+   "ok": true,
+   "message": "Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258): 350 h at 2.74 mA average (asked 168 h)",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-ENCLOSURE_BOX",
+   "ok": true,
+   "message": "printed enclosure box: 95 x 65.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-ENCLOSURE_BOX",
+   "ok": true,
+   "message": "printed enclosure box: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-ENCLOSURE_BOX",
+   "ok": true,
+   "message": "printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-ENCLOSURE_LID",
+   "ok": true,
+   "message": "printed enclosure lid: 95 x 65.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-ENCLOSURE_LID",
+   "ok": true,
+   "message": "printed enclosure lid: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-ENCLOSURE_LID",
+   "ok": true,
+   "message": "printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-RADIATION_SHIELD",
+   "ok": true,
+   "message": "printed multi-plate radiation shield (print in white): 100.5 x 136.3 x 72.3 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-RADIATION_SHIELD",
+   "ok": true,
+   "message": "printed multi-plate radiation shield (print in white): 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-RADIATION_SHIELD",
+   "ok": true,
+   "message": "printed multi-plate radiation shield (print in white): thinnest measured wall 1.98 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-FIT-BOARDS",
+   "ok": true,
+   "message": "every board inside the box has 1 mm or more to the walls and lid",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-HOLES",
+   "ok": true,
+   "message": "no board with published mounting holes; boards sit on the floor on foam tape",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-INT",
+   "ok": true,
+   "message": "no two placed parts overlap",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-VISION",
+   "ok": false,
+   "message": "vision model scored the renders 3/10: The cylindrical sensor housing lacks a defined top cap or mounting interface, making it impossible to seal or attach the electronics.; The blue enclosure has no visible mounting points, screws, or alignment features for the cylindrical unit.; The internal layout of the blue box shows components with no clear separation or standoff spacing, risking short circuits.; The green component (likely a battery) is placed directly on top of other components without any protective housing or thermal management.; The overall design lacks a clear assembly sequence, as the parts do not interlock or fit together in a logical manner.",
+   "stage": "review",
+   "severity": "warn",
+   "value": null,
+   "limit": null
+  }
+ ],
+ "files": {
+  "render_iso": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\renders\\assembly_iso.png",
+  "render_front": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\renders\\assembly_front.png",
+  "render_top": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\renders\\assembly_top.png",
+  "render_exploded": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\renders\\part_enclosure_lid.png",
+  "render_part_radiation_shield": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\renders\\part_radiation_shield.png",
+  "firmware": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\firmware\\firmware.ino",
+  "report": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\project_report.pdf",
+  "build_book": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\weather\\manual\\build_book.pdf"
+ },
+ "breakdown": [
+  {
+   "name": "sensors",
+   "block": "sensing",
+   "purpose": "measure the weather values the request names",
+   "origin": "archetype: weather station; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {
+    "measures": [
+     "temperature",
+     "humidity",
+     "pressure"
+    ]
+   },
+   "model_name": "sensor_board",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "thermometer",
+      "hygrometer",
+      "barometer",
+      "temperature",
+      "humidity",
+      "pressure"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "thermometer",
+      "hygrometer",
+      "barometer",
+      "sensor",
+      "temperature",
+      "humidity",
+      "pressure",
+      "sensors"
+     ]
+    },
+    "terms": [
+     "thermometer",
+     "hygrometer",
+     "barometer",
+     "sensor",
+     "temperature",
+     "humidity",
+     "pressure",
+     "sensors"
+    ]
+   },
+   "args": {
+    "measures": {
+     "value": [
+      "temperature",
+      "humidity",
+      "pressure"
+     ],
+     "source": "estimate",
+     "words": ""
+    }
+   }
+  },
+  {
+   "name": "radiation shield",
+   "block": "structure",
+   "purpose": "keeps sun and rain off the sensor while air flows past it, so it reads air temperature",
+   "origin": "archetype: weather station; model agrees",
+   "required": true,
+   "shape": "radiation_shield",
+   "params": {},
+   "model_name": "housing",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "shelter",
+      "screen",
+      "shield",
+      "radiation"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "shelter",
+      "screen",
+      "radiation"
+     ]
+    },
+    "terms": [
+     "shelter",
+     "screen",
+     "shield",
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "radiation"
+    ]
+   },
+   "args": {
+    "height_mm": {
+     "value": 100.0,
+     "source": "estimate",
+     "words": "standard size for a small weather station sensor"
+    },
+    "load_kg": {
+     "value": 0.5,
+     "source": "estimate",
+     "words": "weight of the sensor and radiation shield assembly"
+    },
+    "reach_mm": {
+     "value": 50.0,
+     "source": "estimate",
+     "words": "distance from mounting bracket to sensor center"
+    },
+    "safety_factor": {
+     "value": 2.0,
+     "source": "estimate",
+     "words": "standard safety margin for outdoor weather equipment"
+    }
+   }
+  },
+  {
+   "name": "controller",
+   "block": "controller",
+   "purpose": "reads the sensors on a schedule and sends or stores the readings",
+   "origin": "archetype: weather station; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "model_name": "microcontroller",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "data"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "data",
+      "record",
+      "computer",
+      "software"
+     ]
+    },
+    "terms": [
+     "logger",
+     "data",
+     "record",
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   }
+  },
+  {
+   "name": "power",
+   "block": "power",
+   "purpose": "battery or supply sized for the runtime",
+   "origin": "archetype: weather station; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "model_name": "battery_pack",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "solar"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "solar"
+     ]
+    },
+    "terms": [
+     "power",
+     "solar",
+     "battery",
+     "supply"
+    ]
+   },
+   "args": {
+    "duty": {
+     "value": 0.05,
+     "source": "estimate",
+     "words": "logging every 5 minutes with minimal processing between logs"
+    },
+    "runtime_h": {
+     "value": 168.0,
+     "source": "estimate",
+     "words": "one week"
+    }
+   }
+  },
+  {
+   "name": "electronics box",
+   "block": "enclosure",
+   "purpose": "weatherproof box for the electronics",
+   "origin": "archetype: weather station",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "enclosure",
+      "box"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "box"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "box",
+     "housing",
+     "case"
+    ]
+   }
+  }
+ ],
+ "parts_functions": [
+  {
+   "subassembly": "sensors",
+   "block": "sensing",
+   "part": "sensor",
+   "function": "the cheapest sensor that covers the quantity, range and accuracy",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "radiation shield",
+   "block": "structure",
+   "part": "printed frame",
+   "function": "the load path: sized from the forces on it by beam bending",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "radiation shield",
+   "block": "structure",
+   "part": "fasteners",
+   "function": "join the printed parts and hold bought parts to them",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "controller",
+   "block": "controller",
+   "part": "microcontroller board",
+   "function": "the cheapest board with the pins, buses and radio the design needs",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "power",
+   "block": "power",
+   "part": "battery or supply",
+   "function": "energy for the runtime, or a wall supply",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "power",
+   "block": "power",
+   "part": "regulator or charger",
+   "function": "makes the rails the parts need, charges the battery",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "electronics box",
+   "block": "enclosure",
+   "part": "printed box and lid",
+   "function": "walls, standoffs and lid drawn around the chosen boards",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "electronics box",
+   "block": "enclosure",
+   "part": "screws and inserts",
+   "function": "hold the lid and the boards",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  }
+ ]
+}

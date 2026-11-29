@@ -1,0 +1,1385 @@
+{
+ "id": "pcb_signal.iec60664_creepage",
+ "title": "IEC 60664-1 Table F.4: minimum creepage (mm) vs working voltage, pollution degree, material group",
+ "description": "Creepage distance (along the insulating surface) for BASIC insulation to avoid tracking, by rms working voltage, pollution degree and insulating-material group (I: CTI >= 600, II: 400-600, IIIa: 175-400, IIIb: 100-175; most FR-4 is IIIa). Reinforced insulation: twice the value. General-insulation columns (the separate printed-wiring-material columns are not included).",
+ "confidence": "low",
+ "key": [
+  "column"
+ ],
+ "axis": "voltage",
+ "interpolation": "none",
+ "columns": {
+  "column": {
+   "type": "text",
+   "description": "pd1: pollution degree 1, all material groups; pd2_mg1: pollution degree 2, material group I; pd2_mg2: pollution degree 2, material group II; pd2_mg3: pollution degree 2, material group III (IIIa and IIIb); pd3_mg1: pollution degree 3, material group I; pd3_mg2: pollution degree 3, material group II; pd3_mg3: pollution degree 3, material group III (IIIa and IIIb)"
+  },
+  "voltage": {
+   "unit": "V",
+   "description": "rms working voltage (row value; use the next higher row)"
+  },
+  "creepage": {
+   "unit": "mm",
+   "description": "minimum creepage distance, basic insulation"
+  }
+ },
+ "sources": {
+  "iec60664": {
+   "citation": "IEC 60664-1:2007 (Ed. 2.0), Insulation coordination for equipment within low-voltage systems - Part 1: Principles, requirements and tests",
+   "url": ""
+  },
+  "ti_slup419": {
+   "citation": "Texas Instruments SLUP419, 'Demystifying Clearance and Creepage Distance for High-Voltage End Equipment', Power Supply Design Seminar (March 2024)",
+   "url": "https://www.ti.com/lit/pdf/slup419"
+  }
+ },
+ "notes": [
+  "only rows 63, 400, 800 and 1000 V of the pollution degree 1 and 2 columns are confirmed (TI SLUP419 Table 3, medium confidence); every other cell is low confidence and must be checked against the standard before use in a safety design",
+  "material groups by CTI per TI SLUP419 Table 1 / IEC 60664-1: I >= 600, II 400-600, IIIa 175-400, IIIb 100-175 (or not specified)",
+  "creepage must also be at least the required clearance"
+ ],
+ "rows": [
+  {
+   "column": "pd1",
+   "voltage": 10,
+   "creepage": 0.08,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 10 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 12.5,
+   "creepage": 0.09,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 12.5 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 16,
+   "creepage": 0.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 16 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 20,
+   "creepage": 0.11,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 20 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 25,
+   "creepage": 0.125,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 25 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 32,
+   "creepage": 0.14,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 32 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 40,
+   "creepage": 0.16,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 40 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 50,
+   "creepage": 0.18,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 50 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 63,
+   "creepage": 0.2,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 1, all material groups, 63 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd1",
+   "voltage": 80,
+   "creepage": 0.22,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 80 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 100,
+   "creepage": 0.25,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 100 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 125,
+   "creepage": 0.28,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 125 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 160,
+   "creepage": 0.32,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 160 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 200,
+   "creepage": 0.42,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 200 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 250,
+   "creepage": 0.56,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 250 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 320,
+   "creepage": 0.75,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 320 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 400,
+   "creepage": 1.0,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 1, all material groups, 400 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd1",
+   "voltage": 500,
+   "creepage": 1.3,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 500 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 630,
+   "creepage": 1.8,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 1, all material groups, 630 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd1",
+   "voltage": 800,
+   "creepage": 2.4,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 1, all material groups, 800 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd1",
+   "voltage": 1000,
+   "creepage": 3.2,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 1, all material groups, 1000 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 10,
+   "creepage": 0.4,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 10 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 12.5,
+   "creepage": 0.42,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 12.5 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 16,
+   "creepage": 0.45,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 16 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 20,
+   "creepage": 0.48,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 20 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 25,
+   "creepage": 0.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 25 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 32,
+   "creepage": 0.53,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 32 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 40,
+   "creepage": 0.56,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 40 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 50,
+   "creepage": 0.6,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 50 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 63,
+   "creepage": 0.63,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group I, 63 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 80,
+   "creepage": 0.67,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 80 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 100,
+   "creepage": 0.71,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 100 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 125,
+   "creepage": 0.75,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 125 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 160,
+   "creepage": 0.8,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 160 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 200,
+   "creepage": 1.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 200 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 250,
+   "creepage": 1.25,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 250 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 320,
+   "creepage": 1.6,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 320 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 400,
+   "creepage": 2.0,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group I, 400 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 500,
+   "creepage": 2.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 500 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 630,
+   "creepage": 3.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group I, 630 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 800,
+   "creepage": 4.0,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group I, 800 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg1",
+   "voltage": 1000,
+   "creepage": 5.0,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group I, 1000 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 10,
+   "creepage": 0.4,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 10 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 12.5,
+   "creepage": 0.42,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 12.5 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 16,
+   "creepage": 0.45,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 16 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 20,
+   "creepage": 0.48,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 20 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 25,
+   "creepage": 0.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 25 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 32,
+   "creepage": 0.53,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 32 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 40,
+   "creepage": 0.8,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 40 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 50,
+   "creepage": 0.85,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 50 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 63,
+   "creepage": 0.9,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group II, 63 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 80,
+   "creepage": 0.95,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 80 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 100,
+   "creepage": 1.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 100 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 125,
+   "creepage": 1.05,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 125 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 160,
+   "creepage": 1.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 160 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 200,
+   "creepage": 1.4,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 200 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 250,
+   "creepage": 1.8,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 250 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 320,
+   "creepage": 2.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 320 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 400,
+   "creepage": 2.8,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group II, 400 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 500,
+   "creepage": 3.6,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 500 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 630,
+   "creepage": 4.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group II, 630 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 800,
+   "creepage": 5.6,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group II, 800 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg2",
+   "voltage": 1000,
+   "creepage": 7.1,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group II, 1000 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 10,
+   "creepage": 0.4,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 10 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 12.5,
+   "creepage": 0.42,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 12.5 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 16,
+   "creepage": 0.45,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 16 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 20,
+   "creepage": 0.48,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 20 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 25,
+   "creepage": 0.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 25 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 32,
+   "creepage": 0.53,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 32 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 40,
+   "creepage": 1.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 40 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 50,
+   "creepage": 1.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 50 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 63,
+   "creepage": 1.25,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group III (IIIa and IIIb), 63 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 80,
+   "creepage": 1.3,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 80 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 100,
+   "creepage": 1.4,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 100 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 125,
+   "creepage": 1.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 125 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 160,
+   "creepage": 1.6,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 160 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 200,
+   "creepage": 2.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 200 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 250,
+   "creepage": 2.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 250 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 320,
+   "creepage": 3.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 320 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 400,
+   "creepage": 4.0,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group III (IIIa and IIIb), 400 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 500,
+   "creepage": 5.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 500 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 630,
+   "creepage": 6.3,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 2, material group III (IIIa and IIIb), 630 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 800,
+   "creepage": 8.0,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group III (IIIa and IIIb), 800 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd2_mg3",
+   "voltage": 1000,
+   "creepage": 10.0,
+   "source": "ti_slup419",
+   "locator": "Table 3 (subset of IEC 60664-1 Table F.4), pollution degree 2, material group III (IIIa and IIIb), 1000 V rms",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 3, a subset of IEC 60664-1 Table F.4"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 10,
+   "creepage": 1.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 10 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 12.5,
+   "creepage": 1.05,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 12.5 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 16,
+   "creepage": 1.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 16 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 20,
+   "creepage": 1.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 20 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 25,
+   "creepage": 1.25,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 25 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 32,
+   "creepage": 1.3,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 32 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 40,
+   "creepage": 1.4,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 40 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 50,
+   "creepage": 1.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 50 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 63,
+   "creepage": 1.6,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 63 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 80,
+   "creepage": 1.7,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 80 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 100,
+   "creepage": 1.8,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 100 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 125,
+   "creepage": 1.9,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 125 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 160,
+   "creepage": 2.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 160 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 200,
+   "creepage": 2.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 200 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 250,
+   "creepage": 3.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 250 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 320,
+   "creepage": 4.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 320 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 400,
+   "creepage": 5.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 400 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 500,
+   "creepage": 6.3,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 500 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 630,
+   "creepage": 8.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 630 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 800,
+   "creepage": 10.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 800 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg1",
+   "voltage": 1000,
+   "creepage": 12.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group I, 1000 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 10,
+   "creepage": 1.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 10 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 12.5,
+   "creepage": 1.05,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 12.5 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 16,
+   "creepage": 1.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 16 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 20,
+   "creepage": 1.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 20 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 25,
+   "creepage": 1.25,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 25 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 32,
+   "creepage": 1.3,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 32 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 40,
+   "creepage": 1.6,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 40 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 50,
+   "creepage": 1.7,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 50 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 63,
+   "creepage": 1.8,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 63 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 80,
+   "creepage": 1.9,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 80 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 100,
+   "creepage": 2.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 100 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 125,
+   "creepage": 2.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 125 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 160,
+   "creepage": 2.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 160 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 200,
+   "creepage": 2.8,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 200 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 250,
+   "creepage": 3.6,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 250 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 320,
+   "creepage": 4.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 320 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 400,
+   "creepage": 5.6,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 400 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 500,
+   "creepage": 7.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 500 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 630,
+   "creepage": 9.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 630 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 800,
+   "creepage": 11.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 800 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg2",
+   "voltage": 1000,
+   "creepage": 14.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group II, 1000 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 10,
+   "creepage": 1.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 10 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 12.5,
+   "creepage": 1.05,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 12.5 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 16,
+   "creepage": 1.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 16 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 20,
+   "creepage": 1.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 20 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 25,
+   "creepage": 1.25,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 25 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 32,
+   "creepage": 1.3,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 32 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 40,
+   "creepage": 1.8,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 40 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 50,
+   "creepage": 1.9,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 50 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 63,
+   "creepage": 2.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 63 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 80,
+   "creepage": 2.1,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 80 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 100,
+   "creepage": 2.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 100 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 125,
+   "creepage": 2.4,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 125 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 160,
+   "creepage": 2.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 160 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 200,
+   "creepage": 3.2,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 200 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 250,
+   "creepage": 4.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 250 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 320,
+   "creepage": 5.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 320 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 400,
+   "creepage": 6.3,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 400 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 500,
+   "creepage": 8.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 500 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 630,
+   "creepage": 10.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 630 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 800,
+   "creepage": 12.5,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 800 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  },
+  {
+   "column": "pd3_mg3",
+   "voltage": 1000,
+   "creepage": 16.0,
+   "source": "iec60664",
+   "locator": "Table F.4 (creepage distances to avoid failure due to tracking), pollution degree 3, material group III (IIIa and IIIb), 1000 V rms",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.4 from memory; NOT cross-checked"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "column": "pd2_mg1"
+   },
+   "at": "400 V",
+   "column": "creepage",
+   "expected": 2.0,
+   "source": "TI SLUP419 (2024) Table 3: 400 V, pollution degree 2, material group I -> 2.0 mm"
+  },
+  {
+   "where": {
+    "column": "pd2_mg3"
+   },
+   "at": "1000 V",
+   "column": "creepage",
+   "expected": 10.0,
+   "source": "TI SLUP419 (2024) Table 3: 1000 V, PD2, material group III -> 10.0 mm"
+  }
+ ]
+}

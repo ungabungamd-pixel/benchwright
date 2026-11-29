@@ -1,0 +1,320 @@
+{
+ "checked": "2026-11-28",
+ "hits": {
+  "LEDs": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "light",
+     "led"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "light"
+    ]
+   },
+   "terms": [
+    "light",
+    "illuminat",
+    "led",
+    "leds"
+   ]
+  },
+  "battery or supply": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "power"
+    ]
+   },
+   "terms": [
+    "power",
+    "battery",
+    "supply"
+   ]
+  },
+  "bearing": {
+   "found": {},
+   "terms": [
+    "turntable",
+    "rotat",
+    "motor",
+    "bearing"
+   ]
+  },
+  "buttons": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "control"
+    ]
+   },
+   "terms": [
+    "button",
+    "control",
+    "buttons"
+   ]
+  },
+  "camera module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "camera",
+     "photograph",
+     "image"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "camera",
+     "photograph",
+     "image"
+    ]
+   },
+   "terms": [
+    "camera",
+    "photograph",
+    "image",
+    "module"
+   ]
+  },
+  "display module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "display",
+     "screen"
+    ]
+   },
+   "terms": [
+    "display",
+    "screen",
+    "module"
+   ]
+  },
+  "fasteners": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "mount",
+     "position",
+     "tripod",
+     "frame"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "mount",
+     "position",
+     "tripod",
+     "frame"
+    ]
+   },
+   "terms": [
+    "mount",
+    "position",
+    "tripod",
+    "frame",
+    "housing",
+    "stand",
+    "fasteners"
+   ]
+  },
+  "load cell": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "cell"
+    ]
+   },
+   "terms": [
+    "load cell",
+    "strain gauge",
+    "load",
+    "cell"
+   ]
+  },
+  "load-cell amplifier": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "cell"
+    ]
+   },
+   "terms": [
+    "load cell",
+    "strain gauge",
+    "load",
+    "cell",
+    "amplifier"
+   ]
+  },
+  "microcontroller board": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software",
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "computer",
+     "software",
+     "control",
+     "electronic"
+    ]
+   },
+   "terms": [
+    "computer",
+    "software",
+    "control",
+    "microcontroller",
+    "controller",
+    "electronic",
+    "board"
+   ]
+  },
+  "motor": {
+   "found": {},
+   "terms": [
+    "turntable",
+    "rotat",
+    "motor"
+   ]
+  },
+  "motor driver": {
+   "found": {},
+   "terms": [
+    "turntable",
+    "rotat",
+    "motor",
+    "driver"
+   ]
+  },
+  "printed box and lid": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "case"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "case"
+    ]
+   },
+   "terms": [
+    "base",
+    "housing",
+    "enclosure",
+    "case",
+    "box",
+    "printed"
+   ]
+  },
+  "printed frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "mount",
+     "position",
+     "tripod",
+     "frame"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "mount",
+     "position",
+     "tripod",
+     "frame"
+    ]
+   },
+   "terms": [
+    "mount",
+    "position",
+    "tripod",
+    "frame",
+    "housing",
+    "stand",
+    "printed"
+   ]
+  },
+  "printed platter or rotor": {
+   "found": {},
+   "terms": [
+    "turntable",
+    "rotat",
+    "motor",
+    "printed",
+    "platter",
+    "rotor"
+   ]
+  },
+  "real-time clock": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "real",
+     "time"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "real",
+     "time"
+    ]
+   },
+   "terms": [
+    "clock",
+    "timer",
+    "real",
+    "time"
+   ]
+  },
+  "regulator or charger": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "power"
+    ]
+   },
+   "terms": [
+    "power",
+    "battery",
+    "supply",
+    "regulator",
+    "charger"
+   ]
+  },
+  "screws and inserts": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "case"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "case"
+    ]
+   },
+   "terms": [
+    "base",
+    "housing",
+    "enclosure",
+    "case",
+    "box",
+    "screws",
+    "inserts"
+   ]
+  },
+  "sensor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "sensor"
+    ]
+   },
+   "terms": [
+    "sensor"
+   ]
+  },
+  "wood screws": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "bolt"
+    ],
+    "https://en.wikipedia.org/wiki/Photogrammetry": [
+     "anchor"
+    ]
+   },
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "wood",
+    "screws"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/3D_scanning",
+  "https://en.wikipedia.org/wiki/Photogrammetry"
+ ]
+}

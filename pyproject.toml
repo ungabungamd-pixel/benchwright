@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchwright"
+version = "0.1.0"
+description = "A local engineering agent on AMD Lemonade: Router-picked models, cited calculators for every number"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = []            # the agent, the Lemonade client and engcalc are standard library only
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]           # only for `benchwright mcp`
+# CAD: cadforge (CadQuery parts, rule checks, assembly, exports, slicer plates). cadquery 2.8 needs OCP < 8.
+cad = [
+  "cadquery==2.8.0", "cadquery-ocp==7.9.3.1.1", "trimesh", "rtree", "shapely>=2.1", "manifold3d", "scipy",
+  "pyyaml>=6", "pydantic>=2.7", "matplotlib>=3.8",   # matplotlib: renders and the build book
+  "gerbonara>=1.6", "pillow",                          # gerbonara: reads the Gerbers back; pillow: images
+]
+evidence = ["psutil"]       # only for `design --evidence` on Windows and macOS (Linux reads /proc)
+dev = ["pillow", "pytest"]   # pillow only to regenerate the example drawing
+
+[project.scripts]
+benchwright = "benchwright.cli:main"
+
+[tool.setuptools.packages.find]
+where = [".", "engcalc"]
+include = ["benchwright*", "engcalc*", "cadforge*", "forge_interfaces*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+benchwright = ["configs/*.toml", "design/data/*.json"]
+engcalc = ["domains/*/tables/*.json"]
+cadforge = ["rules/*.yaml", "tables/*.yaml", "profiles/*.yaml", "profiles/printers/*.yaml", "catalog/*.yaml",
+            "assembly/fcscripts/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: long CAD runs"]

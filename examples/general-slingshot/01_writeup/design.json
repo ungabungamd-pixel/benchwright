@@ -1,0 +1,639 @@
+{
+ "spec": {
+  "request": "a slingshot",
+  "title": "slingshot",
+  "needs": [],
+  "flags": [],
+  "budget_usd": null,
+  "source": {
+   "title": "rules",
+   "needs": "rules",
+   "flags": "rules"
+  },
+  "notes": []
+ },
+ "parts": {
+  "frame and fork": [],
+  "bands and pouch": [
+   {
+    "role": "elastic bands",
+    "id": "latex-tube-1745-simpleshot-10m",
+    "name": "SimpleShot Premium latex tube 1745, 10 m",
+    "qty": 1,
+    "unit_price": 8.99,
+    "why": "cut two 267 mm lengths"
+   },
+   {
+    "role": "pouch",
+    "id": "simpleshot-pit-microfiber-pouch-12",
+    "name": "SimpleShot Pit Microfiber Slingshot Pouch, 12-pack (Large, for 3/8 in ammo)",
+    "qty": 1,
+    "unit_price": 3.74,
+    "why": "holds the shot"
+   },
+   {
+    "role": "safety glasses",
+    "id": "liberty-1715c-inox-fuse-safety-glasses",
+    "name": "Liberty Safety 1715C iNOX Fuse I Rimless safety glasses, clear lens (Full Source)",
+    "qty": 1,
+    "unit_price": 1.19,
+    "why": "a band or a shot can come back at the face"
+   }
+  ],
+  "ammunition": [
+   {
+    "role": "shot",
+    "id": "ammo-steel-3-8in-keepshooting-75",
+    "name": "3/8\" (9.5 mm) steel slingshot ammo, 75-count (Keep Shooting)",
+    "qty": 1,
+    "unit_price": 5.0,
+    "why": "75 per pack"
+   }
+  ]
+ },
+ "numbers": {
+  "vision": {
+   "score": 2,
+   "issues": [
+    "The Y-shaped structure lacks a clear pivot point or axle, making it impossible to function as a slingshot frame.",
+    "The two arms are identical in length and shape, which is mechanically unsound for a slingshot that requires asymmetrical tension.",
+    "The central junction is too thick and bulky, likely causing interference with the rubber band and preventing smooth operation.",
+    "There are no mounting holes or attachment points visible for securing the frame to a handle or base.",
+    "The overall proportions are unbalanced; the arms are too long relative to the central hub, suggesting poor structural integrity."
+   ]
+  },
+  "subassemblies": {
+   "frame and fork": {},
+   "bands and pouch": {
+    "force_per_band_n": 14.3768,
+    "energy_per_band_j": 4.4236,
+    "speed_mps": 40.212,
+    "band_l0_mm": 266.6667,
+    "band_mass_g": 6.7627,
+    "speed_low_mps": 36.4561,
+    "speed_high_mps": 47.0646,
+    "band_area_mm2": 13.6345,
+    "ammo_g": 3.5,
+    "shot_energy_j": 2.8297596875656783,
+    "draw_force_n": 28.75,
+    "range_no_drag_m": 166.375273320454,
+    "range_m": 103.8,
+    "range_angle_deg": 40,
+    "drag_coefficient": 0.439
+   },
+   "ammunition": {
+    "ammo_mm": 9.5,
+    "ammo_g": 3.5
+   }
+  },
+  "assumptions": [
+   {
+    "key": "ammo_mm",
+    "value": 10.0,
+    "unit": "mm",
+    "why": "the planner model's estimate for this project (standard small ball size)",
+    "source": "planner (estimate)"
+   },
+   {
+    "key": "draw_length_m",
+    "value": 0.8,
+    "unit": "m",
+    "why": "the planner model's estimate for this project (standard adult draw length)",
+    "source": "planner (estimate)"
+   },
+   {
+    "key": "stretch_at_full_draw",
+    "value": 3.0,
+    "unit": "1",
+    "why": "the planner model's estimate for this project (moderate stretch ratio suitable for full draw energy storage)",
+    "source": "planner (estimate)"
+   },
+   {
+    "key": "band_return_efficiency",
+    "value": 0.8,
+    "unit": "1",
+    "why": "share of the stored energy a latex band gives back on release (hysteresis loss); taken as 80 %",
+    "source": ""
+   },
+   {
+    "key": "latex_shear_modulus_mpa",
+    "value": 0.365,
+    "unit": "MPa",
+    "why": "small-strain shear modulus of natural rubber: the neo-Hookean fit to Treloar's data (Destrade et al. 2017, Table 1, 3.7235 kgf/cm2); published values run 0.3 MPa (Engineering ToolBox) to about 0.5 MPa (a latex-sheet datasheet), and the report shows the shot speed at both ends",
+    "source": ""
+   },
+   {
+    "key": "band_effective_mass",
+    "value": "1/3",
+    "unit": "of the band mass",
+    "why": "a stretched band moving with the pouch carries a third of its own mass at the pouch's speed (the effective mass of a uniform spring, Rayleigh; https://en.wikipedia.org/wiki/Effective_mass_(spring%E2%80%93mass_system))",
+    "source": ""
+   },
+   {
+    "key": "cut_band_width_mm",
+    "value": 20.0,
+    "unit": "mm",
+    "why": "width to cut flat bands from a latex sheet",
+    "source": ""
+   },
+   {
+    "key": "latex_density",
+    "value": 930,
+    "unit": "kg/m^3",
+    "why": "natural rubber latex (gum rubber)",
+    "source": ""
+   },
+   {
+    "key": "pouch_mass_g",
+    "value": 3.0,
+    "unit": "g",
+    "why": "the planner model's estimate for this project (typical mass for a standard rubber band pouch)",
+    "source": "planner (estimate)"
+   },
+   {
+    "key": "fork_sf",
+    "value": 3.0,
+    "unit": "1",
+    "why": "the planner model's estimate for this project (moderate safety margin for recreational use)",
+    "source": "planner (estimate)"
+   },
+   {
+    "key": "fork_arm_mm",
+    "value": 55.0,
+    "unit": "mm",
+    "why": "fork arm length from the crotch to the band slot",
+    "source": ""
+   },
+   {
+    "key": "fork_gap_mm",
+    "value": 80.0,
+    "unit": "mm",
+    "why": "inside width between the fork tips: clears the pouch and the shot with room for an off-centre release",
+    "source": ""
+   },
+   {
+    "key": "handle_len_mm",
+    "value": 100.0,
+    "unit": "mm",
+    "why": "grip length for a full hand (adult hand breadth is about 80 to 95 mm)",
+    "source": ""
+   },
+   {
+    "key": "handle_width_mm",
+    "value": 28.0,
+    "unit": "mm",
+    "why": "grip width (front to back of the handle)",
+    "source": ""
+   }
+  ],
+  "not_grounded": [],
+  "layout": {
+   "material": "pla",
+   "lid": "screws",
+   "ports_face": "front",
+   "mount": "none",
+   "vents": false,
+   "_source": {
+    "material": "model (agrees with the rules)",
+    "lid": "model (agrees with the rules)",
+    "ports_face": "model",
+    "mount": "model",
+    "vents": "model (agrees with the rules)"
+   }
+  },
+  "pins": {
+   "board": null,
+   "pins": [],
+   "source": null
+  },
+  "printed": [
+   {
+    "name": "frame",
+    "title": "printed slingshot frame (print flat, 100 % infill)",
+    "sub": "frame and fork",
+    "material": "pla",
+    "qty": 1,
+    "step": 1,
+    "color": "#ff6b2c",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "thickness_mm": 12,
+    "arm_w_mm": 15.0,
+    "gap_mm": 80.0,
+    "handle_w_mm": 28.0,
+    "handle_len_mm": 100.0,
+    "arm_len_mm": 55.0,
+    "slot_w_mm": 21.0,
+    "band_w_mm": 20,
+    "sections": [
+     {
+      "thickness_mm": 8,
+      "stress_mpa": 4.942,
+      "allow_mpa": 13.0,
+      "strength_mpa": 39.0,
+      "sf": 3.0,
+      "width_mm": 15.0,
+      "moment_nm": 0.7907
+     },
+     {
+      "thickness_mm": 12,
+      "stress_mpa": 4.707,
+      "allow_mpa": 13.0,
+      "strength_mpa": 39.0,
+      "sf": 3.0,
+      "width_mm": 28.0,
+      "moment_nm": 3.1629
+     }
+    ],
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\cad\\frame.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\cad\\frame.stl",
+    "volume_cm3": 77.38,
+    "mass_g": 96.0,
+    "price_each": 2.3,
+    "infill": 1.0,
+    "bbox_mm": [
+     106.9,
+     185.1,
+     12.0
+    ],
+    "wall_measured_mm": 10.32
+   }
+  ],
+  "learned_used": [
+   "learned.neo_hookean_uniaxial_energy",
+   "learned.neo_hookean_uniaxial_force"
+  ],
+  "requirements": [
+   {
+    "id": "FUNC-FRAME-AND-FORK",
+    "label": "Function: frame and fork",
+    "words": "the Y-shaped frame held in the hand; the fork tips carry the bands",
+    "rule": "printed parts that pass their strength and print checks",
+    "measured": "printed slingshot frame (print flat, 100 % infill)",
+    "unit": "",
+    "by": "structure",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-BANDS-AND-POUCH",
+    "label": "Function: bands and pouch",
+    "words": "two elastic bands stretched at full draw store the energy; the pouch holds the shot",
+    "rule": "a part that does it, passing its checks",
+    "measured": "SimpleShot Premium latex tube 1745, 10 m, SimpleShot Pit Microfiber Slingshot Pouch, 12-pack (Large, for 3/8 in ammo)",
+    "unit": "",
+    "by": "elastic_launcher",
+    "ok": true,
+    "source": "breakdown"
+   }
+  ],
+  "unpriced": []
+ },
+ "bom": [
+  {
+   "ref": "elastic bands",
+   "name": "SimpleShot Premium latex tube 1745, 10 m",
+   "qty": 1,
+   "unit_price": 8.99,
+   "mass_g": 0.0,
+   "source": "https://simple-shot.com/products/premium-latex-tube",
+   "kind": "buy",
+   "note": "cut two 267 mm lengths",
+   "total": 8.99
+  },
+  {
+   "ref": "pouch",
+   "name": "SimpleShot Pit Microfiber Slingshot Pouch, 12-pack (Large, for 3/8 in ammo)",
+   "qty": 1,
+   "unit_price": 3.74,
+   "mass_g": 0.0,
+   "source": "https://simple-shot.com/products/pit-microfiber-pouch-by-simpleshot-12-pack",
+   "kind": "buy",
+   "note": "holds the shot",
+   "total": 3.74
+  },
+  {
+   "ref": "safety glasses",
+   "name": "Liberty Safety 1715C iNOX Fuse I Rimless safety glasses, clear lens (Full Source)",
+   "qty": 1,
+   "unit_price": 1.19,
+   "mass_g": 0.0,
+   "source": "https://www.fullsource.com/liberty-safety-1715c/",
+   "kind": "buy",
+   "note": "a band or a shot can come back at the face",
+   "total": 1.19
+  },
+  {
+   "ref": "shot",
+   "name": "3/8\" (9.5 mm) steel slingshot ammo, 75-count (Keep Shooting)",
+   "qty": 1,
+   "unit_price": 5.0,
+   "mass_g": 3.5,
+   "source": "https://www.keepshooting.com/3-8-steel-slingshot-ammo.html",
+   "kind": "buy",
+   "note": "75 per pack",
+   "total": 5.0
+  },
+  {
+   "ref": "frame",
+   "name": "printed slingshot frame (print flat, 100 % infill) (PLA, 96 g)",
+   "qty": 1,
+   "unit_price": 2.3,
+   "mass_g": 96.0,
+   "source": "printed: filament mass x the catalog filament price",
+   "kind": "print",
+   "note": "100 % infill",
+   "total": 2.3
+  }
+ ],
+ "cost_usd": 21.22,
+ "checks": [
+  {
+   "id": "SEL-BANDS",
+   "ok": true,
+   "message": "SimpleShot Premium latex tube 1745, 10 m: 40.2 m/s with 3.5 g shot, 2.8 J; draw force 29 N",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "SAFE-EYES",
+   "ok": true,
+   "message": "the shot carries 2.8 J: shoot only at a backstop, with safety glasses on, never at people or animals",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "STRUCT-FORK ARM",
+   "ok": true,
+   "message": "fork arm: 15 x 8 mm section, 4.9 MPa at 0.79 N*m against 13.0 MPa (39 MPa / 3)",
+   "stage": "housing",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "STRUCT-HANDLE",
+   "ok": true,
+   "message": "handle: 28 x 12 mm section, 4.7 MPa at 3.16 N*m against 13.0 MPa (39 MPa / 3)",
+   "stage": "housing",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-BED-FRAME",
+   "ok": true,
+   "message": "printed slingshot frame (print flat, 100 % infill): 106.9 x 185.1 x 12 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SOLID-FRAME",
+   "ok": true,
+   "message": "printed slingshot frame (print flat, 100 % infill): 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-WALL-FRAME",
+   "ok": true,
+   "message": "printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.32 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-INT",
+   "ok": true,
+   "message": "no two placed parts overlap",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-SLOT",
+   "ok": true,
+   "message": "band slots 21 mm for 20 mm bands",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-GAP",
+   "ok": true,
+   "message": "fork gap 80 mm against 4 x the shot (38 mm)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-VISION",
+   "ok": false,
+   "message": "vision model scored the renders 2/10: The Y-shaped structure lacks a clear pivot point or axle, making it impossible to function as a slingshot frame.; The two arms are identical in length and shape, which is mechanically unsound for a slingshot that requires asymmetrical tension.; The central junction is too thick and bulky, likely causing interference with the rubber band and preventing smooth operation.; There are no mounting holes or attachment points visible for securing the frame to a handle or base.; The overall proportions are unbalanced; the arms are too long relative to the central hub, suggesting poor structural integrity.",
+   "stage": "review",
+   "severity": "warn",
+   "value": null,
+   "limit": null
+  }
+ ],
+ "files": {
+  "render_iso": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\assembly_iso.png",
+  "render_front": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\assembly_front.png",
+  "render_top": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\assembly_top.png",
+  "render_exploded": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\assembly_exploded.png",
+  "render_part_frame": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\part_frame.png",
+  "report": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\project_report.pdf",
+  "build_book": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\manual\\build_book.pdf"
+ },
+ "breakdown": [
+  {
+   "name": "frame and fork",
+   "block": "structure",
+   "purpose": "the Y-shaped frame held in the hand; the fork tips carry the bands",
+   "origin": "archetype: slingshot",
+   "required": true,
+   "shape": "y_fork",
+   "params": {},
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "frame",
+      "fork",
+      "handle",
+      "y-shaped"
+     ]
+    },
+    "terms": [
+     "frame",
+     "fork",
+     "handle",
+     "y-shaped",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "args": {
+    "height_mm": {
+     "value": 150.0,
+     "source": "estimate",
+     "words": "standard adult hand height"
+    },
+    "load_kg": {
+     "value": 5.0,
+     "source": "estimate",
+     "words": "typical slingshot band tension"
+    },
+    "reach_mm": {
+     "value": 200.0,
+     "source": "estimate",
+     "words": "average arm extension for aiming"
+    },
+    "safety_factor": {
+     "value": 3.0,
+     "source": "estimate",
+     "words": "moderate safety margin for recreational use"
+    }
+   }
+  },
+  {
+   "name": "bands and pouch",
+   "block": "elastic_launcher",
+   "purpose": "two elastic bands stretched at full draw store the energy; the pouch holds the shot",
+   "origin": "archetype: slingshot; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "model_name": "Frame and Band",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "rubber",
+      "band",
+      "elastic",
+      "pouch",
+      "bands"
+     ]
+    },
+    "terms": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch",
+     "bands"
+    ]
+   },
+   "args": {
+    "draw_length_m": {
+     "value": 0.8,
+     "source": "estimate",
+     "words": "standard adult draw length"
+    },
+    "pouch_g": {
+     "value": 3.0,
+     "source": "estimate",
+     "words": "typical mass for a standard rubber band pouch"
+    },
+    "stretch": {
+     "value": 3.0,
+     "source": "estimate",
+     "words": "moderate stretch ratio suitable for full draw energy storage"
+    }
+   }
+  },
+  {
+   "name": "ammunition",
+   "block": "ammo",
+   "purpose": "the projectile the pouch releases",
+   "origin": "archetype: slingshot; model agrees",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "model_name": "Projectile",
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "projectile",
+      "ball"
+     ]
+    },
+    "terms": [
+     "projectile",
+     "stone",
+     "ball",
+     "shot",
+     "ammunition"
+    ]
+   },
+   "args": {
+    "ammo_mm": {
+     "value": 10.0,
+     "source": "estimate",
+     "words": "standard small ball size"
+    }
+   }
+  }
+ ],
+ "parts_functions": [
+  {
+   "subassembly": "frame and fork",
+   "block": "structure",
+   "part": "printed frame",
+   "function": "the load path: sized from the forces on it by beam bending",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "frame and fork",
+   "block": "structure",
+   "part": "fasteners",
+   "function": "join the printed parts and hold bought parts to them",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "bands and pouch",
+   "block": "elastic_launcher",
+   "part": "elastic bands",
+   "function": "stretched at full draw, store the shot's energy",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "bands and pouch",
+   "block": "elastic_launcher",
+   "part": "pouch",
+   "function": "holds the shot and releases it",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "ammunition",
+   "block": "ammo",
+   "part": "shot",
+   "function": "mass and size the bands are matched to",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  }
+ ]
+}

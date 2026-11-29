@@ -1,0 +1,230 @@
+{
+ "checked": "2026-11-28",
+ "hits": {
+  "battery or supply": {
+   "found": {},
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "buttons": {
+   "found": {},
+   "terms": [
+    "button",
+    "control",
+    "buttons"
+   ]
+  },
+  "elastic bands": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "rubber"
+    ]
+   },
+   "terms": [
+    "elastic",
+    "rubber",
+    "band",
+    "bands"
+   ]
+  },
+  "fasteners": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bracket",
+     "frame",
+     "mount",
+     "stand"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "bracket",
+     "arm",
+     "mount"
+    ]
+   },
+   "terms": [
+    "bracket",
+    "hook",
+    "arm",
+    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "fasteners"
+   ]
+  },
+  "gearmotors": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "wheel"
+    ]
+   },
+   "terms": [
+    "wheel",
+    "motor",
+    "gearmotors"
+   ]
+  },
+  "microSD module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "storage"
+    ]
+   },
+   "terms": [
+    "memory",
+    "storage",
+    "log",
+    "microsd",
+    "module"
+   ]
+  },
+  "microcontroller board": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software",
+    "board"
+   ]
+  },
+  "motor driver": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "wheel"
+    ]
+   },
+   "terms": [
+    "wheel",
+    "motor",
+    "driver"
+   ]
+  },
+  "pouch": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "rubber"
+    ]
+   },
+   "terms": [
+    "elastic",
+    "rubber",
+    "band",
+    "pouch"
+   ]
+  },
+  "printed box and lid": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "box"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box",
+    "printed"
+   ]
+  },
+  "printed frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bracket",
+     "frame",
+     "mount",
+     "stand"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "bracket",
+     "arm",
+     "mount"
+    ]
+   },
+   "terms": [
+    "bracket",
+    "hook",
+    "arm",
+    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "printed"
+   ]
+  },
+  "regulator or charger": {
+   "found": {},
+   "terms": [
+    "battery",
+    "power",
+    "supply",
+    "regulator",
+    "charger"
+   ]
+  },
+  "screws and inserts": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "box"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box",
+    "screws",
+    "inserts"
+   ]
+  },
+  "sensor": {
+   "found": {},
+   "terms": [
+    "sensor"
+   ]
+  },
+  "wheels": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "wheel",
+     "wheels"
+    ]
+   },
+   "terms": [
+    "wheel",
+    "motor",
+    "wheels"
+   ]
+  },
+  "wood screws": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "bolt",
+     "anchor",
+     "wood"
+    ],
+    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+     "wood"
+    ]
+   },
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "fasten",
+    "wood",
+    "screws"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bracket_(architecture)",
+  "https://en.wikipedia.org/wiki/Bicycle_parking_rack"
+ ]
+}

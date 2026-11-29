@@ -1,0 +1,21 @@
+ref,part,qty,unit_price_usd,total_usd,mass_g_each,kind,price_source,note
+motor,JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11),1,6.25,6.25,0,buy,https://www.robotshop.com/products/jsumo-uln2003a-stepper-motor-kit,cheapest motor (with its driver) giving 1.35 N*cm and fine enough steps
+bearing,"Rockler 4"" square low-profile lazy Susan bearing (Item #28969)",1,9.99,9.99,0,buy,https://rockler.com/low-profile-lazy-susans,carries the platter's weight
+camera module,"Raspberry Pi Camera Module 3 (standard, IMX708, autofocus)",1,29.25,29.25,0,buy,https://www.adafruit.com/product/5657,cheapest camera (with what it needs to run) resolving 0.1 mm
+LEDs,Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463),1,9.95,9.95,3.03,buy,https://www.adafruit.com/product/1463,cheapest addressable LEDs
+controller board,"Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",1,19.80,19.80,0,buy,https://www.adafruit.com/product/6008,"cheapest board with the pins, buses and radio needed"
+microsdhc,"SanDisk Ultra microSDHC 32 GB, Class 10 / UHS-I U1, blank (PiShop.us SKU 964)",1,13.95,13.95,0,buy,https://www.pishop.us/product/microsd-card-32-gb-class-10-blank/,the operating system card
+level shifter,4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit),1,3.95,3.95,0,buy,https://www.adafruit.com/product/757,5 V I2C parts on the 3.3 V bus; found by a one-time lookup
+level shifter,"74AHCT125 Quad Level-Shifter, 3 V to 5 V (Adafruit #1787)",1,1.50,1.50,0.9,buy,https://www.adafruit.com/product/1787,lifts the LED data line from 3.3 V to 5 V (WS2812 input high is 0.7 x VDD)
+USB supply,5V 2.5A Switching Power Supply with 20AWG MicroUSB Cable (Adafruit #1995),1,8.25,8.25,0,buy,https://www.adafruit.com/product/1995,"5 V for everything, into the controller's USB port"
+sensor,HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942),1,3.95,3.95,8.7,buy,https://www.adafruit.com/product/3942,cheapest per quantity covered: distance
+display,DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063),1,11.90,11.90,0,buy,https://www.dfrobot.com/product-135.html,cheapest display that shows a line of readings
+buttons,Tactile Button switch (6mm) x 20 pack (Adafruit #367),2,2.50,5.00,0,buy,https://www.adafruit.com/product/367,2 push buttons
+enclosure_box,"printed enclosure box (PLA, 114 g)",1,2.74,2.74,114.3,print,printed: filament mass x the catalog filament price,25 % infill
+enclosure_lid,"printed enclosure lid (PLA, 48 g)",1,1.16,1.16,48.4,print,printed: filament mass x the catalog filament price,25 % infill
+platter,"printed turntable platter, 120 mm (PLA, 39 g)",1,0.94,0.94,39.3,print,printed: filament mass x the catalog filament price,25 % infill
+camera_tower,"printed camera arm and column (PLA, 42 g)",1,1.00,1.00,41.5,print,printed: filament mass x the catalog filament price,25 % infill
+M3 HEAT-SET INSERT,"Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255)",1,5.95,5.95,0,hardware,https://www.adafruit.com/product/4255,4 used (lid screw inserts in the box corners); a pack of 50
+M3X8,"M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/1076/specs,8 used (4 lid screws and 4 board screws); a pack of 25
+M3X12,"M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/2696/specs,2 used (tower foot to the base); a pack of 25
+,TOTAL,,,140.29,256.1,,,

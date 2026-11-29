@@ -1,0 +1,33 @@
+{
+  "id": "manufacturing.min_bend_radius",
+  "title": "Minimum bend radius of sheet metals at room temperature, as a multiple of thickness T",
+  "description": "Minimum inside bend radius R_min/T for soft (annealed) and hard (cold-worked) conditions of common sheet metals (Kalpakjian & Schmid). Bends tighter than this risk cracking on the outer surface; cracking also depends on the bend line relative to the rolling direction.",
+  "confidence": "medium",
+  "key": ["material"],
+  "columns": {
+    "material": {"type": "text", "description": "row key"},
+    "name": {"type": "text", "description": "material as printed"},
+    "r_over_t_soft": {"unit": "1", "description": "R_min/T, soft (annealed) condition"},
+    "r_over_t_hard": {"unit": "1", "description": "R_min/T, hard (cold-worked) condition"}
+  },
+  "sources": {
+    "kalpakjian": {"citation": "S. Kalpakjian, S. R. Schmid, Manufacturing Engineering and Technology, 6th ed., Pearson Prentice Hall (2010)", "url": ""},
+    "ufl": {"citation": "University of Florida, Mechanical and Aerospace Engineering design lab, Sheet Metal Forming Processes (lecture notes reproducing the textbook table), accessed 2026", "url": "https://web.mae.ufl.edu/designlab/Lab%20Assignments/sheet_metal.pdf"}
+  },
+  "notes": [
+    "Rows tagged medium agree between the textbook table (as remembered) and the UF lecture-note reproduction; the titanium rows appear only in the textbook (from memory, not re-checked) and are UNVERIFIED."
+  ],
+  "rows": [
+    {"material": "aluminum_alloys", "name": "Aluminum alloys", "r_over_t_soft": 0, "r_over_t_hard": 6, "source": "kalpakjian", "locator": "Ch. 16 (sheet-metal forming), Table 16.3 (minimum bend radius)", "cell_sources": {"r_over_t_hard": {"source": "ufl", "locator": "slide 6, minimum bend radius table"}}},
+    {"material": "beryllium_copper", "name": "Beryllium copper", "r_over_t_soft": 0, "r_over_t_hard": 4, "source": "kalpakjian", "locator": "Ch. 16, Table 16.3", "cell_sources": {"r_over_t_hard": {"source": "ufl", "locator": "slide 6, minimum bend radius table"}}},
+    {"material": "brass_low_leaded", "name": "Brass, low-leaded", "r_over_t_soft": 0, "r_over_t_hard": 2, "source": "kalpakjian", "locator": "Ch. 16, Table 16.3", "cell_sources": {"r_over_t_hard": {"source": "ufl", "locator": "slide 6, minimum bend radius table"}}},
+    {"material": "magnesium", "name": "Magnesium", "r_over_t_soft": 5, "r_over_t_hard": 13, "source": "kalpakjian", "locator": "Ch. 16, Table 16.3", "cell_sources": {"r_over_t_hard": {"source": "ufl", "locator": "slide 6, minimum bend radius table"}}},
+    {"material": "steel_austenitic_stainless", "name": "Steels, austenitic stainless", "r_over_t_soft": 0.5, "r_over_t_hard": 6, "source": "kalpakjian", "locator": "Ch. 16, Table 16.3", "cell_sources": {"r_over_t_hard": {"source": "ufl", "locator": "slide 6, minimum bend radius table"}}},
+    {"material": "steel_low_carbon_low_alloy", "name": "Steels, low-carbon, low-alloy and HSLA", "r_over_t_soft": 0.5, "r_over_t_hard": 4, "source": "kalpakjian", "locator": "Ch. 16, Table 16.3", "cell_sources": {"r_over_t_hard": {"source": "ufl", "locator": "slide 6, minimum bend radius table (low carbon, low alloy)"}}},
+    {"material": "titanium", "name": "Titanium", "r_over_t_soft": 0.7, "r_over_t_hard": 3, "source": "kalpakjian", "locator": "Ch. 16, Table 16.3", "confidence": "unverified", "note": "from memory of the textbook table; not confirmed by a second source"},
+    {"material": "titanium_alloys", "name": "Titanium alloys", "r_over_t_soft": 2.6, "r_over_t_hard": 4, "source": "kalpakjian", "locator": "Ch. 16, Table 16.3", "confidence": "unverified", "note": "from memory of the textbook table; not confirmed by a second source"}
+  ],
+  "checks": [
+    {"where": {"material": "magnesium"}, "column": "r_over_t_hard", "expected": 13, "source": "UF sheet metal notes slide 6: Magnesium 5 T soft / 13 T hard"}
+  ]
+}

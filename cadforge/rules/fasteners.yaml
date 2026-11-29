@@ -1,0 +1,281 @@
+# cadforge rule rows, family 'fasteners' (CAD_RULES §18 schema = forge_interfaces.cad.RuleRow), rules-2026.11.26-draft1.
+# statement / src / conf / applies-to are copied from CAD_RULES.md; params / sev / inputs are the hand
+# encoding of the threshold column. `sev` values are expressions evaluated by cadforge.rules.classify over
+# params + inputs (eps = 1e-6 mm numerical noise floor). ${profile.x} / ${tables.x} resolve at check time.
+# Pinned by cadforge/tests/golden/test_rule_thresholds.py; drift-checked by cadforge/tests/test_rules_drift.py.
+- id: FAST-CLR-01
+  statement: Clearance holes follow ISO 273
+  level: part
+  process: [all]
+  sev:
+    ERROR: abs(d - (table_d + comp_d)) > tol + eps
+  params:
+    tol: 0.05
+    series_fdm_default: medium
+    hole_comp_radius: ${profile.hole_comp_radius}
+  inputs:
+    d: measured clearance hole diameter (mm)
+    table_d: iso273_clearance table value for the series
+    comp_d: diametral compensation applied (2 x hole_comp_radius for FDM, else 0)
+  check: cadforge.checks.fasteners.clearance
+  src: [iso273, mh31]
+  conf: S
+  waivable: true
+  fix_hint: use the stamped hole_clear port (AF-1); ISO 273 medium by default
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-TAP-01
+  statement: Tap drill = D − P (about 75 % thread)
+  level: part
+  process: [cnc, sheet]
+  sev:
+    ERROR: abs(d - table_d) > tol + eps
+  params:
+    tol: 0.05
+  inputs:
+    d: measured tap-drill hole diameter (mm)
+    table_d: tap_drill table value
+  check: cadforge.checks.fasteners.tap_drill
+  src: [mh31, tap]
+  conf: S
+  waivable: true
+  fix_hint: 'use the stamped hole_tap port (AF-1): tap drill = D - P'
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-SELFTAP-01
+  statement: Self-tapping screws into plastic
+  level: part
+  process: [fdm, im]
+  sev:
+    ERROR: abs(pilot_d - (pilot_factor_high_strength if high_strength else pilot_factor) * d) > pilot_tol + eps or boss_od
+      < boss_od_factor * d - eps or engagement < engagement_factor * d - eps
+  params:
+    pilot_factor: ${tables.self_tap.pilot_factor}
+    pilot_factor_high_strength: ${tables.self_tap.pilot_factor_high_strength}
+    pilot_tol: 0.05
+    boss_od_factor: ${tables.self_tap.boss_od_factor}
+    engagement_factor: ${tables.self_tap.engagement_factor}
+  inputs:
+    pilot_d: measured pilot diameter (mm)
+    d: screw nominal diameter (mm)
+    high_strength: high-strength plastic (0.88 d pilot option)
+    boss_od: boss outer diameter (mm)
+    engagement: thread engagement length (mm)
+  check: cadforge.checks.fasteners.self_tap
+  src: [ejot_pt, trf]
+  conf: V
+  waivable: true
+  fix_hint: 'use the stamped hole_selftap port: pilot 0.8 d, boss OD >= 2 d, engagement >= 2 d'
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-CBORE-01
+  statement: SHCS heads sit flush or below
+  level: part
+  process: [all]
+  sev:
+    ERROR: cbore_d < table_cbore_d - eps or depth < k + depth_margin - eps
+  params:
+    depth_margin: 0.4
+    fdm_diameter: max(din974, mh)
+  inputs:
+    cbore_d: measured counterbore diameter (mm)
+    table_cbore_d: 'cbore table diameter (FDM: max(din974, mh))'
+    depth: measured counterbore depth (mm)
+    k: ISO 4762 head height k (mm)
+  check: cadforge.checks.fasteners.counterbore
+  src: [din974, mh31]
+  conf: S diameters / D +0.4 depth margin. Both tables are golden-tested because they disagree for M4-M8.
+  waivable: true
+  fix_hint: 'use the stamped cbore port (AF-1/AF-4): diameter from the table, depth k + 0.4'
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-CSK-01
+  statement: Countersinks for ISO 10642 flat heads
+  level: part
+  process: [all]
+  sev:
+    WARN: has_csk_port
+  params: {}
+  inputs:
+    has_csk_port: the part has a csk port (the ISO 10642 table is not yet filled)
+  check: cadforge.checks.fasteners.countersink
+  src: [iso10642]
+  conf: U
+  waivable: true
+  fix_hint: use a counterbore (cbore port) until the ISO 10642 table is filled
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-NUT-01
+  statement: Nut traps
+  level: part
+  process: [fdm]
+  sev:
+    ERROR: abs(af - (table_s + 2 * gap)) > af_tol + eps or depth < table_m - eps
+  params:
+    af_tol: 0.05
+    gap: ${profile.gap_per_side.tight}
+    across_corners_factor: 1.1547
+  inputs:
+    af: measured across-flats of the hex pocket (mm)
+    table_s: iso4032_nut s
+    depth: pocket depth (mm)
+    table_m: iso4032_nut m
+  check: cadforge.checks.fasteners.nut_trap
+  src: [iso4032]
+  conf: S table / D gap
+  waivable: true
+  fix_hint: 'use the stamped nut_trap port (AF-1): AF = s + 2 x tight gap, depth >= m'
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-ENG-01
+  statement: Enough thread engagement
+  level: asm
+  process: [all]
+  sev:
+    ERROR: (hole_kind == 'insert' and engagement < insert_L - insert_margin - eps) or (hole_kind != 'insert' and engagement
+      < min_engagement_d[material_class] * d - eps)
+  params:
+    min_engagement_d:
+      steel: 1.0
+      cast_iron: 1.5
+      aluminium: 2.0
+      plastic_selftap: 2.0
+    insert_margin: 0.5
+  param_conf:
+    min_engagement_d.cast_iron: S
+    insert_margin: D
+  inputs:
+    hole_kind: '''tapped'' | ''selftap'' | ''insert'''
+    material_class: 'tapped/selftap: a key of min_engagement_d'
+    engagement: engaged thread length (mm)
+    d: screw nominal diameter (mm)
+    insert_L: heat-set insert length L (mm)
+  enums:
+    hole_kind: [tapped, selftap, insert]
+  check: cadforge.checks.fasteners.engagement
+  src: [nordlock, projmat, ejot_pt, trf]
+  conf: V / S (cast iron) / D (insert rule)
+  waivable: true
+  fix_hint: 'AF-2: next standard screw length that meets engagement without bottoming out'
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-LEN-01
+  statement: Screw length comes from the standard series
+  level: asm
+  process: [all]
+  sev:
+    ERROR: l not in lengths or l < grip + engagement_min - eps or (blind and tip_clearance < tip_clear_d * d - eps)
+  params:
+    lengths: ${tables.fasteners.iso4762_lengths}
+    tip_clear_d: 0.5
+  inputs:
+    l: screw length (mm, under the head)
+    grip: clamped length (mm)
+    engagement_min: FAST-ENG-01 minimum engagement for this hole (mm)
+    d: screw nominal diameter (mm)
+    blind: the screw ends in a blind hole
+    tip_clearance: distance from the screw tip to the blind-hole bottom (mm)
+  check: cadforge.checks.fasteners.length
+  src: [iso4762, shigley]
+  conf: S
+  waivable: true
+  fix_hint: AF-2 picks the smallest valid ISO 4762 length
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-BLIND-01
+  statement: Blind tapped holes
+  level: asm
+  process: [all]
+  sev:
+    ERROR: tip_clearance < tip_clear_d * d - eps or (cnc_tapped and tapped_length < cnc_tapped_min_d * d - eps)
+    INFO: cnc_tapped and tapped_length < cnc_tapped_info_d * d - eps
+  params:
+    tip_clear_d: 0.5
+    cnc_tapped_min_d: 1.5
+    cnc_tapped_info_d: 3.0
+  inputs:
+    tip_clearance: depth below the screw tip (mm)
+    d: screw nominal diameter (mm)
+    cnc_tapped: a CNC tapped blind hole
+    tapped_length: tapped thread length (mm)
+  check: cadforge.checks.fasteners.blind
+  src: [xometry_cnc, hubs_cnc]
+  conf: S / V
+  waivable: true
+  fix_hint: deepen the hole or shorten the screw (AF-2)
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-BOSS-01
+  statement: Boss OD around a fastener
+  level: part
+  process: [fdm, im]
+  sev:
+    ERROR: od < max(od_factor * d, insert_hole + 2 * insert_min_wall) - eps
+  params:
+    od_factor: 2.0
+  inputs:
+    od: boss outer diameter (mm)
+    d: screw nominal diameter (mm)
+    insert_hole: insert table hole (0 if no insert)
+    insert_min_wall: insert table min_wall (0 if no insert)
+  check: cadforge.checks.fasteners.boss
+  src: [ejot_pt, cnck]
+  conf: S
+  waivable: true
+  fix_hint: 'boss: auto gives OD = insert hole + 2 x min_wall'
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-EDGE-01
+  statement: Edge distance
+  level: part
+  process: [all]
+  sev:
+    ERROR: edge_class == 'fdm' and ligament < fdm_min_ligament - eps
+    WARN: edge_class == 'steel' and e_min < steel_edge_factor * d0 - eps
+  params:
+    fdm_min_ligament: 0.8
+    steel_edge_factor: 1.2
+  param_conf:
+    steel_edge_factor: U
+  inputs:
+    edge_class: '''fdm'' | ''steel'' | ''other'' (no FAST-EDGE-01 limit, e.g. machined aluminium; sheet metal is judged by
+      SM-HOLEEDGE-01)'
+    ligament: 'fdm: hole wall to outer skin (mm)'
+    e_min: 'steel: min(e1, e2) (mm)'
+    d0: 'steel: hole diameter (mm)'
+  enums:
+    edge_class: [fdm, steel, other]
+  check: cadforge.checks.fasteners.edge_distance
+  src: [xometry_sm, protolabs_sm, en1993]
+  conf: D (FDM) / V (sheet) / U (steel)
+  waivable: true
+  fix_hint: move the hole inward or grow the boss so >= 0.8 mm of wall remains
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-LT-01
+  statement: Bolt thread length (advice)
+  level: asm
+  process: [cnc, sheet]
+  sev:
+    INFO: metal_bolted
+  params:
+    d_factor: 2
+    add_upto_125: 6
+    add_upto_200: 12
+    add_over_200: 25
+    length_breaks: [125, 200]
+  inputs:
+    metal_bolted: the joint is a metal bolted joint
+  check: cadforge.checks.fasteners.bolt_thread_length
+  src: [shigley]
+  conf: U (from memory)
+  waivable: true
+  fix_hint: 'advice: L_T = 2d + 6 (L <= 125), 2d + 12 (125 < L <= 200), 2d + 25 (L > 200)'
+  tests: [golden/test_rule_thresholds.py]
+- id: FAST-PRELOAD-01
+  statement: Preload and torque (advice)
+  level: asm
+  process: [cnc, sheet]
+  sev:
+    INFO: metal_bolted
+  params:
+    fi_reusable: 0.75
+    fi_permanent: 0.9
+    torque_k: 0.2
+  inputs:
+    metal_bolted: the joint is a metal bolted joint
+  check: cadforge.checks.fasteners.preload
+  src: [shigley]
+  conf: U
+  waivable: true
+  fix_hint: 'advice: F_i = 0.75 F_p (reusable) / 0.90 F_p (permanent), F_p = A_t S_p, T = K F_i d with K ~ 0.2'
+  tests: [golden/test_rule_thresholds.py]

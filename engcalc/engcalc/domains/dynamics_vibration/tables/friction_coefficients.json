@@ -1,0 +1,38 @@
+{
+  "id": "dynamics_vibration.friction_coefficients",
+  "title": "Approximate coefficients of static and kinetic friction for common material pairs",
+  "description": "Dry (unless stated) Coulomb friction coefficients for common material pairs as tabulated in an introductory physics text. The source itself states that all values are approximate; real values depend strongly on surface finish, contamination, humidity, temperature and sliding speed.",
+  "confidence": "low",
+  "key": ["pair"],
+  "columns": {
+    "pair": {"type": "text", "description": "material pair (first material on second)"},
+    "mu_s_min": {"unit": "1", "description": "coefficient of static friction (lower value of the tabulated range)"},
+    "mu_s_max": {"unit": "1", "description": "coefficient of static friction (upper value of the tabulated range; equal to mu_s_min when a single value is given)"},
+    "mu_k": {"unit": "1", "description": "coefficient of kinetic friction"}
+  },
+  "sources": {
+    "sj9": {"citation": "R. A. Serway, J. W. Jewett Jr., Physics for Scientists and Engineers, 9th ed., Brooks/Cole Cengage Learning (2014)", "url": ""}
+  },
+  "notes": [
+    "The source states 'All values are approximate.' Use these numbers only for first estimates; measure or use supplier data for design.",
+    "Transcription re-checked row by row against the text of the 9th edition Table 5.1 by the independent domain verifier (2026-11): all 12 rows match. The table stays at LOW confidence because the source itself states that the values are approximate typical values and real friction coefficients depend strongly on surface condition (see the first note), not because of transcription doubt."
+  ],
+  "rows": [
+    {"pair": "rubber_on_concrete", "mu_s_min": 1.0, "mu_s_max": 1.0, "mu_k": 0.8, "source": "sj9", "locator": "Ch. 5, Table 5.1 (rubber on concrete)"},
+    {"pair": "steel_on_steel", "mu_s_min": 0.74, "mu_s_max": 0.74, "mu_k": 0.57, "source": "sj9", "locator": "Ch. 5, Table 5.1 (steel on steel)"},
+    {"pair": "aluminum_on_steel", "mu_s_min": 0.61, "mu_s_max": 0.61, "mu_k": 0.47, "source": "sj9", "locator": "Ch. 5, Table 5.1 (aluminum on steel)"},
+    {"pair": "glass_on_glass", "mu_s_min": 0.94, "mu_s_max": 0.94, "mu_k": 0.4, "source": "sj9", "locator": "Ch. 5, Table 5.1 (glass on glass)"},
+    {"pair": "copper_on_steel", "mu_s_min": 0.53, "mu_s_max": 0.53, "mu_k": 0.36, "source": "sj9", "locator": "Ch. 5, Table 5.1 (copper on steel)"},
+    {"pair": "wood_on_wood", "mu_s_min": 0.25, "mu_s_max": 0.5, "mu_k": 0.2, "source": "sj9", "locator": "Ch. 5, Table 5.1 (wood on wood, static 0.25-0.5)"},
+    {"pair": "waxed_wood_on_wet_snow", "mu_s_min": 0.14, "mu_s_max": 0.14, "mu_k": 0.1, "source": "sj9", "locator": "Ch. 5, Table 5.1 (waxed wood on wet snow)"},
+    {"pair": "waxed_wood_on_dry_snow", "mu_s_min": null, "mu_s_max": null, "mu_k": 0.04, "source": "sj9", "locator": "Ch. 5, Table 5.1 (waxed wood on dry snow; no static value tabulated)"},
+    {"pair": "metal_on_metal_lubricated", "mu_s_min": 0.15, "mu_s_max": 0.15, "mu_k": 0.06, "source": "sj9", "locator": "Ch. 5, Table 5.1 (metal on metal, lubricated)"},
+    {"pair": "teflon_on_teflon", "mu_s_min": 0.04, "mu_s_max": 0.04, "mu_k": 0.04, "source": "sj9", "locator": "Ch. 5, Table 5.1 (Teflon on Teflon)"},
+    {"pair": "ice_on_ice", "mu_s_min": 0.1, "mu_s_max": 0.1, "mu_k": 0.03, "source": "sj9", "locator": "Ch. 5, Table 5.1 (ice on ice)"},
+    {"pair": "synovial_joints_in_humans", "mu_s_min": 0.01, "mu_s_max": 0.01, "mu_k": 0.003, "source": "sj9", "locator": "Ch. 5, Table 5.1 (synovial joints in humans)"}
+  ],
+  "checks": [
+    {"where": {"pair": "steel_on_steel"}, "column": "mu_k", "expected": 0.57, "source": "Serway & Jewett 9e Table 5.1: steel on steel mu_k = 0.57"},
+    {"where": {"pair": "rubber on concrete"}, "column": "mu_s_min", "expected": 1.0, "source": "Serway & Jewett 9e Table 5.1: rubber on concrete mu_s = 1.0"}
+  ]
+}

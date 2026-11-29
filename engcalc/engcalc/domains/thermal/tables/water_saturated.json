@@ -1,0 +1,68 @@
+{
+  "id": "thermal.water_saturated",
+  "title": "Saturated liquid water: p_sat, v_f, h_fg, cp, viscosity, conductivity, Pr, surface tension, beta (273-450 K)",
+  "description": "Thermophysical properties of saturated water (liquid side) vs temperature, Incropera 7e Table A.6. Linear interpolation between rows; outside 273.15-450 K is refused. Density rho = 1/v_f.",
+  "confidence": "medium",
+  "key": [],
+  "axis": "T",
+  "interpolation": "linear",
+  "valid_range": "273.15-450 K, saturated liquid (p = p_sat)",
+  "columns": {
+    "T": {"unit": "K", "description": "temperature"},
+    "p_sat": {"unit": "Pa", "description": "saturation pressure", "interp": "log"},
+    "v_f": {"unit": "m^3/kg", "description": "specific volume of the saturated liquid (rho = 1/v_f)"},
+    "h_fg": {"unit": "J/kg", "description": "latent heat of vaporization"},
+    "cp_f": {"unit": "J/(kg*K)", "description": "specific heat of the liquid"},
+    "mu_f": {"unit": "Pa*s", "description": "dynamic viscosity of the liquid", "interp": "log"},
+    "k_f": {"unit": "W/(m*K)", "description": "thermal conductivity of the liquid"},
+    "pr_f": {"unit": "1", "description": "Prandtl number of the liquid"},
+    "sigma_f": {"unit": "N/m", "description": "surface tension (liquid-vapor)"},
+    "beta_f": {"unit": "1/K", "description": "volumetric thermal expansion coefficient of the liquid (negative below 277 K)"}
+  },
+  "sources": {
+    "inc7": {"citation": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, 7th ed., John Wiley & Sons (2011)", "url": ""}
+  },
+  "notes": [
+    "confidence 'medium' (273.15-380 K) / 'low' (385-450 K): transcribed, not re-read from the printed page; the tabulated Pr agrees with cp*mu/k to better than 1 % on every row where it is given except 285 K (1.3 %); p_sat agrees with IAPWS steam-table values to better than 1 %",
+    "p_sat and mu_f are interpolated linearly in ln(y) because they vary near-exponentially with T"
+  ],
+  "rows": [
+    {"T": 273.15, "p_sat": 611.0, "v_f": 0.001, "h_fg": 2502000.0, "cp_f": 4217.0, "mu_f": 0.00175, "k_f": 0.569, "pr_f": 12.99, "sigma_f": 0.0755, "beta_f": -6.805e-05, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 273.15 K)"},
+    {"T": 275.0, "p_sat": 697.0, "v_f": 0.001, "h_fg": 2497000.0, "cp_f": 4211.0, "mu_f": 0.001652, "k_f": 0.574, "pr_f": 12.22, "sigma_f": 0.0753, "beta_f": -3.274e-05, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 275 K)"},
+    {"T": 280.0, "p_sat": 990.0, "v_f": 0.001, "h_fg": 2485000.0, "cp_f": 4198.0, "mu_f": 0.001422, "k_f": 0.582, "pr_f": 10.26, "sigma_f": 0.0748, "beta_f": 4.604e-05, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 280 K)"},
+    {"T": 285.0, "p_sat": 1387.0, "v_f": 0.001, "h_fg": 2473000.0, "cp_f": 4189.0, "mu_f": 0.001225, "k_f": 0.59, "pr_f": 8.81, "sigma_f": 0.0743, "beta_f": 0.0001141, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 285 K)", "note": "tabulated Pr (8.81) and cp*mu/k (8.70) differ by 1.3 %; calculators compute Pr = cp*mu/k"},
+    {"T": 290.0, "p_sat": 1917.0, "v_f": 0.001001, "h_fg": 2461000.0, "cp_f": 4184.0, "mu_f": 0.00108, "k_f": 0.598, "pr_f": 7.56, "sigma_f": 0.0737, "beta_f": 0.000174, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 290 K)"},
+    {"T": 295.0, "p_sat": 2617.0, "v_f": 0.001002, "h_fg": 2449000.0, "cp_f": 4181.0, "mu_f": 0.000959, "k_f": 0.606, "pr_f": 6.62, "sigma_f": 0.0727, "beta_f": 0.0002275, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 295 K)"},
+    {"T": 300.0, "p_sat": 3531.0, "v_f": 0.001003, "h_fg": 2438000.0, "cp_f": 4179.0, "mu_f": 0.000855, "k_f": 0.613, "pr_f": 5.83, "sigma_f": 0.0717, "beta_f": 0.0002761, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 300 K)"},
+    {"T": 305.0, "p_sat": 4712.0, "v_f": 0.001005, "h_fg": 2426000.0, "cp_f": 4178.0, "mu_f": 0.000769, "k_f": 0.62, "pr_f": 5.2, "sigma_f": 0.0709, "beta_f": 0.0003206, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 305 K)"},
+    {"T": 310.0, "p_sat": 6221.0, "v_f": 0.001007, "h_fg": 2414000.0, "cp_f": 4178.0, "mu_f": 0.000695, "k_f": 0.628, "pr_f": 4.62, "sigma_f": 0.07, "beta_f": 0.0003619, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 310 K)"},
+    {"T": 315.0, "p_sat": 8132.0, "v_f": 0.001009, "h_fg": 2402000.0, "cp_f": 4179.0, "mu_f": 0.000631, "k_f": 0.634, "pr_f": 4.16, "sigma_f": 0.0692, "beta_f": 0.0004004, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 315 K)"},
+    {"T": 320.0, "p_sat": 10530.0, "v_f": 0.001011, "h_fg": 2390000.0, "cp_f": 4180.0, "mu_f": 0.000577, "k_f": 0.64, "pr_f": 3.77, "sigma_f": 0.0683, "beta_f": 0.0004367, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 320 K)"},
+    {"T": 325.0, "p_sat": 13510.0, "v_f": 0.001013, "h_fg": 2378000.0, "cp_f": 4182.0, "mu_f": 0.000528, "k_f": 0.645, "pr_f": 3.42, "sigma_f": 0.0675, "beta_f": 0.0004712, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 325 K)"},
+    {"T": 330.0, "p_sat": 17190.0, "v_f": 0.001016, "h_fg": 2366000.0, "cp_f": 4184.0, "mu_f": 0.000489, "k_f": 0.65, "pr_f": 3.15, "sigma_f": 0.0666, "beta_f": 0.000504, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 330 K)"},
+    {"T": 335.0, "p_sat": 21670.0, "v_f": 0.001018, "h_fg": 2354000.0, "cp_f": 4186.0, "mu_f": 0.000453, "k_f": 0.656, "pr_f": 2.88, "sigma_f": 0.0658, "beta_f": 0.0005355, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 335 K)"},
+    {"T": 340.0, "p_sat": 27130.0, "v_f": 0.001021, "h_fg": 2342000.0, "cp_f": 4188.0, "mu_f": 0.00042, "k_f": 0.66, "pr_f": 2.66, "sigma_f": 0.0649, "beta_f": 0.000566, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 340 K)"},
+    {"T": 345.0, "p_sat": 33720.0, "v_f": 0.001024, "h_fg": 2329000.0, "cp_f": 4191.0, "mu_f": 0.000389, "k_f": 0.664, "pr_f": 2.45, "sigma_f": 0.0641, "beta_f": 0.0005954, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 345 K)"},
+    {"T": 350.0, "p_sat": 41630.0, "v_f": 0.001027, "h_fg": 2317000.0, "cp_f": 4195.0, "mu_f": 0.000365, "k_f": 0.668, "pr_f": 2.29, "sigma_f": 0.0632, "beta_f": 0.0006242, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 350 K)"},
+    {"T": 355.0, "p_sat": 51000.0, "v_f": 0.00103, "h_fg": 2304000.0, "cp_f": 4199.0, "mu_f": 0.000343, "k_f": 0.671, "pr_f": 2.14, "sigma_f": 0.0623, "beta_f": 0.0006523, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 355 K)"},
+    {"T": 360.0, "p_sat": 62090.0, "v_f": 0.001034, "h_fg": 2291000.0, "cp_f": 4203.0, "mu_f": 0.000324, "k_f": 0.674, "pr_f": 2.02, "sigma_f": 0.0614, "beta_f": 0.0006979, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 360 K)"},
+    {"T": 365.0, "p_sat": 75140.0, "v_f": 0.001038, "h_fg": 2278000.0, "cp_f": 4209.0, "mu_f": 0.000306, "k_f": 0.677, "pr_f": 1.91, "sigma_f": 0.0605, "beta_f": 0.0007071, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 365 K)"},
+    {"T": 370.0, "p_sat": 90400.0, "v_f": 0.001041, "h_fg": 2265000.0, "cp_f": 4214.0, "mu_f": 0.000289, "k_f": 0.679, "pr_f": 1.8, "sigma_f": 0.0595, "beta_f": 0.0007287, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 370 K)"},
+    {"T": 373.15, "p_sat": 101330.0, "v_f": 0.001044, "h_fg": 2257000.0, "cp_f": 4217.0, "mu_f": 0.000279, "k_f": 0.68, "pr_f": null, "sigma_f": 0.0589, "beta_f": 0.0007501, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 373.15 K)", "note": "pr_f left null: the transcribed Pr (1.76) disagrees with cp*mu/k = 1.73 by 1.7 %; calculators compute Pr = cp*mu/k"},
+    {"T": 375.0, "p_sat": 108150.0, "v_f": 0.001045, "h_fg": 2252000.0, "cp_f": 4220.0, "mu_f": 0.000274, "k_f": 0.681, "pr_f": 1.7, "sigma_f": 0.0586, "beta_f": 0.000761, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 375 K)"},
+    {"T": 380.0, "p_sat": 128690.0, "v_f": 0.001049, "h_fg": 2239000.0, "cp_f": 4226.0, "mu_f": 0.00026, "k_f": 0.683, "pr_f": 1.61, "sigma_f": 0.0576, "beta_f": 0.000788, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 380 K)"},
+    {"T": 385.0, "p_sat": 152330.0, "v_f": 0.001053, "h_fg": 2225000.0, "cp_f": 4232.0, "mu_f": 0.000248, "k_f": 0.685, "pr_f": 1.53, "sigma_f": 0.0566, "beta_f": null, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 385 K)", "confidence": "low", "note": "row above 380 K transcribed with less certainty than the 273-380 K rows; beta_f not transcribed"},
+    {"T": 390.0, "p_sat": 179400.0, "v_f": 0.001058, "h_fg": 2212000.0, "cp_f": 4239.0, "mu_f": 0.000237, "k_f": 0.686, "pr_f": 1.47, "sigma_f": 0.0556, "beta_f": null, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 390 K)", "confidence": "low", "note": "row above 380 K transcribed with less certainty than the 273-380 K rows; beta_f not transcribed"},
+    {"T": 400.0, "p_sat": 245500.0, "v_f": 0.001067, "h_fg": 2183000.0, "cp_f": 4256.0, "mu_f": 0.000217, "k_f": 0.688, "pr_f": 1.34, "sigma_f": 0.0536, "beta_f": null, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 400 K)", "confidence": "low", "note": "row above 380 K transcribed with less certainty than the 273-380 K rows; beta_f not transcribed"},
+    {"T": 410.0, "p_sat": 330200.0, "v_f": 0.001077, "h_fg": 2153000.0, "cp_f": 4278.0, "mu_f": 0.0002, "k_f": 0.688, "pr_f": 1.24, "sigma_f": 0.0515, "beta_f": null, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 410 K)", "confidence": "low", "note": "row above 380 K transcribed with less certainty than the 273-380 K rows; beta_f not transcribed"},
+    {"T": 420.0, "p_sat": 437000.0, "v_f": 0.001088, "h_fg": 2123000.0, "cp_f": 4302.0, "mu_f": 0.000185, "k_f": 0.688, "pr_f": 1.16, "sigma_f": 0.0494, "beta_f": null, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 420 K)", "confidence": "low", "note": "row above 380 K transcribed with less certainty than the 273-380 K rows; beta_f not transcribed"},
+    {"T": 430.0, "p_sat": 569900.0, "v_f": 0.001099, "h_fg": 2091000.0, "cp_f": 4331.0, "mu_f": 0.000173, "k_f": 0.685, "pr_f": 1.09, "sigma_f": 0.0472, "beta_f": null, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 430 K)", "confidence": "low", "note": "row above 380 K transcribed with less certainty than the 273-380 K rows; beta_f not transcribed"},
+    {"T": 440.0, "p_sat": 733300.0, "v_f": 0.00111, "h_fg": 2059000.0, "cp_f": 4360.0, "mu_f": 0.000162, "k_f": 0.682, "pr_f": 1.04, "sigma_f": 0.0451, "beta_f": null, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 440 K)", "confidence": "low", "note": "row above 380 K transcribed with less certainty than the 273-380 K rows; beta_f not transcribed"},
+    {"T": 450.0, "p_sat": 931900.0, "v_f": 0.001123, "h_fg": 2024000.0, "cp_f": 4400.0, "mu_f": 0.000152, "k_f": 0.678, "pr_f": 0.99, "sigma_f": 0.0429, "beta_f": null, "source": "inc7", "locator": "Appendix A, Table A.6 (saturated water, 450 K)", "confidence": "low", "note": "row above 380 K transcribed with less certainty than the 273-380 K rows; beta_f not transcribed"}
+  ],
+  "checks": [
+    {"at": "300 K", "column": "k_f", "expected": 0.613, "rel_tol": 1e-12, "source": "Incropera 7e Table A.6: k_f(300 K) = 613e-3 W/(m*K)"},
+    {"at": "373.15 K", "column": "h_fg", "expected": 2257000.0, "rel_tol": 1e-12, "source": "Incropera 7e Table A.6: h_fg(373.15 K) = 2257 kJ/kg"},
+    {"at": "302.5 K", "column": "cp_f", "expected": 4178.5, "rel_tol": 1e-09, "source": "hand: (4179 + 4178)/2 = 4178.5 J/(kg*K)"}
+  ]
+}

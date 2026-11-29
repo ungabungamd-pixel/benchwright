@@ -1,0 +1,41 @@
+{
+  "id": "machine_elements.iso898_property_classes",
+  "title": "ISO 898-1 metric bolt property classes: proof, tensile and yield strength, endurance strength",
+  "description": "Minimum proof strength Sp, minimum tensile strength Sut and minimum yield strength Sy of carbon/alloy steel bolts, screws and studs by property class, plus the fully corrected endurance strength Se of rolled-thread bolts where Shigley Table 8-17 gives it.",
+  "confidence": "high",
+  "key": ["property_class"],
+  "columns": {
+    "property_class": {"type": "text", "description": "property class (class 8.8 is split at M16)"},
+    "d_min": {"unit": "mm", "description": "smallest nominal diameter the row applies to (inclusive)"},
+    "d_max": {"unit": "mm", "description": "largest nominal diameter the row applies to (inclusive)"},
+    "sp": {"unit": "MPa", "description": "minimum proof strength (proof stress)"},
+    "sut": {"unit": "MPa", "description": "minimum tensile strength"},
+    "sy": {"unit": "MPa", "description": "minimum yield strength (ReL or Rp0.2)"},
+    "se": {"unit": "MPa", "description": "fully corrected endurance strength, rolled threads (Shigley Table 8-17); null if not tabulated"}
+  },
+  "sources": {
+    "iso898": {"citation": "ISO 898-1:2013, Mechanical properties of fasteners made of carbon steel and alloy steel - Part 1: Bolts, screws and studs with specified property classes", "url": ""},
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": [
+    "Values transcribed from memory of ISO 898-1 Table 3 and cross-checked against Shigley Table 8-11 (classes 4.6, 4.8, 5.8, 8.8 > M16, 9.8, 10.9, 12.9 agree). Classes 5.6 and 6.8 are not in Shigley Table 8-11: 'medium'.",
+    "Size limits follow the ISO 898-1 scope (M1.6 to M39); class 9.8 applies only up to M16.",
+    "se applies to rolled threads in fatigue (Shigley Table 8-17 size ranges: 8.8 M16-M36, 9.8 M1.6-M16, 10.9 M5-M36, 12.9 M1.6-M36)."
+  ],
+  "rows": [
+    {"property_class": "4.6", "d_min": 1.6, "d_max": 39, "sp": 225, "sut": 400, "sy": 240, "se": null, "source": "iso898", "locator": "Table 3", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (not tabulated)"}}},
+    {"property_class": "4.8", "d_min": 1.6, "d_max": 39, "sp": 310, "sut": 420, "sy": 340, "se": null, "source": "iso898", "locator": "Table 3", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (not tabulated)"}}},
+    {"property_class": "5.6", "d_min": 1.6, "d_max": 39, "sp": 280, "sut": 500, "sy": 300, "se": null, "source": "iso898", "locator": "Table 3", "confidence": "medium", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (not tabulated)"}}},
+    {"property_class": "5.8", "d_min": 1.6, "d_max": 39, "sp": 380, "sut": 520, "sy": 420, "se": null, "source": "iso898", "locator": "Table 3", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (not tabulated)"}}},
+    {"property_class": "6.8", "d_min": 1.6, "d_max": 39, "sp": 440, "sut": 600, "sy": 480, "se": null, "source": "iso898", "locator": "Table 3", "confidence": "medium", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (not tabulated)"}}},
+    {"property_class": "8.8_le_m16", "d_min": 1.6, "d_max": 16, "sp": 580, "sut": 800, "sy": 640, "se": null, "source": "iso898", "locator": "Table 3 (d <= 16 mm)", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (8.8 listed for M16-M36 only)"}}},
+    {"property_class": "8.8_gt_m16", "d_min": 16.000001, "d_max": 39, "sp": 600, "sut": 830, "sy": 660, "se": 129, "source": "iso898", "locator": "Table 3 (d > 16 mm)", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (ISO 8.8, M16-M36: 129 MPa)"}}},
+    {"property_class": "9.8", "d_min": 1.6, "d_max": 16, "sp": 650, "sut": 900, "sy": 720, "se": 140, "source": "iso898", "locator": "Table 3", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (ISO 9.8, M1.6-M16: 140 MPa)"}}},
+    {"property_class": "10.9", "d_min": 1.6, "d_max": 39, "sp": 830, "sut": 1040, "sy": 940, "se": 162, "source": "iso898", "locator": "Table 3", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (ISO 10.9, M5-M36: 162 MPa)"}}},
+    {"property_class": "12.9", "d_min": 1.6, "d_max": 39, "sp": 970, "sut": 1220, "sy": 1100, "se": 190, "source": "iso898", "locator": "Table 3", "cell_sources": {"se": {"source": "shigley", "locator": "Table 8-17 (ISO 12.9, M1.6-M36: 190 MPa)"}}}
+  ],
+  "checks": [
+    {"where": {"property_class": "8.8_gt_m16"}, "column": "sp", "expected": 600, "source": "Shigley 10e Table 8-11: class 8.8 (M16-M36) Sp = 600 MPa"},
+    {"where": {"property_class": "10.9"}, "column": "sut", "expected": 1040, "source": "Shigley 10e Table 8-11: class 10.9 Sut = 1040 MPa"}
+  ]
+}

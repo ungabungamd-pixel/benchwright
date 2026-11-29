@@ -1,0 +1,120 @@
+{
+  "version": "1",
+  "model_name": "user.Benchwright",
+  "recipe": "collection.router",
+  "components": [
+    "Qwen3.5-2B-GGUF"
+  ],
+  "routing": {
+    "candidates": [
+      "Qwen3.5-2B-GGUF"
+    ],
+    "default_model": "Qwen3.5-2B-GGUF",
+    "rules": [
+      {
+        "id": "image-to-vision",
+        "match": {
+          "has_images": true
+        },
+        "route_to": "Qwen3.5-2B-GGUF",
+        "outputs": {
+          "role": "vision"
+        }
+      },
+      {
+        "id": "pcb-to-pcb",
+        "match": {
+          "any": [
+            {
+              "keywords_any": [
+                "pcb",
+                "trace width",
+                "trace current",
+                "copper weight",
+                "oz copper",
+                "ipc-2221",
+                "ipc-2152",
+                "impedance",
+                "microstrip",
+                "stripline",
+                " via ",
+                " vias",
+                "footprint",
+                "kicad",
+                "gerber",
+                "netlist",
+                "schematic",
+                "decoupling",
+                "ground plane",
+                "creepage",
+                "clearance on the board",
+                "solder mask",
+                "stackup",
+                "differential pair"
+              ]
+            },
+            {
+              "regex": "\\b(\\d+(\\.\\d+)?\\s?([oO][zZ]|[mM][iI][lL])\\b|\\b0402\\b|\\b0603\\b|\\b0805\\b|[oO][hH][mM][sS]?\\s([sS][iI][nN][gG][lL][eE][- ][eE][nN][dD][eE][dD]|[dD][iI][fF][fF][eE][rR][eE][nN][tT][iI][aA][lL]))"
+            }
+          ]
+        },
+        "route_to": "Qwen3.5-2B-GGUF",
+        "outputs": {
+          "role": "pcb"
+        }
+      },
+      {
+        "id": "code-to-coding",
+        "match": {
+          "any": [
+            {
+              "keywords_any": [
+                "def ",
+                "function",
+                "python",
+                "script",
+                "refactor",
+                "unit test",
+                "stack trace",
+                "traceback",
+                "compile",
+                "typescript",
+                "javascript",
+                "c++",
+                "rust ",
+                "bug in",
+                "regex",
+                "api endpoint",
+                "json schema",
+                "cadquery",
+                "openscad",
+                "g-code",
+                "gcode",
+                "firmware",
+                "arduino",
+                "esp32"
+              ]
+            },
+            {
+              "regex": "(```|Traceback \\(most recent call last\\)|(^|\\n)\\s*(import|from|def|class)\\s)"
+            }
+          ]
+        },
+        "route_to": "Qwen3.5-2B-GGUF",
+        "outputs": {
+          "role": "coding"
+        }
+      },
+      {
+        "id": "mech-to-mechanical",
+        "match": {
+          "regex": "\\b([sS][tT][rR][eE][sS][sS]([eE][sS])?|[dD][eE][fF][lL][eE][cC][tT][iI][oO][nN][sS]?|[bB][oO][lL][tT][sS]?|[tT][oO][rR][qQ][uU][eE]|[pP][rR][eE][lL][oO][aA][dD]|[pP][rR][eE][sS][sS][- ][fF][iI][tT]|[iI][nN][tT][eE][rR][fF][eE][rR][eE][nN][cC][eE]|[bB][eE][aA][rR][iI][nN][gG][sS]?|[sS][hH][aA][fF][tT][sS]?|[bB][eE][aA][mM][sS]?|[bB][rR][aA][cC][kK][eE][tT][sS]?|[bB][uU][cC][kK][lL][iI][nN][gG]|[fF][aA][tT][iI][gG][uU][eE]|[sS][aA][fF][eE][tT][yY] [fF][aA][cC][tT][oO][rR]|[tT][oO][lL][eE][rR][aA][nN][cC][eE][sS]?|[sS][pP][rR][iI][nN][gG][sS]?|[gG][eE][aA][rR][sS]?|[wW][eE][lL][dD][sS]?|[iI][nN][sS][eE][rR][tT][sS]?|[bB][oO][sS][sS]([eE][sS])?|[wW][aA][lL][lL] [tT][hH][iI][cC][kK][nN][eE][sS][sS]|3[dD][- ][pP][rR][iI][nN][tT]([eE][dD]|[iI][nN][gG])?|[fF][dD][mM]|[cC][nN][cC]|[sS][hH][eE][eE][tT] [mM][eE][tT][aA][lL]|[bB][eE][nN][dD]([iI][nN][gG])?|[lL][oO][aA][dD][sS]?|[lL][oO][aA][dD][eE][dD]|[mM][oO][dD][uU][lL][uU][sS]|[yY][iI][eE][lL][dD]|[hH][eE][aA][tT] ?[sS][iI][nN][kK][sS]?|[tT][hH][eE][rR][mM][aA][lL]|[pP][rR][eE][sS][sS][uU][rR][eE]|[fF][lL][oO][wW] [rR][aA][tT][eE]|[cC][aA][dD]|[sS][tT][eE][pP] [fF][iI][lL][eE]|[mM][aA][cC][hH][iI][nN][eE][dD]|[mM][aA][cC][hH][iI][nN][iI][nN][gG]|[aA][lL][uU][mM][iI][nN][iI][uU][mM]|[aA][lL][uU][mM][iI][nN][uU][mM]|[sS][tT][eE][eE][lL])\\b"
+        },
+        "route_to": "Qwen3.5-2B-GGUF",
+        "outputs": {
+          "role": "mechanical"
+        }
+      }
+    ]
+  }
+}

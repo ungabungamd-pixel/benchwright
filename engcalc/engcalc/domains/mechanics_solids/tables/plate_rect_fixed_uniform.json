@@ -1,0 +1,32 @@
+{
+  "id": "mechanics_solids.plate_rect_fixed_uniform",
+  "title": "Rectangular plate, all edges fixed (clamped), uniform pressure: Roark coefficients",
+  "description": "Coefficients for a flat rectangular plate a x b (a = longer side) with all edges fixed under uniform pressure q, Poisson's ratio 0.3: maximum stress sigma_max = beta1 q b^2 / t^2 at the centre of each long edge, stress at the plate centre sigma_c = beta2 q b^2 / t^2, y_max = alpha q b^4 / (E t^3) at the centre.",
+  "confidence": "high",
+  "key": [],
+  "axis": "a_over_b",
+  "interpolation": "linear",
+  "valid_range": "1 <= a/b <= 2, nu = 0.3, small deflection (y_max < t/2)",
+  "columns": {
+    "a_over_b": {"unit": "1", "description": "aspect ratio a/b (longer over shorter side)"},
+    "beta1": {"unit": "1", "description": "stress coefficient at the centre of the long edge (maximum stress)"},
+    "beta2": {"unit": "1", "description": "stress coefficient at the plate centre"},
+    "alpha": {"unit": "1", "description": "deflection coefficient alpha"}
+  },
+  "sources": {
+    "roark8": {"citation": "W. C. Young, R. G. Budynas, A. M. Sadegh, Roark's Formulas for Stress and Strain, 8th ed., McGraw-Hill (2012)", "url": ""}
+  },
+  "notes": ["Values checked digit-by-digit against a published reproduction of the Roark 7th-edition table (7th ed. Table 26 case 8a).",
+            "For a/b > 2 use the infinite-strip values (table plate_rect_infinite_strip), conservative by at most 2.5%."],
+  "rows": [
+    {"a_over_b": 1.0, "beta1": 0.3078, "beta2": 0.1386, "alpha": 0.0138, "source": "roark8", "locator": "Table 11.4, case 8a, a/b = 1.0"},
+    {"a_over_b": 1.2, "beta1": 0.3834, "beta2": 0.1794, "alpha": 0.0188, "source": "roark8", "locator": "Table 11.4, case 8a, a/b = 1.2"},
+    {"a_over_b": 1.4, "beta1": 0.4356, "beta2": 0.2094, "alpha": 0.0226, "source": "roark8", "locator": "Table 11.4, case 8a, a/b = 1.4"},
+    {"a_over_b": 1.6, "beta1": 0.4680, "beta2": 0.2286, "alpha": 0.0251, "source": "roark8", "locator": "Table 11.4, case 8a, a/b = 1.6"},
+    {"a_over_b": 1.8, "beta1": 0.4872, "beta2": 0.2406, "alpha": 0.0267, "source": "roark8", "locator": "Table 11.4, case 8a, a/b = 1.8"},
+    {"a_over_b": 2.0, "beta1": 0.4974, "beta2": 0.2472, "alpha": 0.0277, "source": "roark8", "locator": "Table 11.4, case 8a, a/b = 2.0"}
+  ],
+  "checks": [
+    {"where": {}, "at": 1.0, "column": "beta1", "expected": 0.3078, "source": "Roark 7e Table 26 / 8e Table 11.4 case 8a: a/b = 1, beta1 = 0.3078"}
+  ]
+}

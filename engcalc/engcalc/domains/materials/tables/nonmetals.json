@@ -1,0 +1,48 @@
+{
+  "id": "materials.nonmetals",
+  "title": "Glass and PCB laminate: density, elastic, thermal-expansion and thermal properties",
+  "description": "Soda-lime silicate (float/window) glass, borosilicate glass (SCHOTT BOROFLOAT 33) and an FR-4 class high-Tg epoxy/E-glass PCB laminate (Isola 370HR). Null = not given by the source. The laminate is ANISOTROPIC: cte, youngs_modulus and poisson are in-plane values; cte_z and cte_z_above_tg are the thickness (z) direction.",
+  "confidence": "medium",
+  "key": ["material"],
+  "valid_range": "room temperature; CTE over the range in cte_note; laminate values below Tg unless stated",
+  "columns": {
+    "material": {"type": "text", "description": "row key"},
+    "name": {"type": "text", "description": "material name"},
+    "density": {"unit": "g/cm^3", "description": "density (null = not given)"},
+    "youngs_modulus": {"unit": "GPa", "description": "Young's modulus (laminate: in-plane, length/warp direction; null = not given)"},
+    "poisson": {"unit": "1", "description": "Poisson's ratio (laminate: in-plane, length/warp direction; null = not given)"},
+    "cte": {"unit": "um/(m*K)", "description": "mean linear CTE (glass: isotropic; laminate: IN-PLANE x direction below Tg - see cte_z for the thickness direction)"},
+    "cte_z": {"unit": "um/(m*K)", "description": "thickness-direction (z-axis) CTE below Tg of an anisotropic laminate (null = isotropic material: use cte)"},
+    "cte_z_above_tg": {"unit": "um/(m*K)", "description": "thickness-direction (z-axis) CTE above Tg of a laminate (null = not applicable / not given)"},
+    "cte_note": {"type": "text", "description": "CTE temperature range and direction notes"},
+    "thermal_conductivity": {"unit": "W/(m*K)", "description": "thermal conductivity (null = not given)"},
+    "specific_heat": {"unit": "J/(kg*K)", "description": "specific heat capacity (null = not given)"},
+    "tg": {"unit": "degC", "description": "glass transition / transformation temperature (null = not given)"}
+  },
+  "sources": {
+    "en572": {"citation": "EN 572-1:2012+A1:2016, Glass in building - Basic soda-lime silicate glass products - Part 1: Definitions and general physical and mechanical properties (2016)", "url": ""},
+    "schott_bf33": {"citation": "SCHOTT Technical Glass Solutions GmbH, BOROFLOAT 33 Technical Data (data sheet 140827_schott_b33_opt_en, 2014; 'reference values, not guaranteed values')", "url": "https://www.edmundoptics.com/ViewDocument/schott-borofloat-technical-data-sheet-english.pdf"},
+    "isola_370hr": {"citation": "Isola Group, 370HR Industry Leading, Standard Loss, Thermally Robust Epoxy Laminate and Prepreg, data sheet, Revision C (last updated April 15, 2021)", "url": "https://www.isola-group.com/wp-content/uploads/data-sheets/370hr.pdf"}
+  },
+  "notes": [
+    "Soda-lime row: values recalled from the standard's general-properties clause, not re-checked against the printed standard (medium).",
+    "BOROFLOAT 33 and Isola 370HR rows were re-read from the downloaded data-sheet PDFs (text extracted with pdftotext) on 2026-11-27.",
+    "FR-4 laminate properties vary by resin system and glass style; use the data sheet of the actual laminate. For 370HR the z-axis CTE is 45 ppm/K below Tg and 230 ppm/K above Tg, versus 13/14 ppm/K in-plane (x/y): thickness growth and via-barrel strain must use cte_z, not cte."
+  ],
+  "rows": [
+    {"material": "glass_soda_lime", "name": "Soda-lime silicate glass (float / window glass)", "density": 2.5, "youngs_modulus": 70, "poisson": 0.2, "cte": 9,
+     "cte_z": null, "cte_z_above_tg": null,
+     "cte_note": "mean 20-300 degC (isotropic)", "thermal_conductivity": 1.0, "specific_heat": 720, "tg": null,
+     "source": "en572", "locator": "general physical and mechanical characteristics (density 2500 kg/m3, E 7e10 Pa, Poisson 0.2, specific heat 0.72e3 J/(kg K), CTE 9e-6 /K, thermal conductivity 1 W/(m K))"},
+    {"material": "glass_borosilicate_borofloat33", "name": "Borosilicate glass, SCHOTT BOROFLOAT 33", "density": 2.23, "youngs_modulus": 64, "poisson": 0.2, "cte": 3.25,
+     "cte_z": null, "cte_z_above_tg": null,
+     "cte_note": "mean 20-300 degC (isotropic)", "thermal_conductivity": 1.2, "specific_heat": 830, "tg": 525,
+     "source": "schott_bf33", "locator": "Thermal properties (coefficient of mean linear thermal expansion C.T.E. 20-300 degC 3.25e-6 /K; transformation temperature Tg 525 degC; thermal conductivity at 90 degC 1.2 W/(m K); specific heat capacity cp 20-100 degC 0.83 kJ/(kg K)) and Mechanical properties (density at 25 degC 2.23 g/cm3; Young's modulus 64 kN/mm2 and Poisson's ratio 0.2 per DIN 13316)",
+     "confidence": "high"},
+    {"material": "fr4_isola_370hr", "name": "FR-4 class laminate, Isola 370HR (180 degC Tg epoxy / E-glass)", "density": null, "youngs_modulus": 25.81, "poisson": 0.177, "cte": 13,
+     "cte_z": 45, "cte_z_above_tg": 230,
+     "cte_note": "in-plane x below Tg (y: 14); z-axis (thickness) 45 below Tg, 230 above Tg (ppm/K); z total expansion 50-260 degC 2.8 %", "thermal_conductivity": 0.4, "specific_heat": null, "tg": 180,
+     "source": "isola_370hr", "locator": "page 1 header (Tg 180 degC, Td 340 degC) and page 2 Typical Values Table: Tg by DSC 180 degC (IPC-TM-650 2.4.25C); Z-axis CTE A. pre-Tg 45 ppm/degC, B. post-Tg 230 ppm/degC, C. 50-260 degC total expansion 2.8 % (2.4.24C); X/Y-axis CTE pre-Tg 13/14 ppm/degC (2.4.24C); thermal conductivity 0.4 W/(m K) (ASTM E1952); Young's modulus A. length direction 3744 ksi (= 25.81 GPa), B. cross direction 3178 ksi (= 21.91 GPa) (ASTM D790-15e2); Poisson's ratio A. length 0.177, B. cross 0.171 (ASTM D3039)",
+     "note": "manufacturer TYPICAL values; E and Poisson are the length (warp) direction (cross direction: E 21.91 GPa, Poisson 0.171); E measured per ASTM D790 (flexural test); the data sheet gives no density or specific heat. Values were matched to the table rows in printed order from the PDF text."}
+  ]
+}

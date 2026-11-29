@@ -1,0 +1,109 @@
+{
+ "id": "electrical_circuits.connector_current_ratings",
+ "title": "Current ratings of common hobby connectors (headline maker figures)",
+ "description": "Continuous and short-burst current for the connectors drones and small robots use: JST wire-to-board families for signals and small loads, AMASS XT bullets for battery leads. The burst figure is the maker's short-duration rating (seconds, not minutes). Ratings assume the conductor gauge the housing is made for and room temperature.",
+ "confidence": "low",
+ "key": [
+  "part"
+ ],
+ "columns": {
+  "part": {
+   "type": "text",
+   "description": "connector family"
+  },
+  "family": {
+   "type": "text",
+   "description": "power (battery leads) or signal (wire-to-board)"
+  },
+  "i_continuous": {
+   "unit": "A",
+   "description": "rated continuous current"
+  },
+  "i_peak": {
+   "unit": "A",
+   "description": "rated short-burst current"
+  },
+  "order": {
+   "type": "int",
+   "description": "size order inside its family, smallest first"
+  }
+ },
+ "sources": {
+  "amass": {
+   "citation": "AMASS (Changzhou Amass Electronics), XT30/XT60/XT90 product listings, rated current (2024)",
+   "url": "https://www.china-amass.net/"
+  },
+  "jst": {
+   "citation": "J.S.T. Mfg., SH, GH, PH and XH connector series catalogues, rated current (2024)",
+   "url": "https://www.jst-mfg.com/product/index.php?type=1"
+  }
+ },
+ "notes": [
+  "Transcribed offline from the makers' headline figures as widely republished by distributors; the makers' own pages were not reachable when the table was written, so confidence is low. Check the sheet for the exact housing and crimp you buy."
+ ],
+ "rows": [
+  {
+   "part": "JST-SH",
+   "family": "signal",
+   "i_continuous": 1.0,
+   "i_peak": 1.0,
+   "order": 1,
+   "source": "jst",
+   "locator": "rated current"
+  },
+  {
+   "part": "JST-GH",
+   "family": "signal",
+   "i_continuous": 2.0,
+   "i_peak": 2.0,
+   "order": 2,
+   "source": "jst",
+   "locator": "rated current"
+  },
+  {
+   "part": "JST-PH",
+   "family": "signal",
+   "i_continuous": 2.0,
+   "i_peak": 2.0,
+   "order": 3,
+   "source": "jst",
+   "locator": "rated current"
+  },
+  {
+   "part": "JST-XH",
+   "family": "signal",
+   "i_continuous": 3.0,
+   "i_peak": 3.0,
+   "order": 4,
+   "source": "jst",
+   "locator": "rated current"
+  },
+  {
+   "part": "XT30",
+   "family": "power",
+   "i_continuous": 15.0,
+   "i_peak": 30.0,
+   "order": 10,
+   "source": "amass",
+   "locator": "rated current"
+  },
+  {
+   "part": "XT60",
+   "family": "power",
+   "i_continuous": 30.0,
+   "i_peak": 60.0,
+   "order": 11,
+   "source": "amass",
+   "locator": "rated current"
+  },
+  {
+   "part": "XT90",
+   "family": "power",
+   "i_continuous": 40.0,
+   "i_peak": 90.0,
+   "order": 12,
+   "source": "amass",
+   "locator": "rated current"
+  }
+ ]
+}

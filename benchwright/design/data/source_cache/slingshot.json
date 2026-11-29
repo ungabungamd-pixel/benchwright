@@ -1,0 +1,278 @@
+{
+ "checked": "2026-11-28",
+ "hits": {
+  "Battery": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "Battery Pack": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply",
+    "pack"
+   ]
+  },
+  "Clock": {
+   "found": {},
+   "terms": [
+    "clock",
+    "timer"
+   ]
+  },
+  "Elastic": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch"
+    ]
+   },
+   "terms": [
+    "rubber",
+    "band",
+    "elastic",
+    "pouch"
+   ]
+  },
+  "Frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "frame",
+     "fork",
+     "handle",
+     "y-shaped"
+    ]
+   },
+   "terms": [
+    "frame",
+    "fork",
+    "handle",
+    "y-shaped",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
+  "Frame and Band": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch"
+    ]
+   },
+   "terms": [
+    "rubber",
+    "band",
+    "elastic",
+    "pouch"
+   ]
+  },
+  "LED Indicator": {
+   "found": {},
+   "terms": [
+    "display",
+    "screen"
+   ]
+  },
+  "Launch Sensor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "launch"
+    ]
+   },
+   "terms": [
+    "sensor",
+    "launch"
+   ]
+  },
+  "Memory Card": {
+   "found": {},
+   "terms": [
+    "memory",
+    "storage",
+    "log"
+   ]
+  },
+  "Microcontroller": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "Mount": {
+   "found": {},
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor"
+   ]
+  },
+  "Mounting Brackets": {
+   "found": {},
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor"
+   ]
+  },
+  "Projectile": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "projectile",
+     "ball"
+    ]
+   },
+   "terms": [
+    "projectile",
+    "stone",
+    "ball",
+    "shot",
+    "ammunition"
+   ]
+  },
+  "Screen": {
+   "found": {},
+   "terms": [
+    "display",
+    "screen"
+   ]
+  },
+  "Sight": {
+   "found": {},
+   "terms": [
+    "sensor"
+   ]
+  },
+  "Sling Motor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "sling"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software",
+    "sling",
+    "motor"
+   ]
+  },
+  "Status LED": {
+   "found": {},
+   "terms": [
+    "display",
+    "screen",
+    "status"
+   ]
+  },
+  "Tension Sensor": {
+   "found": {},
+   "terms": [
+    "sensor"
+   ]
+  },
+  "Trigger": {
+   "found": {},
+   "terms": [
+    "button",
+    "control"
+   ]
+  },
+  "Trigger Button": {
+   "found": {},
+   "terms": [
+    "button",
+    "control",
+    "trigger"
+   ]
+  },
+  "Wall Mount": {
+   "found": {},
+   "terms": [
+    "screw",
+    "bolt",
+    "anchor",
+    "wall",
+    "mount"
+   ]
+  },
+  "ammunition": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "projectile",
+     "ball"
+    ]
+   },
+   "terms": [
+    "projectile",
+    "stone",
+    "ball",
+    "shot",
+    "ammunition"
+   ]
+  },
+  "bands and pouch": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch",
+     "bands"
+    ]
+   },
+   "terms": [
+    "rubber",
+    "band",
+    "elastic",
+    "pouch",
+    "bands"
+   ]
+  },
+  "frame and fork": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Slingshot": [
+     "frame",
+     "fork",
+     "handle",
+     "y-shaped"
+    ]
+   },
+   "terms": [
+    "frame",
+    "fork",
+    "handle",
+    "y-shaped",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Slingshot"
+ ]
+}

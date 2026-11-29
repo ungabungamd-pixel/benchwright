@@ -1,0 +1,38 @@
+{
+  "id": "machine_elements.spring_wire_moduli",
+  "title": "Spring wire elastic moduli E and G by material and wire diameter",
+  "description": "Young's modulus E and shear modulus G of common spring wires (Shigley Table 10-5). Music wire and hard-drawn wire moduli vary with wire size; the rows give the size bands (d_min < d <= d_max).",
+  "confidence": "medium",
+  "key": ["grade"],
+  "columns": {
+    "grade": {"type": "text", "description": "row id"},
+    "material": {"type": "text", "description": "wire material"},
+    "d_min": {"unit": "mm", "description": "band lower diameter (exclusive; 0 = no lower limit)"},
+    "d_max": {"unit": "mm", "description": "band upper diameter (inclusive)"},
+    "e": {"unit": "GPa", "description": "Young's modulus"},
+    "g": {"unit": "GPa", "description": "shear modulus"}
+  },
+  "sources": {
+    "shigley": {"citation": "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill Education (2015)", "url": ""}
+  },
+  "notes": ["Band limits 0.032 / 0.063 / 0.125 in = 0.81 / 1.60 / 3.18 mm. Transcribed from memory of Shigley Table 10-5; G = 81.7 GPa (11.85 Mpsi) for 0.037 in music wire matches Shigley Example 10-1.", "Music wire E by band (Table 10-5): 29.5 / 29.0 / 28.5 / 28.0 Mpsi = 203.4 / 200.0 / 196.5 / 193.0 GPa (G 12.0 / 11.85 / 11.75 / 11.6 Mpsi). Corrected 2026-11-27: the 0.064-0.125 in and > 0.125 in rows had E = 198.2 and 196.5 GPa (shifted; 198.2 GPa = 28.75 Mpsi is not a Table 10-5 entry)."],
+  "rows": [
+    {"grade": "music_wire_le_0.81mm", "material": "music_wire_a228", "d_min": 0, "d_max": 0.81, "e": 203.4, "g": 82.7, "source": "shigley", "locator": "Table 10-5 (d < 0.032 in)"},
+    {"grade": "music_wire_0.81_1.60mm", "material": "music_wire_a228", "d_min": 0.81, "d_max": 1.60, "e": 200.0, "g": 81.7, "source": "shigley", "locator": "Table 10-5 (0.033-0.063 in)"},
+    {"grade": "music_wire_1.60_3.18mm", "material": "music_wire_a228", "d_min": 1.60, "d_max": 3.18, "e": 196.5, "g": 81.0, "source": "shigley", "locator": "Table 10-5 (0.064-0.125 in)"},
+    {"grade": "music_wire_gt_3.18mm", "material": "music_wire_a228", "d_min": 3.18, "d_max": 13, "e": 193.0, "g": 80.0, "source": "shigley", "locator": "Table 10-5 (> 0.125 in)"},
+    {"grade": "hard_drawn_le_0.81mm", "material": "hard_drawn_a227", "d_min": 0, "d_max": 0.81, "e": 198.6, "g": 80.7, "source": "shigley", "locator": "Table 10-5 (d < 0.032 in)"},
+    {"grade": "hard_drawn_0.81_1.60mm", "material": "hard_drawn_a227", "d_min": 0.81, "d_max": 1.60, "e": 197.9, "g": 80.0, "source": "shigley", "locator": "Table 10-5 (0.033-0.063 in)"},
+    {"grade": "hard_drawn_1.60_3.18mm", "material": "hard_drawn_a227", "d_min": 1.60, "d_max": 3.18, "e": 197.2, "g": 79.3, "source": "shigley", "locator": "Table 10-5 (0.064-0.125 in)"},
+    {"grade": "hard_drawn_gt_3.18mm", "material": "hard_drawn_a227", "d_min": 3.18, "d_max": 13, "e": 196.5, "g": 78.6, "source": "shigley", "locator": "Table 10-5 (> 0.125 in)"},
+    {"grade": "oil_tempered_a229", "material": "oil_tempered_a229", "d_min": 0, "d_max": 13, "e": 196.5, "g": 77.2, "source": "shigley", "locator": "Table 10-5"},
+    {"grade": "chrome_vanadium_a232", "material": "chrome_vanadium_a232", "d_min": 0, "d_max": 13, "e": 203.4, "g": 77.2, "source": "shigley", "locator": "Table 10-5"},
+    {"grade": "chrome_silicon_a401", "material": "chrome_silicon_a401", "d_min": 0, "d_max": 13, "e": 203.4, "g": 77.2, "source": "shigley", "locator": "Table 10-5"},
+    {"grade": "stainless_302_a313", "material": "stainless_302_a313", "d_min": 0, "d_max": 13, "e": 193.0, "g": 69.0, "source": "shigley", "locator": "Table 10-5"},
+    {"grade": "phosphor_bronze_b159", "material": "phosphor_bronze_b159", "d_min": 0, "d_max": 13, "e": 103.4, "g": 41.4, "source": "shigley", "locator": "Table 10-5"}
+  ],
+  "checks": [
+    {"where": {"grade": "music_wire_1.60_3.18mm"}, "column": "e", "expected": 196.5, "source": "Shigley 10e Sec. 10-12 torsion-spring example (0.072 in = 1.83 mm music wire): E = 28.5 Mpsi = 196.5 GPa from Table 10-5"},
+    {"where": {"grade": "music_wire_gt_3.18mm"}, "column": "e", "expected": 193.0, "source": "Shigley 10e Table 10-5, music wire over 0.125 in: E = 28.0 Mpsi = 193.05 GPa"}
+  ]
+}

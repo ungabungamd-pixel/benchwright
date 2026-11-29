@@ -1,0 +1,521 @@
+{
+ "id": "pcb_signal.iec60664_clearance",
+ "title": "IEC 60664-1 Table F.2: minimum clearance vs rated impulse voltage (inhomogeneous field, <= 2000 m)",
+ "description": "Minimum clearance (shortest distance through air) for basic insulation to withstand a rated impulse voltage, case A (inhomogeneous field, the safe assumption for PCB conductors), by pollution degree, for altitudes up to 2000 m.",
+ "confidence": "medium",
+ "key": [
+  "pollution_degree"
+ ],
+ "axis": "impulse_voltage",
+ "interpolation": "none",
+ "columns": {
+  "pollution_degree": {
+   "type": "text",
+   "description": "pollution degree 1, 2 or 3"
+  },
+  "impulse_voltage": {
+   "unit": "V",
+   "description": "required impulse withstand voltage (peak)"
+  },
+  "clearance": {
+   "unit": "mm",
+   "description": "minimum clearance"
+  }
+ },
+ "sources": {
+  "iec60664": {
+   "citation": "IEC 60664-1:2007 (Ed. 2.0), Insulation coordination for equipment within low-voltage systems - Part 1: Principles, requirements and tests",
+   "url": ""
+  },
+  "ti_slup419": {
+   "citation": "Texas Instruments SLUP419, 'Demystifying Clearance and Creepage Distance for High-Voltage End Equipment', Power Supply Design Seminar (March 2024)",
+   "url": "https://www.ti.com/lit/pdf/slup419"
+  }
+ },
+ "notes": [
+  "rows 0.5, 1.5, 2.5, 4.0 and 6.0 kV are confirmed by TI SLUP419 Table 5; other rows are low confidence",
+  "pollution degree 2 and 3 minimums of 0.2 mm and 0.8 mm apply at low voltages",
+  "above 2000 m multiply by the altitude correction factor of IEC 60664-1 Table A.2 (not tabulated here)"
+ ],
+ "rows": [
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 330,
+   "clearance": 0.01,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.33 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 330,
+   "clearance": 0.2,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.33 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 330,
+   "clearance": 0.8,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.33 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 400,
+   "clearance": 0.02,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.4 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 400,
+   "clearance": 0.2,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.4 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 400,
+   "clearance": 0.8,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.4 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 500,
+   "clearance": 0.04,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 0.5 kV, pollution degree 1",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 500,
+   "clearance": 0.2,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 0.5 kV, pollution degree 2",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 500,
+   "clearance": 0.8,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 0.5 kV, pollution degree 3",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 600,
+   "clearance": 0.06,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.6 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 600,
+   "clearance": 0.2,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.6 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 600,
+   "clearance": 0.8,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.6 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 800,
+   "clearance": 0.1,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.8 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 800,
+   "clearance": 0.2,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.8 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 800,
+   "clearance": 0.8,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 0.8 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 1000,
+   "clearance": 0.15,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 1 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 1000,
+   "clearance": 0.2,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 1 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 1000,
+   "clearance": 0.8,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 1 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 1200,
+   "clearance": 0.25,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 1.2 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 1200,
+   "clearance": 0.25,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 1.2 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 1200,
+   "clearance": 0.8,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 1.2 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 1500,
+   "clearance": 0.5,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 1.5 kV, pollution degree 1",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 1500,
+   "clearance": 0.5,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 1.5 kV, pollution degree 2",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 1500,
+   "clearance": 0.8,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 1.5 kV, pollution degree 3",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 2000,
+   "clearance": 1.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 2 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 2000,
+   "clearance": 1.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 2 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 2000,
+   "clearance": 1.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 2 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 2500,
+   "clearance": 1.5,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 2.5 kV, pollution degree 1",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 2500,
+   "clearance": 1.5,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 2.5 kV, pollution degree 2",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 2500,
+   "clearance": 1.5,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 2.5 kV, pollution degree 3",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 3000,
+   "clearance": 2.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 3 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 3000,
+   "clearance": 2.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 3 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 3000,
+   "clearance": 2.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 3 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 4000,
+   "clearance": 3.0,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 4 kV, pollution degree 1",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 4000,
+   "clearance": 3.0,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 4 kV, pollution degree 2",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 4000,
+   "clearance": 3.0,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 4 kV, pollution degree 3",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 5000,
+   "clearance": 4.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 5 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 5000,
+   "clearance": 4.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 5 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 5000,
+   "clearance": 4.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 5 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 6000,
+   "clearance": 5.5,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 6 kV, pollution degree 1",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 6000,
+   "clearance": 5.5,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 6 kV, pollution degree 2",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 6000,
+   "clearance": 5.5,
+   "source": "ti_slup419",
+   "locator": "Table 5 (subset of IEC 60664-1 Table F.2), 6 kV, pollution degree 3",
+   "confidence": "medium",
+   "note": "value printed in TI SLUP419 Table 5, a subset of IEC 60664-1 Table F.2"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 8000,
+   "clearance": 8.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 8 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 8000,
+   "clearance": 8.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 8 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 8000,
+   "clearance": 8.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 8 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 10000,
+   "clearance": 11.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 10 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 10000,
+   "clearance": 11.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 10 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 10000,
+   "clearance": 11.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 10 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "1",
+   "impulse_voltage": 12000,
+   "clearance": 14.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 12 kV, pollution degree 1",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "2",
+   "impulse_voltage": 12000,
+   "clearance": 14.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 12 kV, pollution degree 2",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  },
+  {
+   "pollution_degree": "3",
+   "impulse_voltage": 12000,
+   "clearance": 14.0,
+   "source": "iec60664",
+   "locator": "Table F.2 (clearances to withstand transient overvoltages), case A inhomogeneous field, 12 kV, pollution degree 3",
+   "confidence": "low",
+   "note": "transcribed from IEC 60664-1 Table F.2 from memory; NOT cross-checked"
+  }
+ ],
+ "checks": [
+  {
+   "where": {
+    "pollution_degree": "2"
+   },
+   "at": "2500 V",
+   "column": "clearance",
+   "expected": 1.5,
+   "source": "TI SLUP419 (2024) Table 5: 2.5 kV -> 1.5 mm"
+  },
+  {
+   "where": {
+    "pollution_degree": "3"
+   },
+   "at": "1500 V",
+   "column": "clearance",
+   "expected": 0.8,
+   "source": "TI SLUP419 (2024) Table 5: 1.5 kV, pollution degree 3 -> 0.8 mm"
+  }
+ ]
+}
