@@ -38,9 +38,9 @@
    "datasheet": "https://www.adafruit.com/product/757",
    "read": "2026-11",
    "specs": {},
-   "notes": "found by a one-time lookup for 'a 3D scanner for small objects': name says level shift or level-shift or logic level; name says i2c or bss138 or bi-directional or bidirectional; in stock when read (cache (2026-11-29))",
+   "notes": "found by a one-time lookup for 'a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a dis': name says level shift or level-shift or logic level; name says i2c or bss138 or bi-directional or bidirectional; in stock when read (cache (2026-11-29))",
    "found": {
-    "project": "a 3D scanner for small objects",
+    "project": "a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display",
     "role": "level shifter",
     "query": "i2c safe bidirectional logic level converter",
     "rules": [

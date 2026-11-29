@@ -405,6 +405,23 @@ def size_linear(ctx: Ctx, sub: dict) -> None:
                                           "idler": "GT2 idler for a 6 mm belt"}[role], q, why)
 
 
+def io_pin(ctx: "Ctx", sub: dict, rec: dict, device: str | None = None, n: int | None = None) -> dict:
+    """The controller pins a part needs, read from the part's own data (io.py): its bus, signals, the logic voltage
+    it runs at and whether it drives 5 V back. A field that came from the family's usual I/O or that no data states is
+    a warning naming the part, so the builder checks it against the part's page; the design goes on."""
+    from .io import pin_for
+    pin, io = pin_for(rec, device)
+    if n and pin["type"] in ("gpio", "pwm"):
+        pin["n"] = n
+    sub["pins"].append(pin)
+    weak = {k: v for k, v in io["source"].items() if v in ("family", "not stated")}
+    if weak:
+        tag = re.sub(r"[^A-Z0-9]+", "-", rec.get("name", "part").upper())[:22]
+        ctx.design.check(f"IO-{tag}", False, f"{rec.get('name')}: " + ", ".join(f"{k} {v}" for k, v in weak.items())
+                         + "; check it against the part's page before wiring", "selection", severity="warn")
+    return pin
+
+
 def need_part(ctx: "Ctx", sub: dict, words: str, role: str, spec_text: str, qty: float = 1, why: str = "",
               inside: bool = False, query: str | None = None, require: list | None = None,
               family: str = "misc") -> dict:
@@ -542,7 +559,7 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
                                  f"measures {q.replace('_', ' ')}", query=words,
                                  require=[["name", "has", [q.replace("_", " ").split()[0], "sensor"]]],
                                  family="sensor")
-                sub["pins"].append({"type": "gpio", "n": 1, "device": line["name"], "logic_v": 3.3})
+                io_pin(ctx, sub, line.get("record") or line, line["name"])
                 sub["loads"].append({"name": line["name"], "rail_v": 3.3, "active_ma": 20, "sleep_ua": 0,
                                      "sensor": True, "note": "spec-line part: current taken as 20 mA"})
             left = set()
@@ -557,10 +574,7 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
                  inside=not (ctx.spec.has("outdoor") or shielded))
         iface = K.spec(p, "interface", "i2c")
         v5 = (K.spec(p, "supply_v_min") or 3.3) >= 4.5
-        sub["pins"].append({"type": iface if iface in ("i2c", "adc", "analog", "uart", "spi", "onewire") else "gpio",
-                            "n": 2 if re.search(r"hc-?sr04", p["id"] + p["name"], re.I) else 1,
-                            "device": p["name"], "logic_v": 5 if v5 else 3.3,
-                            "drives5": v5})
+        io_pin(ctx, sub, p)
         sub["loads"].append({"name": p["name"], "rail_v": 3.3 if (K.spec(p, "supply_v_min", 3.3) or 3.3) <= 3.3 else 5,
                              "active_ma": K.spec(p, "active_ma") or 1.0, "sleep_ua": K.spec(p, "sleep_ua") or 0,
                              "sensor": True})
@@ -615,7 +629,7 @@ def size_weighing(ctx: Ctx, sub: dict) -> None:
     sub["numbers"]["resolution_g"] = round(cell.get("_res", 0), 4)
     sub["numbers"]["cell_capacity_kg"] = K.spec(cell, "capacity_kg")
     sub["numbers"]["cell_hole_pattern"] = (cell.get("mount_holes") or {})
-    sub["pins"].append({"type": "gpio", "n": 2, "device": amp["name"] + " DOUT/SCK", "logic_v": 5, "drives5": True})
+    io_pin(ctx, sub, amp, amp["name"] + " DOUT/SCK")
     sub["loads"].append({"name": amp["name"], "rail_v": 5, "active_ma": K.spec(amp, "active_ma") or 1.5, "sleep_ua": 1})
     d.check("SEL-WEIGH-RES", True, f"{cell['name']} with the {amp['name']}: {sub['numbers']['resolution_g']:.3g} g "
                                    f"noise-free resolution against {res_g:g} g", "selection")
@@ -706,7 +720,7 @@ def size_simple(ctx: Ctx, sub: dict, fam: tuple, role: str, pin: dict | None, wh
         return None
     add_part(sub, role, p, sub["params"].get("qty", 1), why, inside=inside)
     if pin:
-        sub["pins"].append(dict(pin, device=p["name"]))
+        io_pin(ctx, sub, p, n=pin.get("n"))
     ma = K.spec(p, "active_ma") or K.spec(p, "current_a", 0) * 1000 or 5
     sub["loads"].append({"name": p["name"], "rail_v": K.spec(p, "supply_v", 3.3) or 3.3, "active_ma": ma,
                          "sleep_ua": K.spec(p, "sleep_ua") or 0})
@@ -735,8 +749,7 @@ def size_user_input(ctx: Ctx, sub: dict) -> None:
 def size_display(ctx: Ctx, sub: dict) -> None:
     p = size_simple(ctx, sub, ("display",), "display", {"type": "i2c", "n": 1, "logic_v": 3.3}, "cheapest display "
                     "that shows a line of readings", inside=False)
-    if p and isinstance(K.spec(p, "supply_v"), (int, float)) and K.spec(p, "supply_v") >= 4.5:
-        sub["pins"][-1].update({"logic_v": 5, "drives5": True})       # a 5 V I2C backpack pulls SDA/SCL to 5 V
+    # a 5 V-only I2C backpack pulls SDA/SCL to 5 V: io.py reads that from the part's supply range
 
 
 def size_alert(ctx: Ctx, sub: dict) -> None:
@@ -747,14 +760,14 @@ def size_alert(ctx: Ctx, sub: dict) -> None:
 def size_timekeeping(ctx: Ctx, sub: dict) -> None:
     line = need_part(ctx, sub, "ds3231", "real-time clock", "DS3231 I2C real-time clock board with a coin cell", 1,
                      "keeps the time through a power cut", inside=True)
-    sub["pins"].append({"type": "i2c", "n": 1, "device": line["name"], "logic_v": 3.3})
+    io_pin(ctx, sub, line.get("record") or line, line["name"])
     sub["loads"].append({"name": line["name"], "rail_v": 3.3, "active_ma": 0.2, "sleep_ua": 3})
 
 
 def size_storage(ctx: Ctx, sub: dict) -> None:
     line = need_part(ctx, sub, "microsd breakout", "microSD module", "SPI microSD card breakout, 3.3 V logic", 1,
                      "stores the readings", inside=True)
-    sub["pins"].append({"type": "spi", "n": 1, "device": line["name"], "logic_v": 3.3})
+    io_pin(ctx, sub, line.get("record") or line, line["name"])
     sub["loads"].append({"name": line["name"], "rail_v": 3.3, "active_ma": 30, "sleep_ua": 100})
 
 
@@ -1037,8 +1050,7 @@ def size_heater(ctx: Ctx, sub: dict) -> None:
     if ts:
         add_part(sub, "temperature sensor", ts, 1, "closes the loop on the warm surface (a contact probe)",
                  inside=False)
-        sub["pins"].append({"type": K.spec(ts, "interface", "i2c") if K.spec(ts, "interface") in ("i2c", "onewire")
-                            else "gpio", "n": 1, "device": ts["name"], "logic_v": 3.3})
+        io_pin(ctx, sub, ts)
     ctx.design.check("SEL-HEATER", True, f"{sub['name']}: {q:.1f} W lost at {t_set:g} degC (convection and "
                                          f"radiation); heater sized at {need_w:.1f} W", "selection")
 

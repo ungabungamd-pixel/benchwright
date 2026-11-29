@@ -227,6 +227,17 @@ class PartIOTest(unittest.TestCase):
         self.assertTrue(sr["drives5"])                      # 5 V only, and its echo comes back to the controller
         self.assertFalse(io_of(K.get("adafruit-sht40-4885"))["drives5"])
 
+    def test_notes_never_decide_a_bus(self):
+        """The HX711 speaks its own 2-wire protocol: a passing mention of I2C in its notes must not make it I2C."""
+        from benchwright.design.general.io import io_of
+        hx = {"name": "Load Cell Amplifier - HX711", "family": "adc_amp", "specs": {"supply_v": "2.7-5 V"},
+              "notes": "unlike the I2C amplifiers, this one ..."}
+        io = io_of(hx)
+        self.assertEqual((io["bus"], io["signals"]), ("gpio", ["DOUT", "SCK"]))
+        self.assertTrue(io["runs_at_3v3"])
+        self.assertEqual(io_of({"name": "16x2 LCD", "family": "display",
+                                "specs": {"interface": "i2c", "supply_v": 5}})["drives5"], True)
+
 
 if __name__ == "__main__":
     unittest.main()

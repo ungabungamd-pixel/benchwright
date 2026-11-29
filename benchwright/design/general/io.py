@@ -24,7 +24,8 @@ FAMILY_IO = {
 _BUS_WORDS = [("i2c", r"\bi2c|stemma ?qt|qwiic|\bsda\b"), ("spi", r"\bspi\b|\bmosi\b|\bsck\b.*\bmiso\b"),
               ("uart", r"\buart|\bserial\b|\btx\b.*\brx\b"), ("onewire", r"one-?wire|1-wire"),
               ("analog", r"\banalog(?:ue)? (?:out|voltage)|\banalog\b"), ("pwm", r"\bpwm\b"),
-              ("csi", r"\bcsi\b|mipi"), ("gpio", r"\bdigital (?:out|in)|\bgpio\b|\bgrove\b|\btrig\b|\becho\b")]
+              ("csi", r"\bcsi\b|mipi"),
+              ("gpio", r"\bdigital (?:out|in)|\bgpio\b|\bgrove\b|\btrig\b|\becho\b|neopixel|ws2812|\bbutton|\bswitch\b")]
 _SIGNALS = {"i2c": ["SDA", "SCL"], "spi": ["MOSI", "MISO", "SCK", "CS"], "uart": ["TX", "RX"], "onewire": ["DATA"],
             "analog": ["analog out"], "pwm": ["PWM"], "gpio": ["signal"], "csi": []}
 
@@ -45,8 +46,8 @@ def _range(v) -> tuple[float, float] | None:
 def io_of(p: dict) -> dict:
     s = p.get("specs") or {}
     fam = p.get("family", "")
-    text = " ".join(str(x) for x in (p.get("name", ""), s.get("interface", ""), s.get("type", ""),
-                                      p.get("notes", "")[:400])).lower()
+    # the part's own name and type only: free-text notes mention other parts and buses
+    text = " ".join(str(x) for x in (p.get("name", ""), s.get("type", ""))).lower()
     src = {}
     # bus: the part's interface field first, then the words of its name and notes, then the family
     bus = None
@@ -63,7 +64,7 @@ def io_of(p: dict) -> dict:
                 bus = b
                 break
         if bus:
-            src["interface"] = "part (name or notes)"
+            src["interface"] = "part (name)"
         elif fam in FAMILY_IO:
             bus = FAMILY_IO[fam][0]
             src["interface"] = "family"
@@ -73,7 +74,7 @@ def io_of(p: dict) -> dict:
     if fam in FAMILY_IO and bus == FAMILY_IO[fam][0] and FAMILY_IO[fam][1] and bus == "gpio":
         signals = list(FAMILY_IO[fam][1])
     if re.search(r"hc-?sr04|ultrasonic", text):
-        bus, signals, src["interface"] = "gpio", ["TRIG", "ECHO"], "part (name or notes)"
+        bus, signals, src["interface"] = "gpio", ["TRIG", "ECHO"], "part (name)"
     # supply: explicit min/max, else a supply_v range, else logic_v
     lo, hi = s.get("supply_v_min"), s.get("supply_v_max")
     rng = (float(lo), float(hi)) if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else None
@@ -85,7 +86,7 @@ def io_of(p: dict) -> dict:
             rng = (float(lo), max(float(lo), rng[1]))
         if not rng and isinstance(lo, (int, float)):
             rng = (float(lo), float(lo))
-        src["supply"] = "part" if rng else "not stated"
+        src["supply"] = "part" if rng else ("not needed (passive)" if fam == "input" else "not stated")
     logic = _range(s.get("logic_v")) or rng
     runs_33 = bool(logic and logic[0] <= 3.4)
     talks_back = bus in ("i2c", "spi", "uart", "onewire", "analog") or "ECHO" in signals or fam == "adc_amp"
