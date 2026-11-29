@@ -239,5 +239,33 @@ class PartIOTest(unittest.TestCase):
                                 "specs": {"interface": "i2c", "supply_v": 5}})["drives5"], True)
 
 
+class SensingMethod(unittest.TestCase):
+    def test_methods_read_from_words(self):
+        from benchwright.design.general.select import methods_in, part_methods
+        self.assertEqual(methods_in("laser sensor"), {"laser"})
+        self.assertEqual(methods_in("Adafruit VL53L0X Time of Flight Distance Sensor"), {"laser"})
+        self.assertEqual(methods_in("HC-SR04 Ultrasonic Sonar Distance Sensor"), {"ultrasonic"})
+        self.assertEqual(methods_in("PIR (motion) Sensor"), {"pir"})
+        self.assertNotIn("infrared", methods_in("passive infrared motion sensor"))
+        self.assertEqual(part_methods({"name": "HC-SR04 Ultrasonic Sonar Distance Sensor", "specs": {}}),
+                         {"ultrasonic"})
+
+    def test_named_method_picks_matching_part(self):
+        import tempfile
+        from pathlib import Path
+        from benchwright.design.general import pipeline as GP
+        with tempfile.TemporaryDirectory() as tmp:
+            for req, want, not_want in (("a robot that stops at walls with an ultrasonic distance sensor",
+                                         "ultrasonic", "Time of Flight"),
+                                        ("a robot that stops at walls with a laser distance sensor",
+                                         "Time of Flight", "Ultrasonic")):
+                d, _, res = GP.run(req, Path(tmp) / want.split()[0].lower(), llm=None, online=False)
+                names = " ".join(b.name for b in d.bom)
+                self.assertIn(want.lower(), names.lower(), req)
+                self.assertNotIn(not_want.lower(), names.lower(), req)
+                meth = [c for c in d.checks if c.id.endswith("-METHOD")]
+                self.assertTrue(meth and all(c.ok for c in meth), req)
+
+
 if __name__ == "__main__":
     unittest.main()

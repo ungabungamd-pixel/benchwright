@@ -13,7 +13,7 @@ The shop page each price was read from. Benchwright does not sign in or buy: ope
 | 4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit) | 1 | $3.95 | https://www.adafruit.com/product/757 |
 | 74AHCT125 Quad Level-Shifter, 3 V to 5 V (Adafruit #1787) | 1 | $1.50 | https://www.adafruit.com/product/1787 |
 | 5V 2.5A Switching Power Supply with 20AWG MicroUSB Cable (Adafruit #1995) | 1 | $8.25 | https://www.adafruit.com/product/1995 |
-| HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942) | 1 | $3.95 | https://www.adafruit.com/product/3942 |
+| Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317) | 1 | $14.95 | https://www.adafruit.com/product/3317 |
 | DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063) | 1 | $11.90 | https://www.dfrobot.com/product-135.html |
 | Tactile Button switch (6mm) x 20 pack (Adafruit #367) | 2 | $2.50 | https://www.adafruit.com/product/367 |
 | Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255) | 1 | $5.95 | https://www.adafruit.com/product/4255 |

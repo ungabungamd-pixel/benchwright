@@ -56,3 +56,10 @@ Request: *a 3D scanner for small objects*
 - laser_sensor: the model also listed cable; selection fills the block's own roles
 - screen: the model also listed cable; selection fills the block's own roles
 - button: the model also listed push button, cable; selection fills the block's own roles
+
+## Since the live run
+
+The live run's breakdown named a *laser sensor*; the code at that time bought an HC-SR04 (ultrasonic) for it, as
+`events.jsonl` shows. A general rule added afterwards makes a part sense the way its function says (laser,
+ultrasonic, PIR, infrared, capacitive ...: read from the part's own name or data), so the replay on the final code buys
+the VL53L0X laser time-of-flight sensor instead. Same model answers, $151.26, 7 of 7.

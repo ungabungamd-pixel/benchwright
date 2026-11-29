@@ -100,11 +100,11 @@
   "laser_sensor": [
    {
     "role": "sensor",
-    "id": "adafruit-hc-sr04-3942",
-    "name": "HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942)",
+    "id": "adafruit-vl53l0x-3317",
+    "name": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
     "qty": 1,
-    "unit_price": 3.95,
-    "why": "cheapest per quantity covered: distance"
+    "unit_price": 14.95,
+    "why": "part of the cheapest set that covers the quantities; this one: distance"
    }
   ],
   "screen": [
@@ -161,7 +161,7 @@
    "camera mount": {},
    "lighting": {},
    "controller": {
-    "pins_needed": 11,
+    "pins_needed": 9,
     "adc_needed": 0,
     "wifi": false,
     "ble": false,
@@ -175,15 +175,18 @@
      5
     ],
     "peak_ma_by_rail": {
-     "3.3": 250,
-     "5": 1580.0
+     "3.3": 269,
+     "5": 1565.0
     },
-    "peak_w": 8.725
+    "peak_w": 8.713
    },
    "base": {},
    "laser_sensor": {
     "measures": [
      "distance"
+    ],
+    "sensing_method": [
+     "laser"
     ]
    },
    "screen": {},
@@ -325,23 +328,21 @@
      "signal": "signal",
      "pin": "24",
      "bus": "GPIO",
-     "logic_v": 5
+     "logic_v": 5.0
     },
     {
      "block": "sensing",
-     "device": "HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942)",
-     "signal": "signal 1",
-     "pin": "25",
-     "bus": "GPIO",
-     "logic_v": 5
+     "device": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
+     "signal": "SDA",
+     "pin": "2",
+     "bus": "I2C (shared)"
     },
     {
      "block": "sensing",
-     "device": "HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942)",
-     "signal": "signal 2",
-     "pin": "5",
-     "bus": "GPIO",
-     "logic_v": 5
+     "device": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
+     "signal": "SCL",
+     "pin": "3",
+     "bus": "I2C (shared)"
     },
     {
      "block": "display",
@@ -361,7 +362,7 @@
      "block": "user_input",
      "device": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
      "signal": "button 1",
-     "pin": "6",
+     "pin": "25",
      "bus": "GPIO",
      "logic_v": 3.3
     },
@@ -369,7 +370,7 @@
      "block": "user_input",
      "device": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
      "signal": "button 2",
-     "pin": "12",
+     "pin": "5",
      "bus": "GPIO",
      "logic_v": 3.3
     }
@@ -397,12 +398,12 @@
     "inner_mm": [
      140.0,
      105.6,
-     39.5
+     39.0
     ],
     "outer_mm": [
      144.8,
      110.4,
-     41.9
+     41.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
@@ -473,16 +474,16 @@
      }
     ],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\cad\\enclosure_box.step",
-    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\cad\\enclosure_box.stl",
-    "volume_cm3": 92.19,
-    "mass_g": 114.3,
-    "price_each": 2.74,
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\cad\\enclosure_box.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\cad\\enclosure_box.stl",
+    "volume_cm3": 91.5,
+    "mass_g": 113.5,
+    "price_each": 2.72,
     "infill": 0.25,
     "bbox_mm": [
      144.8,
      110.4,
-     41.9
+     41.4
     ],
     "wall_measured_mm": 1.95
    },
@@ -497,14 +498,14 @@
     "pos": [
      0,
      0,
-     41.9
+     41.4
     ],
     "rot": 0.0,
     "kind": "print",
     "lid_t_mm": 3.2,
     "screw_clearance_mm": 3.4,
-    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\cad\\enclosure_lid.step",
-    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\cad\\enclosure_lid.stl",
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\cad\\enclosure_lid.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\cad\\enclosure_lid.stl",
     "volume_cm3": 43.98,
     "mass_g": 48.4,
     "price_each": 1.16,
@@ -527,7 +528,7 @@
     "pos": [
      0,
      0,
-     53.1
+     52.6
     ],
     "rot": 0.0,
     "kind": "print",
@@ -535,8 +536,8 @@
     "bore_mm": 5.3,
     "hub_d_mm": 11.4,
     "bearing_bore_mm": 54.0,
-    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\cad\\platter.step",
-    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\cad\\platter.stl",
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\cad\\platter.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\cad\\platter.stl",
     "volume_cm3": 36.94,
     "mass_g": 39.3,
     "price_each": 0.94,
@@ -564,18 +565,18 @@
     "rot": 0.0,
     "kind": "print",
     "distance_mm": 165.0,
-    "camera_height_mm": 105.1,
+    "camera_height_mm": 104.6,
     "reach_mm": 114.8,
-    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\cad\\camera_tower.step",
-    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\cad\\camera_tower.stl",
-    "volume_cm3": 56.75,
-    "mass_g": 41.5,
-    "price_each": 1.0,
+    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\cad\\camera_tower.step",
+    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\cad\\camera_tower.stl",
+    "volume_cm3": 56.66,
+    "mass_g": 41.4,
+    "price_each": 0.99,
     "infill": 0.25,
     "bbox_mm": [
      50.0,
      117.8,
-     125.1
+     124.6
     ],
     "wall_measured_mm": 3.78
    }
@@ -631,7 +632,7 @@
     "label": "Function: laser_sensor",
     "words": "measures the distance to the object's surface to calculate depth data.",
     "rule": "a part that does it, passing its checks",
-    "measured": "HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942)",
+    "measured": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
     "unit": "",
     "by": "sensing",
     "ok": true,
@@ -764,14 +765,14 @@
   },
   {
    "ref": "sensor",
-   "name": "HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942)",
+   "name": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
    "qty": 1,
-   "unit_price": 3.95,
-   "mass_g": 8.7,
-   "source": "https://www.adafruit.com/product/3942",
+   "unit_price": 14.95,
+   "mass_g": 1.3,
+   "source": "https://www.adafruit.com/product/3317",
    "kind": "buy",
-   "note": "cheapest per quantity covered: distance",
-   "total": 3.95
+   "note": "part of the cheapest set that covers the quantities; this one: distance",
+   "total": 14.95
   },
   {
    "ref": "display",
@@ -799,12 +800,12 @@
    "ref": "enclosure_box",
    "name": "printed enclosure box (PLA, 114 g)",
    "qty": 1,
-   "unit_price": 2.74,
-   "mass_g": 114.3,
+   "unit_price": 2.72,
+   "mass_g": 113.5,
    "source": "printed: filament mass x the catalog filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 2.74
+   "total": 2.72
   },
   {
    "ref": "enclosure_lid",
@@ -830,14 +831,14 @@
   },
   {
    "ref": "camera_tower",
-   "name": "printed camera arm and column (PLA, 42 g)",
+   "name": "printed camera arm and column (PLA, 41 g)",
    "qty": 1,
-   "unit_price": 1.0,
-   "mass_g": 41.5,
+   "unit_price": 0.99,
+   "mass_g": 41.4,
    "source": "printed: filament mass x the catalog filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.0
+   "total": 0.99
   },
   {
    "ref": "M3 HEAT-SET INSERT",
@@ -873,7 +874,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 140.29,
+ "cost_usd": 151.26,
  "checks": [
   {
    "id": "SEL-TURNTABLE-TORQUE",
@@ -894,9 +895,18 @@
    "limit": null
   },
   {
+   "id": "SEL-LASER-SENSOR-METHOD",
+   "ok": true,
+   "message": "laser_sensor: senses by laser, as the function says",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
    "id": "SEL-LASER-SENSOR-COVER",
    "ok": true,
-   "message": "laser_sensor: HC-SR04 Ultrasonic Sonar Distance Sensor + 2x 10k resistors (Adafruit #3942) measure distance",
+   "message": "laser_sensor: Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317) measure distance",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -914,7 +924,7 @@
   {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008): 11 GPIO and 0 ADC needed",
+   "message": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008): 9 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -932,7 +942,7 @@
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 144.8 x 110.4 x 41.9 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 144.8 x 110.4 x 41.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1013,7 +1023,7 @@
   {
    "id": "REV-BED-CAMERA_TOWER",
    "ok": true,
-   "message": "printed camera arm and column: 50 x 117.8 x 125.1 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed camera arm and column: 50 x 117.8 x 124.6 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1084,17 +1094,17 @@
   }
  ],
  "files": {
-  "render_iso": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\renders\\assembly_iso.png",
-  "render_front": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\renders\\assembly_front.png",
-  "render_top": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\renders\\assembly_top.png",
-  "render_exploded": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\renders\\part_enclosure_lid.png",
-  "render_part_platter": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\renders\\part_platter.png",
-  "render_part_camera_tower": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\renders\\part_camera_tower.png",
-  "firmware": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\firmware\\scan.py",
-  "report": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\project_report.pdf",
-  "build_book": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\replay\\scanner\\manual\\build_book.pdf"
+  "render_iso": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\renders\\assembly_iso.png",
+  "render_front": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\renders\\assembly_front.png",
+  "render_top": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\renders\\assembly_top.png",
+  "render_exploded": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\renders\\part_enclosure_lid.png",
+  "render_part_platter": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\renders\\part_platter.png",
+  "render_part_camera_tower": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\renders\\part_camera_tower.png",
+  "firmware": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\firmware\\scan.py",
+  "report": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\project_report.pdf",
+  "build_book": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\scan2\\manual\\build_book.pdf"
  },
  "breakdown": [
   {

@@ -85,7 +85,7 @@ Mode **replay**.
 ## 11. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a 3D scanner for small objects Parts inside: Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008), 74AHCT125 Quad Level-Shifter, 3 V to 5 V (Adafruit #1787), HC-SR04 Ultrasonic Sonar Dista…
+- **Sent:** Project: a 3D scanner for small objects Parts inside: Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008), 74AHCT125 Quad Level-Shifter, 3 V to 5 V (Adafruit #1787), Adafruit VL53L0X Time of Fligh…
 - **Came back:** { "lid": "screws", "material": "pla", "mount": "none", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 

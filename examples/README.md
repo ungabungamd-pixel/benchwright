@@ -29,7 +29,7 @@ Llama-3.2-1B, Qwen3.5-0.8B and Qwen3-0.6B gave the same three designs
 | folder | the request | what came out |
 |---|---|---|
 | `general-slingshot/` | a slingshot | $21.22: printed frame, latex tube bands, pouch, shot, glasses; 40 m/s, 104 m with air drag |
-| `general-scanner/` | a 3D scanner for small objects | $140.29: stepper turntable, Pi Zero 2 WH + Camera Module 3 at 0.049 mm per pixel, capture script |
+| `general-scanner/` | a 3D scanner for small objects | $151.26: stepper turntable, Pi Zero 2 WH + Camera Module 3 at 0.049 mm per pixel, VL53L0X laser distance sensor, capture script |
 | `general-bikehook/` | a wall-mounted bike hook that holds a 15 kg bike | $16.01: printed hook, #8 screws checked for withdrawal (NDS 2018) |
 | `general-weather/` | a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week | $59.02: ESP32-C3, BME280, 350 h on a 1200 mAh cell, radiation shield |
 | `general-slider/` | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $168.16: NEMA 17 belt axis on 2020 rail, printed ends and carriage |

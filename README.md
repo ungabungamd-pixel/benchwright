@@ -65,7 +65,7 @@ spec by spec, or named on the bill as the spec to buy. Six unlike requests, run 
 | Request | Cost | Requirements met |
 |---|---|---|
 | a slingshot | $21.22 | 2 of 2 |
-| a 3D scanner for small objects | $140.29 | 7 of 7 |
+| a 3D scanner for small objects | $151.26 | 7 of 7 |
 | a wall-mounted bike hook that holds a 15 kg bike | $16.01 | 3 of 3 |
 | a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week | $59.02 | 7 of 7 |
 | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $168.16 | 5 of 5 |

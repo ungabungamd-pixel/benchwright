@@ -56,7 +56,7 @@ Sources: Bambu Lab, Bambu Filament Technical Data Sheets (PLA Basic V2.0, PETG B
 
 Formula: `V_shell = min(A_s * t_shell, V)`; `V_core = V - V_shell`; `V_dep = V_shell + f_infill * V_core  (infill % refers to the interior volume)  [1]`; `m = rho * V_dep  [3]`; `L = V_dep / (pi*d^2/4)`
 
-Ran 4 times (stages: housing). Last result: deposited_volume = 33.457 cm^3, mass = 41.486 g, filament_length = 13.91 m, shell_volume = 25.692 cm^3.
+Ran 4 times (stages: housing). Last result: deposited_volume = 33.402 cm^3, mass = 41.418 g, filament_length = 13.887 m, shell_volume = 25.649 cm^3.
 
 Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, sparse infill density 'is usually calculated as a percentage of the total infill volume, not the total print volume'; not all patterns interpret density the same way <https://github.com/SoftFever/OrcaSlicer/wiki/strength_settings_infill>; Slic3r Manual, Print settings (web page), accessed 2026, fill density from 0 % to 100 % <https://manual.slic3r.org/expert-mode/print-settings>; BIPM, The International System of Units (SI Brochure), 9th ed. (2019), Table 5 (mass density kg/m^3: mass = density x volume) <https://www.bipm.org/en/publications/si-brochure>
 
@@ -72,7 +72,7 @@ Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, 
 | 6 | selection | `optics_cameras.camera_fov` | focal_length=2.75 mm, sensor_width=6.4512 mm, sensor_height=3.6287999999999996 mm | horizontal_fov=99.101 deg, vertical_fov=66.832 deg, diagonal_fov=106.77 deg, sensor_diagonal=7.4018 mm |
 | 7 | selection | `optics_cameras.ground_sample_distance` | focal_length=2.75 mm, distance=0.09851741622574957 m, image_width_px=4608, image_height_px=2592, pixel_pitch=1.4 um | gsd=0.048754 mm, footprint_width=0.22466 m, footprint_height=0.12637 m, pixel_pitch_used=1.4 um |
 | 8 | housing | `materials.filament_properties` | material=pla_bambu_basic | name=Bambu Lab PLA Basic (TDS V2.0), density=1240 kg/m^3, tensile_modulus_xy=2680 MPa, tensile_strength_xy=39 MPa |
-| 9 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=92.186208 cm^3, surface_area=771.838199 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=92.186 cm^3, mass=114.31 g, filament_length=38.327 m, shell_volume=92.186 cm^3 |
+| 9 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=91.501180 cm^3, surface_area=766.374296 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=91.501 cm^3, mass=113.46 g, filament_length=38.042 m, shell_volume=91.501 cm^3 |
 | 10 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=43.984624 cm^3, surface_area=311.190955 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=39.003 cm^3, mass=48.364 g, filament_length=16.216 m, shell_volume=37.343 cm^3 |
 | 11 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=36.935925 cm^3, surface_area=249.790550 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=31.715 cm^3, mass=39.327 g, filament_length=13.186 m, shell_volume=29.975 cm^3 |
-| 12 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=56.750586 cm^3, surface_area=214.100017 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=33.457 cm^3, mass=41.486 g, filament_length=13.91 m, shell_volume=25.692 cm^3 |
+| 12 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=56.660586 cm^3, surface_area=213.740017 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=33.402 cm^3, mass=41.418 g, filament_length=13.887 m, shell_volume=25.649 cm^3 |

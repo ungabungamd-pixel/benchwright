@@ -514,6 +514,38 @@ MEASURES = {
 }
 
 
+# how a sensor senses: named for a function (its name, its purpose, or the request's '<method> sensor' words), the
+# part bought for it must sense that way too, read from the part's own name or its "method" spec
+METHODS = {
+    "laser": r"\blaser|\blidar|time[- ]of[- ]flight|\btof\b|\bvl53",
+    "ultrasonic": r"\bultrason|\bsonar\b|\bhc-sr04|\bjsn-sr",
+    "pir": r"\bpir\b|passive infra-?red",
+    "infrared": r"(?<!passive )\binfra-?red|\bir (?:distance|proximity|sensor|range)|\bgp2y",
+    "capacitive": r"\bcapacitive", "resistive": r"\bresistive",
+    "hall": r"\bhall[- ]effect|\bhall sensor", "thermocouple": r"\bthermocouple", "thermistor": r"\bthermistor|\bntc\b",
+}
+_NOUN = r"(?:[\w-]+\s+){0,2}(?:sensors?|sensing|rangefinders?|range finders?|distance|ranging|scanner|probe|detector)"
+
+
+def methods_in(text: str) -> set:
+    t = (text or "").lower()
+    return {m for m, rx in METHODS.items() if re.search(rx, t)}
+
+
+def wanted_methods(ctx: "Ctx", sub: dict) -> set:
+    """The sensing methods this function names: in its own name or purpose, or as '<method> ... sensor' in the
+    request (a bare 'laser' elsewhere in the request may be a light source, so it does not count)."""
+    own = methods_in(sub.get("name", "").replace("_", " ") + " " + (sub.get("purpose") or ""))
+    t = ctx.spec.request.lower()
+    said = {m for m, rx in METHODS.items() if re.search(f"(?:{rx})\\w*[\\s-]+{_NOUN}", t)}
+    return own | said
+
+
+def part_methods(p: dict) -> set:
+    m = K.spec(p, "method")
+    return ({m} if isinstance(m, str) else set(m or [])) | methods_in(p.get("name", ""))
+
+
 def size_sensing(ctx: Ctx, sub: dict) -> None:
     t = ctx.spec.request.lower()
     defaults = list(sub["params"].get("measures") or [])        # the archetype's usual quantities
@@ -527,10 +559,14 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
         ctx.design.check(f"SEL-{_tag(sub)}", False, f"{sub['name']}: the request names nothing to measure", "selection")
         return
     sub["numbers"]["measures"] = want
+    how = wanted_methods(ctx, sub)
+    if how:
+        sub["numbers"]["sensing_method"] = sorted(how)
     # the cheapest SET of sensors that covers every quantity the catalog can cover (exact, up to three sensors;
     # ties broken on the ids), so no sensor is bought for a quantity another one already measures
     import itertools
-    cands = [p for p in K.family("sensor") if K.price(p) is not None and set(K.spec(p, "measures", [])) & set(want)]
+    cands = [p for p in K.family("sensor") if K.price(p) is not None and set(K.spec(p, "measures", [])) & set(want)
+             and (not how or part_methods(p) & how)]                # it must sense the way the function says
     coverable = set(want) & set().union(*[set(K.spec(p, "measures", [])) for p in cands]) if cands else set()
     best_set = None
     for r in range(1, 4):
@@ -555,10 +591,13 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
             for q in sorted(left):
                 words = {"line": "line sensor reflectance", "soil_moisture": "soil moisture sensor"}.get(
                     q, q.replace("_", " ") + " sensor")
-                line = need_part(ctx, sub, "", "sensor", f"{q.replace('_', ' ')} sensor board", 1,
-                                 f"measures {q.replace('_', ' ')}", query=words,
-                                 require=[["name", "has", [q.replace("_", " ").split()[0], "sensor"]]],
-                                 family="sensor")
+                mword = " or ".join(sorted(how)) + " " if how else ""
+                req = [["name", "has", [q.replace("_", " ").split()[0], "sensor"]]]
+                if how:
+                    req.append(["name", "has", sorted(how)])
+                line = need_part(ctx, sub, "", "sensor", f"{mword}{q.replace('_', ' ')} sensor board", 1,
+                                 f"measures {q.replace('_', ' ')}" + (f" by {mword.strip()}" if how else ""),
+                                 query=(mword + words).strip(), require=req, family="sensor")
                 io_pin(ctx, sub, line.get("record") or line, line["name"])
                 sub["loads"].append({"name": line["name"], "rail_v": 3.3, "active_ma": 20, "sleep_ua": 0,
                                      "sensor": True, "note": "spec-line part: current taken as 20 mA"})
@@ -578,6 +617,12 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
         sub["loads"].append({"name": p["name"], "rail_v": 3.3 if (K.spec(p, "supply_v_min", 3.3) or 3.3) <= 3.3 else 5,
                              "active_ma": K.spec(p, "active_ma") or 1.0, "sleep_ua": K.spec(p, "sleep_ua") or 0,
                              "sensor": True})
+    if how:
+        bought = [p for p in sub["parts"] if p.get("role") == "sensor"]
+        off = [p["name"] for p in bought if not (part_methods(p.get("record") or p) | methods_in(p["name"])) & how]
+        ctx.design.check(f"SEL-{_tag(sub)}-METHOD", not off, f"{sub['name']}: " + (
+            f"senses by {', '.join(sorted(how))}, as the function says" if not off else
+            f"{', '.join(off)} does not sense by {', '.join(sorted(how))}"), "selection")
     ctx.design.check(f"SEL-{_tag(sub)}-COVER", not left, f"{sub['name']}: "
                      + (f"{', '.join(c['name'] for c in chosen)} measure {', '.join(want)}" if not left else
                         f"nothing measures {', '.join(sorted(left))}"), "selection")
