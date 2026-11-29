@@ -83,6 +83,7 @@ the pipeline and every model on one machine, with its own record of the machine,
 
 | Page | What's in it |
 |---|---|
+| [Benchwright inside Lemonade](docs/lemonade-app.md) | `benchwright serve`: pick benchwright.Benchwright in Lemonade's own chat and type what to build |
 | [End-to-end run on one machine](docs/laptop-run.md) | `design --evidence`: the whole pipeline and Lemonade on one machine, with peak RAM and timings |
 | [The general path](docs/general-path.md) | any other project: the five stages, the tool calls the model fills, one-time part lookups, the learned formula table |
 | [Ground vehicles](docs/ground-vehicles.md) | the RC car path: the checks, the rules added for cars, the no-budget rule, the assumptions |
@@ -200,6 +201,10 @@ The full walkthrough is in [docs/getting-started.md](docs/getting-started.md).
    ```
 
    No GPU or Lemonade yet? Add `--offline` and the rules decide every step.
+
+   Or do it from Lemonade's own chat: run `benchwright serve`, pick **benchwright.Benchwright** in Lemonade's model
+   list, and type the request there. The run streams into the chat and the answer is the finished package with its
+   renders and files ([docs/lemonade-app.md](docs/lemonade-app.md)).
 
 5. Play it back, make a video, and put the tools in your coding agent:
 

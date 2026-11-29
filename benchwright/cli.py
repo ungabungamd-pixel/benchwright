@@ -238,6 +238,11 @@ def cmd_mcp(a) -> int:
     return 0
 
 
+def cmd_serve(a) -> int:
+    from .serve import serve
+    return serve(a.profile, host=a.host, port=a.port, do_register=not a.no_register)
+
+
 def cmd_demo(a) -> int:
     sys.path.insert(0, str(REPO_ROOT / "demo"))
     import run_demo  # type: ignore
@@ -337,6 +342,12 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--host", default="127.0.0.1")
     m.add_argument("--port", type=int, default=8765)
     m.set_defaults(fn=cmd_mcp)
+    sv = sub.add_parser("serve", help="Benchwright as a model in Lemonade: pick benchwright.Benchwright in Lemonade's "
+                                      "chat and describe something to build")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=13306)
+    sv.add_argument("--no-register", action="store_true", help="serve only; don't add the provider to Lemonade")
+    sv.set_defaults(fn=cmd_serve)
     d = sub.add_parser("demo")
     d.add_argument("--mock", action="store_true")
     d.set_defaults(fn=cmd_demo)
