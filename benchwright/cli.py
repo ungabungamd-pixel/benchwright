@@ -79,7 +79,8 @@ def cmd_router(a) -> int:
         print(json.dumps(c.register_router(build_policy(prof, a.kind))))
         for r in prof.roles.values():
             if r.pinned:
-                _, secs = c.load(r.model, pinned=True, llamacpp_backend=prof.llamacpp_backend)
+                _, secs = c.load(r.model, pinned=True, llamacpp_backend=prof.llamacpp_backend,
+                                 ctx_size=prof.ctx_size)
                 print(f"loaded {r.model} (pinned) in {secs:.1f}s")
         return 0
     if a.action == "test":

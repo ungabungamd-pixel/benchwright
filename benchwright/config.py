@@ -58,6 +58,10 @@ class Profile:
     max_loaded_models: int = 1
     router_name: str = "user.Benchwright"
     llamacpp_backend: str | None = None
+    # Context window sent with every /load. Lemonade's own default (ctx_size = -1) loads the model's full window
+    # (187,800 tokens for Qwen3.5-4B), whose KV cache spills out of an 8 GB card into system RAM and runs ~4x slower.
+    # Every published run used 16384.
+    ctx_size: int | None = 16384
     roles: dict[str, Role] = field(default_factory=dict)
     path: Path | None = None
     vram_gb: float = 0.0                  # the card size the profile is for (0: not a gpu-*gb profile)
@@ -148,6 +152,14 @@ def profile_path(name_or_path: str | os.PathLike | None) -> Path:
     raise FileNotFoundError(f"no profile {name_or_path!r}; available: {', '.join(names)}")
 
 
+def _ctx_size(v) -> int | None:
+    """0 or "server" leaves the context to Lemonade's own setting."""
+    if v in (None, "", "server"):
+        return None
+    n = int(v)
+    return n if n > 0 else None
+
+
 def load_profile(name_or_path: str | os.PathLike | None = None) -> Profile:
     path = profile_path(name_or_path)
     data = tomllib.loads(path.read_text(encoding="utf-8"))
@@ -168,6 +180,7 @@ def load_profile(name_or_path: str | os.PathLike | None = None) -> Profile:
         max_loaded_models=int(data.get("max_loaded_models", 1)),
         router_name=data.get("router_name", "user.Benchwright"),
         llamacpp_backend=os.environ.get("BENCHWRIGHT_LLAMACPP_BACKEND", lem.get("llamacpp_backend")) or None,
+        ctx_size=_ctx_size(os.environ.get("BENCHWRIGHT_CTX_SIZE", data.get("ctx_size", lem.get("ctx_size", 16384)))),
         roles=roles,
         path=path,
         vram_gb=float(data.get("vram_gb", 0)),
