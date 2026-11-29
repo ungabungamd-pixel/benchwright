@@ -76,7 +76,8 @@ class LemonadeDesignLLM(DesignLLM):
             if model in before:
                 return {"loaded": "warm"}
             from ..config import resolve_backend
-            _, secs = self.client.load(model, llamacpp_backend=resolve_backend(self.profile))
+            _, secs = self.client.load(model, llamacpp_backend=resolve_backend(self.profile),
+                                       ctx_size=self.profile.ctx_size)
             after = self.client.loaded()
             return {"loaded": "cold", "load_seconds": round(secs, 2),
                     "evicted": [m for m in before if m not in after]}
