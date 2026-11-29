@@ -102,6 +102,19 @@ def test_run_files_served_only_inside_runs_root(server, tmp_path):
     assert e.value.code == 404
 
 
+def test_foreign_host_refused(server):
+    """DNS rebinding: a page on evil.example resolving to 127.0.0.1 sends Host: evil.example."""
+    req = urllib.request.Request(server.public + "/health", headers={"Host": "evil.example"})
+    with pytest.raises(urllib.error.HTTPError) as e:
+        urllib.request.urlopen(req, timeout=10)
+    assert e.value.code == 421
+
+
+def test_run_names_are_unguessable():
+    a, b = S.run_name("a slingshot"), S.run_name("a slingshot")
+    assert a != b and a.split("-")[-1].isalnum() and len(a.split("-")[-1]) == 16
+
+
 def test_last_user_text_handles_parts():
     msgs = [{"role": "user", "content": "old"}, {"role": "assistant", "content": "x"},
             {"role": "user", "content": [{"type": "text", "text": "a slingshot"}, {"type": "image_url"}]}]
