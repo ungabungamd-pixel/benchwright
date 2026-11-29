@@ -229,7 +229,7 @@ def prompt(t):
     L = Layer()
     f = F(MED, 62)
     n = int(len(PROMPT) * clamp((t - .4) / 2.4))
-    lines = wrap(PROMPT, f, 1500)
+    lines = wrap(PROMPT, f, 1760)
     y0 = H / 2 - 70 - (len(lines) - 1) * 40
     k = 0
     for i, ln in enumerate(lines):
@@ -362,7 +362,7 @@ def _req_row(r):
     m = r.get("measured")
     left = ("“" + r["words"] + "”") if r["id"].startswith("REQ-") and r.get("words") else r["label"]
     if r["id"] == "REQ-BUDGET" and isinstance(m, (int, float)):
-        val = f"${m:,.2f}" + (f", ${r['gap']:,.2f} over: the cheapest that meets the spec" if "gap" in r and not r.get("ok") else "")
+        val = f"${m:,.2f}" + (f", ${r['gap']:,.2f} over the ask" if "gap" in r and not r.get("ok") else "")
     else:
         val = (f"{m:,.4g} {r.get('unit', '')}".strip() if isinstance(m, (int, float)) else short_part(str(m or "")))
     return left.replace("_", " "), val, ("warn" if "gap" in r and not r.get("ok") else r.get("ok"))

@@ -262,10 +262,9 @@ chapter(3, "One design, end to end", f"{MODEL} on Lemonade, sped up")
 reuse("prompt", [(.4, 6.0, f"This is the request, typed the way anyone would ask it. {MODEL} answered every model call, served by Lemonade.")])
 reuse("translate", [])          # carries its own caption
 reuse("breakdown", [(.5, 7.0, "The model breaks the project into sub-assemblies. Each one is checked against published sources, and anything missing is added from the archetype notes.")])
-reuse("engine", [(.5, 6.4, "Then the stages run: parts and what each does, sizing with engcalc, the CAD, the checks."),
-                 (6.6, 12.4, f"Every line on the left is a model call or a calculation. This is the live run, sped up: {WALL:.1f} seconds start to finish." if WALL else
-                  "Every line on the left is a model call or a calculation, from the live run, sped up.")])
-reuse("reveal", [(.5, 6.5, "The design comes back finished, with every check that can stop a build passed.")])
+reuse("engine", [])            # the stage list, the live log and the counters speak for themselves
+reuse("checks", [(.5, 6.5, "Before the design is finished, the CAD passes hard geometry checks. The vision model’s review is advice on top.")])
+reuse("reveal", [])            # carries its own lines
 
 STATS = [(G.COST, 2, "$", "", "in parts, every price with its page"), (N_RUNCALC, 0, "", "", "engineering calculations"),
          (N_MODEL, 0, "", "", "model calls, all through Lemonade")]
@@ -363,7 +362,7 @@ def _gate_cards():
         m = re.search(r"the model calls it '([^']+)'; the rules read '([^']+)'", msg)
         if m and not any(c[0] == "title" for c in cards):
             cards.append(("title", "reading the request", f'"title": "{m.group(1)}"',
-                          [(f"same words as the rules’ “{m.group(2)}”", True)], "used", GRN))
+                          [("matches the rules’ reading", True)], "used", GRN))
         m = re.search(r"the model added the feature '([^']+)', which the request has no words for", msg)
         if m and not any(c[0] == "feature" for c in cards):
             feats = req.get("features") if isinstance(req.get("features"), list) else [m.group(1)]
@@ -376,7 +375,7 @@ def _gate_cards():
         names = [i.get("name") for i in items if isinstance(i, dict) and i.get("name")][:4]
         ans = ('"items": ' + json.dumps(names) + (" ..." if len(items) > 4 else "")) if names else "a breakdown without " + ", ".join(left)
         cards.append(("breakdown", "breaking it into parts", ans,
-                      [("every sub-assembly a " + str(D["spec"].get("title", "project")) + " needs", False)],
+                      [("every part a " + str(D["spec"].get("title", "project")) + " needs", False)],
                       ", ".join(left) + " added from the archetype", YEL))
     for msg in NOTES:
         m = re.search(r"^(\S+): the planner gave (\w+) = (.+?), outside (.+?); dropped", msg)
@@ -426,14 +425,16 @@ def _bake():
     pl = next((v for k, v in tabs.items() if k.lower().startswith("planner")), None)
     if pl:
         full = [m for m, p, n in pl if p == n]
-        out.append(("Reading the request", f"{len(full)} of {len(pl)} models: {pl[0][2]} of {pl[0][2]}",
+        names = [re.sub(r"^Qwen", "", m) for m in full]
+        who = ("Qwen" + ", ".join(names[:-1]) + " and " + names[-1]) if len(names) > 1 else full[0]
+        out.append(("Reading the request", f"{who}: {pl[0][2]} of {pl[0][2]} each" if len(full) > 1 else f"{who}: {pl[0][2]} of {pl[0][2]}",
                     "the smallest that fits is used", GRN))
     cad = next((v for k, v in tabs.items() if k.lower().startswith("cad")), None)
     if cad:
         best = max(cad, key=lambda r: r[1])
         out.append(("Writing CAD code for a part", f"best: {best[0]}, {best[1]} of {best[2]}", "parametric parts fill in", YEL))
     if any(k.lower().startswith("board") for k in tabs):
-        out.append(("Copper widths on a board", "engcalc gives them (IPC-2221)", "calculated, never guessed", YEL))
+        out.append(("Copper widths on a board", "engcalc gives them (IPC-2221)", "calculated from the standard", YEL))
     if any(k.lower().startswith("firmware") for k in tabs):
         out.append(("Firmware settings", "the wiring rules write them", "from each part’s own data", YEL))
     return out
@@ -461,7 +462,6 @@ def bakeoff(t):
 # ---------------------------------------------------------------- chapter 5: what you get
 chapter(5, "What you get", "from one run")
 reuse("book", [(.5, 7.5, "The build book shows each step with its new parts in colour, the parts already built in grey, and what you need on every page.")])
-reuse("checks", [(.5, 6.5, "Before any of it is written, the CAD passes hard geometry checks. The vision model’s review is advice on top.")])
 
 STL = sorted((PKG / "04_3d" / "stl").glob("*.stl")); STEP = sorted((PKG / "04_3d" / "step").glob("*.step"))
 FW = sorted(p.name for p in (PKG / "06_firmware").glob("*") if p.is_file())
@@ -498,9 +498,9 @@ def _carts():
 
 
 CROWS, SHOPS = _carts()
-CARDS = [("Bought parts", str(len(CROWS)), "each with the page its price came from"),
-         ("Shops", str(len(SHOPS)), fit(", ".join(SHOPS[:3]) + (" ..." if len(SHOPS) > 3 else ""), F(BODY, 26), 440)),
-         ("Design total", f"${G.COST:,.2f}", "printed parts priced by filament mass")]
+CARDS = [("Bought parts", str(len(CROWS)), "each with its price page"),
+         ("Shops", str(len(SHOPS)), ", ".join(SHOPS[:2]) + (" ..." if len(SHOPS) > 2 else "")),
+         ("Design total", f"${G.COST:,.2f}", "prints priced by filament")]
 
 
 @seg(7.6, [(.5, 7.2, "Every part is priced, and every price links to the page it was read from. Benchwright never signs in and never buys.")])
@@ -650,7 +650,7 @@ def yours(t):
     return comp(black(), L)
 
 
-reuse("spread", [(.5, 9.4, "The same pipeline, six unlike requests: each one a full package, every stated requirement met.")])
+reuse("spread", [])            # carries its own title and subtitle
 
 
 @seg(8.0, [(1.2, 7.6, "Start with docs/getting-started.md in the repo.")])
