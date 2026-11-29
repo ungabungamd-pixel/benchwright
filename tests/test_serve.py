@@ -121,6 +121,16 @@ def test_last_user_text_handles_parts():
     assert S.last_user_text(msgs) == "a slingshot"
 
 
+def test_model_override(monkeypatch):
+    monkeypatch.setenv("BENCHWRIGHT_MODEL", "Qwen3.6-35B-A3B-GGUF")
+    p = load_profile("gpu-8gb")
+    assert {p.model_for(r) for r in ("general", "helper", "coding", "mechanical", "pcb")} == {"Qwen3.6-35B-A3B-GGUF"}
+    assert p.model_for("vision") == "Qwen3.5-4B-GGUF"             # the profile's vision model stays
+    assert p.name == "gpu-8gb+Qwen3.6-35B-A3B-GGUF" and p.ctx_size == 16384
+    monkeypatch.setenv("BENCHWRIGHT_VISION_MODEL", "Qwen3.6-35B-A3B-GGUF")
+    assert load_profile("gpu-8gb").distinct_models().keys() == {"Qwen3.6-35B-A3B-GGUF"}
+
+
 def test_profile_context_size(monkeypatch):
     assert load_profile("gpu-8gb").ctx_size == 16384
     monkeypatch.setenv("BENCHWRIGHT_CTX_SIZE", "0")

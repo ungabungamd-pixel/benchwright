@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import sys
 from pathlib import Path
@@ -257,6 +258,9 @@ def main(argv: list[str] | None = None) -> int:
             pass
     ap = argparse.ArgumentParser(prog="benchwright", description="Local engineering agent on AMD Lemonade")
     ap.add_argument("--version", action="version", version=f"benchwright {__version__}")
+    ap.add_argument("-m", "--model", default=None,
+                    help="a Lemonade model to play every text role instead of the profile's (BENCHWRIGHT_MODEL), "
+                         "e.g. -m Qwen3.6-35B-A3B-GGUF; the profile still sets context, backend and the vision model")
     ap.add_argument("-p", "--profile", default=None,
                     help="profile in configs/ (gpu-8gb ... gpu-96gb, gpu-24gb-single, strix-halo-128gb), a .toml "
                          "path, or auto: the largest gpu-*gb profile that fits this GPU's memory")
@@ -358,6 +362,8 @@ def main(argv: list[str] | None = None) -> int:
     ct.add_argument("rest", nargs=argparse.REMAINDER, help="fetch --design D [-o OUT] [--offline] | show CARTS.json")
     ct.set_defaults(fn=lambda a: __import__("benchwright.design.carts", fromlist=["main"]).main(a.rest))
     a = ap.parse_args(argv)
+    if a.model:
+        os.environ["BENCHWRIGHT_MODEL"] = a.model
     try:
         return a.fn(a)
     except LemonadeError as e:
