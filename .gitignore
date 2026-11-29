@@ -11,4 +11,4 @@ bench/results/*-mock.*
 bench/roles/tmp/
 
 # local machine profiles (may hold private addresses)
-configs/
+/configs/

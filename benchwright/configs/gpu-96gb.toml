@@ -1,0 +1,48 @@
+# 96 GB (a 128 GB Strix Halo with 96 GB for the GPU). One big generalist, Qwen3.5-122B-A10B
+# (77.9 GB, MoE, 10B active, vision), plays every role but the small reads;
+# Qwen3-4B-Instruct sits beside it: ~80 GB.
+name = "gpu-96gb"
+vram_gb = 96
+memory_budget_gb = 92
+max_loaded_models = 2
+tested = ""                         # picked from published results, untested
+router_name = "user.Benchwright"
+
+[lemonade]
+base = "http://localhost:13305"
+api_key_env = "LEMONADE_API_KEY"
+llamacpp_backend = "auto"          # on AMD: rocm where ROCm is installed, else vulkan
+
+[amd]
+backend_rocm = "rocm"              # Radeon RX 7000/9000 and Strix Halo on Linux with ROCm
+backend_other = "vulkan"           # any Radeon or Ryzen iGPU, Windows or Linux, no ROCm needed
+npu_helper = "Qwen3-4B-Instruct-2507-NPU"   # --npu: the helper role runs on a Ryzen AI NPU (Windows, ryzenai-llm)
+
+[roles.general]
+model = "Qwen3.5-122B-A10B-GGUF"
+size_gb = 77.9
+pinned = true
+notes = "planner"
+
+[roles.helper]
+model = "Qwen3-4B-Instruct-2507-GGUF"
+size_gb = 2.5
+notes = "listing reads; on the NPU with --npu"
+
+[roles.coding]
+model = "Qwen3.5-122B-A10B-GGUF"
+size_gb = 77.9
+
+[roles.mechanical]
+model = "Qwen3.5-122B-A10B-GGUF"
+size_gb = 77.9
+notes = "claw finger CadQuery, run in the sandbox and checked"
+
+[roles.pcb]
+model = "Qwen3.5-122B-A10B-GGUF"
+size_gb = 77.9
+
+[roles.vision]
+model = "Qwen3.5-122B-A10B-GGUF"
+size_gb = 77.9
+notes = "native vision"

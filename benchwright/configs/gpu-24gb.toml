@@ -1,0 +1,49 @@
+# 24 GB card (Radeon RX 7900 XTX). The mix: Qwen3.5-9B plans, reviews the board, writes
+# firmware and scores the renders, and Qwen3-4B-Instruct (2.5 GB) does the many small listing reads at 0.2 s each;
+# both resident, ~9.4 GB. In the bake-off it passed every check the single 27B passed except one claw finger, and ran
+# the pipeline in about half the time. gpu-24gb-single (Qwen3.8-27B for everything) is the slower, stronger-CAD option.
+name = "gpu-24gb"
+vram_gb = 24
+memory_budget_gb = 22
+max_loaded_models = 2
+tested = "role picks measured on a rented 48 GB cloud GPU through Lemonade 2026.48.3, 2026-11-28 (bench/roles/roles.md), pipeline timing with the earlier mix; memory fit on a card this size not measured"
+router_name = "user.Benchwright"
+
+[lemonade]
+base = "http://localhost:13305"
+api_key_env = "LEMONADE_API_KEY"
+llamacpp_backend = "auto"          # on AMD: rocm where ROCm is installed, else vulkan
+
+[amd]
+backend_rocm = "rocm"              # Radeon RX 7000/9000 and Strix Halo on Linux with ROCm
+backend_other = "vulkan"           # any Radeon or Ryzen iGPU, Windows or Linux, no ROCm needed
+npu_helper = "Qwen3-4B-Instruct-2507-NPU"   # --npu: the helper role runs on a Ryzen AI NPU (Windows, ryzenai-llm)
+
+[roles.general]
+model = "Qwen3.5-9B-GGUF"
+size_gb = 6.88
+pinned = true
+notes = "planner"
+
+[roles.helper]
+model = "Qwen3-4B-Instruct-2507-GGUF"
+size_gb = 2.5
+notes = "listing reads and the objective weights"
+
+[roles.coding]
+model = "Qwen3.5-9B-GGUF"
+size_gb = 6.88
+
+[roles.mechanical]
+model = "Qwen3.5-9B-GGUF"
+size_gb = 6.88
+notes = "claw finger CadQuery, run in the sandbox and checked; CadQuery-Coder-7B was tried here and wrote blocks, not fingers; the parametric jaw is used when this misses"
+
+[roles.pcb]
+model = "Qwen3.5-9B-GGUF"
+size_gb = 6.88
+
+[roles.vision]
+model = "Qwen3.5-9B-GGUF"
+size_gb = 6.88
+notes = "native vision: MiniCPM-V-4.6 tied it 4/4 but its load cost more than it saved"

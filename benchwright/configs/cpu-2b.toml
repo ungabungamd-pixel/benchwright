@@ -1,0 +1,48 @@
+# Any 16 GB laptop with no GPU: Qwen3.5-2B (2 GB) on the CPU plays every role. Untested end to end: the
+# 2B has not been run through the full drone pipeline yet. Every number still comes from engcalc and every
+# check from the CAD and PCB rules; a smaller model mostly means more answers the gates reject and replace.
+name = "cpu-2b"
+ram_gb = 16
+memory_budget_gb = 4
+max_loaded_models = 1
+router_name = "user.Benchwright"
+
+[lemonade]
+base = "http://localhost:13305"
+api_key_env = "LEMONADE_API_KEY"
+llamacpp_backend = "cpu"                 # no GPU needed; set to vulkan to use a Radeon or Intel iGPU
+
+[amd]
+backend_rocm = "rocm"              # Radeon RX 7000/9000 and Strix Halo on Linux with ROCm
+backend_other = "vulkan"           # any Radeon or Ryzen iGPU, Windows or Linux, no ROCm needed
+npu_helper = "Qwen3-4B-Instruct-2507-NPU"   # --npu: the helper role runs on a Ryzen AI NPU (Windows, ryzenai-llm)
+
+[roles.general]
+model = "Qwen3.5-2B-GGUF"
+size_gb = 2.01
+notes = "planner: reads the request, picks the airframe"
+
+[roles.helper]
+model = "Qwen3.5-2B-GGUF"
+size_gb = 2.01
+notes = "same weights as general, so a helper call never swaps"
+
+[roles.coding]
+model = "Qwen3.5-2B-GGUF"
+size_gb = 2.01
+notes = "ArduPilot claw parameters"
+
+[roles.mechanical]
+model = "Qwen3.5-2B-GGUF"
+size_gb = 2.01
+notes = "claw finger CadQuery, run in the sandbox and checked; CadQuery-Coder-7B was tried here and wrote blocks, not fingers; the parametric jaw is used when this misses"
+
+[roles.pcb]
+model = "Qwen3.5-2B-GGUF"
+size_gb = 2.01
+notes = "copper review"
+
+[roles.vision]
+model = "Qwen3.5-2B-GGUF"
+size_gb = 2.01
+notes = "native vision: scores the renders"

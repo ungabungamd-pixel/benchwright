@@ -1,0 +1,48 @@
+# 64 GB (two 32 GB cards, a 64 GB Strix Halo or Mac). The gpu-32gb picks, both resident (~21 GB), with the rest left
+# for context. Qwen3-Coder-30B-A3B was tried for firmware and did no better than the 27B, so it is not loaded.
+name = "gpu-64gb"
+vram_gb = 64
+memory_budget_gb = 56
+max_loaded_models = 2
+tested = "role picks measured on a rented 48 GB cloud GPU through Lemonade 2026.48.3, 2026-11-28 (bench/roles/roles.md), pipeline timing with the earlier mix; 64 GB itself untested; the extra memory over gpu-32gb goes to context"
+router_name = "user.Benchwright"
+
+[lemonade]
+base = "http://localhost:13305"
+api_key_env = "LEMONADE_API_KEY"
+llamacpp_backend = "auto"          # on AMD: rocm where ROCm is installed, else vulkan
+
+[amd]
+backend_rocm = "rocm"              # Radeon RX 7000/9000 and Strix Halo on Linux with ROCm
+backend_other = "vulkan"           # any Radeon or Ryzen iGPU, Windows or Linux, no ROCm needed
+npu_helper = "Qwen3-4B-Instruct-2507-NPU"   # --npu: the helper role runs on a Ryzen AI NPU (Windows, ryzenai-llm)
+
+[roles.general]
+model = "Qwen3.8-27B-GGUF"
+size_gb = 18.8
+pinned = true
+notes = "planner"
+
+[roles.helper]
+model = "Qwen3-4B-Instruct-2507-GGUF"
+size_gb = 2.5
+notes = "listing reads and the objective weights: 3/3 in the bake-off, LFM3-1.7B 2/3"
+
+[roles.coding]
+model = "Qwen3.8-27B-GGUF"
+size_gb = 18.8
+notes = "Qwen3-Coder-30B-A3B did no better on the firmware checks (0/6 each), so it is not loaded"
+
+[roles.mechanical]
+model = "Qwen3.8-27B-GGUF"
+size_gb = 18.8
+notes = "claw finger CadQuery, run in the sandbox and checked; the only model that passed a finger in the bake-off (1 of 6)"
+
+[roles.pcb]
+model = "Qwen3.8-27B-GGUF"
+size_gb = 18.8
+
+[roles.vision]
+model = "Qwen3.8-27B-GGUF"
+size_gb = 18.8
+notes = "native vision"

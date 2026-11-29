@@ -1,0 +1,14 @@
+# Any laptop: one sub-1 GB model for every role. Good for trying the tool loop, not for hard questions.
+name = "tiny"
+memory_budget_gb = 2
+max_loaded_models = 1
+router_name = "user.Benchwright"
+
+[lemonade]
+base = "http://localhost:13305"
+api_key_env = "LEMONADE_API_KEY"
+
+[roles.general]
+model = "Qwen3.5-0.8B-GGUF"
+size_gb = 0.764
+pinned = true
