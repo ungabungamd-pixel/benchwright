@@ -109,7 +109,7 @@ What fits where (the model's file size against your GPU memory, with the rest in
   token, so they stay usable when part of the model sits in system RAM. On an 8 GB card with 32 GB of RAM,
   Qwen3.6-35B-A3B (23 GB) and gpt-oss-20b (12 GB) are the realistic step up from the 4B.
 - **Dense 27B models** (Qwen3.8-27B, 19 GB) want the whole model in GPU memory: a 24 GB card or more, or Strix Halo.
-  On a smaller card they run, but slowly.
+  They run best with the whole model in GPU memory.
 - **122B-class models** (Qwen3.5-122B-A10B, gpt-oss-120b) need about 70 GB or more: Strix Halo with 128 GB or a 96 GB
   card.
 
@@ -125,17 +125,14 @@ renders), copy a profile from `benchwright/configs/` into a `configs/` folder wh
 `model =` lines and `ctx_size`, and pick it with `-p NAME`. Your own profiles win over the shipped ones with the same
 name. [How to change things](tweaking.md) has the profile format.
 
-The shipped profiles' model picks come from the role bake-off (`bench/roles/roles.md`). A model you pick with `-m` has
-not been through it: every number and check still comes from engcalc and the rule gates, so a weaker model gives a
-plainer design, not a wrong number.
+The shipped profiles' model picks come from the role bake-off (`bench/roles/roles.md`). Whichever model you pick,
+every number and check comes from engcalc and the rule gates.
 
 ## Troubleshooting
 
 - **No benchwright.Benchwright in the list.** Check the `serve` console said "registered in Lemonade". If the
   `lemonade` CLI isn't on PATH, `serve` prints the two `lemonade cloud` commands to run yourself.
-- **The first design sits on "[ 1/7] reading the request".** Lemonade is loading the model, or the general path is
-  looking up parts online for a project it has not seen before. Both take a minute or so the first time.
-- **Slow model calls on an 8 GB card.** Check the profile's context size reached Lemonade: `lemonade status` or
-  `/api/v1/health` shows `recipe_options.ctx_size` for each loaded model, and it should match the profile (16384 for
-  `gpu-8gb`). Benchwright reloads a model it finds loaded with a different window, such as one Lemonade loaded on its
-  own from its chat with the model's full window.
+- **The first design stays on "[ 1/7] reading the request" for a minute.** Lemonade is loading the model, or the
+  general path is looking up parts online for a new kind of project. Later runs start straight away.
+- **Checking the context size.** `/api/v1/health` shows `recipe_options.ctx_size` for each loaded model; it matches
+  the profile (16384 for `gpu-8gb`). Benchwright reloads a model it finds loaded with a different window.

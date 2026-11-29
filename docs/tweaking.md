@@ -53,7 +53,7 @@ Top level:
 | `max_loaded_models` | 1 | how many models Lemonade should keep loaded. `doctor` warns when Lemonade's own limit is lower; `ask --swap` keeps at most this many |
 | `router_name` | `user.Benchwright` | the name the `collection.router` policy is registered under. The LLM-router variant gets `-LLM` appended |
 | `tested` | empty | what was measured for this profile. Empty means "picked from published results", which `benchwright profiles` prints |
-| `ctx_size` | 16384 | the context window sent with every `/load` (also accepted under `[lemonade]`). Lemonade's own default loads the model's full window, which on a small card spills out of GPU memory. `BENCHWRIGHT_CTX_SIZE` overrides it; 0 leaves it to Lemonade |
+| `ctx_size` | 16384 | the context window sent with every `/load` (also accepted under `[lemonade]`). It is sized so the model and its cache fit in the profile's GPU memory. `BENCHWRIGHT_CTX_SIZE` overrides it; 0 leaves it to Lemonade |
 
 `[lemonade]`:
 

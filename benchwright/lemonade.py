@@ -103,9 +103,9 @@ class Lemonade:
 
     def ensure_loaded(self, model: str, ctx_size: int | None = None, llamacpp_backend: str | None = None,
                       pinned: bool | None = None) -> tuple[str, float]:
-        """Load `model` unless it is already loaded with this context window. A model Lemonade loaded on its own
-        (from its chat, with ctx_size -1) has the model's full window, which on a small card spills out of VRAM,
-        so it is unloaded and loaded again at `ctx_size`. Returns ("warm" | "cold" | "reloaded", seconds)."""
+        """Load `model` unless it is already loaded with this context window. A model loaded with a different
+        window (for example from Lemonade's own chat) is unloaded and loaded again at `ctx_size`.
+        Returns ("warm" | "cold" | "reloaded", seconds)."""
         state = "cold"
         if model in self.loaded():
             have = self.loaded_ctx(model)

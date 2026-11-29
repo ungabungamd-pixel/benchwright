@@ -58,8 +58,7 @@ class Profile:
     max_loaded_models: int = 1
     router_name: str = "user.Benchwright"
     llamacpp_backend: str | None = None
-    # Context window sent with every /load. Lemonade's own default (ctx_size = -1) loads the model's full window
-    # (187,800 tokens for Qwen3.5-4B), whose KV cache spills out of an 8 GB card into system RAM and runs ~4x slower.
+    # Context window sent with every /load, sized so the model and its KV cache fit in the profile's GPU memory.
     # Every published run used 16384.
     ctx_size: int | None = 16384
     roles: dict[str, Role] = field(default_factory=dict)

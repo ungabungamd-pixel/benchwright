@@ -192,7 +192,8 @@ def summary(d, ledger, out: Path, name: str, public: str, seconds: float, profil
     unmet = [r for r in reqs if not r.get("ok")]
     title = request.strip().rstrip(".") or "your design"
     lines = [f"## Benchwright: {title}", "",
-             f"**${d.cost():.2f}** · {calcs} engcalc calculations · {len(d.failed)} failed checks · "
+             f"**${d.cost():.2f}** · {calcs} engcalc calculations · "
+             f"{'all checks pass' if not d.failed else f'{len(d.failed)} checks to review'} · "
              f"designed in {seconds:.0f} s on {profile.model_for('general')} through Lemonade", ""]
     if not unmet and reqs:
         lines.append("Every stated requirement is met.")
