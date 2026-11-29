@@ -242,8 +242,12 @@ benchwright mcp --http --port 8765 # Streamable HTTP at http://127.0.0.1:8765/mc
 { "mcpServers": { "engcalc": { "command": "benchwright", "args": ["mcp"] } } }
 ```
 
-Tools: `calc_search`, `calc_run`, `bracket_check`, and the design pipeline: `design_spec`, `design_run`,
-`design_why`, `design_carts`, `design_checks`, `design_bom`, `design_explain`. Inputs and outputs for each are in [docs/mcp-tools.md](docs/mcp-tools.md).
+It stays quiet in normal chat. At first the agent sees one tool, `design_hardware(request)`; it checks the message is
+a request to design something physical (a deterministic intent check) and builds nothing for plain chat. After a design
+runs, the other tools appear: `calc_search`, `calc_run`, `bracket_check`, `design_spec`, `design_run`, `design_why`,
+`design_carts`, `design_checks`, `design_bom`, `design_explain`. `benchwright bench off` switches every tool off
+(`/bench off` in Claude Code after `benchwright install`), `benchwright bench on` back on. Inputs and outputs for each are
+in [docs/mcp-tools.md](docs/mcp-tools.md).
 
 ## Benchmarks
 

@@ -6,6 +6,19 @@ Codex, Junie, Cursor or VS Code. The client's own model reads the request and de
 tools do the engineering. **None of the tools calls Lemonade or needs a GPU.** One tool, `design_carts`, needs the
 web.
 
+**One entry tool.** At connect the server shows only `design_hardware(request, electronics="auto",
+mechanical="auto")`. It first asks whether the message is a request to design something physical
+(`benchwright/intent.py`: it must name a physical thing and ask for one to be made; questions and plain chat are not):
+if not, it returns `{"intent": "chat", "built": false}` at once and builds nothing. If it is, it designs the project
+through whichever path its words call for (drone, RC vehicle or the general path), returns the cost, every requirement
+with pass or fail, the failed checks and the package folder, and then registers the tools below and tells the client the
+tool list changed. Set `BENCHWRIGHT_MCP_ALL=1` to show every tool from the start.
+
+**Off switch.** `benchwright bench off` writes `{"enabled": false}` to `~/.benchwright/settings.json`
+(`BENCHWRIGHT_SETTINGS` overrides the path); the server then shows no tools at all. `benchwright bench on` turns them
+back on, `benchwright bench status` says which. `benchwright install` also adds a `/bench` command to Claude Code that
+runs it. Restart the agent's MCP servers after switching.
+
 The server is defined in `benchwright/mcp_server.py`. The two calculator tools are thin wrappers over engcalc's
 harness API in `engcalc/engcalc/tool.py`, reached through `benchwright/tools.py`.
 

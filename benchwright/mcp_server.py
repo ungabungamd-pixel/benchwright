@@ -17,11 +17,25 @@ from typing import Any
 
 from . import tools, vision
 
-INSTRUCTIONS = ("Engineering calculators with citations, and a drone design pipeline. For a calculation, call "
-                "calc_search first, then calc_run with the id it returns, giving every input as a string with its "
-                "unit; never do arithmetic yourself. For 'design me a drone that ...': call design_spec with the "
-                "request, correct any field the request states differently, then design_run with that spec. Read "
-                "the result's checks; design_explain shows the calculation behind any number.")
+INSTRUCTIONS = ("Benchwright designs physical hardware projects. Call design_hardware only when the user asks for "
+                "something physical to be designed or built (a drone, a slingshot, a weather station ...); for "
+                "anything else answer as normal chat and call no tool. design_hardware checks the intent itself and "
+                "builds nothing for plain chat. After a design runs, more tools appear: calc_search and calc_run "
+                "for any calculation (give every input as a string with its unit; never do arithmetic yourself), "
+                "and design_why, design_checks, design_bom, design_explain for the finished run.")
+
+
+class _Collect:
+    """Stands in for the server while the hidden tools are defined, so they can be registered later."""
+
+    def __init__(self):
+        self.items = []
+
+    def tool(self, description: str = ""):
+        def deco(fn):
+            self.items.append((fn, description))
+            return fn
+        return deco
 
 
 def _server_class():
@@ -36,10 +50,75 @@ def _server_class():
             raise SystemExit('The MCP server needs the mcp package: pip install "benchwright[mcp]"') from e
 
 
-def build_server():
+def build_server(reveal_all: bool | None = None):
+    """One entry tool (design_hardware) until a design request comes in; then every other tool. With Benchwright
+    switched off (`benchwright bench off`) no tool at all. BENCHWRIGHT_MCP_ALL=1 shows every tool from the start."""
+    import os
+    from . import intent
     Server = _server_class()
-    server = Server("benchwright-engcalc", instructions=INSTRUCTIONS)
+    server = Server("benchwright", instructions=INSTRUCTIONS)
+    if not intent.enabled():
+        return server
+    hidden = _Collect()
+    _hidden_tools(hidden)
+    state = {"open": False}
 
+    def reveal() -> bool:
+        if state["open"]:
+            return False
+        for fn, desc in hidden.items:
+            server.tool(description=desc)(fn)
+        state["open"] = True
+        return True
+
+    @server.tool(description="Design a physical hardware project from one plain-English sentence (a drone, an RC car, "
+                 "a slingshot, a 3D scanner, a weather station, a kitchen scale ...). Returns the cost, every stated "
+                 "requirement with pass or fail, the failed checks and the package folder (report, bill of "
+                 "materials, build book, STEP/STL, wiring, firmware, calculations). It first checks the message is a "
+                 "request to design something physical; if it is not, it builds nothing and says so: answer it as "
+                 "normal chat. electronics / mechanical apply to drones only: auto, custom or buy / auto, print, "
+                 "service or buy.")
+    async def design_hardware(request: str, electronics: str = "auto", mechanical: str = "auto") -> str:
+        ok, why = intent.is_design_request(request)
+        if not ok:
+            return json.dumps({"intent": "chat", "why": why, "built": False,
+                               "note": "Not a request to design something physical: answer it as normal chat."})
+        out = _design_any(request, electronics, mechanical)
+        if reveal():
+            try:                                       # tell the client the tool list grew
+                await server.get_context().session.send_tool_list_changed()
+            except Exception:
+                pass
+        return out
+
+    if reveal_all or os.environ.get("BENCHWRIGHT_MCP_ALL", "") in ("1", "true"):
+        reveal()
+    return server
+
+
+def _design_any(request: str, electronics: str, mechanical: str) -> str:
+    """Any project, through whichever path its words call for (drone, ground vehicle, general)."""
+    import io
+    import re
+    import time
+    from contextlib import redirect_stdout
+    from .design import pipeline
+    name = time.strftime("%Y%m%d-%H%M%S-") + re.sub(r"[^a-z0-9]+", "-", request.lower())[:40].strip("-")
+    out = _runs_root() / name
+    with redirect_stdout(io.StringIO()):               # stdio transport: nothing may reach stdout but MCP
+        d, ledger, _ = pipeline.run(request, out, llm=None, sink=None,
+                                    electronics=None if electronics == "auto" else electronics,
+                                    mechanical=None if mechanical == "auto" else mechanical)
+    reqs = d.numbers.get("requirements") or []
+    return json.dumps({
+        "intent": "design", "built": True, "run": str(out), "cost_usd": round(d.cost(), 2),
+        "requirements": [{k: r.get(k) for k in ("id", "label", "rule", "want", "measured", "ok", "gap")} for r in reqs],
+        "failed_checks": [{"id": c.id, "message": c.message} for c in d.failed],
+        "package": d.files.get("package_dir"), "zip": d.files.get("package_zip"),
+        "calculations": sum(1 for e in ledger.events if e.get("kind") == "calc")}, default=str)
+
+
+def _hidden_tools(server) -> None:
     @server.tool(description=tools.schemas()[0]["function"]["description"])
     def calc_search(query: str, domain: str | None = None) -> str:
         args: dict[str, Any] = {"query": query}
@@ -66,7 +145,6 @@ def build_server():
                            "trace": [t.render() for t in chk.trace]})
 
     _design_tools(server)
-    return server
 
 
 def _runs_root():

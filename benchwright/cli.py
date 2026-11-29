@@ -214,6 +214,18 @@ def cmd_record(a) -> int:
     return 0
 
 
+def cmd_bench(a) -> int:
+    """benchwright bench on|off|status: switch the MCP tools on or off for every agent."""
+    from . import intent
+    if a.state in ("on", "off"):
+        p = intent.set_enabled(a.state == "on")
+        print(f"Benchwright tools {'on' if a.state == 'on' else 'off'} ({p}). Restart the agent's MCP servers "
+              "(or the agent) for it to take effect.")
+    else:
+        print(f"Benchwright tools are {'on' if intent.enabled() else 'off'}.")
+    return 0
+
+
 def cmd_install(a) -> int:
     from .install import install
     return install(a.target, dry_run=a.dry_run, command=a.command)
@@ -316,6 +328,9 @@ def main(argv: list[str] | None = None) -> int:
     ins.add_argument("--dry-run", action="store_true")
     ins.add_argument("--command", default=None, help="the command that starts the server (default: this Python)")
     ins.set_defaults(fn=cmd_install)
+    bn = sub.add_parser("bench", help="switch the MCP tools on or off for every agent (off: the server shows no tools)")
+    bn.add_argument("state", nargs="?", choices=["on", "off", "status"], default="status")
+    bn.set_defaults(fn=cmd_bench)
     m = sub.add_parser("mcp")
     m.add_argument("--http", action="store_true")
     m.add_argument("--host", default="127.0.0.1")

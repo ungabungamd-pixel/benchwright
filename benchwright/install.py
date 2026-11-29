@@ -125,5 +125,13 @@ def install(targets_: list[str] | None = None, dry_run: bool = False, command: s
         _backup(path)
         path.write_text(text, encoding="utf-8")
         print(f"{verb:<14} {kind:<9} {path}")
-    print("Then: lemonade launch <agent>, and ask it to design something with the benchwright tools.")
+    if "claude" in chosen and not dry_run:            # a /bench slash command for Claude Code
+        cmdf = _home() / ".claude" / "commands" / "bench.md"
+        cmdf.parent.mkdir(parents=True, exist_ok=True)
+        cmdf.write_text("---\ndescription: Switch the Benchwright hardware-design tools on or off (on, off, "
+                        "status)\nallowed-tools: Bash\n---\nRun this and report its output in one line:\n\n"
+                        f"`{' '.join(cmd[:-1])} bench $ARGUMENTS`\n", encoding="utf-8")
+        print(f"{'added':<14} {'claude':<9} {cmdf} (/bench on, /bench off, /bench status)")
+    print("Then: lemonade launch <agent>, and ask it to design something. The agent sees one tool, design_hardware, "
+          "until a design request comes in; `benchwright bench off` hides it.")
     return 0
