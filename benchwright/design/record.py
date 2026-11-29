@@ -142,7 +142,10 @@ def record(run_dir: Path, out: Path, speed: float = 2.0, fps: int = 15, title: s
     lines = timeline(run_dir)
     enc = Encoder(Path(out), fps)
 
+    general = "needs" in design.get("spec", {})       # the general path (any project that is not a drone or a car)
     enc.add(_card(title or "Benchwright on Lemonade", [f'"{request}"', model_note,
+                                                       "one sentence -> sub-assemblies, parts, CAD, wiring, firmware, "
+                                                       "build book" if general else
                                                        "one prompt -> parts, CAD, power board, harness, build book"]),
             3.5)
 
@@ -180,6 +183,10 @@ def record(run_dir: Path, out: Path, speed: float = 2.0, fps: int = 15, title: s
         if f.get(key) and Path(f[key]).exists():
             enc.add(_picture(Path(f[key]), cap), 2.2)
     pages = sorted((run_dir / "manual").glob("page_*.png"))
+    if general and not pages:                         # the general build book's step pictures
+        steps = sorted((run_dir / "manual").glob("step_*.png"))
+        for i in range(0, min(len(steps), 8), 2):
+            enc.add(_picture(steps[i], f"build book, steps", steps[i + 1] if i + 1 < len(steps) else None), 1.8)
     for i in range(0, min(len(pages), 12), 2):
         enc.add(_picture(pages[i], f"build book, pages {i + 1}-{i + 2} of {len(pages)}",
                          pages[i + 1] if i + 1 < len(pages) else None), 1.8)
@@ -189,6 +196,24 @@ def record(run_dir: Path, out: Path, speed: float = 2.0, fps: int = 15, title: s
     warns = [c["id"] for c in design.get("checks", []) if not c.get("ok") and c.get("severity") != "error"]
     calcs = sum(1 for l in (run_dir / "calculations.jsonl").read_text(encoding="utf-8").splitlines()
                 if '"kind": "calc"' in l)
+    if general:
+        reqs = design.get("numbers", {}).get("requirements", [])
+        gap = next((r for r in reqs if "gap" in r), None)
+        files = [n for n, ok in (("STEP and STL for every printed part", any(run_dir.glob("cad/*.step"))),
+                                 ("wiring sheet", (run_dir / "wiring.md").exists()),
+                                 ("firmware", any(run_dir.glob("firmware/*"))),
+                                 ("build book", (run_dir / "manual" / "build_book.pdf").exists())) if ok]
+        enc.add(_card("The build", [
+            f"${design.get('cost_usd', 0):.2f} bill of materials, each part with the page its price came from"
+            + (f" (${gap['gap']:.2f} above the ask: the cheapest design that meets the spec)" if gap else ""),
+            f"{sum(r['ok'] for r in reqs)} of {len(reqs)} requirements met"
+            + (", the budget shown as a gap" if gap else ""),
+            f"{calcs} engineering calculations, each cited in calculations.md",
+            (f"failing: {', '.join(fails)}" if fails else
+             f"no check fails; warnings: {', '.join(warns)}" if warns else "all checks pass"),
+            ", ".join(files)]), 4.0)
+        enc.close()
+        return Path(out)
     enc.add(_card(f"{design.get('variant')} variant chosen", [
         f"${design.get('cost_usd', 0):.0f} bill of materials, {design.get('mass_g', 0):.0f} g, "
         f"{sc.get('flight_min', 0):.1f} min flight, T/W {sc.get('tw', 0):.1f}",
