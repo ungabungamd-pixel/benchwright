@@ -23,6 +23,7 @@ DONE: 47 engcalc calculations, $16.01, every stated requirement met
 [How it works](#how-it-works) ·
 [Install](#install) ·
 [Usage](#usage) ·
+[What a run looks like](#what-a-run-looks-like) ·
 [Configs and profiles](#configs-and-profiles) ·
 [Modify and extend](#modify-and-extend) ·
 [MCP server](#mcp-server) ·
@@ -274,6 +275,144 @@ Trace:
 | `benchwright lookup fetch` | prices bought parts and checks board parts at JLCPCB |
 | `benchwright install` | adds the MCP server to Claude Code, OpenCode, Codex and Junie |
 | `python demo/run_demo.py --mock` | runs the ask flow against a built-in mock server |
+
+---
+
+## What a run looks like
+
+These blocks come from one offline run of the bike hook, made with:
+
+```
+benchwright design --offline "a wall-mounted bike hook that holds a 15 kg bike"
+```
+
+**The live view.** Each of the seven stages prints what it decided and every calculator call it made. Here the
+bracket's section grows 0.5 mm at a time, from 6 mm to 20 mm, until its bending stress is under the PLA's strength
+divided by the safety factor:
+
+```
+BENCHWRIGHT  mode: offline
+> a wall-mounted bike hook that holds a 15 kg bike
+
+   0.0s  [ 1/7] reading the request
+         wall-mounted bike hook: load it carries or holds >= 15 kg; features: wall
+
+   0.0s  [ 2/7] sub-assemblies, checked against sources
+         bracket (structure)  archetype: wall bracket; source: named in source
+         wall fixings (fixings)  archetype: wall bracket; source: named in source
+
+   0.0s  [ 3/7] parts and what each does
+         3 parts with their functions
+
+   0.0s  [ 4/7] actuators, sensors, controller and power
+
+   0.0s  [ 5/7] enclosure and frame in CadQuery
+         layout: PLA, screws lid, ports back, wall
+         engcalc materials.filament_properties: name Bambu Lab PLA Basic (TDS V2.0), density 1240 kg/m^3
+         engcalc mechanics_solids.section_rectangle: area 0.00024 m^2, i_x 7.2e-10 m^4
+         engcalc mechanics_solids.bending_stress: stress 8.5808e7 Pa, section_modulus_used 2.4e-7 m^3
+         ...
+         engcalc mechanics_solids.bending_stress: stress 7.7227e6 Pa, section_modulus_used 2.6667e-6 m^3
+         engcalc manufacturing.fdm_part_mass_estimate: deposited_volume 149.55 cm^3, mass 185.44 g
+         engcalc units_constants_math.evaluate_expression: value 82.53644882, unit lbf/in
+         learned formula learned.wood_screw_withdrawal_nds: 82.54 lbf/in
+         wall fixings: wood screws for the pull-out force: 1 of 2 pass
+
+   1.0s  [ 6/7] geometry checks and the vision review
+         PASS REQ-LOAD: Load it carries or holds = 15.0
+         PASS REQ-WALL: Feature: wall = yes
+         PASS FUNC-BRACKET: Function: bracket = printed wall hook (print on its side)
+
+   9.0s  [ 7/7] report, build book, wiring, firmware
+
+DONE: 61 engcalc calculations, $16.44, every stated requirement met
+```
+
+**The run folder.** Everything lands in `runs/latest/`, and the zip packs the same files in numbered folders:
+
+```
+runs/latest/
+  report.md                  the design, its requirements and how each one passed
+  project_report.pdf         the same, as a printable report
+  calculations.md            every calculator call, with formula, inputs, outputs and source
+  calculations.jsonl         the same calls, one JSON record per line
+  design.json                the full design: parts, layout, checks and costs
+  events.jsonl               the live view as events, for replay and record
+  model_trace.md             each model call, its prompt and its checked answer
+  cad/                       bracket.step, bracket.stl
+  renders/                   assembly_iso, assembly_front, assembly_top, assembly_exploded, part_bracket
+  manual/                    build_book.pdf and its step pictures
+  benchwright_wall-mounted-bike-hook-holds-15.zip
+```
+
+**One calculation record.** Each line of `calculations.jsonl` is one call, with the time it ran, the stage that made
+it, and its inputs and outputs in units:
+
+```json
+{
+  "t": 0.789,
+  "stage": "housing",
+  "kind": "calc",
+  "calc": "mechanics_solids.section_rectangle",
+  "inputs": {
+    "width": "40.0 mm",
+    "height": "6 mm"
+  },
+  "outputs": {
+    "area": "0.00024 m^2",
+    "i_x": "7.2e-10 m^4",
+    "i_y": "3.2e-8 m^4",
+    "s_x": "2.4e-7 m^3",
+    "s_y": "1.6e-6 m^3",
+    "z_x": "3.6e-7 m^3"
+  }
+}
+```
+
+**The calculation trace.** The run's calculator values, packed in the order they were computed. One printed hook
+rests on all of these numbers:
+
+```
+filament_properties,density=1240kg/m^3,tensile_modulus_xy=2680MPa,39MPa,35MPa,0.89744,40.0mm
+height=6mm,area=0.00024m^2,i_x=7.2e-10m^4,i_y=3.2e-8m^4,s_x=2.4e-7m^3,s_y=1.6e-6m^3,20.59397
+2.4e-07m^3,8.58e7Pa   2.4e-7m^3,section_rectangle   6.5   area=0.00026m^2,i_x=9.154e-10m^4,7
+area=0.00028m^2,6e7   3.2667e-7m^3,width=40.0mm,8   5e7   section_modulus_used=3.75e-7m^3,40
+height=8.0mm,0.0003         1.7e-9m^4      4.3e-8   5e7   4.3e-7      section_rectangle,40mm
+height=8.5mm,0.0003   2e-9,9   4e7   5.4e-7   9.5   3e7   3e7   6.7e-7   width=40.0mm,10.5mm
+area=0.00042m^2,3e7   7.3e-7   3e7            2e7   2e7   2e7   40.0mm   height=13mm,0.00052
+i_x=7.3233e-9m^4,21   1.1e-6   2e7   1.1267e-6m^3   2e7   2e7   1.3e-6   width=40.0mm,14.5mm
+area=0.00058m^2,1e7   1.4e-6   40.0mm         1e7   1e7   1.6e-6      section_rectangle,40mm
+height=16.0mm,area=0.00064m^2,i_x=1.3653e-8m^4,i_y=8.5333e-8m^4,s_x=1.7067e-6m^3,s_y=4e-6m^3
+z_x=2.56e-6m^3,bending_stress,moment=20.593965N*m,section_modulus=1.706667e-6m^3,1.21e7Pa,40
+height=16.5mm,area=0.00066m^2,i_x=1.4974e-8m^4,8.8e-8m^4   1.8e-6m^3,21   1.815e-6m^3,1.13e7
+section_modulus_used=1.815e-6m^3,section_rectangle,40,17   0.0007m^2,21   1.926667e-6m^3,1e7
+1.927e-6   40.0mm,18   0.0007      1.8e-8   1e7      1e7   2.2e-6         width=40.0mm,18,21
+2.282e-6   9.026e6Pa   9e6   2.4e-6   8e6      2.5e-6m^3   8e6   2.7e-6   149.545208cm^3,330
+1.2mm,62   1,6   9e7   6.5   0.0003   7e7   2.8167e-7m^3   7mm   0.0003   i_x=1.1433e-9m^4,8
+0.0003,8   5e7   8.5   4e7   4.8e-7   9.0   0.0004m^2,21   4e7   5.4e-7   40.0mm   9.5mm,3e7
+6.017e-7m^3   3e7   6.6667e-7      40.0mm   10mm,0.00042   3.9e-9         5.6e-8   7.3e-7m^3
+s_y=2.8e-6m^3,z_x=1.1025e-6m^3,bending_stress,moment=20.593965N*m,7e-7m^3,3e7   7.3e-7m^3,40
+height=11.0mm,area=0.00044m^2,i_x=4.4367e-9m^4,i_y=5.8667e-8m^4,s_x=8.0667e-7m^3,s_y=3e-6m^3
+z_x=1.21e-6m^3,20.59397N*m   section_modulus=8.066666666666665e-07m^3,stress=2.553e7Pa,40,12
+area=0.00046m^2,i_x=5.0696e-9m^4,i_y=6.1333e-8m^4,s_x=8.8167e-7m^3,s_y=3.0667e-6m^3,1.323e-6
+bending_stress,20.59397N*m   8.8e-7m^3      2.34e7            section_modulus_used=8.8e-7m^3
+section_rectangle,40mm,2e7   9.6e-7m^3,40,12   2e7   2e7   2e7   1.215e-6m^3,width=40.0mm,14
+area=0.00056m^2,9.15e-9m^4   7.4667e-8         2e7   1e7   1e7   1.5e-6m^3,section_rectangle
+width=40.0mm,height=15.5mm   0.0006   1.2e-8   1e7   1e7   1e7   1.815e-6m^3,width=40.0mm,17
+area=0.00068m^2,1.64e-8m^4   9.1e-8m^4         1e7   1e7   1e7   2.16e-6m^3,width=40.0mm,9e6
+section_modulus_used=2.2817e-6m^3,section_rectangle,width=40.0mm,height=19.0mm,0.00076m^2,21
+section_modulus=2.4066666666666668e-06m^3,stress=8557000Pa,section_modulus_used=2.4067e-6m^3
+width=40.0mm,19.5mm   0.0008m^2   i_x=2.4716e-8m^4,1.04e-7m^4            s_x=2.535e-6m^3,8e6
+2.535e-6m^3,40mm,20      8e6      2.6667e-6m^3,149.545208cm^3   surface_area=330.2508cm^2,62
+shell_volume=40cm^3   1,6   9e7   6.5   7e7      2.8167e-7m^3   section_rectangle,width=40mm
+height=7.0mm,0.0003   1.1433e-9   6e7      3.2667e-7m^3,40,21         3.7499999999999996e-07
+stress=5.4917e7Pa,8   0.0003m^2   5e7   4.2667e-7m^3,40.0mm,8   area=0.00034m^2,2.0471e-9m^4
+i_y=4.5333e-8m^4,21   4.8e-7m^3   4e7   4.8167e-7m^3,40.0mm,9   area=0.00036m^2,2.4e-9m^4,21
+5.4e-7m^3,3.814e7Pa   5.4e-7m^3   9.5   0.0004m^2,21   3.42e7            6.0167e-7m^3,40.0mm
+height=10.0mm,area=0.0004m^2,i_x=3.3333e-9m^4,i_y=5.3333e-8m^4,s_x=6.6667e-7m^3,2.6667e-6m^3
+z_x=1e-6m^3,bending_stress,moment=20.593965N*m,section_modulus=6.666666666666668e-07m^3,7e-7
+section_rectangle,width=40.0mm,height=10.5mm,area=0.00042m^2,i_x=3.8588e-9m^4,i_y=6e-8m^4,21
+```
 
 ---
 
