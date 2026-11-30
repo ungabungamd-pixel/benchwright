@@ -369,58 +369,30 @@ it, and its inputs and outputs in units:
 }
 ```
 
-**The calculation trace.** Values from the run's calculator calls, packed edge to edge. One printed hook rests on
-all of these numbers:
+<details>
+<summary>The calculation trace</summary>
+
+Values from the run's calculator calls. One printed hook rests on all of these numbers:
 
 ```
-filament_properties,density=1240kg/m^3,tensile_modulus_xy=2680MPa,39MPa,35MPa,0.89744,40.0mm
-height=6mm,area=0.00024m^2,i_x=7.2e-10m^4,i_y=3.2e-8m^4,s_x=2.4e-7m^3,s_y=1.6e-6m^3,20.59397
-2.4e-07m^3,8.5808e7   2.4e-7m^3,40,21      2.8e-7   7e7   2.8e-7      section_rectangle,40mm
-height=7.0mm,0.0003   i_x=1.143e-9m^4      3.7e-8   6e7   3.3e-7      section_rectangle,40mm
-height=7.5mm,0.0003   1.4062e-9m^4   4e-8,8   5e7   8mm   4e7   4.8e-7   section_rectangle,9
-area=0.00036m^2,4e7   5.4e-7m^3,40   9.5,21   3e7   3e7   3e7   7.3e-7   width=40.0mm,11.0mm
-area=0.00044m^2,3e7         8.1e-7            2e7   2e7   2e7   40.0mm   height=13mm,0.00052
-i_x=7.3233e-9m^4,21         1.1e-6            2e7   2e7   2e7   1.3e-6   width=40.0mm,14.5mm
-area=0.00058m^2,1e7   1.4e-6   1e7   1.5e-6m^3,40   1e7   1e7   1.7e-6   width=40.0mm,16.5mm
-area=0.00066m^2,1e7   1.8e-6   1e7   1.9267e-6m^3   1e7   1e7   2.2e-6   width=40.0mm,18.5mm
-area=0.00074m^2,9e6   2.3e-6   40.0mm         9e6   8e6   2.5e-6      section_rectangle,40mm
-height=20mm,3e-8m^4   1.1e-7   2.7e-6         8e6   150   330.25      shell_thickness=1mm,62
-shell_volume=39.63cm^3,solid_fraction=1,evaluate_expression,value=82.53644882,82.53645lbf/in
-14454.35   1240,2680   39,0.9      40.0mm   6mm      9e7   2.4e-7m^3,40   height=6.5mm,9e-10
-3.467e-8   2.8e-7m^3   1.7e-6      4.2e-7   7e7      7mm   0.00028m^2,8   area=0.0003m^2,5e7
-3.8e-7,8   0.0003m^2   5e7   4.3e-7   8mm      0.0003m^2   2.0471e-9m^4   i_y=4.5333e-8m^4,9
-2e-9,4e7   5.4e-7m^3   9.5   0.0004   3e7      6.0167e-7   width=40.0mm   height=10.0mm,3e-9
-5.333e-8   3e7   3e7   3e7   8.1e-7   2e7   8.8167e-7m^3   40.0mm         height=12.0mm,6e-9
-6e-8,2e7   2e7   2e7   2e7   1.2e-6   2e7   1.3067e-6m^3   40.0mm         height=14.5mm,1e-8
-7.733e-8   1e7   1e7   1e7   1.6e-6   1e7   1.7067e-6m^3   1e7   1.8e-6   40.0mm   17.0mm,21
-1.927e-6   1e7   1e7   1e7   2.2e-6   9e6   2.2817e-6m^3   9e6   2.4e-6   40.0mm   19.5mm,21
-2.535e-6m^3   8e6   2.5e-6m^3      40.0mm   20mm,3e-8m^4   1.1e-7         8e6   2.6667e-6m^3
-149.545cm^3   330   1.2mm,1.0      1.2400   149.55cm^3,1   82.536         0.9   width=40.0mm
-height=6mm,area=0.00024m^2,i_x=7.2e-10m^4,i_y=3.2e-8m^4,s_x=2.4e-7m^3,s_y=1.6e-6m^3,20.59397
-section_modulus=2.4e-07m^3   8.581e7Pa      2.4e-7            section_rectangle,width=40.0mm
-height=6.5mm,0.00026m^2,21   2.8167e-7      7.31e7            section_modulus_used=2.8e-7m^3
-section_rectangle,width=40.0mm,height=7mm,21   6e7   7.5   5e7   3.75e-7m^3,width=40.0mm,8.0
-area=0.00032m^2,i_x=1.7067e-9m^4,i_y=4e-8m^4   5e7   8mm   4e7   4.8167e-7m^3,width=40.0mm,9
-area=0.00036m^2,2.43e-9m^4   4.8e-8m^4         4e7   9.5   3e7   6.0167e-7m^3,width=40mm,3e7
-6.6667e-7m^3,width=40mm,10   0.0004m^2         3e7   3e7   2e7   8.8167e-7m^3,width=40mm,2e7
-9.6e-7m^3,width=40.0mm,2e7   40.0mm   13.0mm   2e7   2e7   2e7   1.3067e-6m^3,width=40mm,1e7
-1.4017e-6m^3,width=40mm,15   0.0006   1.1e-8   1e7   1e7   1e7   1.7067e-6m^3,width=40mm,1e7
-1.815e-6m^3,width=40mm,1e7   1.9e-6m^3         1e7   1e7   9e6   2.2817e-6m^3,width=40mm,9e6
-2.4067e-6m^3,width=40mm,20   0.0008m^2         8e6   8e6   150   surface_area=330.250823cm^2
-shell_thickness=1.2mm,infill=1.0,density=1.2400g/cm^3,deposited_volume=149.55cm^3,185.44g,62
-shell_volume=40cm^3   1,82.5364   0.9   6mm      0.00024m^2,6            area=0.00026m^2,7e7
-2.8167e-7m^3,40.0mm   7.0mm,6e7   7.5   5e7      3.75e-7m^3,8            area=0.00032m^2,5e7
-4.2667e-7m^3,40.0mm      8mm      4e7      4.8167e-7m^3,40,21   section_modulus=5.4e-7m^3,40
-height=9.5mm,0.0004      3e7      3e7      6.6667e-7m^3,40,10   area=0.00042m^2,3.8588e-9m^4
-i_y=5.6e-8m^4,20.59   3e7   3e7   2e7   8.8167e-7m^3,40mm,2e7         9.6e-7m^3,width=40.0mm
-height=12mm,7e-9m^4   2e7   2e7   2e7   1.215e-6m^3,40.0mm,14         area=0.00056m^2,9.1e-9
-i_y=7.4667e-8m^4,21   1.3e-6m^3   2e7   1.3067e-6m^3,40mm,1e7   section_modulus_used=1e-6m^3
-width=40.0mm,15.0mm   0.0006m^2   1e7   1.5e-6m^3,40.0mm,15.5   area=0.00062m^2,1.2413e-8m^4
-i_y=8.2667e-8m^4,21   1.6e-6m^3   1e7   1.6017e-6m^3   40.0mm            height=16mm,0.00064
-i_x=1.3653e-8m^4,21   1.7e-6m^3   1e7   1.7067e-6m^3   40.0mm            height=16mm,0.00066
-i_x=1.4974e-8m^4,i_y=8.8e-8m^4,s_x=1.815e-6m^3,s_y=4.4e-6m^3,z_x=2.7225e-6m^3,bending_stress
-moment=20.593965N*m,section_modulus=1.8150000000000002e-06m^3,stress=1.1347e7Pa,1.8e-6m^3,40
+filament_properties density=1240kg/m^3 tensile_modulus_xy=2680MPa tensile_strength_xy=39MPa 35
+z_to_xy_strength_ratio=0.89744 section_rectangle width=40.0mm height=6mm area=0.00024m^2 7e-10
+21  2.4e-07m^3    2e-7  40  6 21    2.8e-7  7.31e7  3e-7    40mm  21    40  7.5mm 21  3.7e-7 8
+21  4.267e-7  4e-7  40  21  40  9 21  5e-7  3.81e7  40  10mm  21    3.42e7  6.017e-7  40mm 3e7
+40      10.5        21  40  11  4e-9  6e-8  21  40  12  5e-9  21  8.817e-7  9e-7      40mm 2e7
+40  12mm  21  1.042e-6  40  13  7e-9  7e-8  21  40  14  8e-9  21  1.215e-6  40  14mm  9e-9  21
+40  14mm  1e-8      21  40  15mm    1.125e-8  21  1.5e-6    2e-6  40mm 1e7  2e-6      40  16mm
+area=0.00064m^2 i_x=1.3653e-8m^4 i_y=8.5333e-8m^4 s_x=1.7067e-6m^3 s_y=4.2667e-6m^3 2.56e-6m^3
+bending_stress  20.594    2e-6        1.21e7  1.7e-6  40  16    1.497e-8        i_y=9e-8m^4 21
+section_modulus=1.82e-6m^3  40  17  21  2e-6    40    18    0.0007m^2 21  2.041667e-6m^3 1e7Pa
+2.042e-6m^3 40  18.0mm      21  40  18  2e-8  21  40  19  area=0.0008m^2      i_x=2.2863e-8m^4
+i_y=1.01e-7m^4  2e-6  5e-6  21  40  20  2e-8  2.5e-6  21  2.535e-6m^3 40  height=20.0mm 0.0008
+i_x=2.67e-8m^4  1.1e-7      21  62  40  1 83  82.536  39  35MPa 40  6 21        2.4e-07m^3 9e7
+section_modulus_used=2.4e-7m^3 section_rectangle width=40.0mm height=6.5mm area=0.00026m^2 7e7
+section_modulus_used=2.8167e-7m^3 section_rectangle width=40.0mm height=7.0mm area=0.0003m^2 8
 ```
+
+</details>
 
 ---
 
