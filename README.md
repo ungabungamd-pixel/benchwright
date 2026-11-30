@@ -375,21 +375,21 @@ it, and its inputs and outputs in units:
 Values from the run's calculator calls. One printed hook rests on all of these numbers:
 
 ```
-filament_properties density=1240kg/m^3 tensile_modulus_xy=2680MPa tensile_strength_xy=39MPa 35
-z_to_xy_strength_ratio=0.89744 section_rectangle width=40.0mm height=6mm area=0.00024m^2 7e-10
-21  2.4e-07m^3    2e-7  40  6 21    2.8e-7  7.31e7  3e-7    40mm  21    40  7.5mm 21  3.7e-7 8
-21  4.267e-7  4e-7  40  21  40  9 21  5e-7  3.81e7  40  10mm  21    3.42e7  6.017e-7  40mm 3e7
-40      10.5        21  40  11  4e-9  6e-8  21  40  12  5e-9  21  8.817e-7  9e-7      40mm 2e7
-40  12mm  21  1.042e-6  40  13  7e-9  7e-8  21  40  14  8e-9  21  1.215e-6  40  14mm  9e-9  21
-40  14mm  1e-8      21  40  15mm    1.125e-8  21  1.5e-6    2e-6  40mm 1e7  2e-6      40  16mm
-area=0.00064m^2 i_x=1.3653e-8m^4 i_y=8.5333e-8m^4 s_x=1.7067e-6m^3 s_y=4.2667e-6m^3 2.56e-6m^3
-bending_stress  20.594    2e-6        1.21e7  1.7e-6  40  16    1.497e-8        i_y=9e-8m^4 21
-section_modulus=1.82e-6m^3  40  17  21  2e-6    40    18    0.0007m^2 21  2.041667e-6m^3 1e7Pa
-2.042e-6m^3 40  18.0mm      21  40  18  2e-8  21  40  19  area=0.0008m^2      i_x=2.2863e-8m^4
-i_y=1.01e-7m^4  2e-6  5e-6  21  40  20  2e-8  2.5e-6  21  2.535e-6m^3 40  height=20.0mm 0.0008
-i_x=2.67e-8m^4  1.1e-7      21  62  40  1 83  82.536  39  35MPa 40  6 21        2.4e-07m^3 9e7
-section_modulus_used=2.4e-7m^3 section_rectangle width=40.0mm height=6.5mm area=0.00026m^2 7e7
-section_modulus_used=2.8167e-7m^3 section_rectangle width=40.0mm height=7.0mm area=0.0003m^2 8
+filament_properties density=1240kg/m^3 tensile_modulus_xy=2680MPa 39MPa 35MPa 0.89744 40.0mm
+height=6mm area=0.00024m^2 i_x=7.2e-10m^4 i_y=3.2e-8m^4 s_x=2.4e-7m^3 s_y=1.6e-6m^3 20.59397
+40  height=6mm    3e-8  21  3e-7    7.31e7  2.8e-7  40mm    7 21  40    21  3.7e-7 8  0.0003
+21  4.267e-7  4e-7  40  21  40  9 21  5e-7  3.81e7  40  10mm  21    3.42e7  6.017e-7  40.0mm
+10      3e-9        21  40  10  4e-9  6e-8  21  40  11  4e-9  21  8.067e-7  8e-7      40.0mm
+12  5e-9  21  8.817e-7  40  12  6e-9  6e-8  21  40  12  7e-9  21  1.042e-6  40  13mm  21  40
+14  8e-9  7e-8      21  40  14.0    9.147e-9  21  1.3e-6    1e-6  40mm 1e7  1e-6      40  15
+area=0.0006m^2 i_x=1.125e-8m^4 i_y=8e-8m^4 s_x=1.5e-6m^3 s_y=4e-6m^3 z_x=2.25e-6m^3 20.59397
+1.5e-6m^3 1e7  1.5e-6    40mm        15.5mm  0.0006  21  40    16mm 1e7        1.71e-6m^3 40
+height=16.5mm 0.00066 1e7  40  17  21  2e-6    40    18    0.0007m^2 21  2.041667e-6m^3 2e-6
+width=40mm 18  0.0007      21  40  18  2e-8  21  40  19  area=0.0008m^2      i_x=2.286e-8m^4
+1.01e-7m^4 21  2e-6  2e-6  40  20  21  3e-6  8.12e6  40  height=20mm 21  2.666667e-6m^3 3e-6
+149.545cm^3 1  1.0 62      40  83  83  1240  2680 6  21  2.4e-7 6  3e-8        s_x=2.8e-7m^3
+s_y=1.7333e-6m^3 z_x=4.225e-7m^3 bending_stress moment=20.593965N*m 2.8166666666666674e-07 7
+area=0.00028m^2 i_x=1.1433e-9m^4 i_y=3.7333e-8m^4 s_x=3.2667e-7m^3 s_y=1.8667e-6m^3 4.9e-7 8
 ```
 
 </details>
