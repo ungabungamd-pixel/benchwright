@@ -33,6 +33,14 @@ In this order:
 
 An unknown name stops with `no profile 'NAME'; available: ...` and the list of names it found.
 
+### One model for every role
+
+`-m MODEL` before the command (or `BENCHWRIGHT_MODEL`) puts one Lemonade model in the general, helper, coding,
+mechanical and pcb roles of whichever profile is chosen, and keeps the profile's vision model, context size and
+backend: `benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF design "..."`. `BENCHWRIGHT_VISION_MODEL` replaces the
+vision model too. The profile's name gets `+MODEL` appended in traces. Which models fit which machines is in
+[Benchwright inside Lemonade](lemonade-app.md#use-a-bigger-or-different-model).
+
 ### Every key in a profile
 
 Top level:
@@ -45,6 +53,7 @@ Top level:
 | `max_loaded_models` | 1 | how many models Lemonade should keep loaded. `doctor` warns when Lemonade's own limit is lower; `ask --swap` keeps at most this many |
 | `router_name` | `user.Benchwright` | the name the `collection.router` policy is registered under. The LLM-router variant gets `-LLM` appended |
 | `tested` | empty | what was measured for this profile. Empty means "picked from published results", which `benchwright profiles` prints |
+| `ctx_size` | 16384 | the context window sent with every `/load` (also accepted under `[lemonade]`). It is sized so the model and its cache fit in the profile's GPU memory. `BENCHWRIGHT_CTX_SIZE` overrides it; 0 leaves it to Lemonade |
 
 `[lemonade]`:
 

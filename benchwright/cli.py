@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import sys
 from pathlib import Path
@@ -79,7 +80,8 @@ def cmd_router(a) -> int:
         print(json.dumps(c.register_router(build_policy(prof, a.kind))))
         for r in prof.roles.values():
             if r.pinned:
-                _, secs = c.load(r.model, pinned=True, llamacpp_backend=prof.llamacpp_backend)
+                _, secs = c.load(r.model, pinned=True, llamacpp_backend=prof.llamacpp_backend,
+                                 ctx_size=prof.ctx_size)
                 print(f"loaded {r.model} (pinned) in {secs:.1f}s")
         return 0
     if a.action == "test":
@@ -237,6 +239,11 @@ def cmd_mcp(a) -> int:
     return 0
 
 
+def cmd_serve(a) -> int:
+    from .serve import serve
+    return serve(a.profile, host=a.host, port=a.port, do_register=not a.no_register, evidence=a.evidence)
+
+
 def cmd_demo(a) -> int:
     sys.path.insert(0, str(REPO_ROOT / "demo"))
     import run_demo  # type: ignore
@@ -251,6 +258,9 @@ def main(argv: list[str] | None = None) -> int:
             pass
     ap = argparse.ArgumentParser(prog="benchwright", description="Local engineering agent on AMD Lemonade")
     ap.add_argument("--version", action="version", version=f"benchwright {__version__}")
+    ap.add_argument("-m", "--model", default=None,
+                    help="a Lemonade model to play every text role instead of the profile's (BENCHWRIGHT_MODEL), "
+                         "e.g. -m Qwen3.6-35B-A3B-GGUF; the profile still sets context, backend and the vision model")
     ap.add_argument("-p", "--profile", default=None,
                     help="profile in configs/ (gpu-8gb ... gpu-96gb, gpu-24gb-single, strix-halo-128gb), a .toml "
                          "path, or auto: the largest gpu-*gb profile that fits this GPU's memory")
@@ -336,6 +346,13 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--host", default="127.0.0.1")
     m.add_argument("--port", type=int, default=8765)
     m.set_defaults(fn=cmd_mcp)
+    sv = sub.add_parser("serve", help="Benchwright as a model in Lemonade: pick benchwright.Benchwright in Lemonade's "
+                                      "chat and describe something to build")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=13306)
+    sv.add_argument("--no-register", action="store_true", help="serve only; don't add the provider to Lemonade")
+    sv.add_argument("--evidence", action="store_true", help="each design also records the machine, memory and timings")
+    sv.set_defaults(fn=cmd_serve)
     d = sub.add_parser("demo")
     d.add_argument("--mock", action="store_true")
     d.set_defaults(fn=cmd_demo)
@@ -346,6 +363,8 @@ def main(argv: list[str] | None = None) -> int:
     ct.add_argument("rest", nargs=argparse.REMAINDER, help="fetch --design D [-o OUT] [--offline] | show CARTS.json")
     ct.set_defaults(fn=lambda a: __import__("benchwright.design.carts", fromlist=["main"]).main(a.rest))
     a = ap.parse_args(argv)
+    if a.model:
+        os.environ["BENCHWRIGHT_MODEL"] = a.model
     try:
         return a.fn(a)
     except LemonadeError as e:

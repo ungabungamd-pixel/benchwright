@@ -8,6 +8,9 @@ try:
 except ImportError:
     HAVE_MCP = False
 
+import importlib.util
+HAVE_CAD = all(importlib.util.find_spec(m) for m in ("cadquery", "shapely", "matplotlib", "trimesh"))
+
 
 @unittest.skipUnless(HAVE_MCP, "mcp package not installed")
 class McpServer(unittest.TestCase):
@@ -46,6 +49,8 @@ class McpServer(unittest.TestCase):
         r = asyncio.run(call("how do slingshots work?"))
         self.assertEqual((r["intent"], r["built"]), ("chat", False))
         self.assertEqual(asyncio.run(names()), ["design_hardware"])
+        if not HAVE_CAD:                                                       # a design run needs the cad extra
+            self.skipTest("design run needs CadQuery, shapely, matplotlib and trimesh (pip install -e .[cad])")
         with tempfile.TemporaryDirectory() as tmp:
             os.environ["BENCHWRIGHT_RUNS"] = tmp
             try:

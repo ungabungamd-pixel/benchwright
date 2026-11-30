@@ -91,7 +91,8 @@ class SwapManager:
             self.client.unload(victim)
             self.resident.pop(victim)
         _, secs = self.client.load(model, pinned=model in self.pinned or None,
-                                   llamacpp_backend=self.profile.llamacpp_backend)
+                                   llamacpp_backend=self.profile.llamacpp_backend,
+                                   ctx_size=self.profile.ctx_size)
         self.resident[model] = None
         return secs
 
