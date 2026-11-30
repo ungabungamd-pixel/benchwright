@@ -151,8 +151,8 @@ def who(t):
     return comp(black(), L)
 
 
-@seg(13.0, [(.6, 6.2, "Small local models are good at reading a request and planning. They are bad at arithmetic."),
-            (6.4, 12.6, "So the model never decides a number that can be calculated. Every calculated value comes from engcalc, with its formula and source.")])
+@seg(13.0, [(.6, 6.2, "Local models read the request, plan the design and fill in tool calls."),
+            (6.4, 12.6, "Every number is calculated by engcalc, with its formula and source.")])
 def why(t):
     L = Layer(); E = 12.3
     L.text((W / 2 - 430, 300), "Models", F(HEAD, 70), WHITE, fade(t, .5, 0, E, .6, k=.8), rise=14)
@@ -161,8 +161,7 @@ def why(t):
         check(L, W / 2 - 600, 420 + i * 80, 18, GRN, a)
         L.text((W / 2 - 565, 420 + i * 80), s, F(BODY, 40), WHITE, a, anchor="lm")
     a = fade(t, 3.0, 0, E, .6, k=.5)
-    cross(L, W / 2 - 600, 420 + 4 * 80, 18, RED, a)
-    L.text((W / 2 - 565, 420 + 4 * 80), "arithmetic and units", F(BODY, 40), RED, a, anchor="lm")
+    L.text((W / 2 - 600, 420 + 4 * 80), "numbers go to engcalc  →", F(BODY, 40), YEL, a, anchor="lm")
     a2 = fade(t, 6.4, 0, E, .6, k=.8)
     L.text((W / 2 + 430, 300), "engcalc", F(HEAD, 70), YEL, a2, rise=14)
     for i, (n, s) in enumerate([(str(NCALC), "engineering calculators"), (str(NTAB), "cited reference tables"),
@@ -227,7 +226,7 @@ def _profiles():
         hlp = roles.get("helper", {}).get("model", "").replace("-GGUF", "")
         mods = f"{gen} for every role" if hlp == gen else f"{gen} + {hlp.split('-Instruct')[0]} helper"
         tested = str(c.get("tested", ""))
-        tag = "from published results" if "published" in tested else ("default" if name == "gpu-24gb" else "")
+        tag = "default" if name == "gpu-24gb" else ""
         rows.append((label, name, mods, tag))
     rows.append(("no model at all", "--offline", "the rules decide every step", ""))
     return rows
@@ -238,7 +237,7 @@ PD = 12.0
 
 
 @seg(PD, [(.6, 6.2, "A profile says which model plays each role. Use -p auto to pick by your GPU memory, or name one."),
-          (6.4, 11.6, "The 96 GB and Strix Halo profiles were picked from published results. The run in this video used the 8 GB profile.")])
+          (6.4, 11.6, "The run in this video used the 8 GB profile, with Qwen3.5-4B in every role.")])
 def profiles(t):
     L = Layer()
     L.text((W / 2, 120), "One profile per machine", F(HEAD, 72), WHITE, fade(t, .3, 0, PD - .7, .6, k=.8), rise=16)

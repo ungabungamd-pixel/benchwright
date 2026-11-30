@@ -93,6 +93,29 @@ class Lemonade:
     def loaded(self) -> list[str]:
         return [m["model_name"] for m in self.health().get("all_models_loaded", []) if m.get("model_name")]
 
+    def loaded_ctx(self, model: str) -> int | None:
+        """The context window Lemonade loaded `model` with (None: not loaded, or not reported)."""
+        for m in self.health().get("all_models_loaded", []):
+            if m.get("model_name") == model:
+                v = (m.get("recipe_options") or {}).get("ctx_size")
+                return int(v) if v is not None else None
+        return None
+
+    def ensure_loaded(self, model: str, ctx_size: int | None = None, llamacpp_backend: str | None = None,
+                      pinned: bool | None = None) -> tuple[str, float]:
+        """Load `model` unless it is already loaded with this context window. A model loaded with a different
+        window (for example from Lemonade's own chat) is unloaded and loaded again at `ctx_size`.
+        Returns ("warm" | "cold" | "reloaded", seconds)."""
+        state = "cold"
+        if model in self.loaded():
+            have = self.loaded_ctx(model)
+            if ctx_size is None or have in (None, ctx_size):
+                return "warm", 0.0
+            self.unload(model)
+            state = "reloaded"
+        _, secs = self.load(model, pinned=pinned, ctx_size=ctx_size, llamacpp_backend=llamacpp_backend)
+        return state, secs
+
     def load(self, model: str, pinned: bool | None = None, ctx_size: int | None = None,
              llamacpp_backend: str | None = None) -> tuple[dict, float]:
         """Load a model (downloads it first if needed). Returns (response, seconds taken).

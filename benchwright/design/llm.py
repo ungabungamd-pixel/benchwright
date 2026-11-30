@@ -73,13 +73,14 @@ class LemonadeDesignLLM(DesignLLM):
             return {}
         try:
             before = self.client.loaded()
-            if model in before:
-                return {"loaded": "warm"}
             from ..config import resolve_backend
-            _, secs = self.client.load(model, llamacpp_backend=resolve_backend(self.profile))
+            state, secs = self.client.ensure_loaded(model, ctx_size=self.profile.ctx_size,
+                                                    llamacpp_backend=resolve_backend(self.profile))
+            if state == "warm":
+                return {"loaded": "warm"}
             after = self.client.loaded()
-            return {"loaded": "cold", "load_seconds": round(secs, 2),
-                    "evicted": [m for m in before if m not in after]}
+            return {"loaded": state, "load_seconds": round(secs, 2),
+                    "evicted": [m for m in before if m not in after and m != model]}
         except LemonadeError as e:
             return {"loaded": f"load failed: {e}"[:200]}
 

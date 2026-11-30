@@ -58,6 +58,9 @@ class Profile:
     max_loaded_models: int = 1
     router_name: str = "user.Benchwright"
     llamacpp_backend: str | None = None
+    # Context window sent with every /load, sized so the model and its KV cache fit in the profile's GPU memory.
+    # Every published run used 16384.
+    ctx_size: int | None = 16384
     roles: dict[str, Role] = field(default_factory=dict)
     path: Path | None = None
     vram_gb: float = 0.0                  # the card size the profile is for (0: not a gpu-*gb profile)
@@ -148,6 +151,35 @@ def profile_path(name_or_path: str | os.PathLike | None) -> Path:
     raise FileNotFoundError(f"no profile {name_or_path!r}; available: {', '.join(names)}")
 
 
+def _ctx_size(v) -> int | None:
+    """0 or "server" leaves the context to Lemonade's own setting."""
+    if v in (None, "", "server"):
+        return None
+    n = int(v)
+    return n if n > 0 else None
+
+
+TEXT_ROLES = ("general", "helper", "coding", "mechanical", "pcb")
+
+
+def with_model_override(roles: dict[str, Role], name: str) -> tuple[dict[str, Role], str]:
+    """BENCHWRIGHT_MODEL (or -m): one Lemonade model plays every text role on top of the profile, e.g. a bigger
+    Qwen3.6-35B-A3B on a card the profile sized for 4B. BENCHWRIGHT_VISION_MODEL does the same for the vision role
+    (the profile's vision model stays otherwise, since many large text models can't read images)."""
+    text, vision = os.environ.get("BENCHWRIGHT_MODEL", "").strip(), os.environ.get("BENCHWRIGHT_VISION_MODEL", "").strip()
+    if not text and not vision:
+        return roles, name
+    out = dict(roles)
+    for r in (TEXT_ROLES if text else ()):
+        out[r] = Role(r, text, 0.0, False, "BENCHWRIGHT_MODEL override")
+    if vision:
+        out["vision"] = Role("vision", vision, 0.0, False, "BENCHWRIGHT_VISION_MODEL override")
+    elif text and "vision" not in roles:
+        out["vision"] = Role("vision", roles["general"].model, roles["general"].size_gb, False,
+                             "the profile's general model, kept for vision")
+    return out, f"{name}+{text or vision}"
+
+
 def load_profile(name_or_path: str | os.PathLike | None = None) -> Profile:
     path = profile_path(name_or_path)
     data = tomllib.loads(path.read_text(encoding="utf-8"))
@@ -160,14 +192,16 @@ def load_profile(name_or_path: str | os.PathLike | None = None) -> Profile:
                             r.get("notes", ""), r.get("pull", ""), r.get("license", ""))
     if "general" not in roles:
         raise ValueError(f"{path.name}: a 'general' role is required (it is the router's default_model)")
+    roles, name = with_model_override(roles, data.get("name", path.stem))
     prof = Profile(
-        name=data.get("name", path.stem),
+        name=name,
         base=os.environ.get("LEMONADE_BASE", lem.get("base", "http://localhost:13305")).rstrip("/"),
         api_key_env=lem.get("api_key_env", "LEMONADE_API_KEY"),
         memory_budget_gb=float(data.get("memory_budget_gb", 0)),
         max_loaded_models=int(data.get("max_loaded_models", 1)),
         router_name=data.get("router_name", "user.Benchwright"),
         llamacpp_backend=os.environ.get("BENCHWRIGHT_LLAMACPP_BACKEND", lem.get("llamacpp_backend")) or None,
+        ctx_size=_ctx_size(os.environ.get("BENCHWRIGHT_CTX_SIZE", data.get("ctx_size", lem.get("ctx_size", 16384)))),
         roles=roles,
         path=path,
         vram_gb=float(data.get("vram_gb", 0)),

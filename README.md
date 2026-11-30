@@ -1,182 +1,46 @@
+<p align="center"><img src="assets/logo/logo-256.png" width="128" alt="Benchwright logo"></p>
+
 # Benchwright
 
 **Describe a hardware project in one sentence. Get a build you can check, made on your own machine with AMD Lemonade.**
 
+Benchwright is an open-source hardware project designer. From a plain-English request it works out the requirements,
+chooses and sizes the parts, draws every printed part in CAD, lays out the circuit board, plans the wiring, writes the
+firmware, prices the parts list, and prints a step-by-step build book. Every model runs locally through one
+[Lemonade](https://lemonade-server.ai) server, and every calculated value comes from a cited engineering calculator.
+
+Tested down to 4B parameter models, and fits on GPUs with as little as 8 GB of VRAM.
+
 ```
-$ benchwright design "a drone with a claw that picks up litter up to 150 g, flies 15 minutes, under 600 dollars" --offline
-...
-  PASS REQ-BUDGET: Total cost: you asked for at most $600 ("under 600 dollars"); this design has $525
-  PASS REQ-PAYLOAD: Payload: you asked for at least 150 g ("litter up to 150 g"); this design has room for 170 g
-  PASS REQ-FLIGHT-TIME: Flight time: you asked for at least 15 min ("flies 15 minutes"); this design has 27.4 min
-DONE: 620 engcalc calculations: sexier variant, $519, 1491 g, 27.3 min
-```
-
-**How you check it.** Every calculated value comes from an engcalc calculator, every model answer passes Benchwright's rule gates, and every package lists each part's source, each calculation with its formula, and each check it passed, so you can confirm every part against its own listing before you order.
-
-Benchwright is an open-source hardware project builder. Its first worked example is a drone: from a plain-English request it works out the requirements, sizes
-the motors, props and battery, draws every printed part in CAD, lays out a KiCad power board that passes its design
-rule checks, plans the wiring, writes the ArduPilot settings, builds one shopping cart per store, and prints a
-project report and a step-by-step build book styled like a brick-toy manual. Then it makes a cheaper, a better and a
-better-looking variant, scores them, and tells you which it picked and why.
-
-You choose how much it makes and how much you buy: it asks whether to design the circuit board and print the parts
-itself, or to use bought boards and send the parts to a service, and takes the cheapest path when you don't mind.
-Every run ends with one organized folder and zip: the write-up, the bill of materials and carts, the build book, the
-3D files, the board files, the firmware and every calculation.
-
-It runs entirely on your computer. One Lemonade server runs every model, and a machine profile says which model
-plays each role, from a 4B model on an 8 GB graphics card to a 122B model on a Ryzen AI Max+ 395 with 128 GB.
-
-The part that makes it trustworthy: **no model decides a number that can be checked.** Small local models are good
-at reading a request, planning and writing code, and bad at arithmetic. So every calculated value comes from **engcalc**, a
-library of 857 engineering calculators and 126 reference tables, each carrying its formula, valid range and source.
-Each model gets one narrow job (read the request, draw a claw finger, pick copper widths, write firmware settings,
-score a render), its answer comes back as strict JSON, and a gate of rules checks it. A passing answer is used. A
-failing one is logged and the rule result is used instead, so every value in a design rests on a checked answer.
-When a budget can't meet the spec, it picks the cheapest design that does and shows the gap.
-If it can't meet anything else, it stops and tells you which requirement failed and by how much.
-
-The run above is offline, with no model at all, so anyone can reproduce it. In live runs through Lemonade, with
-Qwen3.5-4B answering every text call on a rented cloud GPU capped at 8 GB, "a sleek drone with a claw that picks up
-litter up to 200 g, with GPS, for 15 minutes, under 500 dollars" came out at $595 of parts and 24.2 minutes of flight
-with Benchwright's own power board, or $575 and 24.3 minutes with bought boards. The camera drone (300 g for 20
-minutes under $450) came out at $687 and 32.3 minutes with bought boards. Those budgets were
-tighter than the parts allow, so each run built the cheapest design that meets the payload, flight time and GPS and
-showed the gap: with motors matched to their props, nothing in the catalog does it for less.
-Qwen3.5-2B, Llama-3.2-1B, Qwen3.5-0.8B and Qwen3-0.6B, run the same way, gave exactly the same three designs. The
-three [examples](examples/) are the 4B's answers replayed on the current code (`--replay`), with the recorded calls
-and Lemonade version in each.
-
-It is not only for drones. "A small RC car toy, remote controlled or autonomous, made from commercially available
-parts, that dogs chase in fields; it has to be faster than a dog" goes down a ground-vehicle path: with no budget
-given, it picks the cheapest bought truck that does the job (an ARRMA Granite 4X4 V3, $469 with battery, charger and
-printed dog-safety parts, 68 km/h on grass against a 53 km/h target) after ruling out three cheaper ones, and says
-which rules decided it. See [Ground vehicles](docs/ground-vehicles.md) and the
-[RC car example](examples/rc-car-dog-chase/00_README.md).
-
-Anything else goes down the general path, the same five stages for every project: break it into sub-assemblies
-(checked against sources online), list each one's parts and what they do, size and choose the parts with engcalc,
-draw the enclosure or frame in CadQuery around the chosen parts' real dimensions, and review the CAD with hard
-geometry checks and a vision score. The model's only job there is to translate the request into tool calls: which
-blocks, and each block's arguments, every number gated by unit and bounds; the tools do everything else, the same way
-every time. A part the catalog lacks is looked up once at shops that publish structured product data and checked
-spec by spec, or named on the bill as the spec to buy. Six unlike requests, run live with Qwen3.5-4B:
-
-| Request | Cost | Requirements met |
-|---|---|---|
-| a slingshot | $21.22 | 2 of 2 |
-| a 3D scanner for small objects | $151.26 | 7 of 7 |
-| a wall-mounted bike hook that holds a 15 kg bike | $16.01 | 3 of 3 |
-| a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week | $59.02 | 7 of 7 |
-| a motorized camera slider with 60 cm travel for a 1.5 kg camera | $168.16 | 5 of 5 |
-| a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display | $57.87 | 7 of 7 |
-
-Each is a full package in [examples](examples/) (`general-*`), with what came out and what each still leaves to the
-builder in [bench/results/general-spread.md](bench/results/general-spread.md). See
-[The general path](docs/general-path.md).
-
-Those live runs split the work across two computers: the pipeline on one, Lemonade on the rented card. For a run with
-the pipeline and every model on one machine, with its own record of the machine, peak RAM and each call's timing, see
-[End-to-end run on one machine](docs/laptop-run.md).
-
-## Documentation
-
-| Page | What's in it |
-|---|---|
-| [End-to-end run on one machine](docs/laptop-run.md) | `design --evidence`: the whole pipeline and Lemonade on one machine, with peak RAM and timings |
-| [The general path](docs/general-path.md) | any other project: the five stages, the tool calls the model fills, one-time part lookups, the learned formula table |
-| [Ground vehicles](docs/ground-vehicles.md) | the RC car path: the checks, the rules added for cars, the no-budget rule, the assumptions |
-| [Getting started](docs/getting-started.md) | install Lemonade and Benchwright, pick a profile, run a first design, read the outputs |
-| [How it works](docs/how-it-works.md) | the pipeline, the roles and models, the gates, with real model answers from the bake-off |
-| [Value sources](docs/value-sources.md) | where every constant, limit, part and price comes from, and which are assumptions |
-| [Calculators](docs/calculators.md) | every engcalc calculator a design uses: formula, sources, the check it feeds; plus all 168 electrical calculators you can call yourself |
-| [How to change things](docs/tweaking.md) | profiles and model picks, the parts catalog, new calculators and checks, the build book, shops |
-| [MCP tools](docs/mcp-tools.md) | every tool the MCP server exposes, with inputs and outputs |
-| [Troubleshooting](docs/troubleshooting.md) | common failures and what to do |
-| [Contributing](CONTRIBUTING.md) | dev setup, tests, code layout |
-| [Bake-off results](bench/roles/roles.md) | every model tried for every role, and why each profile looks the way it does |
-
-## What you get from one run
-
-- **Build book** (PDF, HTML and one picture per page): parts laid out per step in rotating colours, the tools for
-  each step, beginner skill pages (soldering, XT60, heat-shrink, threadlocker, props) and safety notes.
-- **CAD:** every printed part as STEP and STL, plus iso, side, top and exploded renders.
-- **Boards:** a KiCad power board (the motors run on bought ESCs), with Gerbers, JLCPCB BOM and placement files, schematic and
-  layout PDFs, and a board review against engcalc's IPC-2221 widths.
-- **Firmware:** ArduPilot parameters for this exact wiring.
-- **Carts** (`--carts`): one cart per shop. Online, `benchwright carts fetch` opens each link without signing in and checks the items; the example carts were planned offline, and `benchwright carts fetch` checks each link live. Benchwright never signs in or buys.
-- **Report and traces:** `project_report.pdf`, `calculations.md` (every calculation), `model_trace.md` (every model
-  call, answer and check), and `events.jsonl` to replay or record the run as a video.
-
-## How it works
-
-```mermaid
-flowchart LR
-    U[One sentence] --> S[Requirements]
-    S --> D[Airframe, claw, propulsion, power, layout]
-    D --> B[CAD parts, power board, wiring, firmware]
-    B --> V{Checks}
-    V -->|fail| D
-    V -->|pass| X[Variants: cheaper, better, sexier]
-    X --> O[Build book, report, carts]
-    D & B -.->|each role's question| L[Lemonade: the profile's model for that role]
-    L -.->|JSON answer| G{Gate}
-    G -.->|pass: model's answer<br/>fail: rule result| D
-    D & B & V -.-> E[(engcalc<br/>857 calculators<br/>126 cited tables)]
+$ benchwright design "a wall-mounted bike hook that holds a 15 kg bike"
+  [1/7] reading the request
+  ...
+  PASS REQ-LOAD: Load it carries or holds
+DONE: 47 engcalc calculations, $16.01, every stated requirement met
 ```
 
-[docs/how-it-works.md](docs/how-it-works.md) walks through one call end to end and shows what the gates did with
-real answers.
+**Contents:** [Quick start](#quick-start) ·
+[How it works](#how-it-works) ·
+[Install](#install) ·
+[Usage](#usage) ·
+[What a run looks like](#what-a-run-looks-like) ·
+[Configs and profiles](#configs-and-profiles) ·
+[Modify and extend](#modify-and-extend) ·
+[MCP server](#mcp-server) ·
+[Examples](#examples) ·
+[Documentation](#documentation)
 
-### What it uses in Lemonade
-
-| Lemonade feature | Benchwright use |
-|---|---|
-| `/load`, `/unload`, `max_loaded_models` | per-role model loads in a design run; the profile keeps one or two models resident |
-| `/chat/completions` with a `json_schema` response format | every role's answer comes back as strict JSON for its gate |
-| Tool calling on `/chat/completions` | engcalc's `calc_search` and `calc_run` reach all 857 calculators through two small schemas that a 4B model handles |
-| `collection.router` policies (`POST /api/v1/pull`) | `routers/*.json`, one per profile, for `ask`, `check` and `design --router`: image to vision, PCB to the PCB model, code to the coding model, CAD to the mechanical model, else the general model; an LLM-router variant (`*.llm.json`) too |
-| `x-lemonade-route`, `route_trace`, `POST /api/v1/routing/validate` | every routed step logs which rule fired; `benchwright router test "..."` shows the decision before you run it |
-| Vision models | scoring renders in a design run; reading dimensions off a drawing or photo in `benchwright check` |
-| `/stats`, `/system-stats`, `/health` | timings and memory in every trace, `bench/speed.py`, and `benchwright doctor` |
-
-### Machine profiles
-
-`benchwright/configs/*.toml` say which model plays which role. `-p auto` picks the largest profile that fits your GPU
-memory, and without `-p` it uses `gpu-24gb`; drop your own in `./configs/`. Each profile was picked from a bake-off on
-Benchwright's own gates ([how the harness works with each model](docs/how-it-works.md), [results](bench/roles/roles.md)).
-
-| profile | general, mechanical, PCB, coding, vision | helper (small reads) | resident | tested |
-|---|---|---|---|---|
-| `gpu-8gb` (RX 7600) | Qwen3.5-4B | same | one, ~3.6 GB | roles measured |
-| `gpu-16gb` (RX 9070 XT) | Qwen3.5-9B | same | one, ~6.9 GB | roles measured |
-| `gpu-24gb` (default: RX 7900 XTX) | Qwen3.5-9B | Qwen3-4B-Instruct | two, ~9.4 GB | roles measured |
-| `gpu-24gb-single` | Qwen3.8-27B | same | one, ~18.8 GB | roles measured |
-| `gpu-32gb` (W7800) | Qwen3.8-27B | Qwen3-4B-Instruct | two, ~21 GB | roles measured |
-| `gpu-64gb` | Qwen3.8-27B | Qwen3-4B-Instruct | two, ~21 GB, rest for context | roles measured |
-| `gpu-96gb` | Qwen3.5-122B-A10B | Qwen3-4B-Instruct | two, ~80 GB | picked from published results |
-| `strix-halo-128gb` (Ryzen AI Max+ 395) | Qwen3.5-122B-A10B on ROCm or Vulkan | Qwen3-4B-Instruct, on the NPU with `--npu` | two, ~80 GB | picked from published results |
-| `tiny` | Qwen3.5-0.8B | same | one, <1 GB | smoke tests only |
-
-"Roles measured" means each role's model was tested on Benchwright's gates through Lemonade on a rented 48 GB
-cloud GPU (2026-11-28). On AMD the profiles use ROCm where it's installed and
-Vulkan everywhere else, and `--npu` moves the helper to a Ryzen AI NPU.
-
-What the bake-off found:
-
-- Every model planned, read weights and scored renders correctly, so the smallest that fits does those jobs.
-- Copper widths, ArduPilot settings and the claw finger come from engcalc, the wiring rules and the parametric jaw,
-  so a 4B model on an 8 GB card finishes the whole design.
-- On a 24 GB card the 9B mix passed the same checks as the single 27B except one claw finger, so the mix is the
-  default there. The specialists tried and dropped (a CadQuery-tuned 7B, MiniCPM-V, LFM3, Qwen3-Coder-30B) are in
-  the results.
+---
 
 ## Quick start
 
-The full walkthrough is in [docs/getting-started.md](docs/getting-started.md).
+1. **Install Lemonade Server** from [lemonade-server.ai](https://lemonade-server.ai) and start it. Check it is up:
 
-1. Install [Lemonade Server](https://lemonade-server.ai) and start it; `lemonade status` should show it on port 13305.
-2. Get Benchwright (Python 3.11 to 3.14):
+   ```
+   lemonade status
+   ```
+
+2. **Install Benchwright** (Python 3.11 to 3.14):
 
    ```
    git clone https://github.com/ungabungamd-pixel/benchwright
@@ -184,135 +48,561 @@ The full walkthrough is in [docs/getting-started.md](docs/getting-started.md).
    python -m pip install -e ".[cad,mcp]"
    ```
 
-3. Pull the models for your profile and check Lemonade can serve them (the default, `gpu-24gb`, uses Qwen3.5-9B and
-   Qwen3-4B-Instruct-2507):
+3. **Pull the models** for your machine. `-p auto` picks the profile that fits your GPU memory:
 
    ```
-   benchwright doctor --fix
+   benchwright -p auto doctor --fix
    ```
 
-   Use another profile with `-p` before the command, for example `benchwright -p gpu-8gb doctor --fix`.
+4. **Design something**, in Lemonade's chat or in the terminal.
 
-4. Design something, from one sentence:
-
-   ```
-   benchwright design "a drone with a claw that picks up litter up to 150 g, flies 15 minutes, under 450 dollars"
-   ```
-
-   No GPU or Lemonade yet? Add `--offline` and the rules decide every step.
-
-5. Play it back, make a video, and put the tools in your coding agent:
+   In Lemonade's chat:
 
    ```
-   benchwright replay runs/latest --speed 4        # play the run back in the terminal
-   benchwright record runs/latest -o demo.mp4      # sped-up video with renders and build book pages (ffmpeg)
-   benchwright install                             # adds the MCP server to Claude Code, OpenCode, Codex, Junie
+   benchwright -p auto serve
    ```
 
-## Ask engineering questions
+   Open Lemonade, choose **benchwright.Benchwright** in the model list, and type a request such as
+   *"a camera slider under 80 dollars"*. Progress streams into the chat, and the reply is the finished design with its
+   render, parts list, build book and files.
 
-The same calculators answer questions and check drawings, and each calculated number names its calculator and source:
+   In the terminal:
+
+   ```
+   benchwright -p auto design "a WiFi weather station that logs temperature every 5 minutes"
+   ```
+
+   The finished package is in `runs/latest/`.
+
+To try it before setting up Lemonade, add `--offline`: the built-in rules make every choice.
+
+---
+
+## How it works
+
+```mermaid
+flowchart LR
+    U[One sentence] --> S[Requirements]
+    S --> D[Choose and size parts]
+    D --> B[CAD, board, wiring, firmware]
+    B --> V{Checks}
+    V -->|fail| D
+    V -->|pass| X[Variants]
+    X --> O[Build book, report, parts list]
+    D & B -.->|each role's question| L[Lemonade: the profile's model for that role]
+    L -.->|JSON answer| G{Gate}
+    G -.->|checked answer| D
+    D & B & V -.-> E[(engcalc<br/>857 calculators<br/>126 cited tables)]
+```
+
+**Models plan, calculators compute.** Each model has one narrow job: read the request, pick a layout, write a CAD
+part, review a board, score a render. Its answer comes back as strict JSON and passes through a gate of rules before
+it is used. Every number (a motor's thrust, a screw's pull-out strength, a battery's runtime) comes from
+**engcalc**, a library of 857 engineering calculators and 126 reference tables, each carrying its formula, valid
+range and source. When a request asks for more than the parts allow, Benchwright builds the closest design and
+reports the gap for each requirement.
+
+**Three design paths:**
+
+| Path | For | What it does |
+|---|---|---|
+| Drones | multirotors | sizes motors, props and battery; draws the frame and claw; lays out a KiCad power board; writes ArduPilot settings |
+| Ground vehicles | RC cars, trucks, rovers | picks a bought chassis that meets the speed and terrain, and adds printed parts |
+| General | everything else | splits the project into sub-assemblies, lists each part's function, sizes parts with engcalc, draws the enclosure in CadQuery around the real part sizes, and reviews the CAD with geometry checks and a vision score |
+
+**What a run produces** (one folder and one zip):
+
+- **Build book**: PDF and HTML, parts per step, tools, skill pages (soldering, connectors, heat-shrink) and safety notes.
+- **CAD**: every printed part as STEP and STL, with iso, front, top and exploded renders.
+- **Boards**: KiCad power board with Gerbers, BOM and placement files, schematic and layout PDFs, and a copper review.
+- **Firmware**: ArduPilot parameters, or a microcontroller sketch or script for the general path.
+- **Parts list and carts**: priced bill of materials with each part's source; `--carts` builds one cart per shop.
+- **Report and traces**: `project_report.pdf`, `calculations.md` with every formula, `model_trace.md` with every model
+  call and gate result, and `events.jsonl` to replay the run.
+
+**What it uses in Lemonade:**
+
+| Lemonade feature | Benchwright use |
+|---|---|
+| `/load`, `/unload`, `max_loaded_models` | per-role model loads, with the profile's context size and backend |
+| `/chat/completions` with `json_schema` | every role's answer arrives as strict JSON for its gate |
+| Tool calling | engcalc's `calc_search` and `calc_run` reach all 857 calculators through two small schemas |
+| `collection.router` policies | one router per profile (`routers/*.json`): images to vision, PCB to the board model, code to the coding model, CAD to the mechanical model |
+| `x-lemonade-route`, `/routing/validate` | every routed call logs which rule fired; `benchwright router test` previews a decision |
+| Vision models | scoring renders, and reading dimensions from a drawing in `benchwright check` |
+| Cloud providers (`lemonade cloud`) | `benchwright serve` registers Benchwright as a model in Lemonade's chat |
+| `/stats`, `/system-stats`, `/health` | timings and memory in every trace, and `benchwright doctor` |
+
+[docs/how-it-works.md](docs/how-it-works.md) follows one call end to end with real model answers.
+
+---
+
+## Install
+
+**Requirements**
+
+- Python 3.11 to 3.14
+- [Lemonade Server](https://lemonade-server.ai) 2026.48 or later, on the same machine or reachable over the network
+- A GPU with 8 GB or more, or a Ryzen AI APU. Lemonade runs llama.cpp on ROCm, Vulkan, CUDA, Metal or CPU.
+- Optional: `ffmpeg` for run videos, `arduino-cli` for firmware compile checks
+
+**1. Lemonade.** Install Lemonade Server and start it. Lemonade listens on `http://localhost:13305`. Install a
+llama.cpp backend for your GPU if Lemonade has not already:
 
 ```
-$ benchwright check examples/photo-check/bracket.png
-FAIL: Aluminum 6061-T6 bracket, 40 mm x 5 mm section, 120 mm long, 150 N at the tip: bending stress 108 MPa,
-safety factor 2.5556 on yield (need 2), tip deflection 3.0096 mm (limit L/100 = 1.2 mm). Fails: deflects more
-than the limit.
-Trace:
-  calc_run(mechanics_solids.beam_cantilever_point_load: ...) -> m_max=18 N*m, delta_tip=3.0096 mm   [Gere, Roark]
-  calc_run(mechanics_solids.bending_stress: ...) -> stress=108 MPa                                    [Gere]
-  calc_run(mechanics_solids.yield_safety_factor_ductile: ...) -> n_von_mises=2.5556                   [Shigley]
+lemonade backends                       # what your machine supports
+lemonade backends install llamacpp:vulkan
 ```
+
+**2. Benchwright.**
+
+```
+git clone https://github.com/ungabungamd-pixel/benchwright
+cd benchwright
+python -m venv .venv
+.venv\Scripts\activate                  # Windows;  source .venv/bin/activate  on Linux and macOS
+python -m pip install -e ".[cad,mcp]"
+```
+
+| Extra | Adds |
+|---|---|
+| `cad` | CadQuery, for the CAD parts, renders and STEP files |
+| `mcp` | the MCP server (`benchwright mcp`) |
+| `evidence` | machine and timing records for `design --evidence` |
+
+**3. Models.** `doctor` checks Lemonade and pulls each model your profile names:
+
+```
+benchwright -p auto doctor --fix
+```
+
+```
+profile gpu-8gb: 1 models, 3.58 GB, budget 7.0 GB, max_loaded_models 1
+ok    Lemonade at http://localhost:13305 (ok)
+ok    Qwen3.5-4B-GGUF
+```
+
+On Windows, set `PYTHONUTF8=1` for the cleanest console output. [docs/getting-started.md](docs/getting-started.md)
+has the full walkthrough, and [docs/hardware-run.md](docs/hardware-run.md) the Windows steps on AMD hardware.
+
+---
+
+## Usage
+
+### Design in the terminal
+
+```
+benchwright design "a motorized camera slider with 60 cm travel for a 1.5 kg camera"
+```
+
+| Option | What it does |
+|---|---|
+| `-o DIR` | where to write the run (default `runs/latest`) |
+| `--offline` | no model: the rules make every choice |
+| `--replay CASSETTE` | answer from a recorded run's `cassette.jsonl` |
+| `--router` | send every call through the profile's Lemonade router |
+| `--electronics custom\|buy` | design the power board, or use bought modules only |
+| `--mechanical print\|service` | print the parts yourself, or get a quote list for a print service |
+| `--carts [DIR]` | build one checked cart per shop |
+| `--allow REQ-ID` | accept a named requirement as a gap |
+| `--evidence` | record the machine, peak memory and each call's timing |
+| `--no-optimise`, `--no-manual` | skip the variants or the build book |
+| `--json` | print a JSON summary instead of the live view |
+| `--npu` | run the helper role on a Ryzen AI NPU (Windows) |
+
+Before a drone run, Benchwright asks whether to design the board and print the parts, or to use bought boards and a
+print service. Press Enter for the cheapest path, or answer ahead of time with `--electronics` and `--mechanical`.
+
+### Design in Lemonade's chat: `benchwright serve`
+
+```
+benchwright -p auto serve
+```
+
+`serve` starts a local OpenAI-compatible server and registers it with Lemonade as a model provider, so
+**benchwright.Benchwright** appears in Lemonade's model list and chat.
+
+| You type | Benchwright does |
+|---|---|
+| something to build: *"a kitchen scale that weighs up to 5 kg"* | runs the full design. Each stage streams into Lemonade's thinking panel; the reply shows the cost, every requirement, the render, and links to the build book, report, firmware and zip |
+| anything else: *"what is PETG good for?"* | answers with the profile's general model, as a normal chat |
+
+Runs are saved in `~/benchwright-runs` (`BENCHWRIGHT_RUNS` to change it). Options: `--port` (default 13306),
+`--host`, `--no-register`. To remove the entry from Lemonade: `lemonade cloud uninstall benchwright`.
+Full guide: [docs/lemonade-app.md](docs/lemonade-app.md).
+
+### Choose a model: `-m`
+
+Every profile names a model for each role. `-m` puts one Lemonade model in every text role instead, and keeps the
+profile's context size, backend and vision model:
+
+```
+benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF doctor --fix
+benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF serve
+```
+
+`-m` takes any name from `lemonade list`. `BENCHWRIGHT_MODEL` does the same, and `BENCHWRIGHT_VISION_MODEL` sets the
+vision model. Which model sizes suit which machines: [docs/lemonade-app.md](docs/lemonade-app.md#use-a-bigger-or-different-model).
+
+### Ask questions and check drawings
+
+The same calculators answer engineering questions and check drawings, and every number names its calculator and
+source:
 
 ```
 benchwright ask "What tightening torque for a zinc-plated M8 bolt at 12 kN preload?"
+benchwright check examples/photo-check/bracket.png
 ```
 
-No Lemonade yet? `python demo/run_demo.py --mock` runs this flow against a built-in fake server with scripted model
-turns and real engcalc numbers.
+```
+FAIL: Aluminum 6061-T6 bracket, 40 mm x 5 mm section, 120 mm long, 150 N at the tip: bending stress 108 MPa,
+safety factor 2.5556 on yield (need 2), tip deflection 3.0096 mm (limit L/100 = 1.2 mm).
+Trace:
+  calc_run(mechanics_solids.beam_cantilever_point_load: ...) -> m_max=18 N*m, delta_tip=3.0096 mm   [Gere, Roark]
+  calc_run(mechanics_solids.bending_stress: ...) -> stress=108 MPa                                    [Gere]
+```
 
-## Use the tools from any MCP client
+### Replay, record and other commands
+
+| Command | What it does |
+|---|---|
+| `benchwright replay runs/latest --speed 4` | plays a run back in the terminal |
+| `benchwright record runs/latest -o demo.mp4` | makes a sped-up video with renders and build book pages (ffmpeg) |
+| `benchwright profiles` | lists the profiles, each role's model, and the `auto` pick |
+| `benchwright doctor [--fix]` | checks Lemonade and the profile's models, and pulls missing ones |
+| `benchwright router install\|test` | registers the profile's router in Lemonade, or previews a routing decision |
+| `benchwright carts fetch --design DIR` | builds and checks one cart per shop for a finished run |
+| `benchwright lookup fetch` | prices bought parts and checks board parts at JLCPCB |
+| `benchwright install` | adds the MCP server to Claude Code, OpenCode, Codex and Junie |
+| `python demo/run_demo.py --mock` | runs the ask flow against a built-in mock server |
+
+---
+
+## What a run looks like
+
+These blocks come from one offline run of the bike hook, made with:
 
 ```
-benchwright mcp                    # stdio
-benchwright mcp --http --port 8765 # Streamable HTTP at http://127.0.0.1:8765/mcp
+benchwright design --offline "a wall-mounted bike hook that holds a 15 kg bike"
+```
+
+**The live view.** Each of the seven stages prints what it decided and every calculator call it made. Here the
+bracket's section grows 0.5 mm at a time, from 6 mm to 20 mm, until its bending stress is under the PLA's strength
+divided by the safety factor:
+
+```
+BENCHWRIGHT  mode: offline
+> a wall-mounted bike hook that holds a 15 kg bike
+
+   0.0s  [ 1/7] reading the request
+         wall-mounted bike hook: load it carries or holds >= 15 kg; features: wall
+
+   0.0s  [ 2/7] sub-assemblies, checked against sources
+         bracket (structure)  archetype: wall bracket; source: named in source
+         wall fixings (fixings)  archetype: wall bracket; source: named in source
+
+   0.0s  [ 3/7] parts and what each does
+         3 parts with their functions
+
+   0.0s  [ 4/7] actuators, sensors, controller and power
+
+   0.0s  [ 5/7] enclosure and frame in CadQuery
+         layout: PLA, screws lid, ports back, wall
+         engcalc materials.filament_properties: name Bambu Lab PLA Basic (TDS V2.0), density 1240 kg/m^3
+         engcalc mechanics_solids.section_rectangle: area 0.00024 m^2, i_x 7.2e-10 m^4
+         engcalc mechanics_solids.bending_stress: stress 8.5808e7 Pa, section_modulus_used 2.4e-7 m^3
+         ...
+         engcalc mechanics_solids.bending_stress: stress 7.7227e6 Pa, section_modulus_used 2.6667e-6 m^3
+         engcalc manufacturing.fdm_part_mass_estimate: deposited_volume 149.55 cm^3, mass 185.44 g
+         engcalc units_constants_math.evaluate_expression: value 82.53644882, unit lbf/in
+         learned formula learned.wood_screw_withdrawal_nds: 82.54 lbf/in
+         wall fixings: wood screws for the pull-out force: 1 of 2 pass
+
+   1.0s  [ 6/7] geometry checks and the vision review
+         PASS REQ-LOAD: Load it carries or holds = 15.0
+         PASS REQ-WALL: Feature: wall = yes
+         PASS FUNC-BRACKET: Function: bracket = printed wall hook (print on its side)
+
+   9.0s  [ 7/7] report, build book, wiring, firmware
+
+DONE: 61 engcalc calculations, $16.44, every stated requirement met
+```
+
+**The run folder.** Everything lands in `runs/latest/`, and the zip packs the same files in numbered folders:
+
+```
+runs/latest/
+  report.md                  the design, its requirements and how each one passed
+  project_report.pdf         the same, as a printable report
+  calculations.md            every calculator call, with formula, inputs, outputs and source
+  calculations.jsonl         the same calls, one JSON record per line
+  design.json                the full design: parts, layout, checks and costs
+  events.jsonl               the live view as events, for replay and record
+  model_trace.md             each model call, its prompt and its checked answer
+  cad/                       bracket.step, bracket.stl
+  renders/                   assembly_iso, assembly_front, assembly_top, assembly_exploded, part_bracket
+  manual/                    build_book.pdf and its step pictures
+  benchwright_wall-mounted-bike-hook-holds-15.zip
+```
+
+**One calculation record.** Each line of `calculations.jsonl` is one call, with the time it ran, the stage that made
+it, and its inputs and outputs in units:
+
+```json
+{
+  "t": 0.789,
+  "stage": "housing",
+  "kind": "calc",
+  "calc": "mechanics_solids.section_rectangle",
+  "inputs": {
+    "width": "40.0 mm",
+    "height": "6 mm"
+  },
+  "outputs": {
+    "area": "0.00024 m^2",
+    "i_x": "7.2e-10 m^4",
+    "i_y": "3.2e-8 m^4",
+    "s_x": "2.4e-7 m^3",
+    "s_y": "1.6e-6 m^3",
+    "z_x": "3.6e-7 m^3"
+  }
+}
+```
+
+<details>
+<summary>The calculation trace</summary>
+
+Values from the run's calculator calls. One printed hook rests on all of these numbers:
+
+```
+filament_properties density=1240kg/m^3 tensile_modulus_xy=2680MPa 39MPa 35MPa 0.89744 40.0mm
+height=6mm area=0.00024m^2 i_x=7.2e-10m^4 i_y=3.2e-8m^4 s_x=2.4e-7m^3 s_y=1.6e-6m^3 20.59397
+40  height=6mm    3e-8  21  3e-7    7.31e7  2.8e-7  40mm    7 21  40    21  3.7e-7 8  0.0003
+21  4.267e-7  4e-7  40  21  40  9 21  5e-7  3.81e7  40  10mm  21    3.42e7  6.017e-7  40.0mm
+10      3e-9        21  40  10  4e-9  6e-8  21  40  11  4e-9  21  8.067e-7  8e-7      40.0mm
+12  5e-9  21  8.817e-7  40  12  6e-9  6e-8  21  40  12  7e-9  21  1.042e-6  40  13mm  21  40
+14  8e-9  7e-8      21  40  14.0    9.147e-9  21  1.3e-6    1e-6  40mm 1e7  1e-6      40  15
+area=0.0006m^2 i_x=1.125e-8m^4 i_y=8e-8m^4 s_x=1.5e-6m^3 s_y=4e-6m^3 z_x=2.25e-6m^3 20.59397
+1.5e-6m^3 1e7  1.5e-6    40mm        15.5mm  0.0006  21  40    16mm 1e7        1.71e-6m^3 40
+height=16.5mm 0.00066 1e7  40  17  21  2e-6    40    18    0.0007m^2 21  2.041667e-6m^3 2e-6
+width=40mm 18  0.0007      21  40  18  2e-8  21  40  19  area=0.0008m^2      i_x=2.286e-8m^4
+1.01e-7m^4 21  2e-6  2e-6  40  20  21  3e-6  8.12e6  40  height=20mm 21  2.666667e-6m^3 3e-6
+149.545cm^3 1  1.0 62      40  83  83  1240  2680 6  21  2.4e-7 6  3e-8        s_x=2.8e-7m^3
+s_y=1.7333e-6m^3 z_x=4.225e-7m^3 bending_stress moment=20.593965N*m 2.8166666666666674e-07 7
+area=0.00028m^2 i_x=1.1433e-9m^4 i_y=3.7333e-8m^4 s_x=3.2667e-7m^3 s_y=1.8667e-6m^3 4.9e-7 8
+```
+
+</details>
+
+---
+
+## Configs and profiles
+
+A **profile** is a TOML file in `benchwright/configs/` that names the Lemonade model for each role, the context size,
+the backend and the memory budget.
+
+| Profile | Machine | Planner, CAD, PCB, code, vision | Helper | Resident |
+|---|---|---|---|---|
+| `gpu-8gb` | 8 GB card | Qwen3.5-4B | same | one, ~3.6 GB |
+| `gpu-16gb` | 16 GB card | Qwen3.5-9B | same | one, ~6.9 GB |
+| `gpu-24gb` (default) | 24 GB card | Qwen3.5-9B | Qwen3-4B-Instruct | two, ~9.4 GB |
+| `gpu-24gb-single` | 24 GB card | Qwen3.8-27B | same | one, ~18.8 GB |
+| `gpu-32gb` | 32 GB card | Qwen3.8-27B | Qwen3-4B-Instruct | two, ~21 GB |
+| `gpu-64gb` | 64 GB | Qwen3.8-27B | Qwen3-4B-Instruct | two, ~21 GB |
+| `gpu-96gb` | 96 GB | Qwen3.5-122B-A10B | Qwen3-4B-Instruct | two, ~80 GB |
+| `strix-halo-128gb` | Ryzen AI Max+ 395, 128 GB | Qwen3.5-122B-A10B | Qwen3-4B-Instruct (NPU with `--npu`) | two, ~80 GB |
+| `tiny` | any | Qwen3.5-0.8B | same | one, <1 GB |
+
+**Choosing a profile:** `-p NAME` before the command, the `BENCHWRIGHT_PROFILE` variable, or `-p auto`, which reads
+your GPU memory and takes the largest `gpu-*gb` profile that fits. On AMD, profiles use ROCm where it is installed
+and Vulkan elsewhere.
+
+**Your own profile:** copy a profile into a `configs/` folder where you run Benchwright, edit it, and select it with
+`-p NAME`. Your own file takes precedence over a shipped one with the same name.
+
+```toml
+name = "my-rig"
+ctx_size = 16384                  # context window sent with every model load
+max_loaded_models = 1
+
+[lemonade]
+base = "http://localhost:13305"
+llamacpp_backend = "auto"         # rocm, vulkan, cuda, metal, cpu
+
+[roles.general]
+model = "Qwen3.5-9B-GGUF"
+
+[roles.coding]
+model = "Qwen3-Coder-30B-A3B-Instruct-GGUF"
+
+[roles.vision]
+model = "Qwen3.5-9B-GGUF"
+```
+
+Roles a profile leaves out use the `general` model. After changing a shipped profile, regenerate its router with
+`benchwright -p NAME router build`.
+
+**Environment variables**
+
+| Variable | Effect |
+|---|---|
+| `BENCHWRIGHT_PROFILE` | profile when `-p` is not given |
+| `BENCHWRIGHT_MODEL`, `BENCHWRIGHT_VISION_MODEL` | one model for every text role, or for vision (same as `-m`) |
+| `BENCHWRIGHT_CTX_SIZE` | context size sent with each load; `0` uses Lemonade's own setting |
+| `BENCHWRIGHT_LLAMACPP_BACKEND` | llama.cpp backend: `rocm`, `vulkan`, `cuda`, `metal`, `cpu` |
+| `LEMONADE_BASE`, `LEMONADE_API_KEY` | Lemonade's address, and its key if it requires one |
+| `BENCHWRIGHT_THINK` | `1` turns model thinking on |
+| `BENCHWRIGHT_RUNS` | where `serve` and the MCP tools save runs |
+| `BENCHWRIGHT_VISION_PX` | longest side of renders sent to the vision model (default 640) |
+| `NO_COLOR` | plain live view |
+
+Every profile key and variable is described in [docs/tweaking.md](docs/tweaking.md#config-files-and-profiles).
+
+---
+
+## Modify and extend
+
+Benchwright is built to be extended with data first and code second. Each area below has a full walkthrough in
+[docs/tweaking.md](docs/tweaking.md).
+
+| To | Edit | Guide |
+|---|---|---|
+| Use other models | a profile in `configs/`, or `-m` | [Config files and profiles](docs/tweaking.md#config-files-and-profiles) |
+| Add a part (motor, battery, sensor, board) | `benchwright/design/data/*.json` | [Adding parts to the catalog](docs/tweaking.md#adding-parts-to-the-catalog) |
+| Support a new kind of project | an archetype or block in `benchwright/design/general/` | [Adding a new kind of project](docs/tweaking.md#adding-a-new-kind-of-project), [The general path](docs/general-path.md) |
+| Add an engineering calculator | a domain module in `engcalc/engcalc/domains/` | [Adding a calculator](docs/tweaking.md#adding-a-calculator-to-engcalc), [engcalc/README.md](engcalc/README.md) |
+| Add a design check or model gate | `benchwright/design/verify.py`, `benchwright/design/specialists.py` | [Adding a check or gate](docs/tweaking.md#adding-a-check-or-gate) |
+| Restyle the build book | `benchwright/design/manual.py` | [Build book style](docs/tweaking.md#build-book-style) |
+| Add a shop for carts and prices | `benchwright/design/carts.py`, `lookup.py` | [Cart vendors and lookups](docs/tweaking.md#cart-vendors-and-lookups) |
+| Change the vision role or NPU use | a profile's `[roles.vision]` and `[amd]` | [The vision role and the NPU flag](docs/tweaking.md#the-vision-role-and-the-npu-flag) |
+
+**Example: add a motor.** Append a record to the motors list in `benchwright/design/data/drone_parts.json` with its
+mass, price, kv, current and thrust table. The next design run considers it alongside the others, sizes it with
+engcalc, and lists it in the parts table with its source. The full field list is in
+[docs/tweaking.md](docs/tweaking.md#worked-example-add-a-motor).
+
+**Tests.** Run the suite before a pull request:
+
+```
+python -m pytest -q                               # everything; -m "not slow" for the quick set
+cd engcalc && python -m unittest discover -s tests -t . && cd ..
+python -m engcalc test                            # engcalc self-check, ends with RESULT: OK
+python bench/tool_eval/run_eval.py --mock
+```
+
+Tests use a mock Lemonade server and recorded model answers, so they need no GPU. Development setup and code layout
+are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## MCP server
+
+Benchwright's tools work in any MCP client: Claude Code, OpenCode, Codex, Junie, Cursor or VS Code.
+
+```
+benchwright install                   # adds the server to the agents it finds
+benchwright mcp                       # stdio
+benchwright mcp --http --port 8765    # Streamable HTTP at http://127.0.0.1:8765/mcp
 ```
 
 ```json
-{ "mcpServers": { "engcalc": { "command": "benchwright", "args": ["mcp"] } } }
+{ "mcpServers": { "benchwright": { "command": "benchwright", "args": ["mcp"] } } }
 ```
 
-It stays quiet in normal chat. At first the agent sees one tool, `design_hardware(request)`; it checks the message is
-a request to design something physical (a deterministic intent check) and builds nothing for plain chat. After a design
-runs, the other tools appear: `calc_search`, `calc_run`, `bracket_check`, `design_spec`, `design_run`, `design_why`,
-`design_carts`, `design_checks`, `design_bom`, `design_explain`. `benchwright bench off` switches every tool off
-(`/bench off` in Claude Code after `benchwright install`), `benchwright bench on` back on. Inputs and outputs for each are
-in [docs/mcp-tools.md](docs/mcp-tools.md).
+The agent first sees one tool, `design_hardware(request)`, which builds only for requests to design something
+physical. After a design runs, the full set appears:
+
+| Tool | What it does |
+|---|---|
+| `design_hardware` | designs any project from a request |
+| `calc_search`, `calc_run` | find and run any of the 857 engcalc calculators |
+| `bracket_check` | checks a bracket for stress and deflection |
+| `design_spec`, `design_run` | read a drone request into a spec, then build it |
+| `design_why`, `design_checks`, `design_bom`, `design_explain` | explain a finished run: choices, checks, parts list |
+| `design_carts` | build the shop carts for a run |
+
+`benchwright bench off` hides every tool and `benchwright bench on` shows them again (`/bench off` in Claude Code).
+Inputs and outputs: [docs/mcp-tools.md](docs/mcp-tools.md).
+
+---
+
+## Examples
+
+Every folder in [examples/](examples/) is a complete package, exactly as a run writes it. Open `00_README.md` in each.
+
+**General path**
+
+| Example | Request | Result |
+|---|---|---|
+| [general-slingshot](examples/general-slingshot/) | a slingshot | $21.22: printed frame, latex bands, pouch; 40 m/s |
+| [general-scanner](examples/general-scanner/) | a 3D scanner for small objects | $151.26: stepper turntable, Pi Zero 2 WH and Camera Module 3, capture script |
+| [general-bikehook](examples/general-bikehook/) | a wall-mounted bike hook that holds a 15 kg bike | $16.01: printed hook, screws checked for withdrawal |
+| [general-weather](examples/general-weather/) | a WiFi weather station that logs every 5 minutes and runs a week on battery | $59.02: ESP32-C3, BME280, 350 h on a 1200 mAh cell |
+| [general-slider](examples/general-slider/) | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $168.16: NEMA 17 belt axis on 2020 rail |
+| [general-scale](examples/general-scale/) | a kitchen scale up to 5 kg with 1 g resolution and a display | $57.87: load cell, HX711, LCD, printed pan |
+
+**Drones and ground vehicles**
+
+| Example | Request | Result |
+|---|---|---|
+| [claw-drone-custom-board](examples/claw-drone-custom-board/) | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes | $595, 24.2 min, Benchwright's own power board |
+| [claw-drone-bought-boards](examples/claw-drone-bought-boards/) | the same, with `--electronics buy` | $575, 24.3 min |
+| [camera-drone-300g](examples/camera-drone-300g/) | a drone that carries a 300 g camera for 20 minutes, with GPS | $687, 32.3 min |
+| [rc-car-dog-chase](examples/rc-car-dog-chase/) | an RC car that dogs chase in fields, faster than a dog | $469: ARRMA Granite 4X4 V3 with printed dog-safety parts, 68 km/h on grass |
+
+The model answers in every example came from Qwen3.5-4B through Lemonade, and `08_live_run/` in each folder holds the
+recorded calls. [examples/](examples/) also has prompts for the photo check, PCB review, CAD and coding roles.
+
+---
 
 ## Benchmarks
 
-**Role bake-off** (`bench/roles.py`, `bench/role_box.py`): every candidate model for every role, run through Lemonade
-against the same gates a design run uses. Results and every answer are in `bench/roles/`.
+| Benchmark | What it measures | Results |
+|---|---|---|
+| Role bake-off (`bench/roles.py`) | every candidate model for every role, on Benchwright's own gates | [bench/roles/roles.md](bench/roles/roles.md) |
+| Small models on 8 GB | Qwen3.5-4B, Qwen3.5-2B, Llama-3.2-1B, Qwen3.5-0.8B and Qwen3-0.6B running every call | [bench/results/small-models-8gb.md](bench/results/small-models-8gb.md) |
+| General-path spread | six unlike requests end to end | [bench/results/general-spread.md](bench/results/general-spread.md) |
+| Tool-calling eval (`bench/tool_eval/`) | 40 questions across 14 domains: calculator, inputs and answer | `python bench/tool_eval/run_eval.py` |
+| Speed (`bench/speed.py`) | load time, time to first token, tokens per second and memory per model | `python bench/speed.py` |
 
-**Tool-calling eval** (`bench/tool_eval/`): 40 plain-English questions across 14 engineering domains, with expected
-answers computed by engcalc. Each case is graded on the calculator picked, the inputs, and the final number.
+---
 
-```
-python bench/tool_eval/run_eval.py                         # through the Router
-python bench/tool_eval/run_eval.py --model Qwen3.5-4B-GGUF # one model for every case
-```
+## Documentation
 
-**Speed** (`bench/speed.py`): load time, time to first token, tokens/s and memory for each model in a profile.
-
-### Results
-
-- Role bake-off: run through Lemonade 2026.48.3 on a rented 48 GB cloud GPU, 2026-11-28. Summary above, tables in
-  [bench/roles/roles.md](bench/roles/roles.md).
-- Live 8 GB runs, 2026-11-28: five models, Qwen3.5-4B, Qwen3.5-2B, Llama-3.2-1B, Qwen3.5-0.8B and Qwen3-0.6B, each
-  answered every text call in its own run of the three example requests, through Lemonade 2026.48.3 on a rented cloud
-  GPU capped at 8 GB; peak use was 4858 MiB. Model calls were relayed to that machine from a separate computer; the 4
-  vision calls per run were not sent and were scored by rule. Every model gave the same three designs: claw drone
-  $595, 24.2 min (own board) or $575, 24.3 min (bought boards); camera drone $707 with its own board, or $687 with the
-  bought boards the example package uses. Each is the cheapest design that meets payload, flight time and GPS, with its gap to
-  the budget shown. The smallest models misread parts of the request (a payload of 0, no budget, a "racing" label) and the
-  guard dropped or replaced those answers. In every run the claw, firmware and board-review values came from the rules
-  ([bench/results/small-models-8gb.md](bench/results/small-models-8gb.md)). Files in [examples/](examples/).
-- An earlier live claw-drone run with Qwen3.8-27B on a 48 GB card, on older code, came out at $405 and 15.8 min. The design
-  code has changed since, so its numbers aren't comparable with the runs above.
-- Tool-calling eval: the harness is checked in CI, where a scripted perfect model must score 40/40.
-  [Run on an AMD machine](docs/hardware-run.md) records the same eval and load measurements on one box.
+| Page | Contents |
+|---|---|
+| [Getting started](docs/getting-started.md) | install, pick a profile, first design, reading the outputs |
+| [Benchwright inside Lemonade](docs/lemonade-app.md) | `benchwright serve`, and choosing bigger or different models |
+| [How it works](docs/how-it-works.md) | the pipeline, roles, models and gates, with real model answers |
+| [The general path](docs/general-path.md) | the five stages for any project, blocks, archetypes and part lookups |
+| [Ground vehicles](docs/ground-vehicles.md) | the RC car path and its checks |
+| [End-to-end run on one machine](docs/laptop-run.md) | the whole pipeline and Lemonade on one machine, with timings |
+| [Run on AMD hardware](docs/hardware-run.md) | Windows steps, the eval and load measurements |
+| [How to change things](docs/tweaking.md) | profiles, parts, project types, calculators, checks, build book, shops |
+| [Calculators](docs/calculators.md) | every calculator a design uses, with formulas and sources |
+| [Value sources](docs/value-sources.md) | where every constant, limit, part and price comes from |
+| [MCP tools](docs/mcp-tools.md) | every MCP tool, with inputs and outputs |
+| [Troubleshooting](docs/troubleshooting.md) | common questions and fixes |
+| [Contributing](CONTRIBUTING.md) | development setup, tests, code layout |
 
 ## Repository
 
 ```
-benchwright/          the agent: Lemonade client, profiles, router builder, tool loop, vision check, MCP server, CLI
-benchwright/design/   the design pipeline: requirements, propulsion, CAD, boards, wiring, firmware, carts, build book
+benchwright/          Lemonade client, profiles, router builder, serve, MCP server, CLI
+benchwright/design/   the design pipeline: requirements, parts, CAD, boards, wiring, firmware, carts, build book
 benchwright/configs/  machine profiles (TOML)
-engcalc/              the calculator library (standard library only); see engcalc/README.md
-cadforge/             CadQuery rule checks, assembly and exports carried over from carrier-forge (the drone parts are drawn in benchwright/design)
+engcalc/              the calculator library (standard library only)
+cadforge/             CadQuery rule checks, assembly and exports
 forge_interfaces/     shared CAD and PCB interfaces
-routers/              generated collection.router policies per profile
+routers/              collection.router policies per profile
 bench/                role bake-off, tool-calling eval, speed benchmark
-demo/                 demo script, shot list, runnable mock demo
-docs/                 the documentation above
-examples/             three complete drone designs and one RC car (every file), plus photo check, PCB, CAD and coding prompts
-tests/                tests against a mock Lemonade server and fake model answers
+assets/logo/          the Benchwright logo (SVG and PNG) and the script that draws it
+demo/                 demo scripts, videos and the submission builder
+docs/                 documentation
+examples/             complete design packages
+tests/                tests against a mock Lemonade server
 ```
-
-## Scope (v0.1)
-
-- Project types: drones and bought RC trucks on their own paths, and any other project on the general path, through
-  the block types in [The general path](docs/general-path.md). There is no block yet for some things (an electrical
-  generator, for one): such a request is built from the blocks that exist, so read the breakdown table in its report.
-- A part the catalog lacks is looked up once at shops with structured product data; when none passes, the bill names
-  the spec to buy, unpriced.
-- Board copper widths and firmware parameters come from engcalc and the wiring rules.
-- engcalc's property tables give typical values unless marked minimum, for design estimates.
-  [Value sources](docs/value-sources.md) marks every value that rests on an assumption.
-- `benchwright lookup` and `benchwright carts` refresh shop prices.
-- Before ordering board assembly, confirm the pick-and-place rotations in the fab's preview.
-- The photo check reads a rectangular cantilever with an end load.
 
 ## License
 
-Apache-2.0. See `LICENSE`. Formulas and table data in engcalc carry their sources in every result.
+Apache-2.0. See [LICENSE](LICENSE). Formulas and table data in engcalc carry their sources in every result.

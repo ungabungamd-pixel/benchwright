@@ -22,10 +22,12 @@ jobs:
       - name: engcalc tests (stdlib only)
         working-directory: engcalc
         run: python -m unittest discover -s tests -t .
-      - name: install MCP SDK for the MCP test
-        run: python -m pip install "mcp>=1.2"
+      - name: install MCP SDK and pytest for the MCP and serve tests
+        run: python -m pip install "mcp>=1.2" pytest
       - name: benchwright tests (against the mock Lemonade server)
         run: python -m unittest discover -s tests -t .
+      - name: serve tests (pytest style)
+        run: python -m pytest -q tests/test_serve.py
       - name: demo against the mock
         run: python demo/run_demo.py --mock
       - name: tool-eval harness self-check (scripted perfect model must score 40/40)
