@@ -250,8 +250,8 @@
       "moment_nm": 3.1629
      }
     ],
-    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\cad\\frame.step",
-    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\cad\\frame.stl",
+    "step_file": "<workdir>\\gpu4b\\slingshot\\cad\\frame.step",
+    "stl_file": "<workdir>\\gpu4b\\slingshot\\cad\\frame.stl",
     "volume_cm3": 77.38,
     "mass_g": 96.0,
     "price_each": 2.3,
@@ -454,13 +454,13 @@
   }
  ],
  "files": {
-  "render_iso": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\assembly_iso.png",
-  "render_front": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\assembly_front.png",
-  "render_top": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\assembly_top.png",
-  "render_exploded": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\assembly_exploded.png",
-  "render_part_frame": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\renders\\part_frame.png",
-  "report": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\project_report.pdf",
-  "build_book": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\slingshot\\manual\\build_book.pdf"
+  "render_iso": "<workdir>\\gpu4b\\slingshot\\renders\\assembly_iso.png",
+  "render_front": "<workdir>\\gpu4b\\slingshot\\renders\\assembly_front.png",
+  "render_top": "<workdir>\\gpu4b\\slingshot\\renders\\assembly_top.png",
+  "render_exploded": "<workdir>\\gpu4b\\slingshot\\renders\\assembly_exploded.png",
+  "render_part_frame": "<workdir>\\gpu4b\\slingshot\\renders\\part_frame.png",
+  "report": "<workdir>\\gpu4b\\slingshot\\project_report.pdf",
+  "build_book": "<workdir>\\gpu4b\\slingshot\\manual\\build_book.pdf"
  },
  "breakdown": [
   {

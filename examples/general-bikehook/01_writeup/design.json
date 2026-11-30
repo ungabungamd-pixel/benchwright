@@ -150,8 +150,8 @@
     "load_n": 294.1995,
     "screw_hole_mm": 4.5,
     "top_screw_lever_mm": 99.5,
-    "step_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\cad\\bracket.step",
-    "stl_file": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\cad\\bracket.stl",
+    "step_file": "<workdir>\\gpu4b\\bikehook\\cad\\bracket.step",
+    "stl_file": "<workdir>\\gpu4b\\bikehook\\cad\\bracket.stl",
     "volume_cm3": 134.01,
     "mass_g": 167.5,
     "price_each": 4.02,
@@ -295,13 +295,13 @@
   }
  ],
  "files": {
-  "render_iso": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\assembly_iso.png",
-  "render_front": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\assembly_front.png",
-  "render_top": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\assembly_top.png",
-  "render_exploded": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\assembly_exploded.png",
-  "render_part_bracket": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\renders\\part_bracket.png",
-  "report": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\project_report.pdf",
-  "build_book": "C:\\Users\\sgfki\\AppData\\Local\\Temp\\claude\\8b77258d1e505d5b\\1aebb0c1-58da-4b15-8671-121b0b08834e\\scratchpad\\gpu4b\\bikehook\\manual\\build_book.pdf"
+  "render_iso": "<workdir>\\gpu4b\\bikehook\\renders\\assembly_iso.png",
+  "render_front": "<workdir>\\gpu4b\\bikehook\\renders\\assembly_front.png",
+  "render_top": "<workdir>\\gpu4b\\bikehook\\renders\\assembly_top.png",
+  "render_exploded": "<workdir>\\gpu4b\\bikehook\\renders\\assembly_exploded.png",
+  "render_part_bracket": "<workdir>\\gpu4b\\bikehook\\renders\\part_bracket.png",
+  "report": "<workdir>\\gpu4b\\bikehook\\project_report.pdf",
+  "build_book": "<workdir>\\gpu4b\\bikehook\\manual\\build_book.pdf"
  },
  "breakdown": [
   {
