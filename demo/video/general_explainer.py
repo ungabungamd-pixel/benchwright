@@ -263,9 +263,9 @@ def translate(t):
             tag = "from your words" if v["source"] == "request" else "model's estimate"
             L.text((x0 + 760, y), tag, F(MED, 24), GRN if v["source"] == "request" else YEL, a, anchor="rm")
     if GATED:
-        L.text((W / 2, 900), f"{len(GATED)} of the model's answers corrected or dropped by the gates",
+        L.text((W / 2, 900), f"{len(GATED)} of the model's answers checked and settled by the gates",
                F(MED, 36), WHITE, fade(t, 3.6, 0, 8.3, .7), rise=10)
-    caption(L, "Small local models read requests well and do arithmetic badly, so the numbers are left to the tools.",
+    caption(L, "The model reads the request; every number comes from the calculators.",
             fade(t, 1.0, 0, 8.3, .7))
     return comp(black(), L)
 
