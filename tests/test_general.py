@@ -250,6 +250,7 @@ class SensingMethod(unittest.TestCase):
         self.assertEqual(part_methods({"name": "HC-SR04 Ultrasonic Sonar Distance Sensor", "specs": {}}),
                          {"ultrasonic"})
 
+    @unittest.skipUnless(HAVE_CAD, "needs CadQuery, matplotlib and trimesh (pip install -e .[cad])")
     def test_named_method_picks_matching_part(self):
         import tempfile
         from pathlib import Path
