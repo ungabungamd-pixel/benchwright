@@ -369,49 +369,57 @@ it, and its inputs and outputs in units:
 }
 ```
 
-**The calculation trace.** The run's calculator values, packed in the order they were computed. One printed hook
-rests on all of these numbers:
+**The calculation trace.** Values from the run's calculator calls, packed edge to edge. One printed hook rests on
+all of these numbers:
 
 ```
 filament_properties,density=1240kg/m^3,tensile_modulus_xy=2680MPa,39MPa,35MPa,0.89744,40.0mm
 height=6mm,area=0.00024m^2,i_x=7.2e-10m^4,i_y=3.2e-8m^4,s_x=2.4e-7m^3,s_y=1.6e-6m^3,20.59397
-2.4e-07m^3,8.58e7Pa   2.4e-7m^3,section_rectangle   6.5   area=0.00026m^2,i_x=9.154e-10m^4,7
-area=0.00028m^2,6e7   3.2667e-7m^3,width=40.0mm,8   5e7   section_modulus_used=3.75e-7m^3,40
-height=8.0mm,0.0003         1.7e-9m^4      4.3e-8   5e7   4.3e-7      section_rectangle,40mm
-height=8.5mm,0.0003   2e-9,9   4e7   5.4e-7   9.5   3e7   3e7   6.7e-7   width=40.0mm,10.5mm
-area=0.00042m^2,3e7   7.3e-7   3e7            2e7   2e7   2e7   40.0mm   height=13mm,0.00052
-i_x=7.3233e-9m^4,21   1.1e-6   2e7   1.1267e-6m^3   2e7   2e7   1.3e-6   width=40.0mm,14.5mm
-area=0.00058m^2,1e7   1.4e-6   40.0mm         1e7   1e7   1.6e-6      section_rectangle,40mm
-height=16.0mm,area=0.00064m^2,i_x=1.3653e-8m^4,i_y=8.5333e-8m^4,s_x=1.7067e-6m^3,s_y=4e-6m^3
-z_x=2.56e-6m^3,bending_stress,moment=20.593965N*m,section_modulus=1.706667e-6m^3,1.21e7Pa,40
-height=16.5mm,area=0.00066m^2,i_x=1.4974e-8m^4,8.8e-8m^4   1.8e-6m^3,21   1.815e-6m^3,1.13e7
-section_modulus_used=1.815e-6m^3,section_rectangle,40,17   0.0007m^2,21   1.926667e-6m^3,1e7
-1.927e-6   40.0mm,18   0.0007      1.8e-8   1e7      1e7   2.2e-6         width=40.0mm,18,21
-2.282e-6   9.026e6Pa   9e6   2.4e-6   8e6      2.5e-6m^3   8e6   2.7e-6   149.545208cm^3,330
-1.2mm,62   1,6   9e7   6.5   0.0003   7e7   2.8167e-7m^3   7mm   0.0003   i_x=1.1433e-9m^4,8
-0.0003,8   5e7   8.5   4e7   4.8e-7   9.0   0.0004m^2,21   4e7   5.4e-7   40.0mm   9.5mm,3e7
-6.017e-7m^3   3e7   6.6667e-7      40.0mm   10mm,0.00042   3.9e-9         5.6e-8   7.3e-7m^3
-s_y=2.8e-6m^3,z_x=1.1025e-6m^3,bending_stress,moment=20.593965N*m,7e-7m^3,3e7   7.3e-7m^3,40
-height=11.0mm,area=0.00044m^2,i_x=4.4367e-9m^4,i_y=5.8667e-8m^4,s_x=8.0667e-7m^3,s_y=3e-6m^3
-z_x=1.21e-6m^3,20.59397N*m   section_modulus=8.066666666666665e-07m^3,stress=2.553e7Pa,40,12
-area=0.00046m^2,i_x=5.0696e-9m^4,i_y=6.1333e-8m^4,s_x=8.8167e-7m^3,s_y=3.0667e-6m^3,1.323e-6
-bending_stress,20.59397N*m   8.8e-7m^3      2.34e7            section_modulus_used=8.8e-7m^3
-section_rectangle,40mm,2e7   9.6e-7m^3,40,12   2e7   2e7   2e7   1.215e-6m^3,width=40.0mm,14
-area=0.00056m^2,9.15e-9m^4   7.4667e-8         2e7   1e7   1e7   1.5e-6m^3,section_rectangle
-width=40.0mm,height=15.5mm   0.0006   1.2e-8   1e7   1e7   1e7   1.815e-6m^3,width=40.0mm,17
-area=0.00068m^2,1.64e-8m^4   9.1e-8m^4         1e7   1e7   1e7   2.16e-6m^3,width=40.0mm,9e6
-section_modulus_used=2.2817e-6m^3,section_rectangle,width=40.0mm,height=19.0mm,0.00076m^2,21
-section_modulus=2.4066666666666668e-06m^3,stress=8557000Pa,section_modulus_used=2.4067e-6m^3
-width=40.0mm,19.5mm   0.0008m^2   i_x=2.4716e-8m^4,1.04e-7m^4            s_x=2.535e-6m^3,8e6
-2.535e-6m^3,40mm,20      8e6      2.6667e-6m^3,149.545208cm^3   surface_area=330.2508cm^2,62
-shell_volume=40cm^3   1,6   9e7   6.5   7e7      2.8167e-7m^3   section_rectangle,width=40mm
-height=7.0mm,0.0003   1.1433e-9   6e7      3.2667e-7m^3,40,21         3.7499999999999996e-07
-stress=5.4917e7Pa,8   0.0003m^2   5e7   4.2667e-7m^3,40.0mm,8   area=0.00034m^2,2.0471e-9m^4
-i_y=4.5333e-8m^4,21   4.8e-7m^3   4e7   4.8167e-7m^3,40.0mm,9   area=0.00036m^2,2.4e-9m^4,21
-5.4e-7m^3,3.814e7Pa   5.4e-7m^3   9.5   0.0004m^2,21   3.42e7            6.0167e-7m^3,40.0mm
-height=10.0mm,area=0.0004m^2,i_x=3.3333e-9m^4,i_y=5.3333e-8m^4,s_x=6.6667e-7m^3,2.6667e-6m^3
-z_x=1e-6m^3,bending_stress,moment=20.593965N*m,section_modulus=6.666666666666668e-07m^3,7e-7
-section_rectangle,width=40.0mm,height=10.5mm,area=0.00042m^2,i_x=3.8588e-9m^4,i_y=6e-8m^4,21
+2.4e-07m^3,8.5808e7   2.4e-7m^3,40,21      2.8e-7   7e7   2.8e-7      section_rectangle,40mm
+height=7.0mm,0.0003   i_x=1.143e-9m^4      3.7e-8   6e7   3.3e-7      section_rectangle,40mm
+height=7.5mm,0.0003   1.4062e-9m^4   4e-8,8   5e7   8mm   4e7   4.8e-7   section_rectangle,9
+area=0.00036m^2,4e7   5.4e-7m^3,40   9.5,21   3e7   3e7   3e7   7.3e-7   width=40.0mm,11.0mm
+area=0.00044m^2,3e7         8.1e-7            2e7   2e7   2e7   40.0mm   height=13mm,0.00052
+i_x=7.3233e-9m^4,21         1.1e-6            2e7   2e7   2e7   1.3e-6   width=40.0mm,14.5mm
+area=0.00058m^2,1e7   1.4e-6   1e7   1.5e-6m^3,40   1e7   1e7   1.7e-6   width=40.0mm,16.5mm
+area=0.00066m^2,1e7   1.8e-6   1e7   1.9267e-6m^3   1e7   1e7   2.2e-6   width=40.0mm,18.5mm
+area=0.00074m^2,9e6   2.3e-6   40.0mm         9e6   8e6   2.5e-6      section_rectangle,40mm
+height=20mm,3e-8m^4   1.1e-7   2.7e-6         8e6   150   330.25      shell_thickness=1mm,62
+shell_volume=39.63cm^3,solid_fraction=1,evaluate_expression,value=82.53644882,82.53645lbf/in
+14454.35   1240,2680   39,0.9      40.0mm   6mm      9e7   2.4e-7m^3,40   height=6.5mm,9e-10
+3.467e-8   2.8e-7m^3   1.7e-6      4.2e-7   7e7      7mm   0.00028m^2,8   area=0.0003m^2,5e7
+3.8e-7,8   0.0003m^2   5e7   4.3e-7   8mm      0.0003m^2   2.0471e-9m^4   i_y=4.5333e-8m^4,9
+2e-9,4e7   5.4e-7m^3   9.5   0.0004   3e7      6.0167e-7   width=40.0mm   height=10.0mm,3e-9
+5.333e-8   3e7   3e7   3e7   8.1e-7   2e7   8.8167e-7m^3   40.0mm         height=12.0mm,6e-9
+6e-8,2e7   2e7   2e7   2e7   1.2e-6   2e7   1.3067e-6m^3   40.0mm         height=14.5mm,1e-8
+7.733e-8   1e7   1e7   1e7   1.6e-6   1e7   1.7067e-6m^3   1e7   1.8e-6   40.0mm   17.0mm,21
+1.927e-6   1e7   1e7   1e7   2.2e-6   9e6   2.2817e-6m^3   9e6   2.4e-6   40.0mm   19.5mm,21
+2.535e-6m^3   8e6   2.5e-6m^3      40.0mm   20mm,3e-8m^4   1.1e-7         8e6   2.6667e-6m^3
+149.545cm^3   330   1.2mm,1.0      1.2400   149.55cm^3,1   82.536         0.9   width=40.0mm
+height=6mm,area=0.00024m^2,i_x=7.2e-10m^4,i_y=3.2e-8m^4,s_x=2.4e-7m^3,s_y=1.6e-6m^3,20.59397
+section_modulus=2.4e-07m^3   8.581e7Pa      2.4e-7            section_rectangle,width=40.0mm
+height=6.5mm,0.00026m^2,21   2.8167e-7      7.31e7            section_modulus_used=2.8e-7m^3
+section_rectangle,width=40.0mm,height=7mm,21   6e7   7.5   5e7   3.75e-7m^3,width=40.0mm,8.0
+area=0.00032m^2,i_x=1.7067e-9m^4,i_y=4e-8m^4   5e7   8mm   4e7   4.8167e-7m^3,width=40.0mm,9
+area=0.00036m^2,2.43e-9m^4   4.8e-8m^4         4e7   9.5   3e7   6.0167e-7m^3,width=40mm,3e7
+6.6667e-7m^3,width=40mm,10   0.0004m^2         3e7   3e7   2e7   8.8167e-7m^3,width=40mm,2e7
+9.6e-7m^3,width=40.0mm,2e7   40.0mm   13.0mm   2e7   2e7   2e7   1.3067e-6m^3,width=40mm,1e7
+1.4017e-6m^3,width=40mm,15   0.0006   1.1e-8   1e7   1e7   1e7   1.7067e-6m^3,width=40mm,1e7
+1.815e-6m^3,width=40mm,1e7   1.9e-6m^3         1e7   1e7   9e6   2.2817e-6m^3,width=40mm,9e6
+2.4067e-6m^3,width=40mm,20   0.0008m^2         8e6   8e6   150   surface_area=330.250823cm^2
+shell_thickness=1.2mm,infill=1.0,density=1.2400g/cm^3,deposited_volume=149.55cm^3,185.44g,62
+shell_volume=40cm^3   1,82.5364   0.9   6mm      0.00024m^2,6            area=0.00026m^2,7e7
+2.8167e-7m^3,40.0mm   7.0mm,6e7   7.5   5e7      3.75e-7m^3,8            area=0.00032m^2,5e7
+4.2667e-7m^3,40.0mm      8mm      4e7      4.8167e-7m^3,40,21   section_modulus=5.4e-7m^3,40
+height=9.5mm,0.0004      3e7      3e7      6.6667e-7m^3,40,10   area=0.00042m^2,3.8588e-9m^4
+i_y=5.6e-8m^4,20.59   3e7   3e7   2e7   8.8167e-7m^3,40mm,2e7         9.6e-7m^3,width=40.0mm
+height=12mm,7e-9m^4   2e7   2e7   2e7   1.215e-6m^3,40.0mm,14         area=0.00056m^2,9.1e-9
+i_y=7.4667e-8m^4,21   1.3e-6m^3   2e7   1.3067e-6m^3,40mm,1e7   section_modulus_used=1e-6m^3
+width=40.0mm,15.0mm   0.0006m^2   1e7   1.5e-6m^3,40.0mm,15.5   area=0.00062m^2,1.2413e-8m^4
+i_y=8.2667e-8m^4,21   1.6e-6m^3   1e7   1.6017e-6m^3   40.0mm            height=16mm,0.00064
+i_x=1.3653e-8m^4,21   1.7e-6m^3   1e7   1.7067e-6m^3   40.0mm            height=16mm,0.00066
+i_x=1.4974e-8m^4,i_y=8.8e-8m^4,s_x=1.815e-6m^3,s_y=4.4e-6m^3,z_x=2.7225e-6m^3,bending_stress
+moment=20.593965N*m,section_modulus=1.8150000000000002e-06m^3,stress=1.1347e7Pa,1.8e-6m^3,40
 ```
 
 ---
