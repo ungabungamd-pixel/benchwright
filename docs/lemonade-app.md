@@ -66,6 +66,7 @@ as `benchwright design -o`.
 |---|---|
 | `-p PROFILE` | the machine profile, as for every command (`-p auto` reads your GPU memory) |
 | `--port N`, `--host H` | where the provider listens (default `127.0.0.1:13306`) |
+| `--evidence` | each design also records the machine, memory and timings in `evidence/`, as `design --evidence` does |
 | `--no-register` | serve only, and print the token, to register by hand or from another Lemonade |
 | `BENCHWRIGHT_THINK=1` | let Qwen think before plain chat answers (off by default so short answers stay short) |
 

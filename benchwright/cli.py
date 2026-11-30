@@ -241,7 +241,7 @@ def cmd_mcp(a) -> int:
 
 def cmd_serve(a) -> int:
     from .serve import serve
-    return serve(a.profile, host=a.host, port=a.port, do_register=not a.no_register)
+    return serve(a.profile, host=a.host, port=a.port, do_register=not a.no_register, evidence=a.evidence)
 
 
 def cmd_demo(a) -> int:
@@ -351,6 +351,7 @@ def main(argv: list[str] | None = None) -> int:
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=13306)
     sv.add_argument("--no-register", action="store_true", help="serve only; don't add the provider to Lemonade")
+    sv.add_argument("--evidence", action="store_true", help="each design also records the machine, memory and timings")
     sv.set_defaults(fn=cmd_serve)
     d = sub.add_parser("demo")
     d.add_argument("--mock", action="store_true")

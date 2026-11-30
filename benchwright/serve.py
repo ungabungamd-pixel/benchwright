@@ -46,6 +46,7 @@ PROVIDER = "benchwright"
 MODEL_ID = "Benchwright"
 DEFAULT_PORT = 13306
 KEEPALIVE_S = 10
+EVIDENCE = False                 # serve --evidence: each run also records the machine and timings
 
 CHAT_SYSTEM = ("You are Benchwright, a hardware-project designer running on the user's own machine through Lemonade. "
                "When the user describes something physical they want built (\"a camera slider under $80\", "
@@ -163,8 +164,14 @@ def design(profile: Profile, request: str, q: queue.Queue, public: str) -> None:
         (out / "cassette.jsonl").write_text("", encoding="utf-8")
         llm = LemonadeDesignLLM(profile, cassette=out / "cassette.jsonl")
         live = Live(out=_Lines(q), color=False, calcs=True)
+        ev = None
+        if EVIDENCE:
+            from .evidence import Evidence
+            ev = Evidence(out, profile, llm.client, request).start()
         t0 = time.time()
         d, ledger, _ = pipeline.run(request, out, llm=llm, sink=live)
+        if ev:
+            ev.finish(llm, d)
         q.put(("answer", summary(d, ledger, out, name, public, time.time() - t0, profile, request)))
     except Exception as e:                                       # the chat gets the reason; the server keeps running
         q.put(("error", f"{type(e).__name__}: {e}"))
@@ -198,11 +205,12 @@ def summary(d, ledger, out: Path, name: str, public: str, seconds: float, profil
     if not unmet and reqs:
         lines.append("Every stated requirement is met.")
     elif unmet:
-        lines.append("Not every requirement could be met; here is the closest design and the gap:")
+        lines.append("The closest design, with the gap for each requirement:")
     if reqs:
         lines += ["", "| Requirement | Result |", "|---|---|"]
         for r in reqs:
-            res = "pass" if r.get("ok") else f"gap: {r.get('gap') or r.get('measured')}"
+            res = "pass" if r.get("ok") else (f"gap: {r['gap']}" if r.get("gap") else
+                                              f"{r.get('measured')} (asked {r.get('want') or r.get('limit')})")
             lines.append(f"| {str(r.get('label') or r.get('id')).replace('|', '/')[:90]} | {res} |")
     render = next((files[k] for k in ("render_iso", "render_front", "render_exploded") if k in files), None)
     if render:                                       # one picture: the chat shows it full width
@@ -437,7 +445,9 @@ def _watch(profile: Profile, base_url: str, token: str, stop: threading.Event) -
 
 
 def serve(profile_name: str | None = None, host: str = "127.0.0.1", port: int = DEFAULT_PORT,
-          do_register: bool = True) -> int:
+          do_register: bool = True, evidence: bool = False) -> int:
+    global EVIDENCE
+    EVIDENCE = evidence
     profile = load_profile(profile_name)
     token = secrets.token_urlsafe(24)
     public = f"http://{host}:{port}"
