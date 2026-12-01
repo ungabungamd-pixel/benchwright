@@ -1,6 +1,6 @@
 # Design review: a motorized camera slider with 60 cm travel for a 1.5 kg camera
 
-**Status: verified.** 6 of 6 requirements met; cost to build $122.46.
+**Status: verified.** 5 of 5 requirements met; cost to build $119.96.
 
 ## Sign-off
 
@@ -56,11 +56,12 @@ Stages: parts pass.
 
 reads the inputs and drives the outputs; runs the firmware
 
-Sized for: pins needed 7; adc needed 0; controller Raspberry Pi Pico (My Store (Shop)); logic v 3.3.
+Sized for: pins needed 5; adc needed 0; controller Raspberry Pi Pico (My Store (Shop)); logic v 3.3.
 
 | Part | Bought | Proof |
 |---|---|---|
 | controller board | Raspberry Pi Pico (My Store (Shop)) | dims mm 51.0, 21.0, None; 15 GPIO, 3 ADC |
+| USB cable | Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)) | connector micro-usb |
 
 Stages: sizing pass, parts warn, electrical warn.
 
@@ -73,7 +74,7 @@ Findings:
 
 supplies every rail for as long as the request asks
 
-Sized for: peak w 18.342; supply draw a 1.538.
+Sized for: peak w 18.276; supply draw a 1.532.
 
 | Part | Bought | Proof |
 |---|---|---|
@@ -81,34 +82,17 @@ Sized for: peak w 18.342; supply draw a 1.538.
 | DC jack | Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop) | power plug barrel-5.5x2.1, barrel-5.5x2.5 |
 | 5 V regulator | LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore ( | vin max 40.0; iout a 3.0; buck 3.0-40.0 V in, 3.0 A, 1.23-37 V adjustable, set to 5 V out |
 
-Stages: sizing pass, parts pass, fit warn, electrical pass, mechanical warn.
+Stages: sizing pass, parts pass, fit warn, electrical pass.
 
 Findings:
 
 - fit: driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / TMC2209 V2.0 Silent Stepper Driver UART  (motor driver listing does not state its output_v; check it matches before buying)
-- mechanical: REV-VISION: vision model scored the renders 3/10: The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti; The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.; The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.; The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.; The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected.
 
 ### electronics enclosure (enclosure)
 
 holds and protects the electronics, with openings for ports, controls, sensors and air
 
 Stages: no check applies to it on its own (its printed parts are checked with the design's mechanical stage).
-
-### lcd_screen (display)
-
-shows readings to the user
-
-| Part | Bought | Proof |
-|---|---|---|
-| display | 0.96 Inch OLED (LILYGO® (Shop)) | bus i2c, uart |
-
-Stages: parts warn, electrical warn.
-
-Findings:
-
-- parts: display: its listing states no active ma; 20 was taken (see the assumptions)
-- parts: 0.96 Inch OLED (LILYGO® (Shop)): supply not stated; check it against the part's page before wiring
-- electrical: ERC-I2C-ADDRESS: 0.96 Inch OLED (LILYGO® (Shop)): I2C address not stated
 
 ## Values taken without a source in the request or a listing
 
@@ -121,7 +105,6 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - motor torque sf = 2.0 1: torque margin over the worked-out need: stepper torque falls with speed, supply voltage and temperature, and a stepper that stalls loses its position
 - stepper torque at speed = 0.5 1: a hybrid stepper's pull-out torque falls with speed; at the low speeds of a slider or turntable about half the holding torque is available (makers' torque-speed curves, e.g. Oriental Motor PKP series)
 - microsteps = 16 1: 1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins)
-- display active ma = 20 mA: 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board
 - controller active ma = 120 mA: Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
 - controller sleep ua = 150 A: Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
 
@@ -130,9 +113,6 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
 - [ ] ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
 - [ ] driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / TMC2209 V2.0 Silent Stepper Driver UART  (motor driver listing does not state its output_v; check it matches before buying)
-- [ ] REV-VISION: vision model scored the renders 3/10: The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti; The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.; The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.; The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.; The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected.
-- [ ] display: its listing states no active ma; 20 was taken (see the assumptions)
-- [ ] 0.96 Inch OLED (LILYGO® (Shop)): supply not stated; check it against the part's page before wiring
-- [ ] ERC-I2C-ADDRESS: 0.96 Inch OLED (LILYGO® (Shop)): I2C address not stated
 - [ ] REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid
+- [ ] REV-VISION: vision model scored the renders 2/10: The motor and control box are not mounted to the rail; they are floating in mid-air, which is physically impossible and unsafe.; The orange plate appears to be a mounting bracket for the camera, but it is not connected to the rail or any other component.; The blue motor/control unit is positioned too close to the center of the rail, creating an unbalanced load that could cause the slider to tip or bind during mov; There is no visible mechanism (such as a carriage, wheels, or guide rails) to allow the slider to move along the rail.; The overall proportions suggest the rail is too thin and light for a 1.5 kg camera, increasing the risk of deflection and vibration.
 - [ ] compile not run: arduino-cli is not installed

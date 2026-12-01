@@ -57,7 +57,7 @@
    "parts": "pass",
    "fit": "warn",
    "electrical": "pass",
-   "mechanical": "warn",
+   "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
   },
@@ -67,16 +67,6 @@
    "parts": "not run",
    "fit": "not run",
    "electrical": "not run",
-   "mechanical": "not run",
-   "firmware": "not run",
-   "record": "not run"
-  },
-  "lcd_screen": {
-   "requirements": "not run",
-   "sizing": "not run",
-   "parts": "warn",
-   "fit": "not run",
-   "electrical": "warn",
    "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
@@ -202,7 +192,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-CONTROLLER: Raspberry Pi Pico (My Store (Shop)): 7 GPIO and 0 ADC needed",
+     "detail": "SEL-CONTROLLER: Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
      "source": "sizer",
      "part": null
     }
@@ -221,6 +211,13 @@
      "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
      "source": "listing",
      "part": "Raspberry Pi Pico (My Store (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "USB cable: Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog",
+     "part": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))"
     }
    ],
    "electrical": [
@@ -234,7 +231,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-PIN-BUDGET: 7 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+     "detail": "ERC-PIN-BUDGET: 5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
      "source": "rules/electrical.json",
      "part": null
     }
@@ -286,35 +283,35 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-RAIL-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.54 A peak against 2 A x 0.8",
+     "detail": "ERC-RAIL-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.53 A peak against 2 A x 0.8",
      "source": "rules/electrical.json",
      "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-RAIL-CURRENT: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.14 A on the low rails against 3 A x 0.8",
+     "detail": "ERC-RAIL-CURRENT: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.12 A on the low rails against 3 A x 0.8",
      "source": "rules/electrical.json",
      "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A",
+     "detail": "ERC-CONNECTOR-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
      "source": "rules/electrical.json",
      "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A",
+     "detail": "ERC-CONNECTOR-CURRENT: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
      "source": "rules/electrical.json",
      "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-WIRE-GAUGE: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "detail": "ERC-WIRE-GAUGE: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
      "source": "rules/electrical.json",
      "part": null
     },
@@ -332,59 +329,9 @@
      "source": "rules/electrical.json",
      "part": null
     }
-   ],
-   "mechanical": [
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 3/10: The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti; The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.; The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.; The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.; The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected.",
-     "source": "review.py",
-     "part": null
-    }
    ]
   },
   "electronics enclosure": {},
-  "lcd_screen": {
-   "parts": [
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "display: 0.96 Inch OLED (LILYGO\u00ae (Shop)): 3 of 3 requirements proved by the listing",
-     "source": "https://lilygo.cc/products/0-96-inch-oled?variant=42326484746421&_gsid=aUXYXgqZg7W9&utm_source=shopify&utm_medium=catalog",
-     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "display: its listing states no active ma; 20 was taken (see the assumptions)",
-     "source": "listing",
-     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): supply not stated; check it against the part's page before wiring",
-     "source": "io.py",
-     "part": null
-    }
-   ],
-   "electrical": [
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "ERC-SUPPLY-RANGE: 0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V",
-     "source": "rules/electrical.json",
-     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "ERC-I2C-ADDRESS: 0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated",
-     "source": "rules/electrical.json",
-     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
-    }
-   ]
-  },
   "(design)": {
    "requirements": [
     {
@@ -420,13 +367,6 @@
      "severity": "info",
      "detail": "FUNC-CONTROLS Function: controls: SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) against a part that does it, passing its checks",
      "source": "user_input",
-     "part": null
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "FUNC-LCD_SCREEN Function: lcd_screen: 0.96 Inch OLED (LILYGO\u00ae (Shop)) against a part that does it, passing its checks",
-     "source": "display",
      "part": null
     }
    ],
@@ -561,6 +501,20 @@
      "ok": true,
      "severity": "info",
      "detail": "REV-INT: no two placed parts overlap",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-VIB-MOTOR_END: printed motor end plate: first natural frequency 35.3 Hz carrying Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1 (300 g, cantilever tip mass); excitations shaft speed 1.25 Hz, full-step rate 250 Hz",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 2/10: The motor and control box are not mounted to the rail; they are floating in mid-air, which is physically impossible and unsafe.; The orange plate appears to be a mounting bracket for the camera, but it is not connected to the rail or any other component.; The blue motor/control unit is positioned too close to the center of the rail, creating an unbalanced load that could cause the slider to tip or bind during mov; There is no visible mechanism (such as a carriage, wheels, or guide rails) to allow the slider to move along the rail.; The overall proportions suggest the rail is too thin and light for a 1.5 kg camera, increasing the risk of deflection and vibration.",
      "source": "review.py",
      "part": null
     }

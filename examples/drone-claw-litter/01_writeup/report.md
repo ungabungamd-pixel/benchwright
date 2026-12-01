@@ -6,8 +6,8 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 
 - Cost: $376.85 against $500.00 asked
 - Requirements: 8 of 8 met
-- Checks: 11 of 13 pass
-- Calculations: 1186 engcalc calculations
+- Checks: 12 of 14 pass
+- Calculations: 1241 engcalc calculations
 
 ## Sub-assemblies
 
@@ -78,7 +78,8 @@ Every stated requirement is a must-pass rule.
 | SEL-FIT-RADIO-PROTOCOL-8 | pass | the transmitter speaks the receiver's radio protocol: radio receiver ['elrs'] / radio transmitter ['elrs'] |
 | SEL-FIT-RADIO-BAND-9 | pass | the transmitter and receiver use the same band: radio receiver [2400.0] / radio transmitter [2400.0, 2480.0] |
 | REV-INT | pass | no two placed parts overlap |
-| REV-VISION | WARN | vision model scored the renders 2/10: The center hub is a floating block with no visible connection to the arms or motor mounts.; The arm structure is incomplete; one arm has a motor mount but no blade, while others lack structural definition.; The overall proportions are unrealistic for a functional drone, making it appear unstable and unbalanced.; There is no indication of how the claw mechanism or payload would be attached or secured.; The design lacks any structural integrity, as the arms appear to be single thin lines without thickness or support. |
+| REV-VIB-IMU | pass | flight controller: a flight controller's gyro on a frame with spinning propellers is soft-mounted (rubber grommets on its stack screws), or motor vibration reads as motion (ArduPilot docs: vibration isolation) |
+| REV-VISION | WARN | vision model scored the renders 2/10: No visible motor mounts or structural attachment points between the red box and the arms, making it impossible to secure the components.; The propeller blades are floating in space with no connection to the arms or motor housing, indicating a missing mechanical linkage.; The overall proportions are unrealistic; the arms appear too thin and long relative to the body, which would likely lead to excessive vibration and instability.; There is no indication of a landing gear or protective frame, which is critical for a litter-picking drone that needs to interact with the ground.; The design lacks any symmetry or balance considerations, suggesting that the weight distribution would be uneven and the drone would be uncontrollable in flight |
 | ERC-RUNTIME-1 | pass | lift: flight time 15.1 min against 15 min asked |
 
 ## Assumptions
@@ -93,7 +94,7 @@ Values the request and the catalog did not give, with the reason for each.
 
 ## Vision review
 
-Score 2/10. The center hub is a floating block with no visible connection to the arms or motor mounts.; The arm structure is incomplete; one arm has a motor mount but no blade, while others lack structural definition.; The overall proportions are unrealistic for a functional drone, making it appear unstable and unbalanced.; There is no indication of how the claw mechanism or payload would be attached or secured.; The design lacks any structural integrity, as the arms appear to be single thin lines without thickness or support.
+Score 2/10. No visible motor mounts or structural attachment points between the red box and the arms, making it impossible to secure the components.; The propeller blades are floating in space with no connection to the arms or motor housing, indicating a missing mechanical linkage.; The overall proportions are unrealistic; the arms appear too thin and long relative to the body, which would likely lead to excessive vibration and instability.; There is no indication of a landing gear or protective frame, which is critical for a litter-picking drone that needs to interact with the ground.; The design lacks any symmetry or balance considerations, suggesting that the weight distribution would be uneven and the drone would be uncontrollable in flight
 
 ## How you check it
 

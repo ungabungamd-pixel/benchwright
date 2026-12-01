@@ -6,6 +6,11 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ## To build it
 
+## Tools you need (rules/needs.json)
+
+- **A 3D printer with a bed of at least 220 x 220 mm, or a print service:** the printed parts are in 04_3d/stl; any print service takes those files
+- **A screwdriver set (Phillips and hex keys):** for the screws and inserts
+
 ## Printed parts
 
 - printed wall hook (print on its side) (PETG, 176 g): $4.22 of filament

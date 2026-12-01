@@ -57,6 +57,22 @@
     "qty": 1,
     "unit_price": 3.69,
     "why": "cheapest board with the pins, buses and radio needed"
+   },
+   {
+    "role": "USB cable",
+    "id": "pick-amazon-usb-c-to-usb-a-3-1-gen-2-data-cable-3ft-1-pack-black",
+    "name": "USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon)",
+    "qty": 1,
+    "unit_price": 5.99,
+    "why": "connects the board to a computer to load the firmware"
+   },
+   {
+    "role": "header",
+    "id": "pick-aideepen-shop-yellow-40pin-1x40p-male-pin-header-strip-conne",
+    "name": "Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aideepen (Shop))",
+    "qty": 1,
+    "unit_price": 0.99,
+    "why": "the board is sold without its pins: solder these on so wires plug in; shipping not stated by the shop: added at checkout"
    }
   ],
   "power": [
@@ -89,13 +105,13 @@
  },
  "numbers": {
   "vision": {
-   "score": 3,
+   "score": 2,
    "issues": [
-    "The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.",
-    "The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.",
-    "The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.",
-    "There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.",
-    "The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult."
+    "The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.",
+    "The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.",
+    "The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.",
+    "The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.",
+    "The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together."
    ]
   },
   "subassemblies": {
@@ -226,13 +242,13 @@
   ],
   "not_grounded": [],
   "layout": {
-   "material": "pla",
+   "material": "petg",
    "lid": "screws",
    "ports_face": "front",
    "mount": "none",
    "vents": true,
    "_source": {
-    "material": "model (agrees with the rules)",
+    "material": "model",
     "lid": "model (agrees with the rules)",
     "ports_face": "model",
     "mount": "model",
@@ -267,7 +283,7 @@
     "name": "enclosure_box",
     "title": "printed enclosure box",
     "sub": "enclosure",
-    "material": "pla",
+    "material": "petg",
     "qty": 1,
     "step": 2,
     "color": "#2d9cdb",
@@ -306,8 +322,8 @@
     "step_file": "runs\\replay-general-weather\\cad\\enclosure_box.step",
     "stl_file": "runs\\replay-general-weather\\cad\\enclosure_box.stl",
     "volume_cm3": 53.6,
-    "mass_g": 63.5,
-    "price_each": 1.52,
+    "mass_g": 64.0,
+    "price_each": 1.54,
     "infill": 0.25,
     "bbox_mm": [
      71.3,
@@ -320,7 +336,7 @@
     "name": "enclosure_lid",
     "title": "printed enclosure lid",
     "sub": "enclosure",
-    "material": "pla",
+    "material": "petg",
     "qty": 1,
     "step": 6,
     "color": "#56ccf2",
@@ -336,7 +352,7 @@
     "step_file": "runs\\replay-general-weather\\cad\\enclosure_lid.step",
     "stl_file": "runs\\replay-general-weather\\cad\\enclosure_lid.stl",
     "volume_cm3": 8.06,
-    "mass_g": 10.0,
+    "mass_g": 10.1,
     "price_each": 0.24,
     "infill": 0.25,
     "bbox_mm": [
@@ -350,7 +366,7 @@
     "name": "radiation_shield",
     "title": "printed multi-plate radiation shield (print in white)",
     "sub": "frame or structure",
-    "material": "pla",
+    "material": "petg",
     "qty": 1,
     "step": 5,
     "color": "#f2f2f2",
@@ -367,8 +383,8 @@
     "step_file": "runs\\replay-general-weather\\cad\\radiation_shield.step",
     "stl_file": "runs\\replay-general-weather\\cad\\radiation_shield.stl",
     "volume_cm3": 113.85,
-    "mass_g": 141.2,
-    "price_each": 3.39,
+    "mass_g": 142.3,
+    "price_each": 3.41,
     "infill": 0.25,
     "bbox_mm": [
      100.5,
@@ -660,6 +676,28 @@
    "total": 3.69
   },
   {
+   "ref": "USB cable",
+   "name": "USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon)",
+   "qty": 1,
+   "unit_price": 5.99,
+   "mass_g": 30.0,
+   "source": "https://www.amazon.com/dp/B08NXJKNNL",
+   "kind": "run",
+   "note": "connects the board to a computer to load the firmware",
+   "total": 5.99
+  },
+  {
+   "ref": "header",
+   "name": "Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aideepen (Shop))",
+   "qty": 1,
+   "unit_price": 0.99,
+   "mass_g": 0.0,
+   "source": "https://www.aideepen.com/products/yellow-40pin-1x40p-male-pin-header-strip-connector-row-2-54mm-at?variant=27914583408704&_gsid=He4QA2dkeucW&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "the board is sold without its pins: solder these on so wires plug in; shipping not stated by the shop: added at checkout",
+   "total": 0.99
+  },
+  {
    "ref": "battery",
    "name": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))",
    "qty": 1,
@@ -694,21 +732,21 @@
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PLA, 64 g)",
+   "name": "printed enclosure box (PETG, 64 g)",
    "qty": 1,
-   "unit_price": 1.52,
-   "mass_g": 63.5,
+   "unit_price": 1.54,
+   "mass_g": 64.0,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.52
+   "total": 1.54
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PLA, 10 g)",
+   "name": "printed enclosure lid (PETG, 10 g)",
    "qty": 1,
    "unit_price": 0.24,
-   "mass_g": 10.0,
+   "mass_g": 10.1,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
@@ -716,14 +754,14 @@
   },
   {
    "ref": "radiation_shield",
-   "name": "printed multi-plate radiation shield (print in white) (PLA, 141 g)",
+   "name": "printed multi-plate radiation shield (print in white) (PETG, 142 g)",
    "qty": 1,
-   "unit_price": 3.39,
-   "mass_g": 141.2,
+   "unit_price": 3.41,
+   "mass_g": 142.3,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 3.39
+   "total": 3.41
   },
   {
    "ref": "M3 HEAT-SET INSERT",
@@ -748,7 +786,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 26.1,
+ "cost_usd": 27.13,
  "checks": [
   {
    "id": "SEL-SENSORS-COVER",
@@ -903,7 +941,7 @@
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.",
+   "message": "vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -1090,7 +1128,7 @@
    "required": true,
    "shape": "radiation_shield",
    "params": {},
-   "model_name": "housing",
+   "model_name": "main_frame",
    "validation": {
     "status": "not named in the sources read",
     "found": {},
@@ -1133,7 +1171,7 @@
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "battery",
+   "model_name": "battery_pack",
    "validation": {
     "status": "not named in the sources read",
     "found": {},
@@ -1155,10 +1193,11 @@
    "name": "electronics enclosure",
    "block": "enclosure",
    "purpose": "holds and protects the electronics, with openings for ports, controls, sensors and air",
-   "origin": "rules: the electronics need a box",
+   "origin": "rules: the electronics need a box; model agrees",
    "required": true,
    "shape": null,
    "params": {},
+   "model_name": "weatherproof_case",
    "validation": {
     "status": "not named in the sources read",
     "found": {},

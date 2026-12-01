@@ -356,8 +356,8 @@
     ]
    },
    "terms": [
-    "power",
     "battery",
+    "power",
     "supply"
    ]
   },
@@ -376,9 +376,6 @@
   "button": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
-     "control"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
      "control"
     ]
    },
@@ -560,6 +557,21 @@
    ]
   },
   "microcontroller": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "pc": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "computer",

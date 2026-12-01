@@ -4,10 +4,10 @@ Request: *a WiFi weather station that logs temperature, humidity and pressure ev
 
 ## What came out
 
-- Cost: $26.10, the cheapest design found that does the job (no budget given)
+- Cost: $27.13, the cheapest design found that does the job (no budget given)
 - Requirements: 7 of 7 met
 - Checks: 25 of 28 pass
-- Calculations: 131 engcalc calculations
+- Calculations: 142 engcalc calculations
 
 ## Sub-assemblies
 
@@ -19,7 +19,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Mirae_%28Wi-Fi%29 (cach
 | frame or structure | structure | rules: an air-temperature sensor in the open needs a ventilated radiation shield so sunlight does not heat it (WMO No. 8, Part I, Ch. 2); model agrees | not named in the sources read |
 | controller | controller | rules: something reads the sensors and drives the motors; model agrees | not named in the sources read |
 | power | power | rules: the electronics need a supply; model agrees | not named in the sources read |
-| electronics enclosure | enclosure | rules: the electronics need a box | not named in the sources read |
+| electronics enclosure | enclosure | rules: the electronics need a box; model agrees | not named in the sources read |
 
 ## Parts and what each does
 
@@ -27,6 +27,8 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Mirae_%28Wi-Fi%29 (cach
 |---|---|---|---|---|
 | sensors | sensor | BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) | the cheapest sensor that covers the quantity, range and accuracy | measures humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads |
 | controller | controller board | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)) |  | cheapest board with the pins, buses and radio needed |
+| controller | USB cable | USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon) |  | connects the board to a computer to load the firmware |
+| controller | header | Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aideepen (Shop)) |  | the board is sold without its pins: solder these on so wires plug in; shipping not stated by the shop: added at checkout |
 | power | battery | 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)) |  | lasts 231 h at 3.47 mA average |
 | power | charger | TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)) |  | charges the cell over USB, with protection |
 | power | 5 V boost | Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop)) |  | 5 V for the 5 V parts from the 3.7 V cell |
@@ -54,9 +56,9 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PLA | 64 g | 71.3 x 42.8 x 68.4 mm | 2.0 mm |
-| printed enclosure lid | PLA | 10 g | 71.3 x 42.8 x 5.4 mm | 2.4 mm |
-| printed multi-plate radiation shield (print in white) | PLA | 141 g | 100.5 x 136.3 x 72.3 mm | 1.98 mm |
+| printed enclosure box | PETG | 64 g | 71.3 x 42.8 x 68.4 mm | 2.0 mm |
+| printed enclosure lid | PETG | 10 g | 71.3 x 42.8 x 5.4 mm | 2.4 mm |
+| printed multi-plate radiation shield (print in white) | PETG | 142 g | 100.5 x 136.3 x 72.3 mm | 1.98 mm |
 
 ## Checks
 
@@ -77,7 +79,7 @@ Every stated requirement is a must-pass rule.
 | REV-FIT-BOARDS | pass | every board inside the box has 1 mm or more to the walls and lid |
 | REV-HOLES | pass | no board with published mounting holes; boards sit on the floor on foam tape |
 | REV-INT | pass | no two placed parts overlap |
-| REV-VISION | WARN | vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult. |
+| REV-VISION | WARN | vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together. |
 | ERC-SUPPLY-RANGE-1 | pass | sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V |
 | ERC-SUPPLY-RANGE-2 | WARN | controller: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page |
 | ERC-RAIL-CURRENT-3 | pass | power: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Ste: 0.12 A on the low rails against 1.2 A x 0.8 |
@@ -108,7 +110,7 @@ Values the request and the catalog did not give, with the reason for each.
 
 ## Vision review
 
-Score 3/10. The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.
+Score 2/10. The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.
 
 ## How you check it
 
