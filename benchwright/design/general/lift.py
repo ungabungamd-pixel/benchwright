@@ -76,6 +76,7 @@ class Lift:
     def __init__(self, ctx, sub):
         self.ctx, self.sub, self.R = ctx, sub, rules()
         self.trace: list[dict] = []
+        self.hover_w_max = None          # per motor, when the frame's largest battery sets an energy budget
 
     def calc(self, cid, inputs):
         """A calculator run while designing an option; a refusal means the option fails (it is recorded in the
@@ -165,7 +166,33 @@ class Lift:
             prev, auw_g = new_auw, new_auw
         out["fails"] = list(dict.fromkeys(out["fails"] + mass_fails + fit_fails))      # the last mass pass only
         self.final_checks(out, auw_g, V, t_need_h)
-        return out
+        return self.within_frame_battery(out, d_in, cells, fixed_g, others, V, t_need_h)
+
+    def within_frame_battery(self, out, d_in, cells, fixed_g, others, V, t_need_h):
+        """When the battery the flight needs is larger than the frame takes, design once more with motors efficient
+        enough at hover for the frame's largest battery to last the flight: the energy budget is that battery's
+        usable energy over the flight time, less the avionics, through the speed controllers, shared by the rotors."""
+        from . import compat
+        frame = out["picks"].get("frame")
+        if self.hover_w_max is not None or not t_need_h or frame is None or \
+                not any("frame is made to take" in f for f in out["fails"]):
+            return out
+        caps = [x for x in compat.values(frame, "battery_max_mah") if isinstance(x, (int, float))]
+        if not caps:
+            return out
+        R = self.R
+        e_wh = max(caps) / 1000.0 * V * _v(R, "usable_fraction")
+        w = (e_wh / t_need_h - _v(R, "avionics_w")) * _v(R, "esc_efficiency") / _v(R, "rotors")
+        if w <= 0:
+            return out
+        self.ctx.ledger.emit("note", msg=f"lift: {d_in:g} in on {cells}S: the frame takes up to {max(caps):g} mAh; "
+                                         f"designing again with motors that hover on {w:.0f} W or less each")
+        self.hover_w_max = w
+        try:
+            again = self.design(d_in, cells, fixed_g, others)
+        finally:
+            self.hover_w_max = None
+        return again if len(again["fails"]) <= len(out["fails"]) else out
 
     def fit(self, picks: dict) -> list[str]:
         """The lift's parts must fit each other (rules/compat.json): a part that does not is bought again to fit,
@@ -269,6 +296,18 @@ class Lift:
                              "field": "engcalc power_motors.motor_propeller_operating_point", "text": "",
                              "listing": L.url, "why": "the motor must not be driven past its stated current",
                              "by": "listing"})
+            if r and self.hover_w_max is not None:
+                t_h = t_max / _v(R, "tw_min")
+                h = self.calc("power_motors.motor_propeller_operating_point",
+                              {"kv": f"{k} rpm/V", "resistance": f"{rm} ohm", "no_load_current": f"{i0} A",
+                               "voltage": f"{V} V", "diameter": f"{d_in} in", "ct": plan["ct_low"],
+                               "cp": plan["cp_high"], "thrust": f"{t_h} N"})
+                rows.append({"req": f"hover power <= {self.hover_w_max:.0f} W", "key": "hover_power", "must": True,
+                             "ok": bool(h and h["input_power"] <= self.hover_w_max),
+                             "value": f"{h['input_power']:.0f} W" if h else "not computed",
+                             "field": "engcalc power_motors.motor_propeller_operating_point", "text": "",
+                             "listing": L.url, "why": "efficient enough that the largest battery the frame takes "
+                             "lasts the flight", "by": "power_motors.battery_runtime_power"})
             return rows
         return chosen_variant(self.ctx.buy(self.sub, rs, extra))
 
