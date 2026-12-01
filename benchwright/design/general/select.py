@@ -1723,6 +1723,8 @@ def run(ctx: Ctx, items: list[dict]) -> list[dict]:
             size_power(ctx, sub)
     ctx.design.current_sub = None
     if ctx.picker is not None:
+        from . import needs
+        needs.buy(ctx, subs)                  # what the parts need to be used (rules/needs.json)
         from . import compat
         compat.fit(ctx, compat.build_slots(ctx), record=True)
     ctx.subs = subs

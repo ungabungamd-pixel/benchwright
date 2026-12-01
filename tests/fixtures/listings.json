@@ -234,6 +234,30 @@
    "price": 7.49,
    "shop": "Shelf C",
    "description": "Stroke: 10mm. Force: 25N. Rated current: 0.6A. Voltage: 12V."
+  },
+  {
+   "title": "USB-C Data Cable 1m Fast Charging",
+   "price": 4.99,
+   "shop": "Shelf A",
+   "description": "USB-A to USB-C data and charging cable, 1 m."
+  },
+  {
+   "title": "Micro USB Data Cable 1m",
+   "price": 3.99,
+   "shop": "Shelf B",
+   "description": "USB-A to Micro USB data cable, 1 m."
+  },
+  {
+   "title": "Mini USB Data Cable 1m",
+   "price": 3.49,
+   "shop": "Shelf C",
+   "description": "USB-A to Mini USB data cable."
+  },
+  {
+   "title": "2.54mm Male Pin Header Strip 40 Pin 10pcs",
+   "price": 2.99,
+   "shop": "Shelf A",
+   "description": "Break-away male headers, 2.54 mm pitch."
   }
  ]
 }

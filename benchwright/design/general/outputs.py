@@ -4,6 +4,7 @@ same numbered folders as the drone and RC car paths."""
 from __future__ import annotations
 
 import csv
+import re
 import shutil
 import zipfile
 from pathlib import Path
@@ -12,7 +13,8 @@ from ..doc import ACCENT, BAD, GOOD, MUTED, WARN, Doc
 from ..render import Item, _box, _mesh, draw
 from . import electrical as EL
 from . import review as RV
-from ...picker.model import product_name
+from ...picker.model import product_name  # noqa: F401
+from . import plain as PL
 
 COLORS = ["#e2553b", "#2f6fd6", "#f2b134", "#1f8f4e", "#9b51e0", "#ff8a1f", "#2d9cdb", "#c0392b"]
 
@@ -346,40 +348,63 @@ def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
     def one(s, p, pk):
         rs = pk["reqset"]
         lst = pk.get("listing")
+        role = rs["role"] if p["role"] == rs["role"] else p["role"]
+        does = PL.role_does(rs["role"], rs.get("does", ""))
+        cap = lambda t: (t[:1].upper() + t[1:]) if t else t
         if not lst:
-            generic.append(rs["role"])
-            L.append(f"### {rs['role']}: generic, unverified")
+            generic.append(role)
+            L.append(f"### {cap(role)}: not found yet")
             L.append("")
-            L.append(f"{rs.get('does', '')}. No listing proved every requirement: " + "; ".join(pk.get("notes", [])))
+            L.append(f"{cap(does)}. No listing the shops returned states everything it needs, so look for one "
+                     "yourself with:")
             L.append("")
-            L.append("Look for one with: " + "; ".join(f"{r['key']} {r['op']} {r['value']}" for r in rs["reqs"]
-                                                       if r.get("must", True)))
+            for r in rs["reqs"]:
+                if r.get("must", True) and r["key"] != "product":
+                    L.append(f"- {PL.requirement_text(r)}" + (f": {r['why']}" if r.get("why") else ""))
             L.append("")
             return
         if "amazon.com" in (lst.get("url") or "") and lst.get("item_id"):
             amazon.append((lst["item_id"], int(p["qty"])))
         buy = lst.get("checkout_url") or lst.get("url")
-        L.append(f"### {rs['role']}: {product_name(lst['title'])}")
+        maker = (lst.get("brand") or "").strip()
+        L.append(f"### {cap(role)}: {PL.short_name(lst['title'])}")
         L.append("")
-        L.append(f"- **Buy:** {p['qty']:g} x {_money(lst.get('price_usd'))} at {lst['shop']}, read "
-                 f"{(lst.get('read_at') or '')[:10]}: [product page]({lst['url']})"
+        L.append(f"- **What it does:** {cap(does)}." + (f" Here: {p['why']}." if p.get("why") and p["why"] != does
+                                                       else ""))
+        L.append(f"- **Buy:** {p['qty']:g} x {_money(lst.get('price_usd'))} at {lst['shop']}"
+                 + (f" (made by {maker})" if maker and maker.lower() not in ("generic", "unbranded") else "")
+                 + f", price read {(lst.get('read_at') or '')[:10]}: [product page]({lst['url']})"
                  + (f" · [checkout]({buy})" if buy and buy != lst.get("url") else ""))
-        L.append(f"- **What it does:** {rs.get('does', '')}.")
-        # the specs a builder can judge a substitute by: computed checks first (thrust, current, fit), then the
-        # stated specs; the product-kind checks are not shown
-        proof = [r for r in pk.get("proof", []) if r.get("ok") and r.get("why") and r.get("key") != "product"]
-        rows = ([r for r in proof if str(r.get("field", "")).startswith("engcalc")] +
-                [r for r in proof if not str(r.get("field", "")).startswith("engcalc")])[:4]
+        # why this one: the block's own check first (the number the part was sized for), then the specs the listing
+        # states, in plain words with units; what kind of product it is is not repeated
+        proof = [r for r in pk.get("proof", []) if r.get("ok") and r.get("key") not in ("product",)]
+        checks = [r for r in proof if r.get("key") in ("check", "thrust", "current", "hover_power")]
+        specs = [r for r in proof if r not in checks and r.get("key") != "dims_mm"]
+        stated = pk.get("stated") or {}
+        rows = []
+        for r in checks[:2]:
+            rows.append(f"Checked: {str(r['value']).split('; ')[0]}"
+                        + (f" ({r['req']})" if r.get("key") in ("thrust", "current", "hover_power") else ""))
+        for r in specs[:3 - len(rows)]:
+            sv = stated.get(r["key"], {}).get("v", r.get("num"))
+            other = r.get("listing") and r["listing"] != lst.get("url")
+            why = re.sub(r"\s*\((?:ERC|SEL|REV)-[A-Z0-9-]+\)", "", r.get("why") or "")
+            rows.append(f"{cap(PL.spec_name(r['key']))}: **{PL.value_text(r['key'], sv)}**"
+                        + (f". {cap(why)}" if why and r.get("by") != "the block's check" else "")
+                        + f" ({PL.where(r.get('field', ''))}"
+                        + (f", on [another listing of the same product]({r['listing']})" if other else "") + ")")
         if rows:
-            L.append("- **Specs that matter:**")
-            for r in rows:
-                src = r.get("field") or "listing"
-                other = r.get("listing") and r["listing"] != lst.get("url")
-                L.append(f"  - {r['req']}: **{r['value']}**. {r['why'][0].upper() + r['why'][1:]}. "
-                         f"(Stated in: {src}" + (f", [another listing of the same product]({r['listing']})" if other
-                                                else "") + ")")
+            L.append("- **Why this one:**")
+            L.extend(f"  - {x}" for x in rows)
         for n in pk.get("notes", []):
-            L.append(f"- Note: {n}")
+            if "choose the" in n:
+                key, _, rest = n.partition(": ")
+                L.append(f"- **Choose:** the {rest.replace('choose the ', '').split(' (listed')[0]} "
+                         f"{PL.spec_unit(key) or PL.spec_name(key)} option on the page")
+            elif n.startswith("shipping not stated"):
+                L.append("- **Shipping:** not stated by the shop; added at checkout")
+            else:
+                L.append(f"- Note: {n}")
         L.append("")
     L.append("## To build it")
     L.append("")
@@ -390,6 +415,13 @@ def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
         L.append("")
         for x in run:
             one(*x)
+    from . import needs as ND
+    tl = ND.tools(design, subs)
+    if tl:
+        L.append("## Tools you need (rules/needs.json)")
+        L.append("")
+        L.extend(f"- **{t['item'][0].upper() + t['item'][1:]}:** {t['why']}" for t in tl)
+        L.append("")
     if fit:
         L.append("## How the parts fit together")
         L.append("")

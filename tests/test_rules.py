@@ -208,6 +208,21 @@ class Verification(unittest.TestCase):
             from benchwright.cli import main
             self.assertEqual(main(["verify", tmp]), 0)
 
+    def test_what_it_needs_to_run(self):
+        """rules/needs.json: the board's own USB socket decides the cable bought to run it; the tools are listed."""
+        from benchwright.design import pipeline
+        from tests.shelf import Shelf
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, res = pipeline.run("a WiFi weather station that logs temperature, humidity and pressure every 5 "
+                                     "minutes and runs on battery for a week", Path(tmp), shops=[Shelf()])
+            cables = [p for s in res["subs"] for p in s["parts"] if p["role"] == "USB cable"]
+            self.assertTrue(any("Micro USB" in p["name"] and p.get("to_run") for p in cables), cables)
+            sheet = (Path(tmp) / "parts.md").read_text(encoding="utf-8")
+            self.assertIn("## To run it", sheet)
+            self.assertIn("3D printer", sheet)
+            self.assertIn("**What it does:**", sheet)
+            self.assertNotIn("capacity_mah stated", sheet)                 # plain words, not spec keys
+
     def test_linear_actuator_and_solenoid(self):
         """Both new actuator kinds: sized with rules/actuators.json margins, bought from listings, and each with the
         switching stage the electrical rules ask for."""
