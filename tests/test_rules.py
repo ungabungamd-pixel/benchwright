@@ -184,6 +184,25 @@ class Verification(unittest.TestCase):
             from benchwright.cli import main
             self.assertEqual(main(["verify", tmp]), 0)
 
+    def test_linear_actuator_and_solenoid(self):
+        """Both new actuator kinds: sized with rules/actuators.json margins, bought from listings, and each with the
+        switching stage the electrical rules ask for."""
+        from benchwright.design import pipeline
+        from tests.shelf import Shelf
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, res = pipeline.run("a desk shelf that raises 20 kg with a linear actuator", Path(tmp) / "a",
+                                     shops=[Shelf()])
+            sub = next(s for s in res["subs"] if s["block"] == "linear_actuator")
+            act = next(p for p in sub["parts"] if p["role"] == "linear actuator")
+            self.assertIn("1500N", act["name"])                       # 20 kg x g x 1.5 = 294 N: the 200 N one fails
+            self.assertTrue(any(p["role"] == "motor driver" for p in sub["parts"]))
+            sw = [r for r in d.numbers["erc"] if r["id"] == "ERC-INDUCTIVE-SWITCH"]
+            self.assertTrue(sw and all(r["ok"] for r in sw))
+            d, _, res = pipeline.run("a door knocker with a solenoid striker", Path(tmp) / "b", shops=[Shelf()])
+            sub = next(s for s in res["subs"] if s["block"] == "solenoid")
+            self.assertTrue(any("Solenoid" in p["name"] for p in sub["parts"]))
+            self.assertTrue(any(p["role"] == "MOSFET switch" for p in sub["parts"]))
+
     def test_a_failing_rule_fails_the_design_and_the_command(self):
         from benchwright.design import pipeline
         from tests.shelf import Shelf
