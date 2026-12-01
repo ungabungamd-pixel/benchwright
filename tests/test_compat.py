@@ -144,6 +144,18 @@ class Fit(unittest.TestCase):
         picks = {"flight battery": c.buy({}, bat), "frame": c.buy({}, ReqSet("frame", "10 inch frame", []))}
         self.assertFalse(any(r["rule"] == "battery-in-frame" for r in compat.fit(c, self.slots(c, picks))))
 
+    def test_a_motor_variant_is_the_one_its_checks_passed_on(self):
+        from benchwright.design.general.lift import chosen_variant
+        from benchwright.picker.model import Pick
+        from benchwright.picker.pick import proven
+        pk = Pick(role="motor", reqset={}, listing={"title": "D4260 600KV 800KV motor"}, qty=4,
+                  proof=[{"key": "kv", "num": 600.0, "value": "choose the 600 option", "ok": True},
+                         {"key": "thrust", "ok": True, "variant": 800.0}],
+                  notes=["kv: choose the 600 option"])
+        chosen_variant(pk)
+        self.assertEqual(proven(pk, "kv"), 800.0)
+        self.assertEqual(pk.notes, ["kv: choose the 800 option"])
+
     def test_relations(self):
         self.assertTrue(compat.relate("share", ["xt60"], ["XT60", "ec5"]))
         self.assertTrue(compat.relate("share", [30.5], [30.5, 20.0]))

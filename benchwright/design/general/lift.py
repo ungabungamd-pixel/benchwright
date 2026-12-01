@@ -260,7 +260,8 @@ class Lift:
                      "must": True,
                      "ok": bool(r and r["thrust"] >= need), "value": f"{r['thrust']:.2f} N" if r else "not computed",
                      "field": "engcalc power_motors.motor_propeller_operating_point", "text": "", "listing": L.url,
-                     "why": "twice the hover thrust leaves half for control and climb", "by": "rules/lift.json tw_min"}]
+                     "why": "twice the hover thrust leaves half for control and climb", "by": "rules/lift.json tw_min",
+                     "variant": k if len(kvs) > 1 else None}]
             if r:
                 rows.append({"req": "current at full throttle within the motor's rating", "key": "current",
                              "must": True, "ok": imax is not None and r["current"] <= imax,
@@ -269,7 +270,7 @@ class Lift:
                              "listing": L.url, "why": "the motor must not be driven past its stated current",
                              "by": "listing"})
             return rows
-        return self.ctx.buy(self.sub, rs, extra)
+        return chosen_variant(self.ctx.buy(self.sub, rs, extra))
 
     def pick_prop(self, d_in):
         lo, hi = _v(self.R, "pitch_ratio_range")
@@ -404,6 +405,21 @@ class Lift:
                     qty=1, does="keeps the build level and flies it, reading the radio and sensors")
         self.sub["firmware_choice"] = {"needs": sorted(caps), "candidates": fws}
         return self.ctx.buy(self.sub, rs)
+
+
+def chosen_variant(pk):
+    """A motor sold in several kv variants: the variant its thrust and current checks passed on is the one every
+    later calculation uses and the one the parts list says to choose."""
+    k = next((r.get("variant") for r in pk.proof if r.get("key") == "thrust" and r.get("variant")), None)
+    if k is None:
+        return pk
+    for r in pk.proof:
+        if r.get("key") == "kv":
+            r["num"] = k
+            if str(r.get("value", "")).startswith("choose the"):
+                r["value"] = f"choose the {k:g} option"
+    pk.notes = [f"kv: choose the {k:g} option" if n.startswith("kv: choose the") else n for n in pk.notes]
+    return pk
 
 
 def _L(d: dict):
