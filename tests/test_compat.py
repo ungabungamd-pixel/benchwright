@@ -99,6 +99,17 @@ class Fit(unittest.TestCase):
         self.assertEqual(lead["status"], "not shown")
         self.assertIn("speed controller", lead["note"])
 
+    def test_a_board_for_two_stacks_fits_either(self):
+        fc = ReqSet("flight controller", "f405", [Req("mount_mm", "in", [20.0, 30.5])])
+        esc = ReqSet("speed controller", "4in1 esc", [Req("current_a", ">=", 40)])
+        c = self.ctx([L("20x20mm / 30.5x30.5mm F405 Flight Controller 2-6S", 30),
+                      L("60A 4in1 ESC 3-6S 30.5x30.5mm XT60", 45)])
+        picks = {"flight controller": c.buy({}, fc), "speed controller": c.buy({}, esc)}
+        stack = next(r for r in compat.fit(c, self.slots(c, picks)) if r["rule"] == "stack")
+        self.assertEqual(stack["status"], "fits")
+        self.assertNotIn("note", stack)                       # no re-pick needed
+        self.assertEqual(sorted(stack["a_values"]), [20.0, 30.5])
+
     def test_relations(self):
         self.assertTrue(compat.relate("share", ["xt60"], ["XT60", "ec5"]))
         self.assertTrue(compat.relate("share", [30.5], [30.5, 20.0]))
