@@ -1,0 +1,146 @@
+{
+ "checked": "2026-12-01",
+ "hits": {
+  "GNSS receiver with compass": {
+   "found": {},
+   "terms": [
+    "gnss",
+    "receiver",
+    "compass"
+   ]
+  },
+  "battery or supply": {
+   "found": {
+    "https://en.wikipedia.org/wiki/DJI": [
+     "battery",
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "camera module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/DJI": [
+     "camera",
+     "image",
+     "module"
+    ]
+   },
+   "terms": [
+    "camera",
+    "image",
+    "module"
+   ]
+  },
+  "flight battery": {
+   "found": {
+    "https://en.wikipedia.org/wiki/DJI": [
+     "flight",
+     "battery"
+    ]
+   },
+   "terms": [
+    "flight",
+    "battery"
+   ]
+  },
+  "flight controller": {
+   "found": {
+    "https://en.wikipedia.org/wiki/DJI": [
+     "flight",
+     "controller"
+    ]
+   },
+   "terms": [
+    "flight",
+    "controller"
+   ]
+  },
+  "frame": {
+   "found": {},
+   "terms": [
+    "frame"
+   ]
+  },
+  "microcontroller board": {
+   "found": {
+    "https://en.wikipedia.org/wiki/DJI": [
+     "controller",
+     "software",
+     "board"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software",
+    "board"
+   ]
+  },
+  "motors": {
+   "found": {
+    "https://en.wikipedia.org/wiki/DJI": [
+     "motors"
+    ]
+   },
+   "terms": [
+    "motors"
+   ]
+  },
+  "propellers": {
+   "found": {},
+   "terms": [
+    "propellers"
+   ]
+  },
+  "radio receiver": {
+   "found": {},
+   "terms": [
+    "radio",
+    "receiver"
+   ]
+  },
+  "radio transmitter": {
+   "found": {},
+   "terms": [
+    "radio",
+    "transmitter"
+   ]
+  },
+  "regulator or charger": {
+   "found": {
+    "https://en.wikipedia.org/wiki/DJI": [
+     "battery",
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply",
+    "regulator",
+    "charger"
+   ]
+  },
+  "speed controller": {
+   "found": {
+    "https://en.wikipedia.org/wiki/DJI": [
+     "controller"
+    ]
+   },
+   "terms": [
+    "speed",
+    "controller"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/DJI"
+ ]
+}

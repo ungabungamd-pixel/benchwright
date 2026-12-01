@@ -100,12 +100,29 @@ class LearnedTableTest(unittest.TestCase):
             LR.use(Ledger(), "learned.no_such_formula", {})
 
 
-@unittest.skipUnless(HAVE_CAD, "needs CadQuery, matplotlib and trimesh (pip install -e .[cad])")
-class GeneralRunTest(unittest.TestCase):
-    def run_one(self, text, tmp):
-        from benchwright.design import pipeline
-        return pipeline.run(text, Path(tmp))
+class _ShelfCase(unittest.TestCase):
+    """Whole runs of the one design path against the test shop (tests/shelf.py): every part bought from a listing,
+    offline and the same every time."""
+    def setUp(self):
+        import os
+        self._old = os.environ.get("BENCHWRIGHT_CACHE")
+        os.environ["BENCHWRIGHT_CACHE"] = tempfile.mkdtemp()
 
+    def tearDown(self):
+        import os
+        if self._old is None:
+            os.environ.pop("BENCHWRIGHT_CACHE", None)
+        else:
+            os.environ["BENCHWRIGHT_CACHE"] = self._old
+
+    def run_one(self, text, tmp, drop=(), llm=None):
+        from benchwright.design import pipeline
+        from tests.shelf import Shelf
+        return pipeline.run(text, Path(tmp), llm=llm, shops=[Shelf(drop=drop)])
+
+
+@unittest.skipUnless(HAVE_CAD, "needs CadQuery, matplotlib and trimesh (pip install -e .[cad])")
+class GeneralRunTest(_ShelfCase):
     def test_slingshot(self):
         with tempfile.TemporaryDirectory() as tmp:
             d, ledger, _ = self.run_one("a slingshot", tmp)
@@ -115,23 +132,27 @@ class GeneralRunTest(unittest.TestCase):
             self.assertGreater(n["speed_mps"], 20)
             self.assertTrue({"learned.neo_hookean_uniaxial_force", "learned.neo_hookean_uniaxial_energy"}
                             <= set(d.numbers["learned_used"]))
+            names = " ".join(b.name for b in d.bom)
+            self.assertIn("Steel Balls", names)                 # every bought part is a listing
+            self.assertIn("(Shelf", names)
             root = Path(d.files["package_dir"])
-            for f in ("00_README.md", "01_writeup/project_report.pdf", "02_bom/bom.csv", "03_assembly/build_book.pdf",
+            for f in ("00_README.md", "01_writeup/project_report.pdf", "01_writeup/design_review.md",
+                      "01_writeup/verification.md", "02_bom/bom.csv", "03_assembly/build_book.pdf",
                       "04_3d/step/frame.step", "04_3d/stl/frame.stl", "07_calculations/calculations.md"):
                 self.assertTrue((root / f).exists(), f)
             self.assertTrue(all(r["ok"] for r in d.numbers["requirements"]))
+            self.assertTrue(d.numbers["verification"]["verified"])
 
-    def test_a_missing_part_becomes_a_spec_line(self):
-        from unittest import mock
-        from benchwright.design.general import catalog as K
-        parts = tuple(p for p in K._parts() if "pouch" not in p["id"])
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(K, "_parts", lambda: parts):
-            d, _, _ = self.run_one("a slingshot", tmp)
+    def test_a_part_no_listing_proves_is_named_not_guessed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a slingshot", tmp, drop=("pouch",))
             line = next(b for b in d.bom if b.ref == "pouch")
-            self.assertTrue(line.name.startswith("any slingshot pouch"))
+            self.assertTrue(line.name.startswith("generic, unverified"))
             self.assertIn("price not found", line.note)
-            self.assertFalse(d.failed)
             self.assertIn(line.name, d.numbers["unpriced"])
+            v = json.loads((Path(tmp) / "verification.json").read_text(encoding="utf-8"))
+            self.assertFalse(v["verified"])                     # the parts stage fails for that sub-assembly
+            self.assertTrue(any(row["parts"] == "fail" for row in v["table"].values()))
 
     def test_weather_station_meets_runtime(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -141,41 +162,8 @@ class GeneralRunTest(unittest.TestCase):
             self.assertTrue(reqs["REQ-RUNTIME"]["ok"])
             self.assertGreaterEqual(reqs["REQ-RUNTIME"]["measured"], 168)
             self.assertTrue((Path(d.files["package_dir"]) / "06_firmware" / "firmware.ino").exists())
-
-
-class ShopMatchTest(unittest.TestCase):
-    """The one-time lookup's matcher, on fixed offers (no network): deterministic, name first, never guessed."""
-
-    def test_name_states_the_quantity(self):
-        from benchwright.design.general.shop import check, merged_specs
-        need = {"require": [["name", "has", ["battery"]], ["volts", "~", 3.7, 0.1], ["mah", ">=", 2000]]}
-        small = merged_specs("Lithium Ion Polymer Battery - 3.7v 1200mAh", "see also our 2500mAh pack")
-        big = merged_specs("Lithium Ion Battery - 3.7V 2000mAh", "")
-        self.assertFalse(check(need, small)[0])          # the page's other product does not count
-        self.assertTrue(check(need, big)[0])
-
-    def test_not_shown_fails(self):
-        from benchwright.design.general.shop import check, merged_specs
-        need = {"require": [["volts", "~", 5, 0.3], ["amps", ">=", 2.2]]}
-        ok, why = check(need, merged_specs("5V switching power supply", "UL listed"))
-        self.assertFalse(ok)
-        self.assertIn("amps: not shown", why)
-
-    def test_cheapest_passing_in_stock_wins(self):
-        from unittest import mock
-        from benchwright.design.general import shop
-        offers = [{"shop": "A", "name": "5V 4A power supply", "url": "a", "price": 14.95, "currency": "USD",
-                   "in_stock": True}, {"shop": "B", "name": "5V 3A power supply", "url": "b", "price": 9.0,
-                                       "currency": "USD", "in_stock": False},
-                  {"shop": "C", "name": "5V 3A power supply", "url": "c", "price": 11.0, "currency": "USD",
-                   "in_stock": True}]
-        for o in offers:
-            o["specs"] = shop.merged_specs(o["name"], "")
-        need = {"role": "supply", "query": "5V power supply",
-                "require": [["name", "has", ["power supply"]], ["volts", "~", 5, 0.3], ["amps", ">=", 2.2]]}
-        with mock.patch.object(shop, "search", lambda q, online=True: (offers, "test")),                 mock.patch.object(shop, "_remember", lambda rec: None):
-            rec = shop.lookup(need, "test project")
-        self.assertEqual(rec["price_source"], "c")       # B is cheaper but out of stock
+            erc = {r["id"] for r in d.numbers["erc"] if r["ok"]}
+            self.assertTrue({"ERC-LITHIUM-PROTECTION", "ERC-RAIL-CURRENT", "ERC-SUPPLY-RANGE"} <= erc, erc)
 
 
 class PlannerToolCallTest(unittest.TestCase):
@@ -195,6 +183,9 @@ class PlannerToolCallTest(unittest.TestCase):
 
     @unittest.skipUnless(HAVE_CAD, "needs CadQuery")
     def test_planner_estimates_never_reach_the_design(self):
+        import os
+        os.environ["BENCHWRIGHT_CACHE"] = tempfile.mkdtemp()
+        from tests.shelf import Shelf
         class Planner:
             mode = "fake"
 
@@ -208,7 +199,7 @@ class PlannerToolCallTest(unittest.TestCase):
                 return None
         from benchwright.design import pipeline
         with tempfile.TemporaryDirectory() as tmp:
-            d, ledger, _ = pipeline.run("a coffee mug warmer", Path(tmp), llm=Planner())
+            d, ledger, _ = pipeline.run("a coffee mug warmer", Path(tmp), llm=Planner(), shops=[Shelf()])
             n = d.numbers["subassemblies"]["heater"]
             self.assertNotEqual(n["hold_temp_c"], 70)        # the model's 70 is dropped; the listed default stands
             a = next(x for x in d.numbers["assumptions"] if x["key"] == "hold_temp_c")
@@ -218,15 +209,24 @@ class PlannerToolCallTest(unittest.TestCase):
 
 class PartIOTest(unittest.TestCase):
     def test_io_from_part_data(self):
-        from benchwright.design.general import catalog as K
+        """A part's I/O from what its listing states (live.record), the same way for every part."""
         from benchwright.design.general.io import io_of
-        bme = io_of(K.get("adafruit-bme280-2652"))
+        from benchwright.design.general.live import record
+        from benchwright.picker import Listing
+        from benchwright.picker import extract as X
+        from tests.shelf import Shelf
+
+        def rec(title):
+            d = next(x for x in Shelf().search(title) if x["title"] == title)
+            L = Listing.from_dict(d)
+            return record(L, X.read(L), "sensor")
+        bme = io_of(rec("BME280 Temperature Humidity Barometric Pressure Sensor Module I2C"))
         self.assertEqual(bme["bus"], "i2c")
         self.assertEqual(bme["source"]["interface"], "part")
-        sr = io_of(K.get("adafruit-hc-sr04-3942"))
+        self.assertFalse(bme["drives5"])
+        sr = io_of(rec("HC-SR04 Ultrasonic Distance Sensor Module"))
         self.assertEqual(sr["signals"], ["TRIG", "ECHO"])
         self.assertTrue(sr["drives5"])                      # 5 V only, and its echo comes back to the controller
-        self.assertFalse(io_of(K.get("adafruit-sht40-4885"))["drives5"])
 
     def test_notes_never_decide_a_bus(self):
         """The HX711 speaks its own 2-wire protocol: a passing mention of I2C in its notes must not make it I2C."""
@@ -253,15 +253,18 @@ class SensingMethod(unittest.TestCase):
 
     @unittest.skipUnless(HAVE_CAD, "needs CadQuery, matplotlib and trimesh (pip install -e .[cad])")
     def test_named_method_picks_matching_part(self):
+        import os
         import tempfile
         from pathlib import Path
         from benchwright.design.general import pipeline as GP
+        from tests.shelf import Shelf
+        os.environ["BENCHWRIGHT_CACHE"] = tempfile.mkdtemp()
         with tempfile.TemporaryDirectory() as tmp:
             for req, want, not_want in (("a robot that stops at walls with an ultrasonic distance sensor",
                                          "ultrasonic", "Time of Flight"),
                                         ("a robot that stops at walls with a laser distance sensor",
                                          "Time of Flight", "Ultrasonic")):
-                d, _, res = GP.run(req, Path(tmp) / want.split()[0].lower(), llm=None, online=False)
+                d, _, res = GP.run(req, Path(tmp) / want.split()[0].lower(), llm=None, shops=[Shelf()])
                 names = " ".join(b.name for b in d.bom)
                 self.assertIn(want.lower(), names.lower(), req)
                 self.assertNotIn(not_want.lower(), names.lower(), req)

@@ -1,5 +1,5 @@
 """Benchwright scan script for: a 3D scanner for small objects
-Runs on the Raspberry Pi: turns the table 15.0 degrees, takes a photo with the camera module, repeats for a full
+Runs on the Raspberry Pi: turns the table 10 degrees, takes a photo with the camera module, repeats for a full
 turn. Needs: sudo apt install python3-picamera2 python3-gpiozero. Pins match 05_electronics/wiring.md (BCM)."""
 import time
 from gpiozero import OutputDevice
@@ -7,8 +7,8 @@ from picamera2 import Picamera2
 
 PINS = [17, 27, 22, 23]   # ULN2003 IN1..IN4
 SEQ = [[1,0,0,0],[1,1,0,0],[0,1,0,0],[0,1,1,0],[0,0,1,0],[0,0,1,1],[0,0,0,1],[1,0,0,1]]   # half steps
-STEPS_PER_REV = 8192
-VIEW_DEG = 15.0
+STEPS_PER_REV = 6400
+VIEW_DEG = 10
 coils = [OutputDevice(p) for p in PINS]
 cam = Picamera2(); cam.configure(cam.create_still_configuration()); cam.start(); time.sleep(2)
 

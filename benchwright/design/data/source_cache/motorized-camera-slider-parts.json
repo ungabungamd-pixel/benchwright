@@ -1,32 +1,30 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-12-01",
  "hits": {
   "battery or supply": {
    "found": {
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "battery",
      "power"
     ]
    },
    "terms": [
-    "power",
     "battery",
+    "power",
     "supply"
    ]
   },
   "belt or lead screw": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "track",
-     "rail",
-     "dolly"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "slide"
     ]
    },
    "terms": [
-    "track",
     "rail",
-    "slide",
-    "dolly",
+    "track",
     "linear",
+    "slide",
     "belt",
     "lead",
     "screw"
@@ -34,68 +32,64 @@
   },
   "buttons": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "control"
-    ],
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
-     "control"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "button",
+     "buttons"
     ]
    },
    "terms": [
-    "control",
     "button",
+    "control",
     "buttons"
    ]
   },
   "carriage and wheels": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "track",
-     "rail",
-     "dolly",
-     "wheels"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "slide"
     ]
    },
    "terms": [
-    "track",
     "rail",
-    "slide",
-    "dolly",
+    "track",
     "linear",
+    "slide",
     "carriage",
     "wheels"
    ]
   },
-  "fasteners": {
+  "display module": {
    "found": {
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
-     "frame"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "display",
+     "screen",
+     "module"
     ]
    },
    "terms": [
-    "mount",
-    "tripod",
-    "stand",
+    "display",
+    "screen",
+    "module"
+   ]
+  },
+  "fasteners": {
+   "found": {},
+   "terms": [
     "frame",
     "housing",
+    "mount",
+    "stand",
     "fasteners"
    ]
   },
   "microcontroller board": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "control"
-    ],
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
-     "control",
-     "motion",
-     "computer"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "electronic",
+     "software"
     ]
    },
    "terms": [
-    "motor",
-    "control",
-    "motion",
     "microcontroller",
     "controller",
     "computer",
@@ -106,108 +100,104 @@
   },
   "motor": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "track",
-     "rail",
-     "dolly"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "slide",
+     "motor"
     ]
    },
    "terms": [
-    "track",
     "rail",
-    "slide",
-    "dolly",
+    "track",
     "linear",
+    "slide",
     "motor"
    ]
   },
   "motor driver": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "track",
-     "rail",
-     "dolly"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "slide",
+     "motor"
     ]
    },
    "terms": [
-    "track",
     "rail",
-    "slide",
-    "dolly",
+    "track",
     "linear",
+    "slide",
     "motor",
     "driver"
    ]
   },
   "printed box and lid": {
-   "found": {},
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "case"
+    ]
+   },
    "terms": [
-    "box",
-    "housing",
     "enclosure",
+    "housing",
     "case",
+    "box",
     "printed"
    ]
   },
   "printed frame": {
-   "found": {
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
-     "frame"
-    ]
-   },
+   "found": {},
    "terms": [
-    "mount",
-    "tripod",
-    "stand",
     "frame",
     "housing",
+    "mount",
+    "stand",
     "printed"
    ]
   },
   "rail": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "track",
-     "rail",
-     "dolly"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "slide"
     ]
    },
    "terms": [
-    "track",
     "rail",
-    "slide",
-    "dolly",
-    "linear"
+    "track",
+    "linear",
+    "slide"
    ]
   },
   "regulator or charger": {
    "found": {
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "battery",
      "power"
     ]
    },
    "terms": [
-    "power",
     "battery",
+    "power",
     "supply",
     "regulator",
     "charger"
    ]
   },
   "screws and inserts": {
-   "found": {},
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "case"
+    ]
+   },
    "terms": [
-    "box",
-    "housing",
     "enclosure",
+    "housing",
     "case",
+    "box",
     "screws",
     "inserts"
    ]
   }
  },
  "sources": [
-  "https://en.wikipedia.org/wiki/Camera_dolly",
-  "https://en.wikipedia.org/wiki/Motion_control_photography"
+  "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29"
  ]
 }

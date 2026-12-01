@@ -756,7 +756,7 @@ Through MCP it runs with no model (`llm=None`): the rule fallbacks make every ch
 in `benchwright design`, and every number comes from the request, engcalc or a listed default. Bought parts the part
 picker chooses are read from the shared listing cache (pages read in the last 24 hours, `BENCHWRIGHT_CACHE`); a role
 with no cached listing that proves every requirement is listed as "generic, unverified", with what to buy. Run
-`benchwright design --lookup` for live part lookups.
+`benchwright design` for live part lookups.
 
 Every requirement stated in the request is a must-pass rule. When the design misses one, it still builds the closest
 design and reports the gap in `requirements` and in the run's `requirements_not_met.md`.
@@ -935,7 +935,7 @@ Bill of materials of a finished run: each line's kind, part, quantity, unit pric
 ### Returns
 
 `{"bom": [{"ref", "name", "qty", "unit_price", "mass_g", "source", "kind", "note", "total"}], "cost_usd": number,
-"mass_g": number or null}`. `source` is the page the price came from: the picked listing, the catalog entry's
+"mass_g": number or null}`. `source` is the page the price came from: the picked listing, the stock entry's
 `price_source`, or the printed-part rule. `kind` is `buy`, `hardware`, `print` or `run` (needed to use the build,
 such as a transmitter or charger).
 
@@ -950,7 +950,7 @@ Example: `{"run": "20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15"}`:
      "source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
      "kind": "hardware", "note": "two into the stud", "total": 11.99},
     {"ref": "bracket", "name": "printed wall hook (print on its side) (PLA, 185 g)", "qty": 1, "unit_price": 4.45,
-     "mass_g": 185.4, "source": "printed: filament mass x the catalog filament price", "kind": "print",
+     "mass_g": 185.4, "source": "printed: filament mass x the stock filament price", "kind": "print",
      "note": "100 % infill", "total": 4.45}
   ],
   "cost_usd": 16.44,

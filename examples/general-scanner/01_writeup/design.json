@@ -6,181 +6,215 @@
   "flags": [],
   "budget_usd": null,
   "source": {
-   "title": "model (agrees with the rules)",
+   "title": "rules",
    "needs": "rules",
    "flags": "rules"
   },
   "notes": []
  },
  "parts": {
-  "turntable": [
-   {
-    "role": "motor",
-    "id": "robotshop-jsumo-28byj48-uln2003-kit",
-    "name": "JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11)",
-    "qty": 1,
-    "unit_price": 6.25,
-    "why": "cheapest motor (with its driver) giving 1.35 N*cm and fine enough steps"
-   },
-   {
-    "role": "bearing",
-    "id": "lazy-susan-4in-square-rockler",
-    "name": "Rockler 4\" square low-profile lazy Susan bearing (Item #28969)",
-    "qty": 1,
-    "unit_price": 9.99,
-    "why": "carries the platter's weight"
-   }
-  ],
   "camera": [
    {
     "role": "camera module",
-    "id": "rpi-camera-module-3",
-    "name": "Raspberry Pi Camera Module 3 (standard, IMX708, autofocus)",
+    "id": "live-robotshop-usa-shop-arducam-8mp-imx219-wide-angle-camera-modu",
+    "name": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))",
     "qty": 1,
-    "unit_price": 29.25,
-    "why": "cheapest camera (with what it needs to run) resolving 0.1 mm"
+    "unit_price": 10.52,
+    "why": "cheapest camera (with what it needs to run) resolving 0.5 mm"
    }
   ],
-  "camera mount": [],
+  "rotary axis": [
+   {
+    "role": "motor",
+    "id": "live-cloudray-laser-shop-cloudray-40mm-0-42n-m-1-7a-2-phase-nema1",
+    "name": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))",
+    "qty": 1,
+    "unit_price": 10.0,
+    "why": "cheapest stepper (with its driver) giving 0.295 N*cm"
+   },
+   {
+    "role": "motor driver",
+    "id": "live-filastruder-shop-a4988-stepper-driver",
+    "name": "A4988 Stepper Driver (Filastruder (Shop))",
+    "qty": 1,
+    "unit_price": 1.5,
+    "why": "drives this motor"
+   },
+   {
+    "role": "bearing",
+    "id": "live-pgn-shop-6000-zz-ball-bearing-c3-clearance-10x26x8",
+    "name": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))",
+    "qty": 1,
+    "unit_price": 0.98,
+    "why": "carries the platter's weight"
+   }
+  ],
+  "frame or structure": [],
   "lighting": [
    {
     "role": "LEDs",
-    "id": "adafruit-neopixel-ring-16-1463",
-    "name": "Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463)",
+    "id": "live-central-3d-printing-shop-stealthmax-v2-ws2812-7-bit-5050-led",
+    "name": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
     "qty": 1,
-    "unit_price": 9.95,
-    "why": "cheapest addressable LEDs"
+    "unit_price": 1.99,
+    "why": "8 addressable LEDs"
    }
   ],
   "controller": [
    {
     "role": "controller board",
-    "id": "raspberry-pi-zero-2-wh-adafruit-6008",
-    "name": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",
+    "id": "live-52pi-store-shop-52pi-raspberry-pi-zero-2-w-quad-core-64-bit-",
+    "name": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
     "qty": 1,
-    "unit_price": 19.8,
+    "unit_price": 5.09,
     "why": "cheapest board with the pins, buses and radio needed"
    },
    {
-    "role": "microsdhc",
-    "id": "sandisk-ultra-microsdhc-32gb-pishop",
-    "name": "SanDisk Ultra microSDHC 32 GB, Class 10 / UHS-I U1, blank (PiShop.us SKU 964)",
+    "role": "microSD card",
+    "id": "pick-downtown-cellular-shop-kingston-micro-sd-memory-card-32gb",
+    "name": "KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop))",
     "qty": 1,
-    "unit_price": 13.95,
-    "why": "the operating system card"
+    "unit_price": 5.99,
+    "why": "the operating system card; shipping not stated by the shop: added at checkout"
+   },
+   {
+    "role": "camera cable",
+    "id": "pick-pimoroni-ltd-shop-camera-cable-adapter-for-raspberry-pi-4",
+    "name": "Camera Cable Adapter (Pimoroni Ltd (Shop))",
+    "qty": 1,
+    "unit_price": 2.0,
+    "why": "the Zero's smaller camera connector needs its own cable; shipping not stated by the shop: added at checkout"
    },
    {
     "role": "level shifter",
-    "id": "found-adafruit-4-channel-i2c-safe-bi-directional-logic-level-conve",
-    "name": "4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit)",
+    "id": "pick-addicore-shop-bi-directional-logic-level-converter-4-channel",
+    "name": "Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop))",
     "qty": 1,
-    "unit_price": 3.95,
-    "why": "5 V I2C parts on the 3.3 V bus; found by a one-time lookup"
+    "unit_price": 1.1,
+    "why": "5 V parts drive lines back into 3.3 V pins (rules/electrical.json ERC-LOGIC-OVERVOLTAGE); shipping not stated by the shop: added at checkout"
    },
    {
     "role": "level shifter",
-    "id": "adafruit-1787-74ahct125-level-shifter",
-    "name": "74AHCT125 Quad Level-Shifter, 3 V to 5 V (Adafruit #1787)",
+    "id": "pick-si-tai-electronic-components-store-shop-10pcs-2-channels-iic",
+    "name": "10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (Si Tai Electronic Components Store (Shop))",
     "qty": 1,
-    "unit_price": 1.5,
-    "why": "lifts the LED data line from 3.3 V to 5 V (WS2812 input high is 0.7 x VDD)"
+    "unit_price": 1.18,
+    "why": "lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); shipping not stated by the shop: added at checkout"
    }
   ],
   "power": [
    {
-    "role": "USB supply",
-    "id": "adafruit-1995-5v-2p5a-microusb-psu",
-    "name": "5V 2.5A Switching Power Supply with 20AWG MicroUSB Cable (Adafruit #1995)",
+    "role": "wall supply",
+    "id": "live-alitove-add-vivid-color-to-life-shop-alitove-12v-3a-power-su",
+    "name": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
     "qty": 1,
-    "unit_price": 8.25,
-    "why": "5 V for everything, into the controller's USB port"
+    "unit_price": 12.99,
+    "why": "12 V for the motors; the logic runs from a 5 V buck"
+   },
+   {
+    "role": "DC jack",
+    "id": "pick-firgelli-robots-shop-panel-mount-dc-barrel-jack-5-5-2-5-5-5-",
+    "name": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
+    "qty": 1,
+    "unit_price": 0.5,
+    "why": "the supply plugs in here; shipping not stated by the shop: added at checkout"
+   },
+   {
+    "role": "5 V regulator",
+    "id": "live-addicore-shop-lm2596-step-down-adjustable-dc-dc-switching-bu",
+    "name": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
+    "qty": 1,
+    "unit_price": 2.48,
+    "why": "5 V for the logic from the 12 V supply"
    }
   ],
-  "base": [],
+  "electronics enclosure": [],
   "laser_sensor": [
    {
     "role": "sensor",
-    "id": "adafruit-vl53l0x-3317",
-    "name": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
+    "id": "live-zpaxo-shop-gy-530-vl53l0x-tof-laser-ranging-sensor-module",
+    "name": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
     "qty": 1,
-    "unit_price": 14.95,
-    "why": "part of the cheapest set that covers the quantities; this one: distance"
-   }
-  ],
-  "screen": [
-   {
-    "role": "display",
-    "id": "dfrobot-lcd1602-i2c-dfr0063",
-    "name": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
-    "qty": 1,
-    "unit_price": 11.9,
-    "why": "cheapest display that shows a line of readings"
-   }
-  ],
-  "button": [
-   {
-    "role": "buttons",
-    "id": "adafruit-tactile-6mm-20pk-367",
-    "name": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
-    "qty": 2,
-    "unit_price": 2.5,
-    "why": "2 push buttons"
+    "unit_price": 4.16,
+    "why": "measures distance"
    }
   ]
  },
  "numbers": {
   "vision": {
-   "score": 4.5,
+   "score": 3,
    "issues": [
-    "The purple vertical support arm appears to lack a clear mounting interface or fastener hole to attach securely to the blue base.",
-    "The yellow circular platform has no visible support structure underneath, risking warping or collapse during printing.",
-    "The grey rectangular component under the yellow disk seems to be floating without any defined connection to the blue base.",
-    "The overall proportions of the purple arm relative to the base suggest it may be too thin and prone to bending under load.",
-    "There are no visible holes or alignment features on the blue base to ensure the purple arm is positioned correctly during assembly."
+    "The purple vertical arm has no visible mounting points or structural connection to the blue base, making it appear to float.",
+    "The yellow circular platform lacks any defined mounting interface or bearing surface, so it is unclear how it will be secured to the blue layer.",
+    "The purple foot at the bottom of the arm has no corresponding hole or slot in the blue base to allow for assembly.",
+    "The overall proportions are unbalanced; the arm is disproportionately tall and thin compared to the base, which may lead to instability.",
+    "There are no visible holes or alignment features on the blue base to match the purple arm's foot, suggesting a lack of fit."
    ]
   },
   "subassemblies": {
-   "turntable": {
-    "platter_mm": 120,
-    "load_kg": 0.5,
-    "inertia_kgm2": 0.0010727999999999998,
-    "torque_need_ncm": 0.6741,
-    "torque_need_sf_ncm": 1.3481,
-    "view_step_deg": 15.0,
-    "rpm": 30.0,
-    "steps_per_rev": 4096.0,
-    "bearing_od_mm": 101.6
-   },
    "camera": {
-    "object_mm": 100.0,
-    "accuracy_mm": 0.1,
-    "distance_mm": 170,
-    "gsd_mm": 0.04875432098765432,
-    "vfov_deg": 41.89217368203418
+    "object_mm": 100,
+    "accuracy_mm": 0.5,
+    "distance_mm": 61,
+    "gsd_mm": 0.05163974025974027,
+    "vfov_deg": 93.412996520149
    },
-   "camera mount": {},
-   "lighting": {},
+   "rotary axis": {
+    "platter_mm": 130,
+    "load_kg": 1.0,
+    "inertia_kgm2": 0.0023505083333333334,
+    "torque_need_ncm": 0.1477,
+    "torque_need_sf_ncm": 0.2954,
+    "view_step_deg": 10,
+    "rpm": 3,
+    "steps_per_rev": 3200.0,
+    "bearing_od_mm": 26.0
+   },
+   "frame or structure": {},
+   "lighting": {
+    "led_count": 8
+   },
    "controller": {
-    "pins_needed": 9,
+    "pins_needed": 6,
     "adc_needed": 0,
     "wifi": false,
     "ble": false,
     "camera_host": "csi",
-    "controller": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",
+    "controller": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
     "logic_v": 3.3
    },
    "power": {
     "rails_v": [
      3.3,
-     5
+     5,
+     12
     ],
     "peak_ma_by_rail": {
-     "3.3": 269,
-     "5": 1565.0
+     "3.3": 251.5,
+     "5": 880,
+     "12": 1473
     },
-    "peak_w": 8.713
+    "peak_w": 22.906,
+    "supply_draw_a": 1.986,
+    "wires": [
+     {
+      "rail_v": 3.3,
+      "amps": 0.252,
+      "awg": 28
+     },
+     {
+      "rail_v": 5.0,
+      "amps": 0.88,
+      "awg": 28
+     },
+     {
+      "rail_v": 12.0,
+      "amps": 1.473,
+      "awg": 26
+     }
+    ]
    },
-   "base": {},
+   "electronics enclosure": {},
    "laser_sensor": {
     "measures": [
      "distance"
@@ -188,73 +222,56 @@
     "sensing_method": [
      "laser"
     ]
-   },
-   "screen": {},
-   "button": {}
+   }
   },
+  "breakdown_items": [
+   {
+    "name": "camera",
+    "block": "imaging"
+   },
+   {
+    "name": "rotary axis",
+    "block": "rotary_axis"
+   },
+   {
+    "name": "frame or structure",
+    "block": "structure"
+   },
+   {
+    "name": "lighting",
+    "block": "illumination"
+   },
+   {
+    "name": "controller",
+    "block": "controller"
+   },
+   {
+    "name": "power",
+    "block": "power"
+   },
+   {
+    "name": "electronics enclosure",
+    "block": "enclosure"
+   },
+   {
+    "name": "laser_sensor",
+    "block": "sensing"
+   }
+  ],
   "assumptions": [
    {
-    "key": "rotary_load_kg",
-    "value": 0.5,
-    "unit": "kg",
-    "why": "the planner model's estimate for this project (typical small object mass)",
-    "source": "planner (estimate)"
-   },
-   {
-    "key": "platter_mass",
-    "value": 0.096,
-    "unit": "kg",
-    "why": "the printed platter's mass before its CAD exists (about 150 g for a 150 mm disc); the CAD mass replaces it",
-    "source": ""
-   },
-   {
-    "key": "view_step_deg",
-    "value": 15.0,
-    "unit": "deg",
-    "why": "the planner model's estimate for this project (fine enough steps for accurate 3D reconstruction)",
-    "source": "planner (estimate)"
-   },
-   {
-    "key": "rotary_rpm",
-    "value": 30.0,
-    "unit": "rpm",
-    "why": "the planner model's estimate for this project (balanced speed for scanning without blur)",
-    "source": "planner (estimate)"
-   },
-   {
-    "key": "rotary_accel_s",
-    "value": 0.5,
-    "unit": "s",
-    "why": "the planner model's estimate for this project (small object requires gentle acceleration to prevent vibration)",
-    "source": "planner (estimate)"
-   },
-   {
-    "key": "bearing_friction_mu",
-    "value": 0.01,
-    "unit": "1",
-    "why": "rolling friction coefficient of a ball-bearing turntable ring; ball bearings run near 0.0015 (SKF), a pressed-steel lazy susan is taken at 0.01 to be safe",
-    "source": ""
-   },
-   {
-    "key": "motor_torque_sf",
-    "value": 2.0,
-    "unit": "1",
-    "why": "torque margin over the worked-out need (stepper torque falls with speed and supply)",
-    "source": ""
-   },
-   {
     "key": "object_mm",
-    "value": 100.0,
+    "value": 100,
     "unit": "mm",
-    "why": "the planner model's estimate for this project (small objects generally fall within a few centimeters to a foot in size)",
-    "source": "planner (estimate)"
+    "why": "no object size in the request; a small object (100 mm) is assumed",
+    "source": ""
    },
    {
     "key": "accuracy_mm",
-    "value": 0.1,
+    "value": 0.5,
     "unit": "mm",
-    "why": "the planner model's estimate for this project (small objects typically require sub-millimeter resolution for good detail)",
-    "source": "planner (estimate)"
+    "why": "no accuracy in the request; 0.5 mm detail is assumed for a small-object scan",
+    "source": ""
    },
    {
     "key": "px_per_feature",
@@ -269,110 +286,177 @@
     "unit": "1",
     "why": "the object fills at most 1/1.3 of the frame width, so it stays in frame as it turns",
     "source": ""
+   },
+   {
+    "key": "camera_active_ma",
+    "value": 250,
+    "unit": "mA",
+    "why": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (: its listing states no active ma; camera modules draw 150 to 300 mA streaming",
+    "source": ""
+   },
+   {
+    "key": "rotary_load_kg",
+    "value": 1.0,
+    "unit": "kg",
+    "why": "no load mass in the request; up to 1 kg on the turntable is assumed",
+    "source": ""
+   },
+   {
+    "key": "platter_mass",
+    "value": 0.113,
+    "unit": "kg",
+    "why": "the printed platter's mass before its CAD exists (about 150 g for a 150 mm disc); the CAD mass replaces it",
+    "source": ""
+   },
+   {
+    "key": "view_step_deg",
+    "value": 10,
+    "unit": "deg",
+    "why": "photogrammetry needs heavy overlap between photos; 10 degree steps give 36 views per turn (see the capture guidance in the report)",
+    "source": ""
+   },
+   {
+    "key": "rotary_rpm",
+    "value": 3,
+    "unit": "rpm",
+    "why": "a slow turn (3 rpm) so the object does not shift between photos",
+    "source": ""
+   },
+   {
+    "key": "rotary_accel_s",
+    "value": 0.5,
+    "unit": "s",
+    "why": "time to reach speed from rest",
+    "source": ""
+   },
+   {
+    "key": "bearing_friction_mu",
+    "value": 0.01,
+    "unit": "1",
+    "why": "rolling friction coefficient of a ball-bearing turntable ring; ball bearings run near 0.0015 (SKF), a pressed-steel lazy susan is taken at 0.01 to be safe",
+    "source": ""
+   },
+   {
+    "key": "motor_torque_sf",
+    "value": 2.0,
+    "unit": "1",
+    "why": "torque margin over the worked-out need: stepper torque falls with speed, supply voltage and temperature, and a stepper that stalls loses its position",
+    "source": ""
+   },
+   {
+    "key": "stepper_torque_at_speed",
+    "value": 0.5,
+    "unit": "1",
+    "why": "a hybrid stepper's pull-out torque falls with speed; at the low speeds of a slider or turntable about half the holding torque is available (makers' torque-speed curves, e.g. Oriental Motor PKP series)",
+    "source": ""
+   },
+   {
+    "key": "microsteps",
+    "value": 16,
+    "unit": "1",
+    "why": "1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins)",
+    "source": ""
+   },
+   {
+    "key": "led_count",
+    "value": 8,
+    "unit": "LEDs",
+    "why": "eight addressable LEDs light a small subject or a lamp shade evenly (a ring of 8)",
+    "source": ""
+   },
+   {
+    "key": "led_active_ma",
+    "value": 20,
+    "unit": "mA",
+    "why": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: its listing states no active ma; a small LEDs board",
+    "source": ""
+   },
+   {
+    "key": "sensor_active_ma",
+    "value": 1.5,
+    "unit": "mA",
+    "why": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): its listing states no active ma; small digital sensor boards draw about a milliamp measuring",
+    "source": ""
+   },
+   {
+    "key": "sbc_active_ma",
+    "value": 400,
+    "unit": "mA",
+    "why": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
+    "source": ""
+   },
+   {
+    "key": "sbc_sleep_ua",
+    "value": 150,
+    "unit": "A",
+    "why": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "source": ""
    }
   ],
   "not_grounded": [],
   "layout": {
-   "material": "pla",
+   "material": "petg",
    "lid": "screws",
    "ports_face": "front",
-   "mount": "none",
+   "mount": "feet",
    "vents": true,
    "_source": {
-    "material": "model (agrees with the rules)",
+    "material": "model",
     "lid": "model (agrees with the rules)",
     "ports_face": "model",
-    "mount": "model",
+    "mount": "model (agrees with the rules)",
     "vents": "model (agrees with the rules)"
    }
   },
   "pins": {
-   "board": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",
+   "board": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
    "board_id": "raspberry-pi",
    "pins": [
     {
      "block": "rotary_axis",
-     "device": "JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) via its ULN2003 board",
-     "signal": "IN1",
+     "device": "A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN",
+     "signal": "STEP",
      "pin": "17",
      "bus": "GPIO",
      "logic_v": 3.3
     },
     {
      "block": "rotary_axis",
-     "device": "JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) via its ULN2003 board",
-     "signal": "IN2",
+     "device": "A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN",
+     "signal": "DIR",
      "pin": "27",
      "bus": "GPIO",
      "logic_v": 3.3
     },
     {
      "block": "rotary_axis",
-     "device": "JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) via its ULN2003 board",
-     "signal": "IN3",
+     "device": "A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN",
+     "signal": "EN",
      "pin": "22",
      "bus": "GPIO",
      "logic_v": 3.3
     },
     {
-     "block": "rotary_axis",
-     "device": "JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) via its ULN2003 board",
-     "signal": "IN4",
+     "block": "illumination",
+     "device": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+     "signal": "signal",
      "pin": "23",
      "bus": "GPIO",
-     "logic_v": 3.3
-    },
-    {
-     "block": "illumination",
-     "device": "Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463)",
-     "signal": "signal",
-     "pin": "24",
-     "bus": "GPIO",
-     "logic_v": 5.0
+     "logic_v": 4.0
     },
     {
      "block": "sensing",
-     "device": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
+     "device": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
      "signal": "SDA",
      "pin": "2",
      "bus": "I2C (shared)"
     },
     {
      "block": "sensing",
-     "device": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
+     "device": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
      "signal": "SCL",
      "pin": "3",
      "bus": "I2C (shared)"
-    },
-    {
-     "block": "display",
-     "device": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
-     "signal": "SDA",
-     "pin": "2",
-     "bus": "I2C (shared)"
-    },
-    {
-     "block": "display",
-     "device": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
-     "signal": "SCL",
-     "pin": "3",
-     "bus": "I2C (shared)"
-    },
-    {
-     "block": "user_input",
-     "device": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
-     "signal": "button 1",
-     "pin": "25",
-     "bus": "GPIO",
-     "logic_v": 3.3
-    },
-    {
-     "block": "user_input",
-     "device": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
-     "signal": "button 2",
-     "pin": "5",
-     "bus": "GPIO",
-     "logic_v": 3.3
     }
    ],
    "source": "Raspberry Pi GPIO pinout (BCM numbering), raspberrypi.com documentation",
@@ -384,7 +468,7 @@
     "name": "enclosure_box",
     "title": "printed enclosure box",
     "sub": "enclosure",
-    "material": "pla",
+    "material": "petg",
     "qty": 1,
     "step": 2,
     "color": "#2d9cdb",
@@ -396,33 +480,30 @@
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     140.0,
-     105.6,
-     39.0
+     91.0,
+     91.0,
+     34.0
     ],
     "outer_mm": [
-     144.8,
-     110.4,
-     41.4
+     95.8,
+     95.8,
+     36.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
      {
-      "what": "USB",
-      "face": "front",
-      "size_mm": [
-       14,
-       9
-      ]
-     },
-     {
-      "what": "cable: Raspberry Pi Camera Module 3 (standard, IMX708, autofocus)",
+      "what": "cable: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))",
       "face": "front",
       "d_mm": 7
      },
      {
-      "what": "cable: Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463)",
+      "what": "cable: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+      "face": "front",
+      "d_mm": 7
+     },
+     {
+      "what": "cable: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
       "face": "front",
       "d_mm": 7
      },
@@ -431,184 +512,143 @@
       "face": "left and right"
      }
     ],
-    "standoffs": [
-     {
-      "part": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",
-      "at": [
-       -55.5,
-       -47.3
-      ],
-      "board_hole_mm": 3.2,
-      "pilot_mm": 2.5,
-      "screw": "M3"
-     },
-     {
-      "part": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",
-      "at": [
-       2.5,
-       -47.3
-      ],
-      "board_hole_mm": 3.2,
-      "pilot_mm": 2.5,
-      "screw": "M3"
-     },
-     {
-      "part": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",
-      "at": [
-       -55.5,
-       -24.299999999999997
-      ],
-      "board_hole_mm": 3.2,
-      "pilot_mm": 2.5,
-      "screw": "M3"
-     },
-     {
-      "part": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",
-      "at": [
-       2.5,
-       -24.299999999999997
-      ],
-      "board_hole_mm": 3.2,
-      "pilot_mm": 2.5,
-      "screw": "M3"
-     }
-    ],
+    "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "<workdir>\\scan2\\cad\\enclosure_box.step",
-    "stl_file": "<workdir>\\scan2\\cad\\enclosure_box.stl",
-    "volume_cm3": 91.5,
-    "mass_g": 113.5,
-    "price_each": 2.72,
+    "step_file": "runs\\replay-general-scanner\\cad\\enclosure_box.step",
+    "stl_file": "runs\\replay-general-scanner\\cad\\enclosure_box.stl",
+    "volume_cm3": 57.6,
+    "mass_g": 72.0,
+    "price_each": 1.73,
     "infill": 0.25,
     "bbox_mm": [
-     144.8,
-     110.4,
-     41.4
+     95.8,
+     95.8,
+     36.4
     ],
-    "wall_measured_mm": 1.95
+    "wall_measured_mm": 2.0
    },
    {
     "name": "enclosure_lid",
     "title": "printed enclosure lid",
     "sub": "enclosure",
-    "material": "pla",
+    "material": "petg",
     "qty": 1,
     "step": 6,
     "color": "#56ccf2",
     "pos": [
      0,
      0,
-     41.4
+     36.4
     ],
     "rot": 0.0,
     "kind": "print",
     "lid_t_mm": 3.2,
     "screw_clearance_mm": 3.4,
-    "step_file": "<workdir>\\scan2\\cad\\enclosure_lid.step",
-    "stl_file": "<workdir>\\scan2\\cad\\enclosure_lid.stl",
-    "volume_cm3": 43.98,
-    "mass_g": 48.4,
-    "price_each": 1.16,
+    "step_file": "runs\\replay-general-scanner\\cad\\enclosure_lid.step",
+    "stl_file": "runs\\replay-general-scanner\\cad\\enclosure_lid.stl",
+    "volume_cm3": 32.2,
+    "mass_g": 35.7,
+    "price_each": 0.86,
     "infill": 0.25,
     "bbox_mm": [
-     144.8,
-     110.4,
-     6.2
+     95.8,
+     95.8,
+     14.2
     ],
-    "wall_measured_mm": 2.0
+    "wall_measured_mm": 2.4
    },
    {
     "name": "platter",
-    "title": "printed turntable platter, 120 mm",
-    "sub": "turntable",
-    "material": "pla",
+    "title": "printed turntable platter, 130 mm",
+    "sub": "rotary axis",
+    "material": "petg",
     "qty": 1,
     "step": 7,
     "color": "#f2b134",
     "pos": [
      0,
      0,
-     52.6
+     48.2
     ],
     "rot": 0.0,
     "kind": "print",
-    "diameter_mm": 120,
+    "diameter_mm": 130,
     "bore_mm": 5.3,
-    "hub_d_mm": 11.4,
-    "bearing_bore_mm": 54.0,
-    "step_file": "<workdir>\\scan2\\cad\\platter.step",
-    "stl_file": "<workdir>\\scan2\\cad\\platter.stl",
-    "volume_cm3": 36.94,
-    "mass_g": 39.3,
-    "price_each": 0.94,
+    "hub_d_mm": 9.7,
+    "bearing_bore_mm": 10.0,
+    "step_file": "runs\\replay-general-scanner\\cad\\platter.step",
+    "stl_file": "runs\\replay-general-scanner\\cad\\platter.stl",
+    "volume_cm3": 42.57,
+    "mass_g": 45.8,
+    "price_each": 1.1,
     "infill": 0.25,
     "bbox_mm": [
-     120.1,
-     120.1,
-     14.1
+     130.1,
+     130.1,
+     12.1
     ],
-    "wall_measured_mm": 3.0
+    "wall_measured_mm": 2.2
    },
    {
     "name": "camera_tower",
     "title": "printed camera arm and column",
-    "sub": "camera mount",
-    "material": "pla",
+    "sub": "frame or structure",
+    "material": "petg",
     "qty": 1,
     "step": 8,
     "color": "#9b51e0",
     "pos": [
      0,
-     -56.199999999999996,
+     -48.9,
      0
     ],
     "rot": 0.0,
     "kind": "print",
-    "distance_mm": 165.0,
-    "camera_height_mm": 104.6,
-    "reach_mm": 114.8,
-    "step_file": "<workdir>\\scan2\\cad\\camera_tower.step",
-    "stl_file": "<workdir>\\scan2\\cad\\camera_tower.stl",
-    "volume_cm3": 56.66,
-    "mass_g": 41.4,
-    "price_each": 0.99,
+    "distance_mm": 87.9,
+    "camera_height_mm": 99.6,
+    "reach_mm": 45.0,
+    "step_file": "runs\\replay-general-scanner\\cad\\camera_tower.step",
+    "stl_file": "runs\\replay-general-scanner\\cad\\camera_tower.stl",
+    "volume_cm3": 43.38,
+    "mass_g": 31.2,
+    "price_each": 0.75,
     "infill": 0.25,
     "bbox_mm": [
      50.0,
-     117.8,
-     124.6
+     48.0,
+     119.6
     ],
-    "wall_measured_mm": 3.78
+    "wall_measured_mm": 6.0
    }
   ],
   "learned_used": [],
   "requirements": [
    {
-    "id": "FUNC-TURNTABLE",
-    "label": "Function: turntable",
-    "words": "turns the object in steps so the camera sees every side",
-    "rule": "a part that does it, passing its checks",
-    "measured": "JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11), Rockler 4\" square low-profile lazy Susan bearing (Item #28969)",
-    "unit": "",
-    "by": "rotary_axis",
-    "ok": true,
-    "source": "breakdown"
-   },
-   {
     "id": "FUNC-CAMERA",
     "label": "Function: camera",
-    "words": "takes the overlapping photos the 3D model is reconstructed from (photogrammetry)",
+    "words": "takes images with the resolution the job needs",
     "rule": "a part that does it, passing its checks",
-    "measured": "Raspberry Pi Camera Module 3 (standard, IMX708, autofocus)",
+    "measured": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))",
     "unit": "",
     "by": "imaging",
     "ok": true,
     "source": "breakdown"
    },
    {
-    "id": "FUNC-CAMERA-MOUNT",
-    "label": "Function: camera mount",
-    "words": "holds the camera at the distance and height that fits the object in frame",
+    "id": "FUNC-ROTARY-AXIS",
+    "label": "Function: rotary axis",
+    "words": "turns a load to a position or at a speed",
+    "rule": "a part that does it, passing its checks",
+    "measured": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), A4988 Stepper Driver (Filastruder (Shop))",
+    "unit": "",
+    "by": "rotary_axis",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-FRAME-OR-STRUCTURE",
+    "label": "Function: frame or structure",
+    "words": "carries the loads and holds the other parts where they work",
     "rule": "printed parts that pass their strength and print checks",
     "measured": "printed camera arm and column",
     "unit": "",
@@ -619,9 +659,9 @@
    {
     "id": "FUNC-LIGHTING",
     "label": "Function: lighting",
-    "words": "even light without hard shadows, so the photos match from view to view",
+    "words": "lights the subject or the room",
     "rule": "a part that does it, passing its checks",
-    "measured": "Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463)",
+    "measured": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
     "unit": "",
     "by": "illumination",
     "ok": true,
@@ -630,215 +670,482 @@
    {
     "id": "FUNC-LASER_SENSOR",
     "label": "Function: laser_sensor",
-    "words": "measures the distance to the object's surface to calculate depth data.",
+    "words": "measures the distance to the object's surface to calculate depth data for the scan.",
     "rule": "a part that does it, passing its checks",
-    "measured": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
+    "measured": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
     "unit": "",
     "by": "sensing",
     "ok": true,
     "source": "breakdown"
-   },
-   {
-    "id": "FUNC-SCREEN",
-    "label": "Function: screen",
-    "words": "shows the live scan progress and the final 3D model to the user.",
-    "rule": "a part that does it, passing its checks",
-    "measured": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
-    "unit": "",
-    "by": "display",
-    "ok": true,
-    "source": "breakdown"
-   },
-   {
-    "id": "FUNC-BUTTON",
-    "label": "Function: button",
-    "words": "lets the user start, stop, or reset the scanning process.",
-    "rule": "a part that does it, passing its checks",
-    "measured": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
-    "unit": "",
-    "by": "user_input",
-    "ok": true,
-    "source": "breakdown"
    }
   ],
-  "unpriced": []
+  "unpriced": [],
+  "fit": [
+   {
+    "rule": "driver-supply",
+    "what": "the motor supply is inside the motor driver's input range",
+    "a": "wall supply",
+    "b": "motor driver",
+    "a_part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "b_part": "A4988 Stepper Driver (Filastruder (Shop))",
+    "a_values": [
+     12.0
+    ],
+    "b_values": [],
+    "key": "output_v",
+    "status": "not shown",
+    "note": "motor driver listing does not state its output_v; check it matches before buying"
+   }
+  ],
+  "erc": [
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": false,
+    "severity": "warn",
+    "sub": "camera",
+    "part": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))",
+    "detail": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (: its listing states no supply voltage; it is wired to the 3.3 V rail: check its page"
+   },
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": false,
+    "severity": "warn",
+    "sub": "rotary axis",
+    "part": "A4988 Stepper Driver (Filastruder (Shop))",
+    "detail": "A4988 Stepper Driver (Filastruder (Shop)): its listing states no supply voltage; it is wired to the 12 V rail: check its page"
+   },
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": true,
+    "severity": "info",
+    "sub": "lighting",
+    "part": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+    "detail": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: on the 5 V rail; its listing states 4-7 V"
+   },
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": true,
+    "severity": "info",
+    "sub": "controller",
+    "part": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
+    "detail": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: on the 5 V rail; its listing states 5 V"
+   },
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": true,
+    "severity": "info",
+    "sub": "laser_sensor",
+    "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+    "detail": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): on the 3.3 V rail; its listing states 3.3-5 V"
+   },
+   {
+    "id": "ERC-RAIL-CURRENT",
+    "what": "what every rail must deliver is within what its source is rated for, derated",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "detail": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 T: 1.99 A peak against 3 A x 0.8"
+   },
+   {
+    "id": "ERC-RAIL-CURRENT",
+    "what": "what every rail must deliver is within what its source is rated for, derated",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
+    "detail": "LM2596 Step-Down Adjustable DC-DC Switching Buck C: 1.13 A on the low rails against 3 A x 0.8"
+   },
+   {
+    "id": "ERC-LOGIC-OVERVOLTAGE",
+    "what": "no part drives a signal above what the controller's pins take",
+    "ok": true,
+    "severity": "info",
+    "sub": "laser_sensor",
+    "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+    "detail": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) drives 5 V into 3.3 V pins; a level shifter is between them"
+   },
+   {
+    "id": "ERC-INDUCTIVE-SWITCH",
+    "what": "motors, pumps, fans, solenoids and heaters are switched by a driver or a MOSFET stage, never by a logic pin",
+    "ok": true,
+    "severity": "info",
+    "sub": "rotary axis",
+    "part": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))",
+    "detail": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly"
+   },
+   {
+    "id": "ERC-DRIVER-CURRENT",
+    "what": "the motor driver delivers the current the motor draws",
+    "ok": true,
+    "severity": "info",
+    "sub": "rotary axis",
+    "part": "A4988 Stepper Driver (Filastruder (Shop))",
+    "detail": "A4988 Stepper Driver (Filastruder (Shop)): 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1"
+   },
+   {
+    "id": "ERC-PIN-BUDGET",
+    "what": "the controller has the pins and buses the design wires to it",
+    "ok": true,
+    "severity": "info",
+    "sub": "controller",
+    "part": null,
+    "detail": "6 signals, each on its own pin of the 52Pi Raspberry Pi Zero 2 W Quad-core 64-"
+   },
+   {
+    "id": "ERC-I2C-ADDRESS",
+    "what": "no two parts on one I2C bus answer at the same address",
+    "ok": true,
+    "severity": "info",
+    "sub": "laser_sensor",
+    "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+    "detail": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) at 0x29"
+   },
+   {
+    "id": "ERC-CONNECTOR-CURRENT",
+    "what": "each power connector is rated for the current through it",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "detail": "ALITOVE 12V 3A Power Supply Adapter - DC: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A"
+   },
+   {
+    "id": "ERC-CONNECTOR-CURRENT",
+    "what": "each power connector is rated for the current through it",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
+    "detail": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A"
+   },
+   {
+    "id": "ERC-WIRE-GAUGE",
+    "what": "each power wire is thick enough for the current it carries",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": null,
+    "detail": "3.3 V rail, 0.25 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+   },
+   {
+    "id": "ERC-WIRE-GAUGE",
+    "what": "each power wire is thick enough for the current it carries",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": null,
+    "detail": "5 V rail, 0.88 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+   },
+   {
+    "id": "ERC-WIRE-GAUGE",
+    "what": "each power wire is thick enough for the current it carries",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": null,
+    "detail": "12 V rail, 1.47 A peak: 26 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+   }
+  ],
+  "verification": {
+   "verified": true,
+   "table": {
+    "camera": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "warn",
+     "mechanical": "pass",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "rotary axis": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "pass",
+     "fit": "not run",
+     "electrical": "warn",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "frame or structure": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "lighting": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "pass",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "controller": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "pass",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "power": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "pass",
+     "fit": "warn",
+     "electrical": "pass",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "electronics enclosure": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "laser_sensor": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "pass",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "(design)": {
+     "requirements": "pass",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "warn",
+     "firmware": "pass",
+     "record": "pass"
+    }
+   }
+  }
  },
  "bom": [
   {
-   "ref": "motor",
-   "name": "JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11)",
-   "qty": 1,
-   "unit_price": 6.25,
-   "mass_g": 0.0,
-   "source": "https://www.robotshop.com/products/jsumo-uln2003a-stepper-motor-kit",
-   "kind": "buy",
-   "note": "cheapest motor (with its driver) giving 1.35 N*cm and fine enough steps",
-   "total": 6.25
-  },
-  {
-   "ref": "bearing",
-   "name": "Rockler 4\" square low-profile lazy Susan bearing (Item #28969)",
-   "qty": 1,
-   "unit_price": 9.99,
-   "mass_g": 0.0,
-   "source": "https://rockler.com/low-profile-lazy-susans",
-   "kind": "buy",
-   "note": "carries the platter's weight",
-   "total": 9.99
-  },
-  {
    "ref": "camera module",
-   "name": "Raspberry Pi Camera Module 3 (standard, IMX708, autofocus)",
+   "name": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))",
    "qty": 1,
-   "unit_price": 29.25,
+   "unit_price": 10.52,
    "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/5657",
+   "source": "https://www.robotshop.com/products/arducam-imx219-wide-angle-camera-module?variant=42359164567713&_gsid=xhPG4p1jvq4L&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "cheapest camera (with what it needs to run) resolving 0.1 mm",
-   "total": 29.25
+   "note": "cheapest camera (with what it needs to run) resolving 0.5 mm",
+   "total": 10.52
   },
   {
-   "ref": "LEDs",
-   "name": "Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463)",
+   "ref": "motor",
+   "name": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))",
    "qty": 1,
-   "unit_price": 9.95,
-   "mass_g": 3.03,
-   "source": "https://www.adafruit.com/product/1463",
+   "unit_price": 10.0,
+   "mass_g": 300.0,
+   "source": "https://www.cloudraylaser.com/products/cloudray-40mm-0-42n-m-1-7a-2-phase-nema17-open-loop-stepper-motor-with-4-lead-cable?variant=40948984381601&_gsid=KyjBSFkgf9yu&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "cheapest addressable LEDs",
-   "total": 9.95
+   "note": "cheapest stepper (with its driver) giving 0.295 N*cm",
+   "total": 10.0
   },
   {
-   "ref": "controller board",
-   "name": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)",
-   "qty": 1,
-   "unit_price": 19.8,
-   "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/6008",
-   "kind": "buy",
-   "note": "cheapest board with the pins, buses and radio needed",
-   "total": 19.8
-  },
-  {
-   "ref": "microsdhc",
-   "name": "SanDisk Ultra microSDHC 32 GB, Class 10 / UHS-I U1, blank (PiShop.us SKU 964)",
-   "qty": 1,
-   "unit_price": 13.95,
-   "mass_g": 0.0,
-   "source": "https://www.pishop.us/product/microsd-card-32-gb-class-10-blank/",
-   "kind": "buy",
-   "note": "the operating system card",
-   "total": 13.95
-  },
-  {
-   "ref": "level shifter",
-   "name": "4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit)",
-   "qty": 1,
-   "unit_price": 3.95,
-   "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/757",
-   "kind": "buy",
-   "note": "5 V I2C parts on the 3.3 V bus; found by a one-time lookup",
-   "total": 3.95
-  },
-  {
-   "ref": "level shifter",
-   "name": "74AHCT125 Quad Level-Shifter, 3 V to 5 V (Adafruit #1787)",
+   "ref": "motor driver",
+   "name": "A4988 Stepper Driver (Filastruder (Shop))",
    "qty": 1,
    "unit_price": 1.5,
-   "mass_g": 0.9,
-   "source": "https://www.adafruit.com/product/1787",
+   "mass_g": 0.0,
+   "source": "https://www.filastruder.com/products/a4988-stepper-driver?variant=33231174927&_gsid=VDUtxDDVNmir&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "lifts the LED data line from 3.3 V to 5 V (WS2812 input high is 0.7 x VDD)",
+   "note": "drives this motor",
    "total": 1.5
   },
   {
-   "ref": "USB supply",
-   "name": "5V 2.5A Switching Power Supply with 20AWG MicroUSB Cable (Adafruit #1995)",
+   "ref": "bearing",
+   "name": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))",
    "qty": 1,
-   "unit_price": 8.25,
-   "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/1995",
+   "unit_price": 0.98,
+   "mass_g": 19.05088,
+   "source": "https://pgnbearings.com/products/6000-zz-ball-bearing?variant=20475718172785&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "5 V for everything, into the controller's USB port",
-   "total": 8.25
+   "note": "carries the platter's weight",
+   "total": 0.98
+  },
+  {
+   "ref": "LEDs",
+   "name": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+   "qty": 1,
+   "unit_price": 1.99,
+   "mass_g": 0.0,
+   "source": "https://central3dprinting.com/products/stealthmax-v2-ws2812-7-bit-5050-led-rgb-ring-with-integrated-drivers?variant=46419457310976&_gsid=eqyQZbyruVon&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "8 addressable LEDs",
+   "total": 1.99
+  },
+  {
+   "ref": "controller board",
+   "name": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
+   "qty": 1,
+   "unit_price": 5.09,
+   "mass_g": 0.0,
+   "source": "https://52pi.com/products/raspberry-pi-zero-2-w-quad-core-64-bit-cortex-a53-bluetooth-ble-wifi?variant=42536774598808&_gsid=6rVsHbJYhSGb&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "cheapest board with the pins, buses and radio needed",
+   "total": 5.09
+  },
+  {
+   "ref": "microSD card",
+   "name": "KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop))",
+   "qty": 1,
+   "unit_price": 5.99,
+   "mass_g": 0.0,
+   "source": "https://downtowncellular.com/products/kingston-micro-sd-memory-card-32gb?variant=45228820955322&_gsid=iLGYJXMpVyuj&utm_source=shopify&utm_medium=catalog",
+   "kind": "run",
+   "note": "the operating system card; shipping not stated by the shop: added at checkout",
+   "total": 5.99
+  },
+  {
+   "ref": "camera cable",
+   "name": "Camera Cable Adapter (Pimoroni Ltd (Shop))",
+   "qty": 1,
+   "unit_price": 2.0,
+   "mass_g": 0.0,
+   "source": "https://shop.pimoroni.com/products/camera-cable-adapter?variant=3031293263882&_gsid=zUujFfSJ9egv&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "the Zero's smaller camera connector needs its own cable; shipping not stated by the shop: added at checkout",
+   "total": 2.0
+  },
+  {
+   "ref": "level shifter",
+   "name": "Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop))",
+   "qty": 1,
+   "unit_price": 1.1,
+   "mass_g": 0.0,
+   "source": "https://www.addicore.com/products/bi-directional-logic-level-converter-4-channel?variant=45759488360765&_gsid=1uXdwEC1TGej&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "5 V parts drive lines back into 3.3 V pins (rules/electrical.json ERC-LOGIC-OVERVOLTAGE); shipping not stated by the shop: added at checkout",
+   "total": 1.1
+  },
+  {
+   "ref": "level shifter",
+   "name": "10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (Si Tai Electronic Components Store (Shop))",
+   "qty": 1,
+   "unit_price": 1.18,
+   "mass_g": 0.0,
+   "source": "https://www.hengtaiyi.net/products/1005006316867573?variant=42102379085895&_gsid=adFFbn7Wg728&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); shipping not stated by the shop: added at checkout",
+   "total": 1.18
+  },
+  {
+   "ref": "wall supply",
+   "name": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+   "qty": 1,
+   "unit_price": 12.99,
+   "mass_g": 140.613635,
+   "source": "https://alitove.com/products/alitove-12v-3a-power-supply-adapter-dc-12v-10-tips?variant=47145202417975&_gsid=RuKp1vjk9r3T&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "12 V for the motors; the logic runs from a 5 V buck",
+   "total": 12.99
+  },
+  {
+   "ref": "DC jack",
+   "name": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
+   "qty": 1,
+   "unit_price": 0.5,
+   "mass_g": 0.0,
+   "source": "https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "the supply plugs in here; shipping not stated by the shop: added at checkout",
+   "total": 0.5
+  },
+  {
+   "ref": "5 V regulator",
+   "name": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
+   "qty": 1,
+   "unit_price": 2.48,
+   "mass_g": 0.0,
+   "source": "https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "5 V for the logic from the 12 V supply",
+   "total": 2.48
   },
   {
    "ref": "sensor",
-   "name": "Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317)",
+   "name": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
    "qty": 1,
-   "unit_price": 14.95,
-   "mass_g": 1.3,
-   "source": "https://www.adafruit.com/product/3317",
-   "kind": "buy",
-   "note": "part of the cheapest set that covers the quantities; this one: distance",
-   "total": 14.95
-  },
-  {
-   "ref": "display",
-   "name": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
-   "qty": 1,
-   "unit_price": 11.9,
+   "unit_price": 4.16,
    "mass_g": 0.0,
-   "source": "https://www.dfrobot.com/product-135.html",
+   "source": "https://zpaxo.com/products/gy-530-vl53l0x-tof-laser-ranging-sensor-module?variant=54265762119990&_gsid=FR5WVAYD7FwC&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "cheapest display that shows a line of readings",
-   "total": 11.9
-  },
-  {
-   "ref": "buttons",
-   "name": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
-   "qty": 2,
-   "unit_price": 2.5,
-   "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/367",
-   "kind": "buy",
-   "note": "2 push buttons",
-   "total": 5.0
+   "note": "measures distance",
+   "total": 4.16
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PLA, 114 g)",
+   "name": "printed enclosure box (PETG, 72 g)",
    "qty": 1,
-   "unit_price": 2.72,
-   "mass_g": 113.5,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 1.73,
+   "mass_g": 72.0,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 2.72
+   "total": 1.73
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PLA, 48 g)",
+   "name": "printed enclosure lid (PETG, 36 g)",
    "qty": 1,
-   "unit_price": 1.16,
-   "mass_g": 48.4,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 0.86,
+   "mass_g": 35.7,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.16
+   "total": 0.86
   },
   {
    "ref": "platter",
-   "name": "printed turntable platter, 120 mm (PLA, 39 g)",
+   "name": "printed turntable platter, 130 mm (PETG, 46 g)",
    "qty": 1,
-   "unit_price": 0.94,
-   "mass_g": 39.3,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 1.1,
+   "mass_g": 45.8,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.94
+   "total": 1.1
   },
   {
    "ref": "camera_tower",
-   "name": "printed camera arm and column (PLA, 41 g)",
+   "name": "printed camera arm and column (PETG, 31 g)",
    "qty": 1,
-   "unit_price": 0.99,
-   "mass_g": 41.4,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 0.75,
+   "mass_g": 31.2,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.99
+   "total": 0.75
   },
   {
    "ref": "M3 HEAT-SET INSERT",
@@ -859,8 +1166,19 @@
    "mass_g": 0,
    "source": "https://www.pololu.com/product/1076/specs",
    "kind": "hardware",
-   "note": "8 used (4 lid screws and 4 board screws); a pack of 25",
+   "note": "4 used (4 lid screws); a pack of 25",
    "total": 2.38
+  },
+  {
+   "ref": "RUBBER FEET",
+   "name": "Little rubber bumper feet, pack of 4 (Adafruit 550)",
+   "qty": 1,
+   "unit_price": 0.95,
+   "mass_g": 0,
+   "source": "https://www.adafruit.com/product/550",
+   "kind": "hardware",
+   "note": "4 used (under the box); a pack of 4",
+   "total": 0.95
   },
   {
    "ref": "M3X12",
@@ -874,25 +1192,37 @@
    "total": 2.38
   }
  ],
- "cost_usd": 151.26,
+ "cost_usd": 70.59,
  "checks": [
-  {
-   "id": "SEL-TURNTABLE-TORQUE",
-   "ok": true,
-   "message": "turntable: JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) meets the 1.35 N*cm need (worked-out 0.674 N*cm x 2)",
-   "stage": "selection",
-   "severity": "info",
-   "value": null,
-   "limit": null
-  },
   {
    "id": "SEL-CAMERA-DETAIL",
    "ok": true,
-   "message": "Raspberry Pi Camera Module 3 (standard, IMX708, autofocus): 0.0488 mm per pixel at 170 mm resolves 0.1 mm features",
+   "message": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)): 0.0516 mm per pixel at 61 mm resolves 0.5 mm features",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "camera"
+  },
+  {
+   "id": "SEL-ROTARY-AXIS-TORQUE",
+   "ok": true,
+   "message": "rotary axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)) meets the 0.295 N*cm need (worked-out 0.148 N*cm x 2)",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": "rotary axis"
+  },
+  {
+   "id": "IO-GY-530-VL53L0X-TOF-LAS",
+   "ok": false,
+   "message": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring",
+   "stage": "selection",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": "laser_sensor"
   },
   {
    "id": "SEL-LASER-SENSOR-METHOD",
@@ -901,52 +1231,58 @@
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "laser_sensor"
   },
   {
    "id": "SEL-LASER-SENSOR-COVER",
    "ok": true,
-   "message": "laser_sensor: Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317) measure distance",
+   "message": "laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) measure distance",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
-  },
-  {
-   "id": "SEL-FOUND-LEVEL-SHIFTER",
-   "ok": true,
-   "message": "controller: level shifter not in the catalog; found 4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit) at $3.95 (cache (2026-11-29)): name says level shift or level-shift or logic level; name says i2c or bss138 or bi-directional or bidirectional",
-   "stage": "selection",
-   "severity": "info",
-   "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "laser_sensor"
   },
   {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008): 9 GPIO and 0 ADC needed",
+   "message": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop)): 6 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "controller"
   },
   {
    "id": "SEL-POWER",
    "ok": true,
-   "message": "wall supply for 8.7 W peak",
+   "message": "wall supply for 22.9 W peak",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "power"
+  },
+  {
+   "id": "SEL-FIT-DRIVER-SUPPLY-1",
+   "ok": false,
+   "message": "the motor supply is inside the motor driver's input range: wall supply [12.0] / motor driver not stated (motor driver listing does not state its output_v; check it matches before buying)",
+   "stage": "selection",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 144.8 x 110.4 x 41.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 95.8 x 95.8 x 36.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-ENCLOSURE_BOX",
@@ -955,25 +1291,28 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: thinnest measured wall 1.95 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "message": "printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 144.8 x 110.4 x 6.2 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 95.8 x 95.8 x 14.2 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-ENCLOSURE_LID",
@@ -982,52 +1321,58 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "message": "printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-PLATTER",
    "ok": true,
-   "message": "printed turntable platter, 120 mm: 120.1 x 120.1 x 14.1 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed turntable platter, 130 mm: 130.1 x 130.1 x 12.1 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-PLATTER",
    "ok": true,
-   "message": "printed turntable platter, 120 mm: 1 solid, valid B-rep",
+   "message": "printed turntable platter, 130 mm: 1 solid, valid B-rep",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-PLATTER",
    "ok": true,
-   "message": "printed turntable platter, 120 mm: thinnest measured wall 3.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "message": "printed turntable platter, 130 mm: thinnest measured wall 2.20 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-CAMERA_TOWER",
    "ok": true,
-   "message": "printed camera arm and column: 50 x 117.8 x 124.6 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed camera arm and column: 50 x 48 x 119.6 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-CAMERA_TOWER",
@@ -1036,16 +1381,18 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-CAMERA_TOWER",
    "ok": true,
-   "message": "printed camera arm and column: thinnest measured wall 3.78 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "message": "printed camera arm and column: thinnest measured wall 6.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-FIT-BOARDS",
@@ -1054,16 +1401,18 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-HOLES",
    "ok": true,
-   "message": "4 board mounting holes land on standoffs with M3 pilot holes (2.5 mm, cadforge fastener table)",
+   "message": "no board with published mounting holes; boards sit on the floor on foam tape",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-INT",
@@ -1072,7 +1421,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SHAFT",
@@ -1081,92 +1431,212 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 4.5/10: The purple vertical support arm appears to lack a clear mounting interface or fastener hole to attach securely to the blue base.; The yellow circular platform has no visible support structure underneath, risking warping or collapse during printing.; The grey rectangular component under the yellow disk seems to be floating without any defined connection to the blue base.; The overall proportions of the purple arm relative to the base suggest it may be too thin and prone to bending under load.; There are no visible holes or alignment features on the blue base to ensure the purple arm is positioned correctly during assembly.",
+   "message": "vision model scored the renders 3/10: The purple vertical arm has no visible mounting points or structural connection to the blue base, making it appear to float.; The yellow circular platform lacks any defined mounting interface or bearing surface, so it is unclear how it will be secured to the blue layer.; The purple foot at the bottom of the arm has no corresponding hole or slot in the blue base to allow for assembly.; The overall proportions are unbalanced; the arm is disproportionately tall and thin compared to the base, which may lead to instability.; There are no visible holes or alignment features on the blue base to match the purple arm's foot, suggesting a lack of fit.",
    "stage": "review",
    "severity": "warn",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-1",
+   "ok": false,
+   "message": "camera: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (: its listing states no supply voltage; it is wired to the 3.3 V rail: check its page",
+   "stage": "electrical",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-2",
+   "ok": false,
+   "message": "rotary axis: A4988 Stepper Driver (Filastruder (Shop)): its listing states no supply voltage; it is wired to the 12 V rail: check its page",
+   "stage": "electrical",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-3",
+   "ok": true,
+   "message": "lighting: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: on the 5 V rail; its listing states 4-7 V",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-4",
+   "ok": true,
+   "message": "controller: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: on the 5 V rail; its listing states 5 V",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-5",
+   "ok": true,
+   "message": "laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): on the 3.3 V rail; its listing states 3.3-5 V",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-RAIL-CURRENT-6",
+   "ok": true,
+   "message": "power: ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 T: 1.99 A peak against 3 A x 0.8",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-RAIL-CURRENT-7",
+   "ok": true,
+   "message": "power: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 1.13 A on the low rails against 3 A x 0.8",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-LOGIC-OVERVOLTAGE-8",
+   "ok": true,
+   "message": "laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) drives 5 V into 3.3 V pins; a level shifter is between them",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-INDUCTIVE-SWITCH-9",
+   "ok": true,
+   "message": "rotary axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-DRIVER-CURRENT-10",
+   "ok": true,
+   "message": "rotary axis: A4988 Stepper Driver (Filastruder (Shop)): 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-PIN-BUDGET-11",
+   "ok": true,
+   "message": "controller: 6 signals, each on its own pin of the 52Pi Raspberry Pi Zero 2 W Quad-core 64-",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-I2C-ADDRESS-12",
+   "ok": true,
+   "message": "laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) at 0x29",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-13",
+   "ok": true,
+   "message": "power: ALITOVE 12V 3A Power Supply Adapter - DC: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-14",
+   "ok": true,
+   "message": "power: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-WIRE-GAUGE-15",
+   "ok": true,
+   "message": "power: 3.3 V rail, 0.25 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-WIRE-GAUGE-16",
+   "ok": true,
+   "message": "power: 5 V rail, 0.88 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-WIRE-GAUGE-17",
+   "ok": true,
+   "message": "power: 12 V rail, 1.47 A peak: 26 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
   }
  ],
  "files": {
-  "render_iso": "<workdir>\\scan2\\renders\\assembly_iso.png",
-  "render_front": "<workdir>\\scan2\\renders\\assembly_front.png",
-  "render_top": "<workdir>\\scan2\\renders\\assembly_top.png",
-  "render_exploded": "<workdir>\\scan2\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "<workdir>\\scan2\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "<workdir>\\scan2\\renders\\part_enclosure_lid.png",
-  "render_part_platter": "<workdir>\\scan2\\renders\\part_platter.png",
-  "render_part_camera_tower": "<workdir>\\scan2\\renders\\part_camera_tower.png",
-  "firmware": "<workdir>\\scan2\\firmware\\scan.py",
-  "report": "<workdir>\\scan2\\project_report.pdf",
-  "build_book": "<workdir>\\scan2\\manual\\build_book.pdf"
+  "render_iso": "runs\\replay-general-scanner\\renders\\assembly_iso.png",
+  "render_front": "runs\\replay-general-scanner\\renders\\assembly_front.png",
+  "render_top": "runs\\replay-general-scanner\\renders\\assembly_top.png",
+  "render_exploded": "runs\\replay-general-scanner\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "runs\\replay-general-scanner\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "runs\\replay-general-scanner\\renders\\part_enclosure_lid.png",
+  "render_part_platter": "runs\\replay-general-scanner\\renders\\part_platter.png",
+  "render_part_camera_tower": "runs\\replay-general-scanner\\renders\\part_camera_tower.png",
+  "firmware": "runs\\replay-general-scanner\\firmware\\scan.py",
+  "report": "runs\\replay-general-scanner\\project_report.pdf",
+  "build_book": "runs\\replay-general-scanner\\manual\\build_book.pdf",
+  "parts": "runs\\replay-general-scanner\\parts.md",
+  "verification": "runs\\replay-general-scanner\\verification.md",
+  "design_review": "runs\\replay-general-scanner\\design_review.md"
  },
  "breakdown": [
   {
-   "name": "turntable",
-   "block": "rotary_axis",
-   "purpose": "turns the object in steps so the camera sees every side",
-   "origin": "archetype: 3D scanner",
-   "required": true,
-   "shape": null,
-   "params": {},
-   "validation": {
-    "status": "not named in the sources read",
-    "found": {},
-    "terms": [
-     "turntable",
-     "rotat",
-     "motor"
-    ]
-   },
-   "args": {
-    "accel_s": {
-     "value": 0.5,
-     "source": "estimate",
-     "words": "small object requires gentle acceleration to prevent vibration"
-    },
-    "continuous": {
-     "value": 1.0,
-     "source": "estimate",
-     "words": "scanner needs continuous rotation for full coverage"
-    },
-    "load_kg": {
-     "value": 0.5,
-     "source": "estimate",
-     "words": "typical small object mass"
-    },
-    "object_mm": {
-     "value": 50.0,
-     "source": "estimate",
-     "words": "average small object size"
-    },
-    "platter_mm": {
-     "value": 150.0,
-     "source": "estimate",
-     "words": "provides stable base for small object"
-    },
-    "rpm": {
-     "value": 30.0,
-     "source": "estimate",
-     "words": "balanced speed for scanning without blur"
-    },
-    "view_step_deg": {
-     "value": 15.0,
-     "source": "estimate",
-     "words": "fine enough steps for accurate 3D reconstruction"
-    }
-   }
-  },
-  {
    "name": "camera",
    "block": "imaging",
-   "purpose": "takes the overlapping photos the 3D model is reconstructed from (photogrammetry)",
-   "origin": "archetype: 3D scanner; model agrees",
+   "purpose": "takes images with the resolution the job needs",
+   "origin": "rules: request words; model agrees",
    "required": true,
    "shape": null,
    "params": {},
@@ -1176,39 +1646,46 @@
     "found": {
      "https://en.wikipedia.org/wiki/3D_scanning": [
       "camera",
-      "photograph",
-      "image"
-     ],
-     "https://en.wikipedia.org/wiki/Photogrammetry": [
-      "camera",
-      "photograph",
       "image"
      ]
     },
     "terms": [
      "camera",
-     "photograph",
      "image"
     ]
    },
-   "args": {
-    "accuracy_mm": {
-     "value": 0.1,
-     "source": "estimate",
-     "words": "small objects typically require sub-millimeter resolution for good detail"
-    },
-    "object_mm": {
-     "value": 100.0,
-     "source": "estimate",
-     "words": "small objects generally fall within a few centimeters to a foot in size"
-    }
-   }
+   "args": {}
   },
   {
-   "name": "camera mount",
+   "name": "rotary axis",
+   "block": "rotary_axis",
+   "purpose": "turns a load to a position or at a speed",
+   "origin": "rules: a fixed camera sees every side of an object only if the object turns in front of it (photogrammetry needs overlapping views all round)",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/3D_scanning": [
+      "axis"
+     ]
+    },
+    "terms": [
+     "motor",
+     "rotat",
+     "turntable",
+     "rotary",
+     "axis"
+    ]
+   },
+   "args": {}
+  },
+  {
+   "name": "frame or structure",
    "block": "structure",
-   "purpose": "holds the camera at the distance and height that fits the object in frame",
-   "origin": "archetype: 3D scanner; model agrees",
+   "purpose": "carries the loads and holds the other parts where they work",
+   "origin": "rules: the camera is held at the distance and height that fit the turning object in the frame; model agrees",
    "required": true,
    "shape": "camera_tower",
    "params": {},
@@ -1217,58 +1694,26 @@
     "status": "named in source",
     "found": {
      "https://en.wikipedia.org/wiki/3D_scanning": [
-      "mount",
-      "position",
-      "tripod",
       "frame",
-      "camera"
-     ],
-     "https://en.wikipedia.org/wiki/Photogrammetry": [
       "mount",
-      "position",
-      "tripod",
-      "frame",
-      "camera"
+      "structure"
      ]
     },
     "terms": [
-     "mount",
-     "position",
-     "tripod",
      "frame",
      "housing",
+     "mount",
      "stand",
-     "camera"
+     "structure"
     ]
    },
-   "args": {
-    "height_mm": {
-     "value": 150.0,
-     "source": "estimate",
-     "words": "typical mounting height for small object scanning"
-    },
-    "load_kg": {
-     "value": 2.0,
-     "source": "estimate",
-     "words": "lightweight camera and lens assembly"
-    },
-    "reach_mm": {
-     "value": 200.0,
-     "source": "estimate",
-     "words": "sufficient distance to frame small objects"
-    },
-    "safety_factor": {
-     "value": 2.0,
-     "source": "estimate",
-     "words": "standard safety margin for precision hardware"
-    }
-   }
+   "args": {}
   },
   {
    "name": "lighting",
    "block": "illumination",
-   "purpose": "even light without hard shadows, so the photos match from view to view",
-   "origin": "archetype: 3D scanner",
+   "purpose": "lights the subject or the room",
+   "origin": "rules: even light from view to view keeps the photos matching",
    "required": false,
    "shape": null,
    "params": {},
@@ -1279,69 +1724,51 @@
       "light",
       "led",
       "lighting"
-     ],
-     "https://en.wikipedia.org/wiki/Photogrammetry": [
-      "light"
      ]
     },
     "terms": [
      "light",
-     "illuminat",
      "led",
      "lighting"
     ]
    },
-   "args": {
-    "lux": {
-     "value": 1000.0,
-     "source": "estimate",
-     "words": "even lighting for small objects"
-    }
-   }
+   "args": {}
   },
   {
    "name": "controller",
    "block": "controller",
-   "purpose": "steps the turntable and triggers each photo",
-   "origin": "archetype: 3D scanner; model agrees",
+   "purpose": "reads the inputs and drives the outputs; runs the firmware",
+   "origin": "rules: something reads the sensors and drives the motors; model agrees",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "mainboard",
+   "model_name": "pc_board",
    "validation": {
     "status": "named in source",
     "found": {
      "https://en.wikipedia.org/wiki/3D_scanning": [
       "computer",
-      "software",
-      "control"
-     ],
-     "https://en.wikipedia.org/wiki/Photogrammetry": [
-      "computer",
-      "software",
-      "control",
-      "electronic"
+      "software"
      ]
     },
     "terms": [
-     "computer",
-     "software",
-     "control",
      "microcontroller",
      "controller",
-     "electronic"
+     "computer",
+     "electronic",
+     "software"
     ]
    }
   },
   {
    "name": "power",
    "block": "power",
-   "purpose": "supplies the motor and the electronics",
-   "origin": "archetype: 3D scanner; model agrees",
+   "purpose": "supplies every rail for as long as the request asks",
+   "origin": "rules: the electronics need a supply; model agrees",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "battery",
+   "model_name": "battery_pack",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1350,29 +1777,18 @@
      ]
     },
     "terms": [
-     "power",
      "battery",
+     "power",
      "supply"
     ]
    },
-   "args": {
-    "duty": {
-     "value": 0.5,
-     "source": "estimate",
-     "words": "assumed moderate usage for scanning small objects"
-    },
-    "runtime_h": {
-     "value": 4.0,
-     "source": "estimate",
-     "words": "typical battery life needed for portable scanning sessions"
-    }
-   }
+   "args": {}
   },
   {
-   "name": "base",
+   "name": "electronics enclosure",
    "block": "enclosure",
-   "purpose": "houses the motor and electronics under the turntable",
-   "origin": "archetype: 3D scanner",
+   "purpose": "holds and protects the electronics, with openings for ports, controls, sensors and air",
+   "origin": "rules: the electronics need a box",
    "required": true,
    "shape": null,
    "params": {},
@@ -1381,15 +1797,11 @@
     "found": {
      "https://en.wikipedia.org/wiki/3D_scanning": [
       "case"
-     ],
-     "https://en.wikipedia.org/wiki/Photogrammetry": [
-      "case"
      ]
     },
     "terms": [
-     "base",
-     "housing",
      "enclosure",
+     "housing",
      "case",
      "box"
     ]
@@ -1398,7 +1810,7 @@
   {
    "name": "laser_sensor",
    "block": "sensing",
-   "purpose": "measures the distance to the object's surface to calculate depth data.",
+   "purpose": "measures the distance to the object's surface to calculate depth data for the scan.",
    "origin": "model (a source names it)",
    "required": false,
    "shape": null,
@@ -1408,9 +1820,6 @@
     "found": {
      "https://en.wikipedia.org/wiki/3D_scanning": [
       "sensor",
-      "laser"
-     ],
-     "https://en.wikipedia.org/wiki/Photogrammetry": [
       "laser"
      ]
     },
@@ -1428,88 +1837,9 @@
      "words": ""
     }
    }
-  },
-  {
-   "name": "screen",
-   "block": "display",
-   "purpose": "shows the live scan progress and the final 3D model to the user.",
-   "origin": "model (a source names it)",
-   "required": false,
-   "shape": null,
-   "params": {},
-   "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/3D_scanning": [
-      "display",
-      "screen"
-     ]
-    },
-    "terms": [
-     "display",
-     "screen"
-    ]
-   }
-  },
-  {
-   "name": "button",
-   "block": "user_input",
-   "purpose": "lets the user start, stop, or reset the scanning process.",
-   "origin": "model (a source names it)",
-   "required": false,
-   "shape": null,
-   "params": {},
-   "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/3D_scanning": [
-      "control"
-     ],
-     "https://en.wikipedia.org/wiki/Photogrammetry": [
-      "control"
-     ]
-    },
-    "terms": [
-     "button",
-     "control"
-    ]
-   },
-   "args": {}
   }
  ],
  "parts_functions": [
-  {
-   "subassembly": "turntable",
-   "block": "rotary_axis",
-   "part": "motor",
-   "function": "the torque and step size the load needs",
-   "model": "named by the model",
-   "validation": "not named in the sources read"
-  },
-  {
-   "subassembly": "turntable",
-   "block": "rotary_axis",
-   "part": "motor driver",
-   "function": "switches the motor current",
-   "model": "named by the model",
-   "validation": "not named in the sources read"
-  },
-  {
-   "subassembly": "turntable",
-   "block": "rotary_axis",
-   "part": "bearing",
-   "function": "carries the load so the motor only turns it",
-   "model": "not in the model's list",
-   "validation": "not named in the sources read"
-  },
-  {
-   "subassembly": "turntable",
-   "block": "rotary_axis",
-   "part": "printed platter or rotor",
-   "function": "the part that turns",
-   "model": "not in the model's list",
-   "validation": "not named in the sources read"
-  },
   {
    "subassembly": "camera",
    "block": "imaging",
@@ -1519,15 +1849,47 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "camera mount",
+   "subassembly": "rotary axis",
+   "block": "rotary_axis",
+   "part": "motor",
+   "function": "the torque and step size the load needs",
+   "model": "named by the model",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "rotary axis",
+   "block": "rotary_axis",
+   "part": "motor driver",
+   "function": "switches the motor current",
+   "model": "named by the model",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "rotary axis",
+   "block": "rotary_axis",
+   "part": "bearing",
+   "function": "carries the load so the motor only turns it",
+   "model": "not in the model's list",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "rotary axis",
+   "block": "rotary_axis",
+   "part": "printed platter or rotor",
+   "function": "the part that turns",
+   "model": "not in the model's list",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "frame or structure",
    "block": "structure",
    "part": "printed frame",
    "function": "the load path: sized from the forces on it by beam bending",
-   "model": "not in the model's list",
+   "model": "named by the model",
    "validation": "named in source"
   },
   {
-   "subassembly": "camera mount",
+   "subassembly": "frame or structure",
    "block": "structure",
    "part": "fasteners",
    "function": "join the printed parts and hold bought parts to them",
@@ -1567,7 +1929,7 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "base",
+   "subassembly": "electronics enclosure",
    "block": "enclosure",
    "part": "printed box and lid",
    "function": "walls, standoffs and lid drawn around the chosen boards",
@@ -1575,7 +1937,7 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "base",
+   "subassembly": "electronics enclosure",
    "block": "enclosure",
    "part": "screws and inserts",
    "function": "hold the lid and the boards",
@@ -1588,22 +1950,6 @@
    "part": "sensor",
    "function": "the cheapest sensor that covers the quantity, range and accuracy",
    "model": "named by the model",
-   "validation": "named in source"
-  },
-  {
-   "subassembly": "screen",
-   "block": "display",
-   "part": "display module",
-   "function": "enough characters or pixels for the readings",
-   "model": "named by the model",
-   "validation": "named in source"
-  },
-  {
-   "subassembly": "button",
-   "block": "user_input",
-   "part": "buttons",
-   "function": "one per action",
-   "model": "not in the model's list",
    "validation": "named in source"
   }
  ]

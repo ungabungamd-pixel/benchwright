@@ -1,6 +1,6 @@
 # Calculations
 
-This run made 47 engcalc calculations with 5 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
+This run made 53 engcalc calculations with 5 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
 
 ## What each calculator does
 
@@ -16,7 +16,7 @@ Sources: Bambu Lab, Bambu Filament Technical Data Sheets (PLA Basic V2.0, PETG B
 
 Formula: `A = b h`; `I_x = b h^3 / 12, I_y = h b^3 / 12`; `S = I / c with c = half depth`; `Z_x = b h^2 / 4  [2]`; `r = sqrt(I / A)`; `J = a c^3 [1/3 - 0.21 (c/a) (1 - (c/a)^4 / 12)]  (a = longer side, c = shorter side)  [3]`
 
-Ran 22 times (stages: housing). Last result: area = 0.00066 m^2, i_x = 1.4974e-8 m^4, i_y = 8.8e-8 m^4, s_x = 1.815e-6 m^3.
+Ran 25 times (stages: housing). Last result: area = 0.00072 m^2, i_x = 1.944e-8 m^4, i_y = 9.6e-8 m^4, s_x = 2.16e-6 m^3.
 
 Sources: J. M. Gere, B. J. Goodno, Mechanics of Materials, 8th ed., Cengage Learning (2013), App. E (properties of plane areas) and App. D / Ch. 12 (centroids, moments of inertia, parallel-axis theorem I = I_c + A d^2); J. M. Gere, B. J. Goodno, Mechanics of Materials, 8th ed., Cengage Learning (2013), Ch. 6 (inelastic bending: plastic modulus Z, rectangle Z = b h^2 / 4, circle Z = d^3 / 6, doubly symmetric I-section); W. C. Young, R. G. Budynas, A. M. Sadegh, Roark's Formulas for Stress and Strain, 8th ed., McGraw-Hill (2012), Table 10.7 (formulas for torsional properties and stresses in thick-walled sections), case 4 (solid rectangular section)
 
@@ -24,7 +24,7 @@ Sources: J. M. Gere, B. J. Goodno, Mechanics of Materials, 8th ed., Cengage Lear
 
 Formula: `sigma = M c / I = M / S`
 
-Ran 22 times (stages: housing). Last result: stress = 1.1347e7 Pa, section_modulus_used = 1.815e-6 m^3.
+Ran 25 times (stages: housing). Last result: stress = 9.5342e6 Pa, section_modulus_used = 2.16e-6 m^3.
 
 Sources: J. M. Gere, B. J. Goodno, Mechanics of Materials, 8th ed., Cengage Learning (2013), Ch. 5 (normal stresses in beams, flexure formula sigma = M y / I, section modulus S = I / c)
 
@@ -32,7 +32,7 @@ Sources: J. M. Gere, B. J. Goodno, Mechanics of Materials, 8th ed., Cengage Lear
 
 Formula: `V_shell = min(A_s * t_shell, V)`; `V_core = V - V_shell`; `V_dep = V_shell + f_infill * V_core  (infill % refers to the interior volume)  [1]`; `m = rho * V_dep  [3]`; `L = V_dep / (pi*d^2/4)`
 
-Ran 1 time (stages: housing). Last result: deposited_volume = 134.01 cm^3, mass = 167.51 g, filament_length = 55.713 m, shell_volume = 38.026 cm^3.
+Ran 1 time (stages: housing). Last result: deposited_volume = 140.67 cm^3, mass = 175.83 g, filament_length = 58.482 m, shell_volume = 38.713 cm^3.
 
 Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, sparse infill density 'is usually calculated as a percentage of the total infill volume, not the total print volume'; not all patterns interpret density the same way <https://github.com/SoftFever/OrcaSlicer/wiki/strength_settings_infill>; Slic3r Manual, Print settings (web page), accessed 2026, fill density from 0 % to 100 % <https://manual.slic3r.org/expert-mode/print-settings>; BIPM, The International System of Units (SI Brochure), 9th ed. (2019), Table 5 (mass density kg/m^3: mass = density x volume) <https://www.bipm.org/en/publications/si-brochure>
 
@@ -93,5 +93,11 @@ Sources: ISO 80000-2:2019, Quantities and units - Part 2: Mathematics, Clauses 2
 | 43 | housing | `mechanics_solids.bending_stress` | moment=20.593965 N*m, section_modulus=1.7066666666666667e-06 m^3 | stress=1.2067e7 Pa, section_modulus_used=1.7067e-6 m^3 |
 | 44 | housing | `mechanics_solids.section_rectangle` | width=40.0 mm, height=16.5 mm | area=0.00066 m^2, i_x=1.4974e-8 m^4, i_y=8.8e-8 m^4, s_x=1.815e-6 m^3 |
 | 45 | housing | `mechanics_solids.bending_stress` | moment=20.593965 N*m, section_modulus=1.8150000000000002e-06 m^3 | stress=1.1347e7 Pa, section_modulus_used=1.815e-6 m^3 |
-| 46 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=134.005208 cm^3, surface_area=316.880823 cm^2, shell_thickness=1.2 mm, infill=1.0, density=1.2500 g/cm^3 | deposited_volume=134.01 cm^3, mass=167.51 g, filament_length=55.713 m, shell_volume=38.026 cm^3 |
-| 47 | housing | `units_constants_math.evaluate_expression` | expression=[2850 lbf/in] * Gs**2 * (D / [1 in]), variables=['Gs = 0.42', 'D = 0.1641732283464567 in'], result_unit=lbf/in | value=82.53644882, unit=lbf/in, result=82.53644882 lbf/in, si_value=14454.3470741 |
+| 46 | housing | `mechanics_solids.section_rectangle` | width=40.0 mm, height=17.0 mm | area=0.00068 m^2, i_x=1.6377e-8 m^4, i_y=9.0667e-8 m^4, s_x=1.9267e-6 m^3 |
+| 47 | housing | `mechanics_solids.bending_stress` | moment=20.593965 N*m, section_modulus=1.9266666666666667e-06 m^3 | stress=1.0689e7 Pa, section_modulus_used=1.9267e-6 m^3 |
+| 48 | housing | `mechanics_solids.section_rectangle` | width=40.0 mm, height=17.5 mm | area=0.0007 m^2, i_x=1.7865e-8 m^4, i_y=9.3333e-8 m^4, s_x=2.0417e-6 m^3 |
+| 49 | housing | `mechanics_solids.bending_stress` | moment=20.593965 N*m, section_modulus=2.0416666666666673e-06 m^3 | stress=1.0087e7 Pa, section_modulus_used=2.0417e-6 m^3 |
+| 50 | housing | `mechanics_solids.section_rectangle` | width=40.0 mm, height=18.0 mm | area=0.00072 m^2, i_x=1.944e-8 m^4, i_y=9.6e-8 m^4, s_x=2.16e-6 m^3 |
+| 51 | housing | `mechanics_solids.bending_stress` | moment=20.593965 N*m, section_modulus=2.1600000000000005e-06 m^3 | stress=9.5342e6 Pa, section_modulus_used=2.16e-6 m^3 |
+| 52 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=140.665208 cm^3, surface_area=322.610823 cm^2, shell_thickness=1.2 mm, infill=1.0, density=1.2500 g/cm^3 | deposited_volume=140.67 cm^3, mass=175.83 g, filament_length=58.482 m, shell_volume=38.713 cm^3 |
+| 53 | housing | `units_constants_math.evaluate_expression` | expression=[2850 lbf/in] * Gs**2 * (D / [1 in]), variables=['Gs = 0.42', 'D = 0.1641732283464567 in'], result_unit=lbf/in | value=82.53644882, unit=lbf/in, result=82.53644882 lbf/in, si_value=14454.3470741 |

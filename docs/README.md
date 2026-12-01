@@ -16,3 +16,4 @@ Start with [Getting started](getting-started.md), then read whichever of these y
 | [Hardware run](hardware-run.md) | the full run on a Ryzen AI Max+ 395 under Windows |
 | [Contributing](../CONTRIBUTING.md) | set up a dev environment, run the tests, find your way around the code |
 | [Bake-off results](../bench/roles/roles.md) | see every model tried for every role |
+| [Design verification](hardware-ci.md) | the stages every sub-assembly and design pass, the design review, and `benchwright verify` for CI |

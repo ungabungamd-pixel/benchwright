@@ -4,62 +4,62 @@ Request: *a 3D scanner for small objects*
 
 ## What ran
 
-- **Model:** Qwen3.5-4B-GGUF for every role (the `gpu-8gb` profile's model), thinking off.
-- **Lemonade:** 2026.48.3 (Linux embeddable build), llama.cpp CUDA backend, one model loaded.
-- **Machine:** Lemonade on a rented cloud GPU (48 GB); the Benchwright pipeline on a separate 16 GB laptop, sending each model request to it over a private network. The CAD, checks and lookups ran on the laptop.
-- **Replay:** this package was built by replaying these answers on the final code (`benchwright design "<request>" --replay 08_live_run/cassette.jsonl`); the replay gives the same design with no model.
+- **Model:** Qwen3.5-4B-GGUF for every role (the `gpu-8gb` profile's model), thinking off, served by Lemonade on the same desktop as the pipeline.
+- **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 232 searches and product pages read are recorded in `lookups.jsonl.gz`.
+- **Time:** 132 s for the live design.
+- **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-scanner/08_live_run` rebuilds it twice and checks the two match and verify.
+- **Result:** 5 of 5 stated requirements met; verification passes every stage for every sub-assembly; cost to build $70.59.
 
-## Calls (12)
+## Model calls (11)
 
 | Call | Role | Seconds | Answered |
 |---|---|---|---|
-| general_requirements | general | 2.6 | yes |
-| breakdown | general | 4.07 | yes |
-| args_rotary_axis | general | 3.01 | yes |
-| args_imaging | general | 2.19 | yes |
-| args_structure | general | 2.73 | yes |
-| args_illumination | general | 2.77 | yes |
-| args_power | general | 2.66 | yes |
-| args_sensing | general | 2.42 | yes |
-| args_user_input | general | 2.12 | yes |
-| parts_functions | general | 9.14 | yes |
-| housing_layout | mechanical | 1.9 | yes |
-| review_vision | vision | 5.75 | yes |
+| general_requirements | general | 56.54 | yes |
+| breakdown | general | 3.46 | yes |
+| args_imaging | general | 1.21 | yes |
+| args_rotary_axis | general | 3.22 | yes |
+| args_structure | general | 2.01 | yes |
+| args_illumination | general | 0.78 | yes |
+| args_power | general | 1.15 | yes |
+| args_sensing | general | 0.70 | yes |
+| parts_functions | general | 6.67 | yes |
+| housing_layout | mechanical | 1.03 | yes |
+| review_vision | vision | 2.82 | yes |
 
-## Tool calls the model filled (after the gate)
+## Parts bought
 
-| Tool | Sub-assembly | Arguments |
+| Part | Listing | Price |
 |---|---|---|
-| size_rotary_axis | turntable | accel_s = 0.5 (estimate), continuous = 1.0 (estimate), load_kg = 0.5 (estimate), object_mm = 50.0 (estimate), platter_mm = 150.0 (estimate), rpm = 30.0 (estimate), view_step_deg = 15.0 (estimate) |
-| size_imaging | camera | accuracy_mm = 0.1 (estimate), object_mm = 100.0 (estimate) |
-| size_structure | camera mount | height_mm = 150.0 (estimate), load_kg = 2.0 (estimate), reach_mm = 200.0 (estimate), safety_factor = 2.0 (estimate) |
-| size_illumination | lighting | lux = 1000.0 (estimate) |
-| size_power | power | duty = 0.5 (estimate), runtime_h = 4.0 (estimate) |
-| size_sensing | laser_sensor | measures = ['distance'] (estimate) |
-| size_user_input | button |  |
+| camera module | ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)) | $10.52 |
+| motor | Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloud | $10.00 |
+| motor driver | A4988 Stepper Driver (Filastruder (Shop)) | $1.50 |
+| bearing | 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)) | $0.98 |
+| LEDs | Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing  | $1.99 |
+| controller board | 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (S | $5.09 |
+| microSD card | KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop)) | $5.99 |
+| camera cable | Camera Cable Adapter (Pimoroni Ltd (Shop)) | $2.00 |
+| level shifter | Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop)) | $1.10 |
+| level shifter | 10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (S | $1.18 |
+| wall supply | ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Sh | $12.99 |
+| DC jack | Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop)) | $0.50 |
+| 5 V regulator | LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop)) | $2.48 |
+| sensor | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | $4.16 |
 
 ## What the gates did with the model's answers
 
-- the model gave resolution_g = 3 from words that are not in the request ('a'); dropped
-- the model added the feature 'alert', which the request has no words for; dropped
-- the model left out 'turntable' (rotary_axis); kept from the archetype: 3D scanner
-- the model left out 'lighting' (illumination); kept from the archetype: 3D scanner notes
-- the model left out 'base' (enclosure); kept from the archetype: 3D scanner
-- user_input: the planner gave buttons = ['1', '2'], outside 1 to 8 1; dropped
-- turntable: the model also listed encoder, drive belt, plastic disc; selection fills the block's own roles
-- camera: the model also listed lens; selection fills the block's own roles
-- camera mount: the model also listed metal bracket, adjustable arm, screw; selection fills the block's own roles
-- lighting: the model also listed LED panel, diffuser; selection fills the block's own roles
-- controller: the model also listed relay, cable; selection fills the block's own roles
-- power: the model also listed cable; selection fills the block's own roles
-- base: the model also listed metal box, screw; selection fills the block's own roles
-- laser_sensor: the model also listed cable; selection fills the block's own roles
-- screen: the model also listed cable; selection fills the block's own roles
-- button: the model also listed push button, cable; selection fills the block's own roles
-
-## Since the live run
-
-The live run's breakdown named a *laser sensor*; the code at that time bought an HC-SR04 (ultrasonic) for it, as
-`events.jsonl` shows. A general rule added afterwards makes a part sense the way its function says (laser,
-ultrasonic, PIR, infrared, capacitive ...: read from the part's own name or data), so the replay on the final code buys
-the VL53L0X laser time-of-flight sensor instead. Same model answers, $151.26, 7 of 7.
+- imaging: the planner proposed accuracy_mm = 0.1 mm, which the request does not state; not used (the design keeps its listed default)
+- imaging: the planner proposed object_mm = 100 mm, which the request does not state; not used (the design keeps its listed default)
+- rotary_axis: the planner proposed accel_s = 0.5 s, which the request does not state; not used (the design keeps its listed default)
+- rotary_axis: the planner proposed continuous = 0 1, which the request does not state; not used (the design keeps its listed default)
+- rotary_axis: the planner proposed load_kg = 0.5 kg, which the request does not state; not used (the design keeps its listed default)
+- rotary_axis: the planner proposed object_mm = 50 mm, which the request does not state; not used (the design keeps its listed default)
+- rotary_axis: the planner proposed platter_mm = 65 mm, which the request does not state; not used (the design keeps its listed default)
+- rotary_axis: the planner proposed rpm = 30 rpm, which the request does not state; not used (the design keeps its listed default)
+- rotary_axis: the planner proposed view_step_deg = 15 deg, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed height_mm = 150 mm, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed load_kg = 20 kg, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed reach_mm = 200 mm, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed safety_factor = 2 1, which the request does not state; not used (the design keeps its listed default)
+- illumination: the planner proposed lux = 1000 lx, which the request does not state; not used (the design keeps its listed default)
+- power: the planner proposed duty = 0.5 1, which the request does not state; not used (the design keeps its listed default)
+- power: the planner proposed runtime_h = 4 h, which the request does not state; not used (the design keeps its listed default)

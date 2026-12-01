@@ -71,6 +71,42 @@ class Checks(Isolated):
         self.assertEqual(sp["mount_mm"].v, 30.5)
 
 
+class FrameCapacity(Isolated):
+    CASES = [("Max takeoff weight: 3kg. Recommended battery: 6S 3000-5000mAh", {"max_takeoff_g": 3000,
+                                                                             "battery_max_mah": 5000}),
+             ("it maintains stability even under a payload of 3 kg", {"max_payload_g": 3000}),
+             ("load capacity: up to 2kg", {"max_payload_g": 2000}),
+             ("it's really designed to handle ~325g AUW", {"max_takeoff_g": 325}),
+             ("Battery: 4S 1500mAh - 6S 1150mAh", {"battery_max_mah": 1500}),
+             ("Battery recommendation (not included): 6S 5600mAh to 8000mAh", {"battery_max_mah": 8000}),
+             ("top plate accommodates a 6S 8000mAh battery", {"battery_max_mah": 8000}),
+             ("Recommended takeoff weight: 1500-3000g", {"max_takeoff_g": 3000}),
+             ("2x battery straps 20x250mm", {}),
+             ("Recommended battery: 6S 18650 Li-ion pack", {})]          # a cell size, not a capacity
+
+    def test_what_a_frame_says_it_carries(self):
+        for desc, want in self.CASES:
+            sp = X.read(Listing(shop="", url="", title="frame", fields={"Description": desc}))
+            got = {k: max(X.number(sp[k])) for k in ("max_takeoff_g", "max_payload_g", "battery_max_mah") if k in sp}
+            self.assertEqual(got, {k: float(v) for k, v in want.items()}, desc)
+
+    def test_frame_weight_and_size_forms(self):
+        sp = X.read(Listing(shop="", url="", title="HGLRC Rekon10 PRO V2 10-inch long-range Frame",
+                            fields={"Description": "Frame Weight (Only):** 567g ±5g"}))
+        self.assertEqual(sp["max_prop_in"].v, 10.0)
+        self.assertEqual(sp["mass_g"].v, 567.0)
+        sp = X.read(Listing(shop="", url="", title="L10 frame", fields={"Description": "Weight: 345±5 grams"}))
+        self.assertEqual(sp["mass_g"].v, 345.0)
+
+    def test_same_product_is_the_same_kind(self):
+        from benchwright.picker.pick import model_words, same_product
+        frame = Listing(shop="A", url="a", title="DarwinFPV X10 Long Range FPV Drone Frame")
+        self.assertEqual(model_words(frame), ["DarwinFPV", "X10"])
+        self.assertTrue(same_product(frame, Listing(shop="B", url="b", title="DarwinFPV FPV X10 Frame Folding Kit")))
+        self.assertFalse(same_product(frame, Listing(shop="C", url="c",
+                                                     title="DarwinFPV X10 Large Load and Long Range 10\" FPV Drone")))
+
+
 class Choice(Isolated):
     def _pick(self, results, mode="live", d=None):
         d = d or Path(tempfile.mkdtemp())
@@ -110,6 +146,59 @@ class Choice(Isolated):
         pk2 = Picker([replay_src], Cache(d, "replay")).pick(ESC)
         self.assertEqual(replay_src.calls, 0)
         self.assertEqual(json.dumps(pk.to_dict(), sort_keys=True), json.dumps(pk2.to_dict(), sort_keys=True))
+
+    def test_alternates_and_rank(self):
+        """The next cheapest passing listings come back for a block that closes its design once per candidate; a
+        block's own rank (the whole cost of a part with what it needs) orders the choice."""
+        res = [L("SEQURE 65A 4in1 ESC 2-6S 30.5x30.5mm", 39.99, "Shop B"),
+               L("Tekko32 50A 4in1 ESC 3-6S 30.5X30.5mm", 44.00, "Shop E"),
+               L("Brand Z 55A 4in1 ESC 3-6S 30.5x30.5mm", 49.00, "Shop F")]
+        d = Path(tempfile.mkdtemp())
+        pk = Picker([Stub("Stub", res)], Cache(d, "live")).pick(ESC, alternates=2)
+        self.assertEqual([a.listing["shop"] for a in pk.alternates], ["Shop E", "Shop F"])
+        self.assertTrue(all(a.status == "verified" and a.stated for a in pk.alternates))
+        pk = Picker([Stub("Stub", res)], Cache(d, "live")).pick(
+            ESC, rank=lambda L_, specs: L_.price_usd + (20 if "SEQURE" in L_.title else 0))
+        self.assertIn("Tekko32", pk.listing["title"])
+
+    def test_a_chip_name_is_not_a_product(self):
+        """Many products are built on one chip: a single WS2812B LED and a 180-pixel WS2812B strip are not the same
+        product, so the strip's pixel count never proves the single LED's."""
+        from benchwright.picker.model import Listing as Li
+        from benchwright.picker.pick import same_product
+        self.assertFalse(same_product(Li(shop="", url="", title="Individual RGB LEDs - WS2812B", brand="Keebio"),
+                                      Li(shop="", url="", title="FCOB WS2812B RGB Addressable LED Strip 180pixels",
+                                         brand="BTF-LIGHTING")))
+        self.assertTrue(same_product(Li(shop="", url="", title="iFlight XING2 2207 1750KV Motor"),
+                                     Li(shop="", url="", title="XING2 2207 1750KV FPV Motor iFlight")))
+
+    def test_the_option_sold_decides_the_variant(self):
+        """A shop's variant page lists every size but sells one: the option it sells is the capacity bought, and a
+        spec listed once per size (the weight) follows it."""
+        from benchwright.picker import extract as X
+        from benchwright.picker.model import Listing as Li
+        desc = ("1550mAh Rated Capacity: 1550mAh Weight: 250g. 3300mAh Rated Capacity: 3300mAh Weight: 514g. "
+                "8000mAh Rated Capacity: 8000mAh Weight: 1174g.")
+        sold = X.read(Li(shop="s", url="u", title="HGLRC 6S 1550mAh 180C / 3300mAh 85C / 8000mAh 85C LiPo",
+                         fields={"Description": desc, "Option: Color": "6s 8000mah 85c"}))
+        self.assertEqual((sold["capacity_mah"].v, sold["mass_g"].v), (8000.0, 1174.0))
+
+    def test_a_variant_chosen_by_one_requirement_sets_the_others(self):
+        from benchwright.picker.pick import proven
+        rs = ReqSet("flight battery", "6s lipo", [Req("capacity_mah", "between", [3000, 4000]),
+                                                   Req("mass_g", ">=", 1)])
+        d = Path(tempfile.mkdtemp())
+        pk = Picker([Stub("Stub", [L("6S 1550mAh / 3300mAh / 8000mAh LiPo", 60.0,
+                                     fields={"Description": "1550mAh Weight: 250g. 3300mAh Weight: 514g. 8000mAh Weight: 1174g."})])],
+                    Cache(d, "live")).pick(rs)
+        self.assertEqual(proven(pk, "capacity_mah"), 3300.0)
+        self.assertEqual(proven(pk, "mass_g"), 514.0)
+
+    def test_a_value_the_check_reads_must_be_stated(self):
+        rs = ReqSet("speed controller", "esc", [Req("current_a", "stated", None)])
+        d = Path(tempfile.mkdtemp())
+        pk = Picker([Stub("Stub", [L("ESC 4in1 2-6S", 20.0), L("ESC 4in1 45A 2-6S", 30.0)])], Cache(d, "live")).pick(rs)
+        self.assertIn("45A", pk.listing["title"])
 
     def test_packs_cover_the_quantity(self):
         rs = ReqSet("motor", "motor", [Req("kv", "between", [1700, 1800])], qty=4)

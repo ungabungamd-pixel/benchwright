@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-12-01",
  "hits": {
   "bracket": {
    "found": {
@@ -26,25 +26,31 @@
     "stand"
    ]
   },
-  "hook_arm": {
+  "frame or structure": {
    "found": {
-    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
-     "bracket",
+    "https://en.wikipedia.org/wiki/Bicycle_tools": [
      "frame",
-     "mount",
+     "housing",
      "stand"
-    ],
-    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
-     "bracket",
-     "arm",
-     "mount"
     ]
    },
    "terms": [
-    "bracket",
-    "hook",
-    "arm",
-    "cantilever",
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "structure"
+   ]
+  },
+  "hook_arm": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Bicycle_tools": [
+     "frame",
+     "housing",
+     "stand"
+    ]
+   },
+   "terms": [
     "frame",
     "housing",
     "mount",
@@ -53,12 +59,8 @@
   },
   "wall fixings": {
    "found": {
-    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+    "https://en.wikipedia.org/wiki/Bicycle_tools": [
      "bolt",
-     "anchor",
-     "wall"
-    ],
-    "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
      "wall"
     ]
    },
@@ -66,28 +68,24 @@
     "screw",
     "bolt",
     "anchor",
-    "fasten",
     "wall",
     "fixings"
    ]
   },
   "wall_mount": {
    "found": {
-    "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
-     "bolt",
-     "anchor"
+    "https://en.wikipedia.org/wiki/Bicycle_tools": [
+     "bolt"
     ]
    },
    "terms": [
     "screw",
     "bolt",
-    "anchor",
-    "fasten"
+    "anchor"
    ]
   }
  },
  "sources": [
-  "https://en.wikipedia.org/wiki/Bracket_(architecture)",
-  "https://en.wikipedia.org/wiki/Bicycle_parking_rack"
+  "https://en.wikipedia.org/wiki/Bicycle_tools"
  ]
 }

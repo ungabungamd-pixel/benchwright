@@ -164,7 +164,7 @@ def cmd_design(a) -> int:
     live = None if a.json else Live(calcs=not a.quiet)
     if a.shops is not None:
         os.environ["BENCHWRIGHT_SHOPS"] = a.shops
-    design, ledger, _ = pipeline.run(a.request, out, llm=llm, sink=live, lookup=getattr(a, "lookup", False))
+    design, ledger, _ = pipeline.run(a.request, out, llm=llm, sink=live)
     blocked = [r for r in design.numbers.get("requirements", []) if not r["ok"] and "gap" not in r]
     if ev:
         d = ev.finish(llm, design)
@@ -227,6 +227,61 @@ def cmd_demo(a) -> int:
     return run_demo.main(["--mock"] if a.mock else [])
 
 
+def cmd_verify(a) -> int:
+    """Read (or, with --replay, rebuild) each design's verification and fail the command when one does not pass."""
+    import hashlib
+    import tempfile
+    from .design.general import verify as VF
+    results, ok_all = [], True
+    for run in a.runs:
+        run = Path(run)
+        if a.replay:
+            from .design import pipeline
+            from .design.llm import ReplayLLM
+            cas = run / "cassette.jsonl"
+            req = run / "request.txt"
+            text = req.read_text(encoding="utf-8").strip() if req.exists() else \
+                json.loads((run / "design.json").read_text(encoding="utf-8"))["spec"]["request"]
+            os.environ["BENCHWRIGHT_SHOPS"] = ""              # a replay never goes online
+            digests, v = [], None
+            for _ in range(2):
+                with tempfile.TemporaryDirectory() as t:
+                    import shutil
+                    rec = Path(t) / "recording"              # the model answers and every listing the run read
+                    rec.mkdir()
+                    for f in ("cassette.jsonl", "lookups.jsonl.gz", "lookups.jsonl", "events.jsonl"):
+                        if (run / f).exists():
+                            shutil.copy2(run / f, rec / f)
+                    if not cas.exists():                      # a run with no model: the rule fallbacks answer
+                        (rec / "cassette.jsonl").write_text("", encoding="utf-8")
+                    d, _, _ = pipeline.run(text, Path(t) / "out", llm=ReplayLLM(rec / "cassette.jsonl"))
+                    v = VF.verify_dir(Path(t) / "out")
+                    keep = {"bom": [(b.ref, b.name, b.qty, round(b.unit_price, 2)) for b in d.bom],
+                            "verification": v["table"], "requirements": [(r["id"], r["ok"]) for r in
+                                                                         d.numbers.get("requirements", [])]}
+                    digests.append(hashlib.sha256(json.dumps(keep, sort_keys=True, default=str).encode()).hexdigest())
+            same = digests[0] == digests[1]
+            ok = bool(v and v["verified"]) and same
+            results.append({"run": str(run), "verified": bool(v and v["verified"]), "replays_identical": same,
+                            "table": (v or {}).get("table")})
+        else:
+            v = VF.verify_dir(run)
+            ok = v["verified"]
+            results.append({"run": str(run), "verified": ok, "table": v["table"]})
+        ok_all &= ok
+    if a.json:
+        print(json.dumps(results, indent=1))
+    else:
+        for r in results:
+            print(f"{'PASS' if r['verified'] and r.get('replays_identical', True) else 'FAIL'}  {r['run']}"
+                  + ("" if r.get("replays_identical", True) else "  (two replays differ)"))
+            for name, row in (r.get("table") or {}).items():
+                bad = [st for st, x in row.items() if x in ("fail", "warn")]
+                if bad:
+                    print(f"      {name}: " + ", ".join(f"{st} {row[st]}" for st in bad))
+    return 0 if ok_all else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     for s in (sys.stdout, sys.stderr):            # Windows consoles default to a code page without ×, ±, Ω
         try:
@@ -271,9 +326,6 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("-o", "--out", default="runs/latest")
     g.add_argument("--offline", action="store_true", help="no model: the rule fallbacks decide (CI, no GPU)")
     g.add_argument("--replay", metavar="CASSETTE", help="answer from a recorded run's cassette.jsonl")
-    g.add_argument("--lookup", action="store_true",
-                   help="look up every bought part at the shops even with no model running (on by default when a "
-                        "model runs live)")
     g.add_argument("--shops", default=None, metavar="LIST",
                    help="where to look for parts: shop (Shop's catalog across Shopify stores), amazon (read in a "
                         "browser; you clear any robot check, log in and buy). Default: shop,amazon")
@@ -286,6 +338,14 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--evidence", action="store_true",
                    help="record the machine, peak RAM (pipeline and Lemonade) and every call's timing in <out>/evidence")
     g.set_defaults(fn=cmd_design)
+    vf = sub.add_parser("verify", help="design verification for CI: every stage for every sub-assembly; exits 1 when "
+                                        "a design does not pass")
+    vf.add_argument("runs", nargs="+", help="run folders, packages, or examples/*/08_live_run recordings")
+    vf.add_argument("--replay", action="store_true",
+                    help="rebuild each design twice from its recording (model answers and every listing read) and "
+                         "fail when the two differ or the rebuild does not verify")
+    vf.add_argument("--json", action="store_true")
+    vf.set_defaults(fn=cmd_verify)
     rp = sub.add_parser("replay")
     rp.add_argument("run", help="a run directory (or its events.jsonl)")
     rp.add_argument("--speed", type=float, default=4.0)

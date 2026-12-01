@@ -46,7 +46,17 @@ BLOCKS: dict[str, dict] = {
         "parts": [("rail", "guides the carriage straight"), ("carriage and wheels", "carries the load along the rail"),
                   ("motor", "the force and speed the carriage needs"), ("motor driver", "switches the motor current"),
                   ("belt or lead screw", "turns the motor's rotation into travel")],
-        "trigger": r"\bslider|slides?|linear|travel|rail|gantry|lift(?:s|er)?\b|actuator"},
+        "trigger": r"\bslider|slides?|(?<!linear )\btravel|\brail|gantry|linear (?:axis|stage|rail|motion)\b"},
+    "linear_actuator": {
+        "title": "linear actuator", "does": "pushes, pulls or lifts something in a straight line over a stroke",
+        "parts": [("linear actuator", "the force over the stroke"),
+                  ("motor driver", "runs it out and back (an H-bridge)")],
+        "trigger": r"\blinear actuators?|\bactuators?\b|push(?:es)? (?:it |the \w+ )?(?:open|up|out)\b|\braises?\b|"
+                   r"\blowers?\b|\blifts? (?:the|a)\b|tilts? (?:the|a) (?:lid|panel|bed)\b"},
+    "solenoid": {
+        "title": "solenoid", "does": "a short, fast push or pull: a latch, a striker, a plunger",
+        "parts": [("solenoid", "the force at its stroke"), ("MOSFET switch", "switches its coil, with a flyback diode")],
+        "trigger": r"\bsolenoids?|\bstrikers?\b|\bplungers?\b|\bknocks?\b|\btaps? (?:on|the)\b"},
     "wheel_drive": {
         "title": "wheel drive", "does": "drives a vehicle on its wheels",
         "parts": [("gearmotors", "torque at the wheels for the speed and slope"), ("wheels", "grip and size"),
@@ -154,7 +164,8 @@ BLOCKS: dict[str, dict] = {
         "trigger": None},
 }
 
-CONTROL_NEEDED = {"lift", "navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive", "positioner", "sensing", "weighing", "imaging",
+CONTROL_NEEDED = {"lift", "navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive",
+                  "positioner", "sensing", "weighing", "imaging", "linear_actuator", "solenoid",
                   "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
 
 

@@ -72,10 +72,17 @@ def serial_needs(subs: list[dict]) -> list[str]:
     return uses
 
 
+MOTOR_CANDIDATES = 5             # motors that passed at the first mass guess, each closed on its own
+MASS_PASSES = 10                 # passes of the all-up mass loop
+FREE_PASSES = 3                  # passes before the mass the lift is sized for may only rise
+
+
 class Lift:
     def __init__(self, ctx, sub):
         self.ctx, self.sub, self.R = ctx, sub, rules()
         self.trace: list[dict] = []
+        self.hover_w_max = None          # per motor, when the frame's largest battery sets an energy budget
+        self._alts: list = []            # the next cheapest motors that passed at the first mass guess
 
     def calc(self, cid, inputs):
         """A calculator run while designing an option; a refusal means the option fails (it is recorded in the
@@ -87,8 +94,38 @@ class Lift:
 
     # ------------------------------------------------------------------------------------------- one design
     def design(self, d_in: float, cells: int, fixed_g: float, others: dict) -> dict:
-        """Design for one propeller class and pack voltage: pick every lift part, close the all-up mass, check thrust,
-        current and flight time with the picked parts' own values."""
+        """Design for one propeller class and pack voltage. The cheapest motor that passes at the first mass guess may
+        not close the design (a heavy motor raises the all-up mass past what it lifts; an inefficient one needs more
+        battery than the frame takes), so the design is closed once with the motor re-picked each pass, then once
+        with each of the next cheapest motors that passed held fixed, and the cheapest design that closes is kept."""
+        first = self._close(d_in, cells, fixed_g, others)
+        outs = [first]
+        if first["fails"]:
+            for alt in list(self._alts)[:MOTOR_CANDIDATES]:
+                o = self._close(d_in, cells, fixed_g, others, motor_fixed=alt)
+                outs.append(o)
+                self.ctx.ledger.emit("note", msg=f"lift: {d_in:g} in on {cells}S with {alt.listing.get('title', '')[:50]}"
+                                                 f": " + ("closes" if not o["fails"] else o["fails"][0][:100]))
+        closing = [o for o in outs if not o["fails"]]
+        best = min(closing, key=lambda o: o.get("cost") or 1e9) if closing else outs[0]
+        # sized for well above what its parts weigh: close once more from just above the real mass, with the same
+        # motor, and keep it when it also closes and costs less (a smaller battery, a lighter frame)
+        sized, real = best["numbers"].get("sized_for_g"), best["numbers"].get("auw_g")
+        if closing and sized and real and sized > real * 1.1 and best["picks"].get("motor") is not None:
+            lighter = self._close(d_in, cells, fixed_g, others, motor_fixed=best["picks"]["motor"], seed_g=real * 1.05,
+                                  free=0)
+            if not lighter["fails"] and (lighter.get("cost") or 1e9) <= (best.get("cost") or 1e9):
+                self.ctx.ledger.emit("note", msg=f"lift: {d_in:g} in on {cells}S sized again for "
+                                                 f"{lighter['numbers'].get('sized_for_g') or lighter['numbers']['auw_g']:.0f} g "
+                                                 f"instead of {sized:.0f} g: ${lighter['cost']:.2f} against ${best['cost']:.2f}")
+                best = lighter
+        best["numbers"]["motors_tried"] = len(outs)
+        return self.within_frame_battery(best, d_in, cells, fixed_g, others, best["V"], self.ctx.spec.value("runtime_h"))
+
+    def _close(self, d_in: float, cells: int, fixed_g: float, others: dict, motor_fixed=None, seed_g=None,
+               free: int | None = None) -> dict:
+        """Pick every lift part, close the all-up mass, check thrust, current and flight time with the picked parts'
+        own values. With motor_fixed, that motor is kept through every pass."""
         R, ctx = self.R, self.ctx
         V = cells * _v(R, "cell_nominal_v")
         tw, n_rot = _v(R, "tw_min"), _v(R, "rotors")
@@ -100,15 +137,21 @@ class Lift:
         if not plan:
             out["fails"].append("no propeller data for this size")
             return out
-        auw_g = fixed_g + 400.0 * (d_in / 7.0)            # a seed for the mass loop only; the result is the picks'
+        free = FREE_PASSES if free is None else free
+        auw_g = seed_g or fixed_g + 400.0 * (d_in / 7.0)  # a seed for the mass loop only; the result is the picks'
         prev = None
         others_g = auw_g * 0.85                            # all-up mass without the motors (seed; then from picks)
-        for loop in range(5):
+        for loop in range(MASS_PASSES):
             w = auw_g / 1000.0 * G
             t_h, t_max = w / n_rot, tw * w / n_rot
             n_max = math.sqrt(t_max / (plan["ct_low"] * 1.225 * D ** 4))
             kv_ideal = n_max * 60.0 / V
-            motor = self.pick_motor(d_in, cells, V, kv_ideal, t_max, plan, others_g)
+            if motor_fixed is not None:
+                motor = motor_fixed
+            else:
+                motor = self.pick_motor(d_in, cells, V, kv_ideal, t_max, plan, others_g)
+                if loop == 0:
+                    self._alts = list(getattr(motor, "alternates", []) or [])
             prop = self.pick_prop(d_in)
             out["picks"].update({"motor": motor, "propeller": prop})
             if not motor.listing or not prop.listing:
@@ -137,15 +180,17 @@ class Lift:
             need_ah = p_batt * (t_need_h or 0.1) / (V * _v(R, "usable_fraction"))
             bat = self.pick_battery(cells, need_ah, i_peak)
             esc = self.pick_esc(cells, i_full)
-            frame = self.pick_frame(d_in, auw_g)
+            frame = self.pick_frame(d_in, auw_g, bat)
             fc = self.pick_fc(cells, esc)
             out["picks"].update({"flight battery": bat, "speed controller": esc, "frame": frame,
                                  "flight controller": fc})
+            fit_fails = self.fit(out["picks"])
             masses, mass_fails = {}, []
             for role, pk in out["picks"].items():
                 m = _mass(pk)
                 if m is None:
-                    mass_fails.append(f"{role}: mass not stated")
+                    if any(r["key"] == "mass_g" for r in pk.reqset["reqs"]):
+                        mass_fails.append(f"{role}: mass not stated")
                     m = 0.0
                 n = {"motor": n_rot, "propeller": n_rot}.get(role, 1)
                 masses[role] = m * n / max(1, _per_listing(pk, role, n))
@@ -157,13 +202,60 @@ class Lift:
                                    "hover_throttle": round(hover["throttle"], 3), "battery_power_w": round(p_batt, 1),
                                    "peak_current_a": round(i_peak, 1), "pitch_in": pitch, "kv": kv,
                                    "ct_low": round(cf["ct_low"], 4), "cp_high": round(cf["cp_high"], 4)})
-            if prev is not None and abs(new_auw - prev) / prev < _v(R, "mass_tolerance"):
+            tol = _v(R, "mass_tolerance")
+            if prev is not None and abs(new_auw - prev) / prev < tol:
                 auw_g = new_auw
                 break
-            prev, auw_g = new_auw, new_auw
-        out["fails"] = list(dict.fromkeys(out["fails"] + mass_fails))      # the last mass pass only
+            # parts come in steps (a pack size, a frame), so the mass can swing between two sets of parts; after
+            # FREE_PASSES the mass the lift is sized for only rises, and the design closes once its parts weigh no
+            # more than it: every check then runs at a mass at least the real one
+            if loop >= free and new_auw <= auw_g * (1 + tol):
+                out["numbers"]["sized_for_g"] = round(auw_g, 1)
+                break
+            prev, auw_g = new_auw, (new_auw if loop < free else max(new_auw, auw_g))
+        else:
+            # every number above was computed for the mass the pass started from; if the mass never settled, they
+            # do not describe the parts picked, so the option fails rather than report them
+            mass_fails.append(f"the all-up mass did not settle in {MASS_PASSES} passes (last {prev:.0f} g)")
+        out["fails"] = list(dict.fromkeys(out["fails"] + mass_fails + fit_fails))      # the last mass pass only
         self.final_checks(out, auw_g, V, t_need_h)
         return out
+
+    def within_frame_battery(self, out, d_in, cells, fixed_g, others, V, t_need_h):
+        """When the battery the flight needs is larger than the frame takes, design once more with motors efficient
+        enough at hover for the frame's largest battery to last the flight: the energy budget is that battery's
+        usable energy over the flight time, less the avionics, through the speed controllers, shared by the rotors."""
+        from . import compat
+        frame = out["picks"].get("frame")
+        if self.hover_w_max is not None or not t_need_h or frame is None or \
+                not any("frame is made to take" in f for f in out["fails"]):
+            return out
+        caps = [x for x in compat.values(frame, "battery_max_mah") if isinstance(x, (int, float))]
+        if not caps:
+            return out
+        R = self.R
+        e_wh = max(caps) / 1000.0 * V * _v(R, "usable_fraction")
+        w = (e_wh / t_need_h - _v(R, "avionics_w")) * _v(R, "esc_efficiency") / _v(R, "rotors")
+        if w <= 0:
+            return out
+        self.ctx.ledger.emit("note", msg=f"lift: {d_in:g} in on {cells}S: the frame takes up to {max(caps):g} mAh; "
+                                         f"designing again with motors that hover on {w:.0f} W or less each")
+        self.hover_w_max = w
+        try:
+            again = self.design(d_in, cells, fixed_g, others)
+        finally:
+            self.hover_w_max = None
+        return again if len(again["fails"]) <= len(out["fails"]) else out
+
+    def fit(self, picks: dict) -> list[str]:
+        """The lift's parts must fit each other (rules/compat.json): a part that does not is bought again to fit,
+        or an adapter is added, before its mass goes into the loop."""
+        from . import compat
+        picks.pop("adapter", None)
+        slots = [{"role": r, "pk": p, "sub": self.sub, "set": (lambda new, r=r: picks.__setitem__(r, new)),
+                  "add": (lambda p: picks.__setitem__("adapter", p))} for r, p in picks.items()]
+        return [f"{f['a']} and {f['b']}: {f['what']} ({f['note']})" for f in compat.fit(self.ctx, slots)
+                if f["status"] == "does not fit"]
 
     def final_checks(self, out, auw_g, V, t_need_h):
         R, n = self.R, out["numbers"]
@@ -194,7 +286,7 @@ class Lift:
                         out["fails"].append(f"peak draw {cr['c_rate']:.1f} C above the pack's {c:g} C")
         for role, pk in out["picks"].items():
             if pk.status != "verified":
-                out["fails"].append(f"{role}: no listing proved every requirement")
+                out["fails"].append(f"{role}: " + ("; ".join(pk.notes)[:300] or "no listing proved every requirement"))
         gap = self.calc("power_motors.rotor_tip_clearance",
                         {"rotors": _v(R, "rotors"), "propeller_diameter": f"{out['d_in']} in",
                          "gap": f"{_v(R, 'tip_gap_fraction') * out['d_in']} in"})
@@ -248,7 +340,8 @@ class Lift:
                      "must": True,
                      "ok": bool(r and r["thrust"] >= need), "value": f"{r['thrust']:.2f} N" if r else "not computed",
                      "field": "engcalc power_motors.motor_propeller_operating_point", "text": "", "listing": L.url,
-                     "why": "twice the hover thrust leaves half for control and climb", "by": "rules/lift.json tw_min"}]
+                     "why": "twice the hover thrust leaves half for control and climb", "by": "rules/lift.json tw_min",
+                     "variant": k if len(kvs) > 1 else None}]
             if r:
                 rows.append({"req": "current at full throttle within the motor's rating", "key": "current",
                              "must": True, "ok": imax is not None and r["current"] <= imax,
@@ -256,8 +349,22 @@ class Lift:
                              "field": "engcalc power_motors.motor_propeller_operating_point", "text": "",
                              "listing": L.url, "why": "the motor must not be driven past its stated current",
                              "by": "listing"})
+            if r and self.hover_w_max is not None:
+                t_h = t_max / _v(R, "tw_min")
+                h = self.calc("power_motors.motor_propeller_operating_point",
+                              {"kv": f"{k} rpm/V", "resistance": f"{rm} ohm", "no_load_current": f"{i0} A",
+                               "voltage": f"{V} V", "diameter": f"{d_in} in", "ct": plan["ct_low"],
+                               "cp": plan["cp_high"], "thrust": f"{t_h} N"})
+                rows.append({"req": f"hover power <= {self.hover_w_max:.0f} W", "key": "hover_power", "must": True,
+                             "ok": bool(h and h["input_power"] <= self.hover_w_max),
+                             "value": f"{h['input_power']:.0f} W" if h else "not computed",
+                             "field": "engcalc power_motors.motor_propeller_operating_point", "text": "",
+                             "listing": L.url, "why": "efficient enough that the largest battery the frame takes "
+                             "lasts the flight", "by": "power_motors.battery_runtime_power"})
             return rows
-        return self.ctx.buy(self.sub, rs, extra)
+        pk = chosen_variant(self.ctx.buy(self.sub, rs, extra, alternates=MOTOR_CANDIDATES))
+        pk.alternates = [chosen_variant(a) for a in (getattr(pk, "alternates", None) or [])]
+        return pk
 
     def pick_prop(self, d_in):
         lo, hi = _v(self.R, "pitch_ratio_range")
@@ -326,23 +433,53 @@ class Lift:
                     alt_queries=[f"4 in 1 ESC {cells}S 30.5x30.5", f"4in1 ESC {amps + 10}A"])
         return self.ctx.buy(self.sub, rs)
 
-    def pick_frame(self, d_in, auw_g):
+    def pick_frame(self, d_in, auw_g, bat=None):
         rs = ReqSet("frame", f"{d_in:g} inch drone frame kit carbon",
-                    [Req("max_prop_in", ">=", d_in, "in", "the propellers must fit with clearance", "lift design"),
+                    [Req("max_prop_in", "between", [d_in, round(d_in * 1.5, 1)], "in",
+                         "the propellers must fit with clearance, on a frame made for this size (a much larger frame "
+                         "carries its own extra mass and arm length for nothing)", "lift design"),
                      Req("mass_g", ">=", 1, "g", "its mass goes into the all-up mass", "mass loop")],
                     qty=1, does="holds the motors at the right spacing and carries every other part",
-                    alt_queries=[f"{d_in:g} inch quadcopter frame", f"{d_in:g} inch FPV frame"])
+                    # frames made to carry a load (long-range, payload) are the ones that state what they carry
+                    alt_queries=[f"{d_in:g} inch long range frame", f"{d_in:g} inch drone frame payload",
+                                 f"{d_in:g} inch quadcopter frame", f"{d_in:g} inch FPV frame"])
 
         def extra(L, specs):
-            # a carried part must fit what carries it: a frame that states a weight class or a maximum take-off
-            # weight must not be loaded past it
-            cap = (X.number(specs.get("max_takeoff_g")) or X.number(specs.get("weight_class_g")) or [None])[0]
-            if cap is None:
-                return []
-            return [{"req": f"all-up mass {auw_g:.0f} g within the frame's stated class", "key": "frame_class",
-                     "must": True, "ok": auw_g <= cap, "value": f"{cap:g} g", "field": "listing", "text": "",
-                     "listing": L.url, "why": "a frame built for a lighter class is not made to carry more",
-                     "by": "listing"}]
+            # what carries the build must say what it can carry (rules/lift.json frame_capacity), and every weight
+            # limit it states must hold: the all-up mass within its take-off weight or class, everything it carries
+            # within its payload. The largest battery it takes is a fit between two parts, checked with the others
+            # (rules/compat.json battery-in-frame), where the battery can be bought again to fit
+            def first(k):
+                ns = X.number(specs.get(k))
+                return min(ns) if ns else None                           # a weight limit stated twice: the smaller
+            fm = first("mass_g") or 0.0
+            limits = [("max_takeoff_g", "all-up mass", auw_g, "its stated maximum take-off weight"),
+                      ("weight_class_g", "all-up mass", auw_g, "its stated weight class"),
+                      ("max_payload_g", "everything it carries", auw_g - fm, "its stated payload")]
+            rows = []
+            for key, what, need, said in limits:
+                cap = first(key)
+                if cap is None:
+                    continue
+                v = specs[key]
+                rows.append({"req": f"{what} {need:.0f} g within {said}", "key": key, "must": True,
+                             "ok": need <= cap, "value": f"{cap:g} g", "field": v.field, "text": v.text,
+                             "listing": v.listing or L.url, "why": "a frame is made to carry what its maker states, "
+                             "and no more", "by": "rules/lift.json frame_capacity"})
+            if not rows and specs.get("battery_max_mah") is not None:
+                v = specs["battery_max_mah"]
+                top = max(X.number(v))
+                rows.append({"req": "states the largest battery it takes", "key": "battery_max_mah", "must": True,
+                             "ok": True, "value": f"{top:g} mAh", "field": v.field, "text": v.text,
+                             "listing": v.listing or L.url, "why": "the battery is fitted to it with the other parts",
+                             "by": "rules/lift.json frame_capacity"})
+            if not rows:
+                rows.append({"req": "states what it can carry (take-off weight, weight class, payload or battery)",
+                             "key": "frame_capacity", "must": True, "ok": False, "value": "not stated",
+                             "field": "", "text": "", "listing": L.url,
+                             "why": "with no stated limit nothing shows the frame can carry this build",
+                             "by": "rules/lift.json frame_capacity"})
+            return rows
         return self.ctx.buy(self.sub, rs, extra)
 
     def pick_fc(self, cells, esc):
@@ -362,6 +499,21 @@ class Lift:
                     qty=1, does="keeps the build level and flies it, reading the radio and sensors")
         self.sub["firmware_choice"] = {"needs": sorted(caps), "candidates": fws}
         return self.ctx.buy(self.sub, rs)
+
+
+def chosen_variant(pk):
+    """A motor sold in several kv variants: the variant its thrust and current checks passed on is the one every
+    later calculation uses and the one the parts list says to choose."""
+    k = next((r.get("variant") for r in pk.proof if r.get("key") == "thrust" and r.get("variant")), None)
+    if k is None:
+        return pk
+    for r in pk.proof:
+        if r.get("key") == "kv":
+            r["num"] = k
+            if str(r.get("value", "")).startswith("choose the"):
+                r["value"] = f"choose the {k:g} option"
+    pk.notes = [f"kv: choose the {k:g} option" if n.startswith("kv: choose the") else n for n in pk.notes]
+    return pk
 
 
 def _L(d: dict):
@@ -394,6 +546,9 @@ def size_lift(ctx, sub) -> None:
         for cells in _v(R, "cells"):
             ctx.ledger.emit("note", msg=f"lift: designing for {d_in:g} in propellers on {cells}S")
             tried.append(lift.design(d_in, cells, fixed_g, {}))
+            r = tried[-1]
+            ctx.ledger.emit("note", msg=f"lift: {d_in:g} in on {cells}S: " + (
+                f"passes, ${r.get('cost', 0):.2f}" if not r["fails"] else "fails: " + "; ".join(r["fails"])[:400]))
     ok = [r for r in tried if not r["fails"]]
     best = min(ok, key=lambda r: (r.get("cost", 1e9), r["d_in"], r["cells"])) if ok else \
         min(tried, key=lambda r: (len(r["fails"]), r.get("cost", 1e9), r["d_in"], r["cells"]))

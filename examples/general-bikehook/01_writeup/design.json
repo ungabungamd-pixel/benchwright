@@ -26,7 +26,7 @@
   "notes": []
  },
  "parts": {
-  "bracket": [],
+  "frame or structure": [],
   "wall fixings": [
    {
     "role": "wood screws",
@@ -42,20 +42,30 @@
   "vision": {
    "score": 2,
    "issues": [
-    "The vertical support beam is extremely thin (likely 10-15mm), which will flex and fail under the 15kg load.",
-    "The horizontal mounting plate is too small and lacks sufficient depth to securely grip a bike frame or handlebars.",
-    "The connection between the vertical and horizontal parts is a weak, unsupported fillet that will snap under stress.",
-    "The overall geometry is inefficient; a simple L-bracket or a single piece of extruded aluminum would be far stronger and easier to print.",
-    "There are no visible mounting holes or screw threads, making it impossible to attach to a wall without additional hardware."
+    "The vertical support beam has no visible mounting holes or attachment points to the wall.",
+    "The horizontal arm is extremely thin and lacks sufficient material thickness to support a 15 kg load without bending.",
+    "The connection between the vertical and horizontal parts appears to be a simple notch, which is structurally weak and prone to failure under load.",
+    "There are no visible mounting brackets or reinforcement plates to distribute the weight to the wall anchors.",
+    "The overall proportions are unbalanced; the vertical support is too narrow relative to the load it must bear."
    ]
   },
   "subassemblies": {
-   "bracket": {},
+   "frame or structure": {},
    "wall fixings": {
     "withdrawal_per_screw_n": 367.1,
-    "pullout_n": 230.6
+    "pullout_n": 227.2
    }
   },
+  "breakdown_items": [
+   {
+    "name": "frame or structure",
+    "block": "structure"
+   },
+   {
+    "name": "wall fixings",
+    "block": "fixings"
+   }
+  ],
   "assumptions": [
    {
     "key": "bracket_dynamic_factor",
@@ -87,10 +97,10 @@
    },
    {
     "key": "bracket_sf",
-    "value": 2.0,
+    "value": 2.5,
     "unit": "1",
-    "why": "the planner model's estimate for this project (standard for bike hooks)",
-    "source": "planner (estimate)"
+    "why": "safety factor on the printed hook",
+    "source": ""
    },
    {
     "key": "stud_specific_gravity",
@@ -131,7 +141,7 @@
    {
     "name": "bracket",
     "title": "printed wall hook (print on its side)",
-    "sub": "bracket",
+    "sub": "frame or structure",
     "material": "petg",
     "qty": 1,
     "step": 1,
@@ -144,22 +154,22 @@
     "rot": 0.0,
     "kind": "print",
     "reach_mm": 70.0,
-    "thickness_mm": 16.5,
+    "thickness_mm": 18.0,
     "width_mm": 40.0,
-    "plate_h_mm": 187.0,
+    "plate_h_mm": 190.0,
     "load_n": 294.1995,
     "screw_hole_mm": 4.5,
-    "top_screw_lever_mm": 99.5,
-    "step_file": "<workdir>\\gpu4b\\bikehook\\cad\\bracket.step",
-    "stl_file": "<workdir>\\gpu4b\\bikehook\\cad\\bracket.stl",
-    "volume_cm3": 134.01,
-    "mass_g": 167.5,
-    "price_each": 4.02,
+    "top_screw_lever_mm": 101.0,
+    "step_file": "runs\\replay-general-bikehook\\cad\\bracket.step",
+    "stl_file": "runs\\replay-general-bikehook\\cad\\bracket.stl",
+    "volume_cm3": 140.67,
+    "mass_g": 175.8,
+    "price_each": 4.22,
     "infill": 1.0,
     "bbox_mm": [
      40.0,
-     94.5,
-     187.0
+     96.0,
+     190.0
     ],
     "wall_measured_mm": 5.01
    }
@@ -191,9 +201,9 @@
     "source": "rules"
    },
    {
-    "id": "FUNC-BRACKET",
-    "label": "Function: bracket",
-    "words": "a cantilever arm off a wall plate that carries the load",
+    "id": "FUNC-FRAME-OR-STRUCTURE",
+    "label": "Function: frame or structure",
+    "words": "carries the loads and holds the other parts where they work",
     "rule": "printed parts that pass their strength and print checks",
     "measured": "printed wall hook (print on its side)",
     "unit": "",
@@ -202,7 +212,44 @@
     "source": "breakdown"
    }
   ],
-  "unpriced": []
+  "unpriced": [],
+  "fit": [],
+  "erc": [],
+  "verification": {
+   "verified": true,
+   "table": {
+    "frame or structure": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "wall fixings": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "pass",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "(design)": {
+     "requirements": "pass",
+     "sizing": "pass",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "warn",
+     "firmware": "not run",
+     "record": "pass"
+    }
+   }
+  }
  },
  "bom": [
   {
@@ -218,44 +265,47 @@
   },
   {
    "ref": "bracket",
-   "name": "printed wall hook (print on its side) (PETG, 168 g)",
+   "name": "printed wall hook (print on its side) (PETG, 176 g)",
    "qty": 1,
-   "unit_price": 4.02,
-   "mass_g": 167.5,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 4.22,
+   "mass_g": 175.8,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "100 % infill",
-   "total": 4.02
+   "total": 4.22
   }
  ],
- "cost_usd": 16.01,
+ "cost_usd": 16.21,
  "checks": [
   {
    "id": "STRUCT-HOOK ARM",
    "ok": true,
-   "message": "hook arm: 40 x 16.5 mm section, 11.3 MPa at 20.59 N*m against 12.0 MPa (48 MPa / 4)",
+   "message": "hook arm: 40 x 18 mm section, 9.5 MPa at 20.59 N*m against 9.6 MPa (48 MPa / 5)",
    "stage": "housing",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "SEL-FIXINGS",
    "ok": true,
-   "message": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 231 N it takes",
+   "message": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 227 N it takes",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-BRACKET",
    "ok": true,
-   "message": "printed wall hook (print on its side): 40 x 94.5 x 187 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed wall hook (print on its side): 40 x 96 x 190 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-BRACKET",
@@ -264,7 +314,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-BRACKET",
@@ -273,7 +324,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-INT",
@@ -282,33 +334,38 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 2/10: The vertical support beam is extremely thin (likely 10-15mm), which will flex and fail under the 15kg load.; The horizontal mounting plate is too small and lacks sufficient depth to securely grip a bike frame or handlebars.; The connection between the vertical and horizontal parts is a weak, unsupported fillet that will snap under stress.; The overall geometry is inefficient; a simple L-bracket or a single piece of extruded aluminum would be far stronger and easier to print.; There are no visible mounting holes or screw threads, making it impossible to attach to a wall without additional hardware.",
+   "message": "vision model scored the renders 2/10: The vertical support beam has no visible mounting holes or attachment points to the wall.; The horizontal arm is extremely thin and lacks sufficient material thickness to support a 15 kg load without bending.; The connection between the vertical and horizontal parts appears to be a simple notch, which is structurally weak and prone to failure under load.; There are no visible mounting brackets or reinforcement plates to distribute the weight to the wall anchors.; The overall proportions are unbalanced; the vertical support is too narrow relative to the load it must bear.",
    "stage": "review",
    "severity": "warn",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   }
  ],
  "files": {
-  "render_iso": "<workdir>\\gpu4b\\bikehook\\renders\\assembly_iso.png",
-  "render_front": "<workdir>\\gpu4b\\bikehook\\renders\\assembly_front.png",
-  "render_top": "<workdir>\\gpu4b\\bikehook\\renders\\assembly_top.png",
-  "render_exploded": "<workdir>\\gpu4b\\bikehook\\renders\\assembly_exploded.png",
-  "render_part_bracket": "<workdir>\\gpu4b\\bikehook\\renders\\part_bracket.png",
-  "report": "<workdir>\\gpu4b\\bikehook\\project_report.pdf",
-  "build_book": "<workdir>\\gpu4b\\bikehook\\manual\\build_book.pdf"
+  "render_iso": "runs\\replay-general-bikehook\\renders\\assembly_iso.png",
+  "render_front": "runs\\replay-general-bikehook\\renders\\assembly_front.png",
+  "render_top": "runs\\replay-general-bikehook\\renders\\assembly_top.png",
+  "render_exploded": "runs\\replay-general-bikehook\\renders\\assembly_exploded.png",
+  "render_part_bracket": "runs\\replay-general-bikehook\\renders\\part_bracket.png",
+  "report": "runs\\replay-general-bikehook\\project_report.pdf",
+  "build_book": "runs\\replay-general-bikehook\\manual\\build_book.pdf",
+  "parts": "runs\\replay-general-bikehook\\parts.md",
+  "verification": "runs\\replay-general-bikehook\\verification.md",
+  "design_review": "runs\\replay-general-bikehook\\design_review.md"
  },
  "breakdown": [
   {
-   "name": "bracket",
+   "name": "frame or structure",
    "block": "structure",
-   "purpose": "a cantilever arm off a wall plate that carries the load",
-   "origin": "archetype: wall bracket; model agrees",
+   "purpose": "carries the loads and holds the other parts where they work",
+   "origin": "rules: request words; shape: a load hung on a wall needs a bracket and fixings into the wall; model agrees",
    "required": true,
    "shape": "wall_bracket",
    "params": {},
@@ -316,47 +373,27 @@
    "validation": {
     "status": "named in source",
     "found": {
-     "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
-      "bracket",
-      "arm",
-      "mount"
-     ],
-     "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
-      "bracket",
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
       "frame",
-      "mount",
+      "housing",
       "stand"
      ]
     },
     "terms": [
-     "bracket",
-     "hook",
-     "arm",
-     "cantilever",
      "frame",
      "housing",
      "mount",
-     "stand"
+     "stand",
+     "structure"
     ]
    },
-   "args": {
-    "load_kg": {
-     "value": 15.0,
-     "source": "estimate",
-     "words": "bike weight"
-    },
-    "safety_factor": {
-     "value": 2.0,
-     "source": "estimate",
-     "words": "standard for bike hooks"
-    }
-   }
+   "args": {}
   },
   {
    "name": "wall fixings",
    "block": "fixings",
-   "purpose": "screws into a wall stud (or anchors) that hold the plate to the wall",
-   "origin": "archetype: wall bracket; model agrees",
+   "purpose": "fasten the project to a wall or a stud",
+   "origin": "rules: a load hung on a wall needs a bracket and fixings into the wall; model agrees",
    "required": true,
    "shape": null,
    "params": {},
@@ -364,12 +401,8 @@
    "validation": {
     "status": "named in source",
     "found": {
-     "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
-      "wall"
-     ],
-     "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
       "bolt",
-      "anchor",
       "wall"
      ]
     },
@@ -377,7 +410,6 @@
      "screw",
      "bolt",
      "anchor",
-     "fasten",
      "wall",
      "fixings"
     ]
@@ -386,7 +418,7 @@
  ],
  "parts_functions": [
   {
-   "subassembly": "bracket",
+   "subassembly": "frame or structure",
    "block": "structure",
    "part": "printed frame",
    "function": "the load path: sized from the forces on it by beam bending",
@@ -394,7 +426,7 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "bracket",
+   "subassembly": "frame or structure",
    "block": "structure",
    "part": "fasteners",
    "function": "join the printed parts and hold bought parts to them",

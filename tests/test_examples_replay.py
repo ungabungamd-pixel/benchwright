@@ -1,5 +1,5 @@
-"""Every example regenerates through the one design path from its recorded model answers (and, where it bought parts,
-its recorded part lookups), meets every requirement its request states, and replays to the identical design.
+"""Every example regenerates through the one design path from its recorded model answers and its recorded part
+lookups, meets every requirement its request states, passes verification, and replays to the identical design.
 
 Needs the CAD extra (pip install -e .[cad]); the 'designs' CI job runs it. Set BENCHWRIGHT_EXAMPLES=all to replay
 every example, or a comma list of folder names.
@@ -53,6 +53,8 @@ class ExamplesReplay(unittest.TestCase):
                 d1, _, _ = pipeline.run(request, Path(a), llm=ReplayLLM(live / "cassette.jsonl"))
                 unmet = [r["id"] for r in d1.numbers.get("requirements", []) if not r["ok"]]
                 self.assertEqual(unmet, [], f"{name}: requirements not met")
+                v = d1.numbers.get("verification") or {}
+                self.assertTrue(v.get("verified"), f"{name}: does not verify: {v.get('table')}")
                 d2, _, _ = pipeline.run(request, Path(b), llm=ReplayLLM(live / "cassette.jsonl"))
                 self.assertEqual(stable(d1), stable(d2), f"{name}: two replays differ")
 

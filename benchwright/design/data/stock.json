@@ -1,0 +1,449 @@
+{
+ "_about": "Standard building-block stock that a design can assume: fasteners, small hardware (standoffs, feet, ties, magnets) and stock material (filament, plywood, bar, dowel). Their sizes follow a standard (ISO metric threads, ASME wood screws, 1.75 mm filament), so the design names the size and this file gives the item, its shop page and price as read on that page. Every other part is bought live from a shop's listing at design time.",
+ "parts": [
+  {
+   "id": "screw-m3x8-pan-phillips-pololu-25",
+   "name": "M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",
+   "family": "fastener",
+   "dims_mm": [
+    8,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 2.38,
+   "price_source": "https://www.pololu.com/product/1076/specs",
+   "datasheet": "https://www.pololu.com/product/1076/specs",
+   "specs": {
+    "thread": "M3",
+    "length_mm": 8,
+    "pack_qty": 25,
+    "head": "pan, Phillips",
+    "material": "Steel, zinc-plated"
+   },
+   "notes": "SUBSTITUTE: brief asked for socket head cap screws, but Bolt Depot, McMaster, Zoro, Grainger and Accu all blocked automated fetches, and Pololu only sells pan-head Phillips M3. Head diameter not listed. Stock: backorders allowed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "screw-m3x12-pan-phillips-pololu-25",
+   "name": "M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",
+   "family": "fastener",
+   "dims_mm": [
+    12,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 2.38,
+   "price_source": "https://www.pololu.com/product/2696/specs",
+   "datasheet": "https://www.pololu.com/product/2696/specs",
+   "specs": {
+    "thread": "M3",
+    "length_mm": 12,
+    "pack_qty": 25,
+    "head": "pan, Phillips",
+    "material": "Steel, zinc-plated"
+   },
+   "notes": "SUBSTITUTE for M3x12 SHCS (see M3x8 note). Head diameter not listed. Backorders allowed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "nut-m3-hex-pololu-25",
+   "name": "M3 hex nut, 25-pack (Pololu 1069)",
+   "family": "fastener",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 2.97,
+   "price_source": "https://www.pololu.com/product/1069",
+   "datasheet": "https://www.pololu.com/product/1069",
+   "specs": {
+    "thread": "M3",
+    "length_mm": null,
+    "pack_qty": 25,
+    "material": "Steel, zinc-plated",
+    "width_across_flats_mm": null
+   },
+   "notes": "Width across flats and thickness not listed on the page, so null. Backorders allowed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "insert-heatset-m3x4-adafruit-50",
+   "name": "Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255)",
+   "family": "fastener",
+   "dims_mm": [
+    4,
+    4.2,
+    4.2
+   ],
+   "mass_g": null,
+   "price_usd": 5.95,
+   "price_source": "https://www.adafruit.com/product/4255",
+   "datasheet": "https://www.adafruit.com/product/4255",
+   "specs": {
+    "thread": "M3",
+    "length_mm": 4,
+    "pack_qty": 50,
+    "od_mm": 4.2,
+    "material": "Brass",
+    "hole_d_mm": null
+   },
+   "notes": "OD 4.2 mm, height 4 mm. Recommended printed hole size is not published on the page (null). Adafruit recommends its heat-set insert soldering-iron tip.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "insert-wood-1-4-20-brass-rockler-25",
+   "name": "E-Z Knife brass threaded insert for hardwood, 1/4-20, pack of 25 (Rockler #73842)",
+   "family": "fastener",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 16.99,
+   "price_source": "https://rockler.com/e-z-knife-threaded-insert-for-hard-wood-brass-pack-of-25",
+   "datasheet": "https://rockler.com/e-z-knife-threaded-insert-for-hard-wood-brass-pack-of-25",
+   "specs": {
+    "thread": "1/4-20",
+    "length_mm": null,
+    "pack_qty": 25,
+    "material": "Brass",
+    "wood": "hardwood (oak, cherry, maple); not recommended for plywood"
+   },
+   "notes": "$16.99 per pack of 25. Length and drill size are in an E-Z LOK drill chart linked from the page that was not read, so null. Page: 'Not recommended for use in plywood'. McMaster blocked automated fetch.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "screw-wood-8x1-rockler-100",
+   "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
+   "family": "fastener",
+   "dims_mm": [
+    25.4,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 11.99,
+   "price_source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
+   "datasheet": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
+   "specs": {
+    "thread": "#8 wood",
+    "length_mm": 25.4,
+    "pack_qty": 100,
+    "head": "flat, Square-X (square/Phillips combo), self-countersinking nibs",
+    "finish": "lube",
+    "diameter_mm": 4.17,
+    "major_dia_max_mm": 4.27,
+    "major_dia_min_mm": 3.99,
+    "tpi": 15
+   },
+   "notes": "1 in = 25.4 mm. Home Depot blocked automated fetch (403). | patched: Aspen Fasteners wood screw spec sheet. The table 'Thread & Body Diameters for Wood Screws - Cut & Rolled Thread Types (ASME B18.6.1-1997)' lists #8: basic 0.164 in, 15 TPI, major thread dia max 0.168 / min 0.157 in. Its Table 1 also gives #8 shank dia 0.164 (5/32). Conversions: 0.164 x 25.4 = 4.17 mm, 0.168 = 4.27 mm, 0.157 = 3.99 mm. https://aspenfasteners.com/content/pdf/woodscrew_spec_sheet.pdf",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "standoff-m3-brass-10mm-mf-keystone-24313",
+   "name": "Keystone 24313 M3 brass hex standoff, 10 mm, male-female",
+   "family": "hardware",
+   "dims_mm": [
+    18,
+    5,
+    5
+   ],
+   "mass_g": null,
+   "price_usd": 1.39,
+   "price_source": "https://www.digikey.com/en/products/detail/keystone-electronics/24313/303888",
+   "datasheet": "https://www.keyelco.com/userAssets/file/K75p87.pdf",
+   "specs": {
+    "thread": "M3",
+    "length_mm": 10,
+    "length_overall_mm": 18,
+    "pack_qty": 1,
+    "material": "Brass, nickel plated",
+    "gender": "male-female",
+    "hex_mm": 5
+   },
+   "notes": "DigiKey: 'HEX STANDOFF M3 BRASS 10MM', overall length 18.00 mm (incl. male stud), 5.00 mm hex, $1.39 each. Adafruit #3299 is actually a black nylon M2.5 kit, so it was not used. Keystone datasheet PDF link taken from DigiKey, not opened.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "kit-m3-nylon-screw-standoff-adafruit-4685",
+   "name": "Black nylon M3 screw, nut and standoff set, 420 pcs (Adafruit 4685)",
+   "family": "hardware",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 16.95,
+   "price_source": "https://www.adafruit.com/product/4685",
+   "datasheet": "https://www.adafruit.com/product/4685",
+   "specs": {
+    "thread": "M3",
+    "length_mm": null,
+    "pack_qty": 420,
+    "material": "Nylon (black)",
+    "contents": "80x M3x4 screw, 80x M3x6, 40x M3x10, 120x M3 nut, F-F standoffs 20x6/20x8/20x10/10x12 mm, M-F standoffs 20x6/10x12 mm"
+   },
+   "notes": "Non-conductive alternative to brass standoffs. Out of stock when read.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "feet-rubber-bumper-adafruit-550",
+   "name": "Little rubber bumper feet, pack of 4 (Adafruit 550)",
+   "family": "hardware",
+   "dims_mm": [
+    8,
+    8,
+    4
+   ],
+   "mass_g": null,
+   "price_usd": 0.95,
+   "price_source": "https://www.adafruit.com/product/550",
+   "datasheet": "https://www.adafruit.com/product/550",
+   "specs": {
+    "thread": null,
+    "length_mm": 4,
+    "pack_qty": 4,
+    "material": "Polyurethane, adhesive-backed",
+    "diameter_mm": 8
+   },
+   "notes": "'approx 8mm diameter and 4mm tall'; style may vary.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "zip-tie-4in-panduit-plt1m-c",
+   "name": "Panduit PLT1M-C cable tie 3.9\", natural nylon 6/6, 18 lb",
+   "family": "hardware",
+   "dims_mm": [
+    99.06,
+    2.5,
+    null
+   ],
+   "mass_g": null,
+   "price_usd": 0.25,
+   "price_source": "https://www.digikey.com/en/products/detail/panduit-corp/PLT1M-C/280033",
+   "datasheet": "https://media.digikey.com/pdf/Data%20Sheets/Panduit%20PDFs/Material%20&%20Color%20Availability%20Chart.pdf",
+   "specs": {
+    "thread": null,
+    "length_mm": 99.06,
+    "pack_qty": 1,
+    "material": "Polyamide (PA66), Nylon 6/6",
+    "width_mm": 2.5,
+    "bundle_d_mm": 22.1,
+    "tensile_lb": 18
+   },
+   "notes": "$0.25 each at qty 1, $0.2123 each at qty 100. Tensile 18 lb (8.16 kg). Bundle diameter 22.1 mm as listed (not labelled max). No Adafruit zip-tie product found; McMaster blocked.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "magnet-ndfeb-12x4p8-adafruit-9",
+   "name": "Rare-earth disc magnet 12 mm x 4.8 mm (Adafruit 9)",
+   "family": "hardware",
+   "dims_mm": [
+    12,
+    12,
+    4.8
+   ],
+   "mass_g": 4,
+   "price_usd": 2.5,
+   "price_source": "https://www.adafruit.com/product/9",
+   "datasheet": "https://www.adafruit.com/product/9",
+   "specs": {
+    "thread": null,
+    "length_mm": 4.8,
+    "pack_qty": 1,
+    "material": "Rare earth (grade not stated)",
+    "diameter_mm": 12,
+    "pull_force": null
+   },
+   "notes": "Grade and pull force not stated by Adafruit. K&J Magnetics (full specs) returned 403 to automated fetch.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "filament-prusament-pla-1kg",
+   "name": "Prusament PLA 1.75 mm, 1 kg (Galaxy Black)",
+   "family": "stock",
+   "dims_mm": null,
+   "mass_g": 1000,
+   "price_usd": 23.99,
+   "price_source": "https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/",
+   "datasheet": "https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/",
+   "specs": {
+    "material": "PLA",
+    "description": "1 kg spool, 1.75 mm, +/-0.02 mm",
+    "nozzle_c": 215,
+    "bed_c": "50-60"
+   },
+   "notes": "$23.99 is a discounted price (list $29.99, '-21 %') shown for US. mass_g = 1 kg net filament per the title. Density not stated.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "filament-prusament-petg-1kg",
+   "name": "Prusament PETG 1.75 mm, 1 kg (Jet Black)",
+   "family": "stock",
+   "dims_mm": null,
+   "mass_g": 1000,
+   "price_usd": 23.99,
+   "price_source": "https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/",
+   "datasheet": "https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/",
+   "specs": {
+    "material": "PETG",
+    "description": "1 kg spool, 1.75 mm",
+    "nozzle_c": "250+/-10",
+    "bed_c": "80+/-10"
+   },
+   "notes": "$23.99 discounted from $29.99. Polymaker and Bambu store pages returned 429/402 to the fetcher, so only Prusament is listed.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "plywood-baltic-birch-3mm-12x24-ocooch",
+   "name": "Baltic birch plywood 1/8\" (3 mm, 3-ply) 12\" x 24\", B/BB (Ocooch)",
+   "family": "stock",
+   "dims_mm": [
+    609.6,
+    304.8,
+    3
+   ],
+   "mass_g": null,
+   "price_usd": 2.76,
+   "price_source": "https://ocoochhardwoods.com/plywood/baltic-birch-plywood/",
+   "datasheet": "https://ocoochhardwoods.com/plywood/baltic-birch-plywood/",
+   "specs": {
+    "material": "Baltic birch plywood, B/BB, 3 ply",
+    "description": "1/8\" nominal = 3 mm, 12\" x 24\""
+   },
+   "notes": "Ocooch: '1/8\" - 3ply - 3mm', 'Sizes are nominal', all sheets B/BB, no added formaldehyde. 12 in = 304.8 mm, 24 in = 609.6 mm. Other 1/8\" sizes: 12x12 $1.38, 12x20 $2.30, 20x30 $5.74.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "plywood-baltic-birch-18mm-12x24-ocooch",
+   "name": "Baltic birch plywood 3/4\" (18 mm, 13-ply) 12\" x 24\", B/BB (Ocooch)",
+   "family": "stock",
+   "dims_mm": [
+    609.6,
+    304.8,
+    18
+   ],
+   "mass_g": null,
+   "price_usd": 6.38,
+   "price_source": "https://ocoochhardwoods.com/plywood/baltic-birch-plywood/",
+   "datasheet": "https://ocoochhardwoods.com/plywood/baltic-birch-plywood/",
+   "specs": {
+    "material": "Baltic birch plywood, B/BB, 13 ply",
+    "description": "3/4\" nominal = 18 mm, 12\" x 24\""
+   },
+   "notes": "Ocooch: '3/4\" - 13ply - 18mm' (nominal). Other 3/4\" sizes: 12x12 $3.19, 12x20 $5.32, 20x20 $8.86, 20x30 $13.29; custom sizes by quote.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "aluminum-flat-6061-1-8x1-12in-speedymetals",
+   "name": "6061-T6511 aluminium flat bar 1/8\" x 1\" x 12\" (Speedy Metals)",
+   "family": "stock",
+   "dims_mm": [
+    304.8,
+    25.4,
+    3.175
+   ],
+   "mass_g": 68.0,
+   "price_usd": 3.5,
+   "price_source": "https://speedymetals.com/p-2225-18-x-1-6061-t6511-aluminum-extruded.aspx",
+   "datasheet": "https://speedymetals.com/p-2225-18-x-1-6061-t6511-aluminum-extruded.aspx",
+   "specs": {
+    "material": "6061-T6511 aluminium, extruded",
+    "description": "1/8\" x 1\" flat; 12\" length +/-1/4\""
+   },
+   "notes": "Speedy Metals: 12\" $3.50 (0.1500 lb), 24\" $5.25, 36\" $7.00, 48\" $8.40, 72\" $10.50; by the inch $0.19. Conversions: 1/8 in = 3.175 mm, 1 in = 25.4 mm, 12 in = 304.8 mm, 0.15 lb x 453.6 = 68.0 g. McMaster/OnlineMetals blocked; Metals Depot product page not located.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "dowel-oak-3-8x36-rockler",
+   "name": "Oak dowel rod 3/8\" x 36\" (Rockler #20933)",
+   "family": "stock",
+   "dims_mm": [
+    914.4,
+    9.525,
+    9.525
+   ],
+   "mass_g": null,
+   "price_usd": 3.99,
+   "price_source": "https://rockler.com/dowel-rods-oak-36-choose-size",
+   "datasheet": "https://rockler.com/dowel-rods-oak-36-choose-size",
+   "specs": {
+    "material": "Oak",
+    "description": "3/8\" dia x 36\" dowel rod"
+   },
+   "notes": "3/8 in = 9.525 mm, 36 in = 914.4 mm. Other diameters on the same page: 1/2\" $4.99, 5/8\" $4.99, 3/4\" $6.99, 1\" $8.99; 10% off 10+, 20% off 25+.",
+   "read": "2026-11",
+   "mount_holes": null
+  },
+  {
+   "id": "openbuilds-low-profile-m5x8-10pk",
+   "name": "OpenBuilds Low Profile M5 x 8 mm screws, 10-pack (MakerTechStore)",
+   "family": "fastener",
+   "dims_mm": [
+    8,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 0.99,
+   "price_source": "https://www.makertechstore.com/products/low-profile-m5-screws",
+   "datasheet": "https://www.makertechstore.com/products/low-profile-m5-screws",
+   "read": "2026-11",
+   "specs": {
+    "thread": "M5 x 0.8",
+    "length_mm": 8,
+    "pack_qty": 10,
+    "head": "low profile, 1.5 mm head thickness, 3 mm hex drive",
+    "material": "alloy steel, black oxide, grade 6.8"
+   },
+   "notes": "Page: 'Alloy Steel Black Oxide, Head Thickness - 1.5mm, Thread Size - M5, Thread Pitch - 0.8mm, 3mm Hex Drive, Hardness 6.8'. The 8 mm 10-pack is $0.99 but was SOLD OUT when read on 2026-11-28 (single 8 mm screws $0.20, also sold out). Lengths 6-65 mm are listed. In stock at read time: 6 mm singles ($0.18), and 10-packs of 35 mm and longer ($1.59 and up). Head diameter is not listed."
+  },
+  {
+   "id": "openbuilds-tee-nut-m5-10pk",
+   "name": "OpenBuilds Tee Nuts M5, 10-pack (MakerTechStore)",
+   "family": "fastener",
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "mount_holes": null,
+   "mass_g": null,
+   "price_usd": 2.99,
+   "price_source": "https://www.makertechstore.com/products/openbuilds-tee-nuts-25-pack",
+   "datasheet": "https://www.makertechstore.com/products/openbuilds-tee-nuts-25-pack",
+   "read": "2026-11",
+   "specs": {
+    "thread": "M5",
+    "length_mm": null,
+    "pack_qty": 10,
+    "material": "low carbon steel",
+    "fits": "V-Slot and T-slot extrusion with at least a 10 mm wide tee-nut slot (slide-in, not drop-in)"
+   },
+   "notes": "Page: 'OpenBuilds Tee Nuts fit V-Slot and most aluminum tee slot extrusion that has at least a 10mm wide tee nut slot. Packs of 10, Low Carbon Steel, M5 or M3 Thread Sizes'. They have angled corners so they slide in easily, but they are slide-in, so put them in before the slot end is closed. The M5 10-pack is $2.99 and was SOLD OUT when read on 2026-11-28. No nut dimensions are given. A Double Tee Nut (M5, $0.69 each, in stock) is listed at https://www.makertechstore.com/products/double-tee-nut."
+  }
+ ]
+}
