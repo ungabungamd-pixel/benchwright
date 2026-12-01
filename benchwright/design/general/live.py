@@ -154,10 +154,13 @@ def choose(ctx, sub: dict, role: str, query: str, test=None, what: str = "", sta
         if test is None:
             return []
         p = record(L, specs, role)
+        ctx.screening = True                       # a calculator refusing a candidate's values fails that candidate
         try:
             ok, detail = test(p)
         except (TypeError, ValueError, KeyError, ZeroDivisionError, AttributeError):
             ok, detail = False, "not stated"
+        finally:
+            ctx.screening = False
         return [{"req": what or "the block's check", "key": "check", "must": True, "ok": bool(ok),
                  "value": detail, "num": None, "vals": [], "field": "", "text": "", "listing": L.url,
                  "why": what, "by": "sizer"}]

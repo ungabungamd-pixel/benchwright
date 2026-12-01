@@ -502,12 +502,32 @@ def _read(listing: Listing) -> dict[str, Value]:
             w = _words(key, t)
             if w:
                 out[key] = Value(w, fname, t[:80])
-    # the option the listing sells ("4PCS", "Pack of 2") decides the pack size over the title
+    # the option the listing sells ("4PCS", "Pack of 2", "6s 8000mah 85c") decides the variant: a spec the option
+    # states is the one sold, and a spec the page lists once per variant ("Weight: 250g ... 514g ... 1174g") follows
+    # it by position
     for fname, text in fields.items():
         if fname == "Option" or fname.startswith("Option:"):
             got = _nums(str(text), SPECS["pack_qty"][1], "title")
             if got:
                 out["pack_qty"] = Value(max(g[0] for g in got), fname, str(text)[:80])
+            for key, (unit, rules) in SPECS.items():
+                if key in ("pack_qty",) or key not in out or not isinstance(out[key].v, list):
+                    continue
+                chosen = _nums(str(text), rules, "title")
+                vals = out[key].v
+                if not chosen:
+                    continue
+                c = chosen[0][0]
+                idx = next((i for i, x in enumerate(vals) if isinstance(x, (int, float)) and abs(x - c) <= 1e-6 * max(1, c)),
+                           None)
+                out[key] = Value(c, fname, str(text)[:80])
+                if idx is None:
+                    continue
+                for k2, v2 in list(out.items()):
+                    if k2 != key and isinstance(v2.v, list) and len(v2.v) == len(vals) and \
+                            all(isinstance(x, (int, float)) for x in v2.v):
+                        out[k2] = Value(v2.v[idx], v2.field + f" (the {fname.split(':')[-1].strip()} sold)", v2.text,
+                                        v2.listing)
     if "dims_mm" not in out:
         for fname, text in order:
             d = dims(text if fname == "title" else f"{fname.split(':')[-1]}: {text}")

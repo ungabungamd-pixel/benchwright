@@ -108,10 +108,22 @@ class Lift:
                                                  f": " + ("closes" if not o["fails"] else o["fails"][0][:100]))
         closing = [o for o in outs if not o["fails"]]
         best = min(closing, key=lambda o: o.get("cost") or 1e9) if closing else outs[0]
+        # sized for well above what its parts weigh: close once more from just above the real mass, with the same
+        # motor, and keep it when it also closes and costs less (a smaller battery, a lighter frame)
+        sized, real = best["numbers"].get("sized_for_g"), best["numbers"].get("auw_g")
+        if closing and sized and real and sized > real * 1.1 and best["picks"].get("motor") is not None:
+            lighter = self._close(d_in, cells, fixed_g, others, motor_fixed=best["picks"]["motor"], seed_g=real * 1.05,
+                                  free=0)
+            if not lighter["fails"] and (lighter.get("cost") or 1e9) <= (best.get("cost") or 1e9):
+                self.ctx.ledger.emit("note", msg=f"lift: {d_in:g} in on {cells}S sized again for "
+                                                 f"{lighter['numbers'].get('sized_for_g') or lighter['numbers']['auw_g']:.0f} g "
+                                                 f"instead of {sized:.0f} g: ${lighter['cost']:.2f} against ${best['cost']:.2f}")
+                best = lighter
         best["numbers"]["motors_tried"] = len(outs)
         return self.within_frame_battery(best, d_in, cells, fixed_g, others, best["V"], self.ctx.spec.value("runtime_h"))
 
-    def _close(self, d_in: float, cells: int, fixed_g: float, others: dict, motor_fixed=None) -> dict:
+    def _close(self, d_in: float, cells: int, fixed_g: float, others: dict, motor_fixed=None, seed_g=None,
+               free: int | None = None) -> dict:
         """Pick every lift part, close the all-up mass, check thrust, current and flight time with the picked parts'
         own values. With motor_fixed, that motor is kept through every pass."""
         R, ctx = self.R, self.ctx
@@ -125,7 +137,8 @@ class Lift:
         if not plan:
             out["fails"].append("no propeller data for this size")
             return out
-        auw_g = fixed_g + 400.0 * (d_in / 7.0)            # a seed for the mass loop only; the result is the picks'
+        free = FREE_PASSES if free is None else free
+        auw_g = seed_g or fixed_g + 400.0 * (d_in / 7.0)  # a seed for the mass loop only; the result is the picks'
         prev = None
         others_g = auw_g * 0.85                            # all-up mass without the motors (seed; then from picks)
         for loop in range(MASS_PASSES):
@@ -196,10 +209,10 @@ class Lift:
             # parts come in steps (a pack size, a frame), so the mass can swing between two sets of parts; after
             # FREE_PASSES the mass the lift is sized for only rises, and the design closes once its parts weigh no
             # more than it: every check then runs at a mass at least the real one
-            if loop >= FREE_PASSES and new_auw <= auw_g * (1 + tol):
+            if loop >= free and new_auw <= auw_g * (1 + tol):
                 out["numbers"]["sized_for_g"] = round(auw_g, 1)
                 break
-            prev, auw_g = new_auw, (new_auw if loop < FREE_PASSES else max(new_auw, auw_g))
+            prev, auw_g = new_auw, (new_auw if loop < free else max(new_auw, auw_g))
         else:
             # every number above was computed for the mass the pass started from; if the mass never settled, they
             # do not describe the parts picked, so the option fails rather than report them

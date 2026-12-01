@@ -85,14 +85,26 @@ MODEL_STOP = {"motor", "brushless", "fpv", "drone", "for", "with", "and", "the",
 def proven(pk, key: str):
     """The number a pick's proof gives for a spec (from its own listing or another listing of the same product),
     else what its own listing states; None when neither states it."""
-    for r in (pk.proof if pk is not None else []):
-        if r.get("key") == key and r.get("num") is not None:
-            return r["num"]
-    if pk is not None and pk.listing:
+    rows = pk.proof if pk is not None else []
+    own = next((r for r in rows if r.get("key") == key and r.get("num") is not None), None)
+    v = [x for x in (own.get("vals") or []) if isinstance(x, (int, float))] if own else []
+    if not own and pk is not None and pk.listing:
         v = X.number(X.read(Listing.from_dict(pk.listing)).get(key))
-        if v:
-            return v[0]
-    return None
+    chose = lambda r: r.get("ok") and r.get("chooses")
+    if own and chose(own):
+        return own["num"]                                   # this requirement chose the variant
+    if len(v) > 1:
+        # a spec listed once per variant follows the variant another requirement chose ("choose the 3300 option":
+        # the 3300 mAh pack's weight, not the first one listed)
+        for r in rows:
+            vals = [x for x in (r.get("vals") or []) if isinstance(x, (int, float))]
+            if r is not own and chose(r) and len(vals) == len(v) and r.get("num") in vals:
+                return v[vals.index(r["num"])]
+        if key == "mass_g":
+            return max(v)                                   # no variant chosen: the heaviest, for the mass budget
+    if own:
+        return own["num"]
+    return v[0] if v else None
 
 
 def model_words(listing: Listing) -> list[str]:
@@ -137,6 +149,7 @@ def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> lis
         good = [x for x in nums if check(Req(r.key, r.op, r.value), Value(x, "", ""))[0]] if ok else []
         rows.append({"req": r.text(), "key": r.key, "must": r.must, "ok": ok, "value": note,
                      "num": (good or nums or [None])[0],
+                     "chooses": bool(good) and len(good) < len(nums),   # some variants fail: this row picks one
                      "vals": (val.v if isinstance(val.v, list) else [val.v]) if val is not None else [],
                      "field": val.field if val else "",
                      "text": val.text if val else "", "listing": (val.listing or L.url) if val else "", "why": r.why,
@@ -344,7 +357,7 @@ class Picker:
         if L.shipping_usd is None:
             pk.notes.append("shipping not stated by the shop: added at checkout")
         for r in rows:
-            if r["ok"] and str(r["value"]).startswith("choose the"):
+            if r["ok"] and str(r["value"]).startswith("choose the") and r.get("chooses", True):
                 pk.notes.append(f"{r['key']}: {r['value']}")
         self._emit("pick", role=rs.role, status=pk.status, shop=L.shop, title=L.title, price=L.price_usd,
                    packs=packs, total=pk.total, url=L.url, candidates=len(cands), passed=len(passing))
