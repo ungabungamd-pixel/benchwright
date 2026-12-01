@@ -150,20 +150,39 @@ def choose(ctx, sub: dict, role: str, query: str, test=None, what: str = "", sta
                         "housing"))
     rs = ReqSet(role, query, need + list(reqs), qty=qty, does=does or what, alt_queries=list(alt))
 
+    def run(p):
+        ctx.screening = True                       # a calculator refusing a candidate's values fails that candidate
+        try:
+            return test(p)
+        except (TypeError, ValueError, KeyError, ZeroDivisionError, AttributeError):
+            return False, "not stated"
+        finally:
+            ctx.screening = False
+
+    def variants(p):
+        """The record as each variant the listing names for a spec the check reads ("10mm / 12mm / 14mm"): the check
+        passes on a variant, and the buyer is told to choose it."""
+        for k in states:
+            v = (p.get("specs") or {}).get(k)
+            if isinstance(v, list) and len(v) > 1 and all(isinstance(x, (int, float)) for x in v):
+                for x in sorted(v):
+                    q = dict(p, specs=dict(p["specs"], **{k: x}))
+                    yield q, f"{k}: choose the {x:g} option (listed: {', '.join(f'{y:g}' for y in v)})"
+                return
+        yield p, None
+
     def extra(L, specs):
         if test is None:
             return []
-        p = record(L, specs, role)
-        ctx.screening = True                       # a calculator refusing a candidate's values fails that candidate
-        try:
-            ok, detail = test(p)
-        except (TypeError, ValueError, KeyError, ZeroDivisionError, AttributeError):
-            ok, detail = False, "not stated"
-        finally:
-            ctx.screening = False
+        ok, detail, note = False, "not stated", None
+        for q, n in variants(record(L, specs, role)):
+            ok, detail = run(q)
+            if ok:
+                note = n
+                break
         return [{"req": what or "the block's check", "key": "check", "must": True, "ok": bool(ok),
-                 "value": detail, "num": None, "vals": [], "field": "", "text": "", "listing": L.url,
-                 "why": what, "by": "sizer"}]
+                 "value": (f"{detail}; {note}" if note else detail), "num": None, "vals": [], "field": "", "text": "",
+                 "listing": L.url, "why": what, "by": "sizer", "variant_note": note}]
 
     rank = (lambda L, specs: key(record(L, specs, role))) if key else None
     pk = ctx.buy(sub, rs, extra, rank=rank)
@@ -175,11 +194,13 @@ def choose(ctx, sub: dict, role: str, query: str, test=None, what: str = "", sta
             add_pick(ctx, sub, pk, inside=False)
         return None
     p = record(Listing.from_dict(pk.listing), _stated(pk), role)
-    if test is not None:
-        try:
-            test(p)                       # the check again on the chosen record: it keeps what it worked out
-        except (TypeError, ValueError, KeyError, ZeroDivisionError, AttributeError):
-            pass
+    if test is not None:                  # the check again on the chosen variant: it keeps what it worked out
+        for q, n in variants(p):
+            if run(q)[0]:
+                p = q
+                if n:
+                    pk.notes.append(n)
+                break
     p["_pk"] = pk
     p["pick"] = pk.to_dict()
     p["price_usd"] = pk.unit_price
