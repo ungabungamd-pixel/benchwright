@@ -214,7 +214,18 @@ buys through `live.choose` (`design/general/live.py`):
 4. the cheapest listing that passes, or, ranked by the block's whole cost, a motor with the driver it needs.
 
 A listing that states no value for something the check needs fails that check. When no listing passes, the bill
-names the part as "generic, unverified" with what it must meet. Standard sizes a listing names, such as a 608
+names the part as "generic, unverified" with what it must meet.
+
+Listings that sell several variants are read for the one bought:
+
+- a shop's variant page sells the option it names ("6s 8000mah 85c"): that option's values are the ones checked,
+  and a spec the page lists once per size (each pack's weight) follows it by position;
+- a listing that names several sizes with no option ("10mm / 12mm / 14mm"): the check runs on each size, passes on
+  the first that passes, and the bill tells the buyer which option to choose; a spec listed per size follows the
+  size a requirement chose, and with none chosen the mass budget takes the heaviest;
+- a choice of sizes ("1mm-10mm steel balls") states no size at all: neither end is read as the size.
+
+The bill names each part by its product name, without the compatibility tail shops add to titles. Standard sizes a listing names, such as a 608
 bearing, a #8 wood screw or a BME280's I2C address, read from `rules/components.json`, the standard's own table; the
 listing's own value wins when it states one. Fasteners, small hardware and stock material, whose sizes a standard
 sets, come from `data/stock.json`; a fastener that file does not carry is bought live.
