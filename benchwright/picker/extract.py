@@ -244,9 +244,12 @@ SPECS: dict[str, tuple[str, list]] = {
     "screw_gauge": ("1", [(r"#\s*(\d{1,2})\b", 1), (r"\bno\.?\s*(\d{1,2})\b(?=[^.\n]{0,30}screw)", 1)]),
     "teeth": ("1", [(r"(?<![\d.])(\d{2,3})\s*(?:t\b|teeth|tooth)", 1)]),
     "diameter_mm": ("mm", [(r"diameter\s*[:=\s]\s*" + N + r"\s*mm", 1),
-                           (r"(?<![\d./])" + N + r"\s*mm\s*(?:steel|stainless|ammo|balls?|diameter|dia\b|ball\s*bearings?)",
-                            1),
-                           (r"(?<![\d.])(\d{1,2})/(\d{1,2})\s*(?:\"|inch|in\b)", "frac")]),
+                           # "1mm-10mm steel balls" is a choice of sizes: neither end is the size bought
+                           (r"(?<![\d./~–-])(?<!mm-)(?<!mm -)(?<!mm - )(?<!mm- )(?<!\d - )(?<!\d- )" + N
+                            + r"\s*mm\s*(?:steel|stainless|ammo|balls?|diameter|dia\b|ball\s*bearings?)", 1),
+                           (r"(?<![\d./~–-])(?<!\d - )(?<!\d- )(?<!\d\" - )(?<!\d\"- )(\d{1,2})/(\d{1,2})\s*"
+                            r"(?:\"|inch|in\b)"
+                            r"(?!\s*(?:-|–|~|to)\s*\d)", "frac")]),
     "static_load_n": ("N", [(r"(?:basic\s*)?static\s*load\s*(?:rating)?(?:\s*\(?c0\)?)?\s*[:=\s]\s*" + N + r"\s*n\b", 1),
                             (r"(?:basic\s*)?static\s*load\s*(?:rating)?(?:\s*\(?c0\)?)?\s*[:=\s]\s*" + N + r"\s*kn\b", 1000),
                             (r"(?:basic\s*)?static\s*load\s*(?:rating)?\s*[:=\s]\s*" + N + r"\s*kgf?\b", 9.80665)]),
