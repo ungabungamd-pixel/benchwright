@@ -231,7 +231,7 @@ class Picker:
         return sorted(set(used))
 
     def pick(self, rs: ReqSet, extra: Callable | None = None, sources: list | None = None,
-             rank: Callable | None = None) -> Pick:
+             rank: Callable | None = None, alternates: int = 0) -> Pick:
         """rank(listing, specs) -> a number to choose by in place of the listing's total for the quantity: a block
         that buys a part with what it needs (a motor with its driver) ranks on the whole cost."""
         screened, searched, cands = [], [], []
@@ -332,6 +332,15 @@ class Picker:
         sp = specs_by.get(L.url) or {}
         pk.stated = {k: {"v": v.v, "field": v.field, "text": v.text, "listing": v.listing or L.url}
                      for k, v in sp.items()}
+        # the next cheapest listings that also pass, for a block that closes its design once per candidate
+        pk.alternates = []
+        for it in ranked[1:1 + alternates]:
+            t2, packs2 = total(it)
+            sp2 = specs_by.get(it[0].url) or {}
+            pk.alternates.append(Pick(role=rs.role, reqset=rs.to_dict(), listing=it[1], proof=it[2], qty=rs.qty,
+                                      packs=packs2, unit_price=it[0].price_usd, total=round(t2, 2),
+                                      stated={k: {"v": v.v, "field": v.field, "text": v.text,
+                                                  "listing": v.listing or it[0].url} for k, v in sp2.items()}))
         if L.shipping_usd is None:
             pk.notes.append("shipping not stated by the shop: added at checkout")
         for r in rows:
