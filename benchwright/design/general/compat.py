@@ -26,15 +26,13 @@ def values(pk, key: str) -> list:
     numbers, or of words."""
     if pk is None or not pk.listing:
         return []
-    for r in pk.proof or []:
-        if r.get("key") == key and r.get("num") is not None:
-            return [r["num"]]
-    v = X.read(Listing.from_dict(pk.listing)).get(key)
-    if v is None:
-        return []
-    if isinstance(v.v, list):
-        return [x for x in v.v if x is not None]
-    return [v.v] if v.v is not None else []
+    v = X.read(Listing.from_dict(pk.listing)).get(key)            # everything its own listing states
+    if v is not None and v.v is not None:
+        return [x for x in (v.v if isinstance(v.v, list) else [v.v]) if x is not None]
+    for r in pk.proof or []:                                       # else what another listing of it states
+        if r.get("key") == key and r.get("ok") and (r.get("vals") or r.get("num") is not None):
+            return [x for x in (r.get("vals") or [r["num"]]) if x is not None]
+    return []
 
 
 def _same(x, y) -> bool:
@@ -137,14 +135,20 @@ def _one(ctx, rule, sa, sb, slots) -> dict:
         if not other:
             continue                                   # nothing stated on the other side to fit to
         new = rebuy(ctx, me["pk"], requirement(rule, side, other))
-        if new is not None:
-            before = _name(me["pk"])
-            me["set"](new)
-            me["pk"] = new
-            ctx.ledger.emit("note", msg=f"fit {rule['id']}: {me['role']} {before} -> {_name(new)}")
-            av2, bv2 = _vals(sa["pk"], rule["a"]), _vals(sb["pk"], rule["b"])
-            return res | {"status": "fits", "a_part": _name(sa["pk"]), "b_part": _name(sb["pk"]), "a_values": av2,
-                          "b_values": bv2, "note": f"the {me['role']} was bought again to fit (was {before})"}
+        if new is None:
+            continue
+        nv = _vals(new, rule[side])
+        if not (relate(rule["op"], nv, bv) if side == "a" else relate(rule["op"], av, nv)):
+            continue                                   # the re-pick does not state a fitting value either
+        before = _name(me["pk"])
+        same = new.listing.get("url") == me["pk"].listing.get("url")
+        me["set"](new)
+        me["pk"] = new
+        ctx.ledger.emit("note", msg=f"fit {rule['id']}: {me['role']} {before} -> {_name(new)}")
+        av2, bv2 = _vals(sa["pk"], rule["a"]), _vals(sb["pk"], rule["b"])
+        return res | {"status": "fits", "a_part": _name(sa["pk"]), "b_part": _name(sb["pk"]), "a_values": av2,
+                      "b_values": bv2, "note": (f"another listing of the same {me['role']} states it" if same else
+                                                f"the {me['role']} was bought again to fit (was {before})")}
     if rule["op"] == "share" and rule.get("adapter") and av and bv:
         ad = buy_adapter(ctx, rule, sa, sb, av, bv, slots)
         if ad is not None:

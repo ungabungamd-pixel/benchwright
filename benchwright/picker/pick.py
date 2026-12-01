@@ -126,7 +126,9 @@ def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> lis
         nums = X.number(val) if val is not None else []
         good = [x for x in nums if check(Req(r.key, r.op, r.value), Value(x, "", ""))[0]] if ok else []
         rows.append({"req": r.text(), "key": r.key, "must": r.must, "ok": ok, "value": note,
-                     "num": (good or nums or [None])[0], "field": val.field if val else "",
+                     "num": (good or nums or [None])[0],
+                     "vals": (val.v if isinstance(val.v, list) else [val.v]) if val is not None else [],
+                     "field": val.field if val else "",
                      "text": val.text if val else "", "listing": (val.listing or L.url) if val else "", "why": r.why,
                      "by": r.by})
     if extra is not None:
