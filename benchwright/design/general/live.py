@@ -148,7 +148,7 @@ def choose(ctx, sub: dict, role: str, query: str, test=None, what: str = "", sta
     need = [Req(k, "stated", None, "", f"{what or 'the check'} reads it", "the block's check") for k in states]
     if inside:
         need.append(Req("dims_mm", "stated", None, "mm", "it goes inside the printed box, which is drawn round it",
-                        "housing"))
+                        "housing", must=False))   # preferred: a board with no size is flagged to place by hand
     rs = ReqSet(role, query, need + list(reqs), qty=qty, does=does or what, alt_queries=list(alt))
 
     def run(p):
@@ -216,7 +216,7 @@ def need(ctx, sub: dict, role: str, query: str, reqs=(), qty: int = 1, why: str 
     rq = [Req(k, "stated", None, "", "the design reads it", "the block") for k in states]
     if inside:
         rq.append(Req("dims_mm", "stated", None, "mm", "it goes inside the printed box, which is drawn round it",
-                      "housing"))
+                      "housing", must=False))
     rs = ReqSet(role, query, rq + list(reqs), qty=qty, does=why, alt_queries=list(alt))
     pk = ctx.buy(sub, rs)
     line = add_pick(ctx, sub, pk, inside=inside, to_run=to_run)
