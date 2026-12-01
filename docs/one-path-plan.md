@@ -1,6 +1,32 @@
 # One path for every project: plan
 
-Status: draft for review, 2026-11-30. Nothing in this plan is implemented yet.
+Status: Phase 1 implemented on `phase-1/one-path` (2026-12-01). Decisions D1-D5 taken as recommended, with the
+changes below. D6 (where the live Qwen3.5-4B run happens) is open.
+
+## Phase 1: what was done
+
+- **One path.** Project-type routing is gone (`is_drone`, `is_ground`, the drone spec in the MCP tools); every
+  request runs `design/general/`. The drone and ground pipelines, their data files and their four examples are
+  deleted. `tests/test_one_path.py` fails on any project-type routing.
+- **Functions, not templates (D1).** `archetypes.json` is replaced by `rules/functions.json`: what each function
+  implies, with the reason. All nine former templates are reproduced by the rules. Names of the thing itself (drone,
+  quadcopter) count only as the head noun of the request's title.
+- **New general blocks:** lift, navigation, radio link, grip. Lift designs each propeller class and pack voltage from
+  engcalc and the measured UIUC propeller data and keeps the cheapest that passes; each motor is checked with its own
+  kv, resistance and idle current for thrust (including its own weight) and current; the all-up mass is closed from
+  listed masses. Rules: `rules/lift.json`, `rules/firmware.json`, `rules/fc_config.json`, `rules/roles.json`.
+- **Part picker, moved forward from Phase 2.** `benchwright/picker/`: requirement sets in, a specific listing out
+  with per-requirement proof; proof from another listing of the same product; Shop's catalog (across Shopify stores,
+  published for shopping agents, no key) and Amazon (read in a browser; a person clears robot checks, logs in and
+  buys); every read recorded in `lookups.jsonl` for identical offline replay.
+- **No model numbers (D2).** The planner's estimates are no longer used; `tests/test_no_model_numbers.py`.
+- **Custom power board (D3).** `board.py` depended on the drone spec, catalog and sourcing modules, so it was removed
+  with them. It can be restored from commit `3177962` when the custom board returns as a general option.
+- **CI (D7).** A `designs` job installs the CAD extra and replays every example offline.
+- **Fixed on the way:** four regex word boundaries in the request reader were stored as backspace characters, so
+  "for 15 minutes" was never read as a runtime.
+
+The sections below are the plan as written before Phase 1.
 
 Benchwright should design any hardware through one harness. A drone, an RC car, a kitchen scale and a camera slider
 go through the same stages. They differ only in the requirements that calculators and rules produce from the
