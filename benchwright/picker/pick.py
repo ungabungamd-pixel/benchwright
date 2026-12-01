@@ -105,7 +105,9 @@ def model_words(listing: Listing) -> list[str]:
         lw = w.lower()
         if lw in MODEL_STOP or len(lw) < 3:
             continue
-        if re.search(r"\d", w) or (w[0].isupper() and w[1:].isupper()):
+        # digits ("2207", "X10"), all capitals ("XING"), or a capital after a small letter, the way makers write
+        # their names ("DarwinFPV", "iFlight", "RadioMaster")
+        if re.search(r"\d", w) or (w[0].isupper() and w[1:].isupper()) or re.search(r"[a-z][A-Z]", w):
             if lw not in (x.lower() for x in out):
                 out.append(w)
     return out[:5]
@@ -115,7 +117,13 @@ def same_product(a: Listing, b: Listing) -> bool:
     wa = [w.lower() for w in model_words(a)]
     tb = (b.title + " " + b.brand).lower()
     hits = [w for w in wa if w in tb]
-    return len(wa) >= 2 and len(hits) >= max(2, len(wa) - 1)
+    if not (len(wa) >= 2 and len(hits) >= max(2, len(wa) - 1)):
+        return False
+    # the same kind of product too: a frame's values never come from the complete drone built on it
+    ka = (X.read(Listing(shop="", url="", title=a.title)).get("product") or Value([], "", "")).v or []
+    kb = (X.read(Listing(shop="", url="", title=b.title)).get("product") or Value([], "", "")).v or []
+    ka, kb = set(ka if isinstance(ka, list) else [ka]), set(kb if isinstance(kb, list) else [kb])
+    return not ka or bool(ka & kb)
 
 
 def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> list[dict]:
@@ -181,7 +189,7 @@ class Picker:
         """Missing specs from other listings of the same product (same maker and model words), named as their
         source."""
         missing = [r.key for r in rs.reqs if r.key not in specs]
-        if not missing or not srcs:
+        if not srcs:
             return []
         q = " ".join(model_words(L))
         if len(q.split()) < 2:
@@ -208,14 +216,16 @@ class Picker:
             if other.url == L.url or not same_product(L, other):
                 continue
             o = X.read(other)
-            for k in list(missing):
-                if k in o:
+            # the requirements' specs first, then anything else it states that this listing does not (a block's
+            # own checks read those, such as what a frame can carry)
+            for k in list(missing) + [k for k in o if k not in specs and k not in missing and k not in ("product",
+                                                                                                    "pack_qty")]:
+                if k in o and k not in specs:
                     v = o[k]
                     specs[k] = Value(v.v, f"{other.shop}: {v.field}", v.text, listing=other.url)
-                    missing.remove(k)
+                    if k in missing:
+                        missing.remove(k)
                     used.append(other.url)
-            if not missing:
-                break
         return sorted(set(used))
 
     def pick(self, rs: ReqSet, extra: Callable | None = None, sources: list | None = None) -> Pick:
@@ -257,10 +267,14 @@ class Picker:
         # proof searches go to the listings closest to passing: fewest unstated specs, then the cheapest
         order = sorted(evaluated, key=lambda e: (unstated(e[3]), e[0].price_usd is None, e[0].price_usd or 0,
                                                  e[0].url))
+        proofed: set = set()                 # one proof search per product: its variants share it
         for L, specs, d, rows in order:
-            if proofs_left > 0 and unstated(rows) and \
+            key = " ".join(model_words(L))
+            if (key in proofed or proofs_left > 0) and unstated(rows) and \
                     all(r["ok"] or r["value"] == "not stated" for r in rows if r["must"]):
-                proofs_left -= 1
+                if key not in proofed:
+                    proofs_left -= 1
+                    proofed.add(key)
                 if self._fill_from_same_product(rs, L, specs, srcs):
                     rows = evaluate(rs, L, specs, extra)
             rows_by.append((L, d, rows))

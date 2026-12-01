@@ -127,7 +127,11 @@ air with its own rotors goes through the same stages as every other block:
    measured UIUC propeller data (table `power_motors.uiuc_static_props`), first at a planning pitch, then at the
    bought propeller's own stated pitch.
 3. **Real listings.** The motor, propellers, flight battery, speed controller, frame and flight controller are each a
-   requirement set for the part picker.
+   requirement set for the part picker. The frame must be made for the propeller size (up to 1.5 times it) and must
+   state what it can carry: a maximum take-off weight, a weight class, a payload or the largest battery it takes
+   (`frame_capacity` in `lift.json`). Every limit it states must hold: the all-up mass within its take-off weight,
+   everything it carries within its payload, the bought battery within its battery size. A frame that states none
+   is not picked, so a cheap light frame cannot end up carrying a heavy pack.
 4. **Each motor's own values.** `power_motors.motor_propeller_operating_point` runs on the picked motor's stated kv,
    winding resistance and idle current: thrust at full throttle must be at least twice the hover thrust (including
    the motor's own weight), and the current must stay within the motor's rating.

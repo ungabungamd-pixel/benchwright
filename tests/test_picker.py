@@ -71,6 +71,41 @@ class Checks(Isolated):
         self.assertEqual(sp["mount_mm"].v, 30.5)
 
 
+class FrameCapacity(Isolated):
+    CASES = [("Max takeoff weight: 3kg. Recommended battery: 6S 3000-5000mAh", {"max_takeoff_g": 3000,
+                                                                             "battery_max_mah": 5000}),
+             ("it maintains stability even under a payload of 3 kg", {"max_payload_g": 3000}),
+             ("load capacity: up to 2kg", {"max_payload_g": 2000}),
+             ("it's really designed to handle ~325g AUW", {"max_takeoff_g": 325}),
+             ("Battery: 4S 1500mAh - 6S 1150mAh", {"battery_max_mah": 1500}),
+             ("Battery recommendation (not included): 6S 5600mAh to 8000mAh", {"battery_max_mah": 8000}),
+             ("top plate accommodates a 6S 8000mAh battery", {"battery_max_mah": 8000}),
+             ("Recommended takeoff weight: 1500-3000g", {"max_takeoff_g": 3000}),
+             ("2x battery straps 20x250mm", {})]
+
+    def test_what_a_frame_says_it_carries(self):
+        for desc, want in self.CASES:
+            sp = X.read(Listing(shop="", url="", title="frame", fields={"Description": desc}))
+            got = {k: max(X.number(sp[k])) for k in ("max_takeoff_g", "max_payload_g", "battery_max_mah") if k in sp}
+            self.assertEqual(got, {k: float(v) for k, v in want.items()}, desc)
+
+    def test_frame_weight_and_size_forms(self):
+        sp = X.read(Listing(shop="", url="", title="HGLRC Rekon10 PRO V2 10-inch long-range Frame",
+                            fields={"Description": "Frame Weight (Only):** 567g ±5g"}))
+        self.assertEqual(sp["max_prop_in"].v, 10.0)
+        self.assertEqual(sp["mass_g"].v, 567.0)
+        sp = X.read(Listing(shop="", url="", title="L10 frame", fields={"Description": "Weight: 345±5 grams"}))
+        self.assertEqual(sp["mass_g"].v, 345.0)
+
+    def test_same_product_is_the_same_kind(self):
+        from benchwright.picker.pick import model_words, same_product
+        frame = Listing(shop="A", url="a", title="DarwinFPV X10 Long Range FPV Drone Frame")
+        self.assertEqual(model_words(frame), ["DarwinFPV", "X10"])
+        self.assertTrue(same_product(frame, Listing(shop="B", url="b", title="DarwinFPV FPV X10 Frame Folding Kit")))
+        self.assertFalse(same_product(frame, Listing(shop="C", url="c",
+                                                     title="DarwinFPV X10 Large Load and Long Range 10\" FPV Drone")))
+
+
 class Choice(Isolated):
     def _pick(self, results, mode="live", d=None):
         d = d or Path(tempfile.mkdtemp())

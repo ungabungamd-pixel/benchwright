@@ -12,5 +12,6 @@
  "esc_efficiency": {"value": 0.95, "why": "assumed: speed controller efficiency at hover; the motor's own losses come from its listed resistance and idle current"},
  "avionics_w": {"value": 5.0, "why": "assumed: flight controller, GNSS receiver and radio receiver together, about 1 A at 5 V"},
  "mass_tolerance": {"value": 0.02, "why": "the mass loop stops when the all-up mass changes by less than 2 %"},
- "hardware_g": {"value": 40, "why": "assumed: screws, standoffs, wires, straps and connectors not listed as parts"}
+ "hardware_g": {"value": 40, "why": "assumed: screws, standoffs, wires, straps and connectors not listed as parts"},
+ "frame_capacity": {"value": ["max_takeoff_g", "weight_class_g", "max_payload_g", "battery_max_mah"], "why": "what carries the build must state what it can carry: a maximum take-off weight, a weight class, a payload or the largest battery it is made for. Every limit it states must hold (a payload counts against everything the frame carries). A frame that states none is not picked: nothing would show it can carry the build"}
 }

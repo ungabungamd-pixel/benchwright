@@ -33,6 +33,9 @@ SPECS: dict[str, tuple[str, list]] = {
     "capacity_mah": ("mAh", [(N + r"\s*mah\b", 1), (N + r"\s*ah\b", 1000)]),
     "c_rating": ("1", [(r"(?<![\d.])" + N + r"\s*c\b(?![a-z])", 1)]),
     "mass_g": ("g", [(r"(?:weight|item weight|mass|net weight)" + P + r"\s*[:=\s]\s*" + N + r"\s*(?:g\b|grams?)", 1),
+                     # "Frame Weight (Only):** 567g", "Weight: ~166g"
+                     (r"\bweight" + P + r"\s*\**\s*:\s*\**\s*~?\s*" + N + r"\s*(?:g\b|grams?)", 1),
+                     (r"\bweight" + P + r"\s*\**\s*:\s*\**\s*~?\s*" + N + r"\s*±\s*\d+(?:\.\d+)?\s*(?:g\b|grams?)", 1),
                      (r"(?:weight|item weight|mass|net weight)" + P + r"\s*[:=\s]\s*" + N + r"\s*(?:oz|ounces?)\b", 28.349523),
                      (r"(?:weight|item weight|mass)" + P + r"\s*[:=\s]\s*" + N + r"\s*(?:kg|kilograms?)\b", 1000),
                      (r"(?:weight|item weight|mass)" + P + r"\s*[:=\s]\s*" + N + r"\s*(?:lb|lbs|pounds?)\b", 453.59237)]),
@@ -64,12 +67,36 @@ SPECS: dict[str, tuple[str, list]] = {
     "wheelbase_mm": ("mm", [(r"wheelbase\s*[:=\s]?\s*" + N + r"\s*mm", 1), (N + r"\s*mm\s*wheelbase", 1)]),
     "max_prop_in": ("in", [(r"(?:up to|max(?:imum)?\.?|supports?)\s*(\d{1,2}(?:\.\d)?)\s*(?:inch|in\b|\")\s*(?:props?|"
                             r"propellers?)", 1), (r"(\d{1,2}(?:\.\d)?)\s*(?:inch|in\b|\")\s*(?:frame|fpv frame|drone "
-                                                  r"frame)", 1)]),
+                                                  r"frame)", 1),
+                           # "10-inch long-range Frame", "Type: 10-inch Frame", "10'' 420mm Wheelbase ... Frame"
+                           (r"(?<![\d.])(\d{1,2}(?:\.\d)?)\s*-?\s*(?:inch|in\b|\"|'')\s*(?:[a-z0-9-]+\s+){0,3}?"
+                            r"(?:carbon fiber\s+)?(?:fpv\s+|drone\s+|racing\s+|quadcopter\s+)?frame", 1)]),
     "weight_class_g": ("g", [(r"\bsub[- ]?(\d{3})\s*g?\b", 1, "title")]),
+    "max_payload_g": ("g", [(r"(?:max(?:imum)?\.?\s*)?(?:payload|load)(?:\s*capacity)?" + P + r"\s*[:=\s]\s*(?:up to\s*)?"
+                             + N + r"\s*g\b", 1),
+                            (r"(?:max(?:imum)?\.?\s*)?(?:payload|load)(?:\s*capacity)?" + P + r"\s*[:=\s]\s*(?:up to\s*)?"
+                             + N + r"\s*kg\b", 1000),
+                            (r"(?:payload|load)\s*(?:capacity\s*)?(?:of\s*|can achieve\s*|can reach\s*|up to\s*)+"
+                             + N + r"\s*kg\b", 1000),
+                            (r"(?:payload|load)\s*(?:capacity\s*)?(?:of\s*|can achieve\s*|can reach\s*|up to\s*)+"
+                             + N + r"\s*g\b", 1)]),
     "max_takeoff_g": ("g", [(r"(?:max(?:imum)?\.?\s*)?(?:take-?off|auw|all[- ]up)\s*weight" + r"(?:\s*\([^)\n]{0,30}\))?"
                              + r"\s*[:=\s]\s*" + N + r"\s*g\b", 1),
                             (r"(?:max(?:imum)?\.?\s*)?(?:take-?off|auw|all[- ]up)\s*weight\s*[:=\s]\s*" + N + r"\s*kg\b",
-                             1000)]),
+                             1000),
+                            (r"handle\s*(?:up to\s*)?~?\s*" + N + r"\s*g\s*(?:auw|all[- ]up)", 1),
+                            # "Recommended takeoff weight: 1500-3000g", "Takeoff weight: 1200-2400 grams": the top end
+                            (r"take-?off\s*weight\s*[:=]?\s*\d{3,5}\s*(?:g|grams)?\s*(?:-|–|~|to)\s*\d{3,5}\s*"
+                             r"(?:g\b|grams?)", "max")]),
+    # the largest battery a frame is made for: the largest capacity in the phrase that names its battery (a range
+    # such as "4S 1500mAh - 6S 1150mAh" or "6S 2000-5100mAh" counts by its largest number)
+    "battery_max_mah": ("mAh", [(r"battery\s*(?:size|capacity|recommendation|type)?(?:\s*\([^)\n]{0,30}\))?\s*[:=]"
+                                 r"[^.\n|]{0,60}?\d{3,5}\s*mah(?:\s*(?:-|–|~|to)\s*(?:\d\s*s\s*)?\d{3,5}\s*(?:mah)?)?",
+                                 "max"),
+                                (r"(?:recommended|suggested|compatible|supports?|for)\s*(?:lipo\s*)?battery"
+                                 r"[^.\n|]{0,40}?\d{3,5}\s*mah(?:\s*(?:-|–|~|to)\s*\d{3,5}\s*(?:mah)?)?", "max"),
+                                (r"(?:accommodates?|fits?|holds?|takes?)\s*(?:an?\s*|up to\s*)?(?:\d\s*s\s*)?"
+                                 r"\d{3,5}\s*(?:mah)?(?:\s*(?:-|–|~|to)\s*\d{3,5})?\s*mah", "max")]),
     "torque_kgcm": ("kgf*cm", [(N + r"\s*kg[\s.-]*cm\b", 1), (r"torque\s*[:=\s]\s*" + N + r"\s*kg\b", 1),
                                (N + r"\s*kg\b(?=[^.]{0,40}(?:servo|torque))", 1)]),
     # "1/4PCS" and "2/4 pcs" are a choice of pack sizes, not a pack: the option the listing sells states it
@@ -184,6 +211,8 @@ def _nums(text: str, rules: list, where: str = "any") -> list[tuple[float, str]]
             try:
                 if scale == "ddpp":                              # "1045" -> pitch 4.5
                     out.append((float(m.group(1)) + float(m.group(2)) / 10.0, m.group(0)))
+                elif scale == "max":                             # the largest number in the phrase
+                    out.append((max(float(x) for x in re.findall(r"\d{3,5}", m.group(0))), m.group(0)))
                 else:
                     out.append((round(float(m.group(1)) * scale, 6), m.group(0)))
             except (ValueError, IndexError):
