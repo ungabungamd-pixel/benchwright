@@ -394,6 +394,9 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            "pouch": r"\bpouch(?:es)?\b", "band": r"\bbands?\b|\btubes?\b|latex\s*sheet", "ammo": r"\bammo\b|steel\s*balls?",
            "header": r"\bheaders?\b", "jack": r"\bjacks?\b|\bsockets?\b", "holder": r"\bholders?\b|battery\s*box",
            "relay": r"\brelays?\b",
+           # accessories sold for a part, not the part
+           "case": r"\bcases?\b|\benclosures?\b|\bhousings?\b", "heatsink": r"heat\s*sinks?",
+           "shield": r"\bshields?\b|\bhats?\b", "lens": r"\blens(?:es)?\b", "mount": r"\bmounts?\b|\bbrackets?\b",
            # an integrated circuit on its own, not the board a design wires up
            "bare chip": r"\bic\b|\bics\b|\bsop-?\d+|\bsoic-?\d*|\b[st]?ssop-?\d*|\bmsop|\bdip-?\d+\b|\bqfn-?\d*|\blqfp|"
                         r"\bsot-?23|integrated\s*circuits?|\(adc\)",
@@ -563,7 +566,7 @@ DERIVED = {"current_a_cont": ["current_cont_a", "current_a"], "current_a_peak": 
            "phase_resistance_ohm": ["resistance_ohm"], "vin_min": ["input_v", "supply_v_min"],
            "vin_max": ["input_v_max", "supply_v_max"], "iout_a": ["output_a", "current_a"], "vout": ["output_v"],
            "supply_v": ["voltage_v", "supply_v_max"], "capacity_gb": ["storage_gb"], "max_rpm": ["no_load_rpm"],
-           "count": ["pack_qty"]}
+           }
 
 
 _DIMS = re.compile(r"(?:product\s*)?(?:dimensions?|size|board\s*size|module\s*size|item\s*dimensions(?:\s*l\s*x\s*w\s*x\s*h)?)"
