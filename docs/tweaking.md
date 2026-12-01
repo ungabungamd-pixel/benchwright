@@ -116,7 +116,6 @@ and `router install`.
 | `BENCHWRIGHT_SHOPS` | `design/general/pipeline.py` | where the part picker looks: `shop`, `amazon` or both (default `shop,amazon`; `design --shops` sets it) |
 | `BENCHWRIGHT_CACHE` | `picker/cache.py`, `picker/amazon.py` | folder for the shared listing cache and the Amazon browser profile (default `~/.cache/benchwright`) |
 | `BENCHWRIGHT_AMAZON_PACE` | `picker/amazon.py` | seconds between Amazon pages (default 3.0) |
-| `MOUSER_API_KEY` | `design/general/shop.py` | adds Mouser's search to the one-time catalog lookups |
 | `BENCHWRIGHT_MCP_ALL` | `mcp_server.py` | `1` shows every MCP tool from the start instead of after the first design |
 | `ENGCALC_EXTRA_PACKAGES` | `engcalc/engcalc/core/registry.py` | comma-separated extra domain packages to load, for example `engcalc.domains._template` |
 | `NO_COLOR` | `design/console.py` | any value turns off colour in the live view |
@@ -200,7 +199,7 @@ profile has that role. The design pipeline calls each role's model directly; it 
 ## Adding to the design
 
 Five things can be added without touching the pipeline: a function rule, a block, a part role, a requirement set
-and a catalog part. Each is data or one function, and a request picks it up by its words, never by a project name.
+and a stock item. Each is data or one function, and a request picks it up by its words, never by a project name.
 `tests/test_one_path.py` fails if code routes a request by what the thing is called.
 
 ### A function rule
@@ -250,7 +249,7 @@ A block is one function a build can have. It takes up to three edits:
 2. **The sizer** in `benchwright/design/general/select.py`: a function `size_<block>(ctx, sub)` added to `SIZERS`.
    It reads the request with `ctx.spec.value(...)`, takes any value the request does not give from
    `ctx.assume(key, default, unit, why)` (listed in the report as an assumption), runs every number through
-   `ctx.calc(calculator_id, inputs)`, adds parts with `add_part` (catalog) or `add_pick(ctx, sub, ctx.buy(sub, rs))`
+   `ctx.calc(calculator_id, inputs)`, buys parts with `LV.choose(ctx, sub, role, query, test, ...)` and `add_part`, or `LV.need(ctx, sub, role, query, reqs)`
    (part picker), and records the result with `ctx.design.check(...)`. A block whose tool arguments the planner may
    fill also gets an entry in `PARAMS` in `params.py` (unit, bounds, default, meaning).
 3. **The geometry**, only if it needs a printed shape: a generator in `benchwright/design/general/housing.py` and a
@@ -324,115 +323,21 @@ allowance. Values marked "assumed" are listed in the report. `firmware.json` lis
 firmware can do, from its own documentation, and which to prefer; `fc_config.json` lists each firmware's settings,
 keyed by what the build has. Values in `{braces}` come from the design.
 
-### A catalog part
+### A stock item
 
-The catalog sizers (axes, sensors, controllers, power, fasteners) read `benchwright/design/data/general_parts.json`
-plus `general_parts_additions.json`. Add a part to `add` in the additions file, with the page its price and every
-value came from, and `null` for anything no page gives; correct an existing part with a `patch` entry. Check it
-loads:
+Only standard building blocks are kept as stock: fasteners, small hardware (standoffs, feet, ties, magnets) and stock
+material (filament, plywood, bar, dowel), whose sizes a standard sets. Every other part is bought live. Add a stock
+item to `parts` in `benchwright/design/data/stock.json`, with the page its price and every value came from:
 
 ```
-python -c "from benchwright.design.general import catalog as K; print([p['id'] for p in K.family('sensor')])"
+python -c "from benchwright.design.general import stock as K; print([p['id'] for p in K.family('fastener')])"
 ```
 
-## Adding a calculator to engcalc
+### A spec a listing states
 
-engcalc is in `engcalc/`. Its own contract is `engcalc/CONTRIBUTING.md`, and `engcalc/engcalc/domains/_template/`
-is a complete working example. The short version:
-
-1. Pick a domain under `engcalc/engcalc/domains/` (list them with `python -m engcalc domains`), or make a new one
-   by copying `_template/` to `engcalc/engcalc/domains/<new_domain>/`. A domain is a package with:
-
-   ```
-   <domain>/
-       __init__.py        DOMAIN_INFO = {"title": ..., "description": ...}
-       <topic>.py         calculators, any number of modules
-       tables/<name>.json lookup tables, id "<domain>.<name>"
-   ```
-
-   Every package whose name does not start with `_` is imported, and every `Calculator` at module level is
-   registered. There is no list to edit.
-
-2. Write the calculator with the `@calculator` decorator from `engcalc.core` (defined in
-   `engcalc/engcalc/core/calculator.py`): `id`, `title`, `description`, `inputs` (each `Input(name, unit,
-   description, ...)` with bounds such as `gt=0`, `max=`, `range_note=`, `fix=`), `outputs`, `formula`,
-   `assumptions`, `citations`, `confidence` (`high`, `medium`, `low`, `unverified`) and `golden` tests. The function
-   gets each input as a float in its declared unit and returns a dict of outputs in their declared units.
-
-3. Declare citations with `cite(source, locator)`. The source names the work and has a year or a URL; the locator
-   points inside it:
-
-   ```python
-   INCROPERA7 = ("F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass "
-                 "Transfer, 7th ed., John Wiley & Sons (2011)")
-   FOURIER = cite(INCROPERA7, "Sec. 1.2.1, Eqs. 1.1-1.2; Sec. 3.1.1, Eqs. 3.4 and 3.6")
-   ```
-
-   Pass them as `citations=[FOURIER]`. A formula line from a different source can carry its own:
-   `formula=[("I = k dT^0.44 A^0.725", IPC2221), ...]`. Table rows carry `source` (a key of the table's
-   `sources`) and `locator`.
-
-4. Add at least two value goldens per calculator, from a published worked example (`kind="published"`), a standard
-   (`kind="standard"`) or arithmetic shown in full (`kind="hand"`, `source` must contain `=`). Error goldens
-   (`raises="RangeError"`) are welcome but do not count toward the two. Never paste the code's own output as a
-   golden.
-
-5. Run the checks (from any directory once Benchwright is installed; the unittest line runs from `engcalc/`):
-
-   ```
-   python -m engcalc test                                   # contract, every golden, every table check
-   python -m engcalc search "heat through a wall"           # your calculator should come up as a strong match
-   python -m engcalc run thermal.plane_wall_conduction k="1.7 W/(m*K)" area="0.6 m^2" thickness="0.15 m" delta_t="250 K"
-   cd engcalc && python -m unittest discover -s tests -t .
-   ```
-
-   `python -m engcalc test` must end with `RESULT: OK`. To try the template domain itself, which is not loaded by
-   default:
-
-   ```
-   ENGCALC_EXTRA_PACKAGES=engcalc.domains._template python -m engcalc run template.plane_wall_conduction k="1.7 W/(m*K)" area="0.6 m^2" thickness="0.15 m" delta_t="250 K"
-   ```
-
-engcalc stays standard library only and ASCII only; `engcalc/tests/test_repo_rules.py` fails on anything else.
-
-To use a new calculator in a design, call it through the ledger so it is recorded in `calculations.md`:
-
-```python
-r = ledger.calc("thermal.plane_wall_conduction", {"k": "1.7 W/(m*K)", "area": "0.6 m^2",
-                                                  "thickness": "0.15 m", "delta_t": "250 K"})
-q_watts = r["q"]              # values come back in the calculator's declared units
-```
-
-A refused input raises `CalcFailed` with engcalc's message and its fix.
-
-## Adding a check
-
-A check is one call to `design.check` (`benchwright/design/state.py`):
-
-```python
-design.check(id, ok, message, stage, severity="error", value=None, limit=None)
-```
-
-Calling it again with the same `id` replaces the earlier result. A passing check is stored as `info`. A failing
-`error` check counts in `design.failed`, which makes `benchwright design` exit 2; a failing `warn` check is reported
-but does not fail the run. `value` and `limit` go into the report. A stated requirement the design misses makes the
-run exit 4 and writes `requirements_not_met.md`.
-
-Checks live where their numbers are made: a sizer in `select.py` checks its own sizing (`SEL-...`, through
-`ctx.design.check`), `housing.py` checks printed structure (`STRUCT-...`), and `benchwright/design/general/review.py`
-checks the finished CAD (`REV-...`: bed fit, valid solids, wall thickness, interference), with its limits as module
-constants such as `MIN_WALL`. To add a review check, add it to `check(ctx, info, subs)` in `review.py`:
-
-```python
-MAX_PART_MASS_G = 500.0       # g; say in a comment where the limit comes from
-
-for p in info["parts"]:
-    ctx.design.check(f"REV-MASS-{p['name'].upper()}", p["mass_g"] <= MAX_PART_MASS_G,
-                     f"{p['title']}: {p['mass_g']:.0f} g printed (limit {MAX_PART_MASS_G:g} g)", "review",
-                     value=p["mass_g"], limit=MAX_PART_MASS_G)
-```
-
-Get every number in a check from `ctx.calc` or from values the design already holds.
+When listings write a spec a way the reader misses, add a pattern to `SPECS` (numbers, with the unit's scale) or
+`WORDS` (words) in `benchwright/picker/extract.py`, and a case to `tests/test_rules.py` or `tests/test_picker.py` with
+the listing's own words.
 
 ### A model call and its gate
 
@@ -498,9 +403,7 @@ The part picker only reads public pages. It never signs in, adds to a signed-in 
 - **The choice** is `Picker.pick` in `pick.py`: passes every requirement, in stock, lowest total for whole packs,
   most proved, then shop and URL.
 
-The one-time catalog lookups for parts the catalog sizers need (`benchwright/design/general/shop.py`) search
-Adafruit, Pololu, the US-dollar Shopify shops in `SHOPIFY_USD` and, with `MOUSER_API_KEY`, Mouser. Add a Shopify
-shop to `SHOPIFY_USD`.
+Every part is looked up live through the part picker (`benchwright/picker/`): Shop's catalog across Shopify stores, then Amazon read in a browser.
 
 ## The vision role and the NPU flag
 

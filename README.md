@@ -88,8 +88,8 @@ flowchart LR
     F --> D[Size each function]
     D --> P[Part picker: one listing per part, with proof]
     P --> B[CAD, wiring, firmware]
-    B --> V{Checks}
-    V --> O[Build book, report, parts list]
+    B --> V{Verification: every stage, every sub-assembly}
+    V --> O[Build book, report, parts list, design review]
     F & B -.->|each role's question| L[Lemonade: the profile's model for that role]
     L -.->|JSON answer| G{Gate}
     G -.->|checked answer| F
@@ -111,8 +111,10 @@ what it does, not by what it is called:
 | Functions | Trigger words in the request call for blocks (`benchwright/design/general/blocks.py`): a rotary axis, a load cell, a camera, lift, navigation, a radio link, a gripper and more. Words that name the thing itself (drone, quadcopter, UAV) count only as the head noun of the request's title |
 | Implications | `benchwright/rules/functions.json` adds what each function needs: a launcher implies ammunition and a fork; a load cell implies a platform, a display and a tare button; outdoor air temperature implies a radiation shield; wheel drive implies a chassis. Anything that lifts itself gets a radio control link |
 | Sizing | each block's sizer turns the requirements into numbers with engcalc. The lift block designs each standard propeller class and pack voltage from measured UIUC propeller data and keeps the cheapest option that passes |
-| Parts | the part picker turns each requirement set into one in-stock listing, with the value the listing states for every requirement and where it states it |
+| Parts | every bought part is looked up live: the part picker turns each requirement set into one in-stock listing, with the value the listing states for every requirement and where it states it. There is no parts catalog; only standard fasteners and stock material are kept as stock |
+| Rules | bought parts must fit each other (`rules/compat.json`), every actuator is sized with the margins in `rules/actuators.json`, and the electrical rule check (`rules/electrical.json`) covers supply ranges, rail current, logic levels, switching stages, I2C addresses and lithium protection |
 | CAD and checks | the enclosure or frame is drawn in CadQuery around the real part sizes, then checked for geometry and scored by a vision model |
+| Verification | every sub-assembly and the design pass the same stages (requirements, sizing, parts, fit, electrical, mechanical, firmware, record); `benchwright verify` gates CI on them ([details](docs/hardware-ci.md)) |
 
 **What a run produces** (one folder and one zip):
 
@@ -124,6 +126,8 @@ what it does, not by what it is called:
   parts. `bom.csv` has every line.
 - **Wiring and firmware**: a wiring sheet and a microcontroller sketch, or flight controller settings (an ArduPilot
   parameter file or a Betaflight CLI script, with `setup.md`) for builds that fly.
+- **Verification and review**: `verification.md` with every stage for every sub-assembly, and `design_review.md` to
+  sign the design off, with its open items as a checklist.
 - **Report and traces**: `project_report.pdf`, `calculations.md` with every formula, `model_trace.md` with every model
   call and gate result, `lookups.jsonl` with every shop page read, and `events.jsonl` to replay the run.
 
@@ -208,7 +212,6 @@ benchwright design "a motorized camera slider with 60 cm travel for a 1.5 kg cam
 | `--offline` | no model: the rules make every choice |
 | `--replay CASSETTE` | answer from a recorded run's `cassette.jsonl` |
 | `--router` | send every call through the profile's Lemonade router |
-| `--lookup` | look up parts at the shops even with no model running (on by default when a model runs live) |
 | `--shops LIST` | where to look for parts: `shop` (Shop's catalog across Shopify stores), `amazon` (Amazon read in a browser); default `shop,amazon` |
 | `--evidence` | record the machine, peak memory and each call's timing |
 | `--quiet` | hide the engcalc lines in the live view |
@@ -273,6 +276,7 @@ Trace:
 
 | Command | What it does |
 |---|---|
+| `benchwright verify runs/latest [--replay]` | the design's verification; exits 1 when it does not pass, for CI |
 | `benchwright replay runs/latest --speed 4` | plays a run back in the terminal |
 | `benchwright record runs/latest -o demo.mp4` | makes a sped-up video with renders and build book pages (ffmpeg) |
 | `benchwright profiles` | lists the profiles, each role's model, and the `auto` pick |
@@ -480,7 +484,9 @@ Benchwright is built to be extended with data first and code second. Each area b
 | Add a new function | a block in `benchwright/design/general/blocks.py` and a sizer in `select.py` | [A block](docs/tweaking.md#a-block) |
 | Say what a bought part must be | a role in `benchwright/rules/roles.json`, or a requirement set in a sizer | [Part roles and requirement sets](docs/tweaking.md#part-roles-and-requirement-sets) |
 | Say which parts must fit each other | a rule in `benchwright/rules/compat.json` | [Part roles and requirement sets](docs/tweaking.md#part-roles-and-requirement-sets) |
-| Add a catalog part for the sizers | `benchwright/design/data/general_parts_additions.json` | [A catalog part](docs/tweaking.md#a-catalog-part) |
+| Teach the listing reader a spec | `benchwright/picker/extract.py` | [A spec a listing states](docs/tweaking.md#a-spec-a-listing-states) |
+| Change an electrical rule, an actuator margin or a standard size | `benchwright/rules/electrical.json`, `actuators.json`, `components.json` | [Design verification](docs/hardware-ci.md) |
+| Add a stock fastener or material | `benchwright/design/data/stock.json` | [A stock item](docs/tweaking.md#a-stock-item) |
 | Add an engineering calculator | a domain module in `engcalc/engcalc/domains/` | [Adding a calculator](docs/tweaking.md#adding-a-calculator-to-engcalc), [engcalc/README.md](engcalc/README.md) |
 | Add a design check | `design.check` in a sizer or in `benchwright/design/general/review.py` | [Adding a check](docs/tweaking.md#adding-a-check) |
 | Restyle the build book | `benchwright/design/doc.py`, `benchwright/design/general/outputs.py` | [Build book style](docs/tweaking.md#build-book-style) |
@@ -586,6 +592,7 @@ the rules alone, with every part read live. `08_live_run/` in each folder holds 
 | [Benchwright inside Lemonade](docs/lemonade-app.md) | `benchwright serve`, and choosing bigger or different models |
 | [How it works](docs/how-it-works.md) | the pipeline, roles, models and gates, with real model answers |
 | [The design path](docs/general-path.md) | the stages every project takes, blocks, function rules, the lift block and the part picker |
+| [Design verification](docs/hardware-ci.md) | the stages every sub-assembly passes, the electrical, actuator and building-block rules, the design review, CI |
 | [End-to-end run on one machine](docs/laptop-run.md) | the whole pipeline and Lemonade on one machine, with timings |
 | [Run on AMD hardware](docs/hardware-run.md) | Windows steps, the eval and load measurements |
 | [How to change things](docs/tweaking.md) | profiles, blocks, function and role rules, requirement sets, calculators, checks, build book |

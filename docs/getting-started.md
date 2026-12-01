@@ -98,9 +98,13 @@ If the design can't meet everything you asked for, it still builds the closest d
 `requirements_not_met.md` saying which requirement failed and by how much, and exits with code 4. A failed check
 gives exit code 2.
 
-**Parts.** In a live run, every bought part the part picker chooses is a specific in-stock listing from Shop's
-catalog or Amazon, with the value the listing states for each requirement. `--lookup` looks parts up even with no
-model running; `--shops shop` or `--shops amazon` limits the sources. Amazon pages are read in a browser (install
+**Verification.** Every design is verified stage by stage for each sub-assembly (requirements, sizing, parts, fit,
+electrical, mechanical, firmware, record) in `verification.md`, with a `design_review.md` to sign it off.
+`benchwright verify <run>` exits 1 when a design does not pass, for CI ([details](hardware-ci.md)).
+
+**Parts.** Every bought part is a specific in-stock listing from Shop's catalog or Amazon, looked up live, with the
+value the listing states for each requirement; only standard fasteners and stock material come from the stock file.
+`--shops shop` or `--shops amazon` limits the sources. Amazon pages are read in a browser (install
 `playwright` and have Microsoft Edge, or run `python -m playwright install chromium`); if Amazon shows a robot check,
 the run pauses until you clear it in the window it opens. Benchwright never signs in or buys.
 
@@ -112,7 +116,6 @@ Other useful options (`benchwright design --help` lists them all):
 | `--offline` | no model, rules only |
 | `--replay CASSETTE` | answer from a recorded run's `cassette.jsonl` (and its `lookups.jsonl`), so you can repeat a run without a GPU or the web |
 | `--router` | send every call through the Lemonade Router instead of per-role loads |
-| `--lookup` | look up parts at the shops even with no model running |
 | `--shops LIST` | `shop`, `amazon` or both (default `shop,amazon`) |
 | `--evidence` | record the machine, peak memory and every call's timing in `evidence/` |
 | `--quiet` | hide the engcalc lines in the live view |
