@@ -1,5 +1,5 @@
 {
- "_about": "What each bought part's listing must be, read from its title: the product kinds it must name ('is', any one) and must not name ('not'). Added to every requirement set for that role, so a search for a charger cannot return a charger adapter, or a search for propellers a motor sold with propellers.",
+ "_about": "What each bought part's listing must be, read from its title: the product kinds it must name ('is', any one) and must not name ('not'). Added to every requirement set for that role, so a search for a charger cannot return a charger adapter, or a search for propellers a motor sold with propellers. A bare chip (an IC in a SOP or DIP package) is not the board a design wires up.",
  "roles": {
   "motor": {
    "is": [
@@ -111,6 +111,555 @@
     "spare",
     "cable",
     "kit"
+   ]
+  },
+  "stepper motor": {
+   "is": [
+    "stepper"
+   ],
+   "not": [
+    "driver",
+    "kit",
+    "controller",
+    "spare",
+    "bracket",
+    "pulley",
+    "coupler"
+   ]
+  },
+  "geared stepper": {
+   "is": [
+    "stepper"
+   ],
+   "not": [
+    "kit",
+    "controller",
+    "spare",
+    "bracket"
+   ]
+  },
+  "gear motor": {
+   "is": [
+    "gear motor",
+    "motor"
+   ],
+   "not": [
+    "driver",
+    "kit",
+    "car",
+    "chassis",
+    "spare",
+    "stepper",
+    "servo",
+    "bracket"
+   ]
+  },
+  "servo": {
+   "is": [
+    "servo"
+   ],
+   "not": [
+    "spare",
+    "cable",
+    "kit",
+    "tester",
+    "horn",
+    "bracket",
+    "driver"
+   ]
+  },
+  "linear actuator": {
+   "is": [
+    "actuator"
+   ],
+   "not": [
+    "spare",
+    "controller",
+    "bracket",
+    "kit",
+    "remote"
+   ]
+  },
+  "solenoid": {
+   "is": [
+    "solenoid"
+   ],
+   "not": [
+    "spare",
+    "valve",
+    "kit",
+    "driver"
+   ]
+  },
+  "motor driver": {
+   "is": [
+    "driver"
+   ],
+   "not": [
+    "kit",
+    "motor",
+    "car",
+    "spare",
+    "cable",
+    "led",
+    "display",
+    "relay",
+    "bare chip"
+   ]
+  },
+  "pump": {
+   "is": [
+    "pump"
+   ],
+   "not": [
+    "spare",
+    "tube",
+    "kit",
+    "controller",
+    "valve"
+   ]
+  },
+  "fan": {
+   "is": [
+    "fan"
+   ],
+   "not": [
+    "spare",
+    "grill",
+    "guard",
+    "controller",
+    "filter"
+   ]
+  },
+  "heater pad": {
+   "is": [
+    "heater"
+   ],
+   "not": [
+    "controller",
+    "thermostat",
+    "spare",
+    "kit"
+   ]
+  },
+  "MOSFET switch": {
+   "is": [
+    "mosfet",
+    "relay"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "bare chip"
+   ]
+  },
+  "sensor": {
+   "is": [
+    "sensor"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "cable",
+    "controller",
+    "bare chip"
+   ]
+  },
+  "temperature sensor": {
+   "is": [
+    "sensor"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "controller",
+    "thermostat",
+    "bare chip"
+   ]
+  },
+  "load cell": {
+   "is": [
+    "load cell"
+   ],
+   "not": [
+    "spare",
+    "bare chip"
+   ]
+  },
+  "load-cell amplifier": {
+   "is": [
+    "amplifier"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "bare chip"
+   ]
+  },
+  "camera module": {
+   "is": [
+    "camera"
+   ],
+   "not": [
+    "cable",
+    "case",
+    "lens",
+    "spare",
+    "holder",
+    "mount"
+   ]
+  },
+  "LEDs": {
+   "is": [
+    "led"
+   ],
+   "not": [
+    "controller",
+    "kit",
+    "spare",
+    "power supply",
+    "cable",
+    "bare chip"
+   ]
+  },
+  "display": {
+   "is": [
+    "display"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "case",
+    "cable",
+    "controller",
+    "bare chip"
+   ]
+  },
+  "buttons": {
+   "is": [
+    "button"
+   ],
+   "not": [
+    "kit",
+    "cap",
+    "spare",
+    "cable"
+   ]
+  },
+  "buzzer": {
+   "is": [
+    "buzzer"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "bare chip"
+   ]
+  },
+  "real-time clock": {
+   "is": [
+    "rtc"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "battery",
+    "bare chip"
+   ]
+  },
+  "microSD module": {
+   "is": [
+    "sd module"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "memory card",
+    "bare chip"
+   ]
+  },
+  "controller board": {
+   "is": [
+    "controller",
+    "sbc"
+   ],
+   "not": [
+    "kit",
+    "case",
+    "shield",
+    "spare",
+    "cable",
+    "sensor",
+    "display",
+    "camera",
+    "supply",
+    "bare chip"
+   ]
+  },
+  "level shifter": {
+   "is": [
+    "level shifter"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "bare chip"
+   ]
+  },
+  "wall supply": {
+   "is": [
+    "supply"
+   ],
+   "not": [
+    "cable",
+    "spare",
+    "battery",
+    "led"
+   ]
+  },
+  "USB supply": {
+   "is": [
+    "supply"
+   ],
+   "not": [
+    "cable",
+    "spare",
+    "battery",
+    "led"
+   ]
+  },
+  "5 V regulator": {
+   "is": [
+    "regulator"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "led",
+    "bare chip"
+   ]
+  },
+  "5 V boost": {
+   "is": [
+    "regulator"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "led",
+    "bare chip"
+   ]
+  },
+  "battery": {
+   "is": [
+    "battery"
+   ],
+   "not": [
+    "charger",
+    "cable",
+    "spare",
+    "holder",
+    "tester"
+   ]
+  },
+  "battery holder": {
+   "is": [
+    "holder"
+   ],
+   "not": [
+    "battery",
+    "charger",
+    "spare"
+   ]
+  },
+  "charger": {
+   "is": [
+    "charger"
+   ],
+   "not": [
+    "cable",
+    "spare",
+    "battery",
+    "bare chip"
+   ]
+  },
+  "DC jack": {
+   "is": [
+    "jack"
+   ],
+   "not": [
+    "cable",
+    "adapter",
+    "spare"
+   ]
+  },
+  "plug adapter": {
+   "is": [
+    "adapter",
+    "cable"
+   ],
+   "not": [
+    "spare"
+   ]
+  },
+  "bearing": {
+   "is": [
+    "bearing"
+   ],
+   "not": [
+    "spare"
+   ]
+  },
+  "rail": {
+   "is": [
+    "rail"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "cover"
+   ]
+  },
+  "carriage wheels": {
+   "is": [
+    "wheel"
+   ],
+   "not": [
+    "spare",
+    "car",
+    "chassis"
+   ]
+  },
+  "eccentric spacers": {
+   "is": [],
+   "not": [
+    "spare",
+    "kit"
+   ]
+  },
+  "belt": {
+   "is": [
+    "belt"
+   ],
+   "not": [
+    "pulley",
+    "kit",
+    "spare"
+   ]
+  },
+  "pulley": {
+   "is": [
+    "pulley"
+   ],
+   "not": [
+    "belt",
+    "kit",
+    "spare"
+   ]
+  },
+  "idler": {
+   "is": [
+    "pulley"
+   ],
+   "not": [
+    "belt",
+    "kit",
+    "spare"
+   ]
+  },
+  "wheels": {
+   "is": [
+    "wheel"
+   ],
+   "not": [
+    "car",
+    "chassis",
+    "kit",
+    "motor",
+    "spare"
+   ]
+  },
+  "microSD card": {
+   "is": [
+    "memory card"
+   ],
+   "not": [
+    "sd module"
+   ]
+  },
+  "header": {
+   "is": [
+    "header"
+   ],
+   "not": [
+    "kit",
+    "spare"
+   ]
+  },
+  "camera cable": {
+   "is": [
+    "cable"
+   ],
+   "not": [
+    "camera",
+    "spare"
+   ]
+  },
+  "filament": {
+   "is": [
+    "filament"
+   ],
+   "not": [
+    "spare",
+    "holder"
+   ]
+  },
+  "safety glasses": {
+   "is": [
+    "glasses"
+   ],
+   "not": [
+    "spare"
+   ]
+  },
+  "shot": {
+   "is": [
+    "ammo"
+   ],
+   "not": [
+    "pouch",
+    "band",
+    "kit"
+   ]
+  },
+  "elastic bands": {
+   "is": [
+    "band"
+   ],
+   "not": [
+    "ammo",
+    "pouch",
+    "kit"
+   ]
+  },
+  "pouch": {
+   "is": [
+    "pouch"
+   ],
+   "not": [
+    "ammo",
+    "band",
+    "kit"
+   ]
+  },
+  "screws": {
+   "is": [
+    "screw"
+   ],
+   "not": [
+    "driver",
+    "tool",
+    "spare"
    ]
   }
  }
