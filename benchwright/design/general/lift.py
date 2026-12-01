@@ -375,6 +375,14 @@ def size_lift(ctx, sub) -> None:
     from .select import add_pick
     for role, pk in best["picks"].items():
         add_pick(ctx, sub, pk)
+    # needs to operate: a LiPo flight battery needs a balance charger for its cell count
+    cells = best["cells"]
+    ch = ReqSet("battery charger", f"lipo balance charger {cells}S",
+                [Req("chemistry", "has_any", ["lipo", "lihv"], "", "charges the flight battery's chemistry", "battery"),
+                 Req("cells_max", ">=", cells, "S", f"balances a {cells}S pack cell by cell", "battery")],
+                qty=1, does=f"charges the {cells}S flight battery (needed to use it)",
+                alt_queries=[f"{cells}S lipo charger balance", "lipo battery charger balance"])
+    add_pick(ctx, sub, ctx.buy(sub, ch), to_run=True)
     sub["numbers"].update(best["numbers"] | {"propeller_in": best["d_in"], "cells": best["cells"],
                                              "pack_voltage_v": best["V"], "lift_cost_usd": best.get("cost")})
     sub["lift_options"] = [{"propeller_in": r["d_in"], "cells": r["cells"], "cost": r.get("cost"),

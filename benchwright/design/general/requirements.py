@@ -37,6 +37,14 @@ def evaluate(design, subs: list[dict], info: dict) -> list[dict]:
         got, by = None, ""
         if k == "budget_usd":
             got, by = design.cost(), "the whole bill of materials"
+        elif k == "load_kg" and "lift" in N:
+            lift_ok = any(c.id == "SEL-LIFT" and c.ok for c in design.checks)
+            grip_ok = "grip" not in N or not any(c.id.startswith("SEL-PICK-GRIPPER") or c.id == "SEL-GRIP"
+                                                 for c in design.checks if not c.ok)
+            got = want if lift_ok and grip_ok else None
+            by = (f"carried in the all-up mass ({N['lift'].get('auw_g')} g) at thrust-to-weight "
+                  f"{N['lift'].get('thrust_to_weight')}" + (f"; held by a {N['grip'].get('grip_force_n')} N grip"
+                                                             if "grip" in N else ""))
         elif k == "load_kg":
             if "linear_axis" in N:
                 got, by = N["linear_axis"].get("load_kg"), "linear axis motor sized for this load (SEL torque check)"
@@ -71,6 +79,9 @@ def evaluate(design, subs: list[dict], info: dict) -> list[dict]:
         elif k == "travel_mm":
             rl = N.get("linear_axis", {}).get("rail_len_mm")
             got, by = (rl - 80 - 16 if rl else None), "rail length less the carriage and end plates"
+        elif k == "runtime_h" and N.get("lift", {}).get("flight_time_min") is not None:
+            got, by = N["lift"]["flight_time_min"] / 60.0, ("hover flight time from the flight battery's stated "
+                                                            "capacity, landing with the reserve (battery_runtime_power)")
         elif k == "runtime_h":
             got, by = N.get("power", {}).get("runtime_h"), "battery runtime at the average current"
         elif k == "interval_s":

@@ -60,10 +60,15 @@ class Design:
         return [c for c in self.checks if not c.ok and c.severity == "error"]
 
     def cost(self) -> float:
-        return round(sum(b.total for b in self.bom), 2)
+        """Cost to build: every line except what is only needed to operate it (kind 'run': a transmitter, a
+        charger), which the buyer may already own."""
+        return round(sum(b.total for b in self.bom if b.kind != "run"), 2)
+
+    def cost_to_run(self) -> float:
+        return round(sum(b.total for b in self.bom if b.kind == "run"), 2)
 
     def mass_g(self) -> float:
-        return round(sum(b.qty * b.mass_g for b in self.bom), 1)
+        return round(sum(b.qty * b.mass_g for b in self.bom if b.kind != "run"), 1)
 
     def summary(self) -> dict:
         d = {"variant": self.variant, "parts": {k: v.get("name") for k, v in self.parts.items() if isinstance(v, dict)},

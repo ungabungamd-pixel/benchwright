@@ -35,10 +35,12 @@ SPECS: dict[str, tuple[str, list]] = {
                      (r"(?:weight|item weight|mass|net weight)\s*[:=\s]\s*" + N + r"\s*(?:oz|ounces?)\b", 28.349523),
                      (r"(?:weight|item weight|mass)\s*[:=\s]\s*" + N + r"\s*(?:kg|kilograms?)\b", 1000),
                      (r"(?:weight|item weight|mass)\s*[:=\s]\s*" + N + r"\s*(?:lb|lbs|pounds?)\b", 453.59237)]),
-    "resistance_ohm": ("ohm", [(r"(?:internal\s*)?resistance\s*(?:\(rm\))?\s*[:=\s]\s*" + N + r"\s*(?:mΩ|mohm|"
-                                r"m-ohm|m ohm|mo\b|milliohm)", 0.001),
-                               (r"(?:internal\s*)?resistance\s*(?:\(rm\))?\s*[:=\s]\s*" + N + r"\s*(?:Ω|ohms?)\b", 1),
-                               (r"\brm\s*[:=]?\s*" + N + r"\s*(?:mΩ|mohm|milliohm)", 0.001)]),
+    "resistance_ohm": ("ohm", [(r"(?:internal\s*|interphase\s*|phase\s*|winding\s*)?resistance\s*(?:\(rm\))?\s*[:=\s]\s*"
+                                + N + r"\s*(?:m\s*[\u03a9\u2126]|mohms?|m-ohms?|m ohms?|milliohms?|mo\b)", 0.001),
+                               (r"(?:internal\s*|interphase\s*|phase\s*|winding\s*)?resistance\s*(?:\(rm\))?\s*[:=\s]\s*"
+                                + N + r"\s*(?:[\u03a9\u2126]|ohms?)\b", 1),
+                               (r"\brm\s*[:=]?\s*" + N + r"\s*(?:m\s*[\u03a9\u2126]|mohms?|milliohms?)", 0.001),
+                               (r"\brm\s*[:=]?\s*" + N + r"\s*(?:[\u03a9\u2126]|ohms?)", 1)]),
     "no_load_current_a": ("A", [(r"(?:idle|no[- ]?load)\s*current\s*(?:\(\s*10\s*v\s*\))?\s*[:=\s]\s*" + N
                                  + r"\s*a\b", 1),
                                 (r"\bi0\s*[:=]?\s*" + N + r"\s*a\b", 1)]),

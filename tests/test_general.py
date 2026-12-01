@@ -173,7 +173,7 @@ class ShopMatchTest(unittest.TestCase):
 
 
 class PlannerToolCallTest(unittest.TestCase):
-    """The model's job is to translate the request into tool arguments; the gate and the tools do the rest."""
+    """The model maps the request to tool arguments; a number reaches a tool only when the request states it."""
 
     def test_gate(self):
         from benchwright.design.general.params import gate
@@ -183,12 +183,12 @@ class PlannerToolCallTest(unittest.TestCase):
             {"name": "speed_mps", "value": 0.02, "source": "request", "words": "60 cm travel"},   # wrong unit
             {"name": "load_kg", "value": 99, "source": "estimate", "words": ""}], r)                # out of bounds
         self.assertEqual(args["travel_mm"]["source"], "request")
-        self.assertEqual(args["speed_mps"]["source"], "estimate")
+        self.assertNotIn("speed_mps", args)                  # not in the request with that unit: not used
         self.assertNotIn("load_kg", args)
         self.assertEqual(len(notes), 2)
 
     @unittest.skipUnless(HAVE_CAD, "needs CadQuery")
-    def test_planner_arguments_drive_the_tool(self):
+    def test_planner_estimates_never_reach_the_design(self):
         class Planner:
             mode = "fake"
 
@@ -204,9 +204,10 @@ class PlannerToolCallTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             d, ledger, _ = pipeline.run("a coffee mug warmer", Path(tmp), llm=Planner())
             n = d.numbers["subassemblies"]["heater"]
-            self.assertEqual(n["hold_temp_c"], 70)
+            self.assertNotEqual(n["hold_temp_c"], 70)        # the model's 70 is dropped; the listed default stands
             a = next(x for x in d.numbers["assumptions"] if x["key"] == "hold_temp_c")
-            self.assertEqual(a["source"], "planner (estimate)")
+            self.assertNotIn("planner", a.get("source", ""))
+            self.assertTrue(any("not used" in e.get("msg", "") for e in ledger.events if e.get("kind") == "note"))
 
 
 class PartIOTest(unittest.TestCase):
