@@ -591,13 +591,13 @@ def part_methods(p: dict) -> set:
 
 def size_sensing(ctx: Ctx, sub: dict) -> None:
     t = ctx.spec.request.lower()
-    defaults = list(sub["params"].get("measures") or [])        # the archetype's usual quantities
+    defaults = list(sub["params"].get("measures") or [])        # what a function rule says it measures
     planned = ((sub.get("args") or {}).get("measures") or {}).get("value") or []
     want = [m for m in planned if m in MEASURES]                # the planner's call
     for k, rx in MEASURES.items():                              # the request's own words
         if k not in want and re.search(rx, t):
             want.append(k)
-    want = want or defaults                                     # the archetype's only when nothing else names one
+    want = want or defaults                                     # the rule's only when nothing else names one
     if not want:
         ctx.design.check(f"SEL-{_tag(sub)}", False, f"{sub['name']}: the request names nothing to measure", "selection")
         return

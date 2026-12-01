@@ -168,6 +168,7 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     design.parts = {s["name"]: [{k: p[k] for k in ("role", "id", "name", "qty", "unit_price", "why")} for p in s["parts"]]
                     for s in subs}
     design.numbers.update({"subassemblies": {s["name"]: s["numbers"] for s in subs},
+                           "breakdown_items": [{"name": s["name"], "block": s["block"]} for s in subs],
                            "assumptions": ctx.assumptions, "not_grounded": ctx.not_grounded,
                            "layout": {k: v for k, v in info["layout"].items()}, "pins": pp,
                            "printed": [{k: v for k, v in p.items() if k != "shape"} for p in info["parts"]],

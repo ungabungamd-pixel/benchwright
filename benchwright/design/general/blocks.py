@@ -1,5 +1,5 @@
 """The sub-assembly vocabulary: every block type the general path can size, what it is for, the parts it is made of
-and what each part does, and the request words that call for it when no archetype or model names it.
+and what each part does, and the request words that call for it.
 
 A planner model's breakdown must use these block types (its schema is an enum of them), so every sub-assembly it
 names is one the harness has a sizer and CAD for. The part roles are the "parts and functions" stage: a block's
@@ -61,7 +61,8 @@ BLOCKS: dict[str, dict] = {
         "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
         "trigger": r"\bsens|measur|monitor|detect|temperature|humidity|pressure|distance|motion|moisture|light level|"
                    r"current|tilt|vibration|thermometer|hygrometer|barometer|walks? (?:in|by|past)|someone|intruder|"
-                   r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*\b"},
+                   r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*|follows? (?:a |the )?"
+                   r"(?:black )?line\b"},
     "weighing": {
         "title": "weighing", "does": "measures a weight with a strain-gauge load cell",
         "parts": [("load cell", "capacity at or above the heaviest load"),
@@ -70,7 +71,7 @@ BLOCKS: dict[str, dict] = {
     "imaging": {
         "title": "camera", "does": "takes images with the resolution the job needs",
         "parts": [("camera module", "pixels and field of view for the detail asked for")],
-        "trigger": r"\bcamera|photo|image|picture|video|scan\b"},
+        "trigger": r"\bcamera|photo|image|picture|video|scan(?:s|ner|ners|ning)?\b|photogrammetry"},
     "illumination": {
         "title": "lighting", "does": "lights the subject or the room",
         "parts": [("LEDs", "light where it is needed")],
@@ -155,20 +156,6 @@ BLOCKS: dict[str, dict] = {
 
 CONTROL_NEEDED = {"lift", "navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive", "positioner", "sensing", "weighing", "imaging",
                   "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
-
-
-def archetypes() -> list[dict]:
-    return json.loads((DATA / "archetypes.json").read_text(encoding="utf-8"))["archetypes"]
-
-
-def match_archetype(text: str) -> dict | None:
-    t = text.lower()
-    best = None
-    for a in archetypes():
-        m = re.search(a["match"], t)
-        if m and (best is None or len(m.group(0)) > best[1]):
-            best = (a, len(m.group(0)))
-    return best[0] if best else None
 
 
 def triggered(text: str, title: str | None = None) -> list[str]:

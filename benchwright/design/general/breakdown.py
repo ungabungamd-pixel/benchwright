@@ -1,7 +1,7 @@
 """Stages 1 and 2: the project's sub-assemblies, then each sub-assembly's parts and what each part does.
 
-The rules build a breakdown from the archetype notes (data/archetypes.json), the block trigger words in the request
-and what the blocks imply (anything with a motor or a sensor needs a controller, power and a box). A planner model
+The rules build a breakdown from the block trigger words in the request and what those functions imply
+(rules/functions.json; anything with a motor or a sensor needs a controller, power and a box). A planner model
 proposes its own breakdown from the block vocabulary; each sub-assembly it names is kept when the request's words,
 the archetype or a source online back it, and each required one it leaves out is added back with a note. Both lists
 are checked against sources online (sources.py).
@@ -40,16 +40,74 @@ def _item(name, block, purpose, origin, required=False, shape=None, params=None)
             "shape": shape, "params": dict(params or {})}
 
 
-def rule_breakdown(spec, archetype: dict | None) -> list[dict]:
+def _implications() -> dict:
+    import json
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[2] / "rules" / "functions.json"
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _measures_temperature(items: list[dict], text: str) -> bool:
+    sens = [i for i in items if i["block"] == "sensing"]
+    named = any("temperature" in (i.get("params") or {}).get("measures", []) for i in sens)
+    return named or bool(re.search(r"\btemperature|thermo|weather\b", text))
+
+
+def apply_implications(spec, items: list[dict]) -> list[dict]:
+    """What the build's functions imply (rules/functions.json), applied until nothing changes: blocks to add, the
+    shape a structure takes and settings a block needs. Every addition says which rule and why."""
+    text = spec.request.lower()
+    rules = _implications()["implies"]
+    for _ in range(4):
+        changed = False
+        have = {i["block"] for i in items}
+        for r in rules:
+            if not all(b in have for b in r.get("when", [])):
+                continue
+            if r.get("words") and not re.search(r["words"], text):
+                continue
+            if any(not spec.has(f) for f in r.get("flags", [])) or any(spec.has(f) for f in r.get("flags_absent", [])):
+                continue
+            if r.get("measures") == ["temperature"] and not _measures_temperature(items, text):
+                continue
+            add, shape, params = r.get("add"), r.get("shape"), r.get("params")
+            if add and add != "structure" and add not in have:
+                items.append(_item(BK.BLOCKS[add]["title"], add, BK.BLOCKS[add]["does"], "rules: " + r["why"],
+                                   r.get("required", True), params=params if not r.get("params_on") else None))
+                have.add(add)
+                changed = True
+            if shape:
+                st = next((i for i in items if i["block"] == "structure"), None)
+                if st is None and (add == "structure" or "structure" in r.get("when", [])):
+                    items.append(_item(BK.BLOCKS["structure"]["title"], "structure", BK.BLOCKS["structure"]["does"],
+                                       "rules: " + r["why"], True, shape))
+                    have.add("structure")
+                    changed = True
+                elif st is not None and st.get("shape") in (None, "generic"):
+                    st["shape"] = shape
+                    st["origin"] += "; shape: " + r["why"]
+                    changed = True
+            if params:
+                target = r.get("params_on") or (r["when"][0] if r.get("when") and not add else add)
+                it = next((i for i in items if i["block"] == target), None)
+                if it is not None:
+                    for k, v in params.items():
+                        if k not in it["params"]:
+                            it["params"][k] = v
+                            changed = True
+        if not changed:
+            break
+    return items
+
+
+def rule_breakdown(spec, archetype=None) -> list[dict]:
+    """The sub-assemblies the request's words call for, then what those functions imply (rules/functions.json),
+    then a controller, power and a box for anything electronic. The same for every project."""
     text = spec.request.lower()
     items: list[dict] = []
-    if archetype:
-        for s in archetype["subassemblies"]:
-            items.append(_item(s["name"], s["block"], s["purpose"], f"archetype: {archetype['title']}",
-                               s.get("required", False), s.get("shape"), s.get("params")))
-    have = {i["block"] for i in items}
+    have: set = set()
     for b in BK.triggered(text):
-        if b in have or (archetype and b in ("structure", "imaging", "rotary_axis", "linear_axis")):
+        if b in have:
             continue
         if b == "structure" and BK.needs_electronics(list(have) + BK.triggered(text)) and not re.search(
                 r"\b(stand|lamp|arm|frame|chassis|tower|hopper|feeder|rack|hook|bracket|tripod)\b", text):
@@ -69,6 +127,8 @@ def rule_breakdown(spec, archetype: dict | None) -> list[dict]:
         items.append(_item("clock", "timekeeping", BK.BLOCKS["timekeeping"]["does"],
                            "rules: it runs at set times of day", True))
         have.add("timekeeping")
+    items = apply_implications(spec, items)
+    have = {i["block"] for i in items}
     if "lift" in have:                                 # general rules for anything that lifts itself
         if "radio_link" not in have:
             items.append(_item(BK.BLOCKS["radio_link"]["title"], "radio_link", BK.BLOCKS["radio_link"]["does"],
@@ -97,10 +157,8 @@ def rule_breakdown(spec, archetype: dict | None) -> list[dict]:
 
 
 def _shape_from_words(t: str) -> str:
-    for rx, shape in ((r"\bhook|hanger|bracket|shelf\b", "wall_bracket"), (r"\bslingshot\b", "y_fork"),
-                      (r"\blamp|phone stand|holder\b", "stand"),
-                      (r"\bhopper|feeder|dispens", "hopper"), (r"\bstand\b", "stand"),
-                      (r"\bchassis|robot|car\b", "chassis_plate"), (r"\btower|mount\b", "camera_tower")):
+    """A structure the request describes by its form (a hook, a stand, a tower)."""
+    for rx, shape in _implications()["shape_words"]:
         if re.search(rx, t):
             return shape
     return "generic"
@@ -116,8 +174,8 @@ def _same(a: dict, b: dict) -> bool:
 
 
 def breakdown(spec, llm, ledger, online: bool = True) -> dict:
-    archetype = BK.match_archetype(spec.request)
-    rules = rule_breakdown(spec, archetype)
+    archetype = None
+    rules = rule_breakdown(spec)
     notes: list[str] = []
     final = [dict(r) for r in rules]
     model_items = None
@@ -131,7 +189,7 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
     validation = None
     if model_items is not None:
         trig = set(BK.triggered(spec.request))
-        arch_blocks = {s["block"] for s in (archetype or {}).get("subassemblies", [])}
+        arch_blocks = {r["block"] for r in rules if str(r.get("origin", "")).startswith("rules:")}
         cand = [_item(str(x.get("name") or x["block"])[:60], x["block"], str(x.get("purpose") or "")[:200], "model")
                 for x in model_items]
         validation = SRC.validate(spec.title, cand, archetype, online)
@@ -145,7 +203,7 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
                 continue
             v = validation["items"].get(c["name"], {})
             why = ("the request's words call for it" if c["block"] in trig else
-                   "the archetype has it" if c["block"] in arch_blocks else
+                   "a rule implies it" if c["block"] in arch_blocks else
                    "a source names it" if v.get("status") == "named in source" else None)
             extra_ok = c["block"] not in ("structure",) or not any(r["block"] == "enclosure" for r in final)
             if why and extra_ok and c["block"] not in {r["block"] for r in final} | {k["block"] for k in kept}:
@@ -156,7 +214,7 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
             else:
                 notes.append(f"the model named {c['name']!r} ({c['block']}); "
                              + ("it repeats a sub-assembly already there" if why else
-                                "nothing in the request, the archetype notes or the sources read backs it")
+                                "nothing in the request, the rules or the sources read backs it")
                              + "; left out")
         for i, r in enumerate(final):
             if i not in matched:

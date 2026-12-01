@@ -32,7 +32,7 @@ def is_design_request(text: str) -> tuple[bool, str]:
     thing = re.search(THING, t)
     if not thing:
         from .design.general import blocks as BK
-        if BK.match_archetype(t) or BK.triggered(t):
+        if BK.triggered(t):
             thing = True
     if not thing:
         return False, "names nothing physical to make"
