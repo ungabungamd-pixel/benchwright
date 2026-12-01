@@ -77,7 +77,9 @@ Top level:
 | `benchwright/` | the agent, the command line, profiles, the router, the MCP server, and the design pipeline |
 | `benchwright/configs/` | shipped machine profiles (TOML), one per memory size |
 | `benchwright/design/` | the design pipeline: one sentence in, a checked drone design and build book out |
-| `benchwright/design/data/` | the parts catalog (`drone_parts.json`), LCSC board parts, shop price records |
+| `benchwright/design/data/` | the general parts catalog, materials, learned formulas |
+| `benchwright/rules/` | function rules, part roles, lift, firmware and flight-controller settings |
+| `benchwright/picker/` | the part picker: requirement sets, Shop's catalog and Amazon, proof, run cache |
 | `benchwright/pcb/` | netlist IR, KiCad S-expression reader and writer, netlist checks and the buck block, ported from carrier-forge |
 | `engcalc/` | the cited engineering calculators (standard library only), with their own tests and `CONTRIBUTING.md` |
 | `cadforge/` | CadQuery part and assembly tools from the earlier forge stack; the design pipeline does not import it |

@@ -1,6 +1,6 @@
 # Getting started
 
-This page takes you from nothing to a finished drone design on your own machine: install Lemonade and Benchwright,
+This page takes you from nothing to a finished design on your own machine: install Lemonade and Benchwright,
 pick a profile, run a design, and read what comes out. About 20 minutes plus model downloads.
 
 ## 1. Install Lemonade
@@ -69,29 +69,40 @@ benchwright doctor --fix
 ## 4. Run your first design
 
 ```
-benchwright design "a drone with a claw that picks up litter up to 150 g, flies 15 minutes, under 450 dollars"
+benchwright design "a wall-mounted bike hook that holds a 15 kg bike"
 ```
 
-The live view walks through 11 stages: reading the request; choosing the airframe and sizing the claw; sizing the
-propulsion (looping until the mass settles); power and control; placing everything; the power
-board; arms, plates and wiring; mass, balance and clearances; printability, bill of materials and firmware; the
-cheaper, better and sexier variants; and the assembly instructions. Every
-calculation prints as it runs (`--quiet` hides them). It ends with a line like:
+The live view walks through 7 stages: reading the request; the sub-assemblies, checked against sources; the parts
+and what each does; actuators, sensors, controller and power; the enclosure and frame in CadQuery; geometry checks
+and the vision review; and the report, build book, wiring and firmware. Every calculation prints as it runs
+(`--quiet` hides them). It ends with a line like:
 
 ```
-DONE: 1165 engcalc calculations: cheaper variant, $339, 1069 g, 15.3 min
+DONE: 61 engcalc calculations, $16.44, every stated requirement met
 ```
 
 That one is from `--offline`, where no model is called and the rules decide every step. It is a good first run if
 Lemonade isn't set up yet, and it is what the tests use.
 
-If the design can't meet everything you asked for, it stops (exit code 4) and says which requirement failed and by
-how much. To accept a miss on purpose, name it: `--allow REQ-BUDGET`. The report then says you did.
+Any project takes the same path, from a hook or a scale to a drone:
 
-**Build or buy.** Before the run, Benchwright asks whether you want it to design the circuit board and print the
-parts, or to use bought boards and send the parts out. Press Enter for the cheapest path that meets the request.
-The flags below answer it ahead of time, and so do words in the request ("no custom pcb", "I have no printer").
-The report and the requirements trace say which path was taken and why.
+```
+benchwright design "a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes"
+```
+
+Here the request's words call for lift, navigation and a gripper; the rules add a radio control link, a controller
+and power. The lift block designs each standard propeller class and pack voltage with real listings and keeps the
+cheapest that passes, and the firmware folder gets the flight controller's settings.
+
+If the design can't meet everything you asked for, it still builds the closest design, writes
+`requirements_not_met.md` saying which requirement failed and by how much, and exits with code 4. A failed check
+gives exit code 2.
+
+**Parts.** In a live run, every bought part the part picker chooses is a specific in-stock listing from Shop's
+catalog or Amazon, with the value the listing states for each requirement. `--lookup` looks parts up even with no
+model running; `--shops shop` or `--shops amazon` limits the sources. Amazon pages are read in a browser (install
+`playwright` and have Microsoft Edge, or run `python -m playwright install chromium`); if Amazon shows a robot check,
+the run pauses until you clear it in the window it opens. Benchwright never signs in or buys.
 
 Other useful options (`benchwright design --help` lists them all):
 
@@ -99,12 +110,12 @@ Other useful options (`benchwright design --help` lists them all):
 |---|---|
 | `-o DIR` | where to write the run (default `runs/latest`) |
 | `--offline` | no model, rules only |
-| `--replay CASSETTE` | answer from a recorded run's `cassette.jsonl`, so you can repeat a run without a GPU |
+| `--replay CASSETTE` | answer from a recorded run's `cassette.jsonl` (and its `lookups.jsonl`), so you can repeat a run without a GPU or the web |
 | `--router` | send every call through the Lemonade Router instead of per-role loads |
-| `--electronics custom\|buy` | custom: Benchwright designs the power board; buy: bought modules only, no custom PCB |
-| `--mechanical print\|service` | print the parts yourself, or get a quote list to send the files to a print or machining service |
-| `--carts [DIR]` | build one checked cart per shop (needs the web; never signs in or buys); with DIR, use carts fetched elsewhere |
-| `--no-optimise`, `--no-manual` | skip the variants or the build book to save time |
+| `--lookup` | look up parts at the shops even with no model running |
+| `--shops LIST` | `shop`, `amazon` or both (default `shop,amazon`) |
+| `--evidence` | record the machine, peak memory and every call's timing in `evidence/` |
+| `--quiet` | hide the engcalc lines in the live view |
 | `--json` | print a JSON summary instead of the live view |
 | `--npu` | run the helper role on a Ryzen AI NPU (Windows) |
 
@@ -115,32 +126,36 @@ Every run ends with one folder ready to send, `benchwright_<request>/`, and the 
 | Folder | What's in it |
 |---|---|
 | `00_README.md` | the request, what came out, which models made it, where everything is |
-| `01_writeup/` | project report, design record, variants |
-| `02_bom/` | `bom.csv`, carts, distributor and print-service lists |
-| `03_assembly/` | the build book, PDF and HTML |
-| `04_3d/` | STEP and STL for every part, renders |
-| `05_electronics/` | Gerbers, JLCPCB files, schematics, KiCad boards, board report (or what to buy on the bought path) |
-| `06_firmware/` | ArduPilot parameters |
+| `01_writeup/` | project report (PDF and Markdown), design record, and `requirements_not_met.md` when there is a gap |
+| `02_bom/` | `parts.md` (each picked part with shop, link, price, read date and the specs that matter), `bom.csv`, and `carts.md` with the page each price came from |
+| `03_assembly/` | the build book PDF |
+| `04_3d/` | STEP and STL for every printed part, renders |
+| `05_electronics/` | the wiring sheet: every connection and the power rails |
+| `06_firmware/` | a microcontroller sketch, or the flight controller's settings (`ardupilot.param` or `betaflight_cli.txt`) and `setup.md` |
 | `07_calculations/` | every calculation and every model call |
 
-The full run folder has more (all variants, events for replay). It looks like this (`runs/latest/` by default):
+Folders a project has no use for (no electronics, no firmware) are left out.
+
+`parts.md` gives two totals: the cost to build, and the cost to run it, for items you need to use the build (a
+radio transmitter, a battery charger), listed apart so you can skip any you already own. Amazon parts get one
+add-to-cart link; you open it signed in and confirm.
+
+The full run folder has more. It looks like this (`runs/latest/` by default):
 
 | Path | What it is |
 |---|---|
-| `manual/build_book.pdf` | the step-by-step build book, also as `index.html` and one PNG per page |
-| `project_report.pdf` | the design report: requirements, choices and why, checks, costs |
+| `manual/build_book.pdf` | the step-by-step build book, with one picture per step |
+| `project_report.pdf`, `report.md` | the design report: requirements, choices and why, checks, costs |
+| `parts.md` | the parts list described above |
 | `design.json` | the whole design as data |
 | `calculations.md`, `calculations.jsonl` | every engcalc calculation: calculator, inputs, outputs |
 | `model_trace.md` | every model call: role, model, request, answer, each gate check, and whether the model or the rule was used |
 | `events.jsonl` | the run as it happened, for `benchwright replay` and `benchwright record` |
-| `variants.json` | the variants scored (base, cheaper, better, sexier) and which was chosen |
-| `renders/` | iso, side, top and exploded renders of the assembly |
-| `<variant>/<material>/cad/` | every printed part as STEP and STL |
-| `<variant>/<material>/board/` | the KiCad power board (`.kicad_pcb`), its netlist and a picture |
-| `<variant>/<material>/fab/` | Gerbers, JLCPCB BOM and placement files, schematic and layout PDFs, the board review |
-| `<variant>/<material>/firmware/ardupilot.param` | ArduPilot parameters for this wiring |
-
-With `--carts` the run also has `carts.md` and `carts.json`: one cart per shop. Online, each link is opened without signing in and its items checked; offline, the links are unchecked.
+| `lookups.jsonl` | every shop search and product page the run read, in order, for an identical replay |
+| `cassette.jsonl` | every model answer in a live run, for `--replay` |
+| `renders/` | iso, front, top and exploded renders of the assembly, and one per printed part |
+| `cad/` | every printed part as STEP and STL |
+| `wiring.md`, `firmware/` | the wiring sheet and the firmware |
 
 ## 6. Replay, record and share
 
@@ -163,5 +178,6 @@ The tools are listed in [mcp-tools.md](mcp-tools.md).
 - [How it works](how-it-works.md): the roles, the gates and real model answers.
 - [Value sources](value-sources.md): where every number and limit comes from.
 - [Calculators](calculators.md): every formula a design runs, its sources and the check it feeds.
-- [How to change things](tweaking.md): profiles, parts, checks, the build book and shops.
+- [The design path](general-path.md): the stages, blocks, function rules, the lift block and the part picker.
+- [How to change things](tweaking.md): profiles, blocks, function and role rules, calculators, checks and the build book.
 - [Troubleshooting](troubleshooting.md).

@@ -2,29 +2,11 @@
 
 **How you check it.** Every calculated value comes from an engcalc calculator, every model answer passes Benchwright's rule gates, and every package lists each part's source, each calculation with its formula, and each check it passed, so you can confirm every part against its own listing before you order.
 
-## Three drones, every file
+## Six projects, every file
 
-Each of these folders is exactly what one `benchwright design` run writes: the write-up, the bill of materials and
-carts, the build book, STEP and STL for every part, the circuit board files, the firmware and every calculation. Open
-`00_README.md` in each first.
-
-| folder | the request | what came out |
-|---|---|---|
-| `claw-drone-custom-board/` | a sleek drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $595, 1604 g, 24.2 min, with Benchwright's own power board; $95 above the $500 ask |
-| `claw-drone-bought-boards/` | the same request, run with `--electronics buy` | $575, 1596 g, 24.3 min, no custom circuit board; $75 above the $500 ask |
-| `camera-drone-300g/` | I want a drone that carries a 300 g camera for 20 minutes, with GPS, for under 450 dollars | $687, 2754 g, 32.3 min, with bought boards (`--electronics auto`); $237 above the $450 ask |
-
-Those budgets were tighter than the parts allow: with motors matched to their props, nothing in the catalog meets the
-payload and flight time for less. So Benchwright built the cheapest design that meets every other requirement, and
-each package shows the gap.
-
-The model answers in all three came from Qwen3.5-4B through Lemonade 2026.48.3 on a rented cloud GPU capped at 8 GB,
-recorded, then replayed with `--replay` on the same code to build the full packages.
-`08_live_run/` in each holds the recorded answers, the Lemonade version and what ran where. Qwen3.5-2B,
-Llama-3.2-1B, Qwen3.5-0.8B and Qwen3-0.6B gave the same three designs
-([bench/results/small-models-8gb.md](../bench/results/small-models-8gb.md)).
-
-## Six other projects, every file (the general path)
+Each of these folders is exactly what one `benchwright design` run writes: the write-up, the bill of materials,
+the build book, STEP and STL for every printed part, the wiring sheet and firmware where the build has electronics,
+and every calculation. Open `00_README.md` in each first.
 
 | folder | the request | what came out |
 |---|---|---|
@@ -39,14 +21,14 @@ Every stated requirement is met in all six. The model answers came from Qwen3.5-
 rented cloud GPU; `08_live_run/` in each holds the recorded answers, the tool calls the model filled and what the
 gates did with them. Results and what each leaves to the builder: [bench/results/general-spread.md](../bench/results/general-spread.md).
 
-## An RC car, every file
+Each folder is also a regression test. `tests/test_examples_replay.py` (the `designs` CI job, with the `cad` extra)
+regenerates every example through the one design path from its `08_live_run/` recordings (model answers, and part
+lookups where it bought parts), checks that it meets every requirement its request states, and checks that a second
+replay gives the identical design:
 
-`rc-car-dog-chase/` is the run for "a small RC car toy, remote controlled or autonomous, made from commercially
-available parts, that dogs chase in fields; it has to be faster than a dog". No budget was given, so the engine picked
-the cheapest design that meets every requirement: an ARRMA Granite 4X4 V3 3S, $468.71 with battery, charger and
-printed TPU bumper cover and pin tethers, 68.4 km/h on grass against a 53.1 km/h target. The three cheaper trucks
-each fail a requirement; the report says which and why. This one ran offline (rule fallbacks, no model), with its
-`evidence/` folder. See [Ground vehicles](../docs/ground-vehicles.md).
+```
+BENCHWRIGHT_EXAMPLES=all python -m pytest -q tests/test_examples_replay.py
+```
 
 ## Prompts for `benchwright ask`
 
