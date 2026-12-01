@@ -1,0 +1,114 @@
+"""Parts that fit each other (rules/compat.json): a battery whose plug does not match the speed controller is bought
+again to fit; with no fitting battery an adapter joins the two; an unstated plug is reported, never assumed.
+Offline: the shops are stubs."""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from benchwright.design.general import compat
+from benchwright.design.general.select import Ctx
+from benchwright.picker.cache import Cache
+from benchwright.picker.model import Listing, Req, ReqSet
+from benchwright.picker.pick import Picker
+
+
+def L(title, price, shop="Shop A", fields=None):
+    return Listing(shop=shop, url=f"https://{shop.replace(' ', '').lower()}/{abs(hash(title)) % 10**8}",
+                   title=title, price_usd=price, in_stock=True, fields=fields or {}).to_dict()
+
+
+class Stub:
+    name = "Stub"
+
+    def __init__(self, results):
+        self.results = results
+
+    def search(self, q):
+        return list(self.results)
+
+
+class Ledger:
+    def __init__(self):
+        self.events = []
+
+    def emit(self, kind, **kw):
+        self.events.append((kind, kw))
+
+
+class Design:
+    def __init__(self):
+        self.checks = []
+
+    def check(self, cid, ok, msg, cat, severity="error"):
+        self.checks.append((cid, ok, msg, severity))
+
+
+BATTERY = ReqSet("flight battery", "4s lipo", [Req("cells_max", "==", 4), Req("connector", "has_any",
+                                                                              ["xt60", "xt90", "ec5"])])
+ESC = ReqSet("speed controller", "4in1 esc", [Req("current_a", ">=", 40)])
+
+
+class Fit(unittest.TestCase):
+    def setUp(self):
+        self._old = os.environ.get("BENCHWRIGHT_CACHE")
+        os.environ["BENCHWRIGHT_CACHE"] = tempfile.mkdtemp()
+
+    def tearDown(self):
+        if self._old is None:
+            os.environ.pop("BENCHWRIGHT_CACHE", None)
+        else:
+            os.environ["BENCHWRIGHT_CACHE"] = self._old
+
+    def ctx(self, results):
+        c = Ctx(None, Ledger(), Design())
+        c.picker = Picker([Stub(results)], Cache(Path(tempfile.mkdtemp()), "live"))
+        return c
+
+    def slots(self, c, picks):
+        return [{"role": r, "pk": p, "set": (lambda new, r=r: picks.__setitem__(r, new)),
+                 "add": (lambda p: picks.__setitem__("adapter", p))} for r, p in list(picks.items())]
+
+    def test_battery_bought_again_to_fit_the_plug(self):
+        c = self.ctx([L("4S 5000mAh 100C Lipo Battery EC5", 50), L("4S 5000mAh 100C Lipo Battery XT60", 60),
+                      L("60A 4in1 ESC 3-6S XT60 lead", 45)])
+        picks = {"flight battery": c.buy({}, BATTERY), "speed controller": c.buy({}, ESC)}
+        self.assertIn("EC5", picks["flight battery"].listing["title"])
+        res = compat.fit(c, self.slots(c, picks))
+        lead = next(r for r in res if r["rule"] == "battery-lead")
+        self.assertEqual(lead["status"], "fits")
+        self.assertIn("XT60", picks["flight battery"].listing["title"])
+        self.assertIn("bought again", lead["note"])
+
+    def test_adapter_when_no_battery_fits(self):
+        c = self.ctx([L("4S 5000mAh 100C Lipo Battery EC5", 50), L("60A 4in1 ESC 3-6S XT60 lead", 45),
+                      L("EC5 Female to XT60 Male Adapter Cable", 6)])
+        picks = {"flight battery": c.buy({}, BATTERY), "speed controller": c.buy({}, ESC)}
+        res = compat.fit(c, self.slots(c, picks))
+        lead = next(r for r in res if r["rule"] == "battery-lead")
+        self.assertEqual(lead["status"], "fits")
+        self.assertIn("Adapter", picks["adapter"].listing["title"])
+        # checked again, the adapter is what joins them
+        again = next(r for r in compat.fit(c, self.slots(c, picks)) if r["rule"] == "battery-lead")
+        self.assertIn("through", again["note"])
+
+    def test_unstated_plug_is_reported_not_assumed(self):
+        c = self.ctx([L("4S 5000mAh 100C Lipo Battery EC5", 50), L("60A 4in1 ESC 3-6S", 45)])
+        picks = {"flight battery": c.buy({}, BATTERY), "speed controller": c.buy({}, ESC)}
+        lead = next(r for r in compat.fit(c, self.slots(c, picks)) if r["rule"] == "battery-lead")
+        self.assertEqual(lead["status"], "not shown")
+        self.assertIn("speed controller", lead["note"])
+
+    def test_relations(self):
+        self.assertTrue(compat.relate("share", ["xt60"], ["XT60", "ec5"]))
+        self.assertTrue(compat.relate("share", [30.5], [30.5, 20.0]))
+        self.assertFalse(compat.relate("share", [20.0], [30.5]))
+        self.assertTrue(compat.relate("le", [4], [6]))
+        self.assertFalse(compat.relate("le", [6], [4]))
+        self.assertTrue(compat.relate("ge", [2.0], [1.5]))
+        self.assertTrue(compat.relate("within", [12.0], [7.0, 24.0]))
+        self.assertFalse(compat.relate("within", [5.0], [7.0, 24.0]))
+
+
+if __name__ == "__main__":
+    unittest.main()

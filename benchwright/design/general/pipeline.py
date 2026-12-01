@@ -195,7 +195,8 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     stage(ledger, "package", "report, build book, wiring, firmware")
     from . import outputs as GO
     GO.write_all(design, ctx, bd, pf, subs, info, pp, ledger, out)
-    GO.parts_md(design, subs, out / "parts.md")
+    GO.parts_md(design, subs, out / "parts.md", getattr(ctx, "fit", None))
+    design.numbers["fit"] = getattr(ctx, "fit", [])
     design.files["parts"] = str(out / "parts.md")
     from . import fcconfig as FC
     fcw = FC.write(ctx, subs, out)

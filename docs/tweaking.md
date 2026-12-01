@@ -298,6 +298,20 @@ return a charger adapter:
 "battery charger": {"is": ["charger"], "not": ["adapter", "cable", "board"]}
 ```
 
+`benchwright/rules/compat.json` says which bought parts must fit each other. Each rule names two roles (a regular
+expression), the spec each listing states, and how they relate:
+
+```json
+{"id": "battery-lead", "what": "the battery plugs into the speed controller's power lead",
+ "a": {"roles": "^flight battery$", "key": "connector"}, "b": {"roles": "^speed controller$", "key": "connector"},
+ "op": "share", "repick": ["a", "b"], "adapter": true}
+```
+
+`share` needs a value in common, `le` a's value at most b's, `ge` at least b's, and `within` a's value inside b's range
+(b's key is then two specs, low and high). Two parts that do not fit are bought again in the `repick` order, with the
+other part's value as one more requirement; `adapter` allows an adapter between two plugs as the last fix.
+`tests/test_compat.py` covers a re-pick, an adapter and an unstated plug.
+
 `tests/test_picker.py` runs the picker on stub sources, offline: requirement checks, unstated specs, the
 deterministic choice, replay from the run log, and proof from another listing of the same product.
 

@@ -60,6 +60,8 @@ class Ctx:
         self.picker = None                     # benchwright.picker.Picker, set by the pipeline
         self.pick_sources = None               # a subset of the picker's sources while exploring options
         self.lift = None                       # the lift design, when the build lifts itself
+        self.bought: dict = {}                 # id(pick) -> how it was bought, so compat can buy it again to fit
+        self.fit: list[dict] = []              # how the bought parts fit each other (compat.fit)
 
     def buy(self, sub: dict, rs, extra=None):
         """A specific product for a requirement set, with proof (benchwright.picker), or a generic, unverified
@@ -68,7 +70,10 @@ class Ctx:
             from ...picker import Pick
             return Pick(role=rs.role, reqset=rs.to_dict(), listing=None, proof=[], qty=rs.qty,
                         status="generic, unverified", notes=["no part lookup in this run"])
-        return self.picker.pick(with_role_rules(rs), extra, self.pick_sources)
+        rs = with_role_rules(rs)
+        pk = self.picker.pick(rs, extra, self.pick_sources)
+        self.bought[id(pk)] = {"pk": pk, "rs": rs, "extra": extra, "sources": self.pick_sources, "sub": sub}
+        return pk
 
     def assume(self, key: str, value, unit: str, why: str, source: str = "") -> float:
         """A value the tool needs: the planner's argument for it when the planner gave one that passed its gate
@@ -184,6 +189,9 @@ def add_pick(ctx: "Ctx", sub: dict, pk, inside: bool = False, to_run: bool = Fal
         ctx.design.check(f"SEL-PICK-{re.sub(r'[^A-Z0-9]+', '-', rs['role'].upper())[:20]}", False,
                          f"{sub['name']}: {rs['role']}: " + "; ".join(pk.notes), "selection", severity="warn")
     line["to_run"] = to_run
+    b = getattr(ctx, "bought", {}).get(id(pk))
+    if b is not None:
+        b.update({"line": line, "sub": sub, "inside": inside, "to_run": to_run})
     return line
 
 
@@ -1546,5 +1554,8 @@ def run(ctx: Ctx, items: list[dict]) -> list[dict]:
                 sub["notes"].append("the lift's flight battery powers everything; the flight controller makes 5 V")
                 continue
             size_power(ctx, sub)
+    if ctx.picker is not None:
+        from . import compat
+        compat.fit(ctx, compat.build_slots(ctx), record=True)
     ctx.subs = subs
     return subs

@@ -68,6 +68,7 @@ tap drills, heat-set insert holes) come from cadforge's fastener table (section 
 |---|---|---|
 | `functions.json` | what each function implies: blocks to add, the shape a structure takes, settings a block needs; and words that describe a structure by its form | each rule's `why`, shown in the report (for example WMO No. 8 for the radiation shield and the weather quantities) |
 | `roles.json` | per bought-part role, the product words its listing must name and must not name | the role's meaning: a charger is a charger, not an adapter |
+| `compat.json` | which bought parts must fit each other: plugs, mount patterns, voltages, radio protocol and band, currents, buses | each rule's `what`, shown in `parts.md` and the report |
 | `lift.json` | every value the lift block uses that is not a calculator result | per value, below |
 | `firmware.json` | what each flight-controller firmware can do (ArduPilot, PX4, INAV, Betaflight), and which to prefer | each firmware's own documentation pages, listed per firmware |
 | `fc_config.json` | each firmware's settings, keyed by what the build has | each setting cites the firmware's documentation page; values in `{braces}` come from the design |
@@ -324,6 +325,7 @@ Check the price and stock on the shop's own page before you order. Benchwright n
 |---|---|
 | What a function implies | `benchwright/rules/functions.json` |
 | What a bought part's listing must and must not be | `benchwright/rules/roles.json` |
+| Which bought parts must fit each other | `benchwright/rules/compat.json` |
 | Lift assumptions (thrust-to-weight, propeller classes, pack voltages, usable capacity, avionics power) | `benchwright/rules/lift.json` |
 | Firmware capabilities or flight controller settings | `benchwright/rules/firmware.json`, `benchwright/rules/fc_config.json` |
 | Where parts are looked up | `--shops`, or `BENCHWRIGHT_SHOPS` |
