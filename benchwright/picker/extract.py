@@ -15,6 +15,8 @@ from .model import Listing, Value
 
 N = r"(\d+(?:\.\d+)?)"
 P = r"(?:\s*\([^)\n]{0,30}\))?"          # an optional bracketed note after a label
+# cylindrical cell sizes (diameter and length in mm), never a capacity: "6S 18650 pack", "21700 cells"
+CELL_SIZES = {"10440", "14500", "16340", "18350", "18500", "18650", "21700", "26650", "32650"}
 
 # spec key -> unit, then (regex, scale) pairs; group 1 is the number. Units are converted to the key's unit.
 SPECS: dict[str, tuple[str, list]] = {
@@ -212,7 +214,10 @@ def _nums(text: str, rules: list, where: str = "any") -> list[tuple[float, str]]
                 if scale == "ddpp":                              # "1045" -> pitch 4.5
                     out.append((float(m.group(1)) + float(m.group(2)) / 10.0, m.group(0)))
                 elif scale == "max":                             # the largest number in the phrase
-                    out.append((max(float(x) for x in re.findall(r"\d{3,5}", m.group(0))), m.group(0)))
+                    ns = [float(x) for x in re.findall(r"(?<![\d.])\d{3,5}(?![\d.])", m.group(0))
+                          if x not in CELL_SIZES]
+                    if ns:
+                        out.append((max(ns), m.group(0)))
                 else:
                     out.append((round(float(m.group(1)) * scale, 6), m.group(0)))
             except (ValueError, IndexError):

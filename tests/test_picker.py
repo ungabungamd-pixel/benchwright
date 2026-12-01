@@ -81,7 +81,8 @@ class FrameCapacity(Isolated):
              ("Battery recommendation (not included): 6S 5600mAh to 8000mAh", {"battery_max_mah": 8000}),
              ("top plate accommodates a 6S 8000mAh battery", {"battery_max_mah": 8000}),
              ("Recommended takeoff weight: 1500-3000g", {"max_takeoff_g": 3000}),
-             ("2x battery straps 20x250mm", {})]
+             ("2x battery straps 20x250mm", {}),
+             ("Recommended battery: 6S 18650 Li-ion pack", {})]          # a cell size, not a capacity
 
     def test_what_a_frame_says_it_carries(self):
         for desc, want in self.CASES:
