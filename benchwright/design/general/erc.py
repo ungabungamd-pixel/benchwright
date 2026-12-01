@@ -79,6 +79,7 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
             draw = sum(ma for r, ma in peak.items() if (r > 6) == (v > 6) or buck is None) / 1000
             if buck is not None and v > 6:
                 draw += sum(ma * r / v / 0.85 for r, ma in peak.items() if r <= 6) / 1000
+            power["numbers"]["supply_draw_a"] = round(draw, 3)      # what flows through the supply's plug
             if isinstance(a, (int, float)):
                 add("ERC-RAIL-CURRENT", draw <= a * derate, power["name"],
                     f"{sup['name'][:50]}: {draw:.2f} A peak against {a:g} A x {derate:g}", part=sup["name"])
@@ -216,6 +217,8 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
         for p in power["parts"]:
             plug = str(_spec(p, "connector") or "")
             peak_a = sum((power["numbers"].get("peak_ma_by_rail") or {}).values()) / 1000
+            if p["role"] in ("wall supply", "USB supply", "DC jack") and power["numbers"].get("supply_draw_a") is not None:
+                peak_a = power["numbers"]["supply_draw_a"]    # the supply side: its input, not every rail's sum
             for c in plug.split():
                 if c in conns:
                     add("ERC-CONNECTOR-CURRENT", peak_a <= conns[c]["current_a"], power["name"],

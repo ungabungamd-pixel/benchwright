@@ -727,9 +727,19 @@ def _measures(p: dict) -> set:
     return set(m if isinstance(m, list) else [m])
 
 
-def _sensor_load(ctx: Ctx, sub: dict, p: dict) -> None:
+def rail_for(p: dict) -> float:
+    """The rail a part runs on, from the supply its listing states: 3.3 V when it takes 3.3 V, else 5 V."""
     lo = K.spec(p, "supply_v_min")
-    sub["loads"].append({"name": p["name"], "rail_v": 3.3 if (lo or 3.3) <= 3.3 else 5,
+    one = K.spec(p, "voltage_v")
+    if isinstance(lo, (int, float)):
+        return 3.3 if lo <= 3.4 else 5.0
+    if isinstance(one, (int, float)) and one > 3.6:
+        return 5.0
+    return 3.3
+
+
+def _sensor_load(ctx: Ctx, sub: dict, p: dict) -> None:
+    sub["loads"].append({"name": p["name"], "rail_v": rail_for(p),
                          "active_ma": _load_ma(ctx, p, "active_ma", 1.5, "small digital sensor boards draw about a "
                                                "milliamp measuring"),
                          "sleep_ua": K.spec(p, "sleep_ua") or 0, "sensor": True})
@@ -964,11 +974,14 @@ def size_simple(ctx: Ctx, sub: dict, role: str, query: str, fam: str, pin: dict 
 
 
 def size_illumination(ctx: Ctx, sub: dict) -> None:
-    p = size_simple(ctx, sub, "LEDs", "ws2812b addressable led strip 5v", "led", {"type": "gpio", "n": 1, "logic_v": 5},
-                    "cheapest addressable LEDs", inside=False, alt=["neopixel ring ws2812", "ws2812b led ring 8"],
-                    states=["count"])
+    n = sub["params"].get("count") or ctx.assume("led_count", 8, "LEDs", "eight addressable LEDs light a small "
+                                                   "subject or a lamp shade evenly (a ring of 8)")
+    Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
+    p = size_simple(ctx, sub, "LEDs", "ws2812b led ring 8", "led", {"type": "gpio", "n": 1, "logic_v": 5},
+                    f"{n:g} addressable LEDs", inside=False, alt=["ws2812b addressable led strip 5v", "neopixel ring"],
+                    reqs=[Rq("count", ">=", n, "LEDs", "lights the subject from every side", "the lighting block")])
     if p:
-        n = K.spec(p, "count") or 8
+        sub["numbers"]["led_count"] = n
         per = K.spec(p, "ma_per_led_max") or _load_ma(ctx, p, "ma_per_led_max", 60, "WS2812-class pixels draw up to "
                                                        "60 mA each at full white (rules/components.json)")
         sub["loads"][-1].update({"rail_v": 5, "active_ma": per * n, "note": "every LED at full white (the worst case)"})

@@ -388,14 +388,12 @@
   }
  },
  "geared_steppers": {
-  "_source": "28BYJ-48 drawing (Kiatronics / Mitsumi-style 28BYJ-48 datasheet): two M4 mounting ears 35 mm apart, 5 mm shaft with 3 mm flats",
+  "_source": "28BYJ-48 drawing (Kiatronics / Mitsumi-style 28BYJ-48 datasheet): two M4 mounting ears 35 mm apart, 5 mm shaft with 3 mm flats; it is sold in 5 V and 12 V windings, so the listing states its voltage",
   "28byj": {
    "mount_hole_spacing_mm": 35.0,
    "shaft_d_mm": 5.0,
    "shaft_flat_mm": 3.0,
-   "mount_thread": "M4",
-   "supply_v": 5.0,
-   "phase_resistance_ohm": 50.0
+   "mount_thread": "M4"
   }
  }
 }

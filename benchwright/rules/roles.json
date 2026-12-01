@@ -196,15 +196,17 @@
     "driver"
    ],
    "not": [
-    "kit",
-    "motor",
-    "car",
-    "spare",
+    "bare chip",
     "cable",
-    "led",
+    "car",
+    "case",
     "display",
+    "kit",
+    "led",
+    "motor",
     "relay",
-    "bare chip"
+    "shield",
+    "spare"
    ]
   },
   "pump": {
@@ -258,11 +260,13 @@
     "sensor"
    ],
    "not": [
-    "kit",
-    "spare",
+    "bare chip",
     "cable",
+    "case",
     "controller",
-    "bare chip"
+    "kit",
+    "shield",
+    "spare"
    ]
   },
   "temperature sensor": {
@@ -291,9 +295,11 @@
     "amplifier"
    ],
    "not": [
+    "bare chip",
+    "case",
     "kit",
-    "spare",
-    "bare chip"
+    "shield",
+    "spare"
    ]
   },
   "camera module": {
@@ -303,10 +309,10 @@
    "not": [
     "cable",
     "case",
-    "lens",
-    "spare",
     "holder",
-    "mount"
+    "lens",
+    "mount",
+    "spare"
    ]
   },
   "LEDs": {
@@ -327,12 +333,13 @@
     "display"
    ],
    "not": [
-    "kit",
-    "spare",
-    "case",
+    "bare chip",
     "cable",
+    "case",
     "controller",
-    "bare chip"
+    "kit",
+    "shield",
+    "spare"
    ]
   },
   "buttons": {
@@ -361,10 +368,12 @@
     "rtc"
    ],
    "not": [
-    "kit",
-    "spare",
+    "bare chip",
     "battery",
-    "bare chip"
+    "case",
+    "kit",
+    "shield",
+    "spare"
    ]
   },
   "microSD module": {
@@ -372,10 +381,12 @@
     "sd module"
    ],
    "not": [
+    "bare chip",
+    "case",
     "kit",
-    "spare",
     "memory card",
-    "bare chip"
+    "shield",
+    "spare"
    ]
   },
   "controller board": {
@@ -384,16 +395,18 @@
     "sbc"
    ],
    "not": [
-    "kit",
+    "bare chip",
+    "cable",
+    "camera",
     "case",
+    "display",
+    "heatsink",
+    "kit",
+    "mount",
+    "sensor",
     "shield",
     "spare",
-    "cable",
-    "sensor",
-    "display",
-    "camera",
-    "supply",
-    "bare chip"
+    "supply"
    ]
   },
   "level shifter": {
@@ -601,7 +614,6 @@
     "cable"
    ],
    "not": [
-    "camera",
     "spare"
    ]
   },
