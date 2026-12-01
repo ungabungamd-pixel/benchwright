@@ -399,7 +399,11 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            "shield": r"\bshields?\b|\bhats?\b", "lens": r"\blens(?:es)?\b", "mount": r"\bmounts?\b|\bbrackets?\b",
            # an integrated circuit on its own, not the board a design wires up
            "bare chip": r"\bic\b|\bics\b|\bsop-?\d+|\bsoic-?\d*|\b[st]?ssop-?\d*|\bmsop|\bdip-?\d+\b|\bqfn-?\d*|\blqfp|"
-                        r"\bsot-?23|integrated\s*circuits?|\(adc\)",
+                        r"\bsot-?23|integrated\s*circuits?|\(adc\)|"
+                        # a part number ending in its package code ("74LVCC3245ASOG"), or a distributor's
+                        # category in the title ("Translators, Level Shifters-")
+                        r"\b\w*\d\w*(?:sog|soic|ssop|tssop|msop|qfn|dfn|lqfp)\b|translators,|\binterface\s*ics?\b|"
+                        r"\blogic\s*ics?\b",
            "spare": r"\bspares?\b|\breplacement (?:arms?|parts?|plates?|bells?|shafts?)\b|\bmount(?:ing)? (?:plate|kit)\b"}
 
 # structured field names that state one spec, lower-case substring -> key (Amazon "Technical Details", JSON-LD, ...)
