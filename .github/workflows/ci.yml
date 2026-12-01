@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"            # the CAD extra's gerbonara 1.6+ needs Python 3.12
       - name: install with the CAD extra
         run: python -m pip install -e ".[cad]" pytest
       - name: replay every example
