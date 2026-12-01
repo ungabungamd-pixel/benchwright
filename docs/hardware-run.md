@@ -68,7 +68,7 @@ and run `python demo/compile_firmware.py runs\strix-weather runs\strix-slider ru
 
 Each run folder holds the whole design package and `evidence\README.md`: the machine, wall time, peak RAM for the
 pipeline and for Lemonade, and every model call's time. The README says plainly if Lemonade was not on this machine
-or if no model answered. Zip the `runs\strix-*` folders and send them back.
+or if no model answered.
 
 If a step fails, keep the error text; `benchwright doctor` and [troubleshooting.md](troubleshooting.md) cover the common
 ones.
