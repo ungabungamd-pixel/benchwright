@@ -23,14 +23,14 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars Stated requirements: Total cost <= 500 USD; Load it carries or holds >= 0.2 kg; Battery runtime >= 0.25 h Featur…
-- **Came back:** { "subassemblies": [ { "block": "structure", "name": "drone_frame", "purpose": "carries the loads and holds the other parts where they work" }, { "block": "power", "name": "battery_pack", "purpose": "supplies every rail…
+- **Came back:** { "subassemblies": [ { "block": "structure", "name": "drone_frame", "purpose": "carries the loads and holds the other parts where they work" }, { "block": "power", "name": "battery", "purpose": "supplies every rail for …
 - **Harness:** checked where it is used
 
 ## 3. args_power: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars Sub-assembly: power (supplies every rail for as long as the request asks) Tool: size_power. Arguments: duty (1, …
-- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 1.0, "words": "continuous operation to meet full runtime"}, {"name": "runtime_h", "source": "request", "value": 0.25, "words": "15 minutes requested"}]}
+- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 1.0, "words": "continuous operation for full runtime"}, {"name": "runtime_h", "source": "request", "value": 0.25, "words": "15 minutes requested"}]}
 - **Harness:** checked where it is used
 
 ## 4. parts_functions: general → replay of Qwen3.5-4B-GGUF
@@ -51,5 +51,5 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars
-- **Came back:** { "issues": [ "The center hub is a floating block with no visible connection to the arms or motor mounts.", "The arm structure is incomplete; one arm has a motor mount but no blade, while others lack structural definiti…
+- **Came back:** { "issues": [ "No visible motor mounts or structural attachment points between the red box and the arms, making it impossible to secure the components.", "The propeller blades are floating in space with no connection to…
 - **Harness:** checked where it is used

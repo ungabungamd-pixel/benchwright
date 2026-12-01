@@ -1,7 +1,7 @@
 n,name,role,model,seconds,loaded,load_seconds,error
-1,general_requirements,general,Qwen3.5-4B-GGUF,57.29,warm,,
-2,breakdown,general,Qwen3.5-4B-GGUF,1.66,warm,,
-3,args_structure,general,Qwen3.5-4B-GGUF,1.07,warm,,
-4,parts_functions,general,Qwen3.5-4B-GGUF,2.31,warm,,
-5,housing_layout,mechanical,Qwen3.5-4B-GGUF,0.8,warm,,
-6,review_vision,vision,Qwen3.5-4B-GGUF,2.52,warm,,
+1,general_requirements,general,Qwen3.5-4B-GGUF,56.58,warm,,
+2,breakdown,general,Qwen3.5-4B-GGUF,1.56,warm,,
+3,args_structure,general,Qwen3.5-4B-GGUF,1.98,warm,,
+4,parts_functions,general,Qwen3.5-4B-GGUF,2.25,warm,,
+5,housing_layout,mechanical,Qwen3.5-4B-GGUF,0.82,warm,,
+6,review_vision,vision,Qwen3.5-4B-GGUF,2.96,warm,,

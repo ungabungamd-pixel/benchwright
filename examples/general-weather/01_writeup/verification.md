@@ -14,7 +14,7 @@
 ## sensors
 
 - **parts, check:** sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
-- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.
+- **mechanical, check:** REV-VISION: vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.
 
 ## controller
 

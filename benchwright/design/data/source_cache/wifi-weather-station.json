@@ -192,18 +192,10 @@
    ]
   },
   "battery_pack": {
-   "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "solar"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "solar"
-    ]
-   },
+   "found": {},
    "terms": [
-    "power",
-    "solar",
     "battery",
+    "power",
     "supply"
    ]
   },
@@ -262,6 +254,15 @@
     "stand"
    ]
   },
+  "main_frame": {
+   "found": {},
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
   "microcontroller": {
    "found": {},
    "terms": [
@@ -303,6 +304,14 @@
     "mount",
     "stand",
     "radiation"
+   ]
+  },
+  "sd_card_slot": {
+   "found": {},
+   "terms": [
+    "memory",
+    "storage",
+    "log"
    ]
   },
   "sensor_array": {
@@ -352,6 +361,15 @@
    "terms": [
     "sensor",
     "sensors"
+   ]
+  },
+  "weatherproof_case": {
+   "found": {},
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box"
    ]
   },
   "wifi_module": {

@@ -1,0 +1,30 @@
+{
+ "_about": "What a build needs before it can be used, beyond the parts it is made of. 'buy' entries are bought live like any part, for the role named, when a bought part matches 'when' (a role, as a regular expression, and optionally words in its listing's title); 'to_run' ones are listed under 'to run it' with 'skip if you already own one'. 'tools' are what you need on the bench, listed apart and not priced. Nothing here names a project: each entry is keyed on what a part is.",
+ "buy": [
+  {"id": "usb-cable", "when": {"role": "^(controller board|flight controller)$"}, "role": "USB cable",
+   "port_from": "usb", "query": "{port} usb data cable", "to_run": true,
+   "why": "connects the board to a computer to load the firmware",
+   "req": {"key": "connector", "op": "has_any", "value": ["{port}"], "why": "fits the board's {port} socket"}},
+  {"id": "charge-cable", "when": {"role": "^charger$"}, "role": "USB cable", "port_from": "connector",
+   "query": "{port} usb cable", "to_run": true, "why": "charges the battery from any USB charger",
+   "req": {"key": "connector", "op": "has_any", "value": ["{port}"], "why": "fits the charger's {port} socket"}},
+  {"id": "pin-headers", "when": {"role": "^(controller board|sensor|display|motor driver|load-cell amplifier)$",
+                                 "title": "no headers?|without headers?|unsoldered|headers? not soldered"},
+   "role": "header", "query": "2.54mm male pin header strip", "to_run": false,
+   "why": "the board is sold without its pins: solder these on so wires plug in",
+   "req": {"key": "has", "op": "has_any", "value": ["header"], "why": "pin headers"}}
+ ],
+ "tools": [
+  {"id": "3d-printer", "when": {"printed": true},
+   "item": "a 3D printer with a bed of at least 220 x 220 mm, or a print service",
+   "why": "the printed parts are in 04_3d/stl; any print service takes those files"},
+  {"id": "soldering-iron", "when": {"role": "^header$"},
+   "item": "a soldering iron and solder", "why": "to solder the pin headers on"},
+  {"id": "soldering-iron-wires", "when": {"role": "^(5 V regulator|5 V boost|charger|battery holder|DC jack|MOSFET switch)$"},
+   "item": "a soldering iron and solder", "why": "power modules connect by soldered wires"},
+  {"id": "screwdriver", "when": {"kind": "hardware"}, "item": "a screwdriver set (Phillips and hex keys)",
+   "why": "for the screws and inserts"},
+  {"id": "insert-iron", "when": {"ref": "M3 HEAT-SET INSERT"}, "item": "a soldering iron with a heat-set insert tip",
+   "why": "presses the brass inserts into the printed box"}
+ ]
+}

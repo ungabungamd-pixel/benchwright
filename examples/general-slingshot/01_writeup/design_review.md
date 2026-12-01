@@ -1,6 +1,6 @@
 # Design review: a slingshot
 
-**Status: verified.** 2 of 2 requirements met; cost to build $15.85.
+**Status: verified.** 2 of 2 requirements met; cost to build $15.83.
 
 ## Sign-off
 
@@ -70,4 +70,4 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 
 ## Open items
 
-- [ ] REV-VISION: vision model scored the renders 1/10: The Y-shaped geometry is structurally unsound for a slingshot frame; it lacks the necessary tension points and will likely snap under load.; The central junction is overly thick and bulky, creating a weak stress concentration point that will fail first.; The arm ends are too short and blunt, providing no secure attachment points for rubber bands or string.; The design is completely asymmetric, meaning it cannot be used as a functional tool.; There are no mounting holes or attachment features visible on the arms, making assembly impossible.
+- [ ] REV-VISION: vision model scored the renders 3/10: The central pivot point appears too small and thin, likely to shear under slingshot tension.; The arm ends are too blunt and lack a defined groove or channel for the rubber band to sit securely.; There are no mounting holes or attachment points visible on the frame to secure it to a handle or stand.; The overall proportions seem unbalanced; the arms appear too long relative to the pivot, risking instability.; The design lacks any structural reinforcement ribs or gussets, which could lead to warping or breakage during use.

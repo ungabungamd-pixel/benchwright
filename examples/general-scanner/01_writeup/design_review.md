@@ -1,6 +1,6 @@
 # Design review: a 3D scanner for small objects
 
-**Status: verified.** 5 of 5 requirements met; cost to build $70.59.
+**Status: verified.** 5 of 5 requirements met; cost to build $65.75.
 
 ## Sign-off
 
@@ -85,8 +85,8 @@ Sized for: pins needed 6; adc needed 0; camera host csi; controller 52Pi Raspber
 | controller board | 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & | 12 GPIO, 0 ADC, Wi-Fi |
 | microSD card | KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop)) | storage gb 32 |
 | camera cable | Camera Cable Adapter (Pimoroni Ltd (Shop)) | has camera cable |
-| level shifter | Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop)) | has bidirectional, level shifter, logic level |
 | level shifter | 10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3 | has bidirectional, level shifter, logic level |
+| USB cable | USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon) | connector usb-c |
 
 Stages: sizing pass, parts warn, electrical pass.
 
@@ -98,7 +98,7 @@ Findings:
 
 supplies every rail for as long as the request asks
 
-Sized for: peak w 22.906; supply draw a 1.986.
+Sized for: peak w 22.901; supply draw a 1.985.
 
 | Part | Bought | Proof |
 |---|---|---|
@@ -118,20 +118,15 @@ holds and protects the electronics, with openings for ports, controls, sensors a
 
 Stages: no check applies to it on its own (its printed parts are checked with the design's mechanical stage).
 
-### laser_sensor (sensing)
+### button (user input)
 
-measures the distance to the object's surface to calculate depth data for the scan.
+lets the user start the scan and trigger the camera shutter.
 
 | Part | Bought | Proof |
 |---|---|---|
-| sensor | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | measures distance; measures distance by laser |
+| buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON)  | has tactile |
 
-Stages: sizing pass, parts warn, electrical pass.
-
-Findings:
-
-- parts: sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
-- parts: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring
+Stages: parts pass.
 
 ## Values taken without a source in the request or a listing
 
@@ -153,7 +148,6 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - microsteps = 16 1: 1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins)
 - led count = 8 LEDs: eight addressable LEDs light a small subject or a lamp shade evenly (a ring of 8)
 - led active ma = 20 mA: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: its listing states no active ma; a small LEDs board
-- sensor active ma = 1.5 mA: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): its listing states no active ma; small digital sensor boards draw about a milliamp measuring
 - sbc active ma = 400 mA: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
 - sbc sleep ua = 150 A: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
 
@@ -165,6 +159,4 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - [ ] LEDs: its listing states no active ma; 20 was taken (see the assumptions)
 - [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
 - [ ] driver-supply: the motor supply is inside the motor driver's input range: ALITOVE 12V 3A Power Supply Adapter - DC / A4988 Stepper Driver (Filastruder (Shop) (motor driver listing does not state its output_v; check it matches before buying)
-- [ ] sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
-- [ ] GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring
-- [ ] REV-VISION: vision model scored the renders 3/10: The purple vertical arm has no visible mounting points or structural connection to the blue base, making it appear to float.; The yellow circular platform lacks any defined mounting interface or bearing surface, so it is unclear how it will be secured to the blue layer.; The purple foot at the bottom of the arm has no corresponding hole or slot in the blue base to allow for assembly.; The overall proportions are unbalanced; the arm is disproportionately tall and thin compared to the base, which may lead to instability.; There are no visible holes or alignment features on the blue base to match the purple arm's foot, suggesting a lack of fit.
+- [ ] REV-VISION: vision model scored the renders 3/10: The vertical purple support structure appears to lack a proper mounting point or connection to the base, making it unstable and likely to fall over.; The yellow circular platform is floating above the blue base without any visible support or attachment mechanism, which would cause it to drop during printing o; The overall proportions are unbalanced; the vertical support is disproportionately tall and thin compared to the base and platform, risking structural failure.; There are no visible mounting holes or alignment features on the base or platform to ensure the components fit together securely.; The design lacks clear separation between functional parts, making it difficult to assemble or disassemble the scanner.

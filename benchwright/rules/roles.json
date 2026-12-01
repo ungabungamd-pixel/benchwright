@@ -1,5 +1,5 @@
 {
- "_about": "What each bought part's listing must be, read from its title: the product kinds it must name ('is', any one) and must not name ('not'). Added to every requirement set for that role, so a search for a charger cannot return a charger adapter, or a search for propellers a motor sold with propellers. A bare chip (an IC in a SOP or DIP package) is not the board a design wires up.",
+ "_about": "What each bought part's listing must be, read from its title: the product kinds it must name ('is', any one) and must not name ('not'). Added to every requirement set for that role, so a search for a charger cannot return a charger adapter, or a search for propellers a motor sold with propellers. A bare chip (an IC in a SOP or DIP package) is not the board a design wires up. 'does' is the plain sentence the parts list gives for that kind of part.",
  "roles": {
   "motor": {
    "is": [
@@ -9,7 +9,8 @@
     "spare",
     "kit",
     "esc"
-   ]
+   ],
+   "does": "spins a propeller; together the motors hold the build up and steer it"
   },
   "propeller": {
    "is": [
@@ -20,7 +21,8 @@
     "kit",
     "spare",
     "frame"
-   ]
+   ],
+   "does": "turns the motor's spin into thrust"
   },
   "speed controller": {
    "is": [
@@ -31,7 +33,8 @@
     "kit",
     "flight controller",
     "motor"
-   ]
+   ],
+   "does": "switches the battery's current to each motor as the flight controller asks"
   },
   "flight controller": {
    "is": [
@@ -40,7 +43,8 @@
    "not": [
     "spare",
     "kit"
-   ]
+   ],
+   "does": "keeps the build level and flies it from the pilot's sticks or its own plan"
   },
   "flight battery": {
    "is": [
@@ -51,7 +55,8 @@
     "cable",
     "adapter",
     "spare"
-   ]
+   ],
+   "does": "stores the energy for the flight"
   },
   "frame": {
    "is": [
@@ -61,7 +66,8 @@
     "spare",
     "motor",
     "esc"
-   ]
+   ],
+   "does": "holds the motors at their spacing and carries everything else"
   },
   "battery charger": {
    "is": [
@@ -71,7 +77,8 @@
     "adapter",
     "cable",
     "board"
-   ]
+   ],
+   "does": "charges and balances the flight battery's cells"
   },
   "GNSS receiver": {
    "is": [
@@ -81,7 +88,8 @@
     "spare",
     "cable",
     "flight controller"
-   ]
+   ],
+   "does": "tells the flight controller where it is and which way it points"
   },
   "radio receiver": {
    "is": [
@@ -91,7 +99,8 @@
     "transmitter",
     "spare",
     "cable"
-   ]
+   ],
+   "does": "receives the pilot's stick commands"
   },
   "radio transmitter": {
    "is": [
@@ -101,7 +110,8 @@
     "spare",
     "cable",
     "battery"
-   ]
+   ],
+   "does": "the handheld controller you fly it with"
   },
   "gripper servo": {
    "is": [
@@ -111,7 +121,8 @@
     "spare",
     "cable",
     "kit"
-   ]
+   ],
+   "does": "opens and closes the claw"
   },
   "stepper motor": {
    "is": [
@@ -125,7 +136,8 @@
     "bracket",
     "pulley",
     "coupler"
-   ]
+   ],
+   "does": "turns in exact small steps, so the controller always knows its position"
   },
   "geared stepper": {
    "is": [
@@ -136,7 +148,8 @@
     "controller",
     "spare",
     "bracket"
-   ]
+   ],
+   "does": "a small stepper with a gearbox: slow, strong, exact steps"
   },
   "gear motor": {
    "is": [
@@ -152,7 +165,8 @@
     "stepper",
     "servo",
     "bracket"
-   ]
+   ],
+   "does": "a motor with a gearbox: the speed and torque the wheels need"
   },
   "servo": {
    "is": [
@@ -166,7 +180,8 @@
     "horn",
     "bracket",
     "driver"
-   ]
+   ],
+   "does": "moves an arm to the angle the controller asks for and holds it there"
   },
   "linear actuator": {
    "is": [
@@ -178,7 +193,8 @@
     "bracket",
     "kit",
     "remote"
-   ]
+   ],
+   "does": "pushes and pulls in a straight line with a built-in motor and screw"
   },
   "solenoid": {
    "is": [
@@ -189,7 +205,8 @@
     "valve",
     "kit",
     "driver"
-   ]
+   ],
+   "does": "a coil that snaps a plunger in or out when powered"
   },
   "motor driver": {
    "is": [
@@ -207,7 +224,8 @@
     "relay",
     "shield",
     "spare"
-   ]
+   ],
+   "does": "turns the controller's small signals into the current the motor needs"
   },
   "pump": {
    "is": [
@@ -219,7 +237,8 @@
     "kit",
     "controller",
     "valve"
-   ]
+   ],
+   "does": "moves the liquid"
   },
   "fan": {
    "is": [
@@ -231,7 +250,8 @@
     "guard",
     "controller",
     "filter"
-   ]
+   ],
+   "does": "moves air"
   },
   "heater pad": {
    "is": [
@@ -242,7 +262,8 @@
     "thermostat",
     "spare",
     "kit"
-   ]
+   ],
+   "does": "a flat heater that warms what sits on it"
   },
   "MOSFET switch": {
    "is": [
@@ -253,7 +274,8 @@
     "kit",
     "spare",
     "bare chip"
-   ]
+   ],
+   "does": "lets a controller pin switch a load that draws more current than the pin can give"
   },
   "sensor": {
    "is": [
@@ -267,7 +289,8 @@
     "kit",
     "shield",
     "spare"
-   ]
+   ],
+   "does": "measures what the build needs to know"
   },
   "temperature sensor": {
    "is": [
@@ -279,7 +302,8 @@
     "controller",
     "thermostat",
     "bare chip"
-   ]
+   ],
+   "does": "measures the temperature where it is fixed"
   },
   "load cell": {
    "is": [
@@ -288,7 +312,8 @@
    "not": [
     "spare",
     "bare chip"
-   ]
+   ],
+   "does": "a metal bar that bends very slightly under weight; its strain gauges turn that into a tiny signal"
   },
   "load-cell amplifier": {
    "is": [
@@ -300,7 +325,8 @@
     "kit",
     "shield",
     "spare"
-   ]
+   ],
+   "does": "reads the load cell's tiny signal and turns it into a number the controller can use"
   },
   "camera module": {
    "is": [
@@ -313,7 +339,8 @@
     "lens",
     "mount",
     "spare"
-   ]
+   ],
+   "does": "takes the pictures"
   },
   "LEDs": {
    "is": [
@@ -326,7 +353,8 @@
     "power supply",
     "cable",
     "bare chip"
-   ]
+   ],
+   "does": "light the subject or the room; each LED can be set to any colour"
   },
   "display": {
    "is": [
@@ -340,7 +368,8 @@
     "kit",
     "shield",
     "spare"
-   ]
+   ],
+   "does": "shows the readings"
   },
   "buttons": {
    "is": [
@@ -351,7 +380,8 @@
     "cap",
     "spare",
     "cable"
-   ]
+   ],
+   "does": "let you start, stop or zero it"
   },
   "buzzer": {
    "is": [
@@ -361,7 +391,8 @@
     "kit",
     "spare",
     "bare chip"
-   ]
+   ],
+   "does": "beeps to get your attention"
   },
   "real-time clock": {
    "is": [
@@ -374,7 +405,8 @@
     "kit",
     "shield",
     "spare"
-   ]
+   ],
+   "does": "keeps the time, even when the power is off"
   },
   "microSD module": {
    "is": [
@@ -387,7 +419,8 @@
     "memory card",
     "shield",
     "spare"
-   ]
+   ],
+   "does": "holds a memory card the readings are written to"
   },
   "controller board": {
    "is": [
@@ -407,7 +440,8 @@
     "shield",
     "spare",
     "supply"
-   ]
+   ],
+   "does": "the small computer that reads the inputs and drives everything"
   },
   "level shifter": {
    "is": [
@@ -417,7 +451,8 @@
     "kit",
     "spare",
     "bare chip"
-   ]
+   ],
+   "does": "translates signals between 3.3 V and 5 V parts so neither is damaged or misread"
   },
   "wall supply": {
    "is": [
@@ -428,7 +463,8 @@
     "spare",
     "battery",
     "led"
-   ]
+   ],
+   "does": "turns mains power into the low voltage the build runs on"
   },
   "USB supply": {
    "is": [
@@ -439,7 +475,8 @@
     "spare",
     "battery",
     "led"
-   ]
+   ],
+   "does": "turns mains power into 5 V for the build"
   },
   "5 V regulator": {
    "is": [
@@ -450,7 +487,8 @@
     "spare",
     "led",
     "bare chip"
-   ]
+   ],
+   "does": "makes a steady 5 V for the electronics from the higher supply"
   },
   "5 V boost": {
    "is": [
@@ -461,7 +499,8 @@
     "spare",
     "led",
     "bare chip"
-   ]
+   ],
+   "does": "raises the battery's voltage to the 5 V some parts need"
   },
   "battery": {
    "is": [
@@ -473,7 +512,8 @@
     "spare",
     "holder",
     "tester"
-   ]
+   ],
+   "does": "stores the energy so it runs without a cable"
   },
   "battery holder": {
    "is": [
@@ -483,7 +523,8 @@
     "battery",
     "charger",
     "spare"
-   ]
+   ],
+   "does": "holds the cell and connects it"
   },
   "charger": {
    "is": [
@@ -494,7 +535,8 @@
     "spare",
     "battery",
     "bare chip"
-   ]
+   ],
+   "does": "charges the battery and cuts it off before it is over-drained"
   },
   "DC jack": {
    "is": [
@@ -504,7 +546,8 @@
     "cable",
     "adapter",
     "spare"
-   ]
+   ],
+   "does": "the socket the power supply plugs into"
   },
   "plug adapter": {
    "is": [
@@ -513,7 +556,8 @@
    ],
    "not": [
     "spare"
-   ]
+   ],
+   "does": "makes the supply's plug fit the board's socket"
   },
   "bearing": {
    "is": [
@@ -521,7 +565,8 @@
    ],
    "not": [
     "spare"
-   ]
+   ],
+   "does": "carries the load and lets it turn smoothly"
   },
   "rail": {
    "is": [
@@ -531,7 +576,8 @@
     "kit",
     "spare",
     "cover"
-   ]
+   ],
+   "does": "the straight track the carriage runs along"
   },
   "carriage wheels": {
    "is": [
@@ -541,14 +587,16 @@
     "spare",
     "car",
     "chassis"
-   ]
+   ],
+   "does": "roll the carriage along the rail"
   },
   "eccentric spacers": {
    "is": [],
    "not": [
     "spare",
     "kit"
-   ]
+   ],
+   "does": "let you adjust two wheels until the carriage has no play"
   },
   "belt": {
    "is": [
@@ -558,7 +606,8 @@
     "pulley",
     "kit",
     "spare"
-   ]
+   ],
+   "does": "a toothed belt that pulls the carriage"
   },
   "pulley": {
    "is": [
@@ -568,7 +617,8 @@
     "belt",
     "kit",
     "spare"
-   ]
+   ],
+   "does": "the toothed wheel on the motor that drives the belt"
   },
   "idler": {
    "is": [
@@ -578,7 +628,8 @@
     "belt",
     "kit",
     "spare"
-   ]
+   ],
+   "does": "turns the belt around at the far end"
   },
   "wheels": {
    "is": [
@@ -590,7 +641,8 @@
     "kit",
     "motor",
     "spare"
-   ]
+   ],
+   "does": "the wheels it drives on"
   },
   "microSD card": {
    "is": [
@@ -598,7 +650,8 @@
    ],
    "not": [
     "sd module"
-   ]
+   ],
+   "does": "holds the board's operating system"
   },
   "header": {
    "is": [
@@ -607,7 +660,8 @@
    "not": [
     "kit",
     "spare"
-   ]
+   ],
+   "does": "pins you solder on so wires plug into the board"
   },
   "camera cable": {
    "is": [
@@ -615,7 +669,8 @@
    ],
    "not": [
     "spare"
-   ]
+   ],
+   "does": "connects the camera to the board"
   },
   "filament": {
    "is": [
@@ -624,7 +679,8 @@
    "not": [
     "spare",
     "holder"
-   ]
+   ],
+   "does": "the plastic the printed parts are made from"
   },
   "safety glasses": {
    "is": [
@@ -632,7 +688,8 @@
    ],
    "not": [
     "spare"
-   ]
+   ],
+   "does": "protect your eyes"
   },
   "shot": {
    "is": [
@@ -642,7 +699,8 @@
     "pouch",
     "band",
     "kit"
-   ]
+   ],
+   "does": "what it launches"
   },
   "elastic bands": {
    "is": [
@@ -652,7 +710,8 @@
     "ammo",
     "pouch",
     "kit"
-   ]
+   ],
+   "does": "stretch to store the energy that launches the shot"
   },
   "pouch": {
    "is": [
@@ -662,7 +721,8 @@
     "ammo",
     "band",
     "kit"
-   ]
+   ],
+   "does": "holds the shot until you let go"
   },
   "screws": {
    "is": [
@@ -672,7 +732,19 @@
     "driver",
     "tool",
     "spare"
-   ]
+   ],
+   "does": "hold the parts together"
+  },
+  "USB cable": {
+   "is": [
+    "cable"
+   ],
+   "not": [
+    "spare",
+    "adapter",
+    "hub"
+   ],
+   "does": "connects the board to a computer to load the firmware, and to a charger"
   }
  }
 }

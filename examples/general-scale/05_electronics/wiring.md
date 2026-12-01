@@ -23,6 +23,7 @@ Read from each part's own data; 'family' or 'not stated' means check that field 
 | 0.96 Inch OLED (LILYGO® (Shop)) | i2c | SDA, SCL | not stated | ? | interface: part, supply: not stated |
 | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | gpio | signal | not stated | ? | interface: part (name), supply: not needed (passive) |
 | Raspberry Pi Pico (My Store (Shop)) | i2c | SDA, SCL | not stated | ? | interface: part, supply: not stated |
+| Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
 
 ## Power
 

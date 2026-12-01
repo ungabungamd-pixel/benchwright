@@ -21,8 +21,9 @@ Roles: general (the planner), helper (small structured reads), coding (firmware)
 pcb (board review), vision (scores renders). A role may reuse another role's model; a role a profile leaves out
 falls back to general.
 
-Pick a profile with -p NAME, BENCHWRIGHT_PROFILE, or -p auto, which reads the GPU's memory (amd-smi / rocm-smi,
-the vendor tool on other GPUs, or unified memory on an APU) and takes the largest gpu-*gb profile that fits.
+Pick a profile with -p NAME, BENCHWRIGHT_PROFILE, or -p auto, which reads the GPU's memory (the vendor tool on a
+discrete card; on an APU such as Strix Halo, the driver's GTT limit or what Lemonade reports) and takes the largest
+gpu-*gb profile that fits.
 """
 from __future__ import annotations
 
@@ -89,7 +90,56 @@ class Profile:
 VRAM_PROFILES = (8, 16, 24, 32, 64, 96)
 
 
-def detect_vram_gb() -> tuple[float, str]:
+def lemonade_system_info(base: str | None = None, timeout: float = 3.0) -> dict | None:
+    """Lemonade's own report of this machine: its devices (with each GPU's usable memory) and, per llama.cpp
+    backend, whether this machine supports it. None when Lemonade does not answer."""
+    import json
+    import urllib.request
+    base = (base or os.environ.get("LEMONADE_BASE") or "http://localhost:13305").rstrip("/")
+    try:
+        with urllib.request.urlopen(base + "/api/v1/system-info", timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception:
+        return None
+
+
+def _is_apu(info: dict | None) -> bool:
+    """A GPU that shares system memory (Strix Halo and other APUs): /proc/cpuinfo, or Lemonade's processor name."""
+    try:
+        if "Ryzen AI Max" in Path("/proc/cpuinfo").read_text():
+            return True
+    except OSError:
+        pass
+    return "Ryzen AI Max" in str((info or {}).get("Processor", ""))
+
+
+def _amdgpu_sysfs_gb(root: Path = Path("/sys/class/drm")) -> float:
+    """On Linux, what the amdgpu driver lets the GPU use: its VRAM (on an APU, the BIOS carve-out) or its GTT limit
+    (system memory the GPU may map, about half the RAM unless raised with amd-ttm), whichever is larger."""
+    best = 0
+    for dev in root.glob("card*/device"):
+        for name in ("mem_info_vram_total", "mem_info_gtt_total"):
+            try:
+                best = max(best, int((dev / name).read_text().strip()))
+            except (OSError, ValueError):
+                continue
+    return round(best / 2 ** 30, 1)
+
+
+def _lemonade_gpu_gb(info: dict | None) -> float:
+    """The largest GPU memory Lemonade reports: an integrated GPU's usable share (its dedicated memory or the shared
+    memory Windows lets it map), a discrete card's VRAM."""
+    best = 0.0
+    for kind in ("amd_gpu", "nvidia_gpu"):
+        for g in ((info or {}).get("devices") or {}).get(kind) or []:
+            if not g.get("available", True):
+                continue
+            vram = float(g.get("vram_gb") or 0)
+            best = max(best, max(vram, float(g.get("virtual_mem_gb") or 0)) if g.get("integrated") else vram)
+    return round(best, 1)
+
+
+def detect_vram_gb(base: str | None = None) -> tuple[float, str]:
     """(GB of GPU memory, how it was found). 0 when nothing could be read."""
     import shutil
     import subprocess
@@ -104,6 +154,20 @@ def detect_vram_gb() -> tuple[float, str]:
                .split() if x.replace(".", "").isdigit()]
         if mib:
             return round(max(mib) / 1024, 1), "nvidia-smi"
+    info = lemonade_system_info(base)
+    if _is_apu(info):
+        # Strix Halo and other APUs: the GPU's share of system memory is a driver limit, not a fixed fraction
+        gb = _amdgpu_sysfs_gb()
+        if gb:
+            return gb, "amdgpu driver limits (GTT or VRAM carve-out; raise the GTT limit with amd-ttm)"
+        gb = _lemonade_gpu_gb(info)
+        if gb:
+            return gb, "Lemonade's report of the GPU's usable memory"
+        try:
+            kb = int(Path("/proc/meminfo").read_text().split()[1])
+            return round(kb / 2 ** 20 * 0.5, 1), "half the RAM (the default GPU share; raise it with amd-ttm)"
+        except (OSError, ValueError, IndexError):
+            pass
     if shutil.which("amd-smi"):
         import re as _re
         m = [float(x) for x in _re.findall(r"TOTAL_VRAM:\s*([0-9.]+)\s*MB", run(["amd-smi", "static", "--vram"]))]
@@ -115,13 +179,9 @@ def detect_vram_gb() -> tuple[float, str]:
                                                                                "vram"]))]
         if b:
             return round(max(b) / 2 ** 30, 1), "rocm-smi"
-    try:                                  # Strix Halo and other APUs: the GPU shares system memory
-        cpu = Path("/proc/cpuinfo").read_text()
-        if "Ryzen AI Max" in cpu:
-            kb = int(Path("/proc/meminfo").read_text().split()[1])
-            return round(kb / 2 ** 20 * 0.75, 1), "unified memory (75 % of RAM)"
-    except (OSError, ValueError, IndexError):
-        pass
+    gb = _lemonade_gpu_gb(info)
+    if gb:
+        return gb, "Lemonade's report of the GPU's memory"
     return 0.0, "not found"
 
 
@@ -214,14 +274,31 @@ def load_profile(name_or_path: str | os.PathLike | None = None) -> Profile:
     return prof
 
 
-def resolve_backend(profile: "Profile") -> str | None:
-    """llama.cpp backend for /load: the profile's own unless it says auto; on AMD, ROCm where the ROCm tools are
-    installed, else Vulkan (works on every Radeon and on Strix Halo under Windows); other GPUs get their vendor backend."""
+BACKEND_ORDER = ("cuda", "rocm", "vulkan", "metal", "cpu")    # the first this machine supports is used
+
+
+def resolve_backend(profile: "Profile", info: dict | None = None) -> str | None:
+    """llama.cpp backend for /load: the profile's own unless it says auto. Otherwise Lemonade says which backends
+    this machine supports (`lemonade backends`, /api/v1/system-info): the first of CUDA, ROCm, Vulkan, Metal, CPU that
+    it reports installed or installable. ROCm's tools install fine next to cards ROCm does not run on (the RX 5000
+    series), so their presence decides nothing. Without Lemonade's answer: CUDA on NVIDIA, Vulkan on AMD (it runs on
+    every Radeon and on Strix Halo), Metal on macOS."""
     import platform
     import shutil
     b = (profile.llamacpp_backend or "auto").lower()
     if b != "auto":
         return b
+    info = info if info is not None else lemonade_system_info(profile.base)
+    states = ((((info or {}).get("recipes") or {}).get("llamacpp") or {}).get("backends") or {})
+    if states:
+        usable = [k for k in BACKEND_ORDER if (states.get(k) or {}).get("state") in ("installed", "installable")]
+        if usable:
+            pick = usable[0]
+            if pick == "rocm":
+                return profile.amd.get("backend_rocm", "rocm")
+            if pick == "vulkan" and "rocm" not in usable:
+                return profile.amd.get("backend_other", "vulkan")
+            return pick
     if shutil.which("nvidia-smi"):
         return "cuda"
     amd = bool(shutil.which("amd-smi") or shutil.which("rocm-smi") or shutil.which("hipinfo"))
@@ -230,8 +307,7 @@ def resolve_backend(profile: "Profile") -> str | None:
     except OSError:
         pass
     if amd or platform.system() == "Windows" and "AMD" in platform.processor():
-        rocm = bool(shutil.which("rocm-smi") or shutil.which("hipinfo"))
-        return profile.amd.get("backend_rocm", "rocm") if rocm else profile.amd.get("backend_other", "vulkan")
+        return profile.amd.get("backend_other", "vulkan")
     if platform.system() == "Darwin":
         return "metal"
     return None

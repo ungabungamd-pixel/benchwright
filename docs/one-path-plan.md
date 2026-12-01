@@ -2,7 +2,7 @@
 
 Status: Phase 1 implemented on `phase-1/one-path` (2026-12-01). Decisions D1-D5 taken as recommended, with the
 changes below. D6: the live Qwen3.5-4B runs happen on one desktop, Lemonade and the pipeline together. Phase 2
-implemented on `phase-2/live-parts` (2026-12-01): see below.
+implemented on `phase-2/live-parts` (2026-12-01): see below. Phase 3 (the parts list a beginner can use, what a build needs to run, stiffness near a vibration source) on `phase-3/beginner-bom`.
 
 ## Phase 2: what was done
 

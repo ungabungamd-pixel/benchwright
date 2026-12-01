@@ -119,7 +119,7 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.",
+     "detail": "REV-VISION: vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.",
      "source": "review.py",
      "part": null
     }
@@ -150,6 +150,20 @@
      "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
      "source": "listing",
      "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "USB cable: USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon): 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B08NXJKNNL",
+     "part": "USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "header: Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aide: 3 of 3 requirements proved by the listing",
+     "source": "https://www.aideepen.com/products/yellow-40pin-1x40p-male-pin-header-strip-connector-row-2-54mm-at?variant=27914583408704&_gsid=He4QA2dkeucW&utm_source=shopify&utm_medium=catalog",
+     "part": "Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aideepen (Shop))"
     }
    ],
    "electrical": [

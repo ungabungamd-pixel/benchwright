@@ -1,6 +1,6 @@
 # Design review: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
 
-**Status: verified.** 7 of 7 requirements met; cost to build $26.10.
+**Status: verified.** 7 of 7 requirements met; cost to build $27.13.
 
 ## Sign-off
 
@@ -30,7 +30,7 @@ Stages: sizing pass, parts warn, electrical pass, mechanical warn.
 Findings:
 
 - parts: sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
-- mechanical: REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.
+- mechanical: REV-VISION: vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.
 
 ### frame or structure (structure)
 
@@ -47,6 +47,8 @@ Sized for: pins needed 2; adc needed 0; controller Waveshare ESP32-C3 Mini Dev B
 | Part | Bought | Proof |
 |---|---|---|
 | controller board | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GH | 9 GPIO, 3 ADC, Wi-Fi |
+| USB cable | USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon) | connector usb-c |
+| header | Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aide | has header |
 
 Stages: sizing pass, parts warn, electrical warn.
 
@@ -95,7 +97,7 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 ## Open items
 
 - [ ] sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
-- [ ] REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.
+- [ ] REV-VISION: vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.
 - [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
 - [ ] ERC-SUPPLY-RANGE: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page
 - [ ] ERC-RAIL-CURRENT: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak
