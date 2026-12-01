@@ -161,6 +161,17 @@ class Choice(Isolated):
             ESC, rank=lambda L_, specs: L_.price_usd + (20 if "SEQURE" in L_.title else 0))
         self.assertIn("Tekko32", pk.listing["title"])
 
+    def test_a_chip_name_is_not_a_product(self):
+        """Many products are built on one chip: a single WS2812B LED and a 180-pixel WS2812B strip are not the same
+        product, so the strip's pixel count never proves the single LED's."""
+        from benchwright.picker.model import Listing as Li
+        from benchwright.picker.pick import same_product
+        self.assertFalse(same_product(Li(shop="", url="", title="Individual RGB LEDs - WS2812B", brand="Keebio"),
+                                      Li(shop="", url="", title="FCOB WS2812B RGB Addressable LED Strip 180pixels",
+                                         brand="BTF-LIGHTING")))
+        self.assertTrue(same_product(Li(shop="", url="", title="iFlight XING2 2207 1750KV Motor"),
+                                     Li(shop="", url="", title="XING2 2207 1750KV FPV Motor iFlight")))
+
     def test_the_option_sold_decides_the_variant(self):
         """A shop's variant page lists every size but sells one: the option it sells is the capacity bought, and a
         spec listed once per size (the weight) follows it."""
