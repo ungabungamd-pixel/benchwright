@@ -164,12 +164,12 @@ SPECS: dict[str, tuple[str, list]] = {
                      (r"(?:max(?:imum)?\.?\s*)?(?:head|lift(?:ing)?\s*height)\s*[:=\s]\s*" + N + r"\s*cm\b", 0.01)]),
     # ---- electronics: the supply a part accepts, what it draws, its logic level, its pins
     "supply_v_min": ("V", [(r"(?:operating|working|supply|power|input|vcc|vin|vdd)\s*(?:supply\s*)?(?:voltage)?"
-                            r"(?:\s*range)?" + P + r"\s*[:=]?\s*(?:dc\s*)?" + N + r"\s*v?\s*(?:-|~|–|to)\s*\d+(?:\.\d+)?\s*v", 1),
+                            r"(?:\s*range)?" + P + r"(?:\s*(?:of|from|is))?\s*[:=]?\s*(?:dc\s*)?" + N + r"\s*v?\s*(?:-|~|–|to)\s*\d+(?:\.\d+)?\s*v", 1),
                            (r"(?:operating|working|supply|power|input)\s*voltage" + P + r"\s*[:=]?\s*(?:dc\s*)?" + N
                             + r"\s*v\s*/\s*\d+(?:\.\d+)?\s*v", 1),
                            (r"(?:operating|working|supply|input)\s*voltage" + P + r"\s*[:=]\s*(?:dc\s*)?" + N + r"\s*v\b", 1)]),
     "supply_v_max": ("V", [(r"(?:operating|working|supply|power|input|vcc|vin|vdd)\s*(?:supply\s*)?(?:voltage)?"
-                            r"(?:\s*range)?" + P + r"\s*[:=]?\s*(?:dc\s*)?\d+(?:\.\d+)?\s*v?\s*(?:-|~|–|to)\s*" + N + r"\s*v", 1),
+                            r"(?:\s*range)?" + P + r"(?:\s*(?:of|from|is))?\s*[:=]?\s*(?:dc\s*)?\d+(?:\.\d+)?\s*v?\s*(?:-|~|–|to)\s*" + N + r"\s*v", 1),
                            (r"(?:operating|working|supply|power|input)\s*voltage" + P + r"\s*[:=]?\s*(?:dc\s*)?"
                             r"\d+(?:\.\d+)?\s*v\s*/\s*" + N + r"\s*v", 1),
                            (r"(?:operating|working|supply|input)\s*voltage" + P + r"\s*[:=]\s*(?:dc\s*)?" + N + r"\s*v\b", 1)]),
