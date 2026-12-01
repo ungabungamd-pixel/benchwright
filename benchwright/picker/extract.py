@@ -142,6 +142,13 @@ SPECS: dict[str, tuple[str, list]] = {
                               (r"stall\s*current\s*[:=\s]\s*" + N + r"\s*ma\b", 0.001)]),
     # supplies, converters, drivers
     "output_v": ("V", [(r"output\s*(?:voltage)?\s*[:=\s]\s*" + N + r"\s*v\b", 1), (N + r"\s*v\s*output", 1)]),
+    # an adjustable converter states the range it can be set to: "Output voltage: 1.25-37V adjustable"
+    "output_v_min": ("V", [(r"output\s*(?:voltage)?(?:\s*range)?\s*[:=\s]\s*(?:dc\s*)?" + N + r"\s*v?\s*(?:-|~|–|to)\s*"
+                            r"\d+(?:\.\d+)?\s*v", 1),
+                           (r"(?<![\d.])" + N + r"\s*v?\s*(?:-|~|–|to)\s*\d+(?:\.\d+)?\s*v\s*(?:adjustable\s*)?output", 1)]),
+    "output_v_max": ("V", [(r"output\s*(?:voltage)?(?:\s*range)?\s*[:=\s]\s*(?:dc\s*)?\d+(?:\.\d+)?\s*v?\s*(?:-|~|–|to)\s*"
+                            + N + r"\s*v", 1),
+                           (r"(?<![\d.])\d+(?:\.\d+)?\s*v?\s*(?:-|~|–|to)\s*" + N + r"\s*v\s*(?:adjustable\s*)?output", 1)]),
     "output_a": ("A", [(r"output\s*(?:current)?\s*[:=\s]\s*(?:max\.?\s*)?" + N + r"\s*a\b", 1),
                        (N + r"\s*a\s*output", 1)]),
     "input_v": ("V", [(r"input\s*(?:voltage)?\s*[:=\s]\s*" + N + r"\s*(?:-|~|to)\s*\d+(?:\.\d+)?\s*v\b", 1),

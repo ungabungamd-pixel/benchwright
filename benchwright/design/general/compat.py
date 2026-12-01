@@ -123,7 +123,8 @@ def _name(pk) -> str:
 
 def _one(ctx, rule, sa, sb, slots) -> dict:
     av, bv = _vals(sa["pk"], rule["a"]), _vals(sb["pk"], rule["b"])
-    if rule.get("only_if_stated") and not (av if rule["only_if_stated"] == "a" else bv):
+    sides = rule.get("only_if_stated") or []
+    if any(not (av if s == "a" else bv) for s in (sides if isinstance(sides, list) else [sides])):
         return None                                    # a limit the part may state; when it does not, nothing to fit
     res = {"rule": rule["id"], "what": rule["what"], "a": sa["role"], "b": sb["role"], "a_part": _name(sa["pk"]),
            "b_part": _name(sb["pk"]), "a_values": av, "b_values": bv, "key": rule["a"]["key"]}

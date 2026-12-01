@@ -1506,6 +1506,25 @@ def size_controller(ctx: Ctx, sub: dict) -> None:
 
 
 # ------------------------------------------------------------------------------------------------ power
+def makes_5v(p: dict) -> bool:
+    """A converter's listing states 5 V out, or an adjustable range that takes in 5 V (it is set to 5 V)."""
+    v, lo, hi = K.spec(p, "output_v"), K.spec(p, "output_v_min"), K.spec(p, "output_v_max")
+    if isinstance(v, (int, float)) and abs(v - 5) <= 0.25:
+        return True
+    if isinstance(lo, (int, float)) and isinstance(hi, (int, float)):
+        return lo <= 5 <= hi
+    if v is None and lo is None:
+        raise ValueError("not stated")                # the check needs it stated: the picker looks further
+    return False
+
+
+def out_text(p: dict) -> str:
+    v, lo, hi = K.spec(p, "output_v"), K.spec(p, "output_v_min"), K.spec(p, "output_v_max")
+    if isinstance(lo, (int, float)) and isinstance(hi, (int, float)):
+        return f"{lo:g}-{hi:g} V adjustable, set to 5 V"
+    return f"{v:g} V" if isinstance(v, (int, float)) else "output not stated"
+
+
 def size_power(ctx: Ctx, sub: dict) -> None:
     s, d = ctx.spec, ctx.design
     loads = [l for x in ctx.subs for l in x["loads"]]
@@ -1537,8 +1556,10 @@ def size_power(ctx: Ctx, sub: dict) -> None:
                         why="the supply plugs in here", inside=True)
                 low = 1.25 * sum(a for v, a in peak_ma.items() if v <= 5.5)
                 buck = LV.choose(ctx, sub, "5 V regulator", "buck converter 12v to 5v 3a", lambda p: (
-                    "buck" in str(K.spec(p, "type")) and K.spec(p, "vin_max") >= 13 and K.spec(p, "iout_a") * 1000 >= low,
-                    f"{K.spec(p, 'type')} {K.spec(p, 'vin_min')}-{K.spec(p, 'vin_max')} V in, {K.spec(p, 'iout_a')} A"),
+                    "buck" in str(K.spec(p, "type")) and K.spec(p, "vin_max") >= 13 and K.spec(p, "iout_a") * 1000 >= low
+                    and makes_5v(p),
+                    f"{K.spec(p, 'type')} {K.spec(p, 'vin_min')}-{K.spec(p, 'vin_max')} V in, {K.spec(p, 'iout_a')} A, "
+                    f"{out_text(p)} out"),
                     "5 V buck from 12 V", states=["vin_max", "iout_a"], inside=True,
                     alt=["lm2596 step down converter", "mini560 step down 5v"])
                 if buck:
@@ -1630,8 +1651,8 @@ def size_power(ctx: Ctx, sub: dict) -> None:
             add_part(sub, "charger", ch, 1, "charges the cell over USB, with protection", inside=True)
         if any(v >= 4.5 for v in rails):
             boost = LV.choose(ctx, sub, "5 V boost", "5v boost converter module", lambda p: (
-                "boost" in str(K.spec(p, "type")) and (K.spec(p, "iout_a") or 0) * 1000 >= 1.25 * peak_ma.get(5.0, 0),
-                f"{K.spec(p, 'type')}, {K.spec(p, 'iout_a')} A"), "5 V boost from the cell", inside=True,
+                "boost" in str(K.spec(p, "type")) and (K.spec(p, "iout_a") or 0) * 1000 >= 1.25 * peak_ma.get(5.0, 0)
+                and makes_5v(p), f"{K.spec(p, 'type')}, {K.spec(p, 'iout_a')} A, {out_text(p)} out"), "5 V boost from the cell", inside=True,
                 alt=["mt3608 boost converter", "step up 3.7v to 5v"])
             if boost:
                 boost["family"] = "regulator"

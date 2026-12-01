@@ -138,6 +138,19 @@ class ElectricalRules(unittest.TestCase):
         r = next(r for r in ERC.check(Ctx(), [s], {}) if r["id"] == "ERC-INDUCTIVE-SWITCH")
         self.assertTrue(r["ok"])
 
+    def test_a_motor_behind_a_driver_is_fed_through_its_range(self):
+        mot = rec("NEMA 17 Stepper Motor 2A", "Rated current: 2A", family="motor_stepper")
+        drv = rec("A4988 Stepper Motor Driver Module", "Input voltage: 8-35V. Max current: 2A")
+        s = {"name": "axis", "block": "linear_axis", "parts": [line("motor", mot, "motor_stepper"),
+                                                               line("motor driver", drv)], "notes": [], "pins": [],
+             "loads": [{"name": mot["name"], "rail_v": 12, "active_ma": 900, "motor": True}], "numbers": {}}
+        r = next(r for r in ERC.check(Ctx(), [s], {}) if r["id"] == "ERC-SUPPLY-RANGE")
+        self.assertTrue(r["ok"])
+        self.assertIn("8-35 V", r["detail"])
+        s["loads"][0]["rail_v"] = 5                                   # under the driver's 8 V minimum
+        r = next(r for r in ERC.check(Ctx(), [s], {}) if r["id"] == "ERC-SUPPLY-RANGE")
+        self.assertFalse(r["ok"])
+
     def test_rail_current_against_the_supply_derated(self):
         sup = rec("5V 2A Power Supply", "Output voltage: 5V. Output current: 2A")
         p = {"name": "power", "block": "power", "parts": [line("USB supply", sup)], "notes": [], "pins": [],
