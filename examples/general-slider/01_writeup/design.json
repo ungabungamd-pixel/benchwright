@@ -45,11 +45,11 @@
    },
    {
     "role": "motor driver",
-    "id": "pick-zpaxo-shop-two-trees-tmc2209-v2-0-silent-uart-3d-printer-dri",
-    "name": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))",
+    "id": "live-primed-shop-tmc2209-v2-0-silent-stepper-driver-uart-2-5a-for",
+    "name": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
     "qty": 1,
-    "unit_price": 12.68,
-    "why": "stepper driver for the motor's current; shipping not stated by the shop: added at checkout"
+    "unit_price": 21.94,
+    "why": "drives the stepper"
    },
    {
     "role": "rail",
@@ -132,10 +132,10 @@
    },
    {
     "role": "DC jack",
-    "id": "pick-switch-electronics-your-one-stop-component-shop-shop-2-1mm-x",
-    "name": "2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop))",
+    "id": "pick-firgelli-robots-shop-panel-mount-dc-barrel-jack-5-5-2-5-5-5-",
+    "name": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
     "qty": 1,
-    "unit_price": 0.48,
+    "unit_price": 0.5,
     "why": "the supply plugs in here; shipping not stated by the shop: added at checkout"
    },
    {
@@ -147,17 +147,27 @@
     "why": "5 V for the logic from the 12 V supply"
    }
   ],
-  "electronics enclosure": []
+  "electronics enclosure": [],
+  "lcd_screen": [
+   {
+    "role": "display",
+    "id": "live-lilygo-shop-0-96-inch-oled",
+    "name": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+    "qty": 1,
+    "unit_price": 2.5,
+    "why": "cheapest display that shows a line of readings"
+   }
+  ]
  },
  "numbers": {
   "vision": {
-   "score": 2,
+   "score": 3,
    "issues": [
-    "The motor and control box are not physically connected to the slider rail; they appear to be floating or loosely attached, which would cause instability and pot",
-    "There is no visible mounting mechanism for the camera itself. The orange plate is disconnected from the blue rail and has no attachment point for the camera bod",
-    "The motor is positioned too close to the center of the long rail, creating a significant imbalance that could cause the slider to tip or vibrate excessively.",
-    "The rail lacks any visible guide rails, bearings, or linear motion components. A 60cm travel distance with a 1.5kg load requires robust mechanical guidance to p",
-    "The overall proportions are unrealistic for the stated load and travel distance; the rail appears too thin and the motor too small to safely support the camera "
+    "The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti",
+    "The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.",
+    "The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.",
+    "The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.",
+    "The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected."
    ]
   },
   "subassemblies": {
@@ -177,7 +187,7 @@
    "frame or structure": {},
    "controls": {},
    "controller": {
-    "pins_needed": 5,
+    "pins_needed": 7,
     "adc_needed": 0,
     "wifi": false,
     "ble": false,
@@ -192,16 +202,16 @@
      12
     ],
     "peak_ma_by_rail": {
-     "3.3": 0,
+     "3.3": 20,
      "5": 120,
      "12": 1473
     },
-    "peak_w": 18.276,
-    "supply_draw_a": 1.532,
+    "peak_w": 18.342,
+    "supply_draw_a": 1.538,
     "wires": [
      {
       "rail_v": 3.3,
-      "amps": 0.0,
+      "amps": 0.02,
       "awg": 28
      },
      {
@@ -216,7 +226,8 @@
      }
     ]
    },
-   "electronics enclosure": {}
+   "electronics enclosure": {},
+   "lcd_screen": {}
   },
   "breakdown_items": [
    {
@@ -242,6 +253,10 @@
    {
     "name": "electronics enclosure",
     "block": "enclosure"
+   },
+   {
+    "name": "lcd_screen",
+    "block": "display"
    }
   ],
   "assumptions": [
@@ -295,6 +310,13 @@
     "source": ""
    },
    {
+    "key": "display_active_ma",
+    "value": 20,
+    "unit": "mA",
+    "why": "0.96 Inch OLED (LILYGO\u00ae (Shop)): its listing states no active ma; a small display board",
+    "source": ""
+   },
+   {
     "key": "controller_active_ma",
     "value": 120,
     "unit": "mA",
@@ -330,7 +352,7 @@
    "pins": [
     {
      "block": "linear_axis",
-     "device": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop)) STEP/DIR/EN",
+     "device": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) STEP/DIR/EN",
      "signal": "STEP",
      "pin": "2",
      "bus": "GPIO",
@@ -338,7 +360,7 @@
     },
     {
      "block": "linear_axis",
-     "device": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop)) STEP/DIR/EN",
+     "device": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) STEP/DIR/EN",
      "signal": "DIR",
      "pin": "3",
      "bus": "GPIO",
@@ -346,7 +368,7 @@
     },
     {
      "block": "linear_axis",
-     "device": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop)) STEP/DIR/EN",
+     "device": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) STEP/DIR/EN",
      "signal": "EN",
      "pin": "6",
      "bus": "GPIO",
@@ -367,6 +389,20 @@
      "pin": "8",
      "bus": "GPIO",
      "logic_v": 3.3
+    },
+    {
+     "block": "display",
+     "device": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+     "signal": "SDA",
+     "pin": "4",
+     "bus": "I2C (shared)"
+    },
+    {
+     "block": "display",
+     "device": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+     "signal": "SCL",
+     "pin": "5",
+     "bus": "I2C (shared)"
     }
    ],
    "source": "Raspberry Pi Pico W datasheet, pinout (I2C0 on GP4/GP5)",
@@ -384,20 +420,20 @@
     "color": "#2d9cdb",
     "pos": [
      0,
-     -93.4,
+     -86.4,
      0
     ],
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     95.0,
-     52.0,
-     28.0
+     73.0,
+     38.0,
+     24.0
     ],
     "outer_mm": [
-     99.8,
-     56.8,
-     30.4
+     77.8,
+     42.8,
+     26.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
@@ -424,14 +460,14 @@
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
     "step_file": "runs\\replay-general-slider\\cad\\enclosure_box.step",
     "stl_file": "runs\\replay-general-slider\\cad\\enclosure_box.stl",
-    "volume_cm3": 38.09,
-    "mass_g": 47.6,
-    "price_each": 1.14,
+    "volume_cm3": 24.96,
+    "mass_g": 31.2,
+    "price_each": 0.75,
     "infill": 0.25,
     "bbox_mm": [
-     99.8,
-     56.8,
-     30.4
+     77.8,
+     42.8,
+     26.4
     ],
     "wall_measured_mm": 2.0
    },
@@ -445,8 +481,8 @@
     "color": "#56ccf2",
     "pos": [
      0,
-     -93.4,
-     30.4
+     -86.4,
+     26.4
     ],
     "rot": 0.0,
     "kind": "print",
@@ -454,13 +490,13 @@
     "screw_clearance_mm": 3.4,
     "step_file": "runs\\replay-general-slider\\cad\\enclosure_lid.step",
     "stl_file": "runs\\replay-general-slider\\cad\\enclosure_lid.stl",
-    "volume_cm3": 14.67,
-    "mass_g": 18.3,
-    "price_each": 0.44,
+    "volume_cm3": 8.66,
+    "mass_g": 10.8,
+    "price_each": 0.26,
     "infill": 0.25,
     "bbox_mm": [
-     99.8,
-     56.8,
+     77.8,
+     42.8,
      5.4
     ],
     "wall_measured_mm": 2.4
@@ -581,7 +617,7 @@
     "label": "Function: linear axis",
     "words": "moves a carriage along a straight line",
     "rule": "a part that does it, passing its checks",
-    "measured": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))",
+    "measured": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
     "unit": "",
     "by": "linear_axis",
     "ok": true,
@@ -608,6 +644,17 @@
     "by": "user_input",
     "ok": true,
     "source": "breakdown"
+   },
+   {
+    "id": "FUNC-LCD_SCREEN",
+    "label": "Function: lcd_screen",
+    "words": "shows readings to the user",
+    "rule": "a part that does it, passing its checks",
+    "measured": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+    "unit": "",
+    "by": "display",
+    "ok": true,
+    "source": "breakdown"
    }
   ],
   "unpriced": [],
@@ -618,28 +665,25 @@
     "a": "wall supply",
     "b": "motor driver",
     "a_part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T (Amazon)",
-    "b_part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))",
+    "b_part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A for 3D Printers (PRIMED (Shop))",
     "a_values": [
      12.0
     ],
-    "b_values": [
-     5.5,
-     28.0
-    ],
+    "b_values": [],
     "key": "output_v",
-    "status": "fits",
-    "note": "another listing of the same motor driver states it"
+    "status": "not shown",
+    "note": "motor driver listing does not state its output_v; check it matches before buying"
    }
   ],
   "erc": [
    {
     "id": "ERC-SUPPLY-RANGE",
     "what": "every part runs on a rail inside the supply range its listing states",
-    "ok": false,
-    "severity": "warn",
+    "ok": true,
+    "severity": "info",
     "sub": "linear axis",
-    "part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))",
-    "detail": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat : its listing states no supply voltage; it is wired to the 12 V rail: check its page"
+    "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
+    "detail": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): on the 12 V rail; its listing states 5.5-28 V"
    },
    {
     "id": "ERC-SUPPLY-RANGE",
@@ -651,13 +695,22 @@
     "detail": "Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page"
    },
    {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": true,
+    "severity": "info",
+    "sub": "lcd_screen",
+    "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+    "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V"
+   },
+   {
     "id": "ERC-RAIL-CURRENT",
     "what": "what every rail must deliver is within what its source is rated for, derated",
     "ok": true,
     "severity": "info",
     "sub": "power",
     "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
-    "detail": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.53 A peak against 2 A x 0.8"
+    "detail": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.54 A peak against 2 A x 0.8"
    },
    {
     "id": "ERC-RAIL-CURRENT",
@@ -666,7 +719,7 @@
     "severity": "info",
     "sub": "power",
     "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
-    "detail": "LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.12 A on the low rails against 3 A x 0.8"
+    "detail": "LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.14 A on the low rails against 3 A x 0.8"
    },
    {
     "id": "ERC-INDUCTIVE-SWITCH",
@@ -680,11 +733,11 @@
    {
     "id": "ERC-DRIVER-CURRENT",
     "what": "the motor driver delivers the current the motor draws",
-    "ok": false,
-    "severity": "warn",
+    "ok": true,
+    "severity": "info",
     "sub": "linear axis",
-    "part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))",
-    "detail": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driv: current not stated"
+    "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
+    "detail": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIM: 2.5 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1"
    },
    {
     "id": "ERC-PIN-BUDGET",
@@ -693,7 +746,16 @@
     "severity": "info",
     "sub": "controller",
     "part": null,
-    "detail": "5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))"
+    "detail": "7 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))"
+   },
+   {
+    "id": "ERC-I2C-ADDRESS",
+    "what": "no two parts on one I2C bus answer at the same address",
+    "ok": false,
+    "severity": "warn",
+    "sub": "lcd_screen",
+    "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+    "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated"
    },
    {
     "id": "ERC-CONNECTOR-CURRENT",
@@ -702,7 +764,7 @@
     "severity": "info",
     "sub": "power",
     "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
-    "detail": "12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A"
+    "detail": "12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A"
    },
    {
     "id": "ERC-CONNECTOR-CURRENT",
@@ -710,8 +772,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop))",
-    "detail": "2.1mm x 5.5mm Panel Mount DC Power Socke: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A"
+    "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
+    "detail": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A"
    },
    {
     "id": "ERC-WIRE-GAUGE",
@@ -720,7 +782,7 @@
     "severity": "info",
     "sub": "power",
     "part": null,
-    "detail": "3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+    "detail": "3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
    },
    {
     "id": "ERC-WIRE-GAUGE",
@@ -749,7 +811,7 @@
      "sizing": "pass",
      "parts": "pass",
      "fit": "not run",
-     "electrical": "warn",
+     "electrical": "pass",
      "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
@@ -788,9 +850,9 @@
      "requirements": "not run",
      "sizing": "pass",
      "parts": "pass",
-     "fit": "pass",
+     "fit": "warn",
      "electrical": "pass",
-     "mechanical": "not run",
+     "mechanical": "warn",
      "firmware": "not run",
      "record": "not run"
     },
@@ -800,6 +862,16 @@
      "parts": "not run",
      "fit": "not run",
      "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "lcd_screen": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "warn",
      "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
@@ -831,14 +903,14 @@
   },
   {
    "ref": "motor driver",
-   "name": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))",
+   "name": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
    "qty": 1,
-   "unit_price": 12.68,
+   "unit_price": 21.94,
    "mass_g": 0.0,
-   "source": "https://zpaxo.com/products/two-trees-tmc2209-v2-silent-uart-3d-printer-stepper-driver-heat-sink?variant=54265794167094&_gsid=UsUaQtj3dACz&utm_source=shopify&utm_medium=catalog",
+   "source": "https://primedgoods.com/products/tmc2209-v2-0-silent-stepper-motor-driver-uart-2-5a-3d-printer?variant=41439288852544&_gsid=UsUaQtj3dACz&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "stepper driver for the motor's current; shipping not stated by the shop: added at checkout",
-   "total": 12.68
+   "note": "drives the stepper",
+   "total": 21.94
   },
   {
    "ref": "rail",
@@ -941,47 +1013,58 @@
   },
   {
    "ref": "DC jack",
-   "name": "2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop))",
+   "name": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
    "qty": 1,
-   "unit_price": 0.48,
+   "unit_price": 0.5,
    "mass_g": 0.0,
-   "source": "https://www.switchelectronics.co.uk/products/2-1mm-x-5-5mm-panel-mount-dc-power-socket-dc-022?variant=45365909487925&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog",
+   "source": "https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "the supply plugs in here; shipping not stated by the shop: added at checkout",
-   "total": 0.48
+   "total": 0.5
   },
   {
    "ref": "5 V regulator",
    "name": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
    "qty": 1,
    "unit_price": 2.48,
-   "mass_g": 10.0,
+   "mass_g": 0.0,
    "source": "https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "5 V for the logic from the 12 V supply",
    "total": 2.48
   },
   {
-   "ref": "enclosure_box",
-   "name": "printed enclosure box (PETG, 48 g)",
+   "ref": "display",
+   "name": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
    "qty": 1,
-   "unit_price": 1.14,
-   "mass_g": 47.6,
+   "unit_price": 2.5,
+   "mass_g": 0.0,
+   "source": "https://lilygo.cc/products/0-96-inch-oled?variant=42326484746421&_gsid=aUXYXgqZg7W9&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "cheapest display that shows a line of readings",
+   "total": 2.5
+  },
+  {
+   "ref": "enclosure_box",
+   "name": "printed enclosure box (PETG, 31 g)",
+   "qty": 1,
+   "unit_price": 0.75,
+   "mass_g": 31.2,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.14
+   "total": 0.75
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PETG, 18 g)",
+   "name": "printed enclosure lid (PETG, 11 g)",
    "qty": 1,
-   "unit_price": 0.44,
-   "mass_g": 18.3,
+   "unit_price": 0.26,
+   "mass_g": 10.8,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.44
+   "total": 0.26
   },
   {
    "ref": "motor_end",
@@ -1072,7 +1155,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 111.25,
+ "cost_usd": 122.46,
  "checks": [
   {
    "id": "SEL-LINEAR-AXIS-TORQUE",
@@ -1085,9 +1168,19 @@
    "sub": "linear axis"
   },
   {
+   "id": "IO-0-96-INCH-OLED-LILYGO-",
+   "ok": false,
+   "message": "0.96 Inch OLED (LILYGO\u00ae (Shop)): supply not stated; check it against the part's page before wiring",
+   "stage": "selection",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": "lcd_screen"
+  },
+  {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
+   "message": "Raspberry Pi Pico (My Store (Shop)): 7 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -1106,10 +1199,10 @@
   },
   {
    "id": "SEL-FIT-DRIVER-SUPPLY-1",
-   "ok": true,
-   "message": "the motor supply is inside the motor driver's input range: wall supply [12.0] / motor driver [5.5, 28.0] (another listing of the same motor driver states it)",
+   "ok": false,
+   "message": "the motor supply is inside the motor driver's input range: wall supply [12.0] / motor driver not stated (motor driver listing does not state its output_v; check it matches before buying)",
    "stage": "selection",
-   "severity": "info",
+   "severity": "warn",
    "value": null,
    "limit": null,
    "sub": null
@@ -1125,19 +1218,9 @@
    "sub": null
   },
   {
-   "id": "REV-HEIGHT-2.1MM X 5.5MM PA",
-   "ok": false,
-   "message": "2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop)): its listing gives 18 x 13.6 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-   "stage": "housing",
-   "severity": "warn",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 99.8 x 56.8 x 30.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1167,7 +1250,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 99.8 x 56.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1317,7 +1400,7 @@
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 2/10: The motor and control box are not physically connected to the slider rail; they appear to be floating or loosely attached, which would cause instability and pot; There is no visible mounting mechanism for the camera itself. The orange plate is disconnected from the blue rail and has no attachment point for the camera bod; The motor is positioned too close to the center of the long rail, creating a significant imbalance that could cause the slider to tip or vibrate excessively.; The rail lacks any visible guide rails, bearings, or linear motion components. A 60cm travel distance with a 1.5kg load requires robust mechanical guidance to p; The overall proportions are unrealistic for the stated load and travel distance; the rail appears too thin and the motor too small to safely support the camera ",
+   "message": "vision model scored the renders 3/10: The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti; The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.; The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.; The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.; The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected.",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -1326,10 +1409,10 @@
   },
   {
    "id": "ERC-SUPPLY-RANGE-1",
-   "ok": false,
-   "message": "linear axis: Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat : its listing states no supply voltage; it is wired to the 12 V rail: check its page",
+   "ok": true,
+   "message": "linear axis: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): on the 12 V rail; its listing states 5.5-28 V",
    "stage": "electrical",
-   "severity": "warn",
+   "severity": "info",
    "value": null,
    "limit": null,
    "sub": null
@@ -1345,9 +1428,9 @@
    "sub": null
   },
   {
-   "id": "ERC-RAIL-CURRENT-3",
+   "id": "ERC-SUPPLY-RANGE-3",
    "ok": true,
-   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.53 A peak against 2 A x 0.8",
+   "message": "lcd_screen: 0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1357,7 +1440,7 @@
   {
    "id": "ERC-RAIL-CURRENT-4",
    "ok": true,
-   "message": "power: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.12 A on the low rails against 3 A x 0.8",
+   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.54 A peak against 2 A x 0.8",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1365,7 +1448,17 @@
    "sub": null
   },
   {
-   "id": "ERC-INDUCTIVE-SWITCH-5",
+   "id": "ERC-RAIL-CURRENT-5",
+   "ok": true,
+   "message": "power: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.14 A on the low rails against 3 A x 0.8",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-INDUCTIVE-SWITCH-6",
    "ok": true,
    "message": "linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly",
    "stage": "electrical",
@@ -1375,9 +1468,29 @@
    "sub": null
   },
   {
-   "id": "ERC-DRIVER-CURRENT-6",
+   "id": "ERC-DRIVER-CURRENT-7",
+   "ok": true,
+   "message": "linear axis: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIM: 2.5 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-PIN-BUDGET-8",
+   "ok": true,
+   "message": "controller: 7 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-I2C-ADDRESS-9",
    "ok": false,
-   "message": "linear axis: Two Trees TMC2209 V2.0 Silent UART 3D Printer Driv: current not stated",
+   "message": "lcd_screen: 0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated",
    "stage": "electrical",
    "severity": "warn",
    "value": null,
@@ -1385,9 +1498,9 @@
    "sub": null
   },
   {
-   "id": "ERC-PIN-BUDGET-7",
+   "id": "ERC-CONNECTOR-CURRENT-10",
    "ok": true,
-   "message": "controller: 5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1395,9 +1508,9 @@
    "sub": null
   },
   {
-   "id": "ERC-CONNECTOR-CURRENT-8",
+   "id": "ERC-CONNECTOR-CURRENT-11",
    "ok": true,
-   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
+   "message": "power: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1405,9 +1518,9 @@
    "sub": null
   },
   {
-   "id": "ERC-CONNECTOR-CURRENT-9",
+   "id": "ERC-WIRE-GAUGE-12",
    "ok": true,
-   "message": "power: 2.1mm x 5.5mm Panel Mount DC Power Socke: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
+   "message": "power: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1415,17 +1528,7 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-10",
-   "ok": true,
-   "message": "power: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
-   "stage": "electrical",
-   "severity": "info",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
-   "id": "ERC-WIRE-GAUGE-11",
+   "id": "ERC-WIRE-GAUGE-13",
    "ok": true,
    "message": "power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1435,7 +1538,7 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-12",
+   "id": "ERC-WIRE-GAUGE-14",
    "ok": true,
    "message": "power: 12 V rail, 1.47 A peak: 26 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1471,7 +1574,7 @@
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "slider_mechanism",
+   "model_name": "travel_mechanism",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1498,7 +1601,7 @@
    "required": true,
    "shape": "rail_ends",
    "params": {},
-   "model_name": "frame",
+   "model_name": "slider_frame",
    "validation": {
     "status": "not named in the sources read",
     "found": {},
@@ -1516,10 +1619,11 @@
    "name": "controls",
    "block": "user_input",
    "purpose": "lets the user start, stop, set or zero it",
-   "origin": "rules: a motion axis a person runs needs start, stop and direction controls",
+   "origin": "rules: a motion axis a person runs needs start, stop and direction controls; model agrees",
    "required": true,
    "shape": null,
    "params": {},
+   "model_name": "joystick",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1539,10 +1643,11 @@
    "name": "controller",
    "block": "controller",
    "purpose": "reads the inputs and drives the outputs; runs the firmware",
-   "origin": "rules: something reads the sensors and drives the motors",
+   "origin": "rules: something reads the sensors and drives the motors; model agrees",
    "required": true,
    "shape": null,
    "params": {},
+   "model_name": "motion_board",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1564,10 +1669,11 @@
    "name": "power",
    "block": "power",
    "purpose": "supplies every rail for as long as the request asks",
-   "origin": "rules: the electronics need a supply",
+   "origin": "rules: the electronics need a supply; model agrees",
    "required": true,
    "shape": null,
    "params": {},
+   "model_name": "battery_pack",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1604,6 +1710,28 @@
      "housing",
      "case",
      "box"
+    ]
+   }
+  },
+  {
+   "name": "lcd_screen",
+   "block": "display",
+   "purpose": "shows readings to the user",
+   "origin": "model (a source names it)",
+   "required": false,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "display",
+      "screen"
+     ]
+    },
+    "terms": [
+     "display",
+     "screen"
     ]
    }
   }
@@ -1711,6 +1839,14 @@
    "part": "screws and inserts",
    "function": "hold the lid and the boards",
    "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "lcd_screen",
+   "block": "display",
+   "part": "display module",
+   "function": "enough characters or pixels for the readings",
+   "model": "named by the model",
    "validation": "named in source"
   }
  ]

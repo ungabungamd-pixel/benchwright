@@ -254,21 +254,8 @@
    ]
   },
   "housing": {
-   "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "shelter",
-     "screen",
-     "shield"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "shelter",
-     "screen"
-    ]
-   },
+   "found": {},
    "terms": [
-    "shelter",
-    "screen",
-    "shield",
     "frame",
     "housing",
     "mount",
@@ -316,6 +303,12 @@
     "mount",
     "stand",
     "radiation"
+   ]
+  },
+  "sensor_array": {
+   "found": {},
+   "terms": [
+    "sensor"
    ]
   },
   "sensor_board": {

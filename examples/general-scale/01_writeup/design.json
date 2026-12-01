@@ -99,13 +99,13 @@
  },
  "numbers": {
   "vision": {
-   "score": 4,
+   "score": 3,
    "issues": [
-    "The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.",
-    "The grey load cell is positioned directly under the center of the orange plate, but there is no clear mechanism shown for securing it or distributing the load.",
-    "The blue electronics box is not integrated into the main structure; it appears to be a separate piece that might fall off or be difficult to mount securely.",
-    "There are no visible feet or leveling mechanisms for the scale, which could cause it to tip when placed on uneven surfaces.",
-    "The overall design lacks structural rigidity, with thin walls and no bracing, making it prone to flexing under load and affecting measurement accuracy."
+    "The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.",
+    "The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.",
+    "There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.",
+    "The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.",
+    "The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing."
    ]
   },
   "subassemblies": {
@@ -135,10 +135,10 @@
     ],
     "peak_ma_by_rail": {
      "3.3": 20,
-     "5": 120.2
+     "5": 121.5
     },
-    "peak_w": 0.667,
-    "supply_draw_a": 0.14,
+    "peak_w": 0.673,
+    "supply_draw_a": 0.141,
     "wires": [
      {
       "rail_v": 3.3,
@@ -147,7 +147,7 @@
      },
      {
       "rail_v": 5.0,
-      "amps": 0.12,
+      "amps": 0.121,
       "awg": 28
      }
     ]
@@ -197,6 +197,13 @@
     "value": 4.3,
     "unit": "V",
     "why": "the HX711 board's bridge excitation (its AVDD regulator) on a 5 V supply (HX711 datasheet)",
+    "source": ""
+   },
+   {
+    "key": "hx711_active_ma",
+    "value": 1.5,
+    "unit": "mA",
+    "why": "HX711 datasheet: 1.5 mA typical",
     "source": ""
    },
    {
@@ -268,90 +275,20 @@
     "topic": "load cell noise-free resolution",
     "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
     "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
-   },
-   {
-    "topic": "load cell noise-free resolution",
-    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
-    "formula": "learned.noise_free_resolution_bridge"
    }
   ],
   "layout": {
    "material": "pla",
    "lid": "screws",
    "ports_face": "front",
-   "mount": "feet",
-   "vents": true,
+   "mount": "none",
+   "vents": false,
    "_source": {
     "material": "model (agrees with the rules)",
     "lid": "model (agrees with the rules)",
     "ports_face": "model",
-    "mount": "model (agrees with the rules)",
-    "vents": "model"
+    "mount": "model",
+    "vents": "model (agrees with the rules)"
    }
   },
   "pins": {
@@ -404,20 +341,20 @@
     "color": "#2d9cdb",
     "pos": [
      0,
-     -143.4,
+     -136.4,
      0
     ],
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
      73.0,
-     52.0,
-     26.1
+     38.0,
+     24.0
     ],
     "outer_mm": [
      77.8,
-     56.8,
-     28.5
+     42.8,
+     26.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
@@ -434,24 +371,20 @@
       "what": "cable: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop))",
       "face": "front",
       "d_mm": 7
-     },
-     {
-      "what": "vent slots",
-      "face": "left and right"
      }
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
     "step_file": "runs\\replay-general-scale\\cad\\enclosure_box.step",
     "stl_file": "runs\\replay-general-scale\\cad\\enclosure_box.stl",
-    "volume_cm3": 30.62,
-    "mass_g": 38.0,
-    "price_each": 0.91,
+    "volume_cm3": 25.2,
+    "mass_g": 31.0,
+    "price_each": 0.74,
     "infill": 0.25,
     "bbox_mm": [
      77.8,
-     56.8,
-     28.5
+     42.8,
+     26.4
     ],
     "wall_measured_mm": 2.0
    },
@@ -465,8 +398,8 @@
     "color": "#56ccf2",
     "pos": [
      0,
-     -143.4,
-     28.5
+     -136.4,
+     26.4
     ],
     "rot": 0.0,
     "kind": "print",
@@ -474,13 +407,13 @@
     "screw_clearance_mm": 3.4,
     "step_file": "runs\\replay-general-scale\\cad\\enclosure_lid.step",
     "stl_file": "runs\\replay-general-scale\\cad\\enclosure_lid.stl",
-    "volume_cm3": 11.49,
-    "mass_g": 14.3,
-    "price_each": 0.34,
+    "volume_cm3": 8.71,
+    "mass_g": 10.8,
+    "price_each": 0.26,
     "infill": 0.25,
     "bbox_mm": [
      77.8,
-     56.8,
+     42.8,
      5.4
     ],
     "wall_measured_mm": 2.4
@@ -739,7 +672,7 @@
      "parts": "pass",
      "fit": "not run",
      "electrical": "pass",
-     "mechanical": "pass",
+     "mechanical": "warn",
      "firmware": "not run",
      "record": "not run"
     },
@@ -833,7 +766,7 @@
    "name": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop))",
    "qty": 1,
    "unit_price": 1.59,
-   "mass_g": 3.9,
+   "mass_g": 0.0,
    "source": "https://www.diymore.cc/products/weighing-sensor-ad-module-dual-channel-24-bit-a-d-conversion-hx711-shied?variant=16712777826362&_gsid=ddntwi3uVext&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "24-bit bridge ADC for the load cell",
@@ -885,25 +818,25 @@
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PLA, 38 g)",
+   "name": "printed enclosure box (PLA, 31 g)",
    "qty": 1,
-   "unit_price": 0.91,
-   "mass_g": 38.0,
+   "unit_price": 0.74,
+   "mass_g": 31.0,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.91
+   "total": 0.74
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PLA, 14 g)",
+   "name": "printed enclosure lid (PLA, 11 g)",
    "qty": 1,
-   "unit_price": 0.34,
-   "mass_g": 14.3,
+   "unit_price": 0.26,
+   "mass_g": 10.8,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.34
+   "total": 0.26
   },
   {
    "ref": "scale_base",
@@ -950,17 +883,6 @@
    "total": 2.38
   },
   {
-   "ref": "RUBBER FEET",
-   "name": "Little rubber bumper feet, pack of 4 (Adafruit 550)",
-   "qty": 1,
-   "unit_price": 0.95,
-   "mass_g": 0,
-   "source": "https://www.adafruit.com/product/550",
-   "kind": "hardware",
-   "note": "4 used (under the box); a pack of 4",
-   "total": 0.95
-  },
-  {
    "ref": "M4",
    "name": "Top Panel Screws (Set of 6) (AllFightSticks (Shop))",
    "qty": 1,
@@ -972,7 +894,7 @@
    "total": 1.95
   }
  ],
- "cost_usd": 40.61,
+ "cost_usd": 39.41,
  "checks": [
   {
    "id": "SEL-WEIGH-RES",
@@ -1047,7 +969,7 @@
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 77.8 x 56.8 x 28.5 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1077,7 +999,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 77.8 x 56.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1197,7 +1119,7 @@
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 4/10: The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.; The grey load cell is positioned directly under the center of the orange plate, but there is no clear mechanism shown for securing it or distributing the load.; The blue electronics box is not integrated into the main structure; it appears to be a separate piece that might fall off or be difficult to mount securely.; There are no visible feet or leveling mechanisms for the scale, which could cause it to tip when placed on uneven surfaces.; The overall design lacks structural rigidity, with thin walls and no bracing, making it prone to flexing under load and affecting measurement accuracy.",
+   "message": "vision model scored the renders 3/10: The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing.",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -1356,7 +1278,13 @@
      "weighing"
     ]
    },
-   "args": {}
+   "args": {
+    "capacity_kg": {
+     "value": 5.0,
+     "source": "request",
+     "words": "weighs up to 5 kg"
+    }
+   }
   },
   {
    "name": "display",
@@ -1559,7 +1487,7 @@
    "block": "user_input",
    "part": "buttons",
    "function": "one per action",
-   "model": "not in the model's list",
+   "model": "named by the model",
    "validation": "named in source"
   },
   {

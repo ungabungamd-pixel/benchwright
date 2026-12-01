@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$40.61**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
+Cost to build: **$39.41**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -21,8 +21,6 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 - **Buy:** 1 x $1.59 at DIYMORE (Shop), read 2026-12-01: [product page](https://www.diymore.cc/products/weighing-sensor-ad-module-dual-channel-24-bit-a-d-conversion-hx711-shied?variant=16712777826362&_gsid=ddntwi3uVext&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.diymore.cc/buy/16712777826362:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=ddntwi3uVext&_gsid=ddntwi3uVext&context/payment/0/handler=dev.shopify.shop_pay)
 - **What it does:** 24-bit bridge ADC for the load cell.
-- **Specs that matter:**
-  - dims_mm stated: **25.5, 23.0, 12.1**. It goes inside the printed box, which is drawn round it. (Stated in: The Pi Hut (Shop): Description, [another listing of the same product](https://thepihut.com/products/adafruit-hx711-24-bit-adc-for-load-cells-strain-gauges?variant=43697874632899&_gsid=G7bELi8pBQSx&utm_source=shopify&utm_medium=catalog))
 - Note: shipping not stated by the shop: added at checkout
 
 ### display: 0.96 Inch OLED
@@ -63,8 +61,8 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ## Printed parts
 
-- printed enclosure box (PLA, 38 g): $0.91 of filament
-- printed enclosure lid (PLA, 14 g): $0.34 of filament
+- printed enclosure box (PLA, 31 g): $0.74 of filament
+- printed enclosure lid (PLA, 11 g): $0.26 of filament
 - printed scale base (PLA, 117 g): $2.81 of filament
 - printed weighing pan (PLA, 117 g): $2.81 of filament
 

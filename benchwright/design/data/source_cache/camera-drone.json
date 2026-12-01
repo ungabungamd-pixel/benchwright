@@ -1,0 +1,160 @@
+{
+ "checked": "2026-12-01",
+ "hits": {
+  "GPS module": {
+   "found": {},
+   "terms": []
+  },
+  "battery": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Aerial_photography": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "battery pack": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Aerial_photography": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "camera module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Aerial_photography": [
+     "camera",
+     "image"
+    ]
+   },
+   "terms": [
+    "camera",
+    "image"
+   ]
+  },
+  "camera mount": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Aerial_photography": [
+     "camera",
+     "image"
+    ]
+   },
+   "terms": [
+    "camera",
+    "image"
+   ]
+  },
+  "camera_mount": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Aerial_photography": [
+     "camera",
+     "image"
+    ]
+   },
+   "terms": [
+    "camera",
+    "image"
+   ]
+  },
+  "controller": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "flight controller": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "frame": {
+   "found": {},
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
+  "gps_module": {
+   "found": {},
+   "terms": []
+  },
+  "lift": {
+   "found": {},
+   "terms": [
+    "lift"
+   ]
+  },
+  "mounting rig": {
+   "found": {},
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
+  "navigation": {
+   "found": {},
+   "terms": [
+    "navigation"
+   ]
+  },
+  "power": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Aerial_photography": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "quadcopter": {
+   "found": {},
+   "terms": []
+  },
+  "quadcopter frame": {
+   "found": {},
+   "terms": []
+  },
+  "radio control link": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Aerial_photography": [
+     "radio",
+     "control",
+     "link"
+    ]
+   },
+   "terms": [
+    "radio",
+    "control",
+    "link"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Aerial_photography"
+ ]
+}

@@ -558,6 +558,22 @@ Every folder in [examples/](examples/) is a complete package, exactly as a run w
 
 | Example | Request | Result |
 |---|---|---|
+| [general-slingshot](examples/general-slingshot/) | a slingshot | $15.85: printed frame, latex tube bands, pouch, shot; 60 m/s |
+| [general-scanner](examples/general-scanner/) | a 3D scanner for small objects | $70.59: stepper turntable, Pi Zero 2 W and an 8 MP camera at 0.052 mm per pixel |
+| [general-bikehook](examples/general-bikehook/) | a wall-mounted bike hook that holds a 15 kg bike | $16.21: printed hook, screws checked for withdrawal |
+| [general-weather](examples/general-weather/) | a WiFi weather station that logs every 5 minutes and runs a week on battery | $26.10: ESP32-C3, BME280, 231 h on a 1000 mAh cell |
+| [general-slider](examples/general-slider/) | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $122.46: NEMA 17 and TMC2209 belt axis on 2020 rail |
+| [general-scale](examples/general-scale/) | a kitchen scale up to 5 kg with 1 g resolution and a display | $39.41: 5 kg load cell, HX711 (0.38 g), OLED |
+| [drone-claw-litter](examples/drone-claw-litter/) | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $376.85: 10 in propellers on 6S, 7000 mAh; thrust-to-weight 4.7, 15.1 min |
+
+Every bought part is a listing read live from Shop's catalog or Amazon during the run. The model answers came from
+Qwen3.5-4B through Lemonade on one desktop. Every example meets every stated requirement and verifies: each stage
+passes for every sub-assembly, with a design review to sign it off. `08_live_run/` in each folder holds the recorded
+model answers and every listing read; the `designs` CI job rebuilds each example twice from them with
+`benchwright verify --replay` and fails when a rebuild does not verify or the two differ. [examples/](examples/) also
+has prompts for the photo check, PCB review, CAD and coding roles.
+
+---|---|---|
 | [general-slingshot](examples/general-slingshot/) | a slingshot | $21.22: printed frame, latex bands, pouch; 40 m/s |
 | [general-scanner](examples/general-scanner/) | a 3D scanner for small objects | $151.26: stepper turntable, Pi Zero 2 WH and Camera Module 3, capture script |
 | [general-bikehook](examples/general-bikehook/) | a wall-mounted bike hook that holds a 15 kg bike | $16.01: printed hook, screws checked for withdrawal |

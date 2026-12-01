@@ -1,0 +1,652 @@
+{
+ "verified": true,
+ "stages": [
+  "requirements",
+  "sizing",
+  "parts",
+  "fit",
+  "electrical",
+  "mechanical",
+  "firmware",
+  "record"
+ ],
+ "table": {
+  "camera": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "warn",
+   "mechanical": "pass",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "rotary axis": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "warn",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "frame or structure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "lighting": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "pass",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "controller": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "pass",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "power": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "pass",
+   "fit": "warn",
+   "electrical": "pass",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "electronics enclosure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "laser_sensor": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "pass",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "(design)": {
+   "requirements": "pass",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "warn",
+   "firmware": "pass",
+   "record": "pass"
+  }
+ },
+ "findings": {
+  "camera": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-CAMERA-DETAIL: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)): 0.0516 mm per pixel at 61 mm resolves 0.5 mm features",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "camera module: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)): 7 of 7 requirements proved by the listing",
+     "source": "https://www.robotshop.com/products/arducam-imx219-wide-angle-camera-module?variant=42359164567713&_gsid=xhPG4p1jvq4L&utm_source=shopify&utm_medium=catalog",
+     "part": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "camera module: its listing states no active ma; 250 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-SUPPLY-RANGE: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (: its listing states no supply voltage; it is wired to the 3.3 V rail: check its page",
+     "source": "rules/electrical.json",
+     "part": "ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))"
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-CAMERA_TOWER: printed camera arm and column: 50 x 48 x 119.6 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-CAMERA_TOWER: printed camera arm and column: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-CAMERA_TOWER: printed camera arm and column: thinnest measured wall 6.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    }
+   ]
+  },
+  "rotary axis": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-ROTARY-AXIS-TORQUE: rotary axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)) meets the 0.295 N*cm need (worked-out 0.148 N*cm x 2)",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "motor: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With: 5 of 5 requirements proved by the listing",
+     "source": "https://www.cloudraylaser.com/products/cloudray-40mm-0-42n-m-1-7a-2-phase-nema17-open-loop-stepper-motor-with-4-lead-cable?variant=40948984381601&_gsid=KyjBSFkgf9yu&utm_source=shopify&utm_medium=catalog",
+     "part": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "motor driver: A4988 Stepper Driver (Filastruder (Shop)): 5 of 5 requirements proved by the listing",
+     "source": "https://www.filastruder.com/products/a4988-stepper-driver?variant=33231174927&_gsid=VDUtxDDVNmir&utm_source=shopify&utm_medium=catalog",
+     "part": "A4988 Stepper Driver (Filastruder (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "bearing: 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)): 4 of 4 requirements proved by the listing",
+     "source": "https://pgnbearings.com/products/6000-zz-ball-bearing?variant=20475718172785&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
+     "part": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-SUPPLY-RANGE: A4988 Stepper Driver (Filastruder (Shop)): its listing states no supply voltage; it is wired to the 12 V rail: check its page",
+     "source": "rules/electrical.json",
+     "part": "A4988 Stepper Driver (Filastruder (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-INDUCTIVE-SWITCH: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly",
+     "source": "rules/electrical.json",
+     "part": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-DRIVER-CURRENT: A4988 Stepper Driver (Filastruder (Shop)): 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
+     "source": "rules/electrical.json",
+     "part": "A4988 Stepper Driver (Filastruder (Shop))"
+    }
+   ]
+  },
+  "frame or structure": {},
+  "lighting": {
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "LEDs: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (: 3 of 3 requirements proved by the listing",
+     "source": "https://central3dprinting.com/products/stealthmax-v2-ws2812-7-bit-5050-led-rgb-ring-with-integrated-drivers?variant=46419457310976&_gsid=eqyQZbyruVon&utm_source=shopify&utm_medium=catalog",
+     "part": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "LEDs: its listing states no active ma; 20 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: on the 5 V rail; its listing states 4-7 V",
+     "source": "rules/electrical.json",
+     "part": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))"
+    }
+   ]
+  },
+  "controller": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-CONTROLLER: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop)): 6 GPIO and 0 ADC needed",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "controller board: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE &: 3 of 3 requirements proved by the listing",
+     "source": "https://52pi.com/products/raspberry-pi-zero-2-w-quad-core-64-bit-cortex-a53-bluetooth-ble-wifi?variant=42536774598808&_gsid=6rVsHbJYhSGb&utm_source=shopify&utm_medium=catalog",
+     "part": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "microSD card: KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://downtowncellular.com/products/kingston-micro-sd-memory-card-32gb?variant=45228820955322&_gsid=iLGYJXMpVyuj&utm_source=shopify&utm_medium=catalog",
+     "part": "KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "camera cable: Camera Cable Adapter (Pimoroni Ltd (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://shop.pimoroni.com/products/camera-cable-adapter?variant=3031293263882&_gsid=zUujFfSJ9egv&utm_source=shopify&utm_medium=catalog",
+     "part": "Camera Cable Adapter (Pimoroni Ltd (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "level shifter: Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://www.addicore.com/products/bi-directional-logic-level-converter-4-channel?variant=45759488360765&_gsid=1uXdwEC1TGej&utm_source=shopify&utm_medium=catalog",
+     "part": "Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "level shifter: 10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3: 3 of 3 requirements proved by the listing",
+     "source": "https://www.hengtaiyi.net/products/1005006316867573?variant=42102379085895&_gsid=adFFbn7Wg728&utm_source=shopify&utm_medium=catalog",
+     "part": "10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (Si Tai Electronic Components Store (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: on the 5 V rail; its listing states 5 V",
+     "source": "rules/electrical.json",
+     "part": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-PIN-BUDGET: 6 signals, each on its own pin of the 52Pi Raspberry Pi Zero 2 W Quad-core 64-",
+     "source": "rules/electrical.json",
+     "part": null
+    }
+   ]
+  },
+  "power": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-POWER: wall supply for 22.9 W peak",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "wall supply: ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Viv: 5 of 5 requirements proved by the listing",
+     "source": "https://alitove.com/products/alitove-12v-3a-power-supply-adapter-dc-12v-10-tips?variant=47145202417975&_gsid=RuKp1vjk9r3T&utm_source=shopify&utm_medium=catalog",
+     "part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "DC jack: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop): 3 of 3 requirements proved by the listing",
+     "source": "https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog",
+     "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "5 V regulator: LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (: 5 of 5 requirements proved by the listing",
+     "source": "https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog",
+     "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))"
+    }
+   ],
+   "fit": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "driver-supply: the motor supply is inside the motor driver's input range: ALITOVE 12V 3A Power Supply Adapter - DC / A4988 Stepper Driver (Filastruder (Shop) (motor driver listing does not state its output_v; check it matches before buying)",
+     "source": "rules/compat.json",
+     "part": null
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-RAIL-CURRENT: ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 T: 1.99 A peak against 3 A x 0.8",
+     "source": "rules/electrical.json",
+     "part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-RAIL-CURRENT: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 1.13 A on the low rails against 3 A x 0.8",
+     "source": "rules/electrical.json",
+     "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: ALITOVE 12V 3A Power Supply Adapter - DC: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A",
+     "source": "rules/electrical.json",
+     "part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A",
+     "source": "rules/electrical.json",
+     "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 3.3 V rail, 0.25 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 5 V rail, 0.88 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 12 V rail, 1.47 A peak: 26 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    }
+   ]
+  },
+  "electronics enclosure": {},
+  "laser_sensor": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-LASER-SENSOR-METHOD: laser_sensor: senses by laser, as the function says",
+     "source": "sizer",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-LASER-SENSOR-COVER: laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) measure distance",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): 4 of 4 requirements proved by the listing",
+     "source": "https://zpaxo.com/products/gy-530-vl53l0x-tof-laser-ranging-sensor-module?variant=54265762119990&_gsid=FR5WVAYD7FwC&utm_source=shopify&utm_medium=catalog",
+     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "sensor: its listing states no active ma; 1.5 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring",
+     "source": "io.py",
+     "part": null
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): on the 3.3 V rail; its listing states 3.3-5 V",
+     "source": "rules/electrical.json",
+     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-LOGIC-OVERVOLTAGE: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) drives 5 V into 3.3 V pins; a level shifter is between them",
+     "source": "rules/electrical.json",
+     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-I2C-ADDRESS: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) at 0x29",
+     "source": "rules/electrical.json",
+     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
+    }
+   ]
+  },
+  "(design)": {
+   "requirements": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-CAMERA Function: camera: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)) against a part that does it, passing its checks",
+     "source": "imaging",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-ROTARY-AXIS Function: rotary axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), A4988 Stepper Driver (Filastruder (Shop)) against a part that does it, passing its checks",
+     "source": "rotary_axis",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-FRAME-OR-STRUCTURE Function: frame or structure: printed camera arm and column against printed parts that pass their strength and print checks",
+     "source": "structure",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-LIGHTING Function: lighting: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop)) against a part that does it, passing its checks",
+     "source": "illumination",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-LASER_SENSOR Function: laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) against a part that does it, passing its checks",
+     "source": "sensing",
+     "part": null
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 95.8 x 95.8 x 36.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-ENCLOSURE_BOX: printed enclosure box: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-ENCLOSURE_BOX: printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 95.8 x 95.8 x 14.2 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-ENCLOSURE_LID: printed enclosure lid: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-PLATTER: printed turntable platter, 130 mm: 130.1 x 130.1 x 12.1 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-PLATTER: printed turntable platter, 130 mm: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-PLATTER: printed turntable platter, 130 mm: thinnest measured wall 2.20 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-FIT-BOARDS: every board inside the box has 1 mm or more to the walls and lid",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-HOLES: no board with published mounting holes; boards sit on the floor on foam tape",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-INT: no two placed parts overlap",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SHAFT: platter bore 5.30 mm on a 5 mm shaft: 0.15 mm per side (FDM slip fit 0.10-0.20 mm, cadforge profile)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 3/10: The purple vertical arm has no visible mounting points or structural connection to the blue base, making it appear to float.; The yellow circular platform lacks any defined mounting interface or bearing surface, so it is unclear how it will be secured to the blue layer.; The purple foot at the bottom of the arm has no corresponding hole or slot in the blue base to allow for assembly.; The overall proportions are unbalanced; the arm is disproportionately tall and thin compared to the base, which may lead to instability.; There are no visible holes or alignment features on the blue base to match the purple arm's foot, suggesting a lack of fit.",
+     "source": "review.py",
+     "part": null
+    }
+   ],
+   "firmware": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "firmware for 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: scan.py",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "no Arduino sketch (a script for a Linux board)",
+     "source": "electrical.py",
+     "part": null
+    }
+   ],
+   "record": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "rebuilt from the recorded listings",
+     "source": "picker cache",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "no model ran (rule fallbacks): nothing to record",
+     "source": "llm",
+     "part": null
+    }
+   ]
+  }
+ }
+}

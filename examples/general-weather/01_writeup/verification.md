@@ -4,16 +4,17 @@
 
 | Sub-assembly | requirements | sizing | parts | fit | electrical | mechanical | firmware | record |
 |---|---|---|---|---|---|---|---|---|
-| sensors | - | pass | warn | - | pass | - | - | - |
+| sensors | - | pass | warn | - | pass | warn | - | - |
 | frame or structure | - | - | - | - | - | - | - | - |
 | controller | - | pass | warn | - | warn | - | - | - |
 | power | - | pass | pass | - | warn | - | - | - |
 | electronics enclosure | - | - | - | - | - | - | - | - |
-| (design) | pass | - | - | - | - | warn | warn | pass |
+| (design) | pass | - | - | - | - | pass | warn | pass |
 
 ## sensors
 
 - **parts, check:** sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
+- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.
 
 ## controller
 
@@ -26,7 +27,4 @@
 
 ## (design)
 
-- **mechanical, check:** REV-HEIGHT-WAVESHARE ESP32-: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): its listing gives 23.5 x 18 mm but no height; the box allows 10 mm for it: check it fits under the lid
-- **mechanical, check:** REV-HEIGHT-TP4056 USB-C 1A : TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)): its listing gives 26 x 17 mm but no height; the box allows 10 mm for it: check it fits under the lid
-- **mechanical, check:** REV-VISION: vision model scored the renders 2/10: The blue enclosure has no visible mounting holes or alignment features for the white sensor stack, making assembly impossible.; The black battery compartment is floating inside the enclosure with no visible securing mechanism (screws, clips, or brackets).; The white sensor stack lacks any mounting holes or tabs to attach it to the enclosure or to the ground.; The handle on the white stack is disconnected from the main body and has no attachment points.; The overall proportions are unbalanced; the sensor stack is disproportionately large compared to the enclosure, making the device unwieldy.
 - **firmware, check:** compile not run: arduino-cli is not installed

@@ -6,22 +6,22 @@ Request: *a WiFi weather station that logs temperature, humidity and pressure ev
 
 - **Model:** Qwen3.5-4B-GGUF for every role (the `gpu-8gb` profile's model), thinking off, served by Lemonade on the same desktop as the pipeline.
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 84 searches and product pages read are recorded in `lookups.jsonl.gz`.
-- **Time:** 328 s for the live design.
+- **Time:** 100 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-weather/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 7 of 7 stated requirements met; verification passes every stage for every sub-assembly; cost to build $26.27.
+- **Result:** 7 of 7 stated requirements met; verification passes every stage for every sub-assembly; cost to build $26.10.
 
 ## Model calls (8)
 
 | Call | Role | Seconds | Answered |
 |---|---|---|---|
-| general_requirements | general | 56.55 | yes |
-| breakdown | general | 3.15 | yes |
-| args_sensing | general | 0.82 | yes |
-| args_structure | general | 2.19 | yes |
-| args_power | general | 1.14 | yes |
-| parts_functions | general | 4.65 | yes |
-| housing_layout | mechanical | 1.06 | yes |
-| review_vision | vision | 2.69 | yes |
+| general_requirements | general | 56.61 | yes |
+| breakdown | general | 3.50 | yes |
+| args_sensing | general | 0.79 | yes |
+| args_structure | general | 2.21 | yes |
+| args_power | general | 1.13 | yes |
+| parts_functions | general | 4.39 | yes |
+| housing_layout | mechanical | 1.01 | yes |
+| review_vision | vision | 2.64 | yes |
 
 ## Parts bought
 
@@ -37,6 +37,6 @@ Request: *a WiFi weather station that logs temperature, humidity and pressure ev
 
 - structure: the planner proposed height_mm = 150 mm, which the request does not state; not used (the design keeps its listed default)
 - structure: the planner proposed load_kg = 2 kg, which the request does not state; not used (the design keeps its listed default)
-- structure: the planner proposed reach_mm = 100 mm, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed reach_mm = 200 mm, which the request does not state; not used (the design keeps its listed default)
 - structure: the planner proposed safety_factor = 2 1, which the request does not state; not used (the design keeps its listed default)
-- power: the planner proposed duty = 0.05 1, which the request does not state; not used (the design keeps its listed default)
+- power: the planner proposed duty = 0.01 1, which the request does not state; not used (the design keeps its listed default)

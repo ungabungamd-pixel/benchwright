@@ -1,6 +1,6 @@
 # Design review: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
 
-**Status: verified.** 7 of 7 requirements met; cost to build $26.27.
+**Status: verified.** 7 of 7 requirements met; cost to build $26.10.
 
 ## Sign-off
 
@@ -25,11 +25,12 @@ measures what the request names
 |---|---|---|
 | sensor | BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure | measures temperature, humidity, pressure; measures humidity, pressure, temperature |
 
-Stages: sizing pass, parts warn, electrical pass.
+Stages: sizing pass, parts warn, electrical pass, mechanical warn.
 
 Findings:
 
 - parts: sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
+- mechanical: REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.
 
 ### frame or structure (structure)
 
@@ -45,7 +46,7 @@ Sized for: pins needed 2; adc needed 0; controller Waveshare ESP32-C3 Mini Dev B
 
 | Part | Bought | Proof |
 |---|---|---|
-| controller board | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GH | dims mm 23.5, 18.0, None; 9 GPIO, 3 ADC, Wi-Fi |
+| controller board | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GH | 9 GPIO, 3 ADC, Wi-Fi |
 
 Stages: sizing pass, parts warn, electrical warn.
 
@@ -63,7 +64,7 @@ Sized for: peak w 0.605; duty 0.0133333; avg ma 3.4667; runtime h 230.8.
 | Part | Bought | Proof |
 |---|---|---|
 | battery | 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)) | capacity mah 1000.0; dims mm 10.0, 20.0, 52.0; 230.8 h against 168 h x 1.25 |
-| charger | TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop | dims mm 26.0, 17.0, None; has protection |
+| charger | TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop | has protection |
 | 5 V boost | Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pw | dims mm 20.5, 10.16, 5.6; boost, 1.2 A, 5 V out |
 
 Stages: sizing pass, parts pass, electrical warn.
@@ -94,10 +95,8 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 ## Open items
 
 - [ ] sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
+- [ ] REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.
 - [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
 - [ ] ERC-SUPPLY-RANGE: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page
 - [ ] ERC-RAIL-CURRENT: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak
-- [ ] REV-HEIGHT-WAVESHARE ESP32-: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): its listing gives 23.5 x 18 mm but no height; the box allows 10 mm for it: check it fits under the lid
-- [ ] REV-HEIGHT-TP4056 USB-C 1A : TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)): its listing gives 26 x 17 mm but no height; the box allows 10 mm for it: check it fits under the lid
-- [ ] REV-VISION: vision model scored the renders 2/10: The blue enclosure has no visible mounting holes or alignment features for the white sensor stack, making assembly impossible.; The black battery compartment is floating inside the enclosure with no visible securing mechanism (screws, clips, or brackets).; The white sensor stack lacks any mounting holes or tabs to attach it to the enclosure or to the ground.; The handle on the white stack is disconnected from the main body and has no attachment points.; The overall proportions are unbalanced; the sensor stack is disproportionately large compared to the enclosure, making the device unwieldy.
 - [ ] compile not run: arduino-cli is not installed

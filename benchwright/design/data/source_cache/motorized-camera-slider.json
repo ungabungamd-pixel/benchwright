@@ -107,6 +107,19 @@
     "anchor"
    ]
   },
+  "battery_pack": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "battery",
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
   "controller": {
    "found": {
     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
@@ -156,6 +169,12 @@
     "box"
    ]
   },
+  "encoder": {
+   "found": {},
+   "terms": [
+    "sensor"
+   ]
+  },
   "end plates and feet": {
    "found": {
     "https://en.wikipedia.org/wiki/Motion_control_photography": [
@@ -190,6 +209,29 @@
     "structure"
    ]
   },
+  "joystick": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "button"
+    ]
+   },
+   "terms": [
+    "button",
+    "control"
+   ]
+  },
+  "lcd_screen": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "display",
+     "screen"
+    ]
+   },
+   "terms": [
+    "display",
+    "screen"
+   ]
+  },
   "linear axis": {
    "found": {
     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
@@ -203,6 +245,21 @@
     "linear",
     "slide",
     "axis"
+   ]
+  },
+  "motion_board": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "electronic",
+     "software"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
    ]
   },
   "motion_controller": {
@@ -270,17 +327,12 @@
    ]
   },
   "slider_frame": {
-   "found": {
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
-     "frame"
-    ]
-   },
+   "found": {},
    "terms": [
-    "mount",
-    "tripod",
-    "stand",
     "frame",
-    "housing"
+    "housing",
+    "mount",
+    "stand"
    ]
   },
   "slider_mechanism": {
@@ -298,18 +350,15 @@
   },
   "travel_mechanism": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "track",
-     "rail",
-     "dolly"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "slide"
     ]
    },
    "terms": [
-    "track",
     "rail",
-    "slide",
-    "dolly",
-    "linear"
+    "track",
+    "linear",
+    "slide"
    ]
   }
  },

@@ -23,7 +23,7 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera Stated requirements: Travel >= 600 mm; Load it carries or holds >= 1.5 kg Features asked for: none
-- **Came back:** { "subassemblies": [ { "block": "linear_axis", "name": "slider_mechanism", "purpose": "moves the camera carriage along a straight line over a 600 mm stroke to achieve the required travel." }, { "block": "structure", "na…
+- **Came back:** { "subassemblies": [ { "block": "structure", "name": "slider_frame", "purpose": "carries the camera and holds the other parts where they work" }, { "block": "linear_axis", "name": "travel_mechanism", "purpose": "moves t…
 - **Harness:** checked where it is used
 
 ## 3. args_linear_axis: general → replay of Qwen3.5-4B-GGUF
@@ -37,34 +37,34 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Request: a motorized camera slider with 60 cm travel for a 1.5 kg camera Sub-assembly: frame or structure (carries the loads and holds the other parts where they work) Tool: size_structure. Arguments: height_mm (mm, 10 …
-- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 100, "words": "standard slider height"}, {"name": "load_kg", "source": "request", "value": 1.5, "words": "camera weight"}, {"name": "reach_mm", "source": "r…
+- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 100, "words": "standard compact slider height"}, {"name": "load_kg", "source": "request", "value": 1.5, "words": "camera weight specified"}, {"name": "reach…
 - **Harness:** checked where it is used
 
 ## 5. args_user_input: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a motorized camera slider with 60 cm travel for a 1.5 kg camera Sub-assembly: controls (lets the user start, stop, set or zero it) Tool: size_user_input. Arguments: buttons (1, 1 to 8): number of buttons
-- **Came back:** {"args": [{"name": "buttons", "source": "estimate", "value": [ "1", "2" ], "words": "standard control panel for start/stop/zero"}]}
+- **Came back:** {"args": [{"name": "buttons", "source": "estimate", "value": [ "1", "2" ], "words": "minimal control for start/stop/zero"}] }
 - **Harness:** checked where it is used
 
 ## 6. args_power: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a motorized camera slider with 60 cm travel for a 1.5 kg camera Sub-assembly: power (supplies every rail for as long as the request asks) Tool: size_power. Arguments: duty (1, 0 to 1): share of the time it is b…
-- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.5, "words": "assumed moderate usage for a camera slider"}, {"name": "runtime_h", "source": "estimate", "value": 2, "words": "assumed typical battery life for c…
+- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.5, "words": "assumed moderate usage pattern"}, {"name": "runtime_h", "source": "estimate", "value": 1, "words": "assumed typical continuous operation duration"…
 - **Harness:** checked where it is used
 
 ## 7. parts_functions: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera Sub-assemblies: linear axis (moves a carriage along a straight line); frame or structure (carries the loads and holds the other parts where they w…
-- **Came back:** { "subassemblies": [ { "name": "linear axis", "parts": [ { "function": "moves a carriage along a straight line", "part": "linear rail" }, { "function": "moves a carriage along a straight line", "part": "carriage" }, { "…
+- **Came back:** { "subassemblies": [ { "name": "linear axis", "parts": [ { "function": "moves a carriage along a straight line","part": "stepper motor" }, { "function": "moves a carriage along a straight line","part": "lead screw" }, {…
 - **Harness:** numbers not written in the listing are dropped; the part must exist in the catalog to be bought
 
 ## 8. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera Parts inside: Raspberry Pi Pico (My Store (Shop)), 2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component …
+- **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera Parts inside: Raspberry Pi Pico (My Store (Shop)) Outdoor: no
 - **Came back:** { "lid": "screws", "material": "petg", "mount": "feet", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 
@@ -72,5 +72,5 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera
-- **Came back:** { "issues": [ "The motor and control box are not physically connected to the slider rail; they appear to be floating or loosely attached, which would cause instability and potential detachment during operation.", "There…
+- **Came back:** { "issues": [ "The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to tip or bind.", "The camera mount lacks any vis…
 - **Harness:** checked where it is used

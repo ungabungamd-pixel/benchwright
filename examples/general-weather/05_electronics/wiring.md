@@ -18,7 +18,7 @@ Read from each part's own data; 'family' or 'not stated' means check that field 
 |---|---|---|---|---|---|
 | BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) | i2c | SDA, SCL | 1.71-3.6 V | yes | interface: part, supply: part |
 | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)) | i2c | SDA, SCL | not stated | ? | interface: part, supply: not stated |
-| TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)) | - | - | 5 V | no | interface: not stated, supply: part |
+| TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
 | Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop)) | pwm | PWM | not stated | ? | interface: part (name), supply: not stated |
 
 ## Power

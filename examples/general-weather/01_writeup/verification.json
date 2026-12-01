@@ -17,7 +17,7 @@
    "parts": "warn",
    "fit": "not run",
    "electrical": "pass",
-   "mechanical": "not run",
+   "mechanical": "warn",
    "firmware": "not run",
    "record": "not run"
   },
@@ -67,7 +67,7 @@
    "parts": "not run",
    "fit": "not run",
    "electrical": "not run",
-   "mechanical": "warn",
+   "mechanical": "pass",
    "firmware": "warn",
    "record": "pass"
   }
@@ -114,6 +114,15 @@
      "source": "rules/electrical.json",
      "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
     }
+   ],
+   "mechanical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.",
+     "source": "review.py",
+     "part": null
+    }
    ]
   },
   "frame or structure": {},
@@ -131,7 +140,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "controller board: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GH: 4 of 4 requirements proved by the listing",
+     "detail": "controller board: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GH: 3 of 3 requirements proved by the listing",
      "source": "https://www.robotshop.com/products/waveshare-esp32-c3-mini-dev-board-based-on-esp32-c3fn4-160mhz-24ghz-wi-fi-bluetooth-5-no-headers?variant=51841197572460&_gsid=Z6mW4ZJHnEWQ&utm_source=shopify&utm_medium=catalog",
      "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))"
     },
@@ -174,21 +183,21 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "battery: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)): 5 of 5 requirements proved by the listing",
+     "detail": "battery: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)): 4 of 4 requirements proved by the listing",
      "source": "https://ydlbattery.com/products/3-7v-1000mah-102050-lithium-polymer-ion-battery?variant=42093651787929&_gsid=ysQRJwQDpedh&utm_source=shopify&utm_medium=catalog",
      "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "charger: TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop: 4 of 4 requirements proved by the listing",
+     "detail": "charger: TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop: 3 of 3 requirements proved by the listing",
      "source": "https://diy500amp.com/products/tp4056-usb-c-1a-li-ion-charger-protection-board?variant=42973020782663&_gsid=qvK32abR74tH&utm_source=shopify&utm_medium=catalog",
      "part": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "5 V boost: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pw: 4 of 4 requirements proved by the listing",
+     "detail": "5 V boost: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pw: 3 of 3 requirements proved by the listing",
      "source": "https://eletechsup.com/products/mini-dc-dc-1-2a-3v-3-3v-3-7v-4-5v-to-5v-9v-12v-step-up-current-mode-pwm-converter-dc-voltage-inverter?variant=46474309566621&_gsid=dP8Aog75GvF4&utm_source=shopify&utm_medium=catalog",
      "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))"
     }
@@ -307,23 +316,9 @@
    ],
    "mechanical": [
     {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-HEIGHT-WAVESHARE ESP32-: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): its listing gives 23.5 x 18 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-     "source": "review.py",
-     "part": null
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-HEIGHT-TP4056 USB-C 1A : TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)): its listing gives 26 x 17 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-     "source": "review.py",
-     "part": null
-    },
-    {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 80.3 x 42.8 x 68.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 71.3 x 42.8 x 68.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -344,7 +339,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 80.3 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 71.3 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -401,13 +396,6 @@
      "ok": true,
      "severity": "info",
      "detail": "REV-INT: no two placed parts overlap",
-     "source": "review.py",
-     "part": null
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 2/10: The blue enclosure has no visible mounting holes or alignment features for the white sensor stack, making assembly impossible.; The black battery compartment is floating inside the enclosure with no visible securing mechanism (screws, clips, or brackets).; The white sensor stack lacks any mounting holes or tabs to attach it to the enclosure or to the ground.; The handle on the white stack is disconnected from the main body and has no attachment points.; The overall proportions are unbalanced; the sensor stack is disproportionately large compared to the enclosure, making the device unwieldy.",
      "source": "review.py",
      "part": null
     }
