@@ -1,15 +1,15 @@
 // Benchwright firmware starting point for: a motorized camera slider with 60 cm travel for a 1.5 kg camera
-// Board: Seeed Studio XIAO ESP32C3
+// Board: Raspberry Pi Pico (My Store (Shop))
 // Libraries (Arduino Library Manager): AccelStepper
 // Pins match 05_electronics/wiring.md. Set every value marked 'set' before flashing.
 #include <Arduino.h>
 #include <Wire.h>
 #include <AccelStepper.h>
 
-AccelStepper motor(AccelStepper::DRIVER, D0, D1);
-const int EN_PIN = D2;
-const int BTN1 = D3;
-const int BTN2 = D6;
+AccelStepper motor(AccelStepper::DRIVER, 2, 3);
+const int EN_PIN = 6;
+const int BTN1 = 7;
+const int BTN2 = 8;
 const long TRAVEL_STEPS = 48000;   // 600 mm at 80 steps per mm
 
 void setup() {

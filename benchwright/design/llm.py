@@ -135,6 +135,7 @@ class ReplayLLM(DesignLLM):
     mode = "replay"
 
     def __init__(self, cassette: Path):
+        self.cassette = Path(cassette)
         self.answers: dict[str, list[str]] = {}
         self.errors: dict[str, list[str | None]] = {}
         self.models: dict[str, str] = {}

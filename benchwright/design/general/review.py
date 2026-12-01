@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ..render import Item, _box, _mesh, draw
+from ..render import Item, _box, _cyl, _mesh, draw
 from . import housing as HS
 
 VISION_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["score", "issues"],
@@ -46,8 +46,12 @@ def scene(info: dict) -> list[Item]:
         items.append(Item(p["name"], "printed", p["color"], p["step"], t, tags={"part": p["name"]}))
     for b in info["placed"]:
         L, W, H = b["dims"]
-        t = _box(b["pos"][0], b["pos"][1], b["pos"][2], L, W, H)
-        items.append(Item(b["name"], "bought", b["color"], b["step"], t, tags={"part": b["name"]}))
+        if b.get("round"):                            # a propeller's swept disc, a motor bell
+            t = _cyl(b["pos"][0], b["pos"][1], b["pos"][2], L / 2, H, n=48)
+        else:
+            t = _rotz(_box(0, 0, 0, L, W, H), b.get("rot", 0)) + np.array(b["pos"])
+        items.append(Item(b["name"], "bought", b["color"], b["step"], t, alpha=b.get("alpha", 1.0),
+                          tags={"part": b["name"]}))
     return items
 
 
@@ -157,7 +161,7 @@ def check(ctx, info: dict, subs: list[dict]) -> None:
     # interference: printed solids against each other and against the bought boxes
     try:
         sol = [(p["name"], _placed_solid(p)) for p in info["parts"]] + \
-              [(b["name"], _box_solid(b)) for b in info["placed"]]
+              [(b["name"], _box_solid(b)) for b in info["placed"] if not b.get("layout")]
         clash = []
         for i in range(len(sol)):
             for j in range(i + 1, len(sol)):
@@ -178,7 +182,7 @@ def check(ctx, info: dict, subs: list[dict]) -> None:
     rot = next((s for s in subs if s["block"] == "rotary_axis"), None)
     if plat and rot:
         m = next((p for p in rot["parts"] if p["role"] == "motor"), None)
-        sd = (m["record"].get("specs") or {}).get("shaft_d_mm", 5) if m else 5
+        sd = HS.K.spec(m["record"], "shaft_d_mm", 5) if m else 5
         gap = (plat["bore_mm"] - sd) / 2
         d.check("REV-SHAFT", 0.05 <= gap <= 0.3, f"platter bore {plat['bore_mm']:.2f} mm on a {sd:g} mm shaft: "
                 f"{gap:.2f} mm per side (FDM slip fit 0.10-0.20 mm, cadforge profile)", "review")

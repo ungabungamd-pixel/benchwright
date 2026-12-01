@@ -32,3 +32,21 @@ jobs:
         run: python demo/run_demo.py --mock
       - name: tool-eval harness self-check (scripted perfect model must score 40/40)
         run: python bench/tool_eval/run_eval.py --mock
+  designs:
+    # full design runs: every example replays through the one design path from its recorded model answers and part
+    # lookups, offline, meets every stated requirement and replays identically
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"            # the CAD extra's gerbonara 1.6+ needs Python 3.12
+      - name: install with the CAD extra
+        run: python -m pip install -e ".[cad]" pytest
+      - name: replay every example
+        env:
+          BENCHWRIGHT_EXAMPLES: all
+        run: python -m pytest -q tests/test_examples_replay.py tests/test_general.py
+      - name: verify every example (rebuilt twice from its recording, every stage for every sub-assembly)
+        shell: bash
+        run: python -m benchwright verify --replay examples/*/08_live_run

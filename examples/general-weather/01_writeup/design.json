@@ -41,61 +41,61 @@
   "sensors": [
    {
     "role": "sensor",
-    "id": "adafruit-bme280-2652",
-    "name": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+    "id": "live-pfdeal-shop-bme280-3-3v-5v-digital-sensor-temperature-humidi",
+    "name": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
     "qty": 1,
-    "unit_price": 14.95,
-    "why": "part of the cheapest set that covers the quantities; this one: humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads"
+    "unit_price": 1.91,
+    "why": "measures humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads"
    }
   ],
-  "radiation shield": [],
+  "frame or structure": [],
   "controller": [
    {
     "role": "controller board",
-    "id": "seeed-xiao-esp32c3",
-    "name": "Seeed Studio XIAO ESP32C3",
+    "id": "live-robotshop-usa-shop-waveshare-esp32-c3-mini-dev-board-based-o",
+    "name": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))",
     "qty": 1,
-    "unit_price": 4.9,
+    "unit_price": 3.69,
     "why": "cheapest board with the pins, buses and radio needed"
    }
   ],
   "power": [
    {
     "role": "battery",
-    "id": "adafruit-lipo-1200mah-258",
-    "name": "Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258)",
+    "id": "live-ydl-battery-shop-3-7v-102050-1000mah-lithium-polymer-battery",
+    "name": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))",
     "qty": 1,
-    "unit_price": 9.95,
-    "why": "lasts 350 h at 2.74 mA average"
+    "unit_price": 2.8,
+    "why": "lasts 231 h at 3.47 mA average"
    },
    {
     "role": "charger",
-    "id": "adafruit-micro-lipo-usbc-4410",
-    "name": "Adafruit Micro-Lipo Charger for LiPoly, USB Type-C (#4410)",
+    "id": "live-diy500amp-com-shop-tp4056-usb-c-1a-li-ion-charger-protection",
+    "name": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop))",
     "qty": 1,
-    "unit_price": 5.95,
+    "unit_price": 2.99,
     "why": "charges the cell over USB, with protection"
    },
    {
     "role": "5 V boost",
-    "id": "pololu-u3v40f5-boost-5v",
-    "name": "Pololu 5V Step-Up Voltage Regulator U3V40F5 (#4012)",
+    "id": "live-eletechsup-ready-stock-factory-store-6-10days-to-worldwide-s",
+    "name": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))",
     "qty": 1,
-    "unit_price": 9.95,
+    "unit_price": 1.23,
     "why": "5 V for the 5 V parts from the 3.7 V cell"
    }
   ],
-  "electronics box": []
+  "electronics enclosure": []
  },
  "numbers": {
   "vision": {
    "score": 3,
    "issues": [
-    "The cylindrical sensor housing lacks a defined top cap or mounting interface, making it impossible to seal or attach the electronics.",
-    "The blue enclosure has no visible mounting points, screws, or alignment features for the cylindrical unit.",
-    "The internal layout of the blue box shows components with no clear separation or standoff spacing, risking short circuits.",
-    "The green component (likely a battery) is placed directly on top of other components without any protective housing or thermal management.",
-    "The overall design lacks a clear assembly sequence, as the parts do not interlock or fit together in a logical manner."
+    "The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.",
+    "The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.",
+    "The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.",
+    "There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.",
+    "The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult."
    ]
   },
   "subassemblies": {
@@ -106,14 +106,14 @@
      "pressure"
     ]
    },
-   "radiation shield": {},
+   "frame or structure": {},
    "controller": {
     "pins_needed": 2,
     "adc_needed": 0,
     "wifi": true,
     "ble": false,
     "camera_host": null,
-    "controller": "Seeed Studio XIAO ESP32C3",
+    "controller": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))",
     "logic_v": 3.3
    },
    "power": {
@@ -122,17 +122,72 @@
      5
     ],
     "peak_ma_by_rail": {
-     "3.3": 0.0036,
-     "5": 75
+     "3.3": 1.5,
+     "5": 120
     },
-    "peak_w": 0.375,
+    "peak_w": 0.605,
     "duty": 0.013333333333333334,
-    "avg_ma": 2.7422,
-    "runtime_h": 350.1
+    "avg_ma": 3.4667,
+    "runtime_h": 230.8,
+    "wires": [
+     {
+      "rail_v": 3.3,
+      "amps": 0.002,
+      "awg": 28
+     },
+     {
+      "rail_v": 5.0,
+      "amps": 0.12,
+      "awg": 28
+     }
+    ]
    },
-   "electronics box": {}
+   "electronics enclosure": {}
   },
+  "breakdown_items": [
+   {
+    "name": "sensors",
+    "block": "sensing"
+   },
+   {
+    "name": "frame or structure",
+    "block": "structure"
+   },
+   {
+    "name": "controller",
+    "block": "controller"
+   },
+   {
+    "name": "power",
+    "block": "power"
+   },
+   {
+    "name": "electronics enclosure",
+    "block": "enclosure"
+   }
+  ],
   "assumptions": [
+   {
+    "key": "sensor_active_ma",
+    "value": 1.5,
+    "unit": "mA",
+    "why": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: its listing states no active ma; small digital sensor boards draw about a milliamp measuring",
+    "source": ""
+   },
+   {
+    "key": "controller_active_ma",
+    "value": 120,
+    "unit": "mA",
+    "why": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
+    "source": ""
+   },
+   {
+    "key": "controller_sleep_ua",
+    "value": 150,
+    "unit": "A",
+    "why": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "source": ""
+   },
    {
     "key": "awake_s_per_reading",
     "value": 4.0,
@@ -171,13 +226,13 @@
   ],
   "not_grounded": [],
   "layout": {
-   "material": "petg",
+   "material": "pla",
    "lid": "screws",
    "ports_face": "front",
    "mount": "none",
    "vents": true,
    "_source": {
-    "material": "model",
+    "material": "model (agrees with the rules)",
     "lid": "model (agrees with the rules)",
     "ports_face": "model",
     "mount": "model",
@@ -185,19 +240,19 @@
    }
   },
   "pins": {
-   "board": "Seeed Studio XIAO ESP32C3",
+   "board": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))",
    "board_id": "xiao-esp32c3",
    "pins": [
     {
      "block": "sensing",
-     "device": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+     "device": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
      "signal": "SDA",
      "pin": "D4",
      "bus": "I2C (shared)"
     },
     {
      "block": "sensing",
-     "device": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+     "device": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
      "signal": "SCL",
      "pin": "D5",
      "bus": "I2C (shared)"
@@ -212,40 +267,32 @@
     "name": "enclosure_box",
     "title": "printed enclosure box",
     "sub": "enclosure",
-    "material": "petg",
+    "material": "pla",
     "qty": 1,
     "step": 2,
     "color": "#2d9cdb",
     "pos": [
      0,
-     -107.9,
+     -96.4,
      0
     ],
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     90.2,
-     61.0,
-     24.0
+     66.5,
+     38.0,
+     66.0
     ],
     "outer_mm": [
-     95.0,
-     65.8,
-     26.4
+     71.3,
+     42.8,
+     68.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
      {
-      "what": "USB",
-      "face": "front",
-      "size_mm": [
-       14,
-       9
-      ]
-     },
-     {
-      "what": "cable: Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+      "what": "cable: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
       "face": "front",
       "d_mm": 7
      },
@@ -256,16 +303,16 @@
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "<workdir>\\replay\\weather\\cad\\enclosure_box.step",
-    "stl_file": "<workdir>\\replay\\weather\\cad\\enclosure_box.stl",
-    "volume_cm3": 36.24,
-    "mass_g": 45.3,
-    "price_each": 1.09,
+    "step_file": "runs\\replay-general-weather\\cad\\enclosure_box.step",
+    "stl_file": "runs\\replay-general-weather\\cad\\enclosure_box.stl",
+    "volume_cm3": 53.6,
+    "mass_g": 63.5,
+    "price_each": 1.52,
     "infill": 0.25,
     "bbox_mm": [
-     95.0,
-     65.8,
-     26.4
+     71.3,
+     42.8,
+     68.4
     ],
     "wall_measured_mm": 2.0
    },
@@ -273,28 +320,28 @@
     "name": "enclosure_lid",
     "title": "printed enclosure lid",
     "sub": "enclosure",
-    "material": "petg",
+    "material": "pla",
     "qty": 1,
     "step": 6,
     "color": "#56ccf2",
     "pos": [
      0,
-     -107.9,
-     26.4
+     -96.4,
+     68.4
     ],
     "rot": 0.0,
     "kind": "print",
     "lid_t_mm": 2.4,
     "screw_clearance_mm": 3.4,
-    "step_file": "<workdir>\\replay\\weather\\cad\\enclosure_lid.step",
-    "stl_file": "<workdir>\\replay\\weather\\cad\\enclosure_lid.stl",
-    "volume_cm3": 16.3,
-    "mass_g": 20.4,
-    "price_each": 0.49,
+    "step_file": "runs\\replay-general-weather\\cad\\enclosure_lid.step",
+    "stl_file": "runs\\replay-general-weather\\cad\\enclosure_lid.stl",
+    "volume_cm3": 8.06,
+    "mass_g": 10.0,
+    "price_each": 0.24,
     "infill": 0.25,
     "bbox_mm": [
-     95.0,
-     65.8,
+     71.3,
+     42.8,
      5.4
     ],
     "wall_measured_mm": 2.4
@@ -302,8 +349,8 @@
    {
     "name": "radiation_shield",
     "title": "printed multi-plate radiation shield (print in white)",
-    "sub": "radiation shield",
-    "material": "petg",
+    "sub": "frame or structure",
+    "material": "pla",
     "qty": 1,
     "step": 5,
     "color": "#f2f2f2",
@@ -317,11 +364,11 @@
     "plates": 6,
     "plate_gap_mm": 12.0,
     "diameter_mm": 100.0,
-    "step_file": "<workdir>\\replay\\weather\\cad\\radiation_shield.step",
-    "stl_file": "<workdir>\\replay\\weather\\cad\\radiation_shield.stl",
+    "step_file": "runs\\replay-general-weather\\cad\\radiation_shield.step",
+    "stl_file": "runs\\replay-general-weather\\cad\\radiation_shield.stl",
     "volume_cm3": 113.85,
-    "mass_g": 142.3,
-    "price_each": 3.41,
+    "mass_g": 141.2,
+    "price_each": 3.39,
     "infill": 0.25,
     "bbox_mm": [
      100.5,
@@ -349,7 +396,7 @@
     "label": "Battery runtime",
     "words": "runs on battery for a week",
     "rule": ">= 168 h",
-    "measured": 350.1,
+    "measured": 230.8,
     "unit": "h",
     "by": "battery runtime at the average current",
     "ok": true,
@@ -384,25 +431,25 @@
     "rule": "present",
     "measured": "yes",
     "unit": "",
-    "by": "controller Seeed Studio XIAO ESP32C3 has Wi-Fi",
+    "by": "controller Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)) has Wi-Fi",
     "ok": true,
     "source": "rules"
    },
    {
     "id": "FUNC-SENSORS",
     "label": "Function: sensors",
-    "words": "measure the weather values the request names",
+    "words": "measures what the request names",
     "rule": "a part that does it, passing its checks",
-    "measured": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+    "measured": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
     "unit": "",
     "by": "sensing",
     "ok": true,
     "source": "breakdown"
    },
    {
-    "id": "FUNC-RADIATION-SHIELD",
-    "label": "Function: radiation shield",
-    "words": "keeps sun and rain off the sensor while air flows past it, so it reads air temperature",
+    "id": "FUNC-FRAME-OR-STRUCTURE",
+    "label": "Function: frame or structure",
+    "words": "carries the loads and holds the other parts where they work",
     "rule": "printed parts that pass their strength and print checks",
     "measured": "printed multi-plate radiation shield (print in white)",
     "unit": "",
@@ -411,96 +458,272 @@
     "source": "breakdown"
    }
   ],
-  "unpriced": []
+  "unpriced": [],
+  "fit": [],
+  "erc": [
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": true,
+    "severity": "info",
+    "sub": "sensors",
+    "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
+    "detail": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V"
+   },
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": false,
+    "severity": "warn",
+    "sub": "controller",
+    "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))",
+    "detail": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page"
+   },
+   {
+    "id": "ERC-RAIL-CURRENT",
+    "what": "what every rail must deliver is within what its source is rated for, derated",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))",
+    "detail": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Ste: 0.12 A on the low rails against 1.2 A x 0.8"
+   },
+   {
+    "id": "ERC-RAIL-CURRENT",
+    "what": "what every rail must deliver is within what its source is rated for, derated",
+    "ok": false,
+    "severity": "warn",
+    "sub": "power",
+    "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))",
+    "detail": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak"
+   },
+   {
+    "id": "ERC-PIN-BUDGET",
+    "what": "the controller has the pins and buses the design wires to it",
+    "ok": true,
+    "severity": "info",
+    "sub": "controller",
+    "part": null,
+    "detail": "2 signals, each on its own pin of the Waveshare ESP32-C3 Mini Dev Board, Based"
+   },
+   {
+    "id": "ERC-I2C-ADDRESS",
+    "what": "no two parts on one I2C bus answer at the same address",
+    "ok": true,
+    "severity": "info",
+    "sub": "sensors",
+    "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
+    "detail": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri at 0x76, 0x77"
+   },
+   {
+    "id": "ERC-LITHIUM-PROTECTION",
+    "what": "a lithium cell has protection against over-discharge, overcharge and short circuit",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))",
+    "detail": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: the charger board's listing states protection"
+   },
+   {
+    "id": "ERC-CONNECTOR-CURRENT",
+    "what": "each power connector is rated for the current through it",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop))",
+    "detail": "TP4056 USB-C 1A Li-Ion Charger & Protect: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A"
+   },
+   {
+    "id": "ERC-CONNECTOR-CURRENT",
+    "what": "each power connector is rated for the current through it",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))",
+    "detail": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V : dupont rated 3 A (2.54 mm crimp housings (Molex KK 254 / dupont style): 3 A per contact); the build draws 0.12 A"
+   },
+   {
+    "id": "ERC-WIRE-GAUGE",
+    "what": "each power wire is thick enough for the current it carries",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": null,
+    "detail": "3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+   },
+   {
+    "id": "ERC-WIRE-GAUGE",
+    "what": "each power wire is thick enough for the current it carries",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": null,
+    "detail": "5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+   },
+   {
+    "id": "ERC-RUNTIME",
+    "what": "the battery lasts as long as the request asks",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": null,
+    "detail": "runtime 230.8 h against 168 h asked"
+   }
+  ],
+  "verification": {
+   "verified": true,
+   "table": {
+    "sensors": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "pass",
+     "mechanical": "warn",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "frame or structure": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "controller": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "warn",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "power": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "pass",
+     "fit": "not run",
+     "electrical": "warn",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "electronics enclosure": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "(design)": {
+     "requirements": "pass",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "pass",
+     "firmware": "warn",
+     "record": "pass"
+    }
+   }
+  }
  },
  "bom": [
   {
    "ref": "sensor",
-   "name": "Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652)",
+   "name": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
    "qty": 1,
-   "unit_price": 14.95,
+   "unit_price": 1.91,
    "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/2652",
+   "source": "https://www.pfdeal.com/products/bme280-3-3v-5v-digital-sensor-temperature-humidity-barometric-pressure-sensor-module-i2c-spi-1-8-5v-bme280-sensor-module?variant=33038720696395&_gsid=En3jPVvHdy9J&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "part of the cheapest set that covers the quantities; this one: humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads",
-   "total": 14.95
+   "note": "measures humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads",
+   "total": 1.91
   },
   {
    "ref": "controller board",
-   "name": "Seeed Studio XIAO ESP32C3",
+   "name": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))",
    "qty": 1,
-   "unit_price": 4.9,
+   "unit_price": 3.69,
    "mass_g": 0.0,
-   "source": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
+   "source": "https://www.robotshop.com/products/waveshare-esp32-c3-mini-dev-board-based-on-esp32-c3fn4-160mhz-24ghz-wi-fi-bluetooth-5-no-headers?variant=51841197572460&_gsid=Z6mW4ZJHnEWQ&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "cheapest board with the pins, buses and radio needed",
-   "total": 4.9
+   "total": 3.69
   },
   {
    "ref": "battery",
-   "name": "Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258)",
+   "name": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))",
    "qty": 1,
-   "unit_price": 9.95,
-   "mass_g": 23,
-   "source": "https://www.adafruit.com/product/258",
+   "unit_price": 2.8,
+   "mass_g": 19.0,
+   "source": "https://ydlbattery.com/products/3-7v-1000mah-102050-lithium-polymer-ion-battery?variant=42093651787929&_gsid=ysQRJwQDpedh&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "lasts 350 h at 2.74 mA average",
-   "total": 9.95
+   "note": "lasts 231 h at 3.47 mA average",
+   "total": 2.8
   },
   {
    "ref": "charger",
-   "name": "Adafruit Micro-Lipo Charger for LiPoly, USB Type-C (#4410)",
+   "name": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop))",
    "qty": 1,
-   "unit_price": 5.95,
+   "unit_price": 2.99,
    "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/4410",
+   "source": "https://diy500amp.com/products/tp4056-usb-c-1a-li-ion-charger-protection-board?variant=42973020782663&_gsid=qvK32abR74tH&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "charges the cell over USB, with protection",
-   "total": 5.95
+   "total": 2.99
   },
   {
    "ref": "5 V boost",
-   "name": "Pololu 5V Step-Up Voltage Regulator U3V40F5 (#4012)",
+   "name": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))",
    "qty": 1,
-   "unit_price": 9.95,
-   "mass_g": 1.5,
-   "source": "https://www.pololu.com/product/4012",
+   "unit_price": 1.23,
+   "mass_g": 0.0,
+   "source": "https://eletechsup.com/products/mini-dc-dc-1-2a-3v-3-3v-3-7v-4-5v-to-5v-9v-12v-step-up-current-mode-pwm-converter-dc-voltage-inverter?variant=46474309566621&_gsid=dP8Aog75GvF4&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "5 V for the 5 V parts from the 3.7 V cell",
-   "total": 9.95
+   "total": 1.23
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PETG, 45 g)",
+   "name": "printed enclosure box (PLA, 64 g)",
    "qty": 1,
-   "unit_price": 1.09,
-   "mass_g": 45.3,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 1.52,
+   "mass_g": 63.5,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.09
+   "total": 1.52
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PETG, 20 g)",
+   "name": "printed enclosure lid (PLA, 10 g)",
    "qty": 1,
-   "unit_price": 0.49,
-   "mass_g": 20.4,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 0.24,
+   "mass_g": 10.0,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.49
+   "total": 0.24
   },
   {
    "ref": "radiation_shield",
-   "name": "printed multi-plate radiation shield (print in white) (PETG, 142 g)",
+   "name": "printed multi-plate radiation shield (print in white) (PLA, 141 g)",
    "qty": 1,
-   "unit_price": 3.41,
-   "mass_g": 142.3,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 3.39,
+   "mass_g": 141.2,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 3.41
+   "total": 3.39
   },
   {
    "ref": "M3 HEAT-SET INSERT",
@@ -525,43 +748,47 @@
    "total": 2.38
   }
  ],
- "cost_usd": 59.02,
+ "cost_usd": 26.1,
  "checks": [
   {
    "id": "SEL-SENSORS-COVER",
    "ok": true,
-   "message": "sensors: Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652) measure temperature, humidity, pressure",
+   "message": "sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) measure temperature, humidity, pressure",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "sensors"
   },
   {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Seeed Studio XIAO ESP32C3: 2 GPIO and 0 ADC needed",
+   "message": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): 2 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "controller"
   },
   {
    "id": "SEL-POWER",
    "ok": true,
-   "message": "Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258): 350 h at 2.74 mA average (asked 168 h)",
+   "message": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)): 231 h at 3.47 mA average (asked 168 h)",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "power"
   },
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 95 x 65.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 71.3 x 42.8 x 68.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-ENCLOSURE_BOX",
@@ -570,7 +797,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-ENCLOSURE_BOX",
@@ -579,16 +807,18 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 95 x 65.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 71.3 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-ENCLOSURE_LID",
@@ -597,7 +827,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-ENCLOSURE_LID",
@@ -606,7 +837,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-RADIATION_SHIELD",
@@ -615,7 +847,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-RADIATION_SHIELD",
@@ -624,7 +857,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-RADIATION_SHIELD",
@@ -633,7 +867,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-FIT-BOARDS",
@@ -642,7 +877,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-HOLES",
@@ -651,7 +887,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-INT",
@@ -660,36 +897,161 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 3/10: The cylindrical sensor housing lacks a defined top cap or mounting interface, making it impossible to seal or attach the electronics.; The blue enclosure has no visible mounting points, screws, or alignment features for the cylindrical unit.; The internal layout of the blue box shows components with no clear separation or standoff spacing, risking short circuits.; The green component (likely a battery) is placed directly on top of other components without any protective housing or thermal management.; The overall design lacks a clear assembly sequence, as the parts do not interlock or fit together in a logical manner.",
+   "message": "vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.",
    "stage": "review",
    "severity": "warn",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-1",
+   "ok": true,
+   "message": "sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-2",
+   "ok": false,
+   "message": "controller: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+   "stage": "electrical",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-RAIL-CURRENT-3",
+   "ok": true,
+   "message": "power: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Ste: 0.12 A on the low rails against 1.2 A x 0.8",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-RAIL-CURRENT-4",
+   "ok": false,
+   "message": "power: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak",
+   "stage": "electrical",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-PIN-BUDGET-5",
+   "ok": true,
+   "message": "controller: 2 signals, each on its own pin of the Waveshare ESP32-C3 Mini Dev Board, Based",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-I2C-ADDRESS-6",
+   "ok": true,
+   "message": "sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri at 0x76, 0x77",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-LITHIUM-PROTECTION-7",
+   "ok": true,
+   "message": "power: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: the charger board's listing states protection",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-8",
+   "ok": true,
+   "message": "power: TP4056 USB-C 1A Li-Ion Charger & Protect: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-9",
+   "ok": true,
+   "message": "power: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V : dupont rated 3 A (2.54 mm crimp housings (Molex KK 254 / dupont style): 3 A per contact); the build draws 0.12 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-WIRE-GAUGE-10",
+   "ok": true,
+   "message": "power: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-WIRE-GAUGE-11",
+   "ok": true,
+   "message": "power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-RUNTIME-12",
+   "ok": true,
+   "message": "power: runtime 230.8 h against 168 h asked",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
   }
  ],
  "files": {
-  "render_iso": "<workdir>\\replay\\weather\\renders\\assembly_iso.png",
-  "render_front": "<workdir>\\replay\\weather\\renders\\assembly_front.png",
-  "render_top": "<workdir>\\replay\\weather\\renders\\assembly_top.png",
-  "render_exploded": "<workdir>\\replay\\weather\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "<workdir>\\replay\\weather\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "<workdir>\\replay\\weather\\renders\\part_enclosure_lid.png",
-  "render_part_radiation_shield": "<workdir>\\replay\\weather\\renders\\part_radiation_shield.png",
-  "firmware": "<workdir>\\replay\\weather\\firmware\\firmware.ino",
-  "report": "<workdir>\\replay\\weather\\project_report.pdf",
-  "build_book": "<workdir>\\replay\\weather\\manual\\build_book.pdf"
+  "render_iso": "runs\\replay-general-weather\\renders\\assembly_iso.png",
+  "render_front": "runs\\replay-general-weather\\renders\\assembly_front.png",
+  "render_top": "runs\\replay-general-weather\\renders\\assembly_top.png",
+  "render_exploded": "runs\\replay-general-weather\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "runs\\replay-general-weather\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "runs\\replay-general-weather\\renders\\part_enclosure_lid.png",
+  "render_part_radiation_shield": "runs\\replay-general-weather\\renders\\part_radiation_shield.png",
+  "firmware": "runs\\replay-general-weather\\firmware\\firmware.ino",
+  "report": "runs\\replay-general-weather\\project_report.pdf",
+  "build_book": "runs\\replay-general-weather\\manual\\build_book.pdf",
+  "parts": "runs\\replay-general-weather\\parts.md",
+  "verification": "runs\\replay-general-weather\\verification.md",
+  "design_review": "runs\\replay-general-weather\\design_review.md"
  },
  "breakdown": [
   {
    "name": "sensors",
    "block": "sensing",
-   "purpose": "measure the weather values the request names",
-   "origin": "archetype: weather station; model agrees",
+   "purpose": "measures what the request names",
+   "origin": "rules: request words; model agrees",
    "required": true,
    "shape": null,
    "params": {
@@ -699,37 +1061,12 @@
      "pressure"
     ]
    },
-   "model_name": "sensor_board",
+   "model_name": "sensor_array",
    "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/Stevenson_screen": [
-      "thermometer",
-      "hygrometer",
-      "barometer",
-      "temperature",
-      "humidity",
-      "pressure"
-     ],
-     "https://en.wikipedia.org/wiki/Weather_station": [
-      "thermometer",
-      "hygrometer",
-      "barometer",
-      "sensor",
-      "temperature",
-      "humidity",
-      "pressure",
-      "sensors"
-     ]
-    },
+    "status": "not named in the sources read",
+    "found": {},
     "terms": [
-     "thermometer",
-     "hygrometer",
-     "barometer",
      "sensor",
-     "temperature",
-     "humidity",
-     "pressure",
      "sensors"
     ]
    },
@@ -746,89 +1083,40 @@
    }
   },
   {
-   "name": "radiation shield",
+   "name": "frame or structure",
    "block": "structure",
-   "purpose": "keeps sun and rain off the sensor while air flows past it, so it reads air temperature",
-   "origin": "archetype: weather station; model agrees",
+   "purpose": "carries the loads and holds the other parts where they work",
+   "origin": "rules: an air-temperature sensor in the open needs a ventilated radiation shield so sunlight does not heat it (WMO No. 8, Part I, Ch. 2); model agrees",
    "required": true,
    "shape": "radiation_shield",
    "params": {},
    "model_name": "housing",
    "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/Stevenson_screen": [
-      "shelter",
-      "screen",
-      "shield",
-      "radiation"
-     ],
-     "https://en.wikipedia.org/wiki/Weather_station": [
-      "shelter",
-      "screen",
-      "radiation"
-     ]
-    },
+    "status": "not named in the sources read",
+    "found": {},
     "terms": [
-     "shelter",
-     "screen",
-     "shield",
      "frame",
      "housing",
      "mount",
      "stand",
-     "radiation"
+     "structure"
     ]
    },
-   "args": {
-    "height_mm": {
-     "value": 100.0,
-     "source": "estimate",
-     "words": "standard size for a small weather station sensor"
-    },
-    "load_kg": {
-     "value": 0.5,
-     "source": "estimate",
-     "words": "weight of the sensor and radiation shield assembly"
-    },
-    "reach_mm": {
-     "value": 50.0,
-     "source": "estimate",
-     "words": "distance from mounting bracket to sensor center"
-    },
-    "safety_factor": {
-     "value": 2.0,
-     "source": "estimate",
-     "words": "standard safety margin for outdoor weather equipment"
-    }
-   }
+   "args": {}
   },
   {
    "name": "controller",
    "block": "controller",
-   "purpose": "reads the sensors on a schedule and sends or stores the readings",
-   "origin": "archetype: weather station; model agrees",
+   "purpose": "reads the inputs and drives the outputs; runs the firmware",
+   "origin": "rules: something reads the sensors and drives the motors; model agrees",
    "required": true,
    "shape": null,
    "params": {},
    "model_name": "microcontroller",
    "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/Stevenson_screen": [
-      "data"
-     ],
-     "https://en.wikipedia.org/wiki/Weather_station": [
-      "data",
-      "record",
-      "computer",
-      "software"
-     ]
-    },
+    "status": "not named in the sources read",
+    "found": {},
     "terms": [
-     "logger",
-     "data",
-     "record",
      "microcontroller",
      "controller",
      "computer",
@@ -840,66 +1128,45 @@
   {
    "name": "power",
    "block": "power",
-   "purpose": "battery or supply sized for the runtime",
-   "origin": "archetype: weather station; model agrees",
+   "purpose": "supplies every rail for as long as the request asks",
+   "origin": "rules: the electronics need a supply; model agrees",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "battery_pack",
+   "model_name": "battery",
    "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/Stevenson_screen": [
-      "solar"
-     ],
-     "https://en.wikipedia.org/wiki/Weather_station": [
-      "solar"
-     ]
-    },
+    "status": "not named in the sources read",
+    "found": {},
     "terms": [
-     "power",
-     "solar",
      "battery",
+     "power",
      "supply"
     ]
    },
    "args": {
-    "duty": {
-     "value": 0.05,
-     "source": "estimate",
-     "words": "logging every 5 minutes with minimal processing between logs"
-    },
     "runtime_h": {
      "value": 168.0,
-     "source": "estimate",
-     "words": "one week"
+     "source": "request",
+     "words": "a week"
     }
    }
   },
   {
-   "name": "electronics box",
+   "name": "electronics enclosure",
    "block": "enclosure",
-   "purpose": "weatherproof box for the electronics",
-   "origin": "archetype: weather station",
+   "purpose": "holds and protects the electronics, with openings for ports, controls, sensors and air",
+   "origin": "rules: the electronics need a box",
    "required": true,
    "shape": null,
    "params": {},
    "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/Stevenson_screen": [
-      "enclosure",
-      "box"
-     ],
-     "https://en.wikipedia.org/wiki/Weather_station": [
-      "box"
-     ]
-    },
+    "status": "not named in the sources read",
+    "found": {},
     "terms": [
      "enclosure",
-     "box",
      "housing",
-     "case"
+     "case",
+     "box"
     ]
    }
   }
@@ -911,23 +1178,23 @@
    "part": "sensor",
    "function": "the cheapest sensor that covers the quantity, range and accuracy",
    "model": "named by the model",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
-   "subassembly": "radiation shield",
+   "subassembly": "frame or structure",
    "block": "structure",
    "part": "printed frame",
    "function": "the load path: sized from the forces on it by beam bending",
-   "model": "not in the model's list",
-   "validation": "named in source"
+   "model": "named by the model",
+   "validation": "not named in the sources read"
   },
   {
-   "subassembly": "radiation shield",
+   "subassembly": "frame or structure",
    "block": "structure",
    "part": "fasteners",
    "function": "join the printed parts and hold bought parts to them",
    "model": "not in the model's list",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "controller",
@@ -935,7 +1202,7 @@
    "part": "microcontroller board",
    "function": "the cheapest board with the pins, buses and radio the design needs",
    "model": "named by the model",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "power",
@@ -954,7 +1221,7 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "electronics box",
+   "subassembly": "electronics enclosure",
    "block": "enclosure",
    "part": "printed box and lid",
    "function": "walls, standoffs and lid drawn around the chosen boards",
@@ -962,7 +1229,7 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "electronics box",
+   "subassembly": "electronics enclosure",
    "block": "enclosure",
    "part": "screws and inserts",
    "function": "hold the lid and the boards",

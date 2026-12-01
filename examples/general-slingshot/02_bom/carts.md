@@ -4,7 +4,6 @@ The shop page each price was read from. Benchwright does not sign in or buy: ope
 
 | Part | Qty | Price | Page |
 |---|---|---|---|
-| SimpleShot Premium latex tube 1745, 10 m | 1 | $8.99 | https://simple-shot.com/products/premium-latex-tube |
-| SimpleShot Pit Microfiber Slingshot Pouch, 12-pack (Large, for 3/8 in ammo) | 1 | $3.74 | https://simple-shot.com/products/pit-microfiber-pouch-by-simpleshot-12-pack |
-| Liberty Safety 1715C iNOX Fuse I Rimless safety glasses, clear lens (Full Source) | 1 | $1.19 | https://www.fullsource.com/liberty-safety-1715c/ |
-| 3/8" (9.5 mm) steel slingshot ammo, 75-count (Keep Shooting) | 1 | $5.00 | https://www.keepshooting.com/3-8-steel-slingshot-ammo.html |
+| 1745 High Performance Latex Slingshot Looped Tube Band with Bowstring Natural (Armament Mfg. (Shop)) | 1 | $6.00 | https://armamentmfg.com/products/1745-high-performance-latex-slingshot-looped-tube-band-with-bowstring-natural?variant=44793722241078&_gsid=jUcq1LJdpoeN&utm_source=shopify&utm_medium=catalog |
+| Slingshots Pouches, Ultra Fiber Leather Slingshots Ball Pouch (Amazon) | 1 | $5.69 | https://www.amazon.com/dp/B0FY3BBJT2 |
+| 1mm-10mm Carbon Steel Ball Bearings Catapult/Slingshot Ammo Smooth Solid Balls (HomeDIYer (Shop)) | 1 | $1.84 | https://homediyer.com/products/carbon-steel-ball-bearings-slingshot-ammo-1mm-10mm?variant=52409845973266&_gsid=Xjt4tZfMrQgo&utm_source=shopify&utm_medium=catalog |

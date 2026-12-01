@@ -1,0 +1,43 @@
+{
+ "_about": "How each kind of actuator is sized and what its listing must state. A block's sizer works out the load (a torque, a force, a speed) with engcalc, then the actuator must meet it with these margins. Every margin carries its reason. Bought live: the listing must state each key in 'states', or another listing of the same product must.",
+ "kinds": {
+  "stepper": {
+   "role": "stepper motor", "query": "nema 17 stepper motor", "states": ["holding_torque_ncm", "rated_current_a", "step_deg"],
+   "torque_at_speed_fraction": 0.5,
+   "torque_at_speed_why": "a hybrid stepper's pull-out torque falls with speed; at the low speeds of a slider or turntable about half the holding torque is available (makers' torque-speed curves, e.g. Oriental Motor PKP series)",
+   "safety_factor": 2.0, "safety_factor_why": "torque margin over the worked-out need: stepper torque falls with speed, supply voltage and temperature, and a stepper that stalls loses its position",
+   "microsteps": 16, "microsteps_why": "1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins)",
+   "driver_current_fraction": 0.7, "driver_current_why": "a chopper driver set to 70 % of the motor's rated current keeps most of the torque and runs cooler (Pololu A4988 current-limit guide)"},
+  "geared_stepper": {
+   "role": "geared stepper", "query": "28byj-48 stepper motor uln2003", "states": ["steps_per_rev_output"],
+   "torque_at_speed_fraction": 1.0, "safety_factor": 2.0,
+   "safety_factor_why": "torque margin over the worked-out need",
+   "pull_in_note": "the pull-in torque its listing states is the torque at its own rated speed"},
+  "dc_gear": {
+   "role": "gear motor", "query": "dc gear motor", "states": ["stall_torque_ncm", "no_load_rpm"],
+   "torque_fraction": 0.4, "torque_why": "a brushed DC motor runs efficiently and cool well below stall: size it to work at no more than 40 % of its stall torque (peak power is at 50 %, peak efficiency well below)",
+   "speed_fraction": 0.7, "speed_why": "under load it turns at about 70 % of its no-load speed",
+   "driver_stall_fraction": 0.5, "driver_why": "the driver carries half the stall current continuously; the stall current flows only at start"},
+  "servo": {
+   "role": "servo", "query": "metal gear servo", "states": ["stall_torque_ncm"],
+   "safety_factor": 2.0, "safety_factor_why": "a hobby servo's stall torque is the most it can give at standstill; run it at half or less so it holds position without overheating",
+   "full_turn_deg": 360},
+  "linear_actuator": {
+   "role": "linear actuator", "query": "12v linear actuator", "states": ["force_n", "stroke_mm"],
+   "safety_factor": 1.5, "safety_factor_why": "the rated force is at its rated duty; a 1.5 x margin covers friction and side load",
+   "duty_note": "most 12 V actuators are rated for about 20 % duty (makers' datasheets)"},
+  "solenoid": {
+   "role": "solenoid", "query": "push pull solenoid", "states": ["force_n", "stroke_mm"],
+   "safety_factor": 1.5, "safety_factor_why": "a solenoid's force falls steeply with stroke; the stated force is usually at the shortest stroke"},
+  "pump": {
+   "role": "pump", "query": "dc water pump", "states": ["flow_l_min"],
+   "head_note": "a centrifugal pump must state its head; a peristaltic pump's flow is set by its rotor speed for small lifts"},
+  "fan": {
+   "role": "fan", "query": "5v dc cooling fan", "states": ["airflow_cfm"]},
+  "heater": {
+   "role": "heater pad", "query": "heating pad", "states": ["power_w", "voltage_v"],
+   "safety_factor": 1.5, "safety_factor_why": "1.5 x the steady heat loss so it warms up in reasonable time"},
+  "bldc": {
+   "role": "motor", "rules": "rules/lift.json", "note": "a propeller drive is sized by the lift block from measured propeller data"}
+ }
+}

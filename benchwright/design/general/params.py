@@ -148,10 +148,12 @@ def gate(block: str, args: list, request: str) -> tuple[dict, list[str]]:
         if not isinstance(v, (int, float)) or not (lo <= v <= hi):
             notes.append(f"{block}: the planner gave {name} = {v!r}, outside {lo:g} to {hi:g} {unit}; dropped")
             continue
+        # a number reaches the design only when the request states it: a model's estimate is never used, the
+        # sizer's stated default (listed under assumptions in the report) stands instead
         src = a.get("source", "estimate")
-        if src == "request" and not _in_request(float(v), unit, str(a.get("words") or ""), request):
-            notes.append(f"{block}: {name} = {v:g} {unit} is not in the request with that unit; kept as the "
-                         "planner's estimate")
-            src = "estimate"
+        if src != "request" or not _in_request(float(v), unit, str(a.get("words") or ""), request):
+            notes.append(f"{block}: the planner proposed {name} = {v:g} {unit}, which the request does not state; "
+                         "not used (the design keeps its listed default)")
+            continue
         out[name] = {"value": float(v), "source": src, "words": str(a.get("words") or "")[:120]}
     return out, notes

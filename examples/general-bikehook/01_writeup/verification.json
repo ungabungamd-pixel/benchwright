@@ -1,0 +1,146 @@
+{
+ "verified": true,
+ "stages": [
+  "requirements",
+  "sizing",
+  "parts",
+  "fit",
+  "electrical",
+  "mechanical",
+  "firmware",
+  "record"
+ ],
+ "table": {
+  "frame or structure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "wall fixings": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "(design)": {
+   "requirements": "pass",
+   "sizing": "pass",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "warn",
+   "firmware": "not run",
+   "record": "pass"
+  }
+ },
+ "findings": {
+  "frame or structure": {},
+  "wall fixings": {
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "wood screws: Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, (standard stock)",
+     "source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
+     "part": null
+    }
+   ]
+  },
+  "(design)": {
+   "requirements": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-LOAD Load it carries or holds: 15.0 against >= 15 kg",
+     "source": "printed structure sized by beam bending; screws by withdrawal",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-WALL Feature: wall: yes against present",
+     "source": "wall tabs or the wall bracket",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-FRAME-OR-STRUCTURE Function: frame or structure: printed wall hook (print on its side) against printed parts that pass their strength and print checks",
+     "source": "structure",
+     "part": null
+    }
+   ],
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-FIXINGS: Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 227 N it takes",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-BRACKET: printed wall hook (print on its side): 40 x 96 x 190 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-BRACKET: printed wall hook (print on its side): 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-BRACKET: printed wall hook (print on its side): thinnest measured wall 5.01 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-INT: no two placed parts overlap",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 2/10: The vertical support beam has no visible mounting holes or attachment points to the wall.; The horizontal arm is extremely thin and lacks sufficient material thickness to support a 15 kg load without bending.; The connection between the vertical and horizontal parts appears to be a simple notch, which is structurally weak and prone to failure under load.; There are no visible mounting brackets or reinforcement plates to distribute the weight to the wall anchors.; The overall proportions are unbalanced; the vertical support is too narrow relative to the load it must bear.",
+     "source": "review.py",
+     "part": null
+    }
+   ],
+   "record": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "rebuilt from the recorded listings",
+     "source": "picker cache",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "no model ran (rule fallbacks): nothing to record",
+     "source": "llm",
+     "part": null
+    }
+   ]
+  }
+ }
+}

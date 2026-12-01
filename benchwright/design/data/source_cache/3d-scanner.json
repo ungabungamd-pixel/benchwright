@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-28",
+ "checked": "2026-12-01",
  "hits": {
   "Base Wheels": {
    "found": {},
@@ -361,6 +361,18 @@
     "supply"
    ]
   },
+  "battery_pack": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
   "button": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
@@ -379,18 +391,11 @@
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "camera",
-     "photograph",
-     "image"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "camera",
-     "photograph",
      "image"
     ]
    },
    "terms": [
     "camera",
-    "photograph",
     "image"
    ]
   },
@@ -421,36 +426,94 @@
     "camera"
    ]
   },
+  "camera_module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "camera",
+     "image"
+    ]
+   },
+   "terms": [
+    "camera",
+    "image"
+   ]
+  },
   "controller": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "computer",
-     "software",
-     "control"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "computer",
-     "software",
-     "control",
-     "electronic"
+     "software"
     ]
    },
    "terms": [
-    "computer",
-    "software",
-    "control",
     "microcontroller",
     "controller",
-    "electronic"
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "distance_sensor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "sensor",
+     "distance"
+    ]
+   },
+   "terms": [
+    "sensor",
+    "distance"
+   ]
+  },
+  "electronics enclosure": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "case"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box"
+   ]
+  },
+  "frame or structure": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "frame",
+     "mount",
+     "structure"
+    ]
+   },
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "structure"
+   ]
+  },
+  "laser_range_finder": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "sensor",
+     "laser",
+     "range",
+     "finder"
+    ]
+   },
+   "terms": [
+    "sensor",
+    "laser",
+    "range",
+    "finder"
    ]
   },
   "laser_sensor": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "sensor",
-     "laser"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
      "laser"
     ]
    },
@@ -465,14 +528,10 @@
      "light",
      "led",
      "lighting"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "light"
     ]
    },
    "terms": [
     "light",
-    "illuminat",
     "led",
     "lighting"
    ]
@@ -500,6 +559,36 @@
     "electronic"
    ]
   },
+  "microcontroller": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "pc_board": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
   "power": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
@@ -507,32 +596,78 @@
     ]
    },
    "terms": [
-    "power",
     "battery",
+    "power",
     "supply"
+   ]
+  },
+  "power_supply": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "power"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "rotary axis": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "axis"
+    ]
+   },
+   "terms": [
+    "motor",
+    "rotat",
+    "turntable",
+    "rotary",
+    "axis"
+   ]
+  },
+  "scan_controller": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "scan_processor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/3D_scanning": [
+     "computer",
+     "software"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
    ]
   },
   "scanner_frame": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
-     "mount",
-     "position",
-     "tripod",
-     "frame"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "mount",
-     "position",
-     "tripod",
-     "frame"
+     "frame",
+     "mount"
     ]
    },
    "terms": [
-    "mount",
-    "position",
-    "tripod",
     "frame",
     "housing",
+    "mount",
     "stand"
    ]
   },
@@ -558,7 +693,6 @@
   }
  },
  "sources": [
-  "https://en.wikipedia.org/wiki/3D_scanning",
-  "https://en.wikipedia.org/wiki/Photogrammetry"
+  "https://en.wikipedia.org/wiki/3D_scanning"
  ]
 }

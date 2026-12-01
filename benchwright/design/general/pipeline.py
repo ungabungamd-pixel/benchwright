@@ -12,7 +12,7 @@ from typing import Callable
 from ..ledger import Ledger
 from ..state import BomLine, Design
 from . import breakdown as BD
-from . import catalog as K
+from . import stock as K
 from . import electrical as EL
 from . import housing as HS
 from . import requirements as RQ
@@ -28,7 +28,7 @@ def stage(ledger: Ledger, name: str, title: str = "") -> None:
     ledger.emit("stage", name=name, index=STAGES.index(name) + 1, of=len(STAGES), title=title or name)
 
 
-def _bom(design: Design, subs: list[dict], info: dict) -> None:
+def _bom(design: Design, subs: list[dict], info: dict, ctx=None) -> None:
     design.bom = []
     seen = {}
     for s in subs:
@@ -42,11 +42,12 @@ def _bom(design: Design, subs: list[dict], info: dict) -> None:
             if price is None:
                 note = "price not found on a page; " + note
             design.bom.append(BomLine(p["role"], p["name"], p["qty"], price or 0.0, p.get("mass_g") or 0.0,
-                                      p.get("source") or "catalog", p.get("kind", "buy"), note))
+                                      p.get("source") or "catalog", "run" if p.get("to_run") else p.get("kind", "buy"),
+                                      note))
     for p in info.get("parts", []):
         design.bom.append(BomLine(p["name"], p["title"] + f" ({p['material'].upper()}, {p['mass_g']:.0f} g)", p["qty"],
                                   p["price_each"], p["mass_g"],
-                                  "printed: filament mass x the catalog filament price", "print",
+                                  "printed: filament mass x the stock filament price", "print",
                                   f"{p['infill'] * 100:.0f} % infill"))
     # fasteners for what the CAD has: lid screws and inserts, board screws, feet
     hw = []
@@ -75,11 +76,57 @@ def _bom(design: Design, subs: list[dict], info: dict) -> None:
         if p:
             pack = (p.get("specs") or {}).get("pack_qty") or 1
             design.bom.append(BomLine(words.upper(), p["name"], 1, K.price(p), p.get("mass_g") or 0,
-                                      p.get("price_source") or "catalog", "hardware",
+                                      p.get("price_source") or "stock", "hardware",
                                       f"{n} used ({why}); a pack of {pack}"))
+            continue
+        pk = _buy_hardware(ctx, words, n) if ctx is not None else None
+        if pk is not None and pk.listing:
+            design.bom.append(BomLine(words.upper(), f"{pk.listing['title']} ({pk.listing['shop']})", pk.packs,
+                                      pk.unit_price or 0.0, 0, pk.listing["url"], "hardware",
+                                      f"{n} used ({why}); bought live"))
         else:
-            design.bom.append(BomLine(words.upper(), words + " (any)", n, 0.0, 0, "not in the catalog", "hardware",
+            design.bom.append(BomLine(words.upper(), words + " (any)", n, 0.0, 0, "no listing found", "hardware",
                                       f"price not found; {why}"))
+
+
+def _buy_hardware(ctx, words: str, n: int):
+    """A fastener the stock file does not carry, bought live: its thread and length must be stated."""
+    import re
+    from ...picker import Req, ReqSet
+    m = re.match(r"m(\d(?:\.\d)?)(?:x(\d+))?", words.replace(" ", ""))
+    if not m:
+        return None
+    reqs = [Req("thread_m", "==", float(m.group(1)), "mm", "the thread the design's holes are drawn for", "housing")]
+    if m.group(2):
+        reqs.append(Req("length_mm", "==", float(m.group(2)), "mm", "the length the design's holes are drawn for",
+                        "housing"))
+    q = f"M{m.group(1)} x {m.group(2)}mm screws" if m.group(2) else f"M{m.group(1)} screws assortment"
+    return ctx.buy(None, ReqSet("screws", q, reqs, qty=n, does=f"{n} {words} screws"))
+
+
+def make_picker(out: Path, llm, online: bool, ledger: Ledger, shops: list | None = None):
+    """The part picker for this run: the shops (Shop's catalog, then Amazon unless BENCHWRIGHT_SHOPS leaves it out),
+    recorded in the run's lookups.jsonl. A replay of a recorded run answers from that run's lookups only."""
+    import os
+    from ...picker import Picker
+    from ...picker.cache import Cache
+    from ...picker.shopcat import ShopCatalog
+    cassette = getattr(llm, "cassette", None)
+    if getattr(llm, "mode", "") == "replay" and cassette is not None:
+        cache = Cache(None, "replay", replay_from=Path(cassette).parent)
+    else:
+        cache = Cache(out, "live" if online else "offline")
+    want = [w.strip().lower() for w in os.environ.get("BENCHWRIGHT_SHOPS", "shop,amazon").split(",") if w.strip()]
+    if cache.mode == "replay":
+        want = ["shop", "amazon"]          # a replay answers from the recorded reads of every source, never the network
+    shop = ShopCatalog()
+    sources = [shop] if "shop" in want else []
+    if "amazon" in want:
+        from ...picker.amazon import Amazon
+        sources.append(Amazon(notify=lambda m: ledger.emit("note", msg=m)))
+    if shops is not None:                 # the shops a caller gives (a test's stub shops)
+        return Picker(list(shops), cache, ledger, proof_source=shops[0] if shops else None)
+    return Picker(sources, cache, ledger, proof_source=shop)
 
 
 def save(design: Design, ledger: Ledger, out: Path, extra: dict) -> None:
@@ -92,7 +139,8 @@ def save(design: Design, ledger: Ledger, out: Path, extra: dict) -> None:
 
 
 def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = None, online: bool | None = None,
-        lookup: bool = False, **_ignored) -> tuple[Design, Ledger, dict]:
+        shops: list | None = None,
+        **_ignored) -> tuple[Design, Ledger, dict]:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(sink)
@@ -124,7 +172,7 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
 
     stage(ledger, "selection", "actuators, sensors, controller and power")
     ctx = SL.Ctx(spec, ledger, design, llm, online)
-    ctx.shop_online = online or lookup          # one-time part lookups go to the shops (else the lookup cache only)
+    ctx.picker = make_picker(out, llm, True, ledger, shops)   # every part looked up live (a replay reads its own)
     subs = SL.run(ctx, bd["items"])
 
     stage(ledger, "housing", "enclosure and frame in CadQuery")
@@ -140,10 +188,13 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     RV.vision(ctx, llm, renders)
 
     pp = EL.plan(subs)
-    _bom(design, subs, info)
+    from . import erc as ERC
+    erc = ERC.check(ctx, subs, pp)                 # the electrical rule check (rules/electrical.json)
+    _bom(design, subs, info, ctx)
     design.parts = {s["name"]: [{k: p[k] for k in ("role", "id", "name", "qty", "unit_price", "why")} for p in s["parts"]]
                     for s in subs}
     design.numbers.update({"subassemblies": {s["name"]: s["numbers"] for s in subs},
+                           "breakdown_items": [{"name": s["name"], "block": s["block"]} for s in subs],
                            "assumptions": ctx.assumptions, "not_grounded": ctx.not_grounded,
                            "layout": {k: v for k, v in info["layout"].items()}, "pins": pp,
                            "printed": [{k: v for k, v in p.items() if k != "shape"} for p in info["parts"]],
@@ -168,6 +219,18 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     stage(ledger, "package", "report, build book, wiring, firmware")
     from . import outputs as GO
     GO.write_all(design, ctx, bd, pf, subs, info, pp, ledger, out)
+    GO.parts_md(design, subs, out / "parts.md", getattr(ctx, "fit", None))
+    design.numbers["fit"] = getattr(ctx, "fit", [])
+    design.files["parts"] = str(out / "parts.md")
+    from . import fcconfig as FC
+    fcw = FC.write(ctx, subs, out)
+    if fcw:
+        design.files.update({"firmware": fcw["file"], "firmware_setup": fcw["setup"]})
+        ledger.emit("note", msg=f"flight controller settings for {fcw['firmware']}: {fcw['settings']} settings")
+    design.numbers["erc"] = erc
+    from . import verify as VF                     # every stage for every sub-assembly: the hardware CI gates
+    vr = VF.run(design, ctx, subs, info, pp, erc, out)
+    ledger.emit("verification", verified=vr["verified"], table=vr["table"])
     ledger.emit("done", seconds=round(time.time() - t0, 1), cost_usd=design.cost(),
                 failed=[c.id for c in design.failed], unmet=[r["id"] for r in reqs if not r["ok"] and "gap" not in r], files=design.files)
     from .. import trace as TR

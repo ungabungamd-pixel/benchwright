@@ -1,0 +1,230 @@
+{
+ "checked": "2026-11-29",
+ "hits": {
+  "battery or supply": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+     "power"
+    ]
+   },
+   "terms": [
+    "power",
+    "battery",
+    "supply"
+   ]
+  },
+  "belt or lead screw": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Camera_dolly": [
+     "track",
+     "rail",
+     "dolly"
+    ]
+   },
+   "terms": [
+    "track",
+    "rail",
+    "slide",
+    "dolly",
+    "linear",
+    "belt",
+    "lead",
+    "screw"
+   ]
+  },
+  "buttons": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Camera_dolly": [
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+     "control"
+    ]
+   },
+   "terms": [
+    "control",
+    "button",
+    "buttons"
+   ]
+  },
+  "camera module": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Camera_dolly": [
+     "camera",
+     "image"
+    ],
+    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+     "camera",
+     "image"
+    ]
+   },
+   "terms": [
+    "camera",
+    "image",
+    "module"
+   ]
+  },
+  "carriage and wheels": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Camera_dolly": [
+     "track",
+     "rail",
+     "dolly",
+     "wheels"
+    ]
+   },
+   "terms": [
+    "track",
+    "rail",
+    "slide",
+    "dolly",
+    "linear",
+    "carriage",
+    "wheels"
+   ]
+  },
+  "fasteners": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+     "frame"
+    ]
+   },
+   "terms": [
+    "mount",
+    "tripod",
+    "stand",
+    "frame",
+    "housing",
+    "fasteners"
+   ]
+  },
+  "microcontroller board": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Camera_dolly": [
+     "control"
+    ],
+    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+     "control",
+     "motion",
+     "computer"
+    ]
+   },
+   "terms": [
+    "motor",
+    "control",
+    "motion",
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software",
+    "board"
+   ]
+  },
+  "motor": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Camera_dolly": [
+     "track",
+     "rail",
+     "dolly"
+    ]
+   },
+   "terms": [
+    "track",
+    "rail",
+    "slide",
+    "dolly",
+    "linear",
+    "motor"
+   ]
+  },
+  "motor driver": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Camera_dolly": [
+     "track",
+     "rail",
+     "dolly"
+    ]
+   },
+   "terms": [
+    "track",
+    "rail",
+    "slide",
+    "dolly",
+    "linear",
+    "motor",
+    "driver"
+   ]
+  },
+  "printed box and lid": {
+   "found": {},
+   "terms": [
+    "box",
+    "housing",
+    "enclosure",
+    "case",
+    "printed"
+   ]
+  },
+  "printed frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+     "frame"
+    ]
+   },
+   "terms": [
+    "mount",
+    "tripod",
+    "stand",
+    "frame",
+    "housing",
+    "printed"
+   ]
+  },
+  "rail": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Camera_dolly": [
+     "track",
+     "rail",
+     "dolly"
+    ]
+   },
+   "terms": [
+    "track",
+    "rail",
+    "slide",
+    "dolly",
+    "linear"
+   ]
+  },
+  "regulator or charger": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+     "power"
+    ]
+   },
+   "terms": [
+    "power",
+    "battery",
+    "supply",
+    "regulator",
+    "charger"
+   ]
+  },
+  "screws and inserts": {
+   "found": {},
+   "terms": [
+    "box",
+    "housing",
+    "enclosure",
+    "case",
+    "screws",
+    "inserts"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Camera_dolly",
+  "https://en.wikipedia.org/wiki/Motion_control_photography"
+ ]
+}

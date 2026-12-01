@@ -11,8 +11,6 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass, field
 
-DRONE_WORDS = r"\b(drone|quad|quadcopter|hexacopter|octocopter|multirotor|multicopter|uav|fpv|tricopter)\b"
-
 # what each requirement kind means: unit, the comparison, a label, and the words that tie a number to it
 KINDS = {
     "budget_usd":   ("USD", "<=", "Total cost"),
@@ -70,10 +68,6 @@ _UNIT_RX = (r"(km/h|kph|mph|m/s|l/min|lpm|°c|degc|millimet\w*|centimet\w*|met(?
             r"months?)\b")
 _WORDNUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
             "ten": 10, "twelve": 12, "twenty": 20, "thirty": 30, "few": 3}
-
-
-def is_drone(text: str) -> bool:
-    return bool(re.search(DRONE_WORDS, text.lower()))
 
 
 @dataclass
@@ -197,12 +191,12 @@ def _kind_for(q: tuple, t: str, taken: set = frozenset()) -> str | None:
 def _kinds_in(q: tuple, t: str, c: str, last: bool) -> list[str]:
     v, unit = q[0], q[1]
     out = []
-    weigh = re.search(r"scale|weigh", t)
+    weigh = re.search(r"\bscale|weigh", t)
     if unit in ("kg", "g"):
         mass_g = v * (1000 if unit == "kg" else 1)
         if re.search(r"resolution|accura|precis|readab|increments?|to the|nearest|steps? of", c):
             out.append("resolution_g")
-        if weigh and re.search(r"up to|capacity|max|weigh|holds?|scale", c) and mass_g >= 100:
+        if weigh and re.search(r"up to|capacity|max|weigh|holds?|\bscale\b", c) and mass_g >= 100:
             out.append("capacity_kg")
         if re.search(r"weighs? (?:less|under|no more)|lighter than|at most", c) and not re.search(
                 r"hold|carr|lift|support|load", c):
@@ -212,7 +206,7 @@ def _kinds_in(q: tuple, t: str, c: str, last: bool) -> list[str]:
         if last and not re.search(r"ball|ammo|shot|pellet|marble", c):
             out.append("capacity_kg" if weigh and mass_g >= 100 else "load_kg")
     elif unit == "mm":
-        if re.search(r"ball|ammo|shot|pellet|marble|bbs?", c):
+        if re.search(r"ball|ammo|shot|pellet|marble|\bbbs?\b", c):
             out.append("ammo_mm")
         if re.search(r"accura|resolution|precis|detail|tolerance", c):
             out.append("accuracy_mm")
@@ -227,7 +221,7 @@ def _kinds_in(q: tuple, t: str, c: str, last: bool) -> list[str]:
     elif unit == "s":
         if re.search(r"every|each|interval|once an?|readings?", c):
             out.append("interval_s")
-        if re.search(r"for|lasts?|runtime|run time|on a (?:single )?charge|battery|runs?", c):
+        if re.search(r"\bfor\b|lasts?|runtime|run time|on a (?:single )?charge|battery|runs?", c):
             out.append("runtime_h")
     elif unit == "m/s":
         out.append("speed_mps")

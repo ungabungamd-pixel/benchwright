@@ -1,0 +1,437 @@
+{
+ "verified": true,
+ "stages": [
+  "requirements",
+  "sizing",
+  "parts",
+  "fit",
+  "electrical",
+  "mechanical",
+  "firmware",
+  "record"
+ ],
+ "table": {
+  "sensors": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "pass",
+   "mechanical": "warn",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "frame or structure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "controller": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "warn",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "power": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "warn",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "electronics enclosure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "(design)": {
+   "requirements": "pass",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "pass",
+   "firmware": "warn",
+   "record": "pass"
+  }
+ },
+ "findings": {
+  "sensors": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-SENSORS-COVER: sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) measure temperature, humidity, pressure",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "sensor: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure: 4 of 4 requirements proved by the listing",
+     "source": "https://www.pfdeal.com/products/bme280-3-3v-5v-digital-sensor-temperature-humidity-barometric-pressure-sensor-module-i2c-spi-1-8-5v-bme280-sensor-module?variant=33038720696395&_gsid=En3jPVvHdy9J&utm_source=shopify&utm_medium=catalog",
+     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "sensor: its listing states no active ma; 1.5 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V",
+     "source": "rules/electrical.json",
+     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-I2C-ADDRESS: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri at 0x76, 0x77",
+     "source": "rules/electrical.json",
+     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.",
+     "source": "review.py",
+     "part": null
+    }
+   ]
+  },
+  "frame or structure": {},
+  "controller": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-CONTROLLER: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): 2 GPIO and 0 ADC needed",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "controller board: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GH: 3 of 3 requirements proved by the listing",
+     "source": "https://www.robotshop.com/products/waveshare-esp32-c3-mini-dev-board-based-on-esp32-c3fn4-160mhz-24ghz-wi-fi-bluetooth-5-no-headers?variant=51841197572460&_gsid=Z6mW4ZJHnEWQ&utm_source=shopify&utm_medium=catalog",
+     "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-SUPPLY-RANGE: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+     "source": "rules/electrical.json",
+     "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-PIN-BUDGET: 2 signals, each on its own pin of the Waveshare ESP32-C3 Mini Dev Board, Based",
+     "source": "rules/electrical.json",
+     "part": null
+    }
+   ]
+  },
+  "power": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-POWER: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)): 231 h at 3.47 mA average (asked 168 h)",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "battery: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)): 4 of 4 requirements proved by the listing",
+     "source": "https://ydlbattery.com/products/3-7v-1000mah-102050-lithium-polymer-ion-battery?variant=42093651787929&_gsid=ysQRJwQDpedh&utm_source=shopify&utm_medium=catalog",
+     "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "charger: TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop: 3 of 3 requirements proved by the listing",
+     "source": "https://diy500amp.com/products/tp4056-usb-c-1a-li-ion-charger-protection-board?variant=42973020782663&_gsid=qvK32abR74tH&utm_source=shopify&utm_medium=catalog",
+     "part": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "5 V boost: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pw: 3 of 3 requirements proved by the listing",
+     "source": "https://eletechsup.com/products/mini-dc-dc-1-2a-3v-3-3v-3-7v-4-5v-to-5v-9v-12v-step-up-current-mode-pwm-converter-dc-voltage-inverter?variant=46474309566621&_gsid=dP8Aog75GvF4&utm_source=shopify&utm_medium=catalog",
+     "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-RAIL-CURRENT: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Ste: 0.12 A on the low rails against 1.2 A x 0.8",
+     "source": "rules/electrical.json",
+     "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-RAIL-CURRENT: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak",
+     "source": "rules/electrical.json",
+     "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-LITHIUM-PROTECTION: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: the charger board's listing states protection",
+     "source": "rules/electrical.json",
+     "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: TP4056 USB-C 1A Li-Ion Charger & Protect: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
+     "source": "rules/electrical.json",
+     "part": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V : dupont rated 3 A (2.54 mm crimp housings (Molex KK 254 / dupont style): 3 A per contact); the build draws 0.12 A",
+     "source": "rules/electrical.json",
+     "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-RUNTIME: runtime 230.8 h against 168 h asked",
+     "source": "rules/electrical.json",
+     "part": null
+    }
+   ]
+  },
+  "electronics enclosure": {},
+  "(design)": {
+   "requirements": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-INTERVAL Reading interval: 300.0 against <= 300 s",
+     "source": "firmware wake interval (06_firmware)",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-RUNTIME Battery runtime: 230.8 against >= 168 h",
+     "source": "battery runtime at the average current",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-BATTERY Feature: battery: yes against present",
+     "source": "battery in the bill",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-LOGGING Feature: logging: yes against present",
+     "source": "readings sent over Wi-Fi",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-WIFI Feature: wifi: yes against present",
+     "source": "controller Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)) has Wi-Fi",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-SENSORS Function: sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) against a part that does it, passing its checks",
+     "source": "sensing",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-FRAME-OR-STRUCTURE Function: frame or structure: printed multi-plate radiation shield (print in white) against printed parts that pass their strength and print checks",
+     "source": "structure",
+     "part": null
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 71.3 x 42.8 x 68.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-ENCLOSURE_BOX: printed enclosure box: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-ENCLOSURE_BOX: printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 71.3 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-ENCLOSURE_LID: printed enclosure lid: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-RADIATION_SHIELD: printed multi-plate radiation shield (print in white): 100.5 x 136.3 x 72.3 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-RADIATION_SHIELD: printed multi-plate radiation shield (print in white): 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-RADIATION_SHIELD: printed multi-plate radiation shield (print in white): thinnest measured wall 1.98 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-FIT-BOARDS: every board inside the box has 1 mm or more to the walls and lid",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-HOLES: no board with published mounting holes; boards sit on the floor on foam tape",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-INT: no two placed parts overlap",
+     "source": "review.py",
+     "part": null
+    }
+   ],
+   "firmware": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "firmware for Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: firmware.ino",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "compile not run: arduino-cli is not installed",
+     "source": "arduino-cli",
+     "part": null
+    }
+   ],
+   "record": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "rebuilt from the recorded listings",
+     "source": "picker cache",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "no model ran (rule fallbacks): nothing to record",
+     "source": "llm",
+     "part": null
+    }
+   ]
+  }
+ }
+}

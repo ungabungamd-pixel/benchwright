@@ -36,140 +36,197 @@
   "notes": []
  },
  "parts": {
-  "load cell": [
+  "weighing": [
    {
     "role": "load cell",
-    "id": "adafruit-load-cell-5kg-4541",
-    "name": "Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541)",
+    "id": "live-everything-pi-shop-electronic-balance-weighing-load-cell-sen",
+    "name": "Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop))",
     "qty": 1,
-    "unit_price": 3.95,
-    "why": "smallest cheap cell at or above 5 kg with 1 g resolution"
+    "unit_price": 6.0,
+    "why": "cheapest cell at or above 5 kg with 1 g resolution"
    },
    {
     "role": "load-cell amplifier",
-    "id": "sparkfun-hx711-sen-13879",
-    "name": "SparkFun Load Cell Amplifier - HX711 (SEN-13879)",
+    "id": "live-diymore-shop-weighing-sensor-ad-module-dual-channel-24-bit-a",
+    "name": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop))",
     "qty": 1,
-    "unit_price": 4.95,
+    "unit_price": 1.59,
     "why": "24-bit bridge ADC for the load cell"
-   }
-  ],
-  "platform and base": [],
-  "controller": [
-   {
-    "role": "controller board",
-    "id": "seeed-xiao-esp32c3",
-    "name": "Seeed Studio XIAO ESP32C3",
-    "qty": 1,
-    "unit_price": 4.9,
-    "why": "cheapest board with the pins, buses and radio needed"
-   },
-   {
-    "role": "level shifter",
-    "id": "found-adafruit-4-channel-i2c-safe-bi-directional-logic-level-conve",
-    "name": "4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit)",
-    "qty": 1,
-    "unit_price": 3.95,
-    "why": "5 V I2C parts on the 3.3 V bus; found by a one-time lookup"
    }
   ],
   "display": [
    {
     "role": "display",
-    "id": "dfrobot-lcd1602-i2c-dfr0063",
-    "name": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
+    "id": "live-lilygo-shop-0-96-inch-oled",
+    "name": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
     "qty": 1,
-    "unit_price": 11.9,
+    "unit_price": 2.5,
     "why": "cheapest display that shows a line of readings"
    }
   ],
-  "tare button": [
+  "frame or structure": [],
+  "controls": [
    {
     "role": "buttons",
-    "id": "adafruit-tactile-6mm-20pk-367",
-    "name": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+    "id": "live-vetco-electronics-shop-spst-tactile-dome-push-button-momenta",
+    "name": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
     "qty": 1,
-    "unit_price": 2.5,
+    "unit_price": 0.69,
     "why": "1 push buttons"
+   }
+  ],
+  "controller": [
+   {
+    "role": "controller board",
+    "id": "live-my-store-shop-raspberry-pi-pico",
+    "name": "Raspberry Pi Pico (My Store (Shop))",
+    "qty": 1,
+    "unit_price": 2.74,
+    "why": "cheapest board with the pins, buses and radio needed"
    }
   ],
   "power": [
    {
     "role": "USB supply",
-    "id": "rpi-15w-usbc-psu",
-    "name": "Raspberry Pi 15W USB-C Power Supply (5.1 V 3 A)",
+    "id": "live-alitove-add-vivid-color-to-life-shop-alitove-5v-2a-power-ada",
+    "name": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
     "qty": 1,
-    "unit_price": 8.8,
-    "why": "5 V for everything, into the controller's USB port"
+    "unit_price": 8.99,
+    "why": "5 V for everything, into the controller's micro-usb port"
    }
   ],
-  "electronics box": []
+  "electronics enclosure": []
  },
  "numbers": {
   "vision": {
-   "score": 2,
+   "score": 3,
    "issues": [
-    "The orange top plate has a large, unsupported overhang that will likely warp or break under load.",
-    "The blue base plate is significantly larger than the electronics box, creating a massive unsupported overhang on the sides.",
-    "The electronics box is floating in the assembly; there are no visible mounting points or structural supports to hold it in place.",
-    "The display window on the electronics box is too small and poorly positioned to be readable from a normal user distance.",
-    "The overall proportions are unbalanced, with the base being disproportionately large compared to the functional components."
+    "The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.",
+    "The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.",
+    "There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.",
+    "The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.",
+    "The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing."
    ]
   },
   "subassemblies": {
-   "load cell": {
+   "weighing": {
     "capacity_kg": 5.0,
     "resolution_need_g": 1.0,
     "resolution_g": 0.3837,
-    "cell_capacity_kg": 5,
-    "cell_hole_pattern": {
-     "d_mm": 4,
-     "at_mm": [
-      [
-       5.5,
-       6.35
-      ],
-      [
-       15.5,
-       6.35
-      ],
-      [
-       59.5,
-       6.35
-      ],
-      [
-       69.5,
-       6.35
-      ]
-     ]
-    }
+    "cell_capacity_kg": 5.0,
+    "cell_hole_pattern": {}
    },
-   "platform and base": {},
+   "display": {},
+   "frame or structure": {},
+   "controls": {},
    "controller": {
     "pins_needed": 5,
     "adc_needed": 0,
     "wifi": false,
     "ble": false,
     "camera_host": null,
-    "controller": "Seeed Studio XIAO ESP32C3",
+    "controller": "Raspberry Pi Pico (My Store (Shop))",
     "logic_v": 3.3
    },
-   "display": {},
-   "tare button": {},
    "power": {
     "rails_v": [
      3.3,
      5
     ],
     "peak_ma_by_rail": {
-     "3.3": 0,
-     "5": 81.5
+     "3.3": 20,
+     "5": 121.5
     },
-    "peak_w": 0.407
+    "peak_w": 0.673,
+    "supply_draw_a": 0.141,
+    "wires": [
+     {
+      "rail_v": 3.3,
+      "amps": 0.02,
+      "awg": 28
+     },
+     {
+      "rail_v": 5.0,
+      "amps": 0.121,
+      "awg": 28
+     }
+    ]
    },
-   "electronics box": {}
+   "electronics enclosure": {}
   },
+  "breakdown_items": [
+   {
+    "name": "weighing",
+    "block": "weighing"
+   },
+   {
+    "name": "display",
+    "block": "display"
+   },
+   {
+    "name": "frame or structure",
+    "block": "structure"
+   },
+   {
+    "name": "controls",
+    "block": "user_input"
+   },
+   {
+    "name": "controller",
+    "block": "controller"
+   },
+   {
+    "name": "power",
+    "block": "power"
+   },
+   {
+    "name": "electronics enclosure",
+    "block": "enclosure"
+   }
+  ],
   "assumptions": [
+   {
+    "key": "hx711_noise_nv",
+    "value": 50,
+    "unit": "nV rms",
+    "why": "HX711 input-referred noise at gain 128 and 10 samples/s (Avia HX711 datasheet)",
+    "source": ""
+   },
+   {
+    "key": "excitation_v",
+    "value": 4.3,
+    "unit": "V",
+    "why": "the HX711 board's bridge excitation (its AVDD regulator) on a 5 V supply (HX711 datasheet)",
+    "source": ""
+   },
+   {
+    "key": "hx711_active_ma",
+    "value": 1.5,
+    "unit": "mA",
+    "why": "HX711 datasheet: 1.5 mA typical",
+    "source": ""
+   },
+   {
+    "key": "display_active_ma",
+    "value": 20,
+    "unit": "mA",
+    "why": "0.96 Inch OLED (LILYGO\u00ae (Shop)): its listing states no active ma; a small display board",
+    "source": ""
+   },
+   {
+    "key": "controller_active_ma",
+    "value": 120,
+    "unit": "mA",
+    "why": "Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
+    "source": ""
+   },
+   {
+    "key": "controller_sleep_ua",
+    "value": 150,
+    "unit": "A",
+    "why": "Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "source": ""
+   },
    {
     "key": "platform_mm",
     "value": 180.0,
@@ -178,67 +235,100 @@
     "source": ""
    }
   ],
-  "not_grounded": [],
+  "not_grounded": [
+   {
+    "topic": "load cell noise-free resolution",
+    "why": "sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5",
+    "formula": "learned.noise_free_resolution_bridge"
+   },
+   {
+    "topic": "load cell noise-free resolution",
+    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
+    "formula": "learned.noise_free_resolution_bridge"
+   },
+   {
+    "topic": "load cell noise-free resolution",
+    "why": "sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5",
+    "formula": "learned.noise_free_resolution_bridge"
+   },
+   {
+    "topic": "load cell noise-free resolution",
+    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
+    "formula": "learned.noise_free_resolution_bridge"
+   },
+   {
+    "topic": "load cell noise-free resolution",
+    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
+    "formula": "learned.noise_free_resolution_bridge"
+   },
+   {
+    "topic": "load cell noise-free resolution",
+    "why": "sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5",
+    "formula": "learned.noise_free_resolution_bridge"
+   },
+   {
+    "topic": "load cell noise-free resolution",
+    "why": "sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5",
+    "formula": "learned.noise_free_resolution_bridge"
+   },
+   {
+    "topic": "load cell noise-free resolution",
+    "why": "sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5",
+    "formula": "learned.noise_free_resolution_bridge"
+   }
+  ],
   "layout": {
    "material": "pla",
    "lid": "screws",
    "ports_face": "front",
-   "mount": "feet",
+   "mount": "none",
    "vents": false,
    "_source": {
     "material": "model (agrees with the rules)",
     "lid": "model (agrees with the rules)",
     "ports_face": "model",
-    "mount": "model (agrees with the rules)",
+    "mount": "model",
     "vents": "model (agrees with the rules)"
    }
   },
   "pins": {
-   "board": "Seeed Studio XIAO ESP32C3",
-   "board_id": "xiao-esp32c3",
+   "board": "Raspberry Pi Pico (My Store (Shop))",
+   "board_id": "pico",
    "pins": [
     {
      "block": "weighing",
-     "device": "SparkFun Load Cell Amplifier - HX711 (SEN-13879) DOUT/SCK",
+     "device": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)) DOUT/SCK",
      "signal": "DOUT",
-     "pin": "D0",
+     "pin": "2",
      "bus": "GPIO",
-     "logic_v": 5
-    },
-    {
-     "block": "weighing",
-     "device": "SparkFun Load Cell Amplifier - HX711 (SEN-13879) DOUT/SCK",
-     "signal": "SCK",
-     "pin": "D1",
-     "bus": "GPIO",
-     "logic_v": 5
+     "logic_v": 3.3
     },
     {
      "block": "display",
-     "device": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
+     "device": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
      "signal": "SDA",
-     "pin": "D4",
+     "pin": "4",
      "bus": "I2C (shared)"
     },
     {
      "block": "display",
-     "device": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
+     "device": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
      "signal": "SCL",
-     "pin": "D5",
+     "pin": "5",
      "bus": "I2C (shared)"
     },
     {
      "block": "user_input",
-     "device": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+     "device": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
      "signal": "button 1",
-     "pin": "D2",
+     "pin": "3",
      "bus": "GPIO",
      "logic_v": 3.3
     }
    ],
-   "source": "Seeed Studio XIAO ESP32C3 wiki, pinout",
+   "source": "Raspberry Pi Pico W datasheet, pinout (I2C0 on GP4/GP5)",
    "logic_v": 3.3,
-   "fqbn": "esp32:esp32:XIAO_ESP32C3"
+   "fqbn": null
   },
   "printed": [
    {
@@ -251,19 +341,19 @@
     "color": "#2d9cdb",
     "pos": [
      0,
-     -145.4,
+     -136.4,
      0
     ],
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     140.0,
-     56.0,
+     73.0,
+     38.0,
      24.0
     ],
     "outer_mm": [
-     144.8,
-     60.8,
+     77.8,
+     42.8,
      26.4
     ],
     "wall_mm": 2.4,
@@ -278,22 +368,22 @@
       ]
      },
      {
-      "what": "cable: Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541)",
+      "what": "cable: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop))",
       "face": "front",
       "d_mm": 7
      }
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "<workdir>\\replay\\scale\\cad\\enclosure_box.step",
-    "stl_file": "<workdir>\\replay\\scale\\cad\\enclosure_box.stl",
-    "volume_cm3": 48.13,
-    "mass_g": 59.7,
-    "price_each": 1.43,
+    "step_file": "runs\\replay-general-scale\\cad\\enclosure_box.step",
+    "stl_file": "runs\\replay-general-scale\\cad\\enclosure_box.stl",
+    "volume_cm3": 25.2,
+    "mass_g": 31.0,
+    "price_each": 0.74,
     "infill": 0.25,
     "bbox_mm": [
-     144.8,
-     60.8,
+     77.8,
+     42.8,
      26.4
     ],
     "wall_measured_mm": 2.0
@@ -308,22 +398,22 @@
     "color": "#56ccf2",
     "pos": [
      0,
-     -145.4,
+     -136.4,
      26.4
     ],
     "rot": 0.0,
     "kind": "print",
     "lid_t_mm": 2.4,
     "screw_clearance_mm": 3.4,
-    "step_file": "<workdir>\\replay\\scale\\cad\\enclosure_lid.step",
-    "stl_file": "<workdir>\\replay\\scale\\cad\\enclosure_lid.stl",
-    "volume_cm3": 19.91,
-    "mass_g": 24.7,
-    "price_each": 0.59,
+    "step_file": "runs\\replay-general-scale\\cad\\enclosure_lid.step",
+    "stl_file": "runs\\replay-general-scale\\cad\\enclosure_lid.stl",
+    "volume_cm3": 8.71,
+    "mass_g": 10.8,
+    "price_each": 0.26,
     "infill": 0.25,
     "bbox_mm": [
-     144.8,
-     60.8,
+     77.8,
+     42.8,
      5.4
     ],
     "wall_measured_mm": 2.4
@@ -331,7 +421,7 @@
    {
     "name": "scale_base",
     "title": "printed scale base",
-    "sub": "platform and base",
+    "sub": "frame or structure",
     "material": "pla",
     "qty": 1,
     "step": 1,
@@ -344,9 +434,9 @@
     "rot": 0.0,
     "kind": "print",
     "size_mm": 180.0,
-    "step_file": "<workdir>\\replay\\scale\\cad\\scale_base.step",
-    "stl_file": "<workdir>\\replay\\scale\\cad\\scale_base.stl",
-    "volume_cm3": 132.33,
+    "step_file": "runs\\replay-general-scale\\cad\\scale_base.step",
+    "stl_file": "runs\\replay-general-scale\\cad\\scale_base.stl",
+    "volume_cm3": 132.53,
     "mass_g": 117.3,
     "price_each": 2.81,
     "infill": 0.25,
@@ -360,7 +450,7 @@
    {
     "name": "scale_pan",
     "title": "printed weighing pan",
-    "sub": "platform and base",
+    "sub": "frame or structure",
     "material": "pla",
     "qty": 1,
     "step": 5,
@@ -374,10 +464,10 @@
     "kind": "print",
     "size_mm": 180.0,
     "thickness_mm": 4,
-    "step_file": "<workdir>\\replay\\scale\\cad\\scale_pan.step",
-    "stl_file": "<workdir>\\replay\\scale\\cad\\scale_pan.stl",
-    "volume_cm3": 132.65,
-    "mass_g": 117.3,
+    "step_file": "runs\\replay-general-scale\\cad\\scale_pan.step",
+    "stl_file": "runs\\replay-general-scale\\cad\\scale_pan.stl",
+    "volume_cm3": 132.84,
+    "mass_g": 117.2,
     "price_each": 2.81,
     "infill": 0.25,
     "bbox_mm": [
@@ -397,7 +487,7 @@
     "label": "Weighing capacity",
     "words": "weighs up to 5 kg",
     "rule": ">= 5 kg",
-    "measured": 5,
+    "measured": 5.0,
     "unit": "kg",
     "by": "load cell rating",
     "ok": true,
@@ -426,20 +516,31 @@
     "source": "rules"
    },
    {
-    "id": "FUNC-LOAD-CELL",
-    "label": "Function: load cell",
-    "words": "a strain-gauge bar that bends slightly under the weight; its amplifier turns that into a reading",
+    "id": "FUNC-WEIGHING",
+    "label": "Function: weighing",
+    "words": "measures a weight with a strain-gauge load cell",
     "rule": "a part that does it, passing its checks",
-    "measured": "Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541), SparkFun Load Cell Amplifier - HX711 (SEN-13879)",
+    "measured": "Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)), Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop))",
     "unit": "",
     "by": "weighing",
     "ok": true,
     "source": "breakdown"
    },
    {
-    "id": "FUNC-PLATFORM-AND-BASE",
-    "label": "Function: platform and base",
-    "words": "the pan the load sits on and the base, joined only through the load cell",
+    "id": "FUNC-DISPLAY",
+    "label": "Function: display",
+    "words": "shows readings to the user",
+    "rule": "a part that does it, passing its checks",
+    "measured": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+    "unit": "",
+    "by": "display",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-FRAME-OR-STRUCTURE",
+    "label": "Function: frame or structure",
+    "words": "carries the loads and holds the other parts where they work",
     "rule": "printed parts that pass their strength and print checks",
     "measured": "printed scale base, printed weighing pan",
     "unit": "",
@@ -448,131 +549,294 @@
     "source": "breakdown"
    },
    {
-    "id": "FUNC-DISPLAY",
-    "label": "Function: display",
-    "words": "shows the weight",
+    "id": "FUNC-CONTROLS",
+    "label": "Function: controls",
+    "words": "lets the user start, stop, set or zero it",
     "rule": "a part that does it, passing its checks",
-    "measured": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
-    "unit": "",
-    "by": "display",
-    "ok": true,
-    "source": "breakdown"
-   },
-   {
-    "id": "FUNC-TARE-BUTTON",
-    "label": "Function: tare button",
-    "words": "zeroes the scale",
-    "rule": "a part that does it, passing its checks",
-    "measured": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+    "measured": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
     "unit": "",
     "by": "user_input",
     "ok": true,
     "source": "breakdown"
    }
   ],
-  "unpriced": [
-   "m4 (any)"
-  ]
+  "unpriced": [],
+  "fit": [],
+  "erc": [
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": true,
+    "severity": "info",
+    "sub": "weighing",
+    "part": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop))",
+    "detail": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion: on the 5 V rail; its listing states 2.6-5.5 V"
+   },
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": true,
+    "severity": "info",
+    "sub": "display",
+    "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+    "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V"
+   },
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": false,
+    "severity": "warn",
+    "sub": "controller",
+    "part": "Raspberry Pi Pico (My Store (Shop))",
+    "detail": "Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page"
+   },
+   {
+    "id": "ERC-RAIL-CURRENT",
+    "what": "what every rail must deliver is within what its source is rated for, derated",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "detail": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with: 0.14 A peak against 2 A x 0.8"
+   },
+   {
+    "id": "ERC-PIN-BUDGET",
+    "what": "the controller has the pins and buses the design wires to it",
+    "ok": true,
+    "severity": "info",
+    "sub": "controller",
+    "part": null,
+    "detail": "4 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))"
+   },
+   {
+    "id": "ERC-I2C-ADDRESS",
+    "what": "no two parts on one I2C bus answer at the same address",
+    "ok": false,
+    "severity": "warn",
+    "sub": "display",
+    "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
+    "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated"
+   },
+   {
+    "id": "ERC-CONNECTOR-CURRENT",
+    "what": "each power connector is rated for the current through it",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "detail": "ALITOVE 5V 2A Power Adapter - 5V Power S: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A"
+   },
+   {
+    "id": "ERC-CONNECTOR-CURRENT",
+    "what": "each power connector is rated for the current through it",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "detail": "ALITOVE 5V 2A Power Adapter - 5V Power S: micro-usb rated 1.8 A (USB Battery Charging 1.2: 1.8 A on a micro-B connector); the build draws 0.14 A"
+   },
+   {
+    "id": "ERC-CONNECTOR-CURRENT",
+    "what": "each power connector is rated for the current through it",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "detail": "ALITOVE 5V 2A Power Adapter - 5V Power S: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 0.14 A"
+   },
+   {
+    "id": "ERC-WIRE-GAUGE",
+    "what": "each power wire is thick enough for the current it carries",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": null,
+    "detail": "3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+   },
+   {
+    "id": "ERC-WIRE-GAUGE",
+    "what": "each power wire is thick enough for the current it carries",
+    "ok": true,
+    "severity": "info",
+    "sub": "power",
+    "part": null,
+    "detail": "5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+   }
+  ],
+  "verification": {
+   "verified": true,
+   "table": {
+    "weighing": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "pass",
+     "fit": "not run",
+     "electrical": "pass",
+     "mechanical": "warn",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "display": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "warn",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "frame or structure": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "controls": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "pass",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "controller": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "warn",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "power": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "pass",
+     "fit": "not run",
+     "electrical": "pass",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "electronics enclosure": {
+     "requirements": "not run",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "(design)": {
+     "requirements": "pass",
+     "sizing": "not run",
+     "parts": "not run",
+     "fit": "not run",
+     "electrical": "not run",
+     "mechanical": "warn",
+     "firmware": "warn",
+     "record": "pass"
+    }
+   }
+  }
  },
  "bom": [
   {
    "ref": "load cell",
-   "name": "Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541)",
+   "name": "Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop))",
    "qty": 1,
-   "unit_price": 3.95,
-   "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/4541",
+   "unit_price": 6.0,
+   "mass_g": 28.0,
+   "source": "https://everythingpi.co.uk/products/electronic-balance-weighing-load-cell-sensor-5kg-for-raspberry-pi-arduino-1?variant=35994767050&_gsid=rrZxJHVvEhoS&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "smallest cheap cell at or above 5 kg with 1 g resolution",
-   "total": 3.95
+   "note": "cheapest cell at or above 5 kg with 1 g resolution",
+   "total": 6.0
   },
   {
    "ref": "load-cell amplifier",
-   "name": "SparkFun Load Cell Amplifier - HX711 (SEN-13879)",
+   "name": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop))",
    "qty": 1,
-   "unit_price": 4.95,
+   "unit_price": 1.59,
    "mass_g": 0.0,
-   "source": "https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html",
+   "source": "https://www.diymore.cc/products/weighing-sensor-ad-module-dual-channel-24-bit-a-d-conversion-hx711-shied?variant=16712777826362&_gsid=ddntwi3uVext&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "24-bit bridge ADC for the load cell",
-   "total": 4.95
-  },
-  {
-   "ref": "controller board",
-   "name": "Seeed Studio XIAO ESP32C3",
-   "qty": 1,
-   "unit_price": 4.9,
-   "mass_g": 0.0,
-   "source": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
-   "kind": "buy",
-   "note": "cheapest board with the pins, buses and radio needed",
-   "total": 4.9
-  },
-  {
-   "ref": "level shifter",
-   "name": "4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit)",
-   "qty": 1,
-   "unit_price": 3.95,
-   "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/757",
-   "kind": "buy",
-   "note": "5 V I2C parts on the 3.3 V bus; found by a one-time lookup",
-   "total": 3.95
+   "total": 1.59
   },
   {
    "ref": "display",
-   "name": "DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063)",
-   "qty": 1,
-   "unit_price": 11.9,
-   "mass_g": 0.0,
-   "source": "https://www.dfrobot.com/product-135.html",
-   "kind": "buy",
-   "note": "cheapest display that shows a line of readings",
-   "total": 11.9
-  },
-  {
-   "ref": "buttons",
-   "name": "Tactile Button switch (6mm) x 20 pack (Adafruit #367)",
+   "name": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
    "qty": 1,
    "unit_price": 2.5,
    "mass_g": 0.0,
-   "source": "https://www.adafruit.com/product/367",
+   "source": "https://lilygo.cc/products/0-96-inch-oled?variant=42326484746421&_gsid=aUXYXgqZg7W9&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "1 push buttons",
+   "note": "cheapest display that shows a line of readings",
    "total": 2.5
   },
   {
-   "ref": "USB supply",
-   "name": "Raspberry Pi 15W USB-C Power Supply (5.1 V 3 A)",
+   "ref": "buttons",
+   "name": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
    "qty": 1,
-   "unit_price": 8.8,
+   "unit_price": 0.69,
    "mass_g": 0.0,
-   "source": "https://www.pishop.us/product/raspberry-pi-15w-power-supply-us-black/",
+   "source": "https://vetco.net/products/vupn8241_spst_tactile_dome_push_button_momentary_switch_12mm_x_10mm_off_-_on_?variant=42879446253705&_gsid=6vTzLFDC1Zdx&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "5 V for everything, into the controller's USB port",
-   "total": 8.8
+   "note": "1 push buttons",
+   "total": 0.69
+  },
+  {
+   "ref": "controller board",
+   "name": "Raspberry Pi Pico (My Store (Shop))",
+   "qty": 1,
+   "unit_price": 2.74,
+   "mass_g": 0.0,
+   "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "cheapest board with the pins, buses and radio needed",
+   "total": 2.74
+  },
+  {
+   "ref": "USB supply",
+   "name": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+   "qty": 1,
+   "unit_price": 8.99,
+   "mass_g": 127.005864,
+   "source": "https://alitove.com/products/alitove-5v-2a-power-adapter-with-tips?variant=47154864095543&_gsid=wdQL5XUbjmfc&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "5 V for everything, into the controller's micro-usb port",
+   "total": 8.99
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PLA, 60 g)",
+   "name": "printed enclosure box (PLA, 31 g)",
    "qty": 1,
-   "unit_price": 1.43,
-   "mass_g": 59.7,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 0.74,
+   "mass_g": 31.0,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.43
+   "total": 0.74
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PLA, 25 g)",
+   "name": "printed enclosure lid (PLA, 11 g)",
    "qty": 1,
-   "unit_price": 0.59,
-   "mass_g": 24.7,
-   "source": "printed: filament mass x the catalog filament price",
+   "unit_price": 0.26,
+   "mass_g": 10.8,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.59
+   "total": 0.26
   },
   {
    "ref": "scale_base",
@@ -580,7 +844,7 @@
    "qty": 1,
    "unit_price": 2.81,
    "mass_g": 117.3,
-   "source": "printed: filament mass x the catalog filament price",
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
    "total": 2.81
@@ -590,8 +854,8 @@
    "name": "printed weighing pan (PLA, 117 g)",
    "qty": 1,
    "unit_price": 2.81,
-   "mass_g": 117.3,
-   "source": "printed: filament mass x the catalog filament price",
+   "mass_g": 117.2,
+   "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
    "total": 2.81
@@ -619,74 +883,68 @@
    "total": 2.38
   },
   {
-   "ref": "RUBBER FEET",
-   "name": "Little rubber bumper feet, pack of 4 (Adafruit 550)",
-   "qty": 1,
-   "unit_price": 0.95,
-   "mass_g": 0,
-   "source": "https://www.adafruit.com/product/550",
-   "kind": "hardware",
-   "note": "4 used (under the box); a pack of 4",
-   "total": 0.95
-  },
-  {
    "ref": "M4",
-   "name": "m4 (any)",
-   "qty": 4,
-   "unit_price": 0.0,
+   "name": "Top Panel Screws (Set of 6) (AllFightSticks (Shop))",
+   "qty": 1,
+   "unit_price": 1.95,
    "mass_g": 0,
-   "source": "not in the catalog",
+   "source": "https://allfightsticks.com/products/spare-screws?variant=21401114542159&_gsid=b9wbXuMYHf4z&utm_source=shopify&utm_medium=catalog",
    "kind": "hardware",
-   "note": "price not found; load cell bolts (check the cell's thread)",
-   "total": 0.0
+   "note": "4 used (load cell bolts (check the cell's thread)); bought live",
+   "total": 1.95
   }
  ],
- "cost_usd": 57.87,
+ "cost_usd": 39.41,
  "checks": [
   {
    "id": "SEL-WEIGH-RES",
    "ok": true,
-   "message": "Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541) with the SparkFun Load Cell Amplifier - HX711 (SEN-13879): 0.384 g noise-free resolution against 1 g",
+   "message": "Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)) with the Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)): 0.384 g noise-free resolution against 1 g",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "weighing"
   },
   {
-   "id": "SEL-FOUND-LEVEL-SHIFTER",
-   "ok": true,
-   "message": "controller: level shifter not in the catalog; found 4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit) at $3.95 (shops (2026-11-29)): name says level shift or level-shift or logic level; name says i2c or bss138 or bi-directional or bidirectional",
+   "id": "IO-0-96-INCH-OLED-LILYGO-",
+   "ok": false,
+   "message": "0.96 Inch OLED (LILYGO\u00ae (Shop)): supply not stated; check it against the part's page before wiring",
    "stage": "selection",
-   "severity": "info",
+   "severity": "warn",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "display"
   },
   {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Seeed Studio XIAO ESP32C3: 5 GPIO and 0 ADC needed",
+   "message": "Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "controller"
   },
   {
    "id": "SEL-POWER",
    "ok": true,
-   "message": "wall supply for 0.4 W peak",
+   "message": "wall supply for 0.7 W peak",
    "stage": "selection",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": "power"
   },
   {
-   "id": "REV-SIZE-SPARKFUN LOAD CELL",
+   "id": "REV-HEIGHT-RASPBERRY PI PIC",
    "ok": false,
-   "message": "SparkFun Load Cell Amplifier - HX711 (SEN-13879): no page gave its size, so the box was drawn without it; measure the board and add its size to the catalog",
+   "message": "Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid",
    "stage": "housing",
    "severity": "warn",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "STRUCT-PAN",
@@ -695,25 +953,28 @@
    "stage": "housing",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-CELL-HOLES",
-   "ok": true,
-   "message": "Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541): 4 published holes drawn into the base and pan",
+   "ok": false,
+   "message": "Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill",
    "stage": "housing",
-   "severity": "info",
+   "severity": "warn",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 144.8 x 60.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-ENCLOSURE_BOX",
@@ -722,7 +983,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-ENCLOSURE_BOX",
@@ -731,16 +993,18 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 144.8 x 60.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-ENCLOSURE_LID",
@@ -749,7 +1013,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-ENCLOSURE_LID",
@@ -758,7 +1023,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-SCALE_BASE",
@@ -767,7 +1033,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-SCALE_BASE",
@@ -776,7 +1043,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-SCALE_BASE",
@@ -785,7 +1053,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-BED-SCALE_PAN",
@@ -794,7 +1063,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-SOLID-SCALE_PAN",
@@ -803,7 +1073,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-WALL-SCALE_PAN",
@@ -812,7 +1083,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-FIT-BOARDS",
@@ -821,7 +1093,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-HOLES",
@@ -830,7 +1103,8 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-INT",
@@ -839,37 +1113,152 @@
    "stage": "review",
    "severity": "info",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
   },
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 2/10: The orange top plate has a large, unsupported overhang that will likely warp or break under load.; The blue base plate is significantly larger than the electronics box, creating a massive unsupported overhang on the sides.; The electronics box is floating in the assembly; there are no visible mounting points or structural supports to hold it in place.; The display window on the electronics box is too small and poorly positioned to be readable from a normal user distance.; The overall proportions are unbalanced, with the base being disproportionately large compared to the functional components.",
+   "message": "vision model scored the renders 3/10: The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing.",
    "stage": "review",
    "severity": "warn",
    "value": null,
-   "limit": null
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-1",
+   "ok": true,
+   "message": "weighing: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion: on the 5 V rail; its listing states 2.6-5.5 V",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-2",
+   "ok": true,
+   "message": "display: 0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-SUPPLY-RANGE-3",
+   "ok": false,
+   "message": "controller: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+   "stage": "electrical",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-RAIL-CURRENT-4",
+   "ok": true,
+   "message": "power: ALITOVE 5V 2A Power Adapter - 5V Power Supply with: 0.14 A peak against 2 A x 0.8",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-PIN-BUDGET-5",
+   "ok": true,
+   "message": "controller: 4 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-I2C-ADDRESS-6",
+   "ok": false,
+   "message": "display: 0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated",
+   "stage": "electrical",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-7",
+   "ok": true,
+   "message": "power: ALITOVE 5V 2A Power Adapter - 5V Power S: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-8",
+   "ok": true,
+   "message": "power: ALITOVE 5V 2A Power Adapter - 5V Power S: micro-usb rated 1.8 A (USB Battery Charging 1.2: 1.8 A on a micro-B connector); the build draws 0.14 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-9",
+   "ok": true,
+   "message": "power: ALITOVE 5V 2A Power Adapter - 5V Power S: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 0.14 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-WIRE-GAUGE-10",
+   "ok": true,
+   "message": "power: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-WIRE-GAUGE-11",
+   "ok": true,
+   "message": "power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
   }
  ],
  "files": {
-  "render_iso": "<workdir>\\replay\\scale\\renders\\assembly_iso.png",
-  "render_front": "<workdir>\\replay\\scale\\renders\\assembly_front.png",
-  "render_top": "<workdir>\\replay\\scale\\renders\\assembly_top.png",
-  "render_exploded": "<workdir>\\replay\\scale\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "<workdir>\\replay\\scale\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "<workdir>\\replay\\scale\\renders\\part_enclosure_lid.png",
-  "render_part_scale_base": "<workdir>\\replay\\scale\\renders\\part_scale_base.png",
-  "render_part_scale_pan": "<workdir>\\replay\\scale\\renders\\part_scale_pan.png",
-  "firmware": "<workdir>\\replay\\scale\\firmware\\firmware.ino",
-  "report": "<workdir>\\replay\\scale\\project_report.pdf",
-  "build_book": "<workdir>\\replay\\scale\\manual\\build_book.pdf"
+  "render_iso": "runs\\replay-general-scale\\renders\\assembly_iso.png",
+  "render_front": "runs\\replay-general-scale\\renders\\assembly_front.png",
+  "render_top": "runs\\replay-general-scale\\renders\\assembly_top.png",
+  "render_exploded": "runs\\replay-general-scale\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "runs\\replay-general-scale\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "runs\\replay-general-scale\\renders\\part_enclosure_lid.png",
+  "render_part_scale_base": "runs\\replay-general-scale\\renders\\part_scale_base.png",
+  "render_part_scale_pan": "runs\\replay-general-scale\\renders\\part_scale_pan.png",
+  "firmware": "runs\\replay-general-scale\\firmware\\firmware.ino",
+  "report": "runs\\replay-general-scale\\project_report.pdf",
+  "build_book": "runs\\replay-general-scale\\manual\\build_book.pdf",
+  "parts": "runs\\replay-general-scale\\parts.md",
+  "verification": "runs\\replay-general-scale\\verification.md",
+  "design_review": "runs\\replay-general-scale\\design_review.md"
  },
  "breakdown": [
   {
-   "name": "load cell",
+   "name": "weighing",
    "block": "weighing",
-   "purpose": "a strain-gauge bar that bends slightly under the weight; its amplifier turns that into a reading",
-   "origin": "archetype: scale; model agrees",
+   "purpose": "measures a weight with a strain-gauge load cell",
+   "origin": "rules: request words; model agrees",
    "required": true,
    "shape": null,
    "params": {},
@@ -877,27 +1266,16 @@
    "validation": {
     "status": "named in source",
     "found": {
-     "https://en.wikipedia.org/wiki/Load_cell": [
-      "load cell",
-      "strain gauge",
-      "spring",
-      "load",
-      "cell"
-     ],
      "https://en.wikipedia.org/wiki/Weighing_scale": [
       "load cell",
       "strain gauge",
-      "spring",
-      "load",
-      "cell"
+      "weighing"
      ]
     },
     "terms": [
      "load cell",
      "strain gauge",
-     "spring",
-     "load",
-     "cell"
+     "weighing"
     ]
    },
    "args": {
@@ -905,111 +1283,14 @@
      "value": 5.0,
      "source": "request",
      "words": "weighs up to 5 kg"
-    },
-    "resolution_g": {
-     "value": 1.0,
-     "source": "estimate",
-     "words": "1 g resolution"
-    },
-    "platform_mm": {
-     "value": 150.0,
-     "source": "estimate",
-     "words": "standard size for kitchen use"
     }
-   }
-  },
-  {
-   "name": "platform and base",
-   "block": "structure",
-   "purpose": "the pan the load sits on and the base, joined only through the load cell",
-   "origin": "archetype: scale",
-   "required": true,
-   "shape": "scale_platform",
-   "params": {},
-   "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/Load_cell": [
-      "platform"
-     ],
-     "https://en.wikipedia.org/wiki/Weighing_scale": [
-      "platform",
-      "pan",
-      "base",
-      "mount",
-      "stand"
-     ]
-    },
-    "terms": [
-     "platform",
-     "pan",
-     "base",
-     "frame",
-     "housing",
-     "mount",
-     "stand"
-    ]
-   },
-   "args": {
-    "height_mm": {
-     "value": 100.0,
-     "source": "estimate",
-     "words": "standard compact kitchen scale height"
-    },
-    "load_kg": {
-     "value": 5.0,
-     "source": "request",
-     "words": "5 kg"
-    },
-    "reach_mm": {
-     "value": 150.0,
-     "source": "estimate",
-     "words": "typical platform radius for 5 kg scale"
-    },
-    "safety_factor": {
-     "value": 2.0,
-     "source": "estimate",
-     "words": "standard safety margin for kitchen equipment"
-    }
-   }
-  },
-  {
-   "name": "controller",
-   "block": "controller",
-   "purpose": "reads the amplifier, tares and converts to grams",
-   "origin": "archetype: scale",
-   "required": true,
-   "shape": null,
-   "params": {},
-   "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/Load_cell": [
-      "electronic",
-      "digital",
-      "controller"
-     ],
-     "https://en.wikipedia.org/wiki/Weighing_scale": [
-      "electronic",
-      "digital",
-      "controller"
-     ]
-    },
-    "terms": [
-     "microcontroller",
-     "electronic",
-     "digital",
-     "controller",
-     "computer",
-     "software"
-    ]
    }
   },
   {
    "name": "display",
    "block": "display",
-   "purpose": "shows the weight",
-   "origin": "archetype: scale; model agrees",
+   "purpose": "shows readings to the user",
+   "origin": "rules: request words; model agrees",
    "required": true,
    "shape": null,
    "params": {},
@@ -1023,55 +1304,104 @@
     },
     "terms": [
      "display",
-     "readout",
      "screen"
     ]
    }
   },
   {
-   "name": "tare button",
-   "block": "user_input",
-   "purpose": "zeroes the scale",
-   "origin": "archetype: scale",
+   "name": "frame or structure",
+   "block": "structure",
+   "purpose": "carries the loads and holds the other parts where they work",
+   "origin": "rules: a load cell needs a platform above it and a base below it that carry the load only through the cell",
    "required": true,
-   "shape": null,
+   "shape": "scale_platform",
    "params": {},
    "validation": {
     "status": "named in source",
     "found": {
-     "https://en.wikipedia.org/wiki/Load_cell": [
-      "control"
-     ],
      "https://en.wikipedia.org/wiki/Weighing_scale": [
-      "tare",
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "structure"
+    ]
+   },
+   "args": {
+    "load_kg": {
+     "value": 5.0,
+     "source": "request",
+     "words": "weighs up to 5 kg"
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "block": "user_input",
+   "purpose": "lets the user start, stop, set or zero it",
+   "origin": "rules: a tare button zeroes the container",
+   "required": true,
+   "shape": null,
+   "params": {
+    "buttons": 1
+   },
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
       "button",
       "control"
      ]
     },
     "terms": [
-     "tare",
      "button",
-     "control"
+     "control",
+     "controls"
     ]
    },
    "args": {}
   },
   {
-   "name": "power",
-   "block": "power",
-   "purpose": "battery or USB supply",
-   "origin": "archetype: scale",
+   "name": "controller",
+   "block": "controller",
+   "purpose": "reads the inputs and drives the outputs; runs the firmware",
+   "origin": "rules: something reads the sensors and drives the motors",
    "required": true,
    "shape": null,
    "params": {},
    "validation": {
     "status": "named in source",
     "found": {
-     "https://en.wikipedia.org/wiki/Load_cell": [
-      "battery",
-      "power",
-      "supply"
-     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "controller",
+      "electronic"
+     ]
+    },
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   }
+  },
+  {
+   "name": "power",
+   "block": "power",
+   "purpose": "supplies every rail for as long as the request asks",
+   "origin": "rules: the electronics need a supply",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "named in source",
+    "found": {
      "https://en.wikipedia.org/wiki/Weighing_scale": [
       "battery",
       "power",
@@ -1084,42 +1414,28 @@
      "supply"
     ]
    },
-   "args": {
-    "duty": {
-     "value": 0.05,
-     "source": "estimate",
-     "words": "typical intermittent weighing"
-    },
-    "runtime_h": {
-     "value": 100.0,
-     "source": "estimate",
-     "words": "expected battery life for kitchen use"
-    }
-   }
+   "args": {}
   },
   {
-   "name": "electronics box",
+   "name": "electronics enclosure",
    "block": "enclosure",
-   "purpose": "houses the electronics in the base",
-   "origin": "archetype: scale",
+   "purpose": "holds and protects the electronics, with openings for ports, controls, sensors and air",
+   "origin": "rules: the electronics need a box",
    "required": true,
    "shape": null,
    "params": {},
    "validation": {
     "status": "named in source",
     "found": {
-     "https://en.wikipedia.org/wiki/Load_cell": [
-      "case"
-     ],
      "https://en.wikipedia.org/wiki/Weighing_scale": [
-      "case",
-      "enclosure"
+      "enclosure",
+      "case"
      ]
     },
     "terms": [
+     "enclosure",
      "housing",
      "case",
-     "enclosure",
      "box"
     ]
    }
@@ -1127,7 +1443,7 @@
  ],
  "parts_functions": [
   {
-   "subassembly": "load cell",
+   "subassembly": "weighing",
    "block": "weighing",
    "part": "load cell",
    "function": "capacity at or above the heaviest load",
@@ -1135,34 +1451,10 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "load cell",
+   "subassembly": "weighing",
    "block": "weighing",
    "part": "load-cell amplifier",
    "function": "reads the bridge with enough resolution",
-   "model": "named by the model",
-   "validation": "named in source"
-  },
-  {
-   "subassembly": "platform and base",
-   "block": "structure",
-   "part": "printed frame",
-   "function": "the load path: sized from the forces on it by beam bending",
-   "model": "not in the model's list",
-   "validation": "named in source"
-  },
-  {
-   "subassembly": "platform and base",
-   "block": "structure",
-   "part": "fasteners",
-   "function": "join the printed parts and hold bought parts to them",
-   "model": "not in the model's list",
-   "validation": "named in source"
-  },
-  {
-   "subassembly": "controller",
-   "block": "controller",
-   "part": "microcontroller board",
-   "function": "the cheapest board with the pins, buses and radio the design needs",
    "model": "named by the model",
    "validation": "named in source"
   },
@@ -1175,11 +1467,35 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "tare button",
+   "subassembly": "frame or structure",
+   "block": "structure",
+   "part": "printed frame",
+   "function": "the load path: sized from the forces on it by beam bending",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "frame or structure",
+   "block": "structure",
+   "part": "fasteners",
+   "function": "join the printed parts and hold bought parts to them",
+   "model": "not in the model's list",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "controls",
    "block": "user_input",
    "part": "buttons",
    "function": "one per action",
-   "model": "not in the model's list",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "controller",
+   "block": "controller",
+   "part": "microcontroller board",
+   "function": "the cheapest board with the pins, buses and radio the design needs",
+   "model": "named by the model",
    "validation": "named in source"
   },
   {
@@ -1199,7 +1515,7 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "electronics box",
+   "subassembly": "electronics enclosure",
    "block": "enclosure",
    "part": "printed box and lid",
    "function": "walls, standoffs and lid drawn around the chosen boards",
@@ -1207,7 +1523,7 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "electronics box",
+   "subassembly": "electronics enclosure",
    "block": "enclosure",
    "part": "screws and inserts",
    "function": "hold the lid and the boards",

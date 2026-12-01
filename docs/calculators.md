@@ -581,4 +581,4 @@ These are all of engcalc's electrical, power and PCB calculators. A tick means B
 |  | `power_motors.wheel_speed` | Wheel rpm and ground speed from motor rpm, gear ratio and wheel diameter |
 |  | `power_motors.winding_resistance_temperature` | Winding temperature from resistance rise (IEC 60034-1), or resistance at a temperature |
 
-168 electrical calculators, 25 used by Benchwright. engcalc has 857 calculators in all; `calc_search` finds the rest.
+168 electrical calculators, 25 used by Benchwright. engcalc has 862 calculators in all; `calc_search` finds the rest.
