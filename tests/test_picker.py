@@ -161,6 +161,28 @@ class Choice(Isolated):
             ESC, rank=lambda L_, specs: L_.price_usd + (20 if "SEQURE" in L_.title else 0))
         self.assertIn("Tekko32", pk.listing["title"])
 
+    def test_the_option_sold_decides_the_variant(self):
+        """A shop's variant page lists every size but sells one: the option it sells is the capacity bought, and a
+        spec listed once per size (the weight) follows it."""
+        from benchwright.picker import extract as X
+        from benchwright.picker.model import Listing as Li
+        desc = ("1550mAh Rated Capacity: 1550mAh Weight: 250g. 3300mAh Rated Capacity: 3300mAh Weight: 514g. "
+                "8000mAh Rated Capacity: 8000mAh Weight: 1174g.")
+        sold = X.read(Li(shop="s", url="u", title="HGLRC 6S 1550mAh 180C / 3300mAh 85C / 8000mAh 85C LiPo",
+                         fields={"Description": desc, "Option: Color": "6s 8000mah 85c"}))
+        self.assertEqual((sold["capacity_mah"].v, sold["mass_g"].v), (8000.0, 1174.0))
+
+    def test_a_variant_chosen_by_one_requirement_sets_the_others(self):
+        from benchwright.picker.pick import proven
+        rs = ReqSet("flight battery", "6s lipo", [Req("capacity_mah", "between", [3000, 4000]),
+                                                   Req("mass_g", ">=", 1)])
+        d = Path(tempfile.mkdtemp())
+        pk = Picker([Stub("Stub", [L("6S 1550mAh / 3300mAh / 8000mAh LiPo", 60.0,
+                                     fields={"Description": "1550mAh Weight: 250g. 3300mAh Weight: 514g. 8000mAh Weight: 1174g."})])],
+                    Cache(d, "live")).pick(rs)
+        self.assertEqual(proven(pk, "capacity_mah"), 3300.0)
+        self.assertEqual(proven(pk, "mass_g"), 514.0)
+
     def test_a_value_the_check_reads_must_be_stated(self):
         rs = ReqSet("speed controller", "esc", [Req("current_a", "stated", None)])
         d = Path(tempfile.mkdtemp())

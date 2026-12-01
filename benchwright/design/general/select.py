@@ -101,6 +101,8 @@ class Ctx:
         try:
             return self.ledger.calc(cid, inputs, units)
         except CalcFailed as e:
+            if getattr(self, "screening", False):         # a candidate listing's values: that candidate fails
+                return None
             self.design.check(f"CALC-{cid.split('.')[-1].upper()[:24]}", False, f"{cid} refused its inputs: {e}",
                               "selection")
             return None
