@@ -349,32 +349,35 @@ class Lift:
                     alt_queries=[f"{d_in:g} inch long range frame", f"{d_in:g} inch drone frame payload",
                                  f"{d_in:g} inch quadcopter frame", f"{d_in:g} inch FPV frame"])
 
-        bat_mah = proven(bat, "capacity_mah") if bat is not None and bat.listing else None
-
         def extra(L, specs):
-            # what carries the build must say what it can carry (rules/lift.json frame_capacity), and every limit
-            # it states must hold: the all-up mass within its take-off weight or class, everything it carries within
-            # its payload, the bought battery within the battery it is made for
+            # what carries the build must say what it can carry (rules/lift.json frame_capacity), and every weight
+            # limit it states must hold: the all-up mass within its take-off weight or class, everything it carries
+            # within its payload. The largest battery it takes is a fit between two parts, checked with the others
+            # (rules/compat.json battery-in-frame), where the battery can be bought again to fit
             def first(k):
                 ns = X.number(specs.get(k))
-                if not ns:
-                    return None
-                return max(ns) if k == "battery_max_mah" else min(ns)   # a battery range by its top; a weight limit
-            fm = first("mass_g") or 0.0                                  # stated twice by the smaller
-            limits = [("max_takeoff_g", "all-up mass", auw_g, "g", "its stated maximum take-off weight"),
-                      ("weight_class_g", "all-up mass", auw_g, "g", "its stated weight class"),
-                      ("max_payload_g", "everything it carries", auw_g - fm, "g", "its stated payload"),
-                      ("battery_max_mah", "the battery", bat_mah, "mAh", "the largest battery it is made for")]
+                return min(ns) if ns else None                           # a weight limit stated twice: the smaller
+            fm = first("mass_g") or 0.0
+            limits = [("max_takeoff_g", "all-up mass", auw_g, "its stated maximum take-off weight"),
+                      ("weight_class_g", "all-up mass", auw_g, "its stated weight class"),
+                      ("max_payload_g", "everything it carries", auw_g - fm, "its stated payload")]
             rows = []
-            for key, what, need, unit, said in limits:
+            for key, what, need, said in limits:
                 cap = first(key)
-                if cap is None or need is None:
+                if cap is None:
                     continue
                 v = specs[key]
-                rows.append({"req": f"{what} {need:.0f} {unit} within {said}", "key": key, "must": True,
-                             "ok": need <= cap, "value": f"{cap:g} {unit}", "field": v.field, "text": v.text,
+                rows.append({"req": f"{what} {need:.0f} g within {said}", "key": key, "must": True,
+                             "ok": need <= cap, "value": f"{cap:g} g", "field": v.field, "text": v.text,
                              "listing": v.listing or L.url, "why": "a frame is made to carry what its maker states, "
                              "and no more", "by": "rules/lift.json frame_capacity"})
+            if not rows and specs.get("battery_max_mah") is not None:
+                v = specs["battery_max_mah"]
+                top = max(X.number(v))
+                rows.append({"req": "states the largest battery it takes", "key": "battery_max_mah", "must": True,
+                             "ok": True, "value": f"{top:g} mAh", "field": v.field, "text": v.text,
+                             "listing": v.listing or L.url, "why": "the battery is fitted to it with the other parts",
+                             "by": "rules/lift.json frame_capacity"})
             if not rows:
                 rows.append({"req": "states what it can carry (take-off weight, weight class, payload or battery)",
                              "key": "frame_capacity", "must": True, "ok": False, "value": "not stated",

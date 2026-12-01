@@ -124,6 +124,26 @@ class Fit(unittest.TestCase):
         self.assertTrue(any("states what it can carry" in f for f in why["Brand A"]))
         self.assertTrue(any("payload" in f for f in why["Brand B"]))
 
+    def test_battery_bought_again_to_fit_the_frame(self):
+        bat = ReqSet("flight battery", "4s lipo", [Req("cells_max", "==", 4), Req("capacity_mah", ">=", 6000)])
+        frame = ReqSet("frame", "10 inch frame", [Req("max_prop_in", ">=", 10)])
+        c = self.ctx([L("4S 9000mAh 100C Lipo Battery XT60", 80), L("4S 7000mAh 100C Lipo Battery XT60", 95),
+                      L("10 inch long range frame", 60, fields={"Description": "Battery: 6S 2000-8000mAh"}),
+                      L("10 inch freestyle frame", 50, fields={"Description": "Weight: 300g"})])
+        picks = {"flight battery": c.buy({}, bat), "frame": c.buy({}, frame)}
+        self.assertIn("9000", picks["flight battery"].listing["title"])
+        picks["frame"] = c.buy({}, ReqSet("frame", "10 inch long range frame",
+                                          [Req("battery_max_mah", ">=", 1)]))
+        res = next(r for r in compat.fit(c, self.slots(c, picks)) if r["rule"] == "battery-in-frame")
+        self.assertEqual(res["status"], "fits")
+        self.assertIn("7000", picks["flight battery"].listing["title"])
+
+    def test_a_frame_that_states_no_battery_size_has_nothing_to_fit(self):
+        bat = ReqSet("flight battery", "4s lipo", [Req("capacity_mah", ">=", 6000)])
+        c = self.ctx([L("4S 9000mAh 100C Lipo Battery XT60", 80), L("10 inch frame", 50)])
+        picks = {"flight battery": c.buy({}, bat), "frame": c.buy({}, ReqSet("frame", "10 inch frame", []))}
+        self.assertFalse(any(r["rule"] == "battery-in-frame" for r in compat.fit(c, self.slots(c, picks))))
+
     def test_relations(self):
         self.assertTrue(compat.relate("share", ["xt60"], ["XT60", "ec5"]))
         self.assertTrue(compat.relate("share", [30.5], [30.5, 20.0]))
