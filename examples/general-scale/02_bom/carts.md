@@ -12,5 +12,4 @@ The shop page each price was read from. Benchwright does not sign in or buy: ope
 | ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop)) | 1 | $8.99 | https://alitove.com/products/alitove-5v-2a-power-adapter-with-tips?variant=47154864095543&_gsid=wdQL5XUbjmfc&utm_source=shopify&utm_medium=catalog |
 | Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255) | 1 | $5.95 | https://www.adafruit.com/product/4255 |
 | M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076) | 1 | $2.38 | https://www.pololu.com/product/1076/specs |
-| Little rubber bumper feet, pack of 4 (Adafruit 550) | 1 | $0.95 | https://www.adafruit.com/product/550 |
 | Top Panel Screws (Set of 6) (AllFightSticks (Shop)) | 1 | $1.95 | https://allfightsticks.com/products/spare-screws?variant=21401114542159&_gsid=b9wbXuMYHf4z&utm_source=shopify&utm_medium=catalog |

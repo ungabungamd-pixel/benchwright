@@ -17,7 +17,7 @@
    "parts": "pass",
    "fit": "not run",
    "electrical": "pass",
-   "mechanical": "pass",
+   "mechanical": "warn",
    "firmware": "not run",
    "record": "not run"
   },
@@ -114,7 +114,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "load-cell amplifier: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shi: 3 of 3 requirements proved by the listing",
+     "detail": "load-cell amplifier: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shi: 2 of 2 requirements proved by the listing",
      "source": "https://www.diymore.cc/products/weighing-sensor-ad-module-dual-channel-24-bit-a-d-conversion-hx711-shied?variant=16712777826362&_gsid=ddntwi3uVext&utm_source=shopify&utm_medium=catalog",
      "part": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop))"
     }
@@ -147,6 +147,13 @@
      "ok": true,
      "severity": "info",
      "detail": "REV-WALL-SCALE_PAN: printed weighing pan: thinnest measured wall 4.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 3/10: The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing.",
      "source": "review.py",
      "part": null
     }
@@ -219,7 +226,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "controller board: Raspberry Pi Pico (My Store (Shop)): 4 of 4 requirements proved by the listing",
+     "detail": "controller board: Raspberry Pi Pico (My Store (Shop)): 3 of 3 requirements proved by the listing",
      "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
      "part": "Raspberry Pi Pico (My Store (Shop))"
     },
@@ -383,7 +390,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 77.8 x 56.8 x 28.5 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -404,7 +411,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 77.8 x 56.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -461,13 +468,6 @@
      "ok": true,
      "severity": "info",
      "detail": "REV-INT: no two placed parts overlap",
-     "source": "review.py",
-     "part": null
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 4/10: The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.; The grey load cell is positioned directly under the center of the orange plate, but there is no clear mechanism shown for securing it or distributing the load.; The blue electronics box is not integrated into the main structure; it appears to be a separate piece that might fall off or be difficult to mount securely.; There are no visible feet or leveling mechanisms for the scale, which could cause it to tip when placed on uneven surfaces.; The overall design lacks structural rigidity, with thin walls and no bracing, making it prone to flexing under load and affecting measurement accuracy.",
      "source": "review.py",
      "part": null
     }

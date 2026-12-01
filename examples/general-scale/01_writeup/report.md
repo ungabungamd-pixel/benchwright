@@ -4,7 +4,7 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 
 ## What came out
 
-- Cost: $40.61, the cheapest design found that does the job (no budget given)
+- Cost: $39.41, the cheapest design found that does the job (no budget given)
 - Requirements: 7 of 7 met
 - Checks: 28 of 34 pass
 - Calculations: 16 engcalc calculations, 1 learned formulas
@@ -53,14 +53,14 @@ Every stated requirement is a must-pass rule.
 
 - **weighing**: capacity_kg = 5, resolution_need_g = 1, resolution_g = 0.3837, cell_capacity_kg = 5
 - **controller**: pins_needed = 5, adc_needed = 0, wifi = False, ble = False, controller = Raspberry Pi Pico (My Store (Shop)), logic_v = 3.3
-- **power**: peak_w = 0.667, supply_draw_a = 0.14
+- **power**: peak_w = 0.673, supply_draw_a = 0.141
 
 ## Printed parts
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PLA | 38 g | 77.8 x 56.8 x 28.5 mm | 2.0 mm |
-| printed enclosure lid | PLA | 14 g | 77.8 x 56.8 x 5.4 mm | 2.4 mm |
+| printed enclosure box | PLA | 31 g | 77.8 x 42.8 x 26.4 mm | 2.0 mm |
+| printed enclosure lid | PLA | 11 g | 77.8 x 42.8 x 5.4 mm | 2.4 mm |
 | printed scale base | PLA | 117 g | 180 x 180 x 10 mm | 3.0 mm |
 | printed weighing pan | PLA | 117 g | 180 x 180 x 10 mm | 4.0 mm |
 
@@ -75,10 +75,10 @@ Every stated requirement is a must-pass rule.
 | REV-HEIGHT-RASPBERRY PI PIC | WARN | Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid |
 | STRUCT-PAN | pass | pan: 180 x 4 mm section, 6.9 MPa at 3.31 N*m against 13.0 MPa (39 MPa / 3) |
 | REV-CELL-HOLES | WARN | Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 77.8 x 56.8 x 28.5 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 77.8 x 56.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-SCALE_BASE | pass | printed scale base: 180 x 180 x 10 mm, fits on a 220 x 220 x 250 mm bed |
@@ -90,7 +90,7 @@ Every stated requirement is a must-pass rule.
 | REV-FIT-BOARDS | pass | every board inside the box has 1 mm or more to the walls and lid |
 | REV-HOLES | pass | no board with published mounting holes; boards sit on the floor on foam tape |
 | REV-INT | pass | no two placed parts overlap |
-| REV-VISION | WARN | vision model scored the renders 4/10: The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.; The grey load cell is positioned directly under the center of the orange plate, but there is no clear mechanism shown for securing it or distributing the load.; The blue electronics box is not integrated into the main structure; it appears to be a separate piece that might fall off or be difficult to mount securely.; There are no visible feet or leveling mechanisms for the scale, which could cause it to tip when placed on uneven surfaces.; The overall design lacks structural rigidity, with thin walls and no bracing, making it prone to flexing under load and affecting measurement accuracy. |
+| REV-VISION | WARN | vision model scored the renders 3/10: The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing. |
 | ERC-SUPPLY-RANGE-1 | pass | weighing: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion: on the 5 V rail; its listing states 2.6-5.5 V |
 | ERC-SUPPLY-RANGE-2 | pass | display: 0.96 Inch OLED (LILYGO® (Shop)): on the 3.3 V rail; its listing states 3.3 V |
 | ERC-SUPPLY-RANGE-3 | WARN | controller: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page |
@@ -117,6 +117,7 @@ Values the request and the catalog did not give, with the reason for each.
 |---|---|---|
 | hx711_noise_nv | 50 nV rms | HX711 input-referred noise at gain 128 and 10 samples/s (Avia HX711 datasheet) |
 | excitation_v | 4.3 V | the HX711 board's bridge excitation (its AVDD regulator) on a 5 V supply (HX711 datasheet) |
+| hx711_active_ma | 1.5 mA | HX711 datasheet: 1.5 mA typical |
 | display_active_ma | 20 mA | 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board |
 | controller_active_ma | 120 mA | Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
 | controller_sleep_ua | 150 A | Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
@@ -124,7 +125,7 @@ Values the request and the catalog did not give, with the reason for each.
 
 ## Vision review
 
-Score 4/10. The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.; The grey load cell is positioned directly under the center of the orange plate, but there is no clear mechanism shown for securing it or distributing the load.; The blue electronics box is not integrated into the main structure; it appears to be a separate piece that might fall off or be difficult to mount securely.; There are no visible feet or leveling mechanisms for the scale, which could cause it to tip when placed on uneven surfaces.; The overall design lacks structural rigidity, with thin walls and no bracing, making it prone to flexing under load and affecting measurement accuracy.
+Score 3/10. The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing.
 
 ## How you check it
 

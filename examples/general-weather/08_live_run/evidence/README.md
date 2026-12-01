@@ -7,14 +7,14 @@ Request: "a WiFi weather station that logs temperature, humidity and pressure ev
 | | |
 |---|---|
 | Profile | gpu-8gb |
-| Benchwright commit | bcd1656 |
-| Wall time, whole run | 330.9 s |
+| Benchwright commit | e116d2f |
+| Wall time, whole run | 102.6 s |
 | Model calls | 8 made, 8 answered, by Qwen3.5-4B-GGUF |
-| Time in model calls | 72.2 s, of which 0.0 s loading models from cold |
-| Peak system RAM in use | 31718 MiB of 31850 MiB |
-| Peak pipeline process | 618 MiB |
-| Peak model server (Lemonade, llama.cpp) | 11898 MiB |
-| RAM samples | 215, one a second (psutil) |
-| Result | $26.35, 256 g, every requirement met |
+| Time in model calls | 72.3 s, of which 0.0 s loading models from cold |
+| Peak system RAM in use | 28321 MiB of 31850 MiB |
+| Peak pipeline process | 571 MiB |
+| Peak model server (Lemonade, llama.cpp) | 11932 MiB |
+| RAM samples | 77, one a second (psutil) |
+| Result | $23.16, 238 g, every requirement met |
 
 Files: `ram.csv` (the samples), `calls.csv` (every model call with Lemonade's timing).

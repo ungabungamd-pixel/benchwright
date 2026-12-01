@@ -23,7 +23,7 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Stated requirements: Reading interval <= 300 s; Battery runtime >= 168 h Features asked for: ba…
-- **Came back:** { "subassemblies": [ { "block": "structure", "name": "base", "purpose": "holds the sensors and electronics in a fixed position." }, { "block": "sensing", "name": "sensor_pack", "purpose": "measures temperature, humidity…
+- **Came back:** { "subassemblies": [ { "block": "structure", "name": "housing", "purpose": "holds the sensors and electronics in a fixed position while protecting them from the elements." }, { "block": "sensing", "name": "sensor_array"…
 - **Harness:** checked where it is used
 
 ## 3. args_sensing: general → replay of Qwen3.5-4B-GGUF
@@ -37,14 +37,14 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Request: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Sub-assembly: frame or structure (carries the loads and holds the other parts where they work) …
-- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "typical height for a weather station to allow sensor placement and airflow"}, {"name": "load_kg", "source": "estimate", "value": 2, "words": …
+- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "typical height for a weather station to allow sensor placement and mounting"}, {"name": "load_kg", "source": "estimate", "value": 2, "words":…
 - **Harness:** checked where it is used
 
 ## 5. args_power: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Sub-assembly: power (supplies every rail for as long as the request asks) Tool: size_power. Arg…
-- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.05, "words": "logging every 5 minutes implies low average activity"}, {"name": "runtime_h", "source": "request", "value": 168, "words": "a week"}]}
+- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.01, "words": "logging every 5 minutes implies very low average power draw"}, {"name": "runtime_h", "source": "request", "value": 168, "words": "a week"}]}
 - **Harness:** checked where it is used
 
 ## 6. parts_functions: general → replay of Qwen3.5-4B-GGUF
@@ -57,13 +57,13 @@ Mode **replay**.
 ## 7. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Parts inside: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & B…
-- **Came back:** { "lid": "screws", "material": "petg", "mount": "none", "ports_face": "front", "vents": true }
+- **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Parts inside: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)), Mini Dc-Dc 1.2A…
+- **Came back:** { "lid": "screws", "material": "pla", "mount": "none", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 
 ## 8. review_vision: vision → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
-- **Came back:** { "issues": [ "The blue enclosure has no visible mounting holes or alignment features for the white sensor stack, making assembly impossible.", "The black battery compartment is floating inside the enclosure with no vis…
+- **Came back:** { "issues": [ "The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.", "The blue enclosure appears to be a simple box with no defined battery compa…
 - **Harness:** checked where it is used

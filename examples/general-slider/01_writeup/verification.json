@@ -16,7 +16,7 @@
    "sizing": "pass",
    "parts": "pass",
    "fit": "not run",
-   "electrical": "warn",
+   "electrical": "pass",
    "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
@@ -55,9 +55,9 @@
    "requirements": "not run",
    "sizing": "pass",
    "parts": "pass",
-   "fit": "pass",
+   "fit": "warn",
    "electrical": "pass",
-   "mechanical": "not run",
+   "mechanical": "warn",
    "firmware": "not run",
    "record": "not run"
   },
@@ -67,6 +67,16 @@
    "parts": "not run",
    "fit": "not run",
    "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "lcd_screen": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "warn",
    "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
@@ -104,9 +114,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "motor driver: Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpax: 8 of 8 requirements proved by the listing",
-     "source": "https://zpaxo.com/products/two-trees-tmc2209-v2-silent-uart-3d-printer-stepper-driver-heat-sink?variant=54265794167094&_gsid=UsUaQtj3dACz&utm_source=shopify&utm_medium=catalog",
-     "part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))"
+     "detail": "motor driver: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): 5 of 5 requirements proved by the listing",
+     "source": "https://primedgoods.com/products/tmc2209-v2-0-silent-stepper-motor-driver-uart-2-5a-3d-printer?variant=41439288852544&_gsid=UsUaQtj3dACz&utm_source=shopify&utm_medium=catalog",
+     "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))"
     },
     {
      "ok": true,
@@ -153,11 +163,11 @@
    ],
    "electrical": [
     {
-     "ok": false,
-     "severity": "warn",
-     "detail": "ERC-SUPPLY-RANGE: Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat : its listing states no supply voltage; it is wired to the 12 V rail: check its page",
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): on the 12 V rail; its listing states 5.5-28 V",
      "source": "rules/electrical.json",
-     "part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))"
+     "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))"
     },
     {
      "ok": true,
@@ -167,11 +177,11 @@
      "part": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))"
     },
     {
-     "ok": false,
-     "severity": "warn",
-     "detail": "ERC-DRIVER-CURRENT: Two Trees TMC2209 V2.0 Silent UART 3D Printer Driv: current not stated",
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-DRIVER-CURRENT: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIM: 2.5 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
      "source": "rules/electrical.json",
-     "part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))"
+     "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))"
     }
    ]
   },
@@ -192,7 +202,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-CONTROLLER: Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
+     "detail": "SEL-CONTROLLER: Raspberry Pi Pico (My Store (Shop)): 7 GPIO and 0 ADC needed",
      "source": "sizer",
      "part": null
     }
@@ -201,7 +211,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "controller board: Raspberry Pi Pico (My Store (Shop)): 4 of 4 requirements proved by the listing",
+     "detail": "controller board: Raspberry Pi Pico (My Store (Shop)): 3 of 3 requirements proved by the listing",
      "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
      "part": "Raspberry Pi Pico (My Store (Shop))"
     },
@@ -224,7 +234,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-PIN-BUDGET: 5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+     "detail": "ERC-PIN-BUDGET: 7 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
      "source": "rules/electrical.json",
      "part": null
     }
@@ -251,23 +261,23 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "DC jack: 2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics |: 4 of 4 requirements proved by the listing",
-     "source": "https://www.switchelectronics.co.uk/products/2-1mm-x-5-5mm-panel-mount-dc-power-socket-dc-022?variant=45365909487925&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog",
-     "part": "2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop))"
+     "detail": "DC jack: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop): 3 of 3 requirements proved by the listing",
+     "source": "https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog",
+     "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "5 V regulator: LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (: 6 of 6 requirements proved by the listing",
+     "detail": "5 V regulator: LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (: 5 of 5 requirements proved by the listing",
      "source": "https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog",
      "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))"
     }
    ],
    "fit": [
     {
-     "ok": true,
-     "severity": "info",
-     "detail": "driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / Two Trees TMC2209 V2.0 Silent UART 3D Pr (another listing of the same motor driver states it)",
+     "ok": false,
+     "severity": "warn",
+     "detail": "driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / TMC2209 V2.0 Silent Stepper Driver UART  (motor driver listing does not state its output_v; check it matches before buying)",
      "source": "rules/compat.json",
      "part": null
     }
@@ -276,35 +286,35 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-RAIL-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.53 A peak against 2 A x 0.8",
+     "detail": "ERC-RAIL-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.54 A peak against 2 A x 0.8",
      "source": "rules/electrical.json",
      "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-RAIL-CURRENT: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.12 A on the low rails against 3 A x 0.8",
+     "detail": "ERC-RAIL-CURRENT: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.14 A on the low rails against 3 A x 0.8",
      "source": "rules/electrical.json",
      "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
+     "detail": "ERC-CONNECTOR-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A",
      "source": "rules/electrical.json",
      "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: 2.1mm x 5.5mm Panel Mount DC Power Socke: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
+     "detail": "ERC-CONNECTOR-CURRENT: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A",
      "source": "rules/electrical.json",
-     "part": "2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop))"
+     "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-WIRE-GAUGE: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "detail": "ERC-WIRE-GAUGE: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
      "source": "rules/electrical.json",
      "part": null
     },
@@ -322,9 +332,59 @@
      "source": "rules/electrical.json",
      "part": null
     }
+   ],
+   "mechanical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 3/10: The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti; The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.; The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.; The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.; The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected.",
+     "source": "review.py",
+     "part": null
+    }
    ]
   },
   "electronics enclosure": {},
+  "lcd_screen": {
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "display: 0.96 Inch OLED (LILYGO\u00ae (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://lilygo.cc/products/0-96-inch-oled?variant=42326484746421&_gsid=aUXYXgqZg7W9&utm_source=shopify&utm_medium=catalog",
+     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "display: its listing states no active ma; 20 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): supply not stated; check it against the part's page before wiring",
+     "source": "io.py",
+     "part": null
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: 0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V",
+     "source": "rules/electrical.json",
+     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-I2C-ADDRESS: 0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated",
+     "source": "rules/electrical.json",
+     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
+    }
+   ]
+  },
   "(design)": {
    "requirements": [
     {
@@ -344,7 +404,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "FUNC-LINEAR-AXIS Function: linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop)) against a part that does it, passing its checks",
+     "detail": "FUNC-LINEAR-AXIS Function: linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) against a part that does it, passing its checks",
      "source": "linear_axis",
      "part": null
     },
@@ -361,6 +421,13 @@
      "detail": "FUNC-CONTROLS Function: controls: SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) against a part that does it, passing its checks",
      "source": "user_input",
      "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-LCD_SCREEN Function: lcd_screen: 0.96 Inch OLED (LILYGO\u00ae (Shop)) against a part that does it, passing its checks",
+     "source": "display",
+     "part": null
     }
    ],
    "mechanical": [
@@ -372,16 +439,9 @@
      "part": null
     },
     {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-HEIGHT-2.1MM X 5.5MM PA: 2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop)): its listing gives 18 x 13.6 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-     "source": "review.py",
-     "part": null
-    },
-    {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 99.8 x 56.8 x 30.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -402,7 +462,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 99.8 x 56.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -501,13 +561,6 @@
      "ok": true,
      "severity": "info",
      "detail": "REV-INT: no two placed parts overlap",
-     "source": "review.py",
-     "part": null
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 2/10: The motor and control box are not physically connected to the slider rail; they appear to be floating or loosely attached, which would cause instability and pot; There is no visible mounting mechanism for the camera itself. The orange plate is disconnected from the blue rail and has no attachment point for the camera bod; The motor is positioned too close to the center of the long rail, creating a significant imbalance that could cause the slider to tip or vibrate excessively.; The rail lacks any visible guide rails, bearings, or linear motion components. A 60cm travel distance with a 1.5kg load requires robust mechanical guidance to p; The overall proportions are unrealistic for the stated load and travel distance; the rail appears too thin and the motor too small to safely support the camera ",
      "source": "review.py",
      "part": null
     }

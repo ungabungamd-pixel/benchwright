@@ -89,13 +89,13 @@
  },
  "numbers": {
   "vision": {
-   "score": 2,
+   "score": 3,
    "issues": [
-    "The blue enclosure has no visible mounting holes or alignment features for the white sensor stack, making assembly impossible.",
-    "The black battery compartment is floating inside the enclosure with no visible securing mechanism (screws, clips, or brackets).",
-    "The white sensor stack lacks any mounting holes or tabs to attach it to the enclosure or to the ground.",
-    "The handle on the white stack is disconnected from the main body and has no attachment points.",
-    "The overall proportions are unbalanced; the sensor stack is disproportionately large compared to the enclosure, making the device unwieldy."
+    "The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.",
+    "The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.",
+    "The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.",
+    "There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.",
+    "The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult."
    ]
   },
   "subassemblies": {
@@ -226,13 +226,13 @@
   ],
   "not_grounded": [],
   "layout": {
-   "material": "petg",
+   "material": "pla",
    "lid": "screws",
    "ports_face": "front",
    "mount": "none",
    "vents": true,
    "_source": {
-    "material": "model",
+    "material": "model (agrees with the rules)",
     "lid": "model (agrees with the rules)",
     "ports_face": "model",
     "mount": "model",
@@ -267,7 +267,7 @@
     "name": "enclosure_box",
     "title": "printed enclosure box",
     "sub": "enclosure",
-    "material": "petg",
+    "material": "pla",
     "qty": 1,
     "step": 2,
     "color": "#2d9cdb",
@@ -279,26 +279,18 @@
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     75.5,
+     66.5,
      38.0,
      66.0
     ],
     "outer_mm": [
-     80.3,
+     71.3,
      42.8,
      68.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
-     {
-      "what": "USB",
-      "face": "front",
-      "size_mm": [
-       14,
-       9
-      ]
-     },
      {
       "what": "cable: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
       "face": "front",
@@ -313,12 +305,12 @@
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
     "step_file": "runs\\replay-general-weather\\cad\\enclosure_box.step",
     "stl_file": "runs\\replay-general-weather\\cad\\enclosure_box.stl",
-    "volume_cm3": 57.05,
-    "mass_g": 68.6,
-    "price_each": 1.64,
+    "volume_cm3": 53.6,
+    "mass_g": 63.5,
+    "price_each": 1.52,
     "infill": 0.25,
     "bbox_mm": [
-     80.3,
+     71.3,
      42.8,
      68.4
     ],
@@ -328,7 +320,7 @@
     "name": "enclosure_lid",
     "title": "printed enclosure lid",
     "sub": "enclosure",
-    "material": "petg",
+    "material": "pla",
     "qty": 1,
     "step": 6,
     "color": "#56ccf2",
@@ -343,12 +335,12 @@
     "screw_clearance_mm": 3.4,
     "step_file": "runs\\replay-general-weather\\cad\\enclosure_lid.step",
     "stl_file": "runs\\replay-general-weather\\cad\\enclosure_lid.stl",
-    "volume_cm3": 9.09,
-    "mass_g": 11.4,
-    "price_each": 0.27,
+    "volume_cm3": 8.06,
+    "mass_g": 10.0,
+    "price_each": 0.24,
     "infill": 0.25,
     "bbox_mm": [
-     80.3,
+     71.3,
      42.8,
      5.4
     ],
@@ -358,7 +350,7 @@
     "name": "radiation_shield",
     "title": "printed multi-plate radiation shield (print in white)",
     "sub": "frame or structure",
-    "material": "petg",
+    "material": "pla",
     "qty": 1,
     "step": 5,
     "color": "#f2f2f2",
@@ -375,8 +367,8 @@
     "step_file": "runs\\replay-general-weather\\cad\\radiation_shield.step",
     "stl_file": "runs\\replay-general-weather\\cad\\radiation_shield.stl",
     "volume_cm3": 113.85,
-    "mass_g": 142.3,
-    "price_each": 3.41,
+    "mass_g": 141.2,
+    "price_each": 3.39,
     "infill": 0.25,
     "bbox_mm": [
      100.5,
@@ -587,7 +579,7 @@
      "parts": "warn",
      "fit": "not run",
      "electrical": "pass",
-     "mechanical": "not run",
+     "mechanical": "warn",
      "firmware": "not run",
      "record": "not run"
     },
@@ -637,7 +629,7 @@
      "parts": "not run",
      "fit": "not run",
      "electrical": "not run",
-     "mechanical": "warn",
+     "mechanical": "pass",
      "firmware": "warn",
      "record": "pass"
     }
@@ -661,7 +653,7 @@
    "name": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))",
    "qty": 1,
    "unit_price": 3.69,
-   "mass_g": 2.0,
+   "mass_g": 0.0,
    "source": "https://www.robotshop.com/products/waveshare-esp32-c3-mini-dev-board-based-on-esp32-c3fn4-160mhz-24ghz-wi-fi-bluetooth-5-no-headers?variant=51841197572460&_gsid=Z6mW4ZJHnEWQ&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "cheapest board with the pins, buses and radio needed",
@@ -702,36 +694,36 @@
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PETG, 69 g)",
+   "name": "printed enclosure box (PLA, 64 g)",
    "qty": 1,
-   "unit_price": 1.64,
-   "mass_g": 68.6,
+   "unit_price": 1.52,
+   "mass_g": 63.5,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.64
+   "total": 1.52
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PETG, 11 g)",
+   "name": "printed enclosure lid (PLA, 10 g)",
    "qty": 1,
-   "unit_price": 0.27,
-   "mass_g": 11.4,
+   "unit_price": 0.24,
+   "mass_g": 10.0,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.27
+   "total": 0.24
   },
   {
    "ref": "radiation_shield",
-   "name": "printed multi-plate radiation shield (print in white) (PETG, 142 g)",
+   "name": "printed multi-plate radiation shield (print in white) (PLA, 141 g)",
    "qty": 1,
-   "unit_price": 3.41,
-   "mass_g": 142.3,
+   "unit_price": 3.39,
+   "mass_g": 141.2,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 3.41
+   "total": 3.39
   },
   {
    "ref": "M3 HEAT-SET INSERT",
@@ -756,7 +748,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 26.27,
+ "cost_usd": 26.1,
  "checks": [
   {
    "id": "SEL-SENSORS-COVER",
@@ -789,29 +781,9 @@
    "sub": "power"
   },
   {
-   "id": "REV-HEIGHT-WAVESHARE ESP32-",
-   "ok": false,
-   "message": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): its listing gives 23.5 x 18 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-   "stage": "housing",
-   "severity": "warn",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
-   "id": "REV-HEIGHT-TP4056 USB-C 1A ",
-   "ok": false,
-   "message": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)): its listing gives 26 x 17 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-   "stage": "housing",
-   "severity": "warn",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 80.3 x 42.8 x 68.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 71.3 x 42.8 x 68.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -841,7 +813,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 80.3 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 71.3 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -931,7 +903,7 @@
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 2/10: The blue enclosure has no visible mounting holes or alignment features for the white sensor stack, making assembly impossible.; The black battery compartment is floating inside the enclosure with no visible securing mechanism (screws, clips, or brackets).; The white sensor stack lacks any mounting holes or tabs to attach it to the enclosure or to the ground.; The handle on the white stack is disconnected from the main body and has no attachment points.; The overall proportions are unbalanced; the sensor stack is disproportionately large compared to the enclosure, making the device unwieldy.",
+   "message": "vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue enclosure.; The blue enclosure appears to be a simple box with no defined battery compartment, mounting points, or cable management.; The white housing has a protruding handle that is not connected to any functional part and seems to be floating in space.; There is no indication of how the internal electronics (implied by the black block) will be connected to the external sensors.; The overall design lacks clear separation between the weather sensor and the electronics, making assembly and maintenance difficult.",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -1089,7 +1061,7 @@
      "pressure"
     ]
    },
-   "model_name": "sensor_pack",
+   "model_name": "sensor_array",
    "validation": {
     "status": "not named in the sources read",
     "found": {},
@@ -1118,7 +1090,7 @@
    "required": true,
    "shape": "radiation_shield",
    "params": {},
-   "model_name": "base",
+   "model_name": "housing",
    "validation": {
     "status": "not named in the sources read",
     "found": {},

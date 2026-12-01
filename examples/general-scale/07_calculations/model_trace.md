@@ -16,7 +16,7 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display
-- **Came back:** { "features": [ "alert", "battery", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "displa…
+- **Came back:** { "features": [ "automatic", "battery", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "display", "di…
 - **Harness:** checked where it is used
 
 ## 2. breakdown: general → replay of Qwen3.5-4B-GGUF
@@ -30,28 +30,28 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Request: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display Sub-assembly: weighing (measures a weight with a strain-gauge load cell) Tool: size_weighing. Arguments: capacity_kg (kg, 0.0…
-- **Came back:** {"args": [{"name": "capacity_kg", "source": "request", "value": 5.0, "words": "request states 'weighs up to 5 kg'"}, {"name": "resolution_g", "source": "request", "value": 1.0, "words": "request states '1 g resolution'"…
+- **Came back:** {"args": [{"name": "capacity_kg", "source": "request", "value": 5.0, "words": "weighs up to 5 kg"}, {"name": "resolution_g", "source": "request", "value": 1.0, "words": "1 g resolution"}, {"name": "platform_mm", "source…
 - **Harness:** checked where it is used
 
 ## 4. args_structure: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display Sub-assembly: frame or structure (carries the loads and holds the other parts where they work) Tool: size_structure. Argument…
-- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "typical kitchen scale height"}, {"name": "load_kg", "source": "request", "value": 5, "words": "weighs up to 5 kg"}, {"name": "reach_mm", "sou…
+- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "standard kitchen scale height"}, {"name": "load_kg", "source": "request", "value": 5, "words": "weighs up to 5 kg"}, {"name": "reach_mm", "so…
 - **Harness:** checked where it is used
 
 ## 5. args_user_input: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display Sub-assembly: controls (lets the user start, stop, set or zero it) Tool: size_user_input. Arguments: buttons (1, 1 to 8): num…
-- **Came back:** {"args": [{"name": "buttons", "source": "estimate", "value": [ "1 to 8", "standard kitchen scales typically have 1 to 8 buttons for start, stop, tare, and unit selection" ],"words": "standard kitchen scales typically ha…
+- **Came back:** {"args": [{"name": "buttons", "source": "estimate", "value": [ "start", "stop", "zero", "unit", "mode" ],"words": "standard controls for start, stop, zero, unit selection, and mode"}]}
 - **Harness:** checked where it is used
 
 ## 6. args_power: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display Sub-assembly: power (supplies every rail for as long as the request asks) Tool: size_power. Arguments: duty (1, 0 to 1): shar…
-- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.01, "words": "kitchen scale is rarely in use continuously"}, {"name": "runtime_h", "source": "estimate", "value": 100, "words": "typical household battery life…
+- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.1, "words": "kitchen scale rarely weighs continuously"}, {"name": "runtime_h", "source": "estimate", "value": 10, "words": "typical battery life for a kitchen …
 - **Harness:** checked where it is used
 
 ## 7. parts_functions: general → replay of Qwen3.5-4B-GGUF
@@ -64,13 +64,13 @@ Mode **replay**.
 ## 8. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display Parts inside: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)), Raspberry Pi Pico (M…
-- **Came back:** { "lid": "screws", "material": "pla", "mount": "feet", "ports_face": "front", "vents": true }
+- **Sent:** Project: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display Parts inside: Raspberry Pi Pico (My Store (Shop)) Outdoor: no
+- **Came back:** { "lid": "screws", "material": "pla", "mount": "none", "ports_face": "front", "vents": false }
 - **Harness:** checked where it is used
 
 ## 9. review_vision: vision → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Project: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display
-- **Came back:** { "issues": [ "The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.", "The grey load cell is positioned directly under the center of the orange plate, but ther…
+- **Came back:** { "issues": [ "The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.", "The blue rectangular box (likely housing the display or electronics) is not attached to the…
 - **Harness:** checked where it is used

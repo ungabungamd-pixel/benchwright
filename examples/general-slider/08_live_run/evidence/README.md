@@ -7,14 +7,14 @@ Request: "a motorized camera slider with 60 cm travel for a 1.5 kg camera"
 | | |
 |---|---|
 | Profile | gpu-8gb |
-| Benchwright commit | bcd1656 |
-| Wall time, whole run | 534.3 s |
+| Benchwright commit | e116d2f |
+| Wall time, whole run | 128.9 s |
 | Model calls | 9 made, 9 answered, by Qwen3.5-4B-GGUF |
-| Time in model calls | 82.1 s, of which 0.0 s loading models from cold |
-| Peak system RAM in use | 30587 MiB of 31850 MiB |
-| Peak pipeline process | 722 MiB |
-| Peak model server (Lemonade, llama.cpp) | 11894 MiB |
-| RAM samples | 359, one a second (psutil) |
-| Result | $112.93, 630 g, every requirement met |
+| Time in model calls | 88.4 s, of which 0.0 s loading models from cold |
+| Peak system RAM in use | 28765 MiB of 31850 MiB |
+| Peak pipeline process | 599 MiB |
+| Peak model server (Lemonade, llama.cpp) | 11911 MiB |
+| RAM samples | 96, one a second (psutil) |
+| Result | $115.19, 683 g, every requirement met |
 
 Files: `ram.csv` (the samples), `calls.csv` (every model call with Lemonade's timing).
