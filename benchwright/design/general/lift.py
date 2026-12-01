@@ -206,7 +206,7 @@ class Lift:
                         out["fails"].append(f"peak draw {cr['c_rate']:.1f} C above the pack's {c:g} C")
         for role, pk in out["picks"].items():
             if pk.status != "verified":
-                out["fails"].append(f"{role}: no listing proved every requirement")
+                out["fails"].append(f"{role}: " + ("; ".join(pk.notes)[:300] or "no listing proved every requirement"))
         gap = self.calc("power_motors.rotor_tip_clearance",
                         {"rotors": _v(R, "rotors"), "propeller_diameter": f"{out['d_in']} in",
                          "gap": f"{_v(R, 'tip_gap_fraction') * out['d_in']} in"})
