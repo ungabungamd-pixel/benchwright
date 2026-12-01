@@ -137,7 +137,7 @@ class Lift:
             need_ah = p_batt * (t_need_h or 0.1) / (V * _v(R, "usable_fraction"))
             bat = self.pick_battery(cells, need_ah, i_peak)
             esc = self.pick_esc(cells, i_full)
-            frame = self.pick_frame(d_in, auw_g)
+            frame = self.pick_frame(d_in, auw_g, bat)
             fc = self.pick_fc(cells, esc)
             out["picks"].update({"flight battery": bat, "speed controller": esc, "frame": frame,
                                  "flight controller": fc})
@@ -338,23 +338,50 @@ class Lift:
                     alt_queries=[f"4 in 1 ESC {cells}S 30.5x30.5", f"4in1 ESC {amps + 10}A"])
         return self.ctx.buy(self.sub, rs)
 
-    def pick_frame(self, d_in, auw_g):
+    def pick_frame(self, d_in, auw_g, bat=None):
         rs = ReqSet("frame", f"{d_in:g} inch drone frame kit carbon",
-                    [Req("max_prop_in", ">=", d_in, "in", "the propellers must fit with clearance", "lift design"),
+                    [Req("max_prop_in", "between", [d_in, round(d_in * 1.5, 1)], "in",
+                         "the propellers must fit with clearance, on a frame made for this size (a much larger frame "
+                         "carries its own extra mass and arm length for nothing)", "lift design"),
                      Req("mass_g", ">=", 1, "g", "its mass goes into the all-up mass", "mass loop")],
                     qty=1, does="holds the motors at the right spacing and carries every other part",
-                    alt_queries=[f"{d_in:g} inch quadcopter frame", f"{d_in:g} inch FPV frame"])
+                    # frames made to carry a load (long-range, payload) are the ones that state what they carry
+                    alt_queries=[f"{d_in:g} inch long range frame", f"{d_in:g} inch drone frame payload",
+                                 f"{d_in:g} inch quadcopter frame", f"{d_in:g} inch FPV frame"])
+
+        bat_mah = proven(bat, "capacity_mah") if bat is not None and bat.listing else None
 
         def extra(L, specs):
-            # a carried part must fit what carries it: a frame that states a weight class or a maximum take-off
-            # weight must not be loaded past it
-            cap = (X.number(specs.get("max_takeoff_g")) or X.number(specs.get("weight_class_g")) or [None])[0]
-            if cap is None:
-                return []
-            return [{"req": f"all-up mass {auw_g:.0f} g within the frame's stated class", "key": "frame_class",
-                     "must": True, "ok": auw_g <= cap, "value": f"{cap:g} g", "field": "listing", "text": "",
-                     "listing": L.url, "why": "a frame built for a lighter class is not made to carry more",
-                     "by": "listing"}]
+            # what carries the build must say what it can carry (rules/lift.json frame_capacity), and every limit
+            # it states must hold: the all-up mass within its take-off weight or class, everything it carries within
+            # its payload, the bought battery within the battery it is made for
+            def first(k):
+                ns = X.number(specs.get(k))
+                if not ns:
+                    return None
+                return max(ns) if k == "battery_max_mah" else min(ns)   # a battery range by its top; a weight limit
+            fm = first("mass_g") or 0.0                                  # stated twice by the smaller
+            limits = [("max_takeoff_g", "all-up mass", auw_g, "g", "its stated maximum take-off weight"),
+                      ("weight_class_g", "all-up mass", auw_g, "g", "its stated weight class"),
+                      ("max_payload_g", "everything it carries", auw_g - fm, "g", "its stated payload"),
+                      ("battery_max_mah", "the battery", bat_mah, "mAh", "the largest battery it is made for")]
+            rows = []
+            for key, what, need, unit, said in limits:
+                cap = first(key)
+                if cap is None or need is None:
+                    continue
+                v = specs[key]
+                rows.append({"req": f"{what} {need:.0f} {unit} within {said}", "key": key, "must": True,
+                             "ok": need <= cap, "value": f"{cap:g} {unit}", "field": v.field, "text": v.text,
+                             "listing": v.listing or L.url, "why": "a frame is made to carry what its maker states, "
+                             "and no more", "by": "rules/lift.json frame_capacity"})
+            if not rows:
+                rows.append({"req": "states what it can carry (take-off weight, weight class, payload or battery)",
+                             "key": "frame_capacity", "must": True, "ok": False, "value": "not stated",
+                             "field": "", "text": "", "listing": L.url,
+                             "why": "with no stated limit nothing shows the frame can carry this build",
+                             "by": "rules/lift.json frame_capacity"})
+            return rows
         return self.ctx.buy(self.sub, rs, extra)
 
     def pick_fc(self, cells, esc):

@@ -90,6 +90,7 @@ tap drills, heat-set insert holes) come from cadforge's fastener table (section 
 | avionics_w 5.0 W | flight controller, GNSS and radio receiver | Assumption: about 1 A at 5 V |
 | mass_tolerance 0.02 | when the mass loop stops | the all-up mass changes by less than 2 % |
 | hardware_g 40 g | screws, standoffs, wires, straps and connectors not listed as parts | Assumption |
+| frame_capacity | the frame must state a maximum take-off weight, weight class, payload or largest battery, and every stated limit must hold | the frame maker's own listing; with no stated limit nothing shows the frame can carry the build |
 
 The flight controller settings in `fc_config.json` take their values from the design: the picked battery's stated
 capacity, the reserve from `usable_fraction`, the cell count, and the rotor count. Battery failsafe voltages (3.5 V

@@ -110,6 +110,20 @@ class Fit(unittest.TestCase):
         self.assertNotIn("note", stack)                       # no re-pick needed
         self.assertEqual(sorted(stack["a_values"]), [20.0, 30.5])
 
+    def test_a_frame_must_state_what_it_carries(self):
+        from benchwright.design.general.lift import Lift
+        c = self.ctx([L("Brand A 10 inch FPV frame kit", 40, fields={"Description": "Weight: 300g"}),
+                      L("Brand B 10 inch long range frame kit", 70,
+                        fields={"Description": "Weight: 350g. Max payload: 1.5kg"}),
+                      L("Brand C 10 inch long range frame kit", 90,
+                        fields={"Description": "Weight: 400g. Max payload: 3kg"})])
+        lift = Lift(c, {"name": "lift", "parts": [], "numbers": {}})
+        pk = lift.pick_frame(10, 1900, None)
+        self.assertIn("Brand C", pk.listing["title"])          # A states nothing; B's payload is too small
+        why = {s["title"][:7]: s["failed"] for s in pk.screened}
+        self.assertTrue(any("states what it can carry" in f for f in why["Brand A"]))
+        self.assertTrue(any("payload" in f for f in why["Brand B"]))
+
     def test_relations(self):
         self.assertTrue(compat.relate("share", ["xt60"], ["XT60", "ec5"]))
         self.assertTrue(compat.relate("share", [30.5], [30.5, 20.0]))
