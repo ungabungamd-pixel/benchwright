@@ -1,8 +1,0 @@
-ref,name,qty,unit_price_usd,total_usd,mass_g_each,kind,source,note
-vehicle,"ARRMA Granite 4X4 V3 3S BLX 1/10 brushless monster truck, RTR (ARA4302V3T2)",1,329.99,329.99,2830,buy,"islandhobbynut.com/products/arrma-ara4302v3t2-1-10-granite-4x4-v3-3s-blx-brushless-monster-truck-rtr-red: $329.99, stock not shown; adventurehobbiesandtoys.com lists $329.99, sold out (read 2026-11-28)",
-battery,"Spektrum 11.1 V 5000 mAh 3S 50C Smart LiPo, hard case, IC5 (SPMX50003S50H5)",1,82.99,82.99,425,buy,"reach.dog/shop/adrenaline-rc-racing (Spektrum 3S 5000 50C Smart LiPo Hardcase IC5): $82.99, stock not shown (read 2026-11-28)",
-charger,"Spektrum S155 G2 55 W AC smart charger, 2-4S LiPo, IC3/IC5 (SPMXC2050)",1,53.99,53.99,0,buy,"gofasthobbies.com/products/spmxc2050: $53.99 on sale (regular $74.99), sold out (read 2026-11-28)",not carried on the car
-bumper_cover,"TPU bumper cover, zip-tied over the front bumper",1,1.42,1.42,47.4,print,printed,
-pin_tether,TPU body-pin tether,4,0.03,0.12,1.0,print,printed,
-hw-zip-tie-200,"zip tie, 4.8 x 200 mm, nylon",4,0.05,0.20,1.0,hardware,catalog (typical),holds the bumper cover on
-,total,,,468.71,3310,,,

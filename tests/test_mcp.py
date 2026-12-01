@@ -25,7 +25,7 @@ class McpServer(unittest.TestCase):
             return names, r
         names, r = asyncio.run(go())
         self.assertEqual(names, ["design_hardware", "calc_search", "calc_run", "bracket_check", "design_spec",
-                                 "design_run", "design_why", "design_carts", "design_checks", "design_bom",
+                                 "design_run", "design_why", "design_checks", "design_bom",
                                  "design_explain"])
         content = r.content if hasattr(r, "content") else r[0] if isinstance(r, tuple) else r
         text = content[0].text
