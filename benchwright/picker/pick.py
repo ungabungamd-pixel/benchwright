@@ -127,8 +127,17 @@ def model_words(listing: Listing) -> list[str]:
     return out[:5]
 
 
+COMMODITY = re.compile(
+    # chip and standard part names many different products are built on: they never identify one product
+    r"^(?:ws28\d\d\w*|sk68\d\d\w*|apa10\d|hx711|tp4056|lm2596\w*|mt3608|xl\d{4}|mini560|a4988|drv\d{4}\w*|tmc\d{4}\w*|"
+    r"uln2003|l298n?|tb6612\w*|bme\d{3}|bmp\d{3}|sht\d\w*|aht\d\d|dht\d\d|ds18b20|ds3231|ds1307|ssd1306|sh1106|"
+    r"vl53l\dx?|hc-?sr04|mpu-?\d{4}|ina2\d\d|ads1\d{3}|esp32\w*|esp8266|rp2040|atmega\w*|stm32\w*|ov\d{4}|imx\d{3}|"
+    r"28byj-?48|nema-?\d\d|\d{3,4}zz|\d{3,4}-?2rs|gt2|2gt|2020|2040|m\d|rgb|led|leds|usb|usb-c|dc|ac|i2c|iic|spi|uart|"
+    r"\d+(?:\.\d+)?(?:v|a|w|mah|mm|cm|kg|g|pcs|pc|kv|mhz|ghz|db|rpm)|\d+x\d+(?:mm)?)$", re.I)
+
+
 def same_product(a: Listing, b: Listing) -> bool:
-    wa = [w.lower() for w in model_words(a)]
+    wa = [w.lower() for w in model_words(a) if not COMMODITY.match(w)]
     tb = (b.title + " " + b.brand).lower()
     hits = [w for w in wa if w in tb]
     if not (len(wa) >= 2 and len(hits) >= max(2, len(wa) - 1)):
