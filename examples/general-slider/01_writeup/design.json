@@ -119,6 +119,14 @@
     "qty": 1,
     "unit_price": 2.74,
     "why": "cheapest board with the pins, buses and radio needed"
+   },
+   {
+    "role": "USB cable",
+    "id": "pick-yahboom-shop-yahboom-micro-usb-data-cable-50cm-100cm",
+    "name": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))",
+    "qty": 1,
+    "unit_price": 0.99,
+    "why": "connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout"
    }
   ],
   "power": [
@@ -147,27 +155,17 @@
     "why": "5 V for the logic from the 12 V supply"
    }
   ],
-  "electronics enclosure": [],
-  "lcd_screen": [
-   {
-    "role": "display",
-    "id": "live-lilygo-shop-0-96-inch-oled",
-    "name": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
-    "qty": 1,
-    "unit_price": 2.5,
-    "why": "cheapest display that shows a line of readings"
-   }
-  ]
+  "electronics enclosure": []
  },
  "numbers": {
   "vision": {
-   "score": 3,
+   "score": 2,
    "issues": [
-    "The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti",
-    "The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.",
-    "The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.",
-    "The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.",
-    "The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected."
+    "The motor and control box are not mounted to the rail; they are floating in mid-air, which is physically impossible and unsafe.",
+    "The orange plate appears to be a mounting bracket for the camera, but it is not connected to the rail or any other component.",
+    "The blue motor/control unit is positioned too close to the center of the rail, creating an unbalanced load that could cause the slider to tip or bind during mov",
+    "There is no visible mechanism (such as a carriage, wheels, or guide rails) to allow the slider to move along the rail.",
+    "The overall proportions suggest the rail is too thin and light for a 1.5 kg camera, increasing the risk of deflection and vibration."
    ]
   },
   "subassemblies": {
@@ -187,7 +185,7 @@
    "frame or structure": {},
    "controls": {},
    "controller": {
-    "pins_needed": 7,
+    "pins_needed": 5,
     "adc_needed": 0,
     "wifi": false,
     "ble": false,
@@ -202,16 +200,16 @@
      12
     ],
     "peak_ma_by_rail": {
-     "3.3": 20,
+     "3.3": 0,
      "5": 120,
      "12": 1473
     },
-    "peak_w": 18.342,
-    "supply_draw_a": 1.538,
+    "peak_w": 18.276,
+    "supply_draw_a": 1.532,
     "wires": [
      {
       "rail_v": 3.3,
-      "amps": 0.02,
+      "amps": 0.0,
       "awg": 28
      },
      {
@@ -226,8 +224,7 @@
      }
     ]
    },
-   "electronics enclosure": {},
-   "lcd_screen": {}
+   "electronics enclosure": {}
   },
   "breakdown_items": [
    {
@@ -253,10 +250,6 @@
    {
     "name": "electronics enclosure",
     "block": "enclosure"
-   },
-   {
-    "name": "lcd_screen",
-    "block": "display"
    }
   ],
   "assumptions": [
@@ -307,13 +300,6 @@
     "value": 16,
     "unit": "1",
     "why": "1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins)",
-    "source": ""
-   },
-   {
-    "key": "display_active_ma",
-    "value": 20,
-    "unit": "mA",
-    "why": "0.96 Inch OLED (LILYGO\u00ae (Shop)): its listing states no active ma; a small display board",
     "source": ""
    },
    {
@@ -389,20 +375,6 @@
      "pin": "8",
      "bus": "GPIO",
      "logic_v": 3.3
-    },
-    {
-     "block": "display",
-     "device": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
-     "signal": "SDA",
-     "pin": "4",
-     "bus": "I2C (shared)"
-    },
-    {
-     "block": "display",
-     "device": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
-     "signal": "SCL",
-     "pin": "5",
-     "bus": "I2C (shared)"
     }
    ],
    "source": "Raspberry Pi Pico W datasheet, pinout (I2C0 on GP4/GP5)",
@@ -517,6 +489,14 @@
     "rot": 90.0,
     "kind": "print",
     "motor_hole_spacing_mm": 31.0,
+    "carries": {
+     "sub": "linear axis",
+     "role": "motor",
+     "case": "cantilever_tip_mass",
+     "length_mm": 84.0,
+     "width_mm": 48.0,
+     "thickness_mm": 8.0
+    },
     "step_file": "runs\\replay-general-slider\\cad\\motor_end.step",
     "stl_file": "runs\\replay-general-slider\\cad\\motor_end.stl",
     "volume_cm3": 48.56,
@@ -644,17 +624,6 @@
     "by": "user_input",
     "ok": true,
     "source": "breakdown"
-   },
-   {
-    "id": "FUNC-LCD_SCREEN",
-    "label": "Function: lcd_screen",
-    "words": "shows readings to the user",
-    "rule": "a part that does it, passing its checks",
-    "measured": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
-    "unit": "",
-    "by": "display",
-    "ok": true,
-    "source": "breakdown"
    }
   ],
   "unpriced": [],
@@ -695,22 +664,13 @@
     "detail": "Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page"
    },
    {
-    "id": "ERC-SUPPLY-RANGE",
-    "what": "every part runs on a rail inside the supply range its listing states",
-    "ok": true,
-    "severity": "info",
-    "sub": "lcd_screen",
-    "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
-    "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V"
-   },
-   {
     "id": "ERC-RAIL-CURRENT",
     "what": "what every rail must deliver is within what its source is rated for, derated",
     "ok": true,
     "severity": "info",
     "sub": "power",
     "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
-    "detail": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.54 A peak against 2 A x 0.8"
+    "detail": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.53 A peak against 2 A x 0.8"
    },
    {
     "id": "ERC-RAIL-CURRENT",
@@ -719,7 +679,7 @@
     "severity": "info",
     "sub": "power",
     "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
-    "detail": "LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.14 A on the low rails against 3 A x 0.8"
+    "detail": "LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.12 A on the low rails against 3 A x 0.8"
    },
    {
     "id": "ERC-INDUCTIVE-SWITCH",
@@ -746,16 +706,7 @@
     "severity": "info",
     "sub": "controller",
     "part": null,
-    "detail": "7 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))"
-   },
-   {
-    "id": "ERC-I2C-ADDRESS",
-    "what": "no two parts on one I2C bus answer at the same address",
-    "ok": false,
-    "severity": "warn",
-    "sub": "lcd_screen",
-    "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
-    "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated"
+    "detail": "5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))"
    },
    {
     "id": "ERC-CONNECTOR-CURRENT",
@@ -764,7 +715,7 @@
     "severity": "info",
     "sub": "power",
     "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
-    "detail": "12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A"
+    "detail": "12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A"
    },
    {
     "id": "ERC-CONNECTOR-CURRENT",
@@ -773,7 +724,7 @@
     "severity": "info",
     "sub": "power",
     "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
-    "detail": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A"
+    "detail": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A"
    },
    {
     "id": "ERC-WIRE-GAUGE",
@@ -782,7 +733,7 @@
     "severity": "info",
     "sub": "power",
     "part": null,
-    "detail": "3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+    "detail": "3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
    },
    {
     "id": "ERC-WIRE-GAUGE",
@@ -852,7 +803,7 @@
      "parts": "pass",
      "fit": "warn",
      "electrical": "pass",
-     "mechanical": "warn",
+     "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
     },
@@ -862,16 +813,6 @@
      "parts": "not run",
      "fit": "not run",
      "electrical": "not run",
-     "mechanical": "not run",
-     "firmware": "not run",
-     "record": "not run"
-    },
-    "lcd_screen": {
-     "requirements": "not run",
-     "sizing": "not run",
-     "parts": "warn",
-     "fit": "not run",
-     "electrical": "warn",
      "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
@@ -1001,6 +942,17 @@
    "total": 2.74
   },
   {
+   "ref": "USB cable",
+   "name": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))",
+   "qty": 1,
+   "unit_price": 0.99,
+   "mass_g": 0.0,
+   "source": "https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog",
+   "kind": "run",
+   "note": "connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout",
+   "total": 0.99
+  },
+  {
    "ref": "wall supply",
    "name": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
    "qty": 1,
@@ -1032,17 +984,6 @@
    "kind": "buy",
    "note": "5 V for the logic from the 12 V supply",
    "total": 2.48
-  },
-  {
-   "ref": "display",
-   "name": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
-   "qty": 1,
-   "unit_price": 2.5,
-   "mass_g": 0.0,
-   "source": "https://lilygo.cc/products/0-96-inch-oled?variant=42326484746421&_gsid=aUXYXgqZg7W9&utm_source=shopify&utm_medium=catalog",
-   "kind": "buy",
-   "note": "cheapest display that shows a line of readings",
-   "total": 2.5
   },
   {
    "ref": "enclosure_box",
@@ -1155,7 +1096,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 122.46,
+ "cost_usd": 119.96,
  "checks": [
   {
    "id": "SEL-LINEAR-AXIS-TORQUE",
@@ -1168,19 +1109,9 @@
    "sub": "linear axis"
   },
   {
-   "id": "IO-0-96-INCH-OLED-LILYGO-",
-   "ok": false,
-   "message": "0.96 Inch OLED (LILYGO\u00ae (Shop)): supply not stated; check it against the part's page before wiring",
-   "stage": "selection",
-   "severity": "warn",
-   "value": null,
-   "limit": null,
-   "sub": "lcd_screen"
-  },
-  {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Raspberry Pi Pico (My Store (Shop)): 7 GPIO and 0 ADC needed",
+   "message": "Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -1398,9 +1329,19 @@
    "sub": null
   },
   {
+   "id": "REV-VIB-MOTOR_END",
+   "ok": true,
+   "message": "printed motor end plate: first natural frequency 35.3 Hz carrying Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1 (300 g, cantilever tip mass); excitations shaft speed 1.25 Hz, full-step rate 250 Hz",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 3/10: The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti; The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.; The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.; The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.; The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected.",
+   "message": "vision model scored the renders 2/10: The motor and control box are not mounted to the rail; they are floating in mid-air, which is physically impossible and unsafe.; The orange plate appears to be a mounting bracket for the camera, but it is not connected to the rail or any other component.; The blue motor/control unit is positioned too close to the center of the rail, creating an unbalanced load that could cause the slider to tip or bind during mov; There is no visible mechanism (such as a carriage, wheels, or guide rails) to allow the slider to move along the rail.; The overall proportions suggest the rail is too thin and light for a 1.5 kg camera, increasing the risk of deflection and vibration.",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -1428,9 +1369,9 @@
    "sub": null
   },
   {
-   "id": "ERC-SUPPLY-RANGE-3",
+   "id": "ERC-RAIL-CURRENT-3",
    "ok": true,
-   "message": "lcd_screen: 0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V",
+   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.53 A peak against 2 A x 0.8",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1440,7 +1381,7 @@
   {
    "id": "ERC-RAIL-CURRENT-4",
    "ok": true,
-   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.54 A peak against 2 A x 0.8",
+   "message": "power: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.12 A on the low rails against 3 A x 0.8",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1448,17 +1389,7 @@
    "sub": null
   },
   {
-   "id": "ERC-RAIL-CURRENT-5",
-   "ok": true,
-   "message": "power: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.14 A on the low rails against 3 A x 0.8",
-   "stage": "electrical",
-   "severity": "info",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
-   "id": "ERC-INDUCTIVE-SWITCH-6",
+   "id": "ERC-INDUCTIVE-SWITCH-5",
    "ok": true,
    "message": "linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly",
    "stage": "electrical",
@@ -1468,7 +1399,7 @@
    "sub": null
   },
   {
-   "id": "ERC-DRIVER-CURRENT-7",
+   "id": "ERC-DRIVER-CURRENT-6",
    "ok": true,
    "message": "linear axis: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIM: 2.5 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
    "stage": "electrical",
@@ -1478,9 +1409,9 @@
    "sub": null
   },
   {
-   "id": "ERC-PIN-BUDGET-8",
+   "id": "ERC-PIN-BUDGET-7",
    "ok": true,
-   "message": "controller: 7 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+   "message": "controller: 5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1488,19 +1419,9 @@
    "sub": null
   },
   {
-   "id": "ERC-I2C-ADDRESS-9",
-   "ok": false,
-   "message": "lcd_screen: 0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated",
-   "stage": "electrical",
-   "severity": "warn",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
-   "id": "ERC-CONNECTOR-CURRENT-10",
+   "id": "ERC-CONNECTOR-CURRENT-8",
    "ok": true,
-   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A",
+   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1508,9 +1429,9 @@
    "sub": null
   },
   {
-   "id": "ERC-CONNECTOR-CURRENT-11",
+   "id": "ERC-CONNECTOR-CURRENT-9",
    "ok": true,
-   "message": "power: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.54 A",
+   "message": "power: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1518,9 +1439,9 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-12",
+   "id": "ERC-WIRE-GAUGE-10",
    "ok": true,
-   "message": "power: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "message": "power: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1528,7 +1449,7 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-13",
+   "id": "ERC-WIRE-GAUGE-11",
    "ok": true,
    "message": "power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1538,7 +1459,7 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-14",
+   "id": "ERC-WIRE-GAUGE-12",
    "ok": true,
    "message": "power: 12 V rail, 1.47 A peak: 26 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1574,7 +1495,7 @@
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "travel_mechanism",
+   "model_name": "slider_mechanism",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1591,7 +1512,18 @@
      "axis"
     ]
    },
-   "args": {}
+   "args": {
+    "load_kg": {
+     "value": 1.5,
+     "source": "request",
+     "words": "1.5 kg camera"
+    },
+    "travel_mm": {
+     "value": 600.0,
+     "source": "request",
+     "words": "60 cm travel"
+    }
+   }
   },
   {
    "name": "frame or structure",
@@ -1601,7 +1533,7 @@
    "required": true,
    "shape": "rail_ends",
    "params": {},
-   "model_name": "slider_frame",
+   "model_name": "mount_frame",
    "validation": {
     "status": "not named in the sources read",
     "found": {},
@@ -1613,17 +1545,22 @@
      "structure"
     ]
    },
-   "args": {}
+   "args": {
+    "load_kg": {
+     "value": 1.5,
+     "source": "request",
+     "words": "60 cm travel for a 1.5 kg camera"
+    }
+   }
   },
   {
    "name": "controls",
    "block": "user_input",
    "purpose": "lets the user start, stop, set or zero it",
-   "origin": "rules: a motion axis a person runs needs start, stop and direction controls; model agrees",
+   "origin": "rules: a motion axis a person runs needs start, stop and direction controls",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "joystick",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1643,11 +1580,10 @@
    "name": "controller",
    "block": "controller",
    "purpose": "reads the inputs and drives the outputs; runs the firmware",
-   "origin": "rules: something reads the sensors and drives the motors; model agrees",
+   "origin": "rules: something reads the sensors and drives the motors",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "motion_board",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1669,11 +1605,10 @@
    "name": "power",
    "block": "power",
    "purpose": "supplies every rail for as long as the request asks",
-   "origin": "rules: the electronics need a supply; model agrees",
+   "origin": "rules: the electronics need a supply",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "battery_pack",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1710,28 +1645,6 @@
      "housing",
      "case",
      "box"
-    ]
-   }
-  },
-  {
-   "name": "lcd_screen",
-   "block": "display",
-   "purpose": "shows readings to the user",
-   "origin": "model (a source names it)",
-   "required": false,
-   "shape": null,
-   "params": {},
-   "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
-      "display",
-      "screen"
-     ]
-    },
-    "terms": [
-     "display",
-     "screen"
     ]
    }
   }
@@ -1822,7 +1735,7 @@
    "block": "power",
    "part": "regulator or charger",
    "function": "makes the rails the parts need, charges the battery",
-   "model": "not in the model's list",
+   "model": "named by the model",
    "validation": "named in source"
   },
   {
@@ -1839,14 +1752,6 @@
    "part": "screws and inserts",
    "function": "hold the lid and the boards",
    "model": "not in the model's list",
-   "validation": "named in source"
-  },
-  {
-   "subassembly": "lcd_screen",
-   "block": "display",
-   "part": "display module",
-   "function": "enough characters or pixels for the readings",
-   "model": "named by the model",
    "validation": "named in source"
   }
  ]

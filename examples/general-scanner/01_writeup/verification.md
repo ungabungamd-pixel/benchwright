@@ -11,7 +11,7 @@
 | controller | - | pass | warn | - | pass | - | - | - |
 | power | - | pass | pass | warn | pass | - | - | - |
 | electronics enclosure | - | - | - | - | - | - | - | - |
-| laser_sensor | - | pass | warn | - | pass | - | - | - |
+| button | - | - | pass | - | - | - | - | - |
 | (design) | pass | - | - | - | - | warn | pass | pass |
 
 ## camera
@@ -35,11 +35,6 @@
 
 - **fit, check:** driver-supply: the motor supply is inside the motor driver's input range: ALITOVE 12V 3A Power Supply Adapter - DC / A4988 Stepper Driver (Filastruder (Shop) (motor driver listing does not state its output_v; check it matches before buying)
 
-## laser_sensor
-
-- **parts, check:** sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
-- **parts, check:** GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring
-
 ## (design)
 
-- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The purple vertical arm has no visible mounting points or structural connection to the blue base, making it appear to float.; The yellow circular platform lacks any defined mounting interface or bearing surface, so it is unclear how it will be secured to the blue layer.; The purple foot at the bottom of the arm has no corresponding hole or slot in the blue base to allow for assembly.; The overall proportions are unbalanced; the arm is disproportionately tall and thin compared to the base, which may lead to instability.; There are no visible holes or alignment features on the blue base to match the purple arm's foot, suggesting a lack of fit.
+- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The vertical purple support structure appears to lack a proper mounting point or connection to the base, making it unstable and likely to fall over.; The yellow circular platform is floating above the blue base without any visible support or attachment mechanism, which would cause it to drop during printing o; The overall proportions are unbalanced; the vertical support is disproportionately tall and thin compared to the base and platform, risking structural failure.; There are no visible mounting holes or alignment features on the base or platform to ensure the components fit together securely.; The design lacks clear separation between functional parts, making it difficult to assemble or disassemble the scanner.

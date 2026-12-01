@@ -5,8 +5,8 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 ## What ran
 
 - **Model:** Qwen3.5-4B-GGUF for every role (the `gpu-8gb` profile's model), thinking off, served by Lemonade on the same desktop as the pipeline.
-- **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 1204 searches and product pages read are recorded in `lookups.jsonl.gz`.
-- **Time:** 297 s for the live design.
+- **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 1200 searches and product pages read are recorded in `lookups.jsonl.gz`.
+- **Time:** 521 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/drone-claw-litter/08_live_run` rebuilds it twice and checks the two match and verify.
 - **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $376.85.
 
@@ -14,12 +14,12 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 
 | Call | Role | Seconds | Answered |
 |---|---|---|---|
-| general_requirements | general | 56.67 | yes |
-| breakdown | general | 3.90 | yes |
-| args_power | general | 1.12 | yes |
-| parts_functions | general | 13.46 | yes |
-| housing_layout | mechanical | 0.98 | yes |
-| review_vision | vision | 1.97 | yes |
+| general_requirements | general | 56.44 | yes |
+| breakdown | general | 3.83 | yes |
+| args_power | general | 1.10 | yes |
+| parts_functions | general | 11.69 | yes |
+| housing_layout | mechanical | 1.12 | yes |
+| review_vision | vision | 2.97 | yes |
 
 ## Parts bought
 

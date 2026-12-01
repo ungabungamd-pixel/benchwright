@@ -1,6 +1,6 @@
 # Calculations
 
-This run made 8 engcalc calculations with 4 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
+This run made 10 engcalc calculations with 5 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
 
 ## What each calculator does
 
@@ -24,7 +24,7 @@ Sources: A. Hughes, B. Drury, Electric Motors and Drives: Fundamentals, Types an
 
 Formula: `values = row(materials.fdm_filaments, material)`; `density [kg/m^3] = density [g/cm^3] * 1000`; `z_to_xy_strength_ratio = tensile_strength_z / tensile_strength_xy`
 
-Ran 1 time (stages: housing). Last result: name = Bambu Lab PETG Basic (TDS V2.0), density = 1250 kg/m^3, tensile_modulus_xy = 1460 MPa, tensile_strength_xy = 48 MPa.
+Ran 2 times (stages: housing, review). Last result: name = Bambu Lab PETG Basic (TDS V2.0), density = 1250 kg/m^3, tensile_modulus_xy = 1460 MPa, tensile_strength_xy = 48 MPa.
 
 Sources: Bambu Lab, Bambu Filament Technical Data Sheets (PLA Basic V2.0, PETG Basic V2.0, PC V3.0, TPU 95A V3.0, PAHT-CF V2.0), Physical and Mechanical Properties tables <https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf>; Polymaker, Technical Data Sheets (PolyLite ABS V5.5, ASA V6.0, PolyMide CoPA V5.4), Physical, Thermal and Mechanical Properties tables <https://cdn.shopify.com/s/files/1/0548/7299/7945/files/PolyLite_ABS_TDS_EN_V5.4.pdf>
 
@@ -35,6 +35,14 @@ Formula: `V_shell = min(A_s * t_shell, V)`; `V_core = V - V_shell`; `V_dep = V_s
 Ran 5 times (stages: housing). Last result: deposited_volume = 20.064 cm^3, mass = 25.08 g, filament_length = 8.3416 m, shell_volume = 16.09 cm^3.
 
 Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, sparse infill density 'is usually calculated as a percentage of the total infill volume, not the total print volume'; not all patterns interpret density the same way <https://github.com/SoftFever/OrcaSlicer/wiki/strength_settings_infill>; Slic3r Manual, Print settings (web page), accessed 2026, fill density from 0 % to 100 % <https://manual.slic3r.org/expert-mode/print-settings>; BIPM, The International System of Units (SI Brochure), 9th ed. (2019), Table 5 (mass density kg/m^3: mass = density x volume) <https://www.bipm.org/en/publications/si-brochure>
+
+### `dynamics_vibration.beam_point_mass_frequency`: Natural frequency of a beam carrying a point mass (cantilever, simply supported, fixed)
+
+Formula: `cantilever: k = 3 E I / L^3, m_eff = M + 33/140 m_b`; `simply supported (mid-span): k = 48 E I / L^3, m_eff = M + 17/35 m_b`; `clamped-clamped (mid-span): k = 192 E I / L^3, m_eff = M + 13/35 m_b`; `omega_n = sqrt(k / m_eff)`
+
+Ran 1 time (stages: review). Last result: stiffness = 15134 N/m, effective_mass = 0.30818 kg, omega_n = 221.61 rad/s, natural_frequency = 35.27 Hz.
+
+Sources: S. S. Rao, Mechanical Vibrations, 5th ed. (SI), Pearson Prentice Hall (2011), Sec. 2.5 (Rayleigh's energy method: effect of the mass of the spring / beam; cantilever with tip mass, effective beam mass 0.23 m); S. S. Rao, Mechanical Vibrations, 5th ed. (SI), Pearson Prentice Hall (2011), Sec. 1.7 (spring elements: equivalent stiffness of beams, rods and shafts); J. M. Gere, B. J. Goodno, Mechanics of Materials, 8th ed., Cengage Learning (2013), Appendix H, Tables H-1 and H-2 (deflections and slopes of cantilever and simple beams)
 
 ## Every run, in order
 
@@ -48,3 +56,5 @@ Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, 
 | 6 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=48.564762 cm^3, surface_area=173.858188 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=27.788 cm^3, mass=34.736 g, filament_length=11.553 m, shell_volume=20.863 cm^3 |
 | 7 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=33.557035 cm^3, surface_area=120.842588 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=19.265 cm^3, mass=24.081 g, filament_length=8.0095 m, shell_volume=14.501 cm^3 |
 | 8 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=31.984529 cm^3, surface_area=134.086071 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=20.064 cm^3, mass=25.08 g, filament_length=8.3416 m, shell_volume=16.09 cm^3 |
+| 9 | review | `materials.filament_properties` | material=petg_bambu_basic | name=Bambu Lab PETG Basic (TDS V2.0), density=1250 kg/m^3, tensile_modulus_xy=1460 MPa, tensile_strength_xy=48 MPa |
+| 10 | review | `dynamics_vibration.beam_point_mass_frequency` | support=cantilever_tip_mass, youngs_modulus=1460.0 MPa, second_moment=2048.0 mm^4, length=84.0 mm, point_mass=0.3 kg, beam_mass=0.0347 kg | stiffness=15134 N/m, effective_mass=0.30818 kg, omega_n=221.61 rad/s, natural_frequency=35.27 Hz |
