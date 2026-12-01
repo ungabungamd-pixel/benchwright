@@ -1,0 +1,208 @@
+"""The electronics, actuator and building-block rules: what a listing states becomes a part record (live.record),
+the electrical rule check (rules/electrical.json) on small designs, and the verification gates."""
+import importlib.util
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from benchwright.design.general import erc as ERC
+from benchwright.design.general.live import record
+from benchwright.picker import Listing
+from benchwright.picker import extract as X
+
+HAVE_CAD = all(importlib.util.find_spec(m) for m in ("cadquery", "matplotlib", "trimesh"))
+
+
+def rec(title, desc="", role="part", family=None):
+    L = Listing(shop="Shop", url="https://shop.test/" + title.replace(" ", "-"), title=title,
+                price_usd=5.0, fields={"Description": desc})
+    r = record(L, X.read(L), role)
+    if family:
+        r["family"] = family
+    return r
+
+
+class Design:
+    def __init__(self):
+        self.checks = []
+
+    def check(self, cid, ok, msg, cat, severity="error"):
+        self.checks.append((cid, ok, msg, severity))
+
+
+class Spec:
+    def __init__(self, runtime=None):
+        self.runtime = runtime
+
+    def value(self, k):
+        return self.runtime if k == "runtime_h" else None
+
+
+class Ctx:
+    def __init__(self, runtime=None):
+        self.design, self.spec = Design(), Spec(runtime)
+
+
+def line(role, r, family=None):
+    return {"role": role, "name": r["name"], "record": r, "family": family or r.get("family"), "kind": "buy"}
+
+
+class StandardSizes(unittest.TestCase):
+    def test_bearing_named_by_its_series_reads_the_standard(self):
+        r = rec("608ZZ Ball Bearing Double Shielded 10pcs")
+        s = r["specs"]
+        self.assertEqual((s["bore_mm"], s["od_mm"], s["width_mm"]), (8, 22, 7))
+        self.assertEqual(s["static_load_n"], 1370)
+        self.assertIn("ISO 15", s["_standard"]["bore_mm"])
+
+    def test_the_listing_wins_over_the_standard(self):
+        r = rec("608ZZ Bearing", "Static load rating: 1500 N")
+        self.assertEqual(r["specs"]["static_load_n"], 1500)
+
+    def test_wood_screw_gauge_and_chip_address(self):
+        self.assertAlmostEqual(rec("#8 x 1 inch Wood Screws 100 pcs")["specs"]["diameter_mm"], 4.17)
+        self.assertEqual(rec("DS3231 RTC Module")["specs"]["i2c_addr"], [104])
+        self.assertEqual(rec("BME280 sensor", "I2C address: 0x77")["specs"]["i2c_addr"], 119)
+
+    def test_actuator_specs(self):
+        a = rec("12V Linear Actuator 100mm Stroke 1500N", "Speed: 10mm/s. Rated current: 3A")
+        self.assertEqual((a["specs"]["stroke_mm"], a["specs"]["force_n"]), (100, 1500))
+        s = rec("MG996R Metal Gear Servo 180 degree", "Stall torque: 9.4 kg-cm. Operating voltage: 4.8-7.2V")
+        self.assertAlmostEqual(s["specs"]["stall_torque_ncm"], 92.18, places=1)
+        self.assertEqual((s["specs"]["supply_v_min"], s["specs"]["supply_v_max"]), (4.8, 7.2))
+        g = rec("28BYJ-48 5V Stepper Motor with ULN2003 Driver", "Stride angle: 5.625°/64. Reduction ratio: 1/64. "
+                                                               "Pull in torque: >34.3 mN.m")
+        self.assertEqual((g["specs"]["step_deg"], g["specs"]["gear_ratio"]), (5.625, 64))
+        self.assertAlmostEqual(g["specs"]["pull_in_torque_ncm"], 3.43)
+
+    def test_a_bare_chip_is_not_a_board(self):
+        kinds = X.read(Listing(shop="", url="", title="HX711 SOP-16 IC")).get("product").v
+        self.assertIn("bare chip", kinds)
+        self.assertNotIn("bare chip", X.read(Listing(shop="", url="", title="HX711 Load Cell Amplifier Module"))
+                         .get("product").v)
+
+
+class ElectricalRules(unittest.TestCase):
+    def ctrl(self):
+        c = rec("ESP32-DevKitC ESP32-WROOM-32 Development Board", "34 GPIO", family="controller")
+        return {"name": "controller", "block": "controller", "parts": [line("controller board", c)], "loads": [],
+                "pins": [], "numbers": {}, "notes": [], "record": c}
+
+    def test_a_five_volt_part_driving_3v3_pins_needs_a_shifter(self):
+        sr = rec("HC-SR04 Ultrasonic Distance Sensor", "Operating voltage: 5V", family="sensor")
+        s = {"name": "sensing", "block": "sensing", "parts": [line("sensor", sr)], "notes": [],
+             "loads": [{"name": sr["name"], "rail_v": 5, "active_ma": 15}], "numbers": {},
+             "pins": [{"type": "gpio", "n": 2, "device": sr["name"], "logic_v": 5, "drives5": True}]}
+        out = ERC.check(Ctx(), [s, self.ctrl()], {"logic_v": 3.3, "pins": []})
+        over = [r for r in out if r["id"] == "ERC-LOGIC-OVERVOLTAGE"]
+        self.assertTrue(over and not over[0]["ok"] and over[0]["severity"] == "error")
+        rng = next(r for r in out if r["id"] == "ERC-SUPPLY-RANGE")
+        self.assertTrue(rng["ok"])                                    # 5 V part on the 5 V rail
+
+    def test_a_part_off_its_supply_range_fails(self):
+        bme = rec("BME280 Sensor Module", "Operating voltage: 1.71-3.6V", family="sensor")
+        s = {"name": "sensing", "block": "sensing", "parts": [line("sensor", bme)], "notes": [], "pins": [],
+             "loads": [{"name": bme["name"], "rail_v": 5, "active_ma": 1}], "numbers": {}}
+        r = next(r for r in ERC.check(Ctx(), [s], {}) if r["id"] == "ERC-SUPPLY-RANGE")
+        self.assertFalse(r["ok"])
+        self.assertIn("1.71-3.6 V", r["detail"])
+
+    def test_two_parts_at_one_i2c_address(self):
+        rtc = rec("DS3231 RTC Module", family="misc")
+        imu = rec("MPU6050 Accelerometer Module", family="sensor")
+        imu["specs"]["i2c_addr"] = [104]                              # its address pin tied low, as sold
+        s = {"name": "sensing", "block": "sensing", "parts": [line("clock", rtc), line("sensor", imu)],
+             "notes": [], "loads": [], "numbers": {},
+             "pins": [{"type": "i2c", "n": 1, "device": rtc["name"]}, {"type": "i2c", "n": 1, "device": imu["name"]}]}
+        clash = [r for r in ERC.check(Ctx(), [s], {}) if r["id"] == "ERC-I2C-ADDRESS" and not r["ok"]]
+        self.assertTrue(clash)
+        self.assertEqual(clash[0]["severity"], "error")
+
+    def test_a_motor_needs_a_switching_stage(self):
+        pump = rec("5V Mini Water Pump", "Flow: 1.5 L/min", family="pump")
+        s = {"name": "pump", "block": "fluid_pump", "parts": [line("pump", pump)], "notes": [], "pins": [],
+             "loads": [{"name": pump["name"], "rail_v": 5, "active_ma": 300, "motor": True}], "numbers": {}}
+        r = next(r for r in ERC.check(Ctx(), [s], {}) if r["id"] == "ERC-INDUCTIVE-SWITCH")
+        self.assertFalse(r["ok"])
+        fet = rec("MOSFET Switch Module Logic Level 5A", "Max current: 5A")
+        s["parts"].append(line("MOSFET switch", fet))
+        r = next(r for r in ERC.check(Ctx(), [s], {}) if r["id"] == "ERC-INDUCTIVE-SWITCH")
+        self.assertTrue(r["ok"])
+
+    def test_rail_current_against_the_supply_derated(self):
+        sup = rec("5V 2A Power Supply", "Output voltage: 5V. Output current: 2A")
+        p = {"name": "power", "block": "power", "parts": [line("USB supply", sup)], "notes": [], "pins": [],
+             "loads": [], "numbers": {"peak_ma_by_rail": {"5.0": 1800.0}}}
+        r = next(r for r in ERC.check(Ctx(), [p], {}) if r["id"] == "ERC-RAIL-CURRENT")
+        self.assertFalse(r["ok"])                                     # 1.8 A against 2 A x 0.8
+        p["numbers"]["peak_ma_by_rail"] = {"5.0": 1200.0}
+        r = next(r for r in ERC.check(Ctx(), [p], {}) if r["id"] == "ERC-RAIL-CURRENT")
+        self.assertTrue(r["ok"])
+        wire = next(r for r in ERC.check(Ctx(), [p], {}) if r["id"] == "ERC-WIRE-GAUGE")
+        self.assertIn("28 AWG", wire["detail"])                     # 28 AWG carries 1.4 A in chassis wiring
+
+    def test_lithium_cell_needs_protection(self):
+        bat = rec("3.7V 1000mAh LiPo Battery", "Capacity: 1000mAh")
+        p = {"name": "power", "block": "power", "parts": [line("battery", bat)], "notes": [], "pins": [],
+             "loads": [], "numbers": {}}
+        r = next(r for r in ERC.check(Ctx(), [p], {}) if r["id"] == "ERC-LITHIUM-PROTECTION")
+        self.assertFalse(r["ok"])
+        ch = rec("TP4056 Charger Module with Protection")
+        p["parts"].append(line("charger", ch))
+        r = next(r for r in ERC.check(Ctx(), [p], {}) if r["id"] == "ERC-LITHIUM-PROTECTION")
+        self.assertTrue(r["ok"])
+
+
+@unittest.skipUnless(HAVE_CAD, "needs CadQuery, matplotlib and trimesh (pip install -e .[cad])")
+class Verification(unittest.TestCase):
+    def setUp(self):
+        self._old = os.environ.get("BENCHWRIGHT_CACHE")
+        os.environ["BENCHWRIGHT_CACHE"] = tempfile.mkdtemp()
+
+    def tearDown(self):
+        if self._old is None:
+            os.environ.pop("BENCHWRIGHT_CACHE", None)
+        else:
+            os.environ["BENCHWRIGHT_CACHE"] = self._old
+
+    def test_every_sub_assembly_gets_every_stage_and_a_review(self):
+        from benchwright.design import pipeline
+        from tests.shelf import Shelf
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, res = pipeline.run("a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a "
+                                     "display", Path(tmp), shops=[Shelf()])
+            v = json.loads((Path(tmp) / "verification.json").read_text(encoding="utf-8"))
+            self.assertEqual(set(v["table"]), {s["name"] for s in res["subs"]} | {"(design)"})
+            self.assertTrue(all(set(row) == set(v["stages"]) for row in v["table"].values()))
+            self.assertEqual(v["table"]["(design)"]["requirements"], "pass")
+            self.assertTrue(v["verified"], (Path(tmp) / "verification.md").read_text(encoding="utf-8"))
+            review = (Path(tmp) / "design_review.md").read_text(encoding="utf-8")
+            for h in ("## Sign-off", "## Sub-assemblies", "## Open items"):
+                self.assertIn(h, review)
+            from benchwright.cli import main
+            self.assertEqual(main(["verify", tmp]), 0)
+
+    def test_a_failing_rule_fails_the_design_and_the_command(self):
+        from benchwright.design import pipeline
+        from tests.shelf import Shelf
+        with tempfile.TemporaryDirectory() as tmp:
+            # only a 5 V-only microSD board on a 3.3 V rail: the supply-range rule fails
+            d, _, _ = pipeline.run("a weather station that logs temperature, humidity and pressure every 5 "
+                                   "minutes and runs on battery for a week", Path(tmp),
+                                   shops=[Shelf(drop=("adafruit microsd",), extra=[
+                                       {"title": "Micro SD Card Module SPI Reader 5V", "price": 1.0,
+                                        "description": "Operating voltage: 4.5-5.5V. SPI interface. Dimensions: 42 x "
+                                                       "24 x 12 mm."}])])
+            v = json.loads((Path(tmp) / "verification.json").read_text(encoding="utf-8"))
+            self.assertTrue(any(s["block"] == "storage" for s in d.numbers["breakdown_items"]))
+            self.assertFalse(v["verified"])
+            bad = [r for r in d.numbers["erc"] if r["id"] == "ERC-SUPPLY-RANGE" and not r["ok"]]
+            self.assertTrue(bad and "4.5-5.5 V" in bad[0]["detail"], d.numbers["erc"])
+            from benchwright.cli import main
+            self.assertEqual(main(["verify", tmp]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

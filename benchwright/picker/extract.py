@@ -378,7 +378,8 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            "belt": r"\bbelts?\b", "rail": r"\bextrusion\b|\brail\b|v-?slot", "wheel": r"\bwheels?\b",
            "screw": r"\bscrews?\b|\bbolts?\b", "level shifter": r"level\s*(?:shift|convert)", "mosfet": r"\bmosfet\b|"
            r"\bmos\s*(?:tube|module|switch)", "rtc": r"\bds3231\b|\bds1307\b|real[- ]?time\s*clock|\brtc\b",
-           "memory card": r"micro\s*sd(?:hc|xc)?\s*(?:memory\s*)?card|\bmemory\s*card", "sd module": r"micro\s*sd\s*"
+           "memory card": r"micro\s*sd(?:hc|xc)?\s*(?:memory\s*)?card(?!\s*(?:module|reader|breakout|adapter|slot|socket|"
+                          r"board))|\bmemory\s*card(?!\s*(?:module|reader))", "sd module": r"micro\s*sd\s*"
            r"(?:card\s*)?(?:module|breakout|adapter|reader)", "filament": r"\bfilament\b", "glasses": r"\bglasses\b|goggles",
            "pouch": r"\bpouch(?:es)?\b", "band": r"\bbands?\b|\btubes?\b|latex\s*sheet", "ammo": r"\bammo\b|steel\s*balls?",
            "header": r"\bheaders?\b", "jack": r"\bjacks?\b|\bsockets?\b", "holder": r"\bholders?\b|battery\s*box",
