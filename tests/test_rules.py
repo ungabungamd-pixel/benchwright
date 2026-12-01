@@ -77,6 +77,13 @@ class StandardSizes(unittest.TestCase):
         self.assertEqual((g["specs"]["step_deg"], g["specs"]["gear_ratio"]), (5.625, 64))
         self.assertAlmostEqual(g["specs"]["pull_in_torque_ncm"], 3.43)
 
+    def test_a_choice_of_sizes_is_not_a_size(self):
+        size = lambda t: (X.read(Listing(shop="", url="", title=t)).get("diameter_mm") or X.Value(None, "", "")).v
+        self.assertIsNone(size("1mm-10mm Carbon Steel Ball Bearings Slingshot Ammo"))
+        self.assertIsNone(size("3/8 - 1/2 inch steel balls"))
+        self.assertAlmostEqual(size("Slingshot Ammo 3/8 inch Steel Balls 500 pcs"), 9.525)
+        self.assertEqual(size("10mm Steel Balls"), 10.0)
+
     def test_a_bare_chip_is_not_a_board(self):
         kinds = X.read(Listing(shop="", url="", title="HX711 SOP-16 IC")).get("product").v
         self.assertIn("bare chip", kinds)
