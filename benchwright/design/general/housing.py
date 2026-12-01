@@ -119,7 +119,7 @@ def lift_layout(sub: dict) -> list[dict]:
 # ------------------------------------------------------------------------------------------------ material checks
 def material_props(ctx, mat: str) -> dict:
     fil = K.filaments()
-    key = {"pla": "pla", "petg": "petg", "asa": "asa"}.get(mat, "petg")
+    key = mat if mat in fil else "petg"
     eng = fil.get(key, fil["petg"])["engcalc"]
     r = ctx.calc("materials.filament_properties", {"material": eng}) or {}
     return {"key": key, "engcalc": eng, "price_per_kg": fil.get(key, fil["petg"])["price_per_kg"],
@@ -465,8 +465,12 @@ def rail_ends(ctx, lin_sub, mat_key, sub_name=None):
     carriage = carriage.cut(cq.Workplane("XY").circle(6.6 / 2).extrude(6))                        # 1/4-20 through
     for sx in (-1, 1):
         carriage = carriage.cut(cq.Workplane("XY").box(10, 7, 6).translate((sx * 25, 0, 3)))       # belt clamps
+    # the motor sits on the plate's top, a cantilever from its feet: span to the motor's centre, the 48 mm motor pad
+    carries = {"sub": lin_sub["name"], "role": "motor", "case": "cantilever_tip_mass", "length_mm": plate_h + 24,
+               "width_mm": 48.0, "thickness_mm": t}
     return [_part(ctx, "motor_end", "printed motor end plate", end(True), sub_name or lin_sub["name"], mat_key, step=2,
-                  color="#2d9cdb", pos=(-rl / 2 - t / 2, 0, 0), rot=90.0, motor_hole_spacing_mm=spacing),
+                  color="#2d9cdb", pos=(-rl / 2 - t / 2, 0, 0), rot=90.0, motor_hole_spacing_mm=spacing,
+                  carries=carries),
             _part(ctx, "idler_end", "printed idler end plate", end(False), sub_name or lin_sub["name"], mat_key, step=2,
                   color="#2d9cdb", pos=(rl / 2 + t / 2, 0, 0), rot=90.0),
             _part(ctx, "carriage", "printed carriage plate with 1/4-20 camera hole", carriage, sub_name or lin_sub["name"],
@@ -608,7 +612,11 @@ def stand(ctx, sub, mat, subs):
 
 def chassis_plate(ctx, sub, mat_key, subs):
     plate = cq.Workplane("XY").box(160, 120, 3, centered=(True, True, False)).edges("|Z").fillet(6)
-    return [_part(ctx, "chassis", "printed chassis plate", plate, sub["name"], mat_key, step=1, color="#2d9cdb")]
+    drive = next((s for s in subs if s["block"] == "wheel_drive"), None)
+    carries = ({"sub": drive["name"], "role": "gearmotors", "count": 2, "case": "simply_supported_center_mass",
+                "length_mm": 160.0, "width_mm": 120.0, "thickness_mm": 3.0} if drive else None)
+    return [_part(ctx, "chassis", "printed chassis plate", plate, sub["name"], mat_key, step=1, color="#2d9cdb",
+                  **({"carries": carries} if carries else {}))]
 
 
 def generic(ctx, sub, mat_key):
@@ -708,6 +716,13 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
         parts += ep
         placed += eplaced
         info["base"] = base
+        lid = next((p for p in ep if p["name"].endswith("_lid")), None)
+        box = next((p for p in ep if p["name"].endswith("_box")), None)
+        if rot and lid and box and any(p["role"] == "motor" for p in rot["parts"]):
+            # the turntable motor hangs from the middle of the lid, which is screwed down at its corners
+            lid["carries"] = {"sub": rot["name"], "role": "motor", "case": "simply_supported_center_mass",
+                              "length_mm": box["inner_mm"][0], "width_mm": box["outer_mm"][1],
+                              "thickness_mm": lid.get("lid_t_mm", 2.4)}
         if rot:
             parts += turntable(ctx, rot, mat["key"], base["H"] + base["lid_t"])
             brec = next((p for p in rot["parts"] if p["role"] == "bearing"), None)
