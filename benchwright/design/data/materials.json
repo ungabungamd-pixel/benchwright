@@ -1,0 +1,22 @@
+{
+ "_about": "Printing materials: each names its engcalc filament_properties entry (cited mechanical data) and a price per kg. Prices of PLA and PETG are replaced by the stocked filament's listed price when the catalog has one.",
+ "filaments": {
+  "petg": {
+   "engcalc": "petg_bambu_basic",
+   "price_per_kg": 20
+  },
+  "pa-cf": {
+   "engcalc": "pa_copa_polymaker_dry",
+   "price_per_kg": 60,
+   "note": "nylon copolymer; engcalc has CoPA (unfilled) data, so arm checks use CoPA, which is the weaker material"
+  },
+  "asa": {
+   "engcalc": "asa_polymaker",
+   "price_per_kg": 25
+  },
+  "tpu": {
+   "engcalc": "tpu_95a_bambu",
+   "price_per_kg": 30
+  }
+ }
+}

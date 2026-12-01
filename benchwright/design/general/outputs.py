@@ -8,7 +8,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
-from ..ground.outputs import ACCENT, BAD, GOOD, MUTED, WARN, Doc
+from ..doc import ACCENT, BAD, GOOD, MUTED, WARN, Doc
 from ..render import Item, _box, _mesh, draw
 from . import electrical as EL
 from . import review as RV

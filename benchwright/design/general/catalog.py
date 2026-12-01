@@ -1,5 +1,5 @@
 """The general parts catalog (data/general_parts.json): every part's real dimensions, mounting holes, mass, price and
-the page each value was read from. Plus the filaments for printed parts (data/drone_parts.json)."""
+the page each value was read from. Plus the filaments for printed parts (data/materials.json)."""
 from __future__ import annotations
 
 import json
@@ -113,7 +113,7 @@ def find(words: str, fam: str | None = None) -> list[dict]:
 
 @lru_cache(maxsize=1)
 def filaments() -> dict:
-    d = json.loads((DATA / "drone_parts.json").read_text(encoding="utf-8"))["filaments"]
+    d = json.loads((DATA / "materials.json").read_text(encoding="utf-8"))["filaments"]
     out = dict(d)
     pla = next((p for p in _parts() if p.get("family") in ("stock", "filament") and "pla" in p["id"]), None)
     out["pla"] = {"engcalc": "pla_bambu_basic",
