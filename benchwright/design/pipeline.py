@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Callable
 
 
-def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = None, lookup: bool = False, **_ignored):
+def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = None, **_ignored):
     """Design whatever the request describes. Returns (design, ledger, details)."""
     from .general.pipeline import run as general_run
-    return general_run(text, out, llm=llm, sink=sink, lookup=lookup)
+    return general_run(text, out, llm=llm, sink=sink)

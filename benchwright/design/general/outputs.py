@@ -447,7 +447,8 @@ def package(design, events: list[dict], out: Path, name: str | None = None) -> d
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)
-    for f in ("project_report.pdf", "report.md", "design.json", "requirements_not_met.md"):
+    for f in ("project_report.pdf", "report.md", "design.json", "requirements_not_met.md", "design_review.md",
+              "verification.md", "verification.json"):
         _cp(out / f, root / "01_writeup" / f)
     bom_csv(design, root / "02_bom" / "bom.csv")
     carts_md(design, root / "02_bom" / "carts.md")
@@ -475,6 +476,9 @@ def package(design, events: list[dict], out: Path, name: str | None = None) -> d
          f"- **Cost:** {_money(design.cost())}" + (f", the cheapest design that meets the spec, "
                                                    f"{_money(design.cost() - s.budget_usd)} above the ask" if over else ""),
          f"- **Requirements:** {sum(r['ok'] for r in reqs)} of {len(reqs)} met",
+         f"- **Verification:** " + ("verified: every stage passes for every sub-assembly"
+                                    if (design.numbers.get("verification") or {}).get("verified") else
+                                    "not verified: see `01_writeup/verification.md`"),
          f"- **Checks:** {sum(c.ok for c in design.checks)} of {len(design.checks)} pass"
          + (f"; failing: {', '.join(c.id for c in design.failed)}" if design.failed else ""), "",
          "## Folders", "", "| Folder | What's in it |", "|---|---|"]
