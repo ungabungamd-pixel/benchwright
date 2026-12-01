@@ -37,6 +37,17 @@ class NoRouting(unittest.TestCase):
         self.assertEqual(len(seen), 4)
 
 
+class SourceFiles(unittest.TestCase):
+    def test_no_control_characters(self):
+        """A regex word boundary written as a backspace silently stops matching (it happened twice)."""
+        bad = []
+        for p in list((ROOT / "benchwright").rglob("*.py")) + list((ROOT / "benchwright").rglob("*.json")):
+            b = p.read_bytes()
+            if any(c in b for c in (b"\x08", b"\x07", b"\x0c")):
+                bad.append(str(p.relative_to(ROOT)))
+        self.assertEqual(bad, [])
+
+
 class Functions(unittest.TestCase):
     def blocks(self, text):
         from benchwright.design.general import blocks as B

@@ -16,6 +16,7 @@ from pathlib import Path
 
 from ...picker import Req, ReqSet
 from ...picker import extract as X
+from ...picker.pick import proven
 from ..ledger import CalcFailed
 
 RULES = Path(__file__).resolve().parents[2] / "rules"
@@ -77,8 +78,10 @@ class Lift:
         self.trace: list[dict] = []
 
     def calc(self, cid, inputs):
+        """A calculator run while designing an option; a refusal means the option fails (it is recorded in the
+        ledger, not as a failed check of the design)."""
         try:
-            return self.ctx.calc(cid, inputs)
+            return self.ctx.ledger.calc(cid, inputs)
         except CalcFailed:
             return None
 
@@ -99,12 +102,13 @@ class Lift:
             return out
         auw_g = fixed_g + 400.0 * (d_in / 7.0)            # a seed for the mass loop only; the result is the picks'
         prev = None
+        others_g = auw_g * 0.85                            # all-up mass without the motors (seed; then from picks)
         for loop in range(5):
             w = auw_g / 1000.0 * G
             t_h, t_max = w / n_rot, tw * w / n_rot
             n_max = math.sqrt(t_max / (plan["ct_low"] * 1.225 * D ** 4))
             kv_ideal = n_max * 60.0 / V
-            motor = self.pick_motor(d_in, cells, V, kv_ideal, t_max, plan)
+            motor = self.pick_motor(d_in, cells, V, kv_ideal, t_max, plan, others_g)
             prop = self.pick_prop(d_in)
             out["picks"].update({"motor": motor, "propeller": prop})
             if not motor.listing or not prop.listing:
@@ -113,13 +117,10 @@ class Lift:
                         out["fails"].append(f"{role}: " + "; ".join(pk.notes)[:300])
                 return out
             # the bought propeller's own pitch, conservative coefficients
-            pl = prop.listing
-            sp = X.read(_L(pl))
-            pitch = (X.number(sp.get("pitch_in")) or [_v(R, "plan_pitch_ratio") * d_in])[0]
+            pitch = proven(prop, "pitch_in") or _v(R, "plan_pitch_ratio") * d_in
             cf = self.calc("power_motors.propeller_static_coefficients",
                            {"diameter": f"{d_in} in", "pitch": f"{pitch} in", "blades": 2})
-            ms = X.read(_L(motor.listing))
-            kv, rm, i0 = _num(ms, "kv"), _num(ms, "resistance_ohm"), _num(ms, "no_load_current_a")
+            kv, rm, i0 = proven(motor, "kv"), proven(motor, "resistance_ohm"), proven(motor, "no_load_current_a")
             full = self.calc("power_motors.motor_propeller_operating_point",
                              {"kv": f"{kv} rpm/V", "resistance": f"{rm} ohm", "no_load_current": f"{i0} A",
                               "voltage": f"{V} V", "diameter": f"{d_in} in", "ct": cf["ct_low"], "cp": cf["cp_high"]})
@@ -136,19 +137,20 @@ class Lift:
             need_ah = p_batt * (t_need_h or 0.1) / (V * _v(R, "usable_fraction"))
             bat = self.pick_battery(cells, need_ah, i_peak)
             esc = self.pick_esc(cells, i_full)
-            frame = self.pick_frame(d_in)
+            frame = self.pick_frame(d_in, auw_g)
             fc = self.pick_fc(cells, esc)
             out["picks"].update({"flight battery": bat, "speed controller": esc, "frame": frame,
                                  "flight controller": fc})
-            masses = {}
+            masses, mass_fails = {}, []
             for role, pk in out["picks"].items():
                 m = _mass(pk)
                 if m is None:
-                    out["fails"].append(f"{role}: mass not stated")
+                    mass_fails.append(f"{role}: mass not stated")
                     m = 0.0
                 n = {"motor": n_rot, "propeller": n_rot}.get(role, 1)
                 masses[role] = m * n / max(1, _per_listing(pk, role, n))
             new_auw = fixed_g + sum(masses.values()) + _v(R, "hardware_g")
+            others_g = new_auw - masses.get("motor", 0.0)
             out["numbers"].update({"auw_g": round(new_auw, 1), "masses_g": {k: round(v, 1) for k, v in masses.items()},
                                    "hover_thrust_n": round(t_h, 3), "max_thrust_need_n": round(t_max, 3),
                                    "full_thrust_n": round(full["thrust"], 3), "full_current_a": round(i_full, 2),
@@ -159,6 +161,7 @@ class Lift:
                 auw_g = new_auw
                 break
             prev, auw_g = new_auw, new_auw
+        out["fails"] = list(dict.fromkeys(out["fails"] + mass_fails))      # the last mass pass only
         self.final_checks(out, auw_g, V, t_need_h)
         return out
 
@@ -173,8 +176,7 @@ class Lift:
                 out["fails"].append(f"thrust-to-weight {tw['thrust_to_weight']:.2f} below {_v(R, 'tw_min')}")
         bat = out["picks"].get("flight battery")
         if bat is not None and bat.listing:
-            bs = X.read(_L(bat.listing))
-            cap = _num(bs, "capacity_mah")
+            cap = proven(bat, "capacity_mah")
             rt = self.calc("power_motors.battery_runtime_power",
                            {"voltage": f"{V} V", "capacity": f"{cap / 1000} Ah", "load_power": f"{n['battery_power_w']} W",
                             "usable_fraction": _v(R, "usable_fraction")})
@@ -182,7 +184,7 @@ class Lift:
                 n["flight_time_min"] = round(rt["runtime"] * 60, 1)
                 if t_need_h and rt["runtime"] < t_need_h:
                     out["fails"].append(f"flight time {rt['runtime'] * 60:.1f} min below {t_need_h * 60:g} min")
-            c = _num(bs, "c_rating")
+            c = proven(bat, "c_rating")
             if c and cap:
                 cr = self.calc("power_motors.battery_c_rate", {"capacity": f"{cap / 1000} Ah",
                                                                "current": f"{n['peak_current_a']} A"})
@@ -201,9 +203,11 @@ class Lift:
         out["cost"] = round(sum(pk.total or 0 for pk in out["picks"].values()), 2)
 
     # ------------------------------------------------------------------------------------------- requirement sets
-    def pick_motor(self, d_in, cells, V, kv_ideal, t_max, plan):
-        lo, hi = kv_ideal, kv_ideal * 1.6
-        kvq = round(kv_ideal / 0.85, -2)                    # queries in round steps, so the mass loop reuses them
+    def pick_motor(self, d_in, cells, V, kv_ideal, t_max, plan, others_g):
+        # at least the kv that reaches the thrust with no losses; a higher kv gives more thrust and more current, and
+        # the current check against the motor's own rating is what bounds it (3x keeps the search on relevant motors)
+        lo, hi = kv_ideal, kv_ideal * 3.0
+        kvq = round(kv_ideal * 1.7, -2)                     # queries in round steps, so the mass loop reuses them
         rs = ReqSet("motor", f"{d_in:g} inch brushless motor {kvq:.0f}kv",
                     [Req("kv", "between", [round(lo), round(hi)], "rpm/V",
                          "the speed this propeller must reach for the thrust the build needs at this pack voltage",
@@ -216,6 +220,8 @@ class Lift:
                      Req("mass_g", ">=", 1, "g", "its mass goes into the all-up mass", "mass loop")],
                     qty=_v(self.R, "rotors"), does="spins a propeller; four of them hold the build up and steer it",
                     alt_queries=[f"{kvq:.0f}kv brushless motor {cells}S",
+                                 f"{round(kv_ideal * 1.3, -2):.0f}kv brushless motor",
+                                 f"{round(kv_ideal * 2.2, -2):.0f}kv brushless motor",
                                  f"brushless drone motor {d_in:g} inch prop"])
         R = self.R
 
@@ -224,12 +230,23 @@ class Lift:
             imax = _num(specs, "current_burst_a", "current_a", "current_cont_a")
             if not (kv and rm and i0 is not None):
                 return []
+            m_each = (X.number(specs.get("mass_g")) or [None])[0]
+            # the motor lifts its own weight too: the thrust needed includes this motor's stated mass
+            need = (_v(R, "tw_min") * (others_g + _v(R, "rotors") * m_each) / 1000.0 * G / _v(R, "rotors")
+                    if m_each else t_max)
+            # a listing sold in several kv variants passes on the first variant that meets thrust and current
             kvs = [x for x in X.number(specs.get("kv")) if lo <= x <= hi] or [kv]
-            r = self.calc("power_motors.motor_propeller_operating_point",
-                          {"kv": f"{kvs[0]} rpm/V", "resistance": f"{rm} ohm", "no_load_current": f"{i0} A",
-                           "voltage": f"{V} V", "diameter": f"{d_in} in", "ct": plan["ct_low"], "cp": plan["cp_high"]})
-            rows = [{"req": f"thrust at full throttle >= {t_max:.2f} N", "key": "thrust", "must": True,
-                     "ok": bool(r and r["thrust"] >= t_max), "value": f"{r['thrust']:.2f} N" if r else "not computed",
+            r = None
+            for k in kvs:
+                r = self.calc("power_motors.motor_propeller_operating_point",
+                              {"kv": f"{k} rpm/V", "resistance": f"{rm} ohm", "no_load_current": f"{i0} A",
+                               "voltage": f"{V} V", "diameter": f"{d_in} in", "ct": plan["ct_low"],
+                               "cp": plan["cp_high"]})
+                if r and r["thrust"] >= need and imax is not None and r["current"] <= imax:
+                    break
+            rows = [{"req": f"thrust at full throttle >= {need:.2f} N (with this motor's own mass)", "key": "thrust",
+                     "must": True,
+                     "ok": bool(r and r["thrust"] >= need), "value": f"{r['thrust']:.2f} N" if r else "not computed",
                      "field": "engcalc power_motors.motor_propeller_operating_point", "text": "", "listing": L.url,
                      "why": "twice the hover thrust leaves half for control and climb", "by": "rules/lift.json tw_min"}]
             if r:
@@ -245,17 +262,20 @@ class Lift:
     def pick_prop(self, d_in):
         lo, hi = _v(self.R, "pitch_ratio_range")
         p = round(_v(self.R, "plan_pitch_ratio") * d_in, 1)
-        rs = ReqSet("propeller", f"{d_in:g}x{p:g} propeller",
+        rs = ReqSet("propeller", f"{d_in:g}x{p:g} drone propeller",
                     [Req("diameter_in", "==", d_in, "in", "the size every thrust check was run for", "lift design"),
                      Req("pitch_in", "between", [round(lo * d_in, 2), round(hi * d_in, 2)], "in",
                          "inside the measured propeller data the thrust checks use",
                          "power_motors.propeller_static_coefficients"),
+                     Req("rotation", "has_all", ["cw", "ccw"], "", "half the rotors spin each way so their torques "
+                         "cancel and the build can hold its heading: the set must have both directions",
+                         "Leishman, Principles of Helicopter Aerodynamics 2e, Ch. 1 (multirotor yaw control)"),
                      Req("blades", "in", [2], "", "two blades: the measured data is for two-blade propellers",
                          "power_motors.propeller_static_coefficients", must=False),
                      Req("mass_g", ">=", 0.1, "g", "its mass goes into the all-up mass", "mass loop")],
                     qty=_v(self.R, "rotors"), does="turns motor power into thrust",
-                    alt_queries=[f"{int(d_in):d}{int(round(p * 10)) if p < 10 else int(p)} propeller",
-                                 f"{d_in:g} inch propellers CW CCW"])
+                    alt_queries=[f"{int(d_in):d}{int(round(p * 10)) if p < 10 else int(p)} multirotor propeller",
+                                 f"{d_in:g} inch drone propellers CW CCW"])
 
         def extra(L, specs):
             b = X.number(specs.get("blades"))
@@ -306,13 +326,24 @@ class Lift:
                     alt_queries=[f"4 in 1 ESC {cells}S 30.5x30.5", f"4in1 ESC {amps + 10}A"])
         return self.ctx.buy(self.sub, rs)
 
-    def pick_frame(self, d_in):
+    def pick_frame(self, d_in, auw_g):
         rs = ReqSet("frame", f"{d_in:g} inch drone frame kit carbon",
                     [Req("max_prop_in", ">=", d_in, "in", "the propellers must fit with clearance", "lift design"),
                      Req("mass_g", ">=", 1, "g", "its mass goes into the all-up mass", "mass loop")],
                     qty=1, does="holds the motors at the right spacing and carries every other part",
                     alt_queries=[f"{d_in:g} inch quadcopter frame", f"{d_in:g} inch FPV frame"])
-        return self.ctx.buy(self.sub, rs)
+
+        def extra(L, specs):
+            # a carried part must fit what carries it: a frame that states a weight class or a maximum take-off
+            # weight must not be loaded past it
+            cap = (X.number(specs.get("max_takeoff_g")) or X.number(specs.get("weight_class_g")) or [None])[0]
+            if cap is None:
+                return []
+            return [{"req": f"all-up mass {auw_g:.0f} g within the frame's stated class", "key": "frame_class",
+                     "must": True, "ok": auw_g <= cap, "value": f"{cap:g} g", "field": "listing", "text": "",
+                     "listing": L.url, "why": "a frame built for a lighter class is not made to carry more",
+                     "by": "listing"}]
+        return self.ctx.buy(self.sub, rs, extra)
 
     def pick_fc(self, cells, esc):
         caps, style = needed_caps(self.ctx.subs, self.ctx.spec.request)
@@ -341,7 +372,7 @@ def _L(d: dict):
 def _mass(pk) -> float | None:
     if not pk or not pk.listing:
         return None
-    return _num(X.read(_L(pk.listing)), "mass_g")
+    return proven(pk, "mass_g")
 
 
 def _per_listing(pk, role, n) -> int:
@@ -368,8 +399,10 @@ def size_lift(ctx, sub) -> None:
         min(tried, key=lambda r: (len(r["fails"]), r.get("cost", 1e9), r["d_in"], r["cells"]))
     if every and len(every) > 1:                      # the chosen option, compared across every source
         ctx.pick_sources = None
+        ctx.picker.proof_sources = every              # and a missing spec may be proved on any of them
         ctx.ledger.emit("note", msg=f"lift: comparing {best['d_in']:g} in on {best['cells']}S across every shop")
         again = lift.design(best["d_in"], best["cells"], fixed_g, {})
+        ctx.picker.proof_sources = None
         if not again["fails"] or len(again["fails"]) <= len(best["fails"]):
             best = again
     from .select import add_pick

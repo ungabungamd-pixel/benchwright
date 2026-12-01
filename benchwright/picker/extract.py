@@ -14,6 +14,7 @@ import re
 from .model import Listing, Value
 
 N = r"(\d+(?:\.\d+)?)"
+P = r"(?:\s*\([^)\n]{0,30}\))?"          # an optional bracketed note after a label
 
 # spec key -> unit, then (regex, scale) pairs; group 1 is the number. Units are converted to the key's unit.
 SPECS: dict[str, tuple[str, list]] = {
@@ -22,7 +23,7 @@ SPECS: dict[str, tuple[str, list]] = {
                              (N + r"\s*a\s*(?:continuous|cont\b)", 1)]),
     "current_burst_a": ("A", [(r"(?:burst|peak|instantaneous)\s*(?:current)?\s*[:=]?\s*" + N + r"\s*a\b", 1),
                               (N + r"\s*a\s*(?:burst|peak)", 1)]),
-    "current_a": ("A", [(r"(?:max(?:imum)?\.?\s*(?:continuous\s*)?current|amperage|rated current)\s*[:=\s]\s*" + N
+    "current_a": ("A", [(r"(?:max(?:imum)?\.?\s*(?:continuous\s*)?current|amperage|rated current)" + P + r"\s*[:=\s]\s*" + N
                          + r"\s*(?:a\b|amps?\b)", 1),
                         (r"(?<![\d.x])" + N + r"\s*a\b(?!h)", 1, "title")]),
     "power_w": ("W", [(r"(?:max(?:imum)?\.?\s*(?:power|watt)|wattage|rated power)\s*[:=\s]\s*" + N
@@ -31,17 +32,17 @@ SPECS: dict[str, tuple[str, list]] = {
     "voltage_v": ("V", [(N + r"\s*(?:v\b|vdc\b|volts?\b)", 1)]),
     "capacity_mah": ("mAh", [(N + r"\s*mah\b", 1), (N + r"\s*ah\b", 1000)]),
     "c_rating": ("1", [(r"(?<![\d.])" + N + r"\s*c\b(?![a-z])", 1)]),
-    "mass_g": ("g", [(r"(?:weight|item weight|mass|net weight)\s*[:=\s]\s*" + N + r"\s*(?:g\b|grams?)", 1),
-                     (r"(?:weight|item weight|mass|net weight)\s*[:=\s]\s*" + N + r"\s*(?:oz|ounces?)\b", 28.349523),
-                     (r"(?:weight|item weight|mass)\s*[:=\s]\s*" + N + r"\s*(?:kg|kilograms?)\b", 1000),
-                     (r"(?:weight|item weight|mass)\s*[:=\s]\s*" + N + r"\s*(?:lb|lbs|pounds?)\b", 453.59237)]),
-    "resistance_ohm": ("ohm", [(r"(?:internal\s*|interphase\s*|phase\s*|winding\s*)?resistance\s*(?:\(rm\))?\s*[:=\s]\s*"
+    "mass_g": ("g", [(r"(?:weight|item weight|mass|net weight)" + P + r"\s*[:=\s]\s*" + N + r"\s*(?:g\b|grams?)", 1),
+                     (r"(?:weight|item weight|mass|net weight)" + P + r"\s*[:=\s]\s*" + N + r"\s*(?:oz|ounces?)\b", 28.349523),
+                     (r"(?:weight|item weight|mass)" + P + r"\s*[:=\s]\s*" + N + r"\s*(?:kg|kilograms?)\b", 1000),
+                     (r"(?:weight|item weight|mass)" + P + r"\s*[:=\s]\s*" + N + r"\s*(?:lb|lbs|pounds?)\b", 453.59237)]),
+    "resistance_ohm": ("ohm", [(r"(?:internal\s*|interphase\s*|phase\s*|winding\s*)?resistance" + P + r"\s*[:=\s]\s*"
                                 + N + r"\s*(?:m\s*[\u03a9\u2126]|mohms?|m-ohms?|m ohms?|milliohms?|mo\b)", 0.001),
-                               (r"(?:internal\s*|interphase\s*|phase\s*|winding\s*)?resistance\s*(?:\(rm\))?\s*[:=\s]\s*"
+                               (r"(?:internal\s*|interphase\s*|phase\s*|winding\s*)?resistance" + P + r"\s*[:=\s]\s*"
                                 + N + r"\s*(?:[\u03a9\u2126]|ohms?)\b", 1),
                                (r"\brm\s*[:=]?\s*" + N + r"\s*(?:m\s*[\u03a9\u2126]|mohms?|milliohms?)", 0.001),
                                (r"\brm\s*[:=]?\s*" + N + r"\s*(?:[\u03a9\u2126]|ohms?)", 1)]),
-    "no_load_current_a": ("A", [(r"(?:idle|no[- ]?load)\s*current\s*(?:\(\s*10\s*v\s*\))?\s*[:=\s]\s*" + N
+    "no_load_current_a": ("A", [(r"(?:idle|no[- ]?load)\s*current" + P + r"\s*[:=\s]\s*" + N
                                  + r"\s*a\b", 1),
                                 (r"\bi0\s*[:=]?\s*" + N + r"\s*a\b", 1)]),
     "cells_max": ("1", [(r"\b\d\s*[-~to]+\s*(\d)\s*s\b", 1), (r"(?<![\d.])(\d)\s*s\b(?:\s*lipo|\s*battery|\b)", 1)]),
@@ -64,6 +65,11 @@ SPECS: dict[str, tuple[str, list]] = {
     "max_prop_in": ("in", [(r"(?:up to|max(?:imum)?\.?|supports?)\s*(\d{1,2}(?:\.\d)?)\s*(?:inch|in\b|\")\s*(?:props?|"
                             r"propellers?)", 1), (r"(\d{1,2}(?:\.\d)?)\s*(?:inch|in\b|\")\s*(?:frame|fpv frame|drone "
                                                   r"frame)", 1)]),
+    "weight_class_g": ("g", [(r"\bsub[- ]?(\d{3})\s*g?\b", 1, "title")]),
+    "max_takeoff_g": ("g", [(r"(?:max(?:imum)?\.?\s*)?(?:take-?off|auw|all[- ]up)\s*weight" + r"(?:\s*\([^)\n]{0,30}\))?"
+                             + r"\s*[:=\s]\s*" + N + r"\s*g\b", 1),
+                            (r"(?:max(?:imum)?\.?\s*)?(?:take-?off|auw|all[- ]up)\s*weight\s*[:=\s]\s*" + N + r"\s*kg\b",
+                             1000)]),
     "torque_kgcm": ("kgf*cm", [(N + r"\s*kg[\s.-]*cm\b", 1), (r"torque\s*[:=\s]\s*" + N + r"\s*kg\b", 1),
                                (N + r"\s*kg\b(?=[^.]{0,40}(?:servo|torque))", 1)]),
     "pack_qty": ("1", [(r"(?<![\d.])(\d{1,3})\s*(?:pcs|pc|pieces|pack|count|ct)\b", 1, "title"),
@@ -92,10 +98,22 @@ WORDS: dict[str, dict[str, str]] = {
                   "nimh": r"\bnimh\b"},
     "material": {"carbon fiber": r"carbon fib(?:er|re)|\bcf\b|3k carbon", "aluminum": r"alumin(?:ium|um)",
                  "nylon": r"\bnylon\b", "polycarbonate": r"polycarbonate|\bpc\b", "glass fiber": r"glass fib"},
+    "rotation": {"cw": r"(?<![a-z])cw\b|\bclockwise",
+                 "ccw": r"(?<![a-z])ccw\b|counter[- ]?clockwise|\b\d{4}r\b|\breverse\b|\bpusher\b"},
     "environment": {"outdoor": r"outdoors?|sunlight|weather ?proof|waterproof", "indoor": r"indoor"},
     "form": {"4in1": r"4\s*in\s*1|4-in-1|four[- ]in[- ]one", "stack": r"\bstack\b", "aio": r"\baio\b|all[- ]in[- ]one",
              "frame kit": r"frame kit|\bframe\b"},
 }
+
+# what the product is, read from the title only: a requirement set can ask that the title names its kind (a charger,
+# not a charger adapter board)
+PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\b", "cable": r"\bcables?|leads?\b",
+           "board": r"\bboards?\b", "motor": r"\bmotors?\b", "propeller": r"\bprops?\b|propellers?",
+           "esc": r"\besc\b|speed controller", "battery": r"\bbattery|batteries|lipo pack\b",
+           "frame": r"\bframe\b", "receiver": r"\breceiver|\brx\b", "transmitter": r"\btransmitter|\bradio\b|\btx\b",
+           "servo": r"\bservos?\b", "gps": r"\bgps|gnss\b", "flight controller": r"flight controller|\bfc\b",
+           "kit": r"\bkit\b",
+           "spare": r"\bspares?\b|\breplacement (?:arms?|parts?|plates?|bells?|shafts?)\b|\bmount(?:ing)? (?:plate|kit)\b"}
 
 # structured field names that state one spec, lower-case substring -> key (Amazon "Technical Details", JSON-LD, ...)
 FIELD_KEYS = [("item weight", "mass_g"), ("weight", "mass_g"), ("amperage", "current_a"), ("wattage", "power_w"),
@@ -179,6 +197,9 @@ def read(listing: Listing) -> dict[str, Value]:
             w = _words(key, t)
             if w:
                 out[key] = Value(w, fname, t[:80])
+    kinds = [k for k, rx in PRODUCT.items() if re.search(rx, listing.title or "", re.I)]
+    if kinds:
+        out["product"] = Value(kinds, "title", (listing.title or "")[:80])
     _clean(out)
     return out
 
