@@ -164,6 +164,25 @@ for every requirement, the value the listing states and the field it came from.
 so a search for a charger cannot return a charger adapter, or a search for propellers a motor sold with propellers.
 When no listing passes, the line is "generic, unverified" and says which requirement failed where.
 
+### Parts that fit each other
+
+After every block is sized, `compat.py` checks each pair of bought parts that connect, by the rules in
+`benchwright/rules/compat.json`: the battery's plug and the speed controller's power lead, the flight controller's
+mount pattern and the speed controller's stack, a pack's cell count and what each board is rated for, the charger's
+cell count, the receiver's and transmitter's protocol and band, a motor driver's current for its motor, a supply's
+output inside a board's input range, and a sensor's bus on the controller. The lift runs the same check inside its
+mass loop, so a part bought again to fit has its own mass in the all-up mass.
+
+Two parts that do not fit are fixed in this order:
+
+1. The part named first in the rule's `repick` is bought again: the same requirement set, the same block checks and
+   the same shops, with one more requirement, the other part's stated value.
+2. Then the other part, the same way.
+3. For a plug, an adapter whose listing names both plugs ("EC5 female to XT60 male").
+
+A value neither listing states is reported as "check before buying", never assumed. `parts.md` lists every pair
+under "How the parts fit together", and each pair is a `SEL-FIT-...` check in the report.
+
 Sources (`--shops`, default `shop,amazon`):
 
 - **Shop's catalog** (`shopcat.py`): one anonymous search across the Shopify stores in Shop, the source Shopify
@@ -213,6 +232,8 @@ hand-checked tables are never touched.
 - **A block:** a definition in `blocks.py`, a sizer in `select.py` (`SIZERS`), and, if it needs a shape, a generator
   in `housing.py`.
 - **A part role:** an entry in `benchwright/rules/roles.json` saying what the listing must and must not name.
+- **A fit rule:** an entry in `benchwright/rules/compat.json`: two roles, the spec each listing states, how they
+  relate (`share`, `le`, `ge`, `within`), which to buy again first, and whether an adapter may join them.
 - **A catalog part:** an entry in `data/general_parts_additions.json` (`add`), with the page its price and every value
   came from; null for anything no page gives. Correct an existing part with a `patch` entry.
 - **A formula:** an entry in `data/learned_formulas.json` with two sources or a worked example; `pytest

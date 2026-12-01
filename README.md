@@ -479,6 +479,7 @@ Benchwright is built to be extended with data first and code second. Each area b
 | Teach it what a function needs | a rule in `benchwright/rules/functions.json` | [A function rule](docs/tweaking.md#a-function-rule) |
 | Add a new function | a block in `benchwright/design/general/blocks.py` and a sizer in `select.py` | [A block](docs/tweaking.md#a-block) |
 | Say what a bought part must be | a role in `benchwright/rules/roles.json`, or a requirement set in a sizer | [Part roles and requirement sets](docs/tweaking.md#part-roles-and-requirement-sets) |
+| Say which parts must fit each other | a rule in `benchwright/rules/compat.json` | [Part roles and requirement sets](docs/tweaking.md#part-roles-and-requirement-sets) |
 | Add a catalog part for the sizers | `benchwright/design/data/general_parts_additions.json` | [A catalog part](docs/tweaking.md#a-catalog-part) |
 | Add an engineering calculator | a domain module in `engcalc/engcalc/domains/` | [Adding a calculator](docs/tweaking.md#adding-a-calculator-to-engcalc), [engcalc/README.md](engcalc/README.md) |
 | Add a design check | `design.check` in a sizer or in `benchwright/design/general/review.py` | [Adding a check](docs/tweaking.md#adding-a-check) |

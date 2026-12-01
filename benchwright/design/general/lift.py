@@ -141,11 +141,13 @@ class Lift:
             fc = self.pick_fc(cells, esc)
             out["picks"].update({"flight battery": bat, "speed controller": esc, "frame": frame,
                                  "flight controller": fc})
+            fit_fails = self.fit(out["picks"])
             masses, mass_fails = {}, []
             for role, pk in out["picks"].items():
                 m = _mass(pk)
                 if m is None:
-                    mass_fails.append(f"{role}: mass not stated")
+                    if any(r["key"] == "mass_g" for r in pk.reqset["reqs"]):
+                        mass_fails.append(f"{role}: mass not stated")
                     m = 0.0
                 n = {"motor": n_rot, "propeller": n_rot}.get(role, 1)
                 masses[role] = m * n / max(1, _per_listing(pk, role, n))
@@ -161,9 +163,19 @@ class Lift:
                 auw_g = new_auw
                 break
             prev, auw_g = new_auw, new_auw
-        out["fails"] = list(dict.fromkeys(out["fails"] + mass_fails))      # the last mass pass only
+        out["fails"] = list(dict.fromkeys(out["fails"] + mass_fails + fit_fails))      # the last mass pass only
         self.final_checks(out, auw_g, V, t_need_h)
         return out
+
+    def fit(self, picks: dict) -> list[str]:
+        """The lift's parts must fit each other (rules/compat.json): a part that does not is bought again to fit,
+        or an adapter is added, before its mass goes into the loop."""
+        from . import compat
+        picks.pop("adapter", None)
+        slots = [{"role": r, "pk": p, "sub": self.sub, "set": (lambda new, r=r: picks.__setitem__(r, new)),
+                  "add": (lambda p: picks.__setitem__("adapter", p))} for r, p in picks.items()]
+        return [f"{f['a']} and {f['b']}: {f['what']} ({f['note']})" for f in compat.fit(self.ctx, slots)
+                if f["status"] == "does not fit"]
 
     def final_checks(self, out, auw_g, V, t_need_h):
         R, n = self.R, out["numbers"]

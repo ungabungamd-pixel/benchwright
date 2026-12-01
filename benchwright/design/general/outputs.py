@@ -324,7 +324,7 @@ def carts_md(design, path: Path) -> None:
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-def parts_md(design, subs, path: Path) -> None:
+def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
     """The parts list a beginner can buy from: each bought part is a specific product with its shop, link, price and
     the date it was read; what it does in one sentence; and the specs that matter, each with why and the listing
     field that states it. Items needed only to operate the build are listed apart (skip if you already own one)."""
@@ -389,6 +389,19 @@ def parts_md(design, subs, path: Path) -> None:
         L.append("")
         for x in run:
             one(*x)
+    if fit:
+        L.append("## How the parts fit together")
+        L.append("")
+        L.append("Each pair of bought parts that connect was checked against what both listings state "
+                 "(rules/compat.json).")
+        L.append("")
+        mark = {"fits": "fits", "not shown": "check before buying", "does not fit": "does not fit"}
+        for f in fit:
+            vals = lambda v: ", ".join(str(x).upper() if isinstance(x, str) else f"{x:g}" for x in v) or "not stated"
+            L.append(f"- **{f['what'][0].upper() + f['what'][1:]}:** {mark.get(f['status'], f['status'])}. "
+                     f"{f['a']} {vals(f['a_values'])}; {f['b']} {vals(f['b_values'])}"
+                     + (f". {f['note'][0].upper() + f['note'][1:]}." if f.get("note") else "."))
+        L.append("")
     printed = [b for b in design.bom if b.kind == "print"]
     if printed:
         L.append("## Printed parts")
