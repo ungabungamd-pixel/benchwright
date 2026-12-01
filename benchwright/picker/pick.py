@@ -34,6 +34,8 @@ def check(req: Req, val: Value | None) -> tuple[bool, str]:
     if val is None:
         return (True, "none named") if req.op == "has_none" else (False, "not stated")
     v = val.v
+    if req.op == "stated":                       # a value a block's own check reads: it must be on the listing
+        return True, ", ".join(map(str, v)) if isinstance(v, list) else str(v)
     if req.op in ("has_any", "has_all", "has_none", "in") and (isinstance(v, list) and v and isinstance(v[0], str)
                                                    or isinstance(v, str)):
         got = {str(x).lower() for x in (v if isinstance(v, list) else [v])}
@@ -228,7 +230,10 @@ class Picker:
                     used.append(other.url)
         return sorted(set(used))
 
-    def pick(self, rs: ReqSet, extra: Callable | None = None, sources: list | None = None) -> Pick:
+    def pick(self, rs: ReqSet, extra: Callable | None = None, sources: list | None = None,
+             rank: Callable | None = None) -> Pick:
+        """rank(listing, specs) -> a number to choose by in place of the listing's total for the quantity: a block
+        that buys a part with what it needs (a motor with its driver) ranks on the whole cost."""
         screened, searched, cands = [], [], []
         for src in (self.sources if sources is None else sources):
             for q in [rs.query] + list(rs.alt_queries[:4]):
@@ -257,6 +262,8 @@ class Picker:
                 if hasattr(src, "item") and res and cands:
                     break                            # one search per part at a paced source
         rows_by = []
+        specs_of = {L.url: specs for L, specs, _ in cands}
+        specs_by: dict = {}
         proofs_left = PROOF_SEARCHES
         srcs = self.proof_sources if self.proof_sources is not None else \
             ([self.proof_source] if self.proof_source is not None else [])
@@ -290,6 +297,7 @@ class Picker:
                              "ok": not failed, "failed": failed})
             if not failed:
                 passing.append((L, d, rows))
+                specs_by[L.url] = specs_of.get(L.url)
         pk = Pick(role=rs.role, reqset=rs.to_dict(), listing=None, proof=[], qty=rs.qty, screened=screened,
                   searched=searched)
         if not passing:
@@ -309,11 +317,21 @@ class Picker:
             pack = int(max(X.number(X.read(Listing(shop="", url="", title=L.title)).get("pack_qty")) or [1]))
             packs = math.ceil(rs.qty / pack)
             return packs * (L.price_usd + (L.shipping_usd or 0.0)), packs
-        ranked = sorted(passing, key=lambda it: (0 if it[0].in_stock is True else 1, round(total(it)[0], 2),
+        def cost(it):
+            if rank is not None:
+                try:
+                    return round(float(rank(it[0], specs_by.get(it[0].url) or X.read(it[0]))), 2)
+                except (TypeError, ValueError, KeyError, ZeroDivisionError):
+                    pass
+            return round(total(it)[0], 2)
+        ranked = sorted(passing, key=lambda it: (0 if it[0].in_stock is True else 1, cost(it),
                                                  -sum(1 for r in it[2] if r["ok"]), it[0].shop, it[0].url))
         L, d, rows = ranked[0]
         t, packs = total(ranked[0])
         pk.listing, pk.proof, pk.packs, pk.unit_price, pk.total = d, rows, packs, L.price_usd, round(t, 2)
+        sp = specs_by.get(L.url) or {}
+        pk.stated = {k: {"v": v.v, "field": v.field, "text": v.text, "listing": v.listing or L.url}
+                     for k, v in sp.items()}
         if L.shipping_usd is None:
             pk.notes.append("shipping not stated by the shop: added at checkout")
         for r in rows:
