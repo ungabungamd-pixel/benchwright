@@ -25,19 +25,21 @@ from .cache import Cache
 from .model import Listing, Pick, Req, ReqSet, Value
 
 TOL = 1e-6
-PROOF_SEARCHES = 4          # searches for other listings of the same product, per part
+PROOF_SEARCHES = 8          # searches for other listings of the same product, per part per source
+PROOF_PAGES = 2             # product pages read per proof search at a paced source
 
 
 def check(req: Req, val: Value | None) -> tuple[bool, str]:
     """(ok, note). A list value (variants) passes when one variant passes; the note names it."""
     if val is None:
-        return False, "not stated"
+        return (True, "none named") if req.op == "has_none" else (False, "not stated")
     v = val.v
-    if req.op in ("has_any", "has_all", "in") and (isinstance(v, list) and v and isinstance(v[0], str)
+    if req.op in ("has_any", "has_all", "has_none", "in") and (isinstance(v, list) and v and isinstance(v[0], str)
                                                    or isinstance(v, str)):
         got = {str(x).lower() for x in (v if isinstance(v, list) else [v])}
         want = {str(x).lower() for x in req.value}
-        ok = bool(got & want) if req.op in ("has_any", "in") else want <= got
+        ok = (bool(got & want) if req.op in ("has_any", "in") else not (got & want) if req.op == "has_none"
+              else want <= got)
         return ok, ", ".join(sorted(got))
     nums = X.number(val)
     if not nums:
@@ -78,6 +80,19 @@ MODEL_STOP = {"motor", "brushless", "fpv", "drone", "for", "with", "and", "the",
               "rc", "inch", "new", "pcs", "set", "pack", "version", "edition", "series", "black", "red", "blue"}
 
 
+def proven(pk, key: str):
+    """The number a pick's proof gives for a spec (from its own listing or another listing of the same product),
+    else what its own listing states; None when neither states it."""
+    for r in (pk.proof if pk is not None else []):
+        if r.get("key") == key and r.get("num") is not None:
+            return r["num"]
+    if pk is not None and pk.listing:
+        v = X.number(X.read(Listing.from_dict(pk.listing)).get(key))
+        if v:
+            return v[0]
+    return None
+
+
 def model_words(listing: Listing) -> list[str]:
     """Words that name this exact product: the maker, then tokens that carry digits or capitals ("XING2", "2207",
     "1750KV", "H743")."""
@@ -108,9 +123,12 @@ def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> lis
     for r in rs.reqs:
         val = specs.get(r.key)
         ok, note = check(r, val)
+        nums = X.number(val) if val is not None else []
+        good = [x for x in nums if check(Req(r.key, r.op, r.value), Value(x, "", ""))[0]] if ok else []
         rows.append({"req": r.text(), "key": r.key, "must": r.must, "ok": ok, "value": note,
-                     "field": val.field if val else "", "text": val.text if val else "",
-                     "listing": (val.listing or L.url) if val else "", "why": r.why, "by": r.by})
+                     "num": (good or nums or [None])[0], "field": val.field if val else "",
+                     "text": val.text if val else "", "listing": (val.listing or L.url) if val else "", "why": r.why,
+                     "by": r.by})
     if extra is not None:
         for row in extra(L, specs) or []:
             rows.append(row)
@@ -121,6 +139,7 @@ class Picker:
     def __init__(self, sources: list, cache: Cache, ledger=None, proof_source=None):
         self.sources, self.cache, self.ledger = sources, cache, ledger
         self.proof_source = proof_source           # the source searched for other listings of the same product
+        self.proof_sources = None                  # several, when set (the final comparison also asks Amazon)
 
     def _emit(self, kind: str, **kw) -> None:
         if self.ledger is not None:
@@ -156,17 +175,33 @@ class Picker:
         self.cache.put(src.name, "item", summary["item_id"], d)
         return d
 
-    def _fill_from_same_product(self, rs: ReqSet, L: Listing, specs: dict) -> list[str]:
-        """Missing specs from other listings of the same product (the proof source), named as their source."""
+    def _fill_from_same_product(self, rs: ReqSet, L: Listing, specs: dict, srcs: list) -> list[str]:
+        """Missing specs from other listings of the same product (same maker and model words), named as their
+        source."""
         missing = [r.key for r in rs.reqs if r.key not in specs]
-        if not missing or self.proof_source is None:
+        if not missing or not srcs:
             return []
         q = " ".join(model_words(L))
         if len(q.split()) < 2:
             return []
-        res = self._search(self.proof_source, q) or []
+        found = []
+        for src in srcs:
+            res = self._search(src, q) or []
+            pages = 0
+            for d in res:
+                if not same_product(L, Listing.from_dict({"shop": src.name, "url": d.get("url", ""),
+                                                          "title": d.get("title", "")})):
+                    continue
+                if hasattr(src, "item"):
+                    if pages >= PROOF_PAGES:
+                        break
+                    pages += 1
+                    d = self._item(src, d)
+                    if d is None:
+                        continue
+                found.append(d)
         used = []
-        for d in res:
+        for d in found:
             other = Listing.from_dict(d)
             if other.url == L.url or not same_product(L, other):
                 continue
@@ -184,7 +219,7 @@ class Picker:
     def pick(self, rs: ReqSet, extra: Callable | None = None, sources: list | None = None) -> Pick:
         screened, searched, cands = [], [], []
         for src in (self.sources if sources is None else sources):
-            for q in [rs.query] + list(rs.alt_queries[:2]):
+            for q in [rs.query] + list(rs.alt_queries[:4]):
                 res = self._search(src, q)
                 searched.append({"shop": src.name, "query": q, "results": None if res is None else len(res)})
                 if not res:
@@ -211,14 +246,20 @@ class Picker:
                     break                            # one search per part at a paced source
         rows_by = []
         proofs_left = PROOF_SEARCHES
-        # the cheapest candidates first, so the proof searches (a few per part) go where they can win
-        for L, specs, d in sorted(cands, key=lambda c: (c[0].price_usd is None, c[0].price_usd or 0, c[0].url)):
-            rows = evaluate(rs, L, specs, extra)
-            if proofs_left > 0 and any(not r["ok"] and r["value"] == "not stated" for r in rows if r["must"]) and \
+        srcs = self.proof_sources if self.proof_sources is not None else \
+            ([self.proof_source] if self.proof_source is not None else [])
+        evaluated = [(L, specs, d, evaluate(rs, L, specs, extra)) for L, specs, d in cands]
+
+        def unstated(rows):
+            return sum(1 for r in rows if r["must"] and not r["ok"] and r["value"] == "not stated")
+        # proof searches go to the listings closest to passing: fewest unstated specs, then the cheapest
+        order = sorted(evaluated, key=lambda e: (unstated(e[3]), e[0].price_usd is None, e[0].price_usd or 0,
+                                                 e[0].url))
+        for L, specs, d, rows in order:
+            if proofs_left > 0 and unstated(rows) and \
                     all(r["ok"] or r["value"] == "not stated" for r in rows if r["must"]):
                 proofs_left -= 1
-                used = self._fill_from_same_product(rs, L, specs)
-                if used:
+                if self._fill_from_same_product(rs, L, specs, srcs):
                     rows = evaluate(rs, L, specs, extra)
             rows_by.append((L, d, rows))
         passing = []

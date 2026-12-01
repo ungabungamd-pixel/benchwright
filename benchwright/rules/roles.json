@@ -1,0 +1,117 @@
+{
+ "_about": "What each bought part's listing must be, read from its title: the product kinds it must name ('is', any one) and must not name ('not'). Added to every requirement set for that role, so a search for a charger cannot return a charger adapter, or a search for propellers a motor sold with propellers.",
+ "roles": {
+  "motor": {
+   "is": [
+    "motor"
+   ],
+   "not": [
+    "spare",
+    "kit",
+    "esc"
+   ]
+  },
+  "propeller": {
+   "is": [
+    "propeller"
+   ],
+   "not": [
+    "motor",
+    "kit",
+    "spare",
+    "frame"
+   ]
+  },
+  "speed controller": {
+   "is": [
+    "esc"
+   ],
+   "not": [
+    "spare",
+    "kit",
+    "flight controller",
+    "motor"
+   ]
+  },
+  "flight controller": {
+   "is": [
+    "flight controller"
+   ],
+   "not": [
+    "spare",
+    "kit"
+   ]
+  },
+  "flight battery": {
+   "is": [
+    "battery"
+   ],
+   "not": [
+    "charger",
+    "cable",
+    "adapter",
+    "spare"
+   ]
+  },
+  "frame": {
+   "is": [
+    "frame"
+   ],
+   "not": [
+    "spare",
+    "motor",
+    "esc"
+   ]
+  },
+  "battery charger": {
+   "is": [
+    "charger"
+   ],
+   "not": [
+    "adapter",
+    "cable",
+    "board"
+   ]
+  },
+  "GNSS receiver": {
+   "is": [
+    "gps"
+   ],
+   "not": [
+    "spare",
+    "cable",
+    "flight controller"
+   ]
+  },
+  "radio receiver": {
+   "is": [
+    "receiver"
+   ],
+   "not": [
+    "transmitter",
+    "spare",
+    "cable"
+   ]
+  },
+  "radio transmitter": {
+   "is": [
+    "transmitter"
+   ],
+   "not": [
+    "spare",
+    "cable",
+    "battery"
+   ]
+  },
+  "gripper servo": {
+   "is": [
+    "servo"
+   ],
+   "not": [
+    "spare",
+    "cable",
+    "kit"
+   ]
+  }
+ }
+}

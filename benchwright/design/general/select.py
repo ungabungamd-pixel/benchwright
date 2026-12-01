@@ -68,7 +68,7 @@ class Ctx:
             from ...picker import Pick
             return Pick(role=rs.role, reqset=rs.to_dict(), listing=None, proof=[], qty=rs.qty,
                         status="generic, unverified", notes=["no part lookup in this run"])
-        return self.picker.pick(rs, extra, self.pick_sources)
+        return self.picker.pick(with_role_rules(rs), extra, self.pick_sources)
 
     def assume(self, key: str, value, unit: str, why: str, source: str = "") -> float:
         """A value the tool needs: the planner's argument for it when the planner gave one that passed its gate
@@ -113,6 +113,21 @@ class Ctx:
             self.not_grounded.append({"topic": e.topic, "why": e.why, "formula": fid})
             self.ledger.emit("not_grounded", topic=e.topic, why=e.why, formula=fid)
             return None
+
+
+def with_role_rules(rs):
+    """The requirement set plus what its role's listing must and must not be (rules/roles.json)."""
+    import json
+    from pathlib import Path
+    from ...picker import Req
+    roles = json.loads((Path(__file__).resolve().parents[2] / "rules" / "roles.json").read_text(encoding="utf-8"))
+    r = roles["roles"].get(rs.role)
+    if not r or any(q.key == "product" for q in rs.reqs):
+        return rs
+    rs.reqs = [Req("product", "has_any", r["is"], "", f"the listing is a {rs.role}", "rules/roles.json"),
+               Req("product", "has_none", r["not"], "", f"the {rs.role} itself, not a spare, kit or accessory",
+                   "rules/roles.json")] + list(rs.reqs)
+    return rs
 
 
 def new_sub(item: dict) -> dict:

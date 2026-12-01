@@ -36,7 +36,8 @@ def write(ctx, subs: list[dict], out: Path) -> dict | None:
         return None
     lift_rules = json.loads((RULES / "lift.json").read_text(encoding="utf-8"))
     cells = ctx.lift["cells"]
-    cap = (X.number(X.read(Listing.from_dict(bat.listing)).get("capacity_mah")) or [0])[0]
+    from ...picker.pick import proven
+    cap = proven(bat, "capacity_mah") or 0
     usable = lift_rules["usable_fraction"]["value"]
     rotors = lift_rules["rotors"]["value"]
     vals = {"frame_class": {4: 1, 6: 2, 8: 3}.get(rotors, 1), "capacity_mah": int(cap),

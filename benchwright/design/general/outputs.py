@@ -364,7 +364,11 @@ def parts_md(design, subs, path: Path) -> None:
                  f"{(lst.get('read_at') or '')[:10]}: [product page]({lst['url']})"
                  + (f" · [checkout]({buy})" if buy and buy != lst.get("url") else ""))
         L.append(f"- **What it does:** {rs.get('does', '')}.")
-        rows = [r for r in pk.get("proof", []) if r.get("ok") and r.get("why")][:4]
+        # the specs a builder can judge a substitute by: computed checks first (thrust, current, fit), then the
+        # stated specs; the product-kind checks are not shown
+        proof = [r for r in pk.get("proof", []) if r.get("ok") and r.get("why") and r.get("key") != "product"]
+        rows = ([r for r in proof if str(r.get("field", "")).startswith("engcalc")] +
+                [r for r in proof if not str(r.get("field", "")).startswith("engcalc")])[:4]
         if rows:
             L.append("- **Specs that matter:**")
             for r in rows:
