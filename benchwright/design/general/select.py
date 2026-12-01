@@ -190,9 +190,10 @@ def add_pick(ctx: "Ctx", sub: dict, pk, inside: bool = False, to_run: bool = Fal
     if pk.listing:
         L = Listing.from_dict(pk.listing)
         from ...picker.pick import proven
+        from ...picker.model import product_name
         mass = proven(pk, "mass_g")                    # its own listing, else another listing of the same product
         rec = {"id": "pick-" + re.sub(r"[^a-z0-9]+", "-", (L.shop + " " + L.title).lower()).strip("-")[:60],
-               "name": f"{L.title} ({L.shop})", "family": rs["role"], "price_usd": L.price_usd,
+               "name": f"{product_name(L.title)} ({L.shop})", "family": rs["role"], "price_usd": L.price_usd,
                "price_source": L.url, "datasheet": L.url, "mass_g": mass, "dims_mm": None, "specs": {},
                "read": L.read_at, "pick": pk.to_dict()}
         why = rs.get("does", "") + ("; " + "; ".join(pk.notes) if pk.notes else "")
