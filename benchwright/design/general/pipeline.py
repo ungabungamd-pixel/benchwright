@@ -104,7 +104,7 @@ def _buy_hardware(ctx, words: str, n: int):
     return ctx.buy(None, ReqSet("screws", q, reqs, qty=n, does=f"{n} {words} screws"))
 
 
-def make_picker(out: Path, llm, online: bool, ledger: Ledger):
+def make_picker(out: Path, llm, online: bool, ledger: Ledger, shops: list | None = None):
     """The part picker for this run: the shops (Shop's catalog, then Amazon unless BENCHWRIGHT_SHOPS leaves it out),
     recorded in the run's lookups.jsonl. A replay of a recorded run answers from that run's lookups only."""
     import os
@@ -124,6 +124,8 @@ def make_picker(out: Path, llm, online: bool, ledger: Ledger):
     if "amazon" in want:
         from ...picker.amazon import Amazon
         sources.append(Amazon(notify=lambda m: ledger.emit("note", msg=m)))
+    if shops is not None:                 # the shops a caller gives (a test's stub shops)
+        return Picker(list(shops), cache, ledger, proof_source=shops[0] if shops else None)
     return Picker(sources, cache, ledger, proof_source=shop)
 
 
@@ -137,6 +139,7 @@ def save(design: Design, ledger: Ledger, out: Path, extra: dict) -> None:
 
 
 def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = None, online: bool | None = None,
+        shops: list | None = None,
         **_ignored) -> tuple[Design, Ledger, dict]:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -169,7 +172,7 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
 
     stage(ledger, "selection", "actuators, sensors, controller and power")
     ctx = SL.Ctx(spec, ledger, design, llm, online)
-    ctx.picker = make_picker(out, llm, True, ledger)     # every bought part is looked up live (a replay reads its own)
+    ctx.picker = make_picker(out, llm, True, ledger, shops)   # every part looked up live (a replay reads its own)
     subs = SL.run(ctx, bd["items"])
 
     stage(ledger, "housing", "enclosure and frame in CadQuery")
