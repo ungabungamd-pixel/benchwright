@@ -33,7 +33,7 @@ default. The report's assumptions table says which values came from the request 
 | 1 requirements | The request becomes a `GeneralSpec`: a title, every number it states as a must-pass rule (`REQ-...`, tied to the words it came from), and the features it asks for (Wi-Fi, battery, display, outdoor ...). | The planner model reads it first; a number counts only when the request has that number, a feature only when the request has a word for it. The rules decide the rest. |
 | 2 breakdown | The project's sub-assemblies, each a block (below). The rules build a breakdown from the block trigger words in the request and what those functions imply (`benchwright/rules/functions.json`); then the breakdown is checked against the project's Wikipedia article: does the source name each sub-assembly? | `breakdown.py` and `sources.py`. The planner model proposes its own breakdown from the block vocabulary; a sub-assembly it adds is kept when the request's words, a rule or a source backs it, and a required one it leaves out is added back with a note. Only source verdicts and URLs are kept, cached in `data/source_cache/`. |
 | 3 parts | Each sub-assembly's parts and what each does (the block's part roles), compared with the model's own list. | Block definitions; the model's list is logged against them. |
-| 4 selection | Each block's sizer works out what its sub-assembly needs with engcalc calculators. Bought parts come from the part picker (a specific listing with proof) or from the sourced parts catalog. The controller and power come last, from everything else's pins, buses, radio, rails and current budget against the runtime asked for. | engcalc, the part picker (`benchwright/picker/`) and the catalog (`data/general_parts.json`, `general_parts_additions.json`). |
+| 4 selection | Each block's sizer works out what its sub-assembly needs with engcalc calculators. Every bought part comes from a live shop listing through the part picker, with the listing's words as proof for each requirement; only standard fasteners and stock material come from `data/stock.json`. The controller and power come last, from everything else's pins, buses, radio, rails and current budget against the runtime asked for. | engcalc, the part picker (`benchwright/picker/`), `live.py`, `rules/actuators.json` and `rules/components.json`. |
 | 5 housing | The model picks the layout (material, lid, which face the ports go on, mounting, vents) from a short list; code draws the enclosure or frame in CadQuery around the chosen parts' real dimensions and mounting holes. Frames are sized by beam bending at the load they carry. | The mechanical model for the layout (checked: PLA is refused outdoors, wall mounting needs words for it); parametric code for the geometry. |
 | 6 review | Hard geometry checks on the CAD, then a vision model scores the renders. | The checks decide; the vision score is advice and can only warn. |
 | 7 package | Project report (PDF and Markdown) with the requirements traceability table, `parts.md`, the bill of materials, the build book, STEP and STL files, renders, the wiring sheet, firmware and every calculation. | `outputs.py` and `fcconfig.py`. |
@@ -201,11 +201,30 @@ Sources (`--shops`, default `shop,amazon`):
 
 Every read is cached (`cache.py`): the run's own `lookups.jsonl` records every search and page in order, and a replay
 answers only from it, so a rerun gives the identical design offline. A shared cache keeps pages read in the last 24
-hours. A live run looks parts up by default; `--lookup` does the same with no model running.
+hours. Every run looks its parts up live, with or without a model.
 
-For parts the catalog sizers use and the catalog lacks (a level shifter, a plug adapter, a heater pad), `shop.py`
-makes a one-time lookup for that one part, with the same rule that every requirement must be stated and pass. The
-winning part is saved to `data/found_parts.json` with the project it was found for.
+### Every block buys the same way
+
+Each block's sizer works out what its part must do (a torque, a capacity, a resolution, a runtime) with engcalc, then
+buys through `live.choose` (`design/general/live.py`):
+
+1. the role's listing rules (`rules/roles.json`: a stepper motor, not a stepper driver; a board, not a bare chip);
+2. the specs its own check reads, each stated by the listing or by another listing of the same product;
+3. its check, run on a record built from what the listing states, with the margins in `rules/actuators.json`;
+4. the cheapest listing that passes, or, ranked by the block's whole cost, a motor with the driver it needs.
+
+A listing that states no value for something the check needs fails that check. When no listing passes, the bill
+names the part as "generic, unverified" with what it must meet. Standard sizes a listing names, such as a 608
+bearing, a #8 wood screw or a BME280's I2C address, read from `rules/components.json`, the standard's own table; the
+listing's own value wins when it states one. Fasteners, small hardware and stock material, whose sizes a standard
+sets, come from `data/stock.json`; a fastener that file does not carry is bought live.
+
+### Verification
+
+Every design ends with the electrical rule check (`erc.py`, `rules/electrical.json`) and the verification stages for
+every sub-assembly: requirements, sizing, parts, fit, electrical, mechanical, firmware and record. The results are
+`verification.md`, `verification.json` and `design_review.md`; `benchwright verify` gates a repository's CI on them.
+See [Design verification: CI for hardware](hardware-ci.md).
 
 ## The learned formula table
 
@@ -241,8 +260,12 @@ hand-checked tables are never touched.
 - **A part role:** an entry in `benchwright/rules/roles.json` saying what the listing must and must not name.
 - **A fit rule:** an entry in `benchwright/rules/compat.json`: two roles, the spec each listing states, how they
   relate (`share`, `le`, `ge`, `within`), which to buy again first, and whether an adapter may join them.
-- **A catalog part:** an entry in `data/general_parts_additions.json` (`add`), with the page its price and every value
-  came from; null for anything no page gives. Correct an existing part with a `patch` entry.
+- **A spec a listing states:** a pattern in `SPECS` or `WORDS` in `benchwright/picker/extract.py`, so every
+  listing that writes it is read the same way.
+- **An electrical rule, an actuator margin or a standard size:** `rules/electrical.json`, `rules/actuators.json`,
+  `rules/components.json`.
+- **A stock item:** an entry in `data/stock.json` (fasteners, small hardware, stock material only), with the page its
+  price and every value came from.
 - **A formula:** an entry in `data/learned_formulas.json` with two sources or a worked example; `pytest
   tests/test_general.py` re-runs every entry's checks.
 

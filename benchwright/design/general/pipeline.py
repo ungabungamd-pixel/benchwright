@@ -47,7 +47,7 @@ def _bom(design: Design, subs: list[dict], info: dict, ctx=None) -> None:
     for p in info.get("parts", []):
         design.bom.append(BomLine(p["name"], p["title"] + f" ({p['material'].upper()}, {p['mass_g']:.0f} g)", p["qty"],
                                   p["price_each"], p["mass_g"],
-                                  "printed: filament mass x the catalog filament price", "print",
+                                  "printed: filament mass x the stock filament price", "print",
                                   f"{p['infill'] * 100:.0f} % infill"))
     # fasteners for what the CAD has: lid screws and inserts, board screws, feet
     hw = []
