@@ -1,0 +1,722 @@
+{
+ "spec": {
+  "request": "a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars",
+  "title": "drone",
+  "needs": [
+   {
+    "id": "REQ-BUDGET",
+    "kind": "budget_usd",
+    "value": 500.0,
+    "unit": "USD",
+    "op": "<=",
+    "label": "Total cost",
+    "text": "500 dollars",
+    "source": "rules"
+   },
+   {
+    "id": "REQ-LOAD",
+    "kind": "load_kg",
+    "value": 0.2,
+    "unit": "kg",
+    "op": ">=",
+    "label": "Load it carries or holds",
+    "text": "picks up litter up to 200 g",
+    "source": "rules"
+   },
+   {
+    "id": "REQ-RUNTIME",
+    "kind": "runtime_h",
+    "value": 0.25,
+    "unit": "h",
+    "op": ">=",
+    "label": "Battery runtime",
+    "text": "for 15 minutes",
+    "source": "rules"
+   }
+  ],
+  "flags": [
+   "battery"
+  ],
+  "budget_usd": 500.0,
+  "source": {
+   "title": "rules",
+   "needs": "rules",
+   "flags": "rules"
+  },
+  "notes": []
+ },
+ "parts": {
+  "lift": [
+   {
+    "role": "motor",
+    "id": "pick-pyrodrone-shop-rcinpower-ex2809-plus-800kv-4-6s-brushless-ci",
+    "name": "RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop))",
+    "qty": 4,
+    "unit_price": 29.99,
+    "why": "spins a propeller; four of them hold the build up and steer it; shipping not stated by the shop: added at checkout"
+   },
+   {
+    "role": "propeller",
+    "id": "pick-dronehint-com-shop-gemfan-1045-propeller-cw-ccw-for-multi-ro",
+    "name": "Gemfan 1045 Propeller CW CCW for Multi-Rotor Propeller (Dronehint.com (Shop))",
+    "qty": 4,
+    "unit_price": 3.4,
+    "why": "turns motor power into thrust; shipping not stated by the shop: added at checkout"
+   },
+   {
+    "role": "flight battery",
+    "id": "pick-new-england-rc-shop-smc-hcl-ec-4s-14-8v-9000mah-100c-g10-lip",
+    "name": "SMC HCL-EC 4S 14.8V 9000mAh 100C G10 LiPo Battery (New England RC (Shop))",
+    "qty": 1,
+    "unit_price": 69.95,
+    "why": "stores the energy for the flight; shipping not stated by the shop: added at checkout"
+   },
+   {
+    "role": "speed controller",
+    "id": "pick-speedyfpv-shop-jhemcu-em40a-40a-4-in-1-brushless-esc-2-6s-20",
+    "name": "JHEMCU EM40A 40A 4-in-1 Brushless ESC 2-6S 20x20mm (SpeedyFPV (Shop))",
+    "qty": 1,
+    "unit_price": 31.99,
+    "why": "switches the battery current to each motor at the speed the flight controller asks; shipping not stated by the shop: added at checkout"
+   },
+   {
+    "role": "frame",
+    "id": "pick-racedayquads-shop-iflight-chimera-cx10-10-frame-kit",
+    "name": "iFlight Chimera CX10 10\" Frame Kit (RaceDayQuads (Shop))",
+    "qty": 1,
+    "unit_price": 119.99,
+    "why": "holds the motors at the right spacing and carries every other part; shipping not stated by the shop: added at checkout"
+   },
+   {
+    "role": "flight controller",
+    "id": "pick-ontproduct-shop-20x20mm-30-5x30-5mm-f420-mk1-f405-flight-con",
+    "name": "20x20mm / 30.5x30.5mm F420 MK1 F405 Flight Controller 2-6S 42688P 5V 9V BEC Output Support Betaflight / INAV / Ardupilot for 2-12 Inch RC FPV Racing Drone (OntProduct (Shop))",
+    "qty": 1,
+    "unit_price": 36.69,
+    "why": "keeps the build level and flies it, reading the radio and sensors; shipping not stated by the shop: added at checkout; mount_mm: choose the 20 option (listed: 20, 30.5)"
+   },
+   {
+    "role": "battery charger",
+    "id": "pick-amazon-lipo-battery-charger-2s-3s-4s-rc-car-batteries-balanc",
+    "name": "LiPo Battery Charger - 2S 3S 4S RC Car Batteries Balance Chargers 18W 2A for LiPo(7.4-14.8V) LiHV(8.7-17.4V) with XH3P XH4P XH5P Plug for RC Battery Boat Airplane Truck Quadcopter Airsoft (Amazon)",
+    "qty": 1,
+    "unit_price": 15.19,
+    "why": "charges the 4S flight battery (needed to use it)"
+   }
+  ],
+  "navigation": [
+   {
+    "role": "GNSS receiver",
+    "id": "pick-robofusion-shop-micoair-m10g-5883-m10-gps-with-compass-qmc58",
+    "name": "MicoAir M10G-5883 M10 GPS with Compass QMC5883L Module for FPV / Racing Drones / Robotics / Boats (RoboFusion (Shop))",
+    "qty": 1,
+    "unit_price": 15.0,
+    "why": "tells the flight controller where it is and which way it points; shipping not stated by the shop: added at checkout"
+   }
+  ],
+  "gripper": [
+   {
+    "role": "gripper servo",
+    "id": "pick-diymore-shop-mg996r-55g-metal-gear-torque-digital-servo-15kg",
+    "name": "MG996R 55g Metal Gear Torque Digital Servo 15KG for RC Helicopter Car Robot (DIYMORE (Shop))",
+    "qty": 1,
+    "unit_price": 7.99,
+    "why": "opens and closes the claw; shipping not stated by the shop: added at checkout; torque_kgcm: choose the 13 option (listed: 13, 15)"
+   }
+  ],
+  "radio control link": [
+   {
+    "role": "radio receiver",
+    "id": "pick-newbeedrone-shop-radiomaster-xr2-nano-2-4ghz-expresslrs-rece",
+    "name": "RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop))",
+    "qty": 1,
+    "unit_price": 12.34,
+    "why": "receives the pilot's stick commands; shipping not stated by the shop: added at checkout"
+   },
+   {
+    "role": "radio transmitter",
+    "id": "pick-fpvfaster-shop-radiomaster-t8l-radio-transmitter-elrs-2-4g-c",
+    "name": "RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))",
+    "qty": 1,
+    "unit_price": 43.0,
+    "why": "the handheld controller the pilot flies with (needed to operate the receiver); shipping not stated by the shop: added at checkout"
+   }
+  ],
+  "controller": [],
+  "power": []
+ },
+ "numbers": {
+  "subassemblies": {
+   "lift": {
+    "auw_g": 1668.8,
+    "masses_g": {
+     "motor": 230.4,
+     "propeller": 36.0,
+     "flight battery": 495.0,
+     "speed controller": 18.3,
+     "frame": 383.0,
+     "flight controller": 6.3
+    },
+    "hover_thrust_n": 4.627,
+    "max_thrust_need_n": 9.253,
+    "full_thrust_n": 12.358,
+    "full_current_a": 26.5,
+    "hover_throttle": 0.59,
+    "battery_power_w": 399.4,
+    "peak_current_a": 111.9,
+    "pitch_in": 4.5,
+    "kv": 800.0,
+    "ct_low": 0.0781,
+    "cp_high": 0.047,
+    "thrust_to_weight": 3.021,
+    "flight_time_min": 16.0,
+    "peak_c_rate": 12.43,
+    "min_wheelbase_mm": 395.1,
+    "propeller_in": 10,
+    "cells": 4,
+    "pack_voltage_v": 14.8,
+    "lift_cost_usd": 392.18
+   },
+   "navigation": {},
+   "gripper": {
+    "grip_force_n": 5.12,
+    "servo_torque_need_kgcm": 3.66
+   },
+   "radio control link": {},
+   "controller": {},
+   "power": {}
+  },
+  "breakdown_items": [
+   {
+    "name": "lift",
+    "block": "lift"
+   },
+   {
+    "name": "navigation",
+    "block": "navigation"
+   },
+   {
+    "name": "gripper",
+    "block": "grip"
+   },
+   {
+    "name": "radio control link",
+    "block": "radio_link"
+   },
+   {
+    "name": "controller",
+    "block": "controller"
+   },
+   {
+    "name": "power",
+    "block": "power"
+   }
+  ],
+  "assumptions": [
+   {
+    "key": "grip_mu",
+    "value": 0.5,
+    "unit": "1",
+    "why": "rubber-padded jaws on dry plastic or metal (Monkman et al. give ~0.5-0.8; the low end is used)",
+    "source": ""
+   },
+   {
+    "key": "grip_accel",
+    "value": 3.0,
+    "unit": "m/s^2",
+    "why": "the build accelerates up to 3 m/s^2 while carrying",
+    "source": ""
+   },
+   {
+    "key": "grip_arm_m",
+    "value": 0.07,
+    "unit": "m",
+    "why": "jaw contact 70 mm from the servo axis",
+    "source": ""
+   }
+  ],
+  "not_grounded": [],
+  "layout": {
+   "material": "pla",
+   "lid": "screws",
+   "ports_face": "back",
+   "mount": "feet",
+   "vents": false,
+   "_source": {
+    "material": "rules",
+    "lid": "rules",
+    "ports_face": "rules",
+    "mount": "rules",
+    "vents": "rules"
+   }
+  },
+  "pins": {
+   "board": null,
+   "pins": [],
+   "source": null
+  },
+  "printed": [],
+  "learned_used": [],
+  "requirements": [
+   {
+    "id": "REQ-BUDGET",
+    "label": "Total cost",
+    "words": "500 dollars",
+    "rule": "<= 500 USD",
+    "measured": 427.51,
+    "unit": "USD",
+    "by": "the whole bill of materials",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-LOAD",
+    "label": "Load it carries or holds",
+    "words": "picks up litter up to 200 g",
+    "rule": ">= 0.2 kg",
+    "measured": 0.2,
+    "unit": "kg",
+    "by": "carried in the all-up mass (1668.8 g) at thrust-to-weight 3.021; held by a 5.12 N grip",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-RUNTIME",
+    "label": "Battery runtime",
+    "words": "for 15 minutes",
+    "rule": ">= 0.25 h",
+    "measured": 0.2667,
+    "unit": "h",
+    "by": "hover flight time from the flight battery's stated capacity, landing with the reserve (battery_runtime_power)",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "REQ-BATTERY",
+    "label": "Feature: battery",
+    "words": "battery",
+    "rule": "present",
+    "measured": "yes",
+    "unit": "",
+    "by": "battery in the bill",
+    "ok": true,
+    "source": "rules"
+   },
+   {
+    "id": "FUNC-LIFT",
+    "label": "Function: lift",
+    "words": "holds the build up in the air with its own rotors and flies it",
+    "rule": "a part that does it, passing its checks",
+    "measured": "RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop)), Gemfan 1045 Propeller CW CCW for Multi-Rotor Propeller (Dronehint.com (Shop))",
+    "unit": "",
+    "by": "lift",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-NAVIGATION",
+    "label": "Function: navigation",
+    "words": "knows where it is and which way it points",
+    "rule": "a part that does it, passing its checks",
+    "measured": "MicoAir M10G-5883 M10 GPS with Compass QMC5883L Module for FPV / Racing Drones / Robotics / Boats (RoboFusion (Shop))",
+    "unit": "",
+    "by": "navigation",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-GRIPPER",
+    "label": "Function: gripper",
+    "words": "grabs an object, holds it by friction while moving, and lets it go",
+    "rule": "a part that does it, passing its checks",
+    "measured": "MG996R 55g Metal Gear Torque Digital Servo 15KG for RC Helicopter Car Robot (DIYMORE (Shop))",
+    "unit": "",
+    "by": "grip",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-RADIO-CONTROL-LINK",
+    "label": "Function: radio control link",
+    "words": "lets a person steer it from a handheld transmitter",
+    "rule": "a part that does it, passing its checks",
+    "measured": "RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)), RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))",
+    "unit": "",
+    "by": "radio_link",
+    "ok": true,
+    "source": "breakdown"
+   }
+  ],
+  "unpriced": []
+ },
+ "bom": [
+  {
+   "ref": "motor",
+   "name": "RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop))",
+   "qty": 4,
+   "unit_price": 29.99,
+   "mass_g": 57.6,
+   "source": "https://pyrodrone.com/products/rcinpower-ex2809-plus-800kv-4-6s-brushless-cinelifter-motors?variant=40981433450539&_gsid=UkdZLii5dXL9&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "spins a propeller; four of them hold the build up and steer it; shipping not stated by the shop: added at checkout",
+   "total": 119.96
+  },
+  {
+   "ref": "propeller",
+   "name": "Gemfan 1045 Propeller CW CCW for Multi-Rotor Propeller (Dronehint.com (Shop))",
+   "qty": 4,
+   "unit_price": 3.4,
+   "mass_g": 0.0,
+   "source": "https://www.dronehint.com/products/gemfan-1045-propeller-cw-ccw-for-multi-rotor-propeller?variant=49300623261879&_gsid=YhgKnmX97kzL&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "turns motor power into thrust; shipping not stated by the shop: added at checkout",
+   "total": 13.6
+  },
+  {
+   "ref": "flight battery",
+   "name": "SMC HCL-EC 4S 14.8V 9000mAh 100C G10 LiPo Battery (New England RC (Shop))",
+   "qty": 1,
+   "unit_price": 69.95,
+   "mass_g": 0.0,
+   "source": "https://newenglandrc.us/products/smc-hcl-ec-4s-9000mah-100c-g10-lipo-battery?variant=44235940986958&_gsid=B91RcHZpkRiR&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "stores the energy for the flight; shipping not stated by the shop: added at checkout",
+   "total": 69.95
+  },
+  {
+   "ref": "speed controller",
+   "name": "JHEMCU EM40A 40A 4-in-1 Brushless ESC 2-6S 20x20mm (SpeedyFPV (Shop))",
+   "qty": 1,
+   "unit_price": 31.99,
+   "mass_g": 18.3,
+   "source": "https://speedyfpv.com/products/jhemcu-em-40a-40a-4-in-1-brushless-esc-2-6s-20x20mm?variant=43028528922838&_gsid=mBiK5kzq13jn&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "switches the battery current to each motor at the speed the flight controller asks; shipping not stated by the shop: added at checkout",
+   "total": 31.99
+  },
+  {
+   "ref": "frame",
+   "name": "iFlight Chimera CX10 10\" Frame Kit (RaceDayQuads (Shop))",
+   "qty": 1,
+   "unit_price": 119.99,
+   "mass_g": 383.0,
+   "source": "https://www.racedayquads.com/products/iflight-chimera-cx10-10-frame-kit?variant=41060053188721&_gsid=Z3t3gM7F7pyG&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "holds the motors at the right spacing and carries every other part; shipping not stated by the shop: added at checkout",
+   "total": 119.99
+  },
+  {
+   "ref": "flight controller",
+   "name": "20x20mm / 30.5x30.5mm F420 MK1 F405 Flight Controller 2-6S 42688P 5V 9V BEC Output Support Betaflight / INAV / Ardupilot for 2-12 Inch RC FPV Racing Drone (OntProduct (Shop))",
+   "qty": 1,
+   "unit_price": 36.69,
+   "mass_g": 6.3,
+   "source": "https://ontproduct.com/products/20x20mm-30-5x30-5mm-f420-mk1-f405-flight-controller-2-6s-42688p-5v-9v-bec-output-support-betaflight-inav-ardupilot-for-2-12-inch-rc-fpv-racing-drone?variant=49121192116449&_gsid=2fBE8KNAELq1&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "keeps the build level and flies it, reading the radio and sensors; shipping not stated by the shop: added at checkout; mount_mm: choose the 20 option (listed: 20, 30.5)",
+   "total": 36.69
+  },
+  {
+   "ref": "battery charger",
+   "name": "LiPo Battery Charger - 2S 3S 4S RC Car Batteries Balance Chargers 18W 2A for LiPo(7.4-14.8V) LiHV(8.7-17.4V) with XH3P XH4P XH5P Plug for RC Battery Boat Airplane Truck Quadcopter Airsoft (Amazon)",
+   "qty": 1,
+   "unit_price": 15.19,
+   "mass_g": 0.0,
+   "source": "https://www.amazon.com/dp/B0FS23G6KD",
+   "kind": "run",
+   "note": "charges the 4S flight battery (needed to use it)",
+   "total": 15.19
+  },
+  {
+   "ref": "GNSS receiver",
+   "name": "MicoAir M10G-5883 M10 GPS with Compass QMC5883L Module for FPV / Racing Drones / Robotics / Boats (RoboFusion (Shop))",
+   "qty": 1,
+   "unit_price": 15.0,
+   "mass_g": 0.0,
+   "source": "https://robofusion.ca/products/m10g-5883-m10-gps-with-compass-qmc5883l-module-for-fpv-racing-drones-robotics-boats?variant=46251278336319&_gsid=1fw4Sa8RDQq8&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "tells the flight controller where it is and which way it points; shipping not stated by the shop: added at checkout",
+   "total": 15.0
+  },
+  {
+   "ref": "gripper servo",
+   "name": "MG996R 55g Metal Gear Torque Digital Servo 15KG for RC Helicopter Car Robot (DIYMORE (Shop))",
+   "qty": 1,
+   "unit_price": 7.99,
+   "mass_g": 55.0,
+   "source": "https://www.diymore.cc/products/diymore-mg996r-metal-gear-high-speed-torque-servo-motor-digital-servo-55g-for-rc-helicopter-airplane-car-boat-robot-controls?variant=14873834553402&_gsid=UG94Sn5K44k7&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "opens and closes the claw; shipping not stated by the shop: added at checkout; torque_kgcm: choose the 13 option (listed: 13, 15)",
+   "total": 7.99
+  },
+  {
+   "ref": "radio receiver",
+   "name": "RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop))",
+   "qty": 1,
+   "unit_price": 12.34,
+   "mass_g": 0.8,
+   "source": "https://newbeedrone.com/products/radiomaster-xr2-nano-2-4ghz-expresslrs-receiver?variant=51869476553072&_gsid=VkgieD5basva&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "receives the pilot's stick commands; shipping not stated by the shop: added at checkout",
+   "total": 12.34
+  },
+  {
+   "ref": "radio transmitter",
+   "name": "RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))",
+   "qty": 1,
+   "unit_price": 43.0,
+   "mass_g": 204.0,
+   "source": "https://www.fpvfaster.com.au/products/radiomaster-t8l-radio-transmitter-elrs-2-4g-controller-mode-2?variant=42226132451410&_gsid=STUDHfEiWKzP&utm_source=shopify&utm_medium=catalog",
+   "kind": "run",
+   "note": "the handheld controller the pilot flies with (needed to operate the receiver); shipping not stated by the shop: added at checkout",
+   "total": 43.0
+  }
+ ],
+ "cost_usd": 427.51,
+ "checks": [
+  {
+   "id": "SEL-LIFT",
+   "ok": true,
+   "message": "10 in propellers on 4S: thrust-to-weight 3.021, hover throttle 0.59, flight time 16.0 min, all-up mass 1668.8 g",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-INT",
+   "ok": true,
+   "message": "no two placed parts overlap",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  },
+  {
+   "id": "REV-VISION",
+   "ok": true,
+   "message": "no vision model running: the hard checks above decide",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null
+  }
+ ],
+ "files": {
+  "render_iso": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\renders\\assembly_iso.png",
+  "render_front": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\renders\\assembly_front.png",
+  "render_top": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\renders\\assembly_top.png",
+  "render_exploded": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\renders\\assembly_exploded.png",
+  "report": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\project_report.pdf",
+  "build_book": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\manual\\build_book.pdf",
+  "parts": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\parts.md",
+  "firmware": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\firmware\\ardupilot.param",
+  "firmware_setup": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\drone_ex\\firmware\\setup.md"
+ },
+ "breakdown": [
+  {
+   "name": "lift",
+   "block": "lift",
+   "purpose": "holds the build up in the air with its own rotors and flies it",
+   "origin": "rules: request words",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "not named in the sources read",
+    "found": {},
+    "terms": [
+     "lift"
+    ]
+   }
+  },
+  {
+   "name": "navigation",
+   "block": "navigation",
+   "purpose": "knows where it is and which way it points",
+   "origin": "rules: request words",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "not named in the sources read",
+    "found": {},
+    "terms": [
+     "navigation"
+    ]
+   }
+  },
+  {
+   "name": "gripper",
+   "block": "grip",
+   "purpose": "grabs an object, holds it by friction while moving, and lets it go",
+   "origin": "rules: request words",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "not named in the sources read",
+    "found": {},
+    "terms": [
+     "gripper"
+    ]
+   }
+  },
+  {
+   "name": "radio control link",
+   "block": "radio_link",
+   "purpose": "lets a person steer it from a handheld transmitter",
+   "origin": "rules: anything that flies needs a manual control link (ArduPilot: an RC transmitter is required for safe flight)",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "not named in the sources read",
+    "found": {},
+    "terms": [
+     "radio",
+     "control",
+     "link"
+    ]
+   }
+  },
+  {
+   "name": "controller",
+   "block": "controller",
+   "purpose": "reads the inputs and drives the outputs; runs the firmware",
+   "origin": "rules: something reads the sensors and drives the motors",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "not named in the sources read",
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   }
+  },
+  {
+   "name": "power",
+   "block": "power",
+   "purpose": "supplies every rail for as long as the request asks",
+   "origin": "rules: the electronics need a supply",
+   "required": true,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "not named in the sources read",
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   }
+  }
+ ],
+ "parts_functions": [
+  {
+   "subassembly": "lift",
+   "block": "lift",
+   "part": "motors",
+   "function": "spin the propellers fast enough for twice the weight in thrust",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "lift",
+   "block": "lift",
+   "part": "propellers",
+   "function": "turn motor power into thrust",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "lift",
+   "block": "lift",
+   "part": "speed controller",
+   "function": "switches the battery current to each motor",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "lift",
+   "block": "lift",
+   "part": "flight controller",
+   "function": "keeps it level and flies it",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "lift",
+   "block": "lift",
+   "part": "flight battery",
+   "function": "energy for the flight time asked",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "lift",
+   "block": "lift",
+   "part": "frame",
+   "function": "holds the motors at their spacing and carries everything",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "navigation",
+   "block": "navigation",
+   "part": "GNSS receiver with compass",
+   "function": "position and heading",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "gripper",
+   "block": "grip",
+   "part": "gripper servo",
+   "function": "closes the jaws with the force the object needs",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "gripper",
+   "block": "grip",
+   "part": "printed jaws",
+   "function": "the fingers that touch the object",
+   "validation": "not named in the sources read"
+  },
+  {
+   "subassembly": "radio control link",
+   "block": "radio_link",
+   "part": "radio receiver",
+   "function": "receives the stick commands",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "radio control link",
+   "block": "radio_link",
+   "part": "radio transmitter",
+   "function": "the handheld controller (needed to operate it)",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "controller",
+   "block": "controller",
+   "part": "microcontroller board",
+   "function": "the cheapest board with the pins, buses and radio the design needs",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "power",
+   "block": "power",
+   "part": "battery or supply",
+   "function": "energy for the runtime, or a wall supply",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "power",
+   "block": "power",
+   "part": "regulator or charger",
+   "function": "makes the rails the parts need, charges the battery",
+   "validation": "named in source"
+  }
+ ]
+}

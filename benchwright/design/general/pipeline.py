@@ -97,6 +97,8 @@ def make_picker(out: Path, llm, online: bool, ledger: Ledger):
     else:
         cache = Cache(out, "live" if online else "offline")
     want = [w.strip().lower() for w in os.environ.get("BENCHWRIGHT_SHOPS", "shop,amazon").split(",") if w.strip()]
+    if cache.mode == "replay":
+        want = ["shop", "amazon"]          # a replay answers from the recorded reads of every source, never the network
     shop = ShopCatalog()
     sources = [shop] if "shop" in want else []
     if "amazon" in want:
