@@ -98,6 +98,20 @@ def record(L: Listing, specs: dict, role: str) -> dict:
         if s.get("static_load_n") is None and m.group(1) in bb["static_load_n"]:
             s["static_load_n"] = bb["static_load_n"][m.group(1)]
             s.setdefault("_standard", {})["static_load_n"] = f"{m.group(1)} bearing, {bb['_source']}"
+    m = re.search(r"\bnema\s*-?\s*(8|11|14|17|23)\b", title)
+    if m and m.group(1) in component("nema_frames"):
+        fr = component("nema_frames")[m.group(1)]
+        for k, key in (("hole_spacing_mm", "mount_hole_spacing_mm"), ("shaft_d_mm", "shaft_d_mm"),
+                       ("pilot_d_mm", "pilot_d_mm"), ("thread", "mount_thread")):
+            if s.get(key) is None:
+                s[key] = fr[k]
+                s.setdefault("_standard", {})[key] = f"NEMA {m.group(1)} frame ({component('nema_frames')['_source']})"
+    for model, vals in component("geared_steppers").items():
+        if not model.startswith("_") and model in title.replace("-", ""):
+            for key, v in vals.items():
+                if s.get(key) is None:
+                    s[key] = v
+                    s.setdefault("_standard", {})[key] = component("geared_steppers")["_source"]
     if s.get("screw_gauge") is not None and s.get("diameter_mm") is None:
         g = str(int(s["screw_gauge"])) if not isinstance(s["screw_gauge"], list) else str(int(s["screw_gauge"][0]))
         d = component("wood_screw_diameter_mm").get(g)
