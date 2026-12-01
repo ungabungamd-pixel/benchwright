@@ -42,7 +42,8 @@ def _bom(design: Design, subs: list[dict], info: dict) -> None:
             if price is None:
                 note = "price not found on a page; " + note
             design.bom.append(BomLine(p["role"], p["name"], p["qty"], price or 0.0, p.get("mass_g") or 0.0,
-                                      p.get("source") or "catalog", p.get("kind", "buy"), note))
+                                      p.get("source") or "catalog", "run" if p.get("to_run") else p.get("kind", "buy"),
+                                      note))
     for p in info.get("parts", []):
         design.bom.append(BomLine(p["name"], p["title"] + f" ({p['material'].upper()}, {p['mass_g']:.0f} g)", p["qty"],
                                   p["price_each"], p["mass_g"],
@@ -191,6 +192,13 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     stage(ledger, "package", "report, build book, wiring, firmware")
     from . import outputs as GO
     GO.write_all(design, ctx, bd, pf, subs, info, pp, ledger, out)
+    GO.parts_md(design, subs, out / "parts.md")
+    design.files["parts"] = str(out / "parts.md")
+    from . import fcconfig as FC
+    fcw = FC.write(ctx, subs, out)
+    if fcw:
+        design.files.update({"firmware": fcw["file"], "firmware_setup": fcw["setup"]})
+        ledger.emit("note", msg=f"flight controller settings for {fcw['firmware']}: {fcw['settings']} settings")
     ledger.emit("done", seconds=round(time.time() - t0, 1), cost_usd=design.cost(),
                 failed=[c.id for c in design.failed], unmet=[r["id"] for r in reqs if not r["ok"] and "gap" not in r], files=design.files)
     from .. import trace as TR
