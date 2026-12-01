@@ -24,13 +24,17 @@ class NoRouting(unittest.TestCase):
         self.assertEqual(hits, [], "project-type routing found:\n" + "\n".join(hits))
 
     def test_every_request_reaches_the_one_pipeline(self):
+        import sys
+        import types
         from benchwright.design import pipeline
         seen = []
 
         def fake(text, out, **kw):
             seen.append(text)
             return None, None, {}
-        with mock.patch("benchwright.design.general.pipeline.run", fake):
+        stand_in = types.ModuleType("benchwright.design.general.pipeline")
+        stand_in.run = fake
+        with mock.patch.dict(sys.modules, {"benchwright.design.general.pipeline": stand_in}):
             for r in ("a drone with a claw that picks up litter up to 200 g", "an rc car that outruns my dog",
                       "a slingshot", "a kitchen scale"):
                 pipeline.run(r, Path(tempfile.mkdtemp()))
