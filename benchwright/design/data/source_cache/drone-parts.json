@@ -1,0 +1,146 @@
+{
+ "checked": "2026-11-30",
+ "hits": {
+  "GNSS receiver with compass": {
+   "found": {},
+   "terms": [
+    "gnss",
+    "receiver",
+    "compass"
+   ]
+  },
+  "battery or supply": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "flight battery": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "flight",
+     "battery"
+    ]
+   },
+   "terms": [
+    "flight",
+    "battery"
+   ]
+  },
+  "flight controller": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "flight"
+    ]
+   },
+   "terms": [
+    "flight",
+    "controller"
+   ]
+  },
+  "frame": {
+   "found": {},
+   "terms": [
+    "frame"
+   ]
+  },
+  "gripper servo": {
+   "found": {},
+   "terms": [
+    "gripper",
+    "servo"
+   ]
+  },
+  "microcontroller board": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "computer",
+     "electronic"
+    ]
+   },
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software",
+    "board"
+   ]
+  },
+  "motors": {
+   "found": {},
+   "terms": [
+    "motors"
+   ]
+  },
+  "printed jaws": {
+   "found": {},
+   "terms": [
+    "printed",
+    "jaws"
+   ]
+  },
+  "propellers": {
+   "found": {},
+   "terms": [
+    "propellers"
+   ]
+  },
+  "radio receiver": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "radio"
+    ]
+   },
+   "terms": [
+    "radio",
+    "receiver"
+   ]
+  },
+  "radio transmitter": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "radio"
+    ]
+   },
+   "terms": [
+    "radio",
+    "transmitter"
+   ]
+  },
+  "regulator or charger": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "terms": [
+    "battery",
+    "power",
+    "supply",
+    "regulator",
+    "charger"
+   ]
+  },
+  "speed controller": {
+   "found": {},
+   "terms": [
+    "speed",
+    "controller"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Drone_warfare"
+ ]
+}

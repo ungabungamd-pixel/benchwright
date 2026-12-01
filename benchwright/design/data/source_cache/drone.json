@@ -1,0 +1,52 @@
+{
+ "checked": "2026-11-30",
+ "hits": {
+  "controller": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software"
+   ]
+  },
+  "gripper": {
+   "found": {},
+   "terms": [
+    "gripper"
+   ]
+  },
+  "lift": {
+   "found": {},
+   "terms": [
+    "lift"
+   ]
+  },
+  "navigation": {
+   "found": {},
+   "terms": [
+    "navigation"
+   ]
+  },
+  "power": {
+   "found": {},
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "radio control link": {
+   "found": {},
+   "terms": [
+    "radio",
+    "control",
+    "link"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Drone"
+ ]
+}

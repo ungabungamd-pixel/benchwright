@@ -4,7 +4,6 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from .spec import DesignSpec
 
 
 @dataclass
@@ -36,11 +35,11 @@ class Check:
 
 @dataclass
 class Design:
-    spec: DesignSpec
+    spec: Any                                          # the request read into needs (general/spec.GeneralSpec)
     variant: str = "base"
-    params: dict = field(default_factory=dict)        # knobs the optimiser turns (arm width, plate thickness ...)
-    parts: dict = field(default_factory=dict)         # role -> catalog record (prop, motor, battery, esc, fc ...)
-    numbers: dict = field(default_factory=dict)       # named results: auw_g, tw, flight_min, hover_w ...
+    params: dict = field(default_factory=dict)
+    parts: dict = field(default_factory=dict)         # sub-assembly -> its part lines
+    numbers: dict = field(default_factory=dict)       # named results, requirements, assumptions ...
     layout: dict = field(default_factory=dict)        # positions of everything, mm, z up, x forward
     board: dict = field(default_factory=dict)
     chassis: dict = field(default_factory=dict)       # printed parts: name -> {file paths, mass, volume ...}
