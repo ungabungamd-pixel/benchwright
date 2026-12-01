@@ -147,6 +147,26 @@ class Choice(Isolated):
         self.assertEqual(replay_src.calls, 0)
         self.assertEqual(json.dumps(pk.to_dict(), sort_keys=True), json.dumps(pk2.to_dict(), sort_keys=True))
 
+    def test_alternates_and_rank(self):
+        """The next cheapest passing listings come back for a block that closes its design once per candidate; a
+        block's own rank (the whole cost of a part with what it needs) orders the choice."""
+        res = [L("SEQURE 65A 4in1 ESC 2-6S 30.5x30.5mm", 39.99, "Shop B"),
+               L("Tekko32 50A 4in1 ESC 3-6S 30.5X30.5mm", 44.00, "Shop E"),
+               L("Brand Z 55A 4in1 ESC 3-6S 30.5x30.5mm", 49.00, "Shop F")]
+        d = Path(tempfile.mkdtemp())
+        pk = Picker([Stub("Stub", res)], Cache(d, "live")).pick(ESC, alternates=2)
+        self.assertEqual([a.listing["shop"] for a in pk.alternates], ["Shop E", "Shop F"])
+        self.assertTrue(all(a.status == "verified" and a.stated for a in pk.alternates))
+        pk = Picker([Stub("Stub", res)], Cache(d, "live")).pick(
+            ESC, rank=lambda L_, specs: L_.price_usd + (20 if "SEQURE" in L_.title else 0))
+        self.assertIn("Tekko32", pk.listing["title"])
+
+    def test_a_value_the_check_reads_must_be_stated(self):
+        rs = ReqSet("speed controller", "esc", [Req("current_a", "stated", None)])
+        d = Path(tempfile.mkdtemp())
+        pk = Picker([Stub("Stub", [L("ESC 4in1 2-6S", 20.0), L("ESC 4in1 45A 2-6S", 30.0)])], Cache(d, "live")).pick(rs)
+        self.assertIn("45A", pk.listing["title"])
+
     def test_packs_cover_the_quantity(self):
         rs = ReqSet("motor", "motor", [Req("kv", "between", [1700, 1800])], qty=4)
         d = Path(tempfile.mkdtemp())

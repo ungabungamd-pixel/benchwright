@@ -65,7 +65,7 @@ class Ctx:
         self.fit: list[dict] = []              # how the bought parts fit each other (compat.fit)
         self.unstated: list[dict] = []         # values the design needed that a bought part's listing does not state
 
-    def buy(self, sub: dict, rs, extra=None, rank=None):
+    def buy(self, sub: dict, rs, extra=None, rank=None, alternates: int = 0):
         """A specific product for a requirement set, with proof (benchwright.picker), or a generic, unverified
         pick when this run has no part lookup."""
         if self.picker is None:
@@ -73,7 +73,7 @@ class Ctx:
             return Pick(role=rs.role, reqset=rs.to_dict(), listing=None, proof=[], qty=rs.qty,
                         status="generic, unverified", notes=["no part lookup in this run"])
         rs = with_role_rules(rs)
-        pk = self.picker.pick(rs, extra, self.pick_sources, rank=rank)
+        pk = self.picker.pick(rs, extra, self.pick_sources, rank=rank, alternates=alternates)
         self.bought[id(pk)] = {"pk": pk, "rs": rs, "extra": extra, "rank": rank, "sources": self.pick_sources,
                                "sub": sub}
         return pk
