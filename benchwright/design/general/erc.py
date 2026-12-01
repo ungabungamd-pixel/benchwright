@@ -49,8 +49,11 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
             sub_, line = _line_for(subs, ld["name"])
             if line is None or line.get("family") in ("input",):
                 continue
-            lo, hi = _spec(line, "supply_v_min"), _spec(line, "supply_v_max")
             v = ld["rail_v"]
+            drv = next((p for p in s["parts"] if p["role"] == "motor driver"), None)
+            if line.get("family") in ("motor_stepper", "motor_dc_gear", "linear_actuator") and drv is not None:
+                line = drv                             # a motor behind a driver: the rail feeds the driver
+            lo, hi = _spec(line, "supply_v_min"), _spec(line, "supply_v_max")
             if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and hi >= lo:
                 add("ERC-SUPPLY-RANGE", lo - 0.05 <= v <= hi + 0.05, s["name"],
                     f"{line['name'][:60]}: on the {v:g} V rail; its listing states {lo:g}-{hi:g} V", part=line["name"])
