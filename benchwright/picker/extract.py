@@ -27,6 +27,7 @@ SPECS: dict[str, tuple[str, list]] = {
                               (N + r"\s*a\s*(?:burst|peak)", 1)]),
     "current_a": ("A", [(r"(?:max(?:imum)?\.?\s*(?:continuous\s*)?current|amperage|rated current)" + P + r"\s*[:=\s]\s*" + N
                          + r"\s*(?:a\b|amps?\b)", 1),
+                        (r"(?<![\d.x])" + N + r"\s*a\s*(?:per|/)\s*(?:coil|phase|channel|bridge|motor)\b", 1),
                         (r"(?<![\d.x])" + N + r"\s*a\b(?!h)", 1, "title")]),
     "power_w": ("W", [(r"(?:max(?:imum)?\.?\s*(?:power|watt)|wattage|rated power)\s*[:=\s]\s*" + N
                        + r"\s*(?:w\b|watts?\b)", 1),
@@ -115,6 +116,8 @@ SPECS: dict[str, tuple[str, list]] = {
                                      + r"\s*n[.\s·*-]*cm\b", 1),
                                     (r"holding\s*torque\s*[:=\s]\s*" + N + r"\s*n[.\s·*-]*m\b", 100),
                                     (r"holding\s*torque\s*[:=\s]\s*" + N + r"\s*kg[.\s·*-]*cm\b", 9.80665),
+                                    (r"(?:holding|detent)\s*torque\s*[:=\s]\s*(?:>|≥)?\s*" + N + r"\s*g(?:f)?[.\s·*-]*cm\b",
+                                     0.00980665),
                                     (r"holding\s*torque\s*[:=\s]\s*" + N + r"\s*mn[.\s·*-]*m\b", 0.1),
                                     (r"holding\s*torque\s*[:=\s]\s*" + N + r"\s*oz[.\s·*-]*in\b", 0.70616)]),
     "stall_torque_ncm": ("N*cm", [(r"stall\s*torque" + r"(?:\s*\([^)\n]{0,30}\))?" + r"\s*[:=\s]\s*" + N
@@ -125,7 +128,14 @@ SPECS: dict[str, tuple[str, list]] = {
                                   (r"stall\s*torque\s*[:=\s]\s*" + N + r"\s*oz[.\s·*-]*in\b", 0.70616)]),
     "no_load_rpm": ("rpm", [(r"no[- ]?load\s*speed\s*[:=\s]\s*" + N + r"\s*(?:rpm|r/min)\b", 1),
                             (N + r"\s*(?:rpm|r/min)\b", 1)]),
-    "step_deg": ("deg", [(r"step\s*angle\s*[:=\s]\s*" + N + r"\s*(?:°|deg|degrees?)", 1), (N + r"\s*(?:°|deg)\s*step", 1)]),
+    "step_deg": ("deg", [(r"(?:step|stride)\s*angle\s*[:=\s]\s*" + N + r"\s*(?:°|deg|degrees?)", 1),
+                         (N + r"\s*(?:°|deg)\s*step", 1)]),
+    "pull_in_torque_ncm": ("N*cm", [(r"pull[- ]?in\s*torque\s*[:=\s]\s*(?:>|≥|over)?\s*" + N + r"\s*mn[.\s·*-]*m\b", 0.1),
+                                    (r"pull[- ]?in\s*torque\s*[:=\s]\s*(?:>|≥|over)?\s*" + N + r"\s*g(?:f)?[.\s·*-]*cm\b",
+                                     0.00980665),
+                                    (r"pull[- ]?in\s*torque\s*[:=\s]\s*(?:>|≥|over)?\s*" + N + r"\s*n[.\s·*-]*cm\b", 1),
+                                    (r"pull[- ]?in\s*torque\s*[:=\s]\s*(?:>|≥|over)?\s*" + N + r"\s*kg(?:f)?[.\s·*-]*cm\b",
+                                     9.80665)]),
     "rated_current_a": ("A", [(r"rated\s*current" + r"(?:\s*\([^)\n]{0,30}\))?" + r"\s*[:=\s]\s*" + N + r"\s*a\b", 1),
                               (r"current\s*(?:per\s*phase|/phase)\s*[:=\s]\s*" + N + r"\s*a\b", 1)]),
     "stall_current_a": ("A", [(r"stall\s*current\s*[:=\s]\s*" + N + r"\s*a\b", 1),
@@ -145,7 +155,136 @@ SPECS: dict[str, tuple[str, list]] = {
                              (N + r"\s*l\s*/\s*min\b", 1), (N + r"\s*l\s*/\s*h\b", 1 / 60)]),
     "head_m": ("m", [(r"(?:max(?:imum)?\.?\s*)?(?:head|lift(?:ing)?\s*height)\s*[:=\s]\s*" + N + r"\s*m\b", 1),
                      (r"(?:max(?:imum)?\.?\s*)?(?:head|lift(?:ing)?\s*height)\s*[:=\s]\s*" + N + r"\s*cm\b", 0.01)]),
-    "dims_mm": ("mm", [(r"(?:dimensions?|size)\s*[:=\s]\s*" + N + r"\s*(?:mm)?\s*[x×*]\s*\d", 1)]),
+    # ---- electronics: the supply a part accepts, what it draws, its logic level, its pins
+    "supply_v_min": ("V", [(r"(?:operating|working|supply|power|input|vcc|vin|vdd)\s*(?:supply\s*)?(?:voltage)?"
+                            r"(?:\s*range)?" + P + r"\s*[:=]?\s*(?:dc\s*)?" + N + r"\s*v?\s*(?:-|~|–|to)\s*\d+(?:\.\d+)?\s*v", 1),
+                           (r"(?:operating|working|supply|power|input)\s*voltage" + P + r"\s*[:=]?\s*(?:dc\s*)?" + N
+                            + r"\s*v\s*/\s*\d+(?:\.\d+)?\s*v", 1),
+                           (r"(?:operating|working|supply|input)\s*voltage" + P + r"\s*[:=]\s*(?:dc\s*)?" + N + r"\s*v\b", 1)]),
+    "supply_v_max": ("V", [(r"(?:operating|working|supply|power|input|vcc|vin|vdd)\s*(?:supply\s*)?(?:voltage)?"
+                            r"(?:\s*range)?" + P + r"\s*[:=]?\s*(?:dc\s*)?\d+(?:\.\d+)?\s*v?\s*(?:-|~|–|to)\s*" + N + r"\s*v", 1),
+                           (r"(?:operating|working|supply|power|input)\s*voltage" + P + r"\s*[:=]?\s*(?:dc\s*)?"
+                            r"\d+(?:\.\d+)?\s*v\s*/\s*" + N + r"\s*v", 1),
+                           (r"(?:operating|working|supply|input)\s*voltage" + P + r"\s*[:=]\s*(?:dc\s*)?" + N + r"\s*v\b", 1)]),
+    "logic_v": ("V", [(r"(?<![\d.])" + N + r"\s*v\s*logic", 1), (r"logic\s*(?:level|voltage)\s*[:=\s]\s*" + N + r"\s*v", 1),
+                      (r"(?:i/o|io|gpio)\s*voltage\s*[:=\s]\s*" + N + r"\s*v", 1)]),
+    "active_ma": ("mA", [(r"(?:operating|working|active|supply|measurement|average)\s*current(?:\s*consumption)?"
+                          + P + r"\s*[:=\s]\s*(?:<|≤|about|approx\.?|~)?\s*" + N + r"\s*ma\b", 1),
+                         (r"(?:operating|working|active|supply)\s*current" + P + r"\s*[:=\s]\s*(?:<|≤|about|~)?\s*" + N
+                          + r"\s*(?:µa|ua|μa)\b", 0.001),
+                         (r"current\s*consumption\s*[:=\s]\s*(?:<|≤|about|~)?\s*" + N + r"\s*ma\b", 1)]),
+    "sleep_ua": ("uA", [(r"(?:deep[- ]?sleep|sleep|standby|power[- ]?down|shutdown|idle)\s*(?:mode\s*)?(?:current)?"
+                         + P + r"\s*[:=\s]\s*(?:<|≤|about|~|as low as)?\s*" + N + r"\s*(?:µa|ua|μa)\b", 1),
+                        (r"(?:deep[- ]?sleep|sleep|standby|power[- ]?down|shutdown)\s*(?:mode\s*)?(?:current)?" + P
+                         + r"\s*[:=\s]\s*(?:<|≤|about|~|as low as)?\s*" + N + r"\s*na\b", 0.001),
+                        (r"(?:deep[- ]?sleep|sleep|standby)\s*(?:mode\s*)?(?:current)?" + P + r"\s*[:=\s]\s*(?:<|≤|~)?\s*"
+                         + N + r"\s*ma\b", 1000)]),
+    "gpio": ("1", [(r"(?<![\d.])(\d{1,2})\s*(?:x\s*)?(?:multi[- ]?function\s*)?(?:gpio|digital\s*i/?o|i/o\s*pins|"
+                    r"programmable\s*gpio)s?\b", 1),
+                   (r"gpio\s*(?:pins?)?\s*[:=]\s*(\d{1,2})\b", 1), (r"digital\s*i/?o\s*pins?\s*[:=]\s*(\d{1,2})\b", 1)]),
+    "adc": ("1", [(r"(?<![\d.\-])(\d{1,2})\s*(?:x\s*)?(?:adc|analog\s*inputs?|analog\s*input\s*pins|analog\s*pins)\b", 1),
+                  (r"(?:adc|analog\s*input)\s*(?:pins|channels)?\s*[:=]\s*(\d{1,2})\b", 1)]),
+    "i2c_addr": ("1", [(r"(?:i2c|iic)?\s*address(?:es)?\s*[:=\s]\s*(?:is\s*)?0x([0-9a-f]{2})\b", "hex")]),
+    "charge_ma": ("mA", [(r"charg(?:e|ing)\s*current\s*[:=\s]\s*(?:up to\s*|max\.?\s*)?" + N + r"\s*ma\b", 1),
+                         (r"charg(?:e|ing)\s*current\s*[:=\s]\s*(?:up to\s*|max\.?\s*)?" + N + r"\s*a\b", 1000)]),
+    "max_discharge_a": ("A", [(r"(?:max(?:imum)?\.?\s*)?(?:continuous\s*)?discharg(?:e|ing)\s*(?:current|rate)?\s*[:=\s]\s*"
+                               + N + r"\s*a\b", 1)]),
+    "nominal_v": ("V", [(r"nominal\s*voltage\s*[:=\s]\s*" + N + r"\s*v\b", 1)]),
+    "channels": ("1", [(r"(?<![\d.])(\d{1,2})\s*[- ]?(?:channels?|ch)\b", 1)]),
+    "microstep_max": ("1", [(r"1\s*/\s*(\d{1,3})\s*(?:micro[- ]?)?step", 1),
+                            (r"(\d{2,3})\s*micro[- ]?steps?", 1)]),
+    "storage_gb": ("GB", [(r"(?<![\d.])(\d{1,4})\s*gb\b", 1)]),
+    "wavelength_nm": ("nm", [(r"(?<![\d.])(\d{3,4})\s*nm\b", 1)]),
+    "spl_db": ("dB", [(r"(?<![\d.])(\d{2,3})\s*db\b", 1)]),
+    # ---- actuators: servos, gear motors, linear actuators, solenoids, steppers
+    "rotation_deg": ("deg", [(r"(360)\s*(?:°|deg(?:ree)?s?)?\s*(?:continuous|rotation)", 1),
+                             (r"continuous\s*rotation", "v360"),
+                             (r"(?:rotation|rotating|operating|working)\s*(?:angle|range)\s*[:=\s]\s*(?:0\s*-\s*)?"
+                              + N + r"\s*(?:°|deg)", 1),
+                             (r"(?<![\d.])(90|120|180|270|300|360)\s*(?:°|deg(?:ree)?s?)\s*(?:servo|rotation|range)", 1),
+                             (r"servo[^.\n]{0,30}?(?<![\d.])(90|120|180|270|300|360)\s*(?:°|deg(?:ree)?s?)\b", 1)]),
+    "speed_s_per_60deg": ("s", [(N + r"\s*s(?:ec)?\s*/\s*60\s*(?:°|deg)", 1)]),
+    "steps_per_rev_output": ("1", [(r"(\d{2,5})\s*steps?\s*(?:per|/)\s*(?:rev|revolution|turn)", 1),
+                                   (r"steps\s*per\s*revolution\s*[:=\s]\s*(\d{2,5})", 1)]),
+    "gear_ratio": ("1", [(r"(?:gear\s*ratio|reduction(?:\s*ratio)?|ratio)\s*[:=\s]\s*1\s*[:/]\s*" + N, 1),
+                         (r"(?:gear\s*ratio|reduction(?:\s*ratio)?)\s*[:=\s]\s*" + N + r"\s*:\s*1\b", 1)]),
+    "force_n": ("N", [(r"(?:force|thrust|push(?:ing)?\s*force|pull(?:ing)?\s*force|load\s*capacity|holding\s*force)"
+                       + P + r"\s*[:=\s]\s*(?:up to\s*)?" + N + r"\s*n\b", 1),
+                      (r"(?:force|thrust|push(?:ing)?\s*force|load\s*capacity)" + P + r"\s*[:=\s]\s*(?:up to\s*)?" + N
+                       + r"\s*kg\b", 9.80665),
+                      (r"(?:force|thrust|push(?:ing)?\s*force|load\s*capacity)" + P + r"\s*[:=\s]\s*(?:up to\s*)?" + N
+                       + r"\s*(?:lbs?|pounds)\b", 4.4482216),
+                      (r"(?<![\d.])" + N + r"\s*n\s*(?:force|thrust|push)", 1),
+                      (r"(?<![\d.])(\d{2,5})\s*n\b(?![./-])", 1, "title")]),
+    "stroke_mm": ("mm", [(r"stroke\s*(?:length)?\s*[:=\s]?\s*" + N + r"\s*mm\b", 1), (N + r"\s*mm\s*stroke", 1),
+                         (r"stroke\s*(?:length)?\s*[:=\s]?\s*" + N + r"\s*(?:inch|in\b|\")", 25.4),
+                         (N + r"\s*(?:inch|in\b|\")\s*stroke", 25.4)]),
+    "speed_mm_s": ("mm/s", [(N + r"\s*mm\s*/\s*s(?:ec)?\b", 1), (N + r"\s*(?:inch|in)\s*/\s*s(?:ec)?\b", 25.4)]),
+    # ---- mechanical building blocks: shafts, bearings, belts, pulleys, rails, screws, bands, balls
+    "shaft_d_mm": ("mm", [(r"shaft\s*(?:diameter|dia\.?)?\s*[:=\s]\s*" + N + r"\s*mm", 1),
+                          (N + r"\s*mm\s*(?:d[- ]?)?(?:shaft|output\s*shaft)", 1)]),
+    "bore_mm": ("mm", [(r"(?:bore|inner\s*diameter|inside\s*diameter|\bid\b)\s*(?:diameter)?\s*[:=\s]\s*" + N + r"\s*mm", 1),
+                       (N + r"\s*mm\s*bore", 1),
+                       (r"(?<![\d.])" + N + r"(?=\s*[x×*]\s*\d+(?:\.\d+)?\s*[x×*]\s*\d+(?:\.\d+)?\s*mm[^.\n]{0,40}bearing)", 1),
+                       (r"bearings?[^.\n]{0,40}?(?<![\d.])" + N + r"(?=\s*[x×*]\s*\d+(?:\.\d+)?\s*[x×*]\s*\d+(?:\.\d+)?\s*mm)", 1)]),
+    "od_mm": ("mm", [(r"(?:outer\s*diameter|outside\s*diameter|\bod\b)\s*[:=\s]\s*" + N + r"\s*mm", 1),
+                     (r"(?<![\d.])\d+(?:\.\d+)?\s*[x×*]\s*" + N + r"(?=\s*[x×*]\s*\d+(?:\.\d+)?\s*mm[^.\n]{0,40}bearing)", 1),
+                     (r"bearings?[^.\n]{0,40}?(?<![\d.])\d+(?:\.\d+)?\s*[x×*]\s*" + N
+                      + r"(?=\s*[x×*]\s*\d+(?:\.\d+)?\s*mm)", 1)]),
+    "width_mm": ("mm", [(r"(?:width|wide)\s*[:=\s]\s*" + N + r"\s*mm", 1), (N + r"\s*mm\s*(?:wide|width)\b", 1),
+                        (r"(?<![\d.])\d+(?:\.\d+)?\s*[x×*]\s*\d+(?:\.\d+)?\s*[x×*]\s*" + N + r"\s*mm[^.\n]{0,40}bearing", 1),
+                        (r"bearings?[^.\n]{0,40}?(?<![\d.])\d+(?:\.\d+)?\s*[x×*]\s*\d+(?:\.\d+)?\s*[x×*]\s*" + N + r"\s*mm", 1)]),
+    "thickness_mm": ("mm", [(r"thickness\s*[:=\s]\s*" + N + r"\s*mm", 1), (N + r"\s*mm\s*thick(?:ness)?\b", 1)]),
+    "length_mm": ("mm", [(r"length\s*[:=\s]\s*" + N + r"\s*mm\b", 1), (N + r"\s*mm\s*(?:long|length)\b", 1),
+                         (r"length\s*[:=\s]\s*" + N + r"\s*(?:m|meters?|metres?)\b", 1000),
+                         (r"(?<![\d.])" + N + r"\s*(?:m|meters?|metres?)\s*(?:long|length|roll)\b", 1000),
+                         (r"\bm\d(?:\.\d)?\s*[x×*]\s*" + N + r"\s*(?:mm)?\b", 1)]),
+    "thread_m": ("mm", [(r"\bm(\d(?:\.\d)?)\s*(?:[x×*]|\s*(?:screws?|bolts?|nuts?|thread|socket|hex|button|flat|"
+                         r"heat[- ]?set|inserts?|standoffs?))", 1), (r"\bm(\d(?:\.\d)?)\b", 1)]),
+    "screw_gauge": ("1", [(r"#\s*(\d{1,2})\b", 1), (r"\bno\.?\s*(\d{1,2})\b(?=[^.\n]{0,30}screw)", 1)]),
+    "teeth": ("1", [(r"(?<![\d.])(\d{2,3})\s*(?:t\b|teeth|tooth)", 1)]),
+    "diameter_mm": ("mm", [(r"diameter\s*[:=\s]\s*" + N + r"\s*mm", 1),
+                           (r"(?<![\d./])" + N + r"\s*mm\s*(?:steel|stainless|ammo|balls?|diameter|dia\b|ball\s*bearings?)",
+                            1),
+                           (r"(?<![\d.])(\d{1,2})/(\d{1,2})\s*(?:\"|inch|in\b)", "frac")]),
+    "static_load_n": ("N", [(r"(?:basic\s*)?static\s*load\s*(?:rating)?(?:\s*\(?c0\)?)?\s*[:=\s]\s*" + N + r"\s*n\b", 1),
+                            (r"(?:basic\s*)?static\s*load\s*(?:rating)?(?:\s*\(?c0\)?)?\s*[:=\s]\s*" + N + r"\s*kn\b", 1000),
+                            (r"(?:basic\s*)?static\s*load\s*(?:rating)?\s*[:=\s]\s*" + N + r"\s*kgf?\b", 9.80665)]),
+    "weight_rating_lb": ("lb", [(r"(?:load|weight|bearing)\s*capacity\s*[:=\s]\s*(?:up to\s*)?" + N + r"\s*(?:lbs?|pounds)", 1),
+                                (r"(?:load|weight|bearing)\s*capacity\s*[:=\s]\s*(?:up to\s*)?" + N + r"\s*kg\b", 2.2046226),
+                                (r"(?:holds?|supports?|bears?|carry|carries)\s*(?:up to\s*)?" + N + r"\s*(?:lbs?|pounds)", 1),
+                                (r"(?<![\d.])" + N + r"\s*(?:lbs?|pounds)\s*(?:load|weight)?\s*capacity", 1)]),
+    # ---- sensing and imaging
+    "rated_output_mv_v": ("mV/V", [(N + r"\s*(?:±\s*\d+(?:\.\d+)?\s*)?mv\s*/\s*v", 1)]),
+    "focal_mm": ("mm", [(r"focal\s*length\s*[:=\s]\s*(?:f\s*=\s*)?" + N + r"\s*mm", 1), (r"\bf\s*=\s*" + N + r"\s*mm", 1)]),
+    "pixel_um": ("um", [(r"pixel\s*(?:size|pitch)\s*[:=\s]\s*" + N + r"\s*(?:µm|um|μm|micron)", 1)]),
+    "width_px": ("px", [(r"(?<![\d.])(\d{3,4})\s*[x×*]\s*\d{3,4}\s*(?:pixels?|px|resolution|active)\b", 1),
+                        (r"(?:resolution|array(?:\s*size)?|image\s*size)\s*[:=\s]\s*(\d{3,4})\s*[x×*]\s*\d{3,4}", 1)]),
+    "height_px": ("px", [(r"(?<![\d.])\d{3,4}\s*[x×*]\s*(\d{3,4})\s*(?:pixels?|px|resolution|active)\b", 1),
+                         (r"(?:resolution|array(?:\s*size)?|image\s*size)\s*[:=\s]\s*\d{3,4}\s*[x×*]\s*(\d{3,4})", 1)]),
+    "resolution_mp": ("MP", [(r"(?<![\d.])" + N + r"\s*(?:mp\b|megapixels?|mega\s*pixels?)", 1)]),
+    "min_focus_mm": ("mm", [(r"(?:min(?:imum)?\.?\s*)?(?:focus(?:ing)?|focal)\s*distance\s*[:=\s]\s*(?:>|≥)?\s*" + N
+                             + r"\s*mm", 1),
+                            (r"(?:min(?:imum)?\.?\s*)?(?:focus(?:ing)?|focal)\s*distance\s*[:=\s]\s*(?:>|≥)?\s*" + N
+                             + r"\s*cm", 10)]),
+    "fov_deg": ("deg", [(r"(?:fov|field\s*of\s*view|viewing\s*angle)\s*[:=\s]\s*" + N + r"\s*(?:°|deg)", 1),
+                        (N + r"\s*(?:°|deg(?:ree)?s?)\s*(?:fov|field\s*of\s*view|wide[- ]angle)", 1)]),
+    "range_mm": ("mm", [(r"(?:measur(?:ing|ement)|detection|ranging|sensing)\s*(?:range|distance)\s*[:=\s]\s*"
+                         r"(?:\d+(?:\.\d+)?\s*(?:mm|cm|m)?\s*(?:-|~|to)\s*)?" + N + r"\s*mm\b", 1),
+                        (r"(?:measur(?:ing|ement)|detection|ranging|sensing)\s*(?:range|distance)\s*[:=\s]\s*"
+                         r"(?:\d+(?:\.\d+)?\s*(?:mm|cm|m)?\s*(?:-|~|to)\s*)?" + N + r"\s*cm\b", 10),
+                        (r"(?:measur(?:ing|ement)|detection|ranging|sensing)\s*(?:range|distance)\s*[:=\s]\s*"
+                         r"(?:\d+(?:\.\d+)?\s*(?:mm|cm|m)?\s*(?:-|~|to)\s*)?" + N + r"\s*m\b", 1000),
+                        (r"(?:up to|max(?:imum)?)\s*" + N + r"\s*(?:cm)\s*(?:range|distance|away)", 10),
+                        (r"(?:up to|max(?:imum)?)\s*" + N + r"\s*(?:m|meters?)\s*(?:range|distance|away)", 1000)]),
+    "accuracy_pct": ("%", [(r"accuracy\s*[:=\s]\s*(?:±|\+/-|\+-)?\s*" + N + r"\s*%", 1)]),
+    # ---- light, sound, air, water, heat
+    "count": ("1", [(r"(?<![\d.])(\d{1,4})\s*(?:leds|pixels|led\b|bits?\b(?=[^.]{0,20}ws2812))", 1)]),
+    "ma_per_led_max": ("mA", [(N + r"\s*ma\s*(?:per|/|each)\s*(?:led|pixel)", 1)]),
+    "size_mm": ("mm", [(r"(?<![\d.])(\d{2,3})\s*(?:mm)?\s*[x×*]\s*\1\s*(?:[x×*]\s*\d{1,2}\s*)?mm", 1),
+                       (r"(?<![\d.])(\d{2,3})\s*mm\s*(?:dc\s*|brushless\s*)?(?:cooling\s*)?fan", 1)]),
+    "airflow_cfm": ("CFM", [(N + r"\s*cfm\b", 1)]),
+    "storage_l": ("L", [(r"(?:capacity|volume)\s*[:=\s]\s*" + N + r"\s*(?:l\b|liters?|litres?)", 1)]),
 }
 
 # word specs: key -> {canonical word: regex}
@@ -157,7 +296,9 @@ WORDS: dict[str, dict[str, str]] = {
                  "ghst": r"\bghst\b|\bghost\b", "pwm": r"\bpwm\b", "i2c": r"\bi2c\b|\biic\b", "uart": r"\buart\b"},
     "connector": {"xt60": r"\bxt-?60", "xt30": r"\bxt-?30", "xt90": r"\bxt-?90", "ec5": r"\bec-?5\b",
                   "deans": r"deans|t-?plug", "usb-c": r"usb[- ]?c\b|type[- ]?c\b", "jst-ph": r"jst[- ]?ph",
-                  "jst-gh": r"jst[- ]?gh", "jst-xh": r"jst[- ]?xh"},
+                  "jst-gh": r"jst[- ]?gh", "jst-xh": r"jst[- ]?xh", "micro-usb": r"micro[- ]?usb",
+                  "barrel-5.5x2.1": r"5\.5\s*(?:mm)?\s*[x×*]\s*2\.1", "qwiic": r"qwiic|stemma\s*qt",
+                  "dupont": r"dupont|2\.54\s*mm\s*(?:pin|header)", "jst-sh": r"jst[- ]?sh"},
     "gnss": {"m10": r"\bm10\b|max-?m10", "m8": r"\bm8n?\b", "gps": r"\bgps\b|gnss", "compass": r"compass|magnetometer|"
              r"qmc5883|ist8310|hmc5883|bmm150"},
     "chemistry": {"lipo": r"\blipo\b|li-?po(?:lymer)?\b", "lihv": r"\blihv\b", "liion": r"li-?ion\b",
@@ -178,6 +319,37 @@ WORDS: dict[str, dict[str, str]] = {
                    "dc_gear": r"gear\s*motor|geared\s*(?:dc\s*)?motor|gearmotor", "bldc": r"brushless"},
     "form": {"4in1": r"4\s*in\s*1|4-in-1|four[- ]in[- ]one", "stack": r"\bstack\b", "aio": r"\baio\b|all[- ]in[- ]one",
              "frame kit": r"frame kit|\bframe\b"},
+    # what a motor driver drives, what a regulator does, what a display is
+    "drives": {"stepper": r"stepper|stepping motor|\ba4988\b|\bdrv8825\b|\btmc22\d\d\b|\btmc21\d\d\b|\buln2003\b",
+               "dc": r"\bdc motor|\bh-?bridge|\bl298n?\b|\btb6612|\bdrv8833|\bdrv8871|\bl9110|\bmx1508|\bbts7960",
+               "brushless": r"\besc\b|brushless"},
+    "regulates": {"buck": r"\bbuck\b|step[- ]?down", "boost": r"\bboost\b|step[- ]?up", "ldo": r"\bldo\b|linear regulator"},
+    "display_type": {"oled": r"\boled\b", "lcd": r"\blcd\b|\bdisplay\s*1602|\b1602\b|\b2004\b", "epaper": r"e-?paper|e-?ink",
+                     "7segment": r"7[- ]?segment|\btm1637\b", "tft": r"\btft\b"},
+    "power_plug": {"usb-c": r"usb[- ]?c\b|type[- ]?c\b", "micro-usb": r"micro[- ]?usb", "usb-a": r"usb[- ]?a\b",
+                   "barrel-5.5x2.1": r"5\.5\s*(?:mm)?\s*[x×*]\s*2\.1", "barrel-5.5x2.5": r"5\.5\s*(?:mm)?\s*[x×*]\s*2\.5"},
+    # what a listing says a part has or is: protection on a cell, an eye-protection standard, a camera port ...
+    "has": {"protection": r"\bprotect(?:ion|ed)\b|\bpcm\b|\bbms\b|\bdw01\b", "z87": r"z87", "csi": r"\bcsi\b|mipi|camera "
+            r"(?:port|connector|interface)", "logic level": r"logic[- ]level", "level shifter": r"level[- ]?(?:shift|"
+            r"convert)", "bidirectional": r"bi-?directional", "i2c safe": r"i2c[- ]safe|\bbss138\b",
+            "flyback": r"flyback|freewheel|\bdiode\b", "mosfet": r"\bmosfet\b|\bmos\s*(?:tube|switch|module)",
+            "relay": r"\brelay\b", "opto": r"opto-?(?:isolat|coupl)", "waterproof": r"waterproof|\bip6[5-8]\b",
+            "probe": r"\bprobe\b", "header": r"\bheaders?\b", "soldered": r"pre-?soldered|soldered header",
+            "continuous": r"continuous\s*rotation", "metal gear": r"metal\s*gears?", "encoder": r"\bencoder\b",
+            "limit switch": r"limit\s*switch", "active": r"\bactive\s*buzzer", "passive": r"\bpassive\s*buzzer",
+            "tactile": r"tactile|push\s*button|momentary", "eccentric": r"eccentric", "v-slot": r"v-?slot",
+            "gt2": r"\bgt2\b|2gt", "idler": r"\bidler\b", "lead screw": r"lead\s*screw|\bt8\b", "wood": r"\bwood\b",
+            "lag": r"\blag\b", "self-tapping": r"self[- ]?tapping", "socket head": r"socket\s*(?:head|cap)",
+            "heat-set": r"heat[- ]?set|threaded\s*insert", "rubber feet": r"rubber\s*(?:feet|foot|bumpers?)",
+            "lazy susan": r"lazy\s*susan|turntable\s*bearing", "pouch": r"\bpouch\b", "latex": r"\blatex\b",
+            "steel": r"\bsteel\b", "rtc": r"\bds3231\b|\bds1307\b|\bpcf8523\b|real[- ]?time\s*clock",
+            "microsd": r"micro\s*sd|\btf\s*card", "sdhc": r"\bsdhc\b|\bsdxc\b", "camera cable": r"camera\s*cable|"
+            r"ribbon\s*cable|\bffc\b", "pla": r"\bpla\b", "petg": r"\bpetg\b", "1.75mm": r"1\.75\s*mm"},
+    "method": {"laser": r"\blaser|\blidar|time[- ]of[- ]flight|\btof\b|\bvl53", "ultrasonic": r"\bultrason|\bsonar\b|"
+               r"\bhc-?sr04|\bjsn-?sr", "pir": r"\bpir\b|passive infra-?red", "infrared": r"(?<!passive )\binfra-?red|"
+               r"\bir\s*(?:distance|proximity|sensor|range)|\bgp2y", "capacitive": r"\bcapacitive",
+               "resistive": r"\bresistive", "hall": r"\bhall[- ]effect|\bhall sensor", "thermocouple": r"thermocouple",
+               "thermistor": r"thermistor|\bntc\b"},
 }
 
 # what the product is, read from the title only: a requirement set can ask that the title names its kind (a charger,
@@ -188,6 +360,32 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            "frame": r"\bframe\b", "receiver": r"\breceiver|\brx\b", "transmitter": r"\btransmitter|\bradio\b|\btx\b",
            "servo": r"\bservos?\b", "gps": r"\bgps|gnss\b", "flight controller": r"flight controller|\bfc\b",
            "kit": r"\bkit\b",
+           # general building blocks
+           "driver": r"\bdrivers?\b|\bh-?bridge\b|\bl298n\b|\btb6612|\bdrv88\d\d|\btmc2\d{3}\b|\ba4988\b|\buln2003\b",
+           "stepper": r"\bstepper\b|\bstepping\s*motor|\bnema\s*\d{2}\b", "gear motor": r"gear\s*motor|gearmotor|"
+           r"geared\s*(?:dc\s*)?motor|gear\s*box\s*motor|\btt\s*motor", "actuator": r"\bactuators?\b",
+           "solenoid": r"\bsolenoids?\b", "pump": r"\bpumps?\b", "fan": r"\bfans?\b", "heater": r"\bheat(?:er|ing)\b",
+           "sensor": r"\bsensors?\b|\bprobe\b|\bthermistor\b|\bthermocouple\b|\brangefinder\b|\bthermometer\b",
+           "load cell": r"load\s*cells?|weighing\s*sensor|\bstrain\s*gauge", "amplifier": r"\bhx711\b|amplifier|\badc\b",
+           "camera": r"\bcameras?\b|\bcam\b|\bov\d{4}\b|\bimx\d{3}\b", "display": r"\bdisplays?\b|\boled\b|\blcd\b|e-?paper|"
+           r"\btft\b|7[- ]?segment|\btm1637\b", "led": r"\bleds?\b|neopixel|ws2812|\bstrip\b", "button": r"\bbuttons?\b|"
+           r"\bswitch(?:es)?\b|\bencoder\b", "buzzer": r"\bbuzzers?\b|\bpiezo\b|\bspeaker\b",
+           "controller": r"\besp32|\besp8266|\barduino\b|\bnano\b|\buno\b|\bpico\b|\brp2040\b|\bdevkit|\bmicrocontroller|"
+           r"\bxiao\b|\bdevelopment\s*board|\bstm32", "sbc": r"raspberry\s*pi|\bsingle[- ]board\s*computer",
+           "supply": r"power\s*supply|power\s*adapter|wall\s*(?:charger|adapter|plug)|\bac\s*adapter|\bpsu\b|"
+           r"usb\s*(?:power\s*)?(?:charger|adapter)", "regulator": r"\bregulators?\b|\bbuck\b|\bboost\b|step[- ]?(?:down|up)|"
+           r"\bdc-?dc\b|converter", "bearing": r"\bbearings?\b|lazy\s*susan", "pulley": r"\bpulleys?\b",
+           "belt": r"\bbelts?\b", "rail": r"\bextrusion\b|\brail\b|v-?slot", "wheel": r"\bwheels?\b",
+           "screw": r"\bscrews?\b|\bbolts?\b", "level shifter": r"level\s*(?:shift|convert)", "mosfet": r"\bmosfet\b|"
+           r"\bmos\s*(?:tube|module|switch)", "rtc": r"\bds3231\b|\bds1307\b|real[- ]?time\s*clock|\brtc\b",
+           "memory card": r"micro\s*sd(?:hc|xc)?\s*(?:memory\s*)?card|\bmemory\s*card", "sd module": r"micro\s*sd\s*"
+           r"(?:card\s*)?(?:module|breakout|adapter|reader)", "filament": r"\bfilament\b", "glasses": r"\bglasses\b|goggles",
+           "pouch": r"\bpouch(?:es)?\b", "band": r"\bbands?\b|\btubes?\b|latex\s*sheet", "ammo": r"\bammo\b|steel\s*balls?",
+           "header": r"\bheaders?\b", "jack": r"\bjacks?\b|\bsockets?\b", "holder": r"\bholders?\b|battery\s*box",
+           "relay": r"\brelays?\b",
+           # an integrated circuit on its own, not the board a design wires up
+           "bare chip": r"\bic\b|\bics\b|\bsop-?\d+|\bsoic-?\d*|\b[st]?ssop-?\d*|\bmsop|\bdip-?\d+\b|\bqfn-?\d*|\blqfp|"
+                        r"\bsot-?23|integrated\s*circuits?|\(adc\)",
            "spare": r"\bspares?\b|\breplacement (?:arms?|parts?|plates?|bells?|shafts?)\b|\bmount(?:ing)? (?:plate|kit)\b"}
 
 # structured field names that state one spec, lower-case substring -> key (Amazon "Technical Details", JSON-LD, ...)
@@ -213,6 +411,12 @@ def _nums(text: str, rules: list, where: str = "any") -> list[tuple[float, str]]
             try:
                 if scale == "ddpp":                              # "1045" -> pitch 4.5
                     out.append((float(m.group(1)) + float(m.group(2)) / 10.0, m.group(0)))
+                elif scale == "frac":                            # "3/8 inch" -> 9.525 mm
+                    out.append((round(float(m.group(1)) / float(m.group(2)) * 25.4, 3), m.group(0)))
+                elif scale == "hex":                             # "address 0x76" -> 118
+                    out.append((float(int(m.group(1), 16)), m.group(0)))
+                elif isinstance(scale, str) and scale.startswith("v"):     # a phrase that states one value
+                    out.append((float(scale[1:]), m.group(0)))
                 elif scale == "max":                             # the largest number in the phrase
                     ns = [float(x) for x in re.findall(r"(?<![\d.])\d{3,5}(?![\d.])", m.group(0))
                           if x not in CELL_SIZES]
@@ -283,11 +487,55 @@ def read(listing: Listing) -> dict[str, Value]:
             got = _nums(str(text), SPECS["pack_qty"][1], "title")
             if got:
                 out["pack_qty"] = Value(max(g[0] for g in got), fname, str(text)[:80])
+    if "dims_mm" not in out:
+        for fname, text in order:
+            d = dims(text if fname == "title" else f"{fname.split(':')[-1]}: {text}")
+            if d:
+                out["dims_mm"] = Value(d[0], fname, d[1][:80])
+                break
     kinds = [k for k, rx in PRODUCT.items() if re.search(rx, listing.title or "", re.I)]
     if kinds:
         out["product"] = Value(kinds, "title", (listing.title or "")[:80])
     _clean(out)
+    for key, srcs in DERIVED.items():                 # the names the design's checks read, from what was stated
+        if key not in out:
+            v = next((out[s] for s in srcs if s in out), None)
+            if v is not None:
+                out[key] = v
+    # a latex tube named by its size code: "1745" is 1.7 mm inside, 4.5 mm outside (slingshot tube convention)
+    m = re.search(r"\b([1-4])([0-9])([3-9])([0-9])\b", listing.title or "")
+    if m and re.search(r"\btub(?:e|es|ing)\b", listing.title or "", re.I) and "id_mm" not in out:
+        out["id_mm"] = Value(float(f"{m.group(1)}.{m.group(2)}"), "title", m.group(0) + " (tube size code)")
+        out["od_mm"] = Value(float(f"{m.group(3)}.{m.group(4)}"), "title", m.group(0) + " (tube size code)")
     return out
+
+
+# names a design's checks read -> the stated specs that give them (first stated wins)
+DERIVED = {"current_a_cont": ["current_cont_a", "current_a"], "current_a_peak": ["current_burst_a"],
+           "phase_resistance_ohm": ["resistance_ohm"], "vin_min": ["input_v", "supply_v_min"],
+           "vin_max": ["input_v_max", "supply_v_max"], "iout_a": ["output_a", "current_a"], "vout": ["output_v"],
+           "supply_v": ["voltage_v", "supply_v_max"], "capacity_gb": ["storage_gb"], "max_rpm": ["no_load_rpm"],
+           "count": ["pack_qty"]}
+
+
+_DIMS = re.compile(r"(?:product\s*)?(?:dimensions?|size|board\s*size|module\s*size|item\s*dimensions(?:\s*l\s*x\s*w\s*x\s*h)?)"
+                   r"\s*(?:\([^)\n]{0,20}\))?\s*[:=]?\s*\**\s*" + N + r"\s*(?:mm|cm|in(?:ch(?:es)?)?|\")?\s*[x×*]\s*" + N
+                   + r"\s*(?:mm|cm|in(?:ch(?:es)?)?|\")?(?:\s*[x×*]\s*" + N + r")?\s*(mm|cm|in(?:ch(?:es)?)?\b|\")", re.I)
+
+
+def dims(text: str) -> tuple[list, str] | None:
+    """A part's outside size as stated, [length, width, height] in mm (height None when only two are stated):
+    'Dimensions: 25.6mm x 17.8mm x 4.6mm', 'Product Dimensions: 2.36 x 1.18 x 0.39 inches', 'Size: 4 x 2.5 cm'."""
+    m = _DIMS.search(text or "")
+    if not m:
+        return None
+    unit = m.group(4).lower()
+    k = 10.0 if unit == "cm" else 25.4 if unit.startswith("in") or unit == '"' else 1.0
+    a, b = float(m.group(1)) * k, float(m.group(2)) * k
+    c = float(m.group(3)) * k if m.group(3) else None
+    if not (1 <= a <= 2000 and 1 <= b <= 2000):
+        return None
+    return [round(a, 2), round(b, 2), round(c, 2) if c else None], m.group(0)
 
 
 def _words(key: str, text: str) -> list[str]:
@@ -326,7 +574,7 @@ def _clean(out: dict[str, Value]) -> None:
     p = out.get("pack_qty")
     if p is not None:
         vals = p.v if isinstance(p.v, list) else [p.v]
-        vals = [x for x in vals if 1 <= x <= 100]
+        vals = [x for x in vals if 1 <= x <= 1000]
         if not vals:
             out.pop("pack_qty")
         else:
