@@ -72,11 +72,17 @@ def serial_needs(subs: list[dict]) -> list[str]:
     return uses
 
 
+MOTOR_CANDIDATES = 5             # motors that passed at the first mass guess, each closed on its own
+MASS_PASSES = 10                 # passes of the all-up mass loop
+FREE_PASSES = 3                  # passes before the mass the lift is sized for may only rise
+
+
 class Lift:
     def __init__(self, ctx, sub):
         self.ctx, self.sub, self.R = ctx, sub, rules()
         self.trace: list[dict] = []
         self.hover_w_max = None          # per motor, when the frame's largest battery sets an energy budget
+        self._alts: list = []            # the next cheapest motors that passed at the first mass guess
 
     def calc(self, cid, inputs):
         """A calculator run while designing an option; a refusal means the option fails (it is recorded in the
@@ -88,8 +94,26 @@ class Lift:
 
     # ------------------------------------------------------------------------------------------- one design
     def design(self, d_in: float, cells: int, fixed_g: float, others: dict) -> dict:
-        """Design for one propeller class and pack voltage: pick every lift part, close the all-up mass, check thrust,
-        current and flight time with the picked parts' own values."""
+        """Design for one propeller class and pack voltage. The cheapest motor that passes at the first mass guess may
+        not close the design (a heavy motor raises the all-up mass past what it lifts; an inefficient one needs more
+        battery than the frame takes), so the design is closed once with the motor re-picked each pass, then once
+        with each of the next cheapest motors that passed held fixed, and the cheapest design that closes is kept."""
+        first = self._close(d_in, cells, fixed_g, others)
+        outs = [first]
+        if first["fails"]:
+            for alt in list(self._alts)[:MOTOR_CANDIDATES]:
+                o = self._close(d_in, cells, fixed_g, others, motor_fixed=alt)
+                outs.append(o)
+                self.ctx.ledger.emit("note", msg=f"lift: {d_in:g} in on {cells}S with {alt.listing.get('title', '')[:50]}"
+                                                 f": " + ("closes" if not o["fails"] else o["fails"][0][:100]))
+        closing = [o for o in outs if not o["fails"]]
+        best = min(closing, key=lambda o: o.get("cost") or 1e9) if closing else outs[0]
+        best["numbers"]["motors_tried"] = len(outs)
+        return self.within_frame_battery(best, d_in, cells, fixed_g, others, best["V"], self.ctx.spec.value("runtime_h"))
+
+    def _close(self, d_in: float, cells: int, fixed_g: float, others: dict, motor_fixed=None) -> dict:
+        """Pick every lift part, close the all-up mass, check thrust, current and flight time with the picked parts'
+        own values. With motor_fixed, that motor is kept through every pass."""
         R, ctx = self.R, self.ctx
         V = cells * _v(R, "cell_nominal_v")
         tw, n_rot = _v(R, "tw_min"), _v(R, "rotors")
@@ -104,12 +128,17 @@ class Lift:
         auw_g = fixed_g + 400.0 * (d_in / 7.0)            # a seed for the mass loop only; the result is the picks'
         prev = None
         others_g = auw_g * 0.85                            # all-up mass without the motors (seed; then from picks)
-        for loop in range(5):
+        for loop in range(MASS_PASSES):
             w = auw_g / 1000.0 * G
             t_h, t_max = w / n_rot, tw * w / n_rot
             n_max = math.sqrt(t_max / (plan["ct_low"] * 1.225 * D ** 4))
             kv_ideal = n_max * 60.0 / V
-            motor = self.pick_motor(d_in, cells, V, kv_ideal, t_max, plan, others_g)
+            if motor_fixed is not None:
+                motor = motor_fixed
+            else:
+                motor = self.pick_motor(d_in, cells, V, kv_ideal, t_max, plan, others_g)
+                if loop == 0:
+                    self._alts = list(getattr(motor, "alternates", []) or [])
             prop = self.pick_prop(d_in)
             out["picks"].update({"motor": motor, "propeller": prop})
             if not motor.listing or not prop.listing:
@@ -160,17 +189,24 @@ class Lift:
                                    "hover_throttle": round(hover["throttle"], 3), "battery_power_w": round(p_batt, 1),
                                    "peak_current_a": round(i_peak, 1), "pitch_in": pitch, "kv": kv,
                                    "ct_low": round(cf["ct_low"], 4), "cp_high": round(cf["cp_high"], 4)})
-            if prev is not None and abs(new_auw - prev) / prev < _v(R, "mass_tolerance"):
+            tol = _v(R, "mass_tolerance")
+            if prev is not None and abs(new_auw - prev) / prev < tol:
                 auw_g = new_auw
                 break
-            prev, auw_g = new_auw, new_auw
+            # parts come in steps (a pack size, a frame), so the mass can swing between two sets of parts; after
+            # FREE_PASSES the mass the lift is sized for only rises, and the design closes once its parts weigh no
+            # more than it: every check then runs at a mass at least the real one
+            if loop >= FREE_PASSES and new_auw <= auw_g * (1 + tol):
+                out["numbers"]["sized_for_g"] = round(auw_g, 1)
+                break
+            prev, auw_g = new_auw, (new_auw if loop < FREE_PASSES else max(new_auw, auw_g))
         else:
             # every number above was computed for the mass the pass started from; if the mass never settled, they
             # do not describe the parts picked, so the option fails rather than report them
-            mass_fails.append(f"the all-up mass did not settle in 5 passes (last {prev:.0f} g)")
+            mass_fails.append(f"the all-up mass did not settle in {MASS_PASSES} passes (last {prev:.0f} g)")
         out["fails"] = list(dict.fromkeys(out["fails"] + mass_fails + fit_fails))      # the last mass pass only
         self.final_checks(out, auw_g, V, t_need_h)
-        return self.within_frame_battery(out, d_in, cells, fixed_g, others, V, t_need_h)
+        return out
 
     def within_frame_battery(self, out, d_in, cells, fixed_g, others, V, t_need_h):
         """When the battery the flight needs is larger than the frame takes, design once more with motors efficient
@@ -313,7 +349,9 @@ class Lift:
                              "listing": L.url, "why": "efficient enough that the largest battery the frame takes "
                              "lasts the flight", "by": "power_motors.battery_runtime_power"})
             return rows
-        return chosen_variant(self.ctx.buy(self.sub, rs, extra))
+        pk = chosen_variant(self.ctx.buy(self.sub, rs, extra, alternates=MOTOR_CANDIDATES))
+        pk.alternates = [chosen_variant(a) for a in (getattr(pk, "alternates", None) or [])]
+        return pk
 
     def pick_prop(self, d_in):
         lo, hi = _v(self.R, "pitch_ratio_range")

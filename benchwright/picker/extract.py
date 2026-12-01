@@ -447,8 +447,25 @@ def _field_value(key: str, name: str, text: str) -> Value | None:
     return Value(vals[0] if len(vals) == 1 else vals, name, got[0][1][:80])
 
 
+_READ: dict = {}                     # a listing's words do not change within a process: read each one once
+
+
 def read(listing: Listing) -> dict[str, Value]:
-    """Every spec the listing states, each with the field it came from."""
+    """Every spec the listing states, each with the field it came from (a new dict each call; the Values are
+    shared, so callers add keys rather than change a Value)."""
+    import copy
+    import json
+    key = json.dumps([listing.url, listing.title, listing.brand, listing.fields], sort_keys=True, default=str)
+    hit = _READ.get(key)
+    if hit is None:
+        hit = _read(listing)
+        if len(_READ) > 20000:
+            _READ.clear()
+        _READ[key] = hit
+    return {k: copy.copy(v) for k, v in hit.items()}
+
+
+def _read(listing: Listing) -> dict[str, Value]:
     out: dict[str, Value] = {}
     fields = listing.fields or {}
     # 1. structured fields named for a spec

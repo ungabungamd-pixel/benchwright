@@ -234,11 +234,18 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
         power["numbers"]["wires"] = wires
 
     # ERC-RUNTIME
-    if power is not None and ctx.spec.value("runtime_h"):
-        rt = power["numbers"].get("runtime_h")
+    lift = next((s for s in subs if s["block"] == "lift"), None)
+    if ctx.spec.value("runtime_h") and (power is not None or lift is not None):
         want = ctx.spec.value("runtime_h")
-        add("ERC-RUNTIME", isinstance(rt, (int, float)) and rt >= want, power["name"],
-            f"{rt if rt is not None else 'no battery'} h against {want:g} h asked")
+        if lift is not None:                           # the flight battery powers everything on a build that flies
+            ft = lift["numbers"].get("flight_time_min")
+            rt, where, src = (ft / 60 if isinstance(ft, (int, float)) else None), lift["name"], "flight time"
+        else:
+            rt, where, src = power["numbers"].get("runtime_h"), power["name"], "runtime"
+        add("ERC-RUNTIME", isinstance(rt, (int, float)) and rt >= want, where,
+            f"{src} {rt * 60 if src == 'flight time' else rt:.4g} {'min' if src == 'flight time' else 'h'} against "
+            f"{want * 60 if src == 'flight time' else want:g} {'min' if src == 'flight time' else 'h'} asked"
+            if isinstance(rt, (int, float)) else f"no battery sized against {want:g} h asked")
 
     for i, r in enumerate(out, 1):
         ctx.design.check(f"{r['id']}-{i}", r["ok"], f"{r['sub']}: {r['detail']}", "electrical", severity=r["severity"]
