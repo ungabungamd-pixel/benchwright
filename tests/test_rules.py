@@ -77,6 +77,10 @@ class StandardSizes(unittest.TestCase):
         self.assertEqual((g["specs"]["step_deg"], g["specs"]["gear_ratio"]), (5.625, 64))
         self.assertAlmostEqual(g["specs"]["pull_in_torque_ncm"], 3.43)
 
+    def test_supply_range_in_a_sentence(self):
+        r = rec("TMC2209 V2.0 Silent Stepper Driver", "The 2209 V2.0 accepts an input voltage of 5.5V to 28V")
+        self.assertEqual((r["specs"]["supply_v_min"], r["specs"]["supply_v_max"]), (5.5, 28.0))
+
     def test_a_choice_of_sizes_is_not_a_size(self):
         size = lambda t: (X.read(Listing(shop="", url="", title=t)).get("diameter_mm") or X.Value(None, "", "")).v
         self.assertIsNone(size("1mm-10mm Carbon Steel Ball Bearings Slingshot Ammo"))
