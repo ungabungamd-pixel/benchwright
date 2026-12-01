@@ -32,8 +32,10 @@ In this order:
 - a profile name. Benchwright looks for `./configs/NAME.toml` in the directory you run from first, then
   `benchwright/configs/NAME.toml`. Your own file wins over a shipped one with the same name.
 - a path to a `.toml` file, for example `-p configs/my-rig.toml`.
-- `auto`. Benchwright reads GPU memory from `amd-smi`, then `rocm-smi` (or the vendor tool on other GPUs), and on a Ryzen AI Max
-  APU takes 75 % of system RAM. It picks the largest of `gpu-8gb`, `gpu-16gb`, `gpu-24gb`, `gpu-32gb`, `gpu-64gb`,
+- `auto`. Benchwright reads GPU memory from the vendor tool (`nvidia-smi`, `amd-smi`, `rocm-smi`). On a Ryzen AI
+  Max APU the GPU's share of system memory is a driver limit, so on Linux it reads amdgpu's own limits from sysfs
+  (`mem_info_gtt_total`, about half the RAM unless raised with AMD's `amd-ttm`, or the BIOS VRAM carve-out, whichever
+  is larger), on Windows the usable memory Lemonade reports, and otherwise half the RAM. It picks the largest of `gpu-8gb`, `gpu-16gb`, `gpu-24gb`, `gpu-32gb`, `gpu-64gb`,
   `gpu-96gb` whose size is at most the memory found plus 0.5 GB. If nothing fits it takes `gpu-8gb`; if no memory
   could be read it takes `gpu-24gb`. `auto` never picks `gpu-24gb-single`, `strix-halo-128gb` or `tiny`.
 
@@ -67,13 +69,13 @@ Top level:
 |---|---|---|
 | `base` | `http://localhost:13305` | Lemonade's address, without `/v1` or `/api/v1`. The `LEMONADE_BASE` environment variable overrides it |
 | `api_key_env` | `LEMONADE_API_KEY` | the name of the environment variable that holds a bearer token, if your Lemonade needs one |
-| `llamacpp_backend` | none | passed on `/load`: `auto`, `rocm`, `vulkan`, `metal`, `cpu` or another backend Lemonade offers. `auto` means: on AMD, `[amd] backend_rocm` where ROCm tools are installed, else `[amd] backend_other`; Metal on macOS; the vendor backend on other GPUs. `BENCHWRIGHT_LLAMACPP_BACKEND` overrides it |
+| `llamacpp_backend` | none | passed on `/load`: `auto`, `rocm`, `vulkan`, `metal`, `cpu` or another backend Lemonade offers. `auto` means: the first of CUDA, ROCm, Vulkan, Metal and CPU that Lemonade reports this machine supports (`lemonade backends`, `/api/v1/system-info`), with `[amd] backend_rocm` for ROCm and `[amd] backend_other` for Vulkan; without Lemonade's answer, CUDA on NVIDIA, `[amd] backend_other` on AMD and Metal on macOS. `BENCHWRIGHT_LLAMACPP_BACKEND` overrides it |
 
 `[amd]` (optional):
 
 | key | what it does |
 |---|---|
-| `backend_rocm` | backend used under `auto` on AMD when `rocm-smi` or `hipinfo` is found (shipped value `rocm`) |
+| `backend_rocm` | backend used under `auto` when Lemonade reports ROCm supported on this machine (shipped value `rocm`); ROCm's tools alone decide nothing, since they install next to cards ROCm does not run on |
 | `backend_other` | backend used under `auto` on AMD otherwise (shipped value `vulkan`) |
 | `npu_helper` | the model the helper role switches to with `design --npu` |
 | `npu_helper_gb` | that model's size in GB, for the memory totals. No shipped profile sets it |
