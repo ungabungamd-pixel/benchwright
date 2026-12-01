@@ -258,15 +258,10 @@ def run(text: str, out: Path, llm: DesignLLM | None = None, sink: Callable[[dict
         spec: DesignSpec | None = None, allow: list[str] | None = None,
         carts: bool | str | Path = False, electronics: str | None = None,
         mechanical: str | None = None, lookup: bool = False) -> tuple[Design, Ledger, dict]:
-    if spec is None:                          # an RC car, truck or rover takes the ground path (design/ground/)
-        from .ground import is_ground
-        if is_ground(text):
-            from .ground.pipeline import run as ground_run
-            return ground_run(text, out, llm=llm, sink=sink)
-        from .general.spec import is_drone          # anything that is not a drone takes the general path
-        if not is_drone(text):
-            from .general.pipeline import run as general_run
-            return general_run(text, out, llm=llm, sink=sink, lookup=lookup)
+    # every request takes the one design path (design/general/): the same stages for any project, which differ
+    # only in the requirements the calculators and rules produce from the request
+    from .general.pipeline import run as general_run
+    return general_run(text, out, llm=llm, sink=sink, lookup=lookup)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(sink)

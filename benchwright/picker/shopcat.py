@@ -72,7 +72,7 @@ class ShopCatalog:
             raise RuntimeError("Shop catalog: " + json.dumps(res.get("content"))[:300])
         return res.get("structuredContent") or {}
 
-    def search(self, query: str, limit: int = 20, max_price_usd: float | None = None) -> list[dict]:
+    def search(self, query: str, limit: int = 40, max_price_usd: float | None = None) -> list[dict]:
         cat = {"query": query, "context": {"address_country": self.country, "currency": self.currency},
                "filters": {"ships_to": {"country": self.country}}, "pagination": {"limit": limit}}
         if max_price_usd:

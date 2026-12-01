@@ -120,13 +120,40 @@ BLOCKS: dict[str, dict] = {
         "title": "ammunition", "does": "the projectile",
         "parts": [("shot", "mass and size the bands are matched to")],
         "trigger": None},
+    "lift": {
+        "title": "lift", "does": "holds the build up in the air with its own rotors and flies it",
+        "parts": [("motors", "spin the propellers fast enough for twice the weight in thrust"),
+                  ("propellers", "turn motor power into thrust"),
+                  ("speed controller", "switches the battery current to each motor"),
+                  ("flight controller", "keeps it level and flies it"),
+                  ("flight battery", "energy for the flight time asked"),
+                  ("frame", "holds the motors at their spacing and carries everything")],
+        # words that say what it does count anywhere; names of the thing itself count only as the head noun of
+        # the request's title ("a drone with a claw" is one; "a drone landing pad" is a pad)
+        "trigger": r"\b(?:flies|flying|hovers?|hovering|airborne)\b|\b(?:can|that|to|will|it|and)\s+fly\b",
+        "head": r"^(?:drones?|quad(?:copter|rotor)?s?|multi-?(?:rotor|copter)s?|hexacopters?|octocopters?|uavs?)$"},
+    "navigation": {
+        "title": "navigation", "does": "knows where it is and which way it points",
+        "parts": [("GNSS receiver with compass", "position and heading")],
+        "trigger": r"\b(?:gps|gnss|waypoints?|returns? home|return to home|position hold|holds? (?:its )?position|"
+                   r"autonomous(?:ly)?|missions?)\b"},
+    "radio_link": {
+        "title": "radio control link", "does": "lets a person steer it from a handheld transmitter",
+        "parts": [("radio receiver", "receives the stick commands"),
+                  ("radio transmitter", "the handheld controller (needed to operate it)")],
+        "trigger": r"\b(?:remote[- ]control(?:led)?|radio[- ]control(?:led)?|transmitter|rc|pilot(?:ed)?)\b"},
+    "grip": {
+        "title": "gripper", "does": "grabs an object, holds it by friction while moving, and lets it go",
+        "parts": [("gripper servo", "closes the jaws with the force the object needs"),
+                  ("printed jaws", "the fingers that touch the object")],
+        "trigger": r"\b(?:claws?|grab(?:s|bing)?|grip(?:per|s)?|pick(?:s|ing)? up|pincers?|grasp(?:s|ing)?)\b"},
     "fixings": {
         "title": "wall fixings", "does": "fasten the project to a wall or a stud",
         "parts": [("wood screws", "withdrawal strength in the stud above the pull-out force")],
         "trigger": None},
 }
 
-CONTROL_NEEDED = {"heater", "rotary_axis", "linear_axis", "wheel_drive", "positioner", "sensing", "weighing", "imaging",
+CONTROL_NEEDED = {"lift", "navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive", "positioner", "sensing", "weighing", "imaging",
                   "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
 
 
@@ -144,9 +171,16 @@ def match_archetype(text: str) -> dict | None:
     return best[0] if best else None
 
 
-def triggered(text: str) -> list[str]:
+def triggered(text: str, title: str | None = None) -> list[str]:
+    """Blocks the request's words call for: a block's trigger words anywhere in the request, or its head words as
+    the head noun (last word) of the request's title."""
     t = text.lower()
-    return [b for b, d in BLOCKS.items() if d.get("trigger") and re.search(d["trigger"], t)]
+    if title is None:
+        from .spec import title_of
+        title = title_of(text)
+    head = (title.lower().split() or [""])[-1]
+    return [b for b, d in BLOCKS.items()
+            if (d.get("trigger") and re.search(d["trigger"], t)) or (d.get("head") and re.search(d["head"], head))]
 
 
 def needs_electronics(blocks: list[str]) -> bool:

@@ -57,6 +57,18 @@ class Ctx:
         self.assumptions: list[dict] = []
         self.not_grounded: list[dict] = []
         self.subs: list[dict] = []
+        self.picker = None                     # benchwright.picker.Picker, set by the pipeline
+        self.pick_sources = None               # a subset of the picker's sources while exploring options
+        self.lift = None                       # the lift design, when the build lifts itself
+
+    def buy(self, sub: dict, rs, extra=None):
+        """A specific product for a requirement set, with proof (benchwright.picker), or a generic, unverified
+        pick when this run has no part lookup."""
+        if self.picker is None:
+            from ...picker import Pick
+            return Pick(role=rs.role, reqset=rs.to_dict(), listing=None, proof=[], qty=rs.qty,
+                        status="generic, unverified", notes=["no part lookup in this run"])
+        return self.picker.pick(rs, extra, self.pick_sources)
 
     def assume(self, key: str, value, unit: str, why: str, source: str = "") -> float:
         """A value the tool needs: the planner's argument for it when the planner gave one that passed its gate
@@ -126,6 +138,37 @@ def add_part(sub: dict, role: str, p: dict, qty: float = 1, why: str = "", insid
                                       "battery_holder", "misc", "sensor_board")
     if inside and p.get("dims_mm"):
         sub["inside"].append(line)
+    return line
+
+
+def add_pick(ctx: "Ctx", sub: dict, pk, inside: bool = False, to_run: bool = False) -> dict:
+    """A part line from a picker result: the specific listing (name, shop, price, link, read date) with the proof
+    for every requirement, or a generic, unverified line that says what to buy and why nothing proved it."""
+    from ...picker import extract as PX
+    from ...picker import Listing
+    rs = pk.reqset
+    if pk.listing:
+        L = Listing.from_dict(pk.listing)
+        specs = PX.read(L)
+        mass = (PX.number(specs.get("mass_g")) or [None])[0]
+        rec = {"id": "pick-" + re.sub(r"[^a-z0-9]+", "-", (L.shop + " " + L.title).lower()).strip("-")[:60],
+               "name": f"{L.title} ({L.shop})", "family": rs["role"], "price_usd": L.price_usd,
+               "price_source": L.url, "datasheet": L.url, "mass_g": mass, "dims_mm": None, "specs": {},
+               "read": L.read_at, "pick": pk.to_dict()}
+        why = rs.get("does", "") + ("; " + "; ".join(pk.notes) if pk.notes else "")
+        line = add_part(sub, rs["role"], rec, pk.packs, why, inside=inside)
+        line["qty_used"] = rs["qty"]
+    else:
+        want = "; ".join(r["key"] + " " + r["op"] + " " + str(r["value"]) for r in rs["reqs"] if r.get("must", True))
+        rec = {"id": "generic-" + re.sub(r"[^a-z0-9]+", "-", rs["role"].lower()), "family": "spec",
+               "name": f"generic, unverified: any {rs['role']} with {want}", "price_usd": None,
+               "price_source": "no listing proved every requirement", "specs": {}, "dims_mm": None,
+               "pick": pk.to_dict()}
+        line = add_part(sub, rs["role"], rec, rs["qty"], rs.get("does", "") + "; " + "; ".join(pk.notes),
+                        inside=False)
+        ctx.design.check(f"SEL-PICK-{re.sub(r'[^A-Z0-9]+', '-', rs['role'].upper())[:20]}", False,
+                         f"{sub['name']}: {rs['role']}: " + "; ".join(pk.notes), "selection", severity="warn")
+    line["to_run"] = to_run
     return line
 
 
@@ -1100,11 +1143,61 @@ def size_heater(ctx: Ctx, sub: dict) -> None:
                                          f"radiation); heater sized at {need_w:.1f} W", "selection")
 
 
+def size_navigation(ctx: Ctx, sub: dict) -> None:
+    from ...picker import Req, ReqSet
+    sub.setdefault("serial", []).append("GNSS receiver")
+    rs = ReqSet("GNSS receiver", "M10 GPS module compass",
+                [Req("gnss", "has_all", ["gps", "compass"], "", "position for position hold and return home, and a "
+                     "compass for heading", "rules/firmware.json position_hold"),
+                 Req("mass_g", ">=", 0.1, "g", "its mass goes into the all-up mass", "mass loop")],
+                qty=1, does="tells the flight controller where it is and which way it points")
+    add_pick(ctx, sub, ctx.buy(sub, rs))
+
+
+def size_radio_link(ctx: Ctx, sub: dict) -> None:
+    from ...picker import Req, ReqSet
+    sub.setdefault("serial", []).append("radio receiver")
+    rx = ReqSet("radio receiver", "ELRS 2.4GHz receiver",
+                [Req("protocol", "has_any", ["elrs", "crsf"], "", "a serial (CRSF) link the flight controller reads",
+                     "listing"),
+                 Req("mass_g", ">=", 0.1, "g", "its mass goes into the all-up mass", "mass loop", must=False)],
+                qty=1, does="receives the pilot's stick commands")
+    add_pick(ctx, sub, ctx.buy(sub, rx))
+    tx = ReqSet("radio transmitter", "ELRS radio transmitter controller",
+                [Req("protocol", "has_any", ["elrs"], "", "the same protocol as the receiver", "receiver")],
+                qty=1, does="the handheld controller the pilot flies with (needed to operate the receiver)")
+    add_pick(ctx, sub, ctx.buy(sub, tx), to_run=True)
+
+
+def size_grip(ctx: Ctx, sub: dict) -> None:
+    from ...picker import Req, ReqSet
+    m = ctx.spec.value("load_kg") or ctx.assume("grip_mass_kg", 0.1, "kg", "no object mass in the request")
+    mu = ctx.assume("grip_mu", 0.5, "1", "rubber-padded jaws on dry plastic or metal (Monkman et al. give ~0.5-0.8; "
+                                         "the low end is used)")
+    acc = ctx.assume("grip_accel", 3.0, "m/s^2", "the build accelerates up to 3 m/s^2 while carrying")
+    arm = ctx.assume("grip_arm_m", 0.07, "m", "jaw contact 70 mm from the servo axis")
+    g = ctx.calc("machine_elements.friction_grip_force", {"mass": f"{m} kg", "friction_coefficient": mu,
+                                                          "acceleration": f"{acc} m/s^2", "lever_arm": f"{arm} m"})
+    need = (g or {}).get("actuator_torque_kgcm")
+    if need is None:
+        ctx.design.check("SEL-GRIP", False, f"{sub['name']}: the grip force could not be computed", "selection")
+        return
+    sub["numbers"].update({"grip_force_n": round(g["grip_force"], 2), "servo_torque_need_kgcm": round(need, 2)})
+    rs = ReqSet("gripper servo", f"metal gear servo {max(5, math.ceil(need))}kg",
+                [Req("torque_kgcm", ">=", round(need, 2), "kgf*cm", "closes the jaws hard enough that friction holds "
+                     "the heaviest object while moving", "machine_elements.friction_grip_force"),
+                 Req("mass_g", ">=", 1, "g", "its mass goes into the all-up mass", "mass loop")],
+                qty=1, does="opens and closes the claw")
+    add_pick(ctx, sub, ctx.buy(sub, rs))
+    sub["pins"].append({"type": "pwm", "n": 1, "device": "gripper servo", "logic_v": 3.3})
+
+
 SIZERS = {"heater": size_heater, "rotary_axis": size_rotary, "linear_axis": size_linear, "positioner": size_positioner,
           "wheel_drive": size_wheel_drive, "sensing": size_sensing, "weighing": size_weighing,
           "imaging": size_imaging, "illumination": size_illumination, "display": size_display,
           "user_input": size_user_input, "alert": size_alert, "timekeeping": size_timekeeping,
-          "storage": size_storage, "fluid_pump": size_pump, "fan": size_fan, "ammo": size_ammo}
+          "storage": size_storage, "fluid_pump": size_pump, "fan": size_fan, "ammo": size_ammo,
+          "navigation": size_navigation, "radio_link": size_radio_link, "grip": size_grip}
 
 
 # ------------------------------------------------------------------------------------------------ controller
@@ -1420,12 +1513,23 @@ def run(ctx: Ctx, items: list[dict]) -> list[dict]:
             ctx.cur = sub
             size_launcher(ctx, sub, ammo)
     for sub in subs:
+        if sub["block"] == "lift":
+            ctx.cur = sub
+            from .lift import size_lift
+            size_lift(ctx, sub)
+    for sub in subs:
         if sub["block"] == "controller":
             ctx.cur = sub
+            if ctx.lift is not None:
+                sub["notes"].append("the lift's flight controller is the controller")
+                continue
             size_controller(ctx, sub)
     for sub in subs:
         if sub["block"] == "power":
             ctx.cur = sub
+            if ctx.lift is not None:
+                sub["notes"].append("the lift's flight battery powers everything; the flight controller makes 5 V")
+                continue
             size_power(ctx, sub)
     ctx.subs = subs
     return subs

@@ -69,9 +69,21 @@ def rule_breakdown(spec, archetype: dict | None) -> list[dict]:
         items.append(_item("clock", "timekeeping", BK.BLOCKS["timekeeping"]["does"],
                            "rules: it runs at set times of day", True))
         have.add("timekeeping")
+    if "lift" in have:                                 # general rules for anything that lifts itself
+        if "radio_link" not in have:
+            items.append(_item(BK.BLOCKS["radio_link"]["title"], "radio_link", BK.BLOCKS["radio_link"]["does"],
+                               "rules: anything that flies needs a manual control link (ArduPilot: an RC transmitter "
+                               "is required for safe flight)", True))
+            have.add("radio_link")
+        # its frame is the lift's bought frame and its electronics sit on the frame's stack: no printed structure
+        # or enclosure unless the request asks for one by name
+        items = [i for i in items if i["block"] not in ("structure", "enclosure") or i["origin"] != "rules: request words"]
+        have = {i["block"] for i in items}
     if BK.needs_electronics(list(have)):
         for b, why in (("controller", "something reads the sensors and drives the motors"),
                        ("power", "the electronics need a supply"), ("enclosure", "the electronics need a box")):
+            if b == "enclosure" and "lift" in have:
+                continue
             if b not in have:
                 items.append(_item(BK.BLOCKS[b]["title"], b, BK.BLOCKS[b]["does"], f"rules: {why}", True))
                 have.add(b)
@@ -155,6 +167,8 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
             have = {r["block"] for r in final}
             for b, why in (("controller", "the model's electronics need a controller"),
                            ("power", "the electronics need a supply"), ("enclosure", "the electronics need a box")):
+                if b == "enclosure" and "lift" in have:
+                    continue
                 if b not in have:
                     final.append(_item(BK.BLOCKS[b]["title"], b, BK.BLOCKS[b]["does"], f"rules: {why}", True))
     check = SRC.validate(spec.title, final, archetype, online)
