@@ -77,6 +77,23 @@ class Functions(unittest.TestCase):
         s, _ = build_spec("a camera drone under 300 g that records video")
         self.assertIn("imaging", [i["block"] for i in rule_breakdown(s)])
 
+    def test_the_model_cannot_add_the_payload_back(self):
+        from benchwright.design.general.breakdown import breakdown
+        from benchwright.design.general.spec import build_spec
+
+        class Model:
+            def ask_json(self, *a, **kw):
+                return {"subassemblies": [{"block": "lift", "name": "quadcopter", "purpose": "flies"},
+                                          {"block": "imaging", "name": "camera module", "purpose": "films"}]}
+
+        class Ledger:
+            def emit(self, *a, **kw):
+                pass
+        s, _ = build_spec("a camera drone that carries a 300 g camera for 20 minutes, with GPS")
+        bd = breakdown(s, Model(), Ledger(), online=False)
+        self.assertNotIn("imaging", [i["block"] for i in bd["items"]])
+        self.assertTrue(any("payload" in n for n in bd["notes"]))
+
     def test_flying_builds_get_a_control_link_by_rule(self):
         from benchwright.design.general.breakdown import rule_breakdown
         from benchwright.design.general.spec import build_spec
