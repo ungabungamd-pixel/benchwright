@@ -188,7 +188,7 @@ def choose(ctx, sub: dict, role: str, query: str, test=None, what: str = "", sta
     rank = (lambda L, specs: key(record(L, specs, role))) if key else None
     pk = ctx.buy(sub, rs, extra, rank=rank)
     sub.setdefault("screens", []).append({"what": what or role, "rows": [
-        {"id": s.get("url"), "name": f"{s.get('title')} ({s.get('shop')})", "price_usd": s.get("price"),
+        {"id": s.get("url"), "name": f"{product_name(s.get('title') or '')} ({s.get('shop')})", "price_usd": s.get("price"),
          "ok": s.get("ok"), "detail": "; ".join(s.get("failed") or []) or "passes"} for s in pk.screened]})
     if not pk.listing:
         if generic:

@@ -22,7 +22,7 @@ from typing import Callable
 
 from . import extract as X
 from .cache import Cache
-from .model import Listing, Pick, Req, ReqSet, Value
+from .model import Listing, Pick, Req, ReqSet, Value, product_name
 
 TOL = 1e-6
 PROOF_SEARCHES = 8          # searches for other listings of the same product, per part per source
@@ -359,6 +359,6 @@ class Picker:
         for r in rows:
             if r["ok"] and str(r["value"]).startswith("choose the") and r.get("chooses", True):
                 pk.notes.append(f"{r['key']}: {r['value']}")
-        self._emit("pick", role=rs.role, status=pk.status, shop=L.shop, title=L.title, price=L.price_usd,
+        self._emit("pick", role=rs.role, status=pk.status, shop=L.shop, title=product_name(L.title), price=L.price_usd,
                    packs=packs, total=pk.total, url=L.url, candidates=len(cands), passed=len(passing))
         return pk
