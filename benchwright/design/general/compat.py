@@ -109,7 +109,9 @@ def fit(ctx, slots: list[dict], record: bool = False) -> list[dict]:
             for sb in [s for s in slots if s is not sa and re.search(rule["b"]["roles"], s["role"])]:
                 if not (sa["pk"] is not None and sa["pk"].listing and sb["pk"] is not None and sb["pk"].listing):
                     continue
-                results.append(_one(ctx, rule, sa, sb, slots))
+                r = _one(ctx, rule, sa, sb, slots)
+                if r is not None:
+                    results.append(r)
     if record:
         _record(ctx, results)
     return results
@@ -121,6 +123,8 @@ def _name(pk) -> str:
 
 def _one(ctx, rule, sa, sb, slots) -> dict:
     av, bv = _vals(sa["pk"], rule["a"]), _vals(sb["pk"], rule["b"])
+    if rule.get("only_if_stated") and not (av if rule["only_if_stated"] == "a" else bv):
+        return None                                    # a limit the part may state; when it does not, nothing to fit
     res = {"rule": rule["id"], "what": rule["what"], "a": sa["role"], "b": sb["role"], "a_part": _name(sa["pk"]),
            "b_part": _name(sb["pk"]), "a_values": av, "b_values": bv, "key": rule["a"]["key"]}
     if av and bv and relate(rule["op"], av, bv):
