@@ -432,9 +432,10 @@ All work branches from `main`, with one branch and one PR per phase, in small co
 2. Add the function and rule data model and loader (`benchwright/rules/`), and move the general path's per-block
    triggers into it.
 3. Add the new engcalc calculators listed in section 4, each with a citation, a valid range and golden tests.
-4. Write the `lift`, `propel`, `drive`, `grip`, `navigate`, `link` and `structure` function files. Until Phase 2
-   lands, parts come from the existing `shop.py` live lookup, with lookup turned on for every run. No stored catalog
-   is a source of picks.
+4. Build the picker core early, since the new blocks cannot choose parts without it: requirement sets, the listing
+   and proof records, the run cache, and the Amazon reader (Phase 2, item 2), with proof across listings of the same
+   product (Phase 2, item 3). Then write the `lift`, `propel`, `drive`, `grip`, `navigate`, `link` and `structure`
+   function files on top of it. No stored catalog is a source of picks.
 5. Move firmware/config, harness, power-bus, mass-closure and the build-book generators into the shared harness.
 6. Remove the routing, then delete the drone, ground and archetype code once the regenerated examples match (after
    approval, see D5).
@@ -444,24 +445,39 @@ All work branches from `main`, with one branch and one PR per phase, in small co
 
 1. Requirement sets as data, produced by function rules.
 2. One adapter interface with these adapters:
-   - Shopify (robots-checked, sitemap-first, product `.json`);
+   - **Amazon, first.** A browser (Playwright driving the installed Edge) reads Amazon's public search and product
+     pages: title, price, availability, brand, part number, the bullet points and the "Technical Details" and
+     "Product information" tables. Rules:
+     - one search per part per run, at a human pace, cached;
+     - no log-in and no purchasing;
+     - no CAPTCHA solving and no disguising the browser. When Amazon shows a robot check, the run pauses, shows the
+       page in a visible window for the user to clear, and continues.
+
+     Tested 2026-11-30: a search returned 48 results with prices, and a product page gave price, stock, maker part
+     number, weight, rated current and power.
+   - Shopify hobby shops (sitemap-first, product `.json`);
    - schema.org product pages (Adafruit, Pololu, SparkFun, GetFPV);
    - DigiKey and Mouser APIs, when their keys are set;
-   - LCSC/JLCPCB;
-   - Amazon Product Advertising API, only when its keys are set. Otherwise only an Amazon search link is printed.
+   - LCSC/JLCPCB.
 
-   Every adapter identifies its user agent, honours robots.txt and `Crawl-delay`, backs off on `429`, and is cached
-   and replayable offline.
-3. The order of choice:
+   Every adapter is cached and replayable offline.
+3. **Proof across listings of the same product.** A spec the chosen listing does not state can be proved by another
+   listing of the same product: the same maker and the same model or part number, for example the maker's own page
+   or a hobby shop. The record names the listing and field each value came from. A spec no listing states still
+   fails.
+4. The order of choice:
    1. passes every requirement;
    2. in stock;
    3. lowest total cost, including shipping when the source states it;
    4. more requirements proved by stated values;
    5. shop name;
    6. product URL.
-4. Every pick records each requirement, the value the listing states and the field it came from. No match ⇒ the
+5. Every pick records each requirement, the value the listing states and the field it came from. No match ⇒ the
    requirement that failed and the shops it failed at, plus a line marked "generic, unverified".
-5. Compatibility checks after picking, re-picking on a mismatch.
+6. Compatibility checks after picking, re-picking on a mismatch.
+7. **Buying stays with the person.** The person clears any robot check, logs in and buys. Benchwright builds one
+   Amazon add-to-cart link for the whole parts list (Amazon's `cart/add.html?ASIN.1=...&Quantity.1=...` form), which
+   the person opens in their own browser and confirms; links for the other shops' carts likewise.
 
 ### Phase 3: a BOM a beginner can use (`phase-3/beginner-bom`)
 
@@ -498,7 +514,8 @@ lines) exists only for drones.
 - **Recommendation:** keep and generalise it, but in a later phase. Phase 1 picks bought controllers and power
   modules for every project.
 
-**D4. Shop search versus robots.txt.** `/search/suggest.json` is disallowed at RaceDayQuads, Adafruit, Pololu and
+**D4. Shop search versus robots.txt.** (Decided: Amazon is read through a browser at a human pace, with a person
+clearing robot checks, logging in and buying; the other shops sitemap-first.) `/search/suggest.json` is disallowed at RaceDayQuads, Adafruit, Pololu and
 SparkFun (section 2.6), so the current `shop.py` adapters don't respect robots.txt.
 
 - **Recommendation:** sitemap-first lookup for every shop. Prices, stock and specs are always read live from the
