@@ -23,6 +23,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from ...picker import Listing, Req, ReqSet, Value
+from ...picker.model import product_name
 
 RULES = Path(__file__).resolve().parents[2] / "rules"
 
@@ -130,7 +131,7 @@ def record(L: Listing, specs: dict, role: str) -> dict:
             s.setdefault("_standard", {})["ma_per_led_max"] = v["source"]
     dims = s.get("dims_mm") if isinstance(s.get("dims_mm"), list) and len(s.get("dims_mm")) == 3 else None
     slug = re.sub(r"[^a-z0-9]+", "-", (L.shop + " " + L.title).lower()).strip("-")[:60]
-    return {"id": "live-" + slug, "name": f"{L.title} ({L.shop})", "family": role, "price_usd": L.price_usd,
+    return {"id": "live-" + slug, "name": f"{product_name(L.title)} ({L.shop})", "family": role, "price_usd": L.price_usd,
             "price_source": L.url, "datasheet": L.url, "mass_g": s.get("mass_g"), "dims_mm": dims,
             "mount_holes": None, "specs": s, "read": L.read_at, "listing": L.to_dict()}
 

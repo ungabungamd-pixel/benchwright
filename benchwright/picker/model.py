@@ -99,5 +99,18 @@ class Pick:
         return asdict(self)
 
 
+def product_name(title: str) -> str:
+    """A listing's product name for the bill: its title without the compatibility tail shops add ("... Camera Module
+    for X and Y", "... Motor Compatible with Z"), when what is left still names the product (three words or more)."""
+    import re
+    t = re.sub(r"\s+", " ", title or "").strip()
+    m = re.search(r"\s(?:for|compatible with|fits|works with)\s", t, re.I)
+    if m:
+        head = t[:m.start()].rstrip(" ,-–|/")
+        if len(head.split()) >= 3:
+            return head
+    return t
+
+
 def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())

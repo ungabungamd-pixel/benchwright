@@ -12,6 +12,7 @@ from ..doc import ACCENT, BAD, GOOD, MUTED, WARN, Doc
 from ..render import Item, _box, _mesh, draw
 from . import electrical as EL
 from . import review as RV
+from ...picker.model import product_name
 
 COLORS = ["#e2553b", "#2f6fd6", "#f2b134", "#1f8f4e", "#9b51e0", "#ff8a1f", "#2d9cdb", "#c0392b"]
 
@@ -358,7 +359,7 @@ def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
         if "amazon.com" in (lst.get("url") or "") and lst.get("item_id"):
             amazon.append((lst["item_id"], int(p["qty"])))
         buy = lst.get("checkout_url") or lst.get("url")
-        L.append(f"### {rs['role']}: {lst['title']}")
+        L.append(f"### {rs['role']}: {product_name(lst['title'])}")
         L.append("")
         L.append(f"- **Buy:** {p['qty']:g} x {_money(lst.get('price_usd'))} at {lst['shop']}, read "
                  f"{(lst.get('read_at') or '')[:10]}: [product page]({lst['url']})"
