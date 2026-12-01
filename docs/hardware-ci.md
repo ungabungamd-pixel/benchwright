@@ -24,7 +24,7 @@ All three are in the package's `01_writeup/` folder too.
 | parts | every bought part is a live listing that proves each requirement it was bought for; a part no listing proves is a failure, and a value the design needed that the listing does not state is a warning | `design/general/live.py` and the part picker |
 | fit | bought parts fit each other: plugs, stack patterns, pack voltage, radio protocol, driver current, supply range, sensor bus | `rules/compat.json` (`SEL-FIT-*`) |
 | electrical | the electrical rule check: supply range, rail current against the source derated, logic levels both ways, a switching stage for every motor, pump, fan, solenoid and heater, driver current, pins, I2C addresses, lithium protection, connector and wire ratings, runtime | `rules/electrical.json` (`ERC-*`) |
-| mechanical | printed parts are single solids, fit the printer bed, keep their walls, clear the boards and each other; holes land on standoffs | `design/general/review.py` (`REV-*`) |
+| mechanical | printed parts are single solids, fit the printer bed, keep their walls, clear the boards and each other; holes land on standoffs; a printed part that carries a motor, fan or pump stays clear of every frequency it excites | `design/general/review.py`, `vib.py` and `rules/vibration.json` (`REV-*`) |
 | firmware | the firmware is written for the controller bought, and compiles when `arduino-cli` and the board's core are installed (otherwise the stage says it did not run) | `design/general/electrical.py` |
 | record | every listing the run read is recorded, and the model's answers, so a replay rebuilds the same design | the run's `lookups.jsonl` and `cassette.jsonl` |
 
@@ -72,6 +72,8 @@ the board it was written for.
 | `rules/actuators.json` | how each actuator kind is sized (stepper, geared stepper, DC gear motor, servo, linear actuator, solenoid, pump, fan, heater, brushless with propeller) and the margins, with reasons |
 | `rules/components.json` | building blocks a standard sets: ball bearing series and their static ratings, wood screw diameters, clearance holes, wire ampacity, connector ratings, GT2 belt pitch, the I2C address each common chip answers at, LED current |
 | `rules/compat.json` | how two bought parts must fit each other |
-| `rules/roles.json` | what each bought part's listing must and must not be (a load-cell amplifier is a board, not a bare chip) |
+| `rules/roles.json` | what each bought part's listing must and must not be (a load-cell amplifier is a board, not a bare chip), and the plain sentence the parts list gives for it |
+| `rules/vibration.json` | what each vibration source excites (shaft speed, a stepper's full-step rate, a fan's blade-pass) and the separation margin |
+| `rules/needs.json` | what the build needs before it can be used: parts bought to run it (the USB cable that fits the board's socket) and the tools for the bench |
 
 Each is data: a rule changes by editing its file, and every design after that is checked against the change.

@@ -1,0 +1,17 @@
+{
+ "_about": "Stiffness near a vibration source. A printed part that carries a motor, fan or pump must not have its first natural frequency near a frequency that source excites, or it resonates: the part shakes, the motor loses steps, a camera blurs. The part's shape says how it holds the source (span, section, support) and engcalc gives its first natural frequency with the carried mass, from the filament's as-printed modulus. The check fails when that frequency is within the separation margin of an excitation at the running speed, and names a stiffer filament that would clear it.",
+ "separation": 0.2,
+ "separation_why": "keep a structure's natural frequencies at least 20 % away from every excitation frequency at the operating speed, so it cannot resonate (the common resonance-avoidance margin; Harris' Shock and Vibration Handbook, ch. 1)",
+ "excitations": {
+  "motor_stepper": {"shaft": true, "full_step": true,
+                    "why": "a stepper excites at its shaft speed and at its full-step rate (its torque ripples each step), the classic stepper resonance (Oriental Motor, stepper motor resonance notes)"},
+  "stepper_geared": {"shaft": true, "full_step": true, "geared": true,
+                     "why": "the motor inside steps at the output speed times its gear ratio"},
+  "motor_dc_gear": {"shaft": true, "why": "an unbalanced rotor excites once per turn"},
+  "linear_actuator": {"shaft": false, "why": "a screw actuator's motor is inside its housing"},
+  "fan": {"shaft": true, "blade_pass": true, "blades": 7,
+          "why": "a fan excites at its speed and at its blade-pass frequency (speed x blades); 7 blades taken when the listing states none, the count of most small DC fans"},
+  "pump": {"shaft": true, "why": "a pump's rotor excites once per turn"}
+ },
+ "imu_isolation": "a flight controller's gyro on a frame with spinning propellers is soft-mounted (rubber grommets on its stack screws), or motor vibration reads as motion (ArduPilot docs: vibration isolation)"
+}
