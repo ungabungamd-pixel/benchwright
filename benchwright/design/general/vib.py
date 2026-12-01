@@ -53,9 +53,9 @@ def excitations(sub: dict, line: dict) -> list[tuple[str, float]]:
 
 
 def _fn(ctx, mat_key: str, c: dict, mass_kg: float, part_mass_kg: float) -> float | None:
-    from .housing import material_props
-    m = material_props(ctx, mat_key)
-    e = m.get("E")
+    fil = K.filaments()                             # the filament's as-printed values from engcalc's table
+    eng = fil.get(mat_key, fil["petg"])["engcalc"]
+    e = (ctx.calc("materials.filament_properties", {"material": eng}) or {}).get("tensile_modulus_xy")
     if not e:
         return None
     i = c["width_mm"] * c["thickness_mm"] ** 3 / 12.0
