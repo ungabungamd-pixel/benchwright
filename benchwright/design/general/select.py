@@ -164,13 +164,12 @@ def add_part(sub: dict, role: str, p: dict, qty: float = 1, why: str = "", insid
 def add_pick(ctx: "Ctx", sub: dict, pk, inside: bool = False, to_run: bool = False) -> dict:
     """A part line from a picker result: the specific listing (name, shop, price, link, read date) with the proof
     for every requirement, or a generic, unverified line that says what to buy and why nothing proved it."""
-    from ...picker import extract as PX
     from ...picker import Listing
     rs = pk.reqset
     if pk.listing:
         L = Listing.from_dict(pk.listing)
-        specs = PX.read(L)
-        mass = (PX.number(specs.get("mass_g")) or [None])[0]
+        from ...picker.pick import proven
+        mass = proven(pk, "mass_g")                    # its own listing, else another listing of the same product
         rec = {"id": "pick-" + re.sub(r"[^a-z0-9]+", "-", (L.shop + " " + L.title).lower()).strip("-")[:60],
                "name": f"{L.title} ({L.shop})", "family": rs["role"], "price_usd": L.price_usd,
                "price_source": L.url, "datasheet": L.url, "mass_g": mass, "dims_mm": None, "specs": {},
