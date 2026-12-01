@@ -6,7 +6,6 @@ Start with [Getting started](getting-started.md), then read whichever of these y
 |---|---|
 | [Overview](overview.md) | know what Benchwright is in one page |
 | [The general path](general-path.md) | see how any other project (a slingshot, a 3D scanner, a weather station) is broken down, sized, drawn and checked, and the learned formula table |
-| [Ground vehicles](ground-vehicles.md) | see how an RC car request is handled, and the rules added for ground vehicles |
 | [Getting started](getting-started.md) | install Lemonade and Benchwright, pick a profile, run a design, read the outputs |
 | [How it works](how-it-works.md) | understand the roles, the models, the gates, and what they did with real answers |
 | [Value sources](value-sources.md) | know where a number, limit, part or price comes from, or which values are assumptions |

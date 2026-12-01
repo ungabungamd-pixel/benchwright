@@ -1,18 +1,16 @@
 # MCP tools reference
 
-`benchwright mcp` serves engcalc (857 cited calculators and 126 lookup tables) and the drone design pipeline as an
-MCP server. Any MCP client can call these tools: a chat app backed by a Lemonade model, Claude Code, OpenCode,
-Codex, Junie, Cursor or VS Code. The client's own model reads the request and decides which tool to call. The
-tools do the engineering. **None of the tools calls Lemonade or needs a GPU.** One tool, `design_carts`, needs the
-web.
+`benchwright mcp` serves engcalc (862 cited calculators and 125 lookup tables) and the design pipeline as an MCP
+server. Any MCP client can call these tools: a chat app backed by a Lemonade model, Claude Code, OpenCode, Codex,
+Junie, Cursor or VS Code. The client's own model reads the request and decides which tool to call. The tools do the
+engineering. **None of the tools calls Lemonade, needs a GPU or needs the web.**
 
-**One entry tool.** At connect the server shows only `design_hardware(request, electronics="auto",
-mechanical="auto")`. It first asks whether the message is a request to design something physical
-(`benchwright/intent.py`: it must name a physical thing and ask for one to be made; questions and plain chat are not):
-if not, it returns `{"intent": "chat", "built": false}` at once and builds nothing. If it is, it designs the project
-through whichever path its words call for (drone, RC vehicle or the general path), returns the cost, every requirement
-with pass or fail, the failed checks and the package folder, and then registers the tools below and tells the client the
-tool list changed. Set `BENCHWRIGHT_MCP_ALL=1` to show every tool from the start.
+**One entry tool.** At connect the server shows only `design_hardware(request)`. It first asks whether the message
+is a request to design something physical (`benchwright/intent.py`: it must name a physical thing and ask for one to
+be made; questions and plain chat are not): if not, it returns `{"intent": "chat", "built": false}` at once and
+builds nothing. If it is, it designs the project through the one design path, returns the cost, every requirement
+with pass or fail, the failed checks and the package folder, and then registers the tools below and tells the client
+the tool list changed. Set `BENCHWRIGHT_MCP_ALL=1` to show every tool from the start.
 
 **Off switch.** `benchwright bench off` writes `{"enabled": false}` to `~/.benchwright/settings.json`
 (`BENCHWRIGHT_SETTINGS` overrides the path); the server then shows no tools at all. `benchwright bench on` turns them
@@ -29,13 +27,13 @@ run folders are shown as `$BENCHWRIGHT_RUNS/...`.
 
 | Tool | What it does | Needs |
 |---|---|---|
+| [`design_hardware`](#design_hardware) | The entry tool: checks the message asks for something physical, then designs it | CadQuery and the design extras |
 | [`calc_search`](#calc_search) | Find calculators and lookup tables for a task in plain words | nothing |
 | [`calc_run`](#calc_run) | Run one calculator or table lookup with inputs given as `"value unit"` strings | nothing |
 | [`bracket_check`](#bracket_check) | Strength and deflection check of a rectangular cantilever bracket with an end load | nothing |
-| [`design_spec`](#design_spec) | Read a drone request into a design spec with fixed rules | nothing |
-| [`design_run`](#design_run) | Design a buildable drone: parts, CAD, power board, harness, checks, build book | CadQuery and the design extras; the web only with `carts: true` |
-| [`design_why`](#design_why) | Why each bought part of a finished run was chosen, and the requirement trace | a finished run |
-| [`design_carts`](#design_carts) | One checked cart link or upload file per shop for a finished run | a finished run and the web |
+| [`design_spec`](#design_spec) | Read a request into its stated requirements and the sub-assemblies the rules break it into | nothing |
+| [`design_run`](#design_run) | Design any project from a request: requirements, sizing, parts, CAD, checks, wiring, firmware, build book | CadQuery and the design extras |
+| [`design_why`](#design_why) | The parts of a finished run, the requirement trace and the assumptions | a finished run |
 | [`design_checks`](#design_checks) | Every check of a finished run with pass or fail, value and limit | a finished run |
 | [`design_bom`](#design_bom) | Bill of materials of a finished run with totals | a finished run |
 | [`design_explain`](#design_explain) | The engcalc calculations behind a finished run, filtered by topic | a finished run |
@@ -44,7 +42,7 @@ Other sections: [Starting the server](#starting-the-server), [Registering it wit
 [Client config example](#client-config-example), [Listing the tools yourself](#listing-the-tools-yourself),
 [Calling tools from a script](#calling-tools-from-a-script), [How results and errors come back](#how-results-and-errors-come-back),
 [engcalc calculator domains](#engcalc-calculator-domains), [Environment variables](#environment-variables),
-[Known issues](#known-issues).
+[Notes](#notes).
 
 ## Starting the server
 
@@ -92,11 +90,11 @@ INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
 Stop it with Ctrl+C. The server name it reports to clients is `benchwright-engcalc`, and it sends these
 instructions to the client at startup:
 
-> Engineering calculators with citations, and a drone design pipeline. For a calculation, call calc_search first,
-> then calc_run with the id it returns, giving every input as a string with its unit; never do arithmetic yourself.
-> For 'design me a drone that ...': call design_spec with the request, correct any field the request states
-> differently, then design_run with that spec. Read the result's checks; design_explain shows the calculation
-> behind any number.
+> Benchwright designs physical hardware projects. Call design_hardware only when the user asks for something
+> physical to be designed or built (a drone, a slingshot, a weather station ...); for anything else answer as normal
+> chat and call no tool. design_hardware checks the intent itself and builds nothing for plain chat. After a design
+> runs, more tools appear: calc_search and calc_run for any calculation (give every input as a string with its unit;
+> never do arithmetic yourself), and design_why, design_checks, design_bom, design_explain for the finished run.
 
 To change the name, the instructions or the defaults, edit `INSTRUCTIONS`, `build_server()` and `main()` in
 `benchwright/mcp_server.py`, and the `mcp` parser in `benchwright/cli.py`.
@@ -124,7 +122,7 @@ options:
 
 | Option | Meaning |
 |---|---|
-| `--target NAME` | Write only this agent's config. Repeat it for more than one. Without it, every target whose file or folder exists is written (see [Known issues](#known-issues) for `claude`). |
+| `--target NAME` | Write only this agent's config. Repeat it for more than one. Without it, every target whose file or folder exists is written (see [Notes](#notes) for `claude`). |
 | `--target print` | Print a JSON entry and a TOML block to paste into any other client. Writes nothing. |
 | `--dry-run` | Say what would change and write nothing. |
 | `--command "CMD"` | The command line the client runs to start the server. Default: the Python running `benchwright install`, with `-m benchwright mcp`, so it works inside a virtual environment without `benchwright` on `PATH`. |
@@ -268,15 +266,17 @@ asyncio.run(main())
 '
 ```
 
-Names only:
+Names only, at connect and with every tool shown (`reveal_all=True` does what `BENCHWRIGHT_MCP_ALL=1` does):
 
 ```
 $ python -c '
 import asyncio
 from benchwright.mcp_server import build_server
 print([t.name for t in asyncio.run(build_server().list_tools())])
+print([t.name for t in asyncio.run(build_server(reveal_all=True).list_tools())])
 '
-['calc_search', 'calc_run', 'bracket_check', 'design_spec', 'design_run', 'design_why', 'design_carts', 'design_checks', 'design_bom', 'design_explain']
+['design_hardware']
+['design_hardware', 'calc_search', 'calc_run', 'bracket_check', 'design_spec', 'design_run', 'design_why', 'design_checks', 'design_bom', 'design_explain']
 ```
 
 `tests/test_mcp.py` checks this same list, so a new tool needs a line there too.
@@ -291,7 +291,7 @@ import asyncio, json, sys
 from benchwright.mcp_server import build_server
 
 async def main():
-    s = build_server()
+    s = build_server(reveal_all=True)
     r = await s.call_tool(sys.argv[1], json.loads(sys.argv[2]))
     content = r.content if hasattr(r, "content") else r[0] if isinstance(r, tuple) else r
     print(content[0].text)
@@ -314,7 +314,7 @@ from mcp.client.stdio import stdio_client
 
 async def main():
     params = StdioServerParameters(command=sys.executable, args=["-m", "benchwright", "mcp"],
-                                   env=dict(os.environ), cwd=os.getcwd())
+                                   env=dict(os.environ, BENCHWRIGHT_MCP_ALL="1"), cwd=os.getcwd())
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as s:
             await s.initialize()
@@ -327,7 +327,7 @@ asyncio.run(main())
 
 ```
 $ python stdio_client.py
-['calc_search', 'calc_run', 'bracket_check', 'design_spec', 'design_run', 'design_why', 'design_carts', 'design_checks', 'design_bom', 'design_explain']
+['design_hardware', 'calc_search', 'calc_run', 'bracket_check', 'design_spec', 'design_run', 'design_why', 'design_checks', 'design_bom', 'design_explain']
 {"ok": true, "tool": "calc_search", "query": "bolt torque for M8 preload", "match": "strong", "results": [{"id": "ma
 ```
 
@@ -340,8 +340,8 @@ There are three kinds of failure:
 
 1. **Tool-level error inside a normal result.** `calc_search` and `calc_run` never raise. They return
    `{"ok": false, "error": {"code": ..., "message": ..., "fix": ...}, "next": ...}`. `bracket_check` returns
-   `"verdict": "NEEDS INPUT"`. `design_run` returns `{"error": ...}` for unknown spec fields. The MCP result is
-   not marked as an error in these cases, so the client's model reads the fix and calls again.
+   `"verdict": "NEEDS INPUT"`. `design_hardware` returns `{"intent": "chat", "built": false}` for a message that is
+   not a design request. The MCP result is not marked as an error in these cases, so the client's model reads the fix and calls again.
 2. **Argument validation error.** A missing required argument or a wrong type is rejected by the MCP layer before
    the tool runs. The client gets `isError: true` and a message such as:
    ```
@@ -352,7 +352,7 @@ There are three kinds of failure:
 3. **Exception in the tool.** For example a design tool given a run that does not exist, or `bracket_check` given
    `"120mm"` with no space. With mcp 2.x the client gets `isError: true` and only
    `Error executing tool <name>`; the real message and traceback go to the server's stderr. See
-   [Known issues](#known-issues).
+   [Notes](#notes).
 
 ### engcalc error codes
 
@@ -659,67 +659,67 @@ deflection 435.41 mm against a 3 mm limit).
 
 ## design_spec
 
-Read a drone request in plain English into a design spec, using fixed rules (no model). The client's model should
-check each field against the request and pass corrections to `design_run` as `spec`.
+Read a request in plain English into its stated requirements, using fixed rules (no model): each number the request
+gives, with the words it came from, the feature words, and the sub-assemblies the rules break it into, each with the
+rule behind it. It runs no sizing and builds nothing, so the client can read what a design will contain first.
 
-**Needs Lemonade:** no. **Needs the web:** no. Took about 1 s.
+**Needs Lemonade:** no. **Needs the web:** no. Takes well under a second.
 
 ### Inputs
 
 | Name | Type | Required | Default | Meaning |
 |---|---|---|---|---|
-| `request` | string | yes | | The request, e.g. `"a quadcopter that carries a 300 g camera for 20 minutes under $400"`. |
+| `request` | string | yes | | The request, e.g. `"a wall-mounted bike hook that holds a 15 kg bike"`. |
 
 ### Returns
 
-`{"spec": {...}, "notes": [str]}`. `spec` holds every field `design_run` accepts. `spec.source` says where each
-field came from (`"rules"` here; `"client"` after a `design_run` override).
+`{"spec": {...}, "notes": [str], "subassemblies": [{"name", "block", "origin"}]}`. `spec.needs` holds each stated
+requirement (`id`, `kind`, `value`, `unit`, `op`, `label`, the request words in `text`, and `source`); `spec.flags`
+holds the features asked for. `origin` says which rule put each sub-assembly in: the request's words, or a rule from
+`benchwright/rules/functions.json` with its reason.
 
-Example: `{"request": "a quadcopter that carries a 300 g camera for 20 minutes under $400"}`
+Example: `{"request": "a wall-mounted bike hook that holds a 15 kg bike"}`
 
 ```json
 {
   "spec": {
-    "request": "a quadcopter that carries a 300 g camera for 20 minutes under $400",
-    "kind": "multirotor",
-    "rotors": 4,
-    "use": "camera",
-    "payload_g": 300.0,
-    "payload_desc": "camera",
-    "payload_size_mm": [93.7, 66.9, 53.6],
-    "flight_time_min": 20.0,
-    "tw_target": 2.5,
-    "budget_usd": 400.0,
-    "max_diagonal_mm": null,
-    "prop_class_in": null,
-    "gps": false,
-    "fpv_camera": "none",
-    "frame_material": "pa-cf",
-    "printer_bed_mm": [256.0, 256.0, 256.0],
-    "altitude_m": 0.0,
-    "cells": null,
-    "style": "",
-    "gripper": false,
-    "payload_min_g": 0.0,
-    "grip_open_mm": 0.0,
-    "down_camera": false,
-    "allow": [],
-    "rejected": [],
-    "notes": [],
-    "source": {
-      "rotors": "rules",
-      "use": "rules",
-      "payload_g": "rules",
-      "payload_desc": "rules",
-      "flight_time_min": "rules",
-      "budget_usd": "rules"
-    }
+    "request": "a wall-mounted bike hook that holds a 15 kg bike",
+    "title": "wall-mounted bike hook",
+    "needs": [
+      {"id": "REQ-LOAD", "kind": "load_kg", "value": 15.0, "unit": "kg", "op": ">=",
+       "label": "Load it carries or holds", "text": "holds a 15 kg bike", "source": "rules"}
+    ],
+    "flags": ["wall"],
+    "budget_usd": null,
+    "source": {"title": "rules", "needs": "rules", "flags": "rules"},
+    "notes": []
   },
-  "notes": []
+  "notes": [],
+  "subassemblies": [
+    {"name": "frame or structure", "block": "structure",
+     "origin": "rules: request words; shape: a load hung on a wall needs a bracket and fixings into the wall"},
+    {"name": "wall fixings", "block": "fixings",
+     "origin": "rules: a load hung on a wall needs a bracket and fixings into the wall"}
+  ]
 }
 ```
 
-The rules live in `benchwright/design/spec.py` (`build_spec`).
+`{"request": "a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes"}` gives `REQ-LOAD`
+(0.2 kg) and `REQ-RUNTIME` (0.25 h), the `battery` flag, and these sub-assemblies:
+
+```json
+[
+  {"name": "lift", "block": "lift", "origin": "rules: request words"},
+  {"name": "navigation", "block": "navigation", "origin": "rules: request words"},
+  {"name": "gripper", "block": "grip", "origin": "rules: request words"},
+  {"name": "radio control link", "block": "radio_link",
+   "origin": "rules: anything that flies needs a manual control link (ArduPilot: an RC transmitter is required for safe flight)"},
+  {"name": "controller", "block": "controller", "origin": "rules: something reads the sensors and drives the motors"},
+  {"name": "power", "block": "power", "origin": "rules: the electronics need a supply"}
+]
+```
+
+The rules live in `benchwright/design/general/spec.py` (`build_spec`) and `breakdown.py` (`rule_breakdown`).
 
 ### Errors
 
@@ -727,134 +727,102 @@ None of its own beyond argument validation.
 
 ---
 
+## design_hardware
+
+The entry tool, and the only one shown at connect. It checks the message first (`intent.is_design_request`): a
+message that names nothing physical to make returns at once and builds nothing:
+
+```json
+{"intent": "chat", "why": "names nothing physical to make", "built": false,
+ "note": "Not a request to design something physical: answer it as normal chat."}
+```
+
+A design request runs exactly as [`design_run`](#design_run) and returns the same result, then registers every other
+tool and tells the client the tool list changed.
+
+| Name | Type | Required | Default | Meaning |
+|---|---|---|---|---|
+| `request` | string | yes | | The message, in plain English. |
+
+---
+
 ## design_run
 
-Design a buildable drone from a request. It sizes motors, props, ESCs and battery from the parts catalog with
-engcalc, places everything, draws a KiCad power board, models the printed frame in CadQuery, plans the wiring
-harness, loops on the real mass, checks balance, clearances and printability, writes firmware settings, can make
-variants, and writes a build book PDF. Through MCP it runs with no model (`llm=None`): the rule fallbacks make
-every choice that a Lemonade model would make in `benchwright design`.
+Design any hardware project from a request, through the one design path: the stated requirements, the
+sub-assemblies the request's functions call for, sizing with engcalc, a part for every bought role, CAD for the
+printed parts, geometry checks, wiring, firmware and a build book, packed into numbered folders and a zip.
 
-Every requirement stated in the request is a hard rule. If no design meets them all, the run stops before the
-build book and says which one fails, by how much, and the closest options.
+Through MCP it runs with no model (`llm=None`): the rule fallbacks make every choice that a Lemonade model would make
+in `benchwright design`, and every number comes from the request, engcalc or a listed default. Bought parts the part
+picker chooses are read from the shared listing cache (pages read in the last 24 hours, `BENCHWRIGHT_CACHE`); a role
+with no cached listing that proves every requirement is listed as "generic, unverified", with what to buy. Run
+`benchwright design --lookup` for live part lookups.
 
-**Needs Lemonade:** no. **Needs the web:** only with `carts: true`. **Needs:** CadQuery and the design extras
-(`pip install -e ".[cad]"`). **Time:** the tool description says about 30 seconds; the example below, with
-`optimise` and `manual` off, took 16 s on CPU.
+Every requirement stated in the request is a must-pass rule. When the design misses one, it still builds the closest
+design and reports the gap in `requirements` and in the run's `requirements_not_met.md`.
+
+**Needs Lemonade:** no. **Needs the web:** no. **Needs:** CadQuery and the design extras (`pip install -e ".[cad]"`).
+**Time:** the example below took about 5 s on CPU.
 
 ### Inputs
 
 | Name | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `request` | string | yes | | The request in plain English. |
-| `spec` | object or null | no | `null` | Fields to override from `design_spec`, e.g. `{"payload_g": 250, "gps": true}`. Any key other than the `design_spec` fields (except `request` and `source`) is refused. |
-| `optimise` | boolean | no | `true` | Also make and score the cheaper / better / sexier variants. |
-| `manual` | boolean | no | `true` | Write the step-by-step build book PDF. |
-| `run` | string or null | no | `null` | Name of the run folder under `$BENCHWRIGHT_RUNS`. Default: a timestamp plus the request, e.g. `20261128-101500-a-quadcopter-that-carries-a-300-g-camera`. An absolute path is used as is. |
-| `allow` | array of strings or null | no | `null` | Requirement ids to let go anyway, e.g. `["REQ-BUDGET"]`, or `"SCOPE"` for unrequested parts. Logged in the report. |
-| `carts` | boolean | no | `false` | Also build one cart per shop (each link checked when online). Needs the web. Never signs in or buys. |
 
-Allowed `spec` keys: `allow`, `altitude_m`, `budget_usd`, `cells`, `down_camera`, `flight_time_min`,
-`fpv_camera`, `frame_material`, `gps`, `grip_open_mm`, `gripper`, `kind`, `max_diagonal_mm`, `notes`,
-`payload_desc`, `payload_g`, `payload_min_g`, `payload_size_mm`, `printer_bed_mm`, `prop_class_in`, `rejected`,
-`rotors`, `style`, `tw_target`, `use`.
+The run folder is `$BENCHWRIGHT_RUNS/<timestamp>-<request words>`, e.g.
+`20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15`.
 
 ### Returns
 
 ```
-{"run": str (folder; the handle for the other design_ tools), "variant": str, "cost_usd": number,
- "mass_g": number, "flight_min": number, "thrust_to_weight": number,
- "parts": {role: part id}, "failed_checks": [{"id", "message"}] (severity "error" only),
- "scores": object or null (variant scores when optimise ran), "files": {key: path},
- "calculations": int (number of engcalc calls),
- "requirements": [{"id", "label", "source_text", "want", "measured", "ok", "allowed"}],
- "stopped": bool, "requirements_not_met": str (Markdown) or null,
- "out_of_scope": [{"field", "requirement", "was", "why"}],
- "carts": [{"shop", "total", "url", "file", "ok", "checked"}]}
+{"intent": "design", "built": true,
+ "run": str (folder; the handle for the other design_ tools), "cost_usd": number,
+ "requirements": [{"id", "label", "rule", "want", "measured", "ok", "gap"}],
+ "failed_checks": [{"id", "message"}] (severity "error" only),
+ "package": str (the numbered folders), "zip": str, "calculations": int (number of engcalc calls)}
 ```
 
-Example: `{"request": "a quadcopter that carries a 300 g camera for 20 minutes", "run": "doc-example",
-"optimise": false, "manual": false}` (`files` cut to three of its 29 keys):
+Example: `{"request": "a wall-mounted bike hook that holds a 15 kg bike"}`
 
 ```json
 {
-  "run": "$BENCHWRIGHT_RUNS/doc-example",
-  "variant": "base",
-  "cost_usd": 412.26,
-  "mass_g": 1584,
-  "flight_min": 22.5268,
-  "thrust_to_weight": 5.2437,
-  "parts": {"prop": "prop-13x4.4-cf", "motor": "mot-3508-580", "battery": "bat-6s-3000-lipo",
-            "esc": "esc-4in1-45a-30", "fc": "fc-f405-30"},
-  "failed_checks": [],
-  "scores": null,
-  "files": {
-    "board_kicad_pcb": "$BENCHWRIGHT_RUNS/doc-example/base/board/power_board.kicad_pcb",
-    "board_gerbers_zip": "$BENCHWRIGHT_RUNS/doc-example/base/fab/power_board/power_board_gerbers.zip",
-    "project_report_pdf": "..."
-  },
-  "calculations": 107,
+  "intent": "design",
+  "built": true,
+  "run": "$BENCHWRIGHT_RUNS/20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15",
+  "cost_usd": 16.44,
   "requirements": [
-    {"id": "REQ-PAYLOAD", "label": "Payload", "source_text": "that carries a 300 g camera",
-     "want": "at least 300 g", "measured": 2183.0, "ok": true, "allowed": false},
-    {"id": "REQ-FLIGHT-TIME", "label": "Flight time", "source_text": "g camera for 20 minutes",
-     "want": "at least 20 min", "measured": 22.5, "ok": true, "allowed": false},
-    {"id": "REQ-ROTORS", "label": "Number of rotors", "source_text": "a quadcopter",
-     "want": "4 rotors", "measured": 4, "ok": true, "allowed": false}
+    {"id": "REQ-LOAD", "label": "Load it carries or holds", "rule": ">= 15 kg", "want": null, "measured": 15.0,
+     "ok": true, "gap": null},
+    {"id": "REQ-WALL", "label": "Feature: wall", "rule": "present", "want": null, "measured": "yes", "ok": true,
+     "gap": null},
+    {"id": "FUNC-FRAME-OR-STRUCTURE", "label": "Function: frame or structure",
+     "rule": "printed parts that pass their strength and print checks", "want": null,
+     "measured": "printed wall hook (print on its side)", "ok": true, "gap": null}
   ],
-  "stopped": false,
-  "requirements_not_met": null,
-  "out_of_scope": [
-    {"field": "arm_tube", "requirement": "carbon fibre tube 16 x 14 mm, cut to 235 mm", "was": "$11",
-     "why": "on the bill of materials, but no requirement or physical need calls for it"}
-  ],
-  "carts": []
+  "failed_checks": [],
+  "package": "$BENCHWRIGHT_RUNS/20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15/benchwright_wall-mounted-bike-hook-holds-15",
+  "zip": "$BENCHWRIGHT_RUNS/20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15/benchwright_wall-mounted-bike-hook-holds-15.zip",
+  "calculations": 61
 }
 ```
 
-The other `files` keys were: `board_netlist`, `board_png`, `board_step`, `esc_kicad_pcb`, `esc_png`,
-`board_bom_jlc`, `board_cpl_jlc`, `board_schematic_pdf`, `board_layout_pdf`, `board_renderback_png`,
-`board_fab_notes`, `esc_gerbers_zip`, `esc_bom_jlc`, `esc_cpl_jlc`, `esc_schematic_pdf`, `esc_layout_pdf`,
-`esc_renderback_png`, `esc_fab_notes`, `board_report_pdf`, `firmware`, `design_json`, `render_iso`, `render_top`,
-`render_side`, `render_exploded`, `model_trace`. The run folder held `base/`, `calculations.jsonl`,
-`calculations.md`, `design.json`, `events.jsonl`, `model_trace.md`, `project_report.pdf` and `renders/`.
-
-A request it cannot meet, `"... for 20 minutes under $150"`, returns `"stopped": true` with:
-
-```json
-"failed_checks": [
-  {"id": "BUDGET", "message": "bill of materials $338 against the $150 budget in the request"},
-  {"id": "REQ-BUDGET", "message": "Total cost: you asked for at most $150 (\"under $150\"); this design has $338"}
-]
-```
-
-and `requirements_not_met` starting:
-
-```
-# No design meets every requirement
-
-Benchwright stopped before writing the build book, because it will not ship a design that breaks something you asked for. These are the requirements no design met:
-
-- **Total cost**: you asked for at most $150 ("under $150"). The closest design has $338, $188 over.
-```
-
-To keep that design anyway, call again with `"allow": ["REQ-BUDGET"]`. (The Markdown suggests the CLI flag
-`--allow REQ-BUDGET`, which is the same thing.)
+The run folder held `benchwright_wall-mounted-bike-hook-holds-15/` and its zip, `cad/`, `calculations.jsonl`,
+`calculations.md`, `design.json`, `events.jsonl`, `lookups.jsonl`, `manual/`, `model_trace.md`, `parts.md`,
+`project_report.pdf`, `renders/` and `report.md`. A build with electronics also gets `wiring.md` and `firmware/`;
+a build that flies gets its flight controller settings in `firmware/` with `setup.md`.
 
 ### Errors
 
-- Unknown `spec` key: a normal result, e.g.
-  `{"error": "unknown spec fields ['payload']; allowed: ['allow', 'altitude_m', ...]"}`.
-- Any exception inside the pipeline reaches the client as `Error executing tool design_run` (see
-  [How results and errors come back](#how-results-and-errors-come-back)).
+Any exception inside the pipeline reaches the client as `Error executing tool design_run` (see
+[How results and errors come back](#how-results-and-errors-come-back)).
 
 ---
 
 ## design_why
 
-Why each bought part of a finished run was chosen: what it is for, which stated requirement it serves (or which
-physical need), the alternatives and why they lost, and its margin. Also the requirement traceability table and
-anything dropped as out of scope.
+What a finished run is made of and why: each sub-assembly's parts (role, part, quantity, unit price and what it does),
+the requirement traceability table, and every value the design assumed with its reason.
 
 **Needs Lemonade:** no. **Needs the web:** no. Reads `design.json` in the run folder.
 
@@ -866,30 +834,40 @@ anything dropped as out of scope.
 
 ### Returns
 
-`{"parts": [{"ref", "part", "why", "serves", "derived", "alternatives", "margin"}], "requirements": [...same as
-design_run...], "derived_needs": [{"need", "why"}], "out_of_scope": [...]}`
+`{"parts": {sub-assembly: [{"role", "id", "name", "qty", "unit_price", "why"}]}, "requirements": [{"id", "label",
+"words", "rule", "measured", "unit", "by", "ok", "source"}], "assumptions": [{"key", "value", "unit", "why",
+"source"}]}`. `by` says what in the design satisfies the requirement. For a part the picker chose, `name` names the
+listing and its shop; the value each listing states for each requirement, and the field it came from, are in the
+run's `parts.md`.
 
-Example: `{"run": "doc-example"}` (two of the parts kept):
+Example: `{"run": "20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15"}` (the first requirement and two of the
+seven assumptions):
 
 ```json
 {
-  "parts": [
-    {"ref": "motor", "part": "3508 580 kv brushless motor",
-     "why": "With the 13 in carbon two-blade prop (13x4.4) and the 6S 3000 mAh LiPo 50C, the best-scoring set in the propulsion screen: it lifts the whole drone 5.2 times over and hovers 22.5 min.",
-     "serves": ["REQ-FLIGHT-TIME", "REQ-PAYLOAD"], "derived": null, "alternatives": [],
-     "margin": "+2.5 min over the 20 min asked"},
-    {"ref": "prop", "part": "13 in carbon two-blade prop (13x4.4)",
-     "why": "Matched to the motor in the same screen: the biggest prop the frame and the motor's current limit allow, because a bigger prop moving air slowly hovers on less power.",
-     "serves": ["REQ-FLIGHT-TIME", "REQ-PAYLOAD"], "derived": null, "alternatives": [], "margin": ""}
+  "parts": {
+    "frame or structure": [],
+    "wall fixings": [
+      {"role": "wood screws", "id": "screw-wood-8x1-rockler-100",
+       "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
+       "qty": 1, "unit_price": 11.99, "why": "two into the stud"}
+    ]
+  },
+  "requirements": [
+    {"id": "REQ-LOAD", "label": "Load it carries or holds", "words": "holds a 15 kg bike", "rule": ">= 15 kg",
+     "measured": 15.0, "unit": "kg", "by": "printed structure sized by beam bending; screws by withdrawal",
+     "ok": true, "source": "rules"}
   ],
-  "derived_needs": [
-    {"need": "airframe, motors, props, ESC, flight controller, battery", "why": "the minimum that flies"},
-    {"need": "receiver", "why": "you need a radio link to fly it and to stop it"},
-    {"need": "power board with a 5 V supply", "why": "the flight controller and accessories run on 5 V, the battery is 6S"},
-    {"need": "payload cradle", "why": "something to hang the payload from"}
+  "assumptions": [
+    {"key": "bracket_dynamic_factor", "value": 2.0, "unit": "1",
+     "why": "hanging a bike or bag drops it onto the hook: twice the static load", "source": ""},
+    {"key": "stud_specific_gravity", "value": 0.42, "unit": "1",
+     "why": "spruce-pine-fir stud, the lowest common framing species (NDS Table 12.3.3A)", "source": ""}
   ]
 }
 ```
+
+The printed hook itself is in `design_bom` (kind `print`).
 
 ### Errors
 
@@ -898,44 +876,11 @@ server's stderr says `no finished design at <path>; run design_run first`.
 
 ---
 
-## design_carts
-
-Carts for a finished run: picks a shop for each part on price, stock, shipping and the number of orders, builds one
-cart link or upload file per shop (Shopify hobby shops, Amazon, LCSC, JLCPCB, Mouser and DigiKey files, search
-links for the rest), and opens every link as a visitor to check it. Never signs in, never pays, never buys.
-
-**Needs Lemonade:** no. **Needs the web:** yes. It first probes one shop's public search; with no web it still
-returns, with `"online": false` and lines marked `not looked up: no web from here` (from the code). It writes `carts.json`,
-`carts.md`, `cart_lcsc.csv` and second-source BOM files into the run folder.
-
-This tool was not called for this doc because it makes web requests. The shape below is read from
-`fetch()` in `benchwright/design/carts.py`.
-
-### Inputs
-
-| Name | Type | Required | Default | Meaning |
-|---|---|---|---|---|
-| `run` | string | yes | | The `run` value from `design_run`. |
-
-### Returns
-
-```
-{"tool": "benchwright carts", "at": str, "online": bool, "errors": [str] (up to 20),
- "shops": [{"shop", "kind": "shopify"|"amazon"|"jlcpcb"|"lcsc"|"list", "lines", "total", "items": [...],
-            "url" or "file", "how" (upload shops), "ok": bool or null, "checked": str}],
- "total": number, "orders": int}
-```
-
-### Errors
-
-Same missing-run behaviour as `design_why`.
-
----
-
 ## design_checks
 
-Every check of a finished run: mass match, thrust, endurance, ESC current, board DRC/ERC and traces, arm strength,
-sag and resonance, wiring drop and bends, balance, prop clearance, print bed fit.
+Every check of a finished run: sizing and part selection (`SEL-...`), printed structure (`STRUCT-...`), the CAD
+review (`REV-...`: bed fit, valid solids, wall thickness, interference, the vision score) and any calculator that
+refused its inputs (`CALC-...`).
 
 **Needs Lemonade:** no. **Needs the web:** no.
 
@@ -949,30 +894,25 @@ sag and resonance, wiring drop and bends, balance, prop clearance, print bed fit
 ### Returns
 
 A list of `{"id", "ok", "message", "stage", "severity", "value", "limit"}`. A passing check has severity `info`.
-A failing one has `error`, `warn` or `warning`. Only `error` failures count in `design_run`'s `failed_checks`, so
+A failing one has `error` or `warn`. Only `error` failures count in `design_run`'s `failed_checks`, so
 `failed_only: true` can list warnings while `failed_checks` is empty.
 
-Example: `{"run": "doc-example"}` returned 42 checks; the first two:
+Example: `{"run": "20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15"}` returned 7 checks; the first two:
 
 ```json
 [
-  {"id": "FC-UARTS", "ok": true, "message": "1 of 6 UARTs used", "stage": "power", "severity": "info",
-   "value": null, "limit": null},
-  {"id": "BOARD-5V-TRACE", "ok": true,
-   "message": "5 V bus 0.8 mm wide carries 0.52 A; IPC-2221 needs 0.03 mm at 30 K rise, 2 oz",
-   "stage": "board", "severity": "info", "value": 0.8, "limit": 0.030794557428988165}
+  {"id": "STRUCT-HOOK ARM", "ok": true,
+   "message": "hook arm: 40 x 20 mm section, 7.7 MPa at 20.59 N*m against 7.8 MPa (39 MPa / 5)",
+   "stage": "housing", "severity": "info", "value": null, "limit": null},
+  {"id": "SEL-FIXINGS", "ok": true,
+   "message": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 223 N it takes",
+   "stage": "selection", "severity": "info", "value": null, "limit": null}
 ]
 ```
 
-`{"run": "doc-example", "failed_only": true}`:
-
-```json
-[
-  {"id": "BOARD-LCSC", "ok": false, "message": "power_board: 1 of 2 assembled lines verified in stock at LCSC; 1 carry a part number (run `benchwright lookup` to check stock)", "stage": "dfm", "severity": "warning", "value": 1, "limit": 2},
-  {"id": "ESC-LCSC", "ok": false, "message": "esc_power_stage: 7 of 8 assembled lines verified in stock at LCSC; 7 carry a part number (run `benchwright lookup` to check stock)", "stage": "dfm", "severity": "warning", "value": 7, "limit": 8},
-  {"id": "SCOPE", "ok": false, "message": "not asked for and not needed: carbon fibre tube 16 x 14 mm, cut to 235 mm (taken off the bill)", "stage": "requirements", "severity": "warn", "value": null, "limit": null}
-]
-```
+`failed_only: true` returned `[]`. For a build that flies, the lift block's check reads like
+`"10 in propellers on 4S: thrust-to-weight 2.724, hover throttle 0.555, flight time 16.3 min, all-up mass 2404.1 g"`
+(`SEL-LIFT`).
 
 ### Errors
 
@@ -995,17 +935,27 @@ Bill of materials of a finished run: each line's kind, part, quantity, unit pric
 ### Returns
 
 `{"bom": [{"ref", "name", "qty", "unit_price", "mass_g", "source", "kind", "note", "total"}], "cost_usd": number,
-"mass_g": number}`. Prices are from the parts catalog (`source: "catalog (typical)"`), not live quotes.
+"mass_g": number or null}`. `source` is the page the price came from: the picked listing, the catalog entry's
+`price_source`, or the printed-part rule. `kind` is `buy`, `hardware`, `print` or `run` (needed to use the build,
+such as a transmitter or charger).
 
-Example: `{"run": "doc-example"}` returned 36 lines, `cost_usd` 412.26 and `mass_g` 1584.5. The first two lines:
+Example: `{"run": "20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15"}`:
 
 ```json
-[
-  {"ref": "motor", "name": "3508 580 kv brushless motor", "qty": 4, "unit_price": 45, "mass_g": 103.0,
-   "source": "catalog (typical)", "kind": "buy", "note": "", "total": 180},
-  {"ref": "prop", "name": "13 in carbon two-blade prop (13x4.4) (2 CW + 2 CCW per 4)", "qty": 4,
-   "unit_price": 9.0, "mass_g": 18.0, "source": "catalog (typical)", "kind": "buy", "note": "", "total": 36.0}
-]
+{
+  "bom": [
+    {"ref": "wood screws",
+     "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
+     "qty": 1, "unit_price": 11.99, "mass_g": 0.0,
+     "source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
+     "kind": "hardware", "note": "two into the stud", "total": 11.99},
+    {"ref": "bracket", "name": "printed wall hook (print on its side) (PLA, 185 g)", "qty": 1, "unit_price": 4.45,
+     "mass_g": 185.4, "source": "printed: filament mass x the catalog filament price", "kind": "print",
+     "note": "100 % infill", "total": 4.45}
+  ],
+  "cost_usd": 16.44,
+  "mass_g": null
+}
 ```
 
 ### Errors
@@ -1027,41 +977,38 @@ the run folder.
 | Name | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `run` | string | yes | | The `run` value from `design_run`. |
-| `topic` | string | no | `""` | Case-insensitive text matched anywhere in a calculation record: a calculator id or a stage, e.g. `"propeller"`, `"battery"`, `"wire"`, `"arm"`. Empty returns the sorted list of calculator ids used. |
+| `topic` | string | no | `""` | Case-insensitive text matched anywhere in a calculation record: a calculator id or a stage, e.g. `"propeller"`, `"battery"`, `"bending"`. Empty returns the sorted list of calculator ids used. |
 | `limit` | integer | no | `12` | Most records to return when `topic` is set. |
 
 ### Returns
 
 With no topic, a sorted list of calculator ids. With a topic, a list of records
 `{"t", "stage", "kind": "calc", "calc", "inputs", "outputs", "warnings"}` in run order. Records come in the order
-the run made them, so early hits can be for candidates screened out later.
+the run made them, so early hits can be for options tried and passed over later (a section the sizer grew, a
+propeller class the lift block did not keep).
 
-Example: `{"run": "doc-example"}` returned 26 ids, starting:
+Example: `{"run": "20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15"}`:
 
 ```json
-["capacitor_standard_value", "dynamics_vibration.beam_point_mass_frequency", "dynamics_vibration.center_of_mass",
- "edge_rate_rules", "junction_temperature", "manufacturing.fdm_part_mass_estimate", "materials.filament_properties",
- "mechanics_solids.beam_cantilever_point_load", "mechanics_solids.bending_stress", "mechanics_solids.section_circle",
- "mechanics_solids.section_rectangle", "microstrip_impedance"]
+["manufacturing.fdm_part_mass_estimate", "materials.filament_properties", "mechanics_solids.bending_stress",
+ "mechanics_solids.section_rectangle", "units_constants_math.evaluate_expression"]
 ```
 
-`{"run": "doc-example", "topic": "battery", "limit": 1}` (the first hit is a 5000 mAh candidate from the
-propulsion screen; the chosen pack is 3000 mAh):
+`{"run": "20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15", "topic": "bending", "limit": 1}` (the first
+section tried; the sizer grows it until the stress passes):
 
 ```json
 [
-  {
-    "t": 0.004,
-    "stage": "propulsion",
-    "kind": "calc",
-    "calc": "power_motors.battery_runtime_power",
-    "inputs": {"voltage": "22.200000000000003 V", "capacity": "5000 mAh", "load_power": "238.66139336 W",
-               "usable_fraction": "0.8"},
-    "outputs": {"energy": "111 Wh", "usable_energy": "88.8 Wh", "runtime": "0.37208 h", "battery_current": "10.751 A"},
-    "warnings": []
-  }
+  {"t": 0.637, "stage": "housing", "kind": "calc", "calc": "mechanics_solids.bending_stress",
+   "inputs": {"moment": "20.593965 N*m", "section_modulus": "2.4e-07 m^3"},
+   "outputs": {"stress": "8.5808e7 Pa", "section_modulus_used": "2.4e-7 m^3"}, "warnings": []}
 ]
 ```
+
+A run of the drone request used `machine_elements.friction_grip_force`, `materials.filament_properties`,
+`power_motors.battery_c_rate`, `power_motors.battery_runtime_power`,
+`power_motors.motor_propeller_operating_point`, `power_motors.multirotor_thrust_to_weight`,
+`power_motors.propeller_static_coefficients` and `power_motors.rotor_tip_clearance`.
 
 ### Errors
 
@@ -1082,16 +1029,16 @@ in this checkout:
 | `eng_economics` | 57 | 5 |
 | `fatigue_fracture` | 36 | 11 |
 | `fluids` | 49 | 6 |
-| `machine_elements` | 62 | 26 |
+| `machine_elements` | 63 | 26 |
 | `manufacturing` | 40 | 6 |
 | `materials` | 18 | 6 |
 | `mechanics_solids` | 68 | 7 |
 | `optics_cameras` | 67 | 6 |
 | `pcb_signal` | 37 | 5 |
-| `power_motors` | 54 | 6 |
+| `power_motors` | 58 | 7 |
 | `thermal` | 60 | 9 |
 | `units_constants_math` | 93 | 7 |
-| total | 857 | 126 |
+| total | 862 | 125 |
 
 The table was made with this command from the repo root:
 
@@ -1119,7 +1066,7 @@ $ cd engcalc
 $ python -m engcalc domains
   acoustics              53 calculators   8 tables  Acoustics, noise control and soundproofing
   dynamics_vibration     86 calculators   6 tables  Dynamics and vibration
-  electrical_circuits    73 calculators   7 tables  Electrical circuits
+  electrical_circuits    77 calculators  10 tables  Electrical circuits
   ...
   units_constants_math   93 calculators   7 tables  Units, constants and engineering math
 ```
@@ -1132,25 +1079,23 @@ domain, follow `engcalc/CONTRIBUTING.md`; new ones show up in `calc_search` with
 
 | Variable | Used by | Default | Meaning |
 |---|---|---|---|
-| `BENCHWRIGHT_RUNS` | all `design_*` tools | `~/benchwright-runs` | Folder that holds design runs. A relative `run` is looked up here. |
+| `BENCHWRIGHT_RUNS` | `design_hardware`, all `design_*` tools | `~/benchwright-runs` | Folder that holds design runs. A relative `run` is looked up here. |
+| `BENCHWRIGHT_MCP_ALL` | the server | off | `1` shows every tool from the start instead of after the first design. |
+| `BENCHWRIGHT_SETTINGS` | `benchwright bench`, the server | `~/.benchwright/settings.json` | Where the on/off switch is kept. |
+| `BENCHWRIGHT_CACHE` | `design_hardware`, `design_run` | `~/.cache/benchwright` | The shared listing cache the part picker reads. |
 | `BENCHWRIGHT_HOME` | `benchwright install` | your home folder | Folder in which the agent config files are looked for and written. |
 
-`design_run` captures the pipeline's printed output so nothing but MCP traffic reaches stdout on the stdio
+`design_hardware` and `design_run` capture the pipeline's printed output so nothing but MCP traffic reaches stdout on the stdio
 transport.
 
-## Known issues
+## Notes
 
-These were seen while writing this doc, on mcp 2.3.0:
+Seen on mcp 2.3.0:
 
-- **Exception messages are hidden from the client.** With mcp 2.x, an exception that is not an MCP `ToolError`
-  reaches the client only as `Error executing tool <name>`. This hits `_run_dir()` (`mcp_server.py:83`, a missing
-  run for any `design_*` tool except `design_spec` and `design_run`) and `q()` in `bracket_check`
-  (`mcp_server.py:59-60`, a dimension like `"120mm"`). The real message is only in the server's stderr.
-- **`benchwright install` with no `--target` always picks `claude`.** It chooses a target when its file or its
-  parent folder exists (`install.py:108`). The parent of `~/.claude.json` is the home folder, which always exists,
-  so the "No coding agent configs found" message (`install.py:110`) never shows, and a plain install creates
-  `~/.claude.json` even where Claude Code is not installed. Use `--target` to be explicit.
-- The README (`README.md:162-163`) and the module docstring (`mcp_server.py:7-8`) list eight tools; the server
-  also has `design_why` and `design_carts`.
-- Check severities are documented as `error | warn | info` (`benchwright/design/state.py:32`), but the LCSC stock
-  checks use `warning` (`benchwright/design/fab.py:553`).
+- **Exception messages stay on the server.** With mcp 2.x, an exception that is not an MCP `ToolError` reaches the
+  client as `Error executing tool <name>`, and the full message goes to the server's stderr. This applies to
+  `_run_dir()` in `mcp_server.py` (a missing run for `design_why`, `design_checks`, `design_bom` or
+  `design_explain`) and to `q()` in `bracket_check` (a dimension like `"120mm"` with no space).
+- **`benchwright install` with no `--target` includes `claude`.** It chooses a target when its file or its parent
+  folder exists (`install.py:108`). The parent of `~/.claude.json` is the home folder, so a plain install writes
+  `~/.claude.json`. Use `--target` to choose exactly which agents get the entry.

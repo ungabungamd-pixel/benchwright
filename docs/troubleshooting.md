@@ -163,7 +163,7 @@ ValueError: no compatible parts in the catalog for this request
 
 No combination of prop, motor, battery, ESC and flight controller passed the compatibility rules (prop class, cell
 count, mount size, GPS). Usually the request asks for a cell count or size that the catalog does not have. Change
-the request, or add parts as in [tweaking.md](tweaking.md#adding-parts-to-the-catalog).
+the request, or add to the design as in [tweaking.md](tweaking.md#adding-to-the-design).
 
 ## Replaying a run
 
