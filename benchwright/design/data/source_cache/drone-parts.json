@@ -1,0 +1,141 @@
+{
+ "checked": "2026-12-01",
+ "hits": {
+  "GNSS receiver with compass": {
+   "found": {},
+   "terms": [
+    "gnss",
+    "receiver",
+    "compass"
+   ]
+  },
+  "battery or supply": {
+   "found": {},
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "flight battery": {
+   "found": {},
+   "terms": [
+    "flight",
+    "battery"
+   ]
+  },
+  "flight controller": {
+   "found": {},
+   "terms": [
+    "flight",
+    "controller"
+   ]
+  },
+  "frame": {
+   "found": {},
+   "terms": [
+    "frame"
+   ]
+  },
+  "gripper servo": {
+   "found": {},
+   "terms": [
+    "gripper",
+    "servo"
+   ]
+  },
+  "microcontroller board": {
+   "found": {},
+   "terms": [
+    "microcontroller",
+    "controller",
+    "computer",
+    "electronic",
+    "software",
+    "board"
+   ]
+  },
+  "motors": {
+   "found": {},
+   "terms": [
+    "motors"
+   ]
+  },
+  "printed box and lid": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "case"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box",
+    "printed"
+   ]
+  },
+  "printed jaws": {
+   "found": {},
+   "terms": [
+    "printed",
+    "jaws"
+   ]
+  },
+  "propellers": {
+   "found": {},
+   "terms": [
+    "propellers"
+   ]
+  },
+  "radio receiver": {
+   "found": {},
+   "terms": [
+    "radio",
+    "receiver"
+   ]
+  },
+  "radio transmitter": {
+   "found": {},
+   "terms": [
+    "radio",
+    "transmitter"
+   ]
+  },
+  "regulator or charger": {
+   "found": {},
+   "terms": [
+    "battery",
+    "power",
+    "supply",
+    "regulator",
+    "charger"
+   ]
+  },
+  "screws and inserts": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Drone_warfare": [
+     "case"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box",
+    "screws",
+    "inserts"
+   ]
+  },
+  "speed controller": {
+   "found": {},
+   "terms": [
+    "speed",
+    "controller"
+   ]
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Armin_Papperger"
+ ]
+}

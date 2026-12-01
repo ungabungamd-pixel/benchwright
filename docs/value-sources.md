@@ -1,7 +1,7 @@
 # Where the values come from
 
 This page lists the numbers Benchwright uses to design a project and says where each one comes from: bought-part
-listings and prices, the parts catalog, the rules kept as data, engineering tables, CAD limits and the constants in
+listings and prices, the stock and rules kept as data, engineering tables, CAD limits and the constants in
 the code. Use it to decide how far to trust a result and to find the file to edit when you want something different.
 Each section covers one place in the repository. A row gives the value, where it lives, what it controls, and its
 source.
@@ -44,18 +44,20 @@ stated.
 
 ---
 
-## 2. Parts catalog: `benchwright/design/data/`
+## 2. Stock and rules for parts: `benchwright/design/data/` and `benchwright/rules/`
 
-The catalog sizers (axes, sensors, controllers, power, motion hardware, fasteners, stock) read a sourced catalog.
+There is no parts catalog: every bought part is read from a live listing (section 1). What is kept as data is what a
+standard sets, and the rules each part is held to.
 
 | File | What it holds | Where each value came from |
 |---|---|---|
-| `general_parts.json` | 125 parts (controllers, SBCs, cameras, motors, drivers, sensors, load cells, displays, inputs, power, lights, pumps, fans, bearings, motion parts, elastics and ammo, fasteners, hardware, stock) | each entry's `datasheet` page (dimensions, masses, ratings) and `price_source` page (single-unit list price), read in November 2026; a value no page gave is `null` with the reason in `notes` |
-| `general_parts_additions.json` | 15 parts added and 12 values corrected later | the same, one page per value |
-| `found_parts.json` | parts a one-time lookup found for a project (`general/shop.py`) | the shop page, price and date, the project and the rules it passed |
-| `materials.json` | filaments: each names its engcalc `filament_properties` row and a price per kg | engcalc row (section 5); PLA and PETG prices are replaced by the stocked filament's listed price when the catalog has one |
-| `learned_formulas.json` | formulas engcalc lacks | two sources or a printed worked example each, re-checked on every use (`general/learned.py`) |
-| `source_cache/` | which sources name each sub-assembly of a project | Wikipedia, with the date it was read; only the verdicts and URLs are kept |
+| `data/stock.json` | fasteners, small hardware and stock material (19 items) | each entry's `price_source` page and the standard its size follows |
+| `rules/components.json` | ball bearing series and static ratings, wood screw diameters, clearance holes, wire ampacity, connector ratings, GT2 pitch, chip I2C addresses, LED current | the standard or maker table named in each section's `_source` (ISO 15, ASME B18.6.1, ISO 273, makers' datasheets) |
+| `rules/actuators.json` | how each actuator kind is sized and its margins | the reason given with each margin |
+| `rules/electrical.json` | the electrical rule check's limits | the source given with each rule |
+| `data/materials.json` | filaments: each names its engcalc `filament_properties` row and a price per kg | engcalc row (section 5); PLA and PETG prices are replaced by the stock filament's listed price |
+| `data/learned_formulas.json` | formulas engcalc lacks | two sources or a printed worked example each, re-checked on every use (`general/learned.py`) |
+| `data/source_cache/` | which sources name each sub-assembly of a project | Wikipedia, with the date it was read; only the verdicts and URLs are kept |
 
 The board pinouts in `general/electrical.py` name the maker page each comes from. Fastener sizes (screw clearances,
 tap drills, heat-set insert holes) come from cadforge's fastener table (section 6).
@@ -68,6 +70,7 @@ tap drills, heat-set insert holes) come from cadforge's fastener table (section 
 |---|---|---|
 | `functions.json` | what each function implies: blocks to add, the shape a structure takes, settings a block needs; and words that describe a structure by its form | each rule's `why`, shown in the report (for example WMO No. 8 for the radiation shield and the weather quantities) |
 | `roles.json` | per bought-part role, the product words its listing must name and must not name | the role's meaning: a charger is a charger, not an adapter |
+| `compat.json` | which bought parts must fit each other: plugs, mount patterns, voltages, radio protocol and band, currents, buses | each rule's `what`, shown in `parts.md` and the report |
 | `lift.json` | every value the lift block uses that is not a calculator result | per value, below |
 | `firmware.json` | what each flight-controller firmware can do (ArduPilot, PX4, INAV, Betaflight), and which to prefer | each firmware's own documentation pages, listed per firmware |
 | `fc_config.json` | each firmware's settings, keyed by what the build has | each setting cites the firmware's documentation page; values in `{braces}` come from the design |
@@ -89,6 +92,7 @@ tap drills, heat-set insert holes) come from cadforge's fastener table (section 
 | avionics_w 5.0 W | flight controller, GNSS and radio receiver | Assumption: about 1 A at 5 V |
 | mass_tolerance 0.02 | when the mass loop stops | the all-up mass changes by less than 2 % |
 | hardware_g 40 g | screws, standoffs, wires, straps and connectors not listed as parts | Assumption |
+| frame_capacity | the frame must state a maximum take-off weight, weight class, payload or largest battery, and every stated limit must hold | the frame maker's own listing; with no stated limit nothing shows the frame can carry the build |
 
 The flight controller settings in `fc_config.json` take their values from the design: the picked battery's stated
 capacity, the reserve from `usable_fraction`, the cell count, and the rotor count. Battery failsafe voltages (3.5 V
@@ -307,8 +311,8 @@ Prices move. Every price Benchwright shows names the page it came from and when.
 
 - **Picked parts** (`parts.md`): the listing's price on the read date shown next to it, for whole packs, plus
   shipping when the shop states it. A replay uses the same recorded price.
-- **Catalog parts**: the single-unit list price on the `price_source` page, read in November 2026.
-- **One-time lookups**: the shop page, price and date saved in `found_parts.json`.
+- **Stock items** (fasteners, small hardware, material): the single-unit list price on the `price_source` page, read
+  in November 2026.
 - **Printed parts**: the deposited filament mass (engcalc `manufacturing.fdm_part_mass_estimate`) times the
   filament's price per kg in `materials.json`.
 - **Cost to run**: items needed to use the build (a radio transmitter, a battery charger) are priced the same way
@@ -324,11 +328,14 @@ Check the price and stock on the shop's own page before you order. Benchwright n
 |---|---|
 | What a function implies | `benchwright/rules/functions.json` |
 | What a bought part's listing must and must not be | `benchwright/rules/roles.json` |
+| Which bought parts must fit each other | `benchwright/rules/compat.json` |
 | Lift assumptions (thrust-to-weight, propeller classes, pack voltages, usable capacity, avionics power) | `benchwright/rules/lift.json` |
 | Firmware capabilities or flight controller settings | `benchwright/rules/firmware.json`, `benchwright/rules/fc_config.json` |
 | Where parts are looked up | `--shops`, or `BENCHWRIGHT_SHOPS` |
 | A tool argument's bounds or default | `benchwright/design/general/params.py` |
-| A catalog part, its mass, rating or price, or a new part | `benchwright/design/data/general_parts_additions.json` (`add` or `patch`, with the page each value came from) |
+| How a listing's words are read into a spec | `benchwright/picker/extract.py` (`SPECS`, `WORDS`, `PRODUCT`) |
+| An electrical rule, an actuator margin or a standard size | `benchwright/rules/electrical.json`, `actuators.json`, `components.json` |
+| A stock fastener or material | `benchwright/design/data/stock.json`, with the page each value came from |
 | A filament price | `benchwright/design/data/materials.json` |
 | A material property, battery chemistry, propeller coefficient or other engineering table | The JSON under `engcalc/engcalc/domains/<domain>/tables/`; give each row a `source`, a `locator` and a confidence |
 | A CAD rule, fastener size, fit or tolerance | `cadforge/rules/*.yaml` (with a key from `rules/_sources.yaml`) or `cadforge/tables/*.yaml` |

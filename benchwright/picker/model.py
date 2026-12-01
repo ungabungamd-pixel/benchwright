@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field
 @dataclass
 class Req:
     key: str                     # a spec key from extract.SPECS ("kv", "current_a", "mount_mm", "words", ...)
-    op: str                      # ">=", "<=", "between", "==", "in", "has_any", "has_all"
+    op: str                      # ">=", "<=", "between", "==", "in", "has_any", "has_all", "has_none", "stated"
     value: object                # number, [lo, hi], list of allowed values or words
     unit: str = ""               # the unit of value, for display
     why: str = ""                # one plain sentence: why the part needs this (shown in the BOM)
@@ -22,6 +22,8 @@ class Req:
 
     def text(self) -> str:
         v = self.value
+        if self.op == "stated":
+            return f"{self.key} stated"
         if self.op == "between":
             return f"{self.key} {v[0]:g}-{v[1]:g} {self.unit}".strip()
         if self.op in ("in", "has_any"):
@@ -91,9 +93,23 @@ class Pick:
     screened: list = field(default_factory=list)   # every candidate: shop, title, url, price, ok, failed reqs
     notes: list = field(default_factory=list)
     searched: list = field(default_factory=list)   # (shop, query, how) the search went to
+    stated: dict = field(default_factory=dict)     # every spec the chosen listing (or one of the same product) states
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def product_name(title: str) -> str:
+    """A listing's product name for the bill: its title without the compatibility tail shops add ("... Camera Module
+    for X and Y", "... Motor Compatible with Z"), when what is left still names the product (three words or more)."""
+    import re
+    t = re.sub(r"\s+", " ", title or "").strip()
+    m = re.search(r"\s(?:for|compatible with|fits|works with)\s", t, re.I)
+    if m:
+        head = t[:m.start()].rstrip(" ,-–|/")
+        if len(head.split()) >= 3:
+            return head
+    return t
 
 
 def now() -> str:

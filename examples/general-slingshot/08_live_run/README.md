@@ -4,37 +4,41 @@ Request: *a slingshot*
 
 ## What ran
 
-- **Model:** Qwen3.5-4B-GGUF for every role (the `gpu-8gb` profile's model), thinking off.
-- **Lemonade:** 2026.48.3 (Linux embeddable build), llama.cpp CUDA backend, one model loaded.
-- **Machine:** Lemonade on a rented cloud GPU (48 GB); the Benchwright pipeline on a separate 16 GB laptop, sending each model request to it over a private network. The CAD, checks and lookups ran on the laptop.
-- **Replay:** this package is the live run's own output; `benchwright design "<request>" --replay 08_live_run/cassette.jsonl` gives the same design again with no model.
+- **Model:** Qwen3.5-4B-GGUF for every role (the `gpu-8gb` profile's model), thinking off, served by Lemonade on the same desktop as the pipeline.
+- **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 53 searches and product pages read are recorded in `lookups.jsonl.gz`.
+- **Time:** 265 s for the live design.
+- **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-slingshot/08_live_run` rebuilds it twice and checks the two match and verify.
+- **Result:** 2 of 2 stated requirements met; verification passes every stage for every sub-assembly; cost to build $15.85.
 
-## Calls (8)
+## Model calls (8)
 
 | Call | Role | Seconds | Answered |
 |---|---|---|---|
-| general_requirements | general | 2.3 | yes |
-| breakdown | general | 2.38 | yes |
-| args_structure | general | 2.61 | yes |
-| args_elastic_launcher | general | 2.27 | yes |
-| args_ammo | general | 2.15 | yes |
-| parts_functions | general | 3.4 | yes |
-| housing_layout | mechanical | 1.75 | yes |
-| review_vision | vision | 4.6 | yes |
+| general_requirements | general | 56.70 | yes |
+| breakdown | general | 1.51 | yes |
+| args_elastic_launcher | general | 1.55 | yes |
+| args_ammo | general | 0.69 | yes |
+| args_structure | general | 2.00 | yes |
+| parts_functions | general | 2.68 | yes |
+| housing_layout | mechanical | 0.98 | yes |
+| review_vision | vision | 2.41 | yes |
 
-## Tool calls the model filled (after the gate)
+## Parts bought
 
-| Tool | Sub-assembly | Arguments |
+| Part | Listing | Price |
 |---|---|---|
-| size_structure | frame and fork | height_mm = 150.0 (estimate), load_kg = 5.0 (estimate), reach_mm = 200.0 (estimate), safety_factor = 3.0 (estimate) |
-| size_elastic_launcher | bands and pouch | draw_length_m = 0.8 (estimate), pouch_g = 3.0 (estimate), stretch = 3.0 (estimate) |
-| size_ammo | ammunition | ammo_mm = 10.0 (estimate) |
+| elastic bands | 1745 High Performance Latex Slingshot Looped Tube Band with Bowstring Natural (Armament Mf | $6.00 |
+| pouch | Slingshots Pouches, Ultra Fiber Leather Slingshots Ball Pouch (Amazon) | $5.69 |
+| safety glasses | Anti-Scratch Safety Glasses, ANSI Z87.1 — Clear or Yellow (CARGO CONTROL CENTER (Shop)) | $3.75 |
+| shot | 1mm-10mm Carbon Steel Ball Bearings Catapult/Slingshot Ammo Smooth Solid Balls (HomeDIYer  | $1.84 |
 
 ## What the gates did with the model's answers
 
-- the model calls it 'a slingshot'; the rules read 'slingshot'; kept 'slingshot' (same words)
-- the model gave budget_usd = 0 from words that are not in the request ('a'); dropped
-- the model added the feature 'alert', which the request has no words for; dropped
-- the model left out 'frame and fork' (structure); kept from the archetype: slingshot
-- frame and fork: the model also listed fork; selection fills the block's own roles
-- ammunition: the model also listed projectile; selection fills the block's own roles
+- elastic_launcher: the planner proposed draw_length_m = 0.6 m, which the request does not state; not used (the design keeps its listed default)
+- elastic_launcher: the planner proposed pouch_g = 1.5 g, which the request does not state; not used (the design keeps its listed default)
+- elastic_launcher: the planner proposed stretch = 3 1, which the request does not state; not used (the design keeps its listed default)
+- ammo: the planner proposed ammo_mm = 10 mm, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed height_mm = 100 mm, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed load_kg = 5 kg, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed reach_mm = 300 mm, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed safety_factor = 2 1, which the request does not state; not used (the design keeps its listed default)

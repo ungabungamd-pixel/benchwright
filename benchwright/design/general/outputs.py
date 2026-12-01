@@ -12,6 +12,7 @@ from ..doc import ACCENT, BAD, GOOD, MUTED, WARN, Doc
 from ..render import Item, _box, _mesh, draw
 from . import electrical as EL
 from . import review as RV
+from ...picker.model import product_name
 
 COLORS = ["#e2553b", "#2f6fd6", "#f2b134", "#1f8f4e", "#9b51e0", "#ff8a1f", "#2d9cdb", "#c0392b"]
 
@@ -324,7 +325,7 @@ def carts_md(design, path: Path) -> None:
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-def parts_md(design, subs, path: Path) -> None:
+def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
     """The parts list a beginner can buy from: each bought part is a specific product with its shop, link, price and
     the date it was read; what it does in one sentence; and the specs that matter, each with why and the listing
     field that states it. Items needed only to operate the build are listed apart (skip if you already own one)."""
@@ -358,7 +359,7 @@ def parts_md(design, subs, path: Path) -> None:
         if "amazon.com" in (lst.get("url") or "") and lst.get("item_id"):
             amazon.append((lst["item_id"], int(p["qty"])))
         buy = lst.get("checkout_url") or lst.get("url")
-        L.append(f"### {rs['role']}: {lst['title']}")
+        L.append(f"### {rs['role']}: {product_name(lst['title'])}")
         L.append("")
         L.append(f"- **Buy:** {p['qty']:g} x {_money(lst.get('price_usd'))} at {lst['shop']}, read "
                  f"{(lst.get('read_at') or '')[:10]}: [product page]({lst['url']})"
@@ -389,6 +390,19 @@ def parts_md(design, subs, path: Path) -> None:
         L.append("")
         for x in run:
             one(*x)
+    if fit:
+        L.append("## How the parts fit together")
+        L.append("")
+        L.append("Each pair of bought parts that connect was checked against what both listings state "
+                 "(rules/compat.json).")
+        L.append("")
+        mark = {"fits": "fits", "not shown": "check before buying", "does not fit": "does not fit"}
+        for f in fit:
+            vals = lambda v: ", ".join(str(x).upper() if isinstance(x, str) else f"{x:g}" for x in v) or "not stated"
+            L.append(f"- **{f['what'][0].upper() + f['what'][1:]}:** {mark.get(f['status'], f['status'])}. "
+                     f"{f['a']} {vals(f['a_values'])}; {f['b']} {vals(f['b_values'])}"
+                     + (f". {f['note'][0].upper() + f['note'][1:]}." if f.get("note") else "."))
+        L.append("")
     printed = [b for b in design.bom if b.kind == "print"]
     if printed:
         L.append("## Printed parts")
@@ -434,7 +448,8 @@ def package(design, events: list[dict], out: Path, name: str | None = None) -> d
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)
-    for f in ("project_report.pdf", "report.md", "design.json", "requirements_not_met.md"):
+    for f in ("project_report.pdf", "report.md", "design.json", "requirements_not_met.md", "design_review.md",
+              "verification.md", "verification.json"):
         _cp(out / f, root / "01_writeup" / f)
     bom_csv(design, root / "02_bom" / "bom.csv")
     carts_md(design, root / "02_bom" / "carts.md")
@@ -462,6 +477,9 @@ def package(design, events: list[dict], out: Path, name: str | None = None) -> d
          f"- **Cost:** {_money(design.cost())}" + (f", the cheapest design that meets the spec, "
                                                    f"{_money(design.cost() - s.budget_usd)} above the ask" if over else ""),
          f"- **Requirements:** {sum(r['ok'] for r in reqs)} of {len(reqs)} met",
+         f"- **Verification:** " + ("verified: every stage passes for every sub-assembly"
+                                    if (design.numbers.get("verification") or {}).get("verified") else
+                                    "not verified: see `01_writeup/verification.md`"),
          f"- **Checks:** {sum(c.ok for c in design.checks)} of {len(design.checks)} pass"
          + (f"; failing: {', '.join(c.id for c in design.failed)}" if design.failed else ""), "",
          "## Folders", "", "| Folder | What's in it |", "|---|---|"]

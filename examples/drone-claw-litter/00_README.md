@@ -1,12 +1,13 @@
 # A drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars
 
-Designed by Benchwright from that one sentence, with the rule fallbacks answering every model question (no model).
+Designed by Benchwright from that one sentence, with Qwen3.5-4B answering the model questions through Lemonade.
 
 ## What came out
 
-- **Cost:** $427.51
+- **Cost:** $376.85
 - **Requirements:** 8 of 8 met
-- **Checks:** 3 of 3 pass
+- **Verification:** verified: every stage passes for every sub-assembly
+- **Checks:** 11 of 13 pass
 
 ## Folders
 

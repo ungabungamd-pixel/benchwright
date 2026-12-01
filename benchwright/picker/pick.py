@@ -22,7 +22,7 @@ from typing import Callable
 
 from . import extract as X
 from .cache import Cache
-from .model import Listing, Pick, Req, ReqSet, Value
+from .model import Listing, Pick, Req, ReqSet, Value, product_name
 
 TOL = 1e-6
 PROOF_SEARCHES = 8          # searches for other listings of the same product, per part per source
@@ -34,6 +34,8 @@ def check(req: Req, val: Value | None) -> tuple[bool, str]:
     if val is None:
         return (True, "none named") if req.op == "has_none" else (False, "not stated")
     v = val.v
+    if req.op == "stated":                       # a value a block's own check reads: it must be on the listing
+        return True, ", ".join(map(str, v)) if isinstance(v, list) else str(v)
     if req.op in ("has_any", "has_all", "has_none", "in") and (isinstance(v, list) and v and isinstance(v[0], str)
                                                    or isinstance(v, str)):
         got = {str(x).lower() for x in (v if isinstance(v, list) else [v])}
@@ -83,14 +85,26 @@ MODEL_STOP = {"motor", "brushless", "fpv", "drone", "for", "with", "and", "the",
 def proven(pk, key: str):
     """The number a pick's proof gives for a spec (from its own listing or another listing of the same product),
     else what its own listing states; None when neither states it."""
-    for r in (pk.proof if pk is not None else []):
-        if r.get("key") == key and r.get("num") is not None:
-            return r["num"]
-    if pk is not None and pk.listing:
+    rows = pk.proof if pk is not None else []
+    own = next((r for r in rows if r.get("key") == key and r.get("num") is not None), None)
+    v = [x for x in (own.get("vals") or []) if isinstance(x, (int, float))] if own else []
+    if not own and pk is not None and pk.listing:
         v = X.number(X.read(Listing.from_dict(pk.listing)).get(key))
-        if v:
-            return v[0]
-    return None
+    chose = lambda r: r.get("ok") and r.get("chooses")
+    if own and chose(own):
+        return own["num"]                                   # this requirement chose the variant
+    if len(v) > 1:
+        # a spec listed once per variant follows the variant another requirement chose ("choose the 3300 option":
+        # the 3300 mAh pack's weight, not the first one listed)
+        for r in rows:
+            vals = [x for x in (r.get("vals") or []) if isinstance(x, (int, float))]
+            if r is not own and chose(r) and len(vals) == len(v) and r.get("num") in vals:
+                return v[vals.index(r["num"])]
+        if key == "mass_g":
+            return max(v)                                   # no variant chosen: the heaviest, for the mass budget
+    if own:
+        return own["num"]
+    return v[0] if v else None
 
 
 def model_words(listing: Listing) -> list[str]:
@@ -105,17 +119,34 @@ def model_words(listing: Listing) -> list[str]:
         lw = w.lower()
         if lw in MODEL_STOP or len(lw) < 3:
             continue
-        if re.search(r"\d", w) or (w[0].isupper() and w[1:].isupper()):
+        # digits ("2207", "X10"), all capitals ("XING"), or a capital after a small letter, the way makers write
+        # their names ("DarwinFPV", "iFlight", "RadioMaster")
+        if re.search(r"\d", w) or (w[0].isupper() and w[1:].isupper()) or re.search(r"[a-z][A-Z]", w):
             if lw not in (x.lower() for x in out):
                 out.append(w)
     return out[:5]
 
 
+COMMODITY = re.compile(
+    # chip and standard part names many different products are built on: they never identify one product
+    r"^(?:ws28\d\d\w*|sk68\d\d\w*|apa10\d|hx711|tp4056|lm2596\w*|mt3608|xl\d{4}|mini560|a4988|drv\d{4}\w*|tmc\d{4}\w*|"
+    r"uln2003|l298n?|tb6612\w*|bme\d{3}|bmp\d{3}|sht\d\w*|aht\d\d|dht\d\d|ds18b20|ds3231|ds1307|ssd1306|sh1106|"
+    r"vl53l\dx?|hc-?sr04|mpu-?\d{4}|ina2\d\d|ads1\d{3}|esp32\w*|esp8266|rp2040|atmega\w*|stm32\w*|ov\d{4}|imx\d{3}|"
+    r"28byj-?48|nema-?\d\d|\d{3,4}zz|\d{3,4}-?2rs|gt2|2gt|2020|2040|m\d|rgb|led|leds|usb|usb-c|dc|ac|i2c|iic|spi|uart|"
+    r"\d+(?:\.\d+)?(?:v|a|w|mah|mm|cm|kg|g|pcs|pc|kv|mhz|ghz|db|rpm)|\d+x\d+(?:mm)?)$", re.I)
+
+
 def same_product(a: Listing, b: Listing) -> bool:
-    wa = [w.lower() for w in model_words(a)]
+    wa = [w.lower() for w in model_words(a) if not COMMODITY.match(w)]
     tb = (b.title + " " + b.brand).lower()
     hits = [w for w in wa if w in tb]
-    return len(wa) >= 2 and len(hits) >= max(2, len(wa) - 1)
+    if not (len(wa) >= 2 and len(hits) >= max(2, len(wa) - 1)):
+        return False
+    # the same kind of product too: a frame's values never come from the complete drone built on it
+    ka = (X.read(Listing(shop="", url="", title=a.title)).get("product") or Value([], "", "")).v or []
+    kb = (X.read(Listing(shop="", url="", title=b.title)).get("product") or Value([], "", "")).v or []
+    ka, kb = set(ka if isinstance(ka, list) else [ka]), set(kb if isinstance(kb, list) else [kb])
+    return not ka or bool(ka & kb)
 
 
 def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> list[dict]:
@@ -126,7 +157,10 @@ def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> lis
         nums = X.number(val) if val is not None else []
         good = [x for x in nums if check(Req(r.key, r.op, r.value), Value(x, "", ""))[0]] if ok else []
         rows.append({"req": r.text(), "key": r.key, "must": r.must, "ok": ok, "value": note,
-                     "num": (good or nums or [None])[0], "field": val.field if val else "",
+                     "num": (good or nums or [None])[0],
+                     "chooses": bool(good) and len(good) < len(nums),   # some variants fail: this row picks one
+                     "vals": (val.v if isinstance(val.v, list) else [val.v]) if val is not None else [],
+                     "field": val.field if val else "",
                      "text": val.text if val else "", "listing": (val.listing or L.url) if val else "", "why": r.why,
                      "by": r.by})
     if extra is not None:
@@ -179,7 +213,7 @@ class Picker:
         """Missing specs from other listings of the same product (same maker and model words), named as their
         source."""
         missing = [r.key for r in rs.reqs if r.key not in specs]
-        if not missing or not srcs:
+        if not srcs:
             return []
         q = " ".join(model_words(L))
         if len(q.split()) < 2:
@@ -206,17 +240,22 @@ class Picker:
             if other.url == L.url or not same_product(L, other):
                 continue
             o = X.read(other)
-            for k in list(missing):
-                if k in o:
+            # the requirements' specs first, then anything else it states that this listing does not (a block's
+            # own checks read those, such as what a frame can carry)
+            for k in list(missing) + [k for k in o if k not in specs and k not in missing and k not in ("product",
+                                                                                                    "pack_qty")]:
+                if k in o and k not in specs:
                     v = o[k]
                     specs[k] = Value(v.v, f"{other.shop}: {v.field}", v.text, listing=other.url)
-                    missing.remove(k)
+                    if k in missing:
+                        missing.remove(k)
                     used.append(other.url)
-            if not missing:
-                break
         return sorted(set(used))
 
-    def pick(self, rs: ReqSet, extra: Callable | None = None, sources: list | None = None) -> Pick:
+    def pick(self, rs: ReqSet, extra: Callable | None = None, sources: list | None = None,
+             rank: Callable | None = None, alternates: int = 0) -> Pick:
+        """rank(listing, specs) -> a number to choose by in place of the listing's total for the quantity: a block
+        that buys a part with what it needs (a motor with its driver) ranks on the whole cost."""
         screened, searched, cands = [], [], []
         for src in (self.sources if sources is None else sources):
             for q in [rs.query] + list(rs.alt_queries[:4]):
@@ -245,6 +284,8 @@ class Picker:
                 if hasattr(src, "item") and res and cands:
                     break                            # one search per part at a paced source
         rows_by = []
+        specs_of = {L.url: specs for L, specs, _ in cands}
+        specs_by: dict = {}
         proofs_left = PROOF_SEARCHES
         srcs = self.proof_sources if self.proof_sources is not None else \
             ([self.proof_source] if self.proof_source is not None else [])
@@ -255,10 +296,14 @@ class Picker:
         # proof searches go to the listings closest to passing: fewest unstated specs, then the cheapest
         order = sorted(evaluated, key=lambda e: (unstated(e[3]), e[0].price_usd is None, e[0].price_usd or 0,
                                                  e[0].url))
+        proofed: set = set()                 # one proof search per product: its variants share it
         for L, specs, d, rows in order:
-            if proofs_left > 0 and unstated(rows) and \
+            key = " ".join(model_words(L))
+            if (key in proofed or proofs_left > 0) and unstated(rows) and \
                     all(r["ok"] or r["value"] == "not stated" for r in rows if r["must"]):
-                proofs_left -= 1
+                if key not in proofed:
+                    proofs_left -= 1
+                    proofed.add(key)
                 if self._fill_from_same_product(rs, L, specs, srcs):
                     rows = evaluate(rs, L, specs, extra)
             rows_by.append((L, d, rows))
@@ -274,6 +319,7 @@ class Picker:
                              "ok": not failed, "failed": failed})
             if not failed:
                 passing.append((L, d, rows))
+                specs_by[L.url] = specs_of.get(L.url)
         pk = Pick(role=rs.role, reqset=rs.to_dict(), listing=None, proof=[], qty=rs.qty, screened=screened,
                   searched=searched)
         if not passing:
@@ -293,16 +339,35 @@ class Picker:
             pack = int(max(X.number(X.read(Listing(shop="", url="", title=L.title)).get("pack_qty")) or [1]))
             packs = math.ceil(rs.qty / pack)
             return packs * (L.price_usd + (L.shipping_usd or 0.0)), packs
-        ranked = sorted(passing, key=lambda it: (0 if it[0].in_stock is True else 1, round(total(it)[0], 2),
+        def cost(it):
+            if rank is not None:
+                try:
+                    return round(float(rank(it[0], specs_by.get(it[0].url) or X.read(it[0]))), 2)
+                except (TypeError, ValueError, KeyError, ZeroDivisionError):
+                    pass
+            return round(total(it)[0], 2)
+        ranked = sorted(passing, key=lambda it: (0 if it[0].in_stock is True else 1, cost(it),
                                                  -sum(1 for r in it[2] if r["ok"]), it[0].shop, it[0].url))
         L, d, rows = ranked[0]
         t, packs = total(ranked[0])
         pk.listing, pk.proof, pk.packs, pk.unit_price, pk.total = d, rows, packs, L.price_usd, round(t, 2)
+        sp = specs_by.get(L.url) or {}
+        pk.stated = {k: {"v": v.v, "field": v.field, "text": v.text, "listing": v.listing or L.url}
+                     for k, v in sp.items()}
+        # the next cheapest listings that also pass, for a block that closes its design once per candidate
+        pk.alternates = []
+        for it in ranked[1:1 + alternates]:
+            t2, packs2 = total(it)
+            sp2 = specs_by.get(it[0].url) or {}
+            pk.alternates.append(Pick(role=rs.role, reqset=rs.to_dict(), listing=it[1], proof=it[2], qty=rs.qty,
+                                      packs=packs2, unit_price=it[0].price_usd, total=round(t2, 2),
+                                      stated={k: {"v": v.v, "field": v.field, "text": v.text,
+                                                  "listing": v.listing or it[0].url} for k, v in sp2.items()}))
         if L.shipping_usd is None:
             pk.notes.append("shipping not stated by the shop: added at checkout")
         for r in rows:
-            if r["ok"] and str(r["value"]).startswith("choose the"):
+            if r["ok"] and str(r["value"]).startswith("choose the") and r.get("chooses", True):
                 pk.notes.append(f"{r['key']}: {r['value']}")
-        self._emit("pick", role=rs.role, status=pk.status, shop=L.shop, title=L.title, price=L.price_usd,
+        self._emit("pick", role=rs.role, status=pk.status, shop=L.shop, title=product_name(L.title), price=L.price_usd,
                    packs=packs, total=pk.total, url=L.url, candidates=len(cands), passed=len(passing))
         return pk

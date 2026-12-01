@@ -47,3 +47,6 @@ jobs:
         env:
           BENCHWRIGHT_EXAMPLES: all
         run: python -m pytest -q tests/test_examples_replay.py tests/test_general.py
+      - name: verify every example (rebuilt twice from its recording, every stage for every sub-assembly)
+        shell: bash
+        run: python -m benchwright verify --replay examples/*/08_live_run

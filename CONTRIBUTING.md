@@ -77,8 +77,8 @@ Top level:
 | `benchwright/` | the agent, the command line, profiles, the router, the MCP server, and the design pipeline |
 | `benchwright/configs/` | shipped machine profiles (TOML), one per memory size |
 | `benchwright/design/` | the design pipeline: one sentence in, a checked drone design and build book out |
-| `benchwright/design/data/` | the general parts catalog, materials, learned formulas |
-| `benchwright/rules/` | function rules, part roles, lift, firmware and flight-controller settings |
+| `benchwright/design/data/` | standard stock (fasteners and material), materials, learned formulas |
+| `benchwright/rules/` | function rules, part roles, fit, electrical, actuator and building-block rules, lift, firmware and flight-controller settings |
 | `benchwright/picker/` | the part picker: requirement sets, Shop's catalog and Amazon, proof, run cache |
 | `benchwright/pcb/` | netlist IR, KiCad S-expression reader and writer, netlist checks and the buck block, ported from carrier-forge |
 | `engcalc/` | the cited engineering calculators (standard library only), with their own tests and `CONTRIBUTING.md` |
@@ -110,39 +110,34 @@ Top level:
 
 | module | what it does |
 |---|---|
-| `pipeline.py` | runs the stages in order and writes the outputs |
-| `spec.py` | stage 1: one sentence to a `DesignSpec` |
-| `requirements.py` | what the person asked for, held to the letter, and how each requirement is measured |
-| `propulsion.py` | stages 2 to 4: concept, propulsion sizing, power and control architecture |
-| `catalog.py` | where parts come from (the offline catalog) |
-| `gripper.py` | the claw, sized from the heaviest item it must hold |
-| `chassis.py` | stages 5 and 7: layout and the printed chassis in CadQuery |
-| `board.py` | stage 6: the power board |
-| `esc.py` | a per-motor ESC power stage, not generated and not for fabrication (high-side gate pad on the wrong pin) |
-| `board_report.py` | the board validation PDF |
-| `fab.py` | Gerbers, drill, BOM and placement files for JLCPCB, read back and checked |
-| `harness.py` | stage 7b: every wire as a routed path with gauge, length and mass |
-| `wiring.py` | the wiring diagram, connection table and cut list for the builder |
-| `fasteners.py` | every screw, nut, standoff and small part, placed |
-| `verify.py` | stage 8: mass, centre of gravity, clearance and printability checks |
-| `firmware.py` | stage 9b: an ArduPilot or Betaflight starting point that matches the wiring |
-| `specialists.py` | the three specialist model jobs and the gate each answer must pass |
-| `optimise.py` | stage 10: cheaper, better and sexier variants, scored the same way |
-| `rationale.py` | why each part is in the build, and the scope check |
+| `pipeline.py` | one request in, a build package out, through the one design path in `general/` |
 | `ledger.py` | every engcalc call a design makes, in order, and the event stream |
 | `llm.py` | the pipeline's view of Lemonade: live, offline and replay modes |
 | `state.py` | the design as it moves through the stages: parts, numbers, checks, BOM |
-| `render.py` | renders for the report, the looks score and the build book |
-| `manual.py` | the build book PDF |
-| `skillart.py` | line drawings for the build book's technique pages |
-| `workshop.py` | the tools the build needs, and the skill pages |
-| `report.py` | the project report PDF |
+| `render.py`, `doc.py`, `package.py` | renders, PDF building blocks and the package folders |
 | `trace.py` | `model_trace.md`: every model call in a run |
-| `cadsandbox.py` | runs model-written CadQuery in a separate, restricted process |
-| `carts.py` | turns the BOM into shop carts and tests the cart links |
-| `lookup.py` | checks board parts at JLCPCB and prices parts at shops |
 | `console.py` | the live view, for runs and replays |
 | `record.py` | `record`: a run to a demo video (needs ffmpeg) |
+
+`benchwright/design/general/` modules:
+
+| module | what it does |
+|---|---|
+| `pipeline.py` | the stages in order: request, breakdown, parts, selection, housing, review, package |
+| `spec.py` | the request read into needs, numbers only from the request's words |
+| `blocks.py`, `breakdown.py` | the block vocabulary and the breakdown into sub-assemblies |
+| `select.py` | each block's sizer: physics from engcalc, then the part bought live |
+| `live.py` | buying a part live the same way for every kind: role rules, stated specs, the block's check |
+| `lift.py` | the lift block: propeller class, pack voltage, motors closed one by one against the all-up mass |
+| `compat.py` | bought parts fitting each other (`rules/compat.json`) |
+| `erc.py` | the electrical rule check (`rules/electrical.json`) |
+| `verify.py` | the verification stages for every sub-assembly and the design review |
+| `stock.py` | standard fasteners and stock material (`data/stock.json`) and the part-record helpers |
+| `housing.py`, `review.py` | the printed enclosure and frame in CadQuery, and their geometry checks |
+| `electrical.py`, `io.py`, `fcconfig.py` | pin plan, wiring, firmware and flight controller settings |
+| `requirements.py` | each stated requirement and how it is measured |
+| `outputs.py` | the report, build book, parts sheet and package |
+| `learned.py`, `sources.py`, `params.py` | the learned formula table, the breakdown's sources, the planner's gated arguments |
 
 ## Where the docs live
 
@@ -165,6 +160,6 @@ Write docs in plain Markdown, in short sections, and check that every command in
 
 ## Good first contributions
 
-A profile for your machine (with `bench/speed.py` results), parts for the catalog (see `docs/tweaking.md`), new
+A profile for your machine (with `bench/speed.py` results), listing patterns and rules (see `docs/tweaking.md`), new
 tool-eval cases (expected values must come from engcalc via `bench/tool_eval/build_cases.py`), router rules for a
 domain we route badly, and more photo-check part types (plates, shafts, bolt groups).

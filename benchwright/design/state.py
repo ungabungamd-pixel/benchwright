@@ -31,6 +31,7 @@ class Check:
     severity: str = "error"   # error | warn | info
     value: Any = None
     limit: Any = None
+    sub: Any = None           # the sub-assembly being designed when the check was made
 
 
 @dataclass
@@ -52,7 +53,8 @@ class Design:
 
     def check(self, id: str, ok: bool, message: str, stage: str, severity: str = "error", value=None, limit=None):
         self.checks = [c for c in self.checks if c.id != id]
-        self.checks.append(Check(id, bool(ok), message, stage, severity if not ok else "info", value, limit))
+        self.checks.append(Check(id, bool(ok), message, stage, severity if not ok else "info", value, limit,
+                                 getattr(self, "current_sub", None)))
 
     @property
     def failed(self) -> list[Check]:

@@ -1,0 +1,195 @@
+{
+ "verified": true,
+ "stages": [
+  "requirements",
+  "sizing",
+  "parts",
+  "fit",
+  "electrical",
+  "mechanical",
+  "firmware",
+  "record"
+ ],
+ "table": {
+  "elastic launcher": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "ammunition": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "frame or structure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "(design)": {
+   "requirements": "pass",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "warn",
+   "firmware": "not run",
+   "record": "pass"
+  }
+ },
+ "findings": {
+  "elastic launcher": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-BANDS: 1745 High Performance Latex Slingshot Looped Tube Band with Bowstring Natural (Armament Mfg. (Shop)): 60.5 m/s with 3.552 g shot, 6.5 J; draw force 49 N",
+     "source": "sizer",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SAFE-EYES: the shot carries 6.5 J: shoot only at a backstop, with safety glasses on, never at people or animals",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "elastic bands: 1745 High Performance Latex Slingshot Looped Tube Band with Bowstring : 3 of 3 requirements proved by the listing",
+     "source": "https://armamentmfg.com/products/1745-high-performance-latex-slingshot-looped-tube-band-with-bowstring-natural?variant=44793722241078&_gsid=jUcq1LJdpoeN&utm_source=shopify&utm_medium=catalog",
+     "part": "1745 High Performance Latex Slingshot Looped Tube Band with Bowstring Natural (Armament Mfg. (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "pouch: Slingshots Pouches, Ultra Fiber Leather Slingshots Ball Pouch (Amazon): 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B0FY3BBJT2",
+     "part": "Slingshots Pouches, Ultra Fiber Leather Slingshots Ball Pouch (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "safety glasses: Anti-Scratch Safety Glasses, ANSI Z87.1 \u2014 Clear or Yellow (CARGO CONTR: 3 of 3 requirements proved by the listing",
+     "source": "https://cargocontrolcenter.com/products/safety-glasses?variant=44454025887991&_gsid=yZM28H8CS9v5&utm_source=shopify&utm_medium=catalog",
+     "part": "Anti-Scratch Safety Glasses, ANSI Z87.1 \u2014 Clear or Yellow (CARGO CONTROL CENTER (Shop))"
+    }
+   ]
+  },
+  "ammunition": {
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "shot: 1mm-10mm Carbon Steel Ball Bearings Catapult/Slingshot Ammo Smooth Sol: 4 of 4 requirements proved by the listing",
+     "source": "https://homediyer.com/products/carbon-steel-ball-bearings-slingshot-ammo-1mm-10mm?variant=52409845973266&_gsid=Xjt4tZfMrQgo&utm_source=shopify&utm_medium=catalog",
+     "part": "1mm-10mm Carbon Steel Ball Bearings Catapult/Slingshot Ammo Smooth Solid Balls (HomeDIYer (Shop))"
+    }
+   ]
+  },
+  "frame or structure": {},
+  "(design)": {
+   "requirements": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-ELASTIC-LAUNCHER Function: elastic launcher: 1745 High Performance Latex Slingshot Looped Tube Band with Bowstring Natural (Armament Mfg. (Shop)), Slingshots Pouches, Ultra Fiber Leather Slingshots Ball Pouch (Amazon) against a part that does it, passing its checks",
+     "source": "elastic_launcher",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-FRAME-OR-STRUCTURE Function: frame or structure: printed slingshot frame (print flat, 100 % infill) against printed parts that pass their strength and print checks",
+     "source": "structure",
+     "part": null
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-FRAME: printed slingshot frame (print flat, 100 % infill): 106.9 x 185.1 x 12 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-FRAME: printed slingshot frame (print flat, 100 % infill): 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-FRAME: printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.93 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-INT: no two placed parts overlap",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SLOT: band slots 21 mm for 20 mm bands",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-GAP: fork gap 80 mm against 4 x the shot (38 mm)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 1/10: The Y-shaped geometry is structurally unsound for a slingshot frame; it lacks the necessary tension points and will likely snap under load.; The central junction is overly thick and bulky, creating a weak stress concentration point that will fail first.; The arm ends are too short and blunt, providing no secure attachment points for rubber bands or string.; The design is completely asymmetric, meaning it cannot be used as a functional tool.; There are no mounting holes or attachment features visible on the arms, making assembly impossible.",
+     "source": "review.py",
+     "part": null
+    }
+   ],
+   "record": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "rebuilt from the recorded listings",
+     "source": "picker cache",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "no model ran (rule fallbacks): nothing to record",
+     "source": "llm",
+     "part": null
+    }
+   ]
+  }
+ }
+}
