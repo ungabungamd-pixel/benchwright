@@ -82,6 +82,28 @@ def _bom(design: Design, subs: list[dict], info: dict) -> None:
                                       f"price not found; {why}"))
 
 
+def make_picker(out: Path, llm, online: bool, ledger: Ledger):
+    """The part picker for this run. Live: the shops (Shop's catalog, then Amazon unless BENCHWRIGHT_SHOPS leaves it
+    out), recorded in the run's lookups.jsonl. A replay of a recorded run answers from that run's lookups only.
+    Offline: today's shared cache only."""
+    import os
+    from ...picker import Picker
+    from ...picker.cache import Cache
+    from ...picker.shopcat import ShopCatalog
+    cassette = getattr(llm, "cassette", None)
+    if getattr(llm, "mode", "") == "replay" and cassette is not None:
+        cache = Cache(None, "replay", replay_from=Path(cassette).parent)
+    else:
+        cache = Cache(out, "live" if online else "offline")
+    want = [w.strip().lower() for w in os.environ.get("BENCHWRIGHT_SHOPS", "shop,amazon").split(",") if w.strip()]
+    shop = ShopCatalog()
+    sources = [shop] if "shop" in want else []
+    if "amazon" in want:
+        from ...picker.amazon import Amazon
+        sources.append(Amazon(notify=lambda m: ledger.emit("note", msg=m)))
+    return Picker(sources, cache, ledger, proof_source=shop)
+
+
 def save(design: Design, ledger: Ledger, out: Path, extra: dict) -> None:
     data = {"spec": design.spec.to_dict(), "parts": design.parts, "numbers": design.numbers,
             "bom": [asdict(b) | {"total": b.total} for b in design.bom], "cost_usd": design.cost(),
@@ -125,6 +147,7 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     stage(ledger, "selection", "actuators, sensors, controller and power")
     ctx = SL.Ctx(spec, ledger, design, llm, online)
     ctx.shop_online = online or lookup          # one-time part lookups go to the shops (else the lookup cache only)
+    ctx.picker = make_picker(out, llm, online or lookup, ledger)
     subs = SL.run(ctx, bd["items"])
 
     stage(ledger, "housing", "enclosure and frame in CadQuery")

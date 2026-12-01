@@ -171,10 +171,6 @@ def cmd_design(a) -> int:
             print(f"Lemonade is not reachable at {prof.base} ({e}). Start it, or run with --offline.", file=sys.stderr)
             return 1
     ele, mech = a.electronics, a.mechanical
-    from .design.general.spec import is_drone
-    if (ele is None and mech is None and not a.json and not a.replay and sys.stdin.isatty() and sys.stdout.isatty()
-            and is_drone(a.request)):
-        ele, mech = ask_build_or_buy()
     ev = None
     if getattr(a, "evidence", False):
         from .evidence import Evidence
@@ -184,11 +180,7 @@ def cmd_design(a) -> int:
     design, ledger, _ = pipeline.run(a.request, out, llm=llm, sink=live, optimise=not a.no_optimise,
                                      manual=not a.no_manual, allow=a.allow or None, carts=a.carts,
                                      electronics=ele, mechanical=mech, lookup=getattr(a, "lookup", False))
-    if design.variant == "general":
-        blocked = [r for r in design.numbers.get("requirements", []) if not r["ok"] and "gap" not in r]
-    else:
-        from .design import requirements as RQ
-        blocked = RQ.unmet(design)
+    blocked = [r for r in design.numbers.get("requirements", []) if not r["ok"] and "gap" not in r]
     if ev:
         d = ev.finish(llm, design)
         print(f"evidence: {d / 'README.md'}", file=sys.stderr)

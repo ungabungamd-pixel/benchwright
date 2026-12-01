@@ -1,0 +1,15 @@
+{
+ "_about": "What each flight-controller firmware can do, from its own documentation. A build needs a firmware that has every capability its functions ask for; the controller's listing must state support for one such firmware.",
+ "firmwares": {
+  "ardupilot": {"caps": ["stabilise", "position_hold", "missions", "return_home", "gripper", "rangefinder", "osd", "telemetry"],
+                "sources": ["https://ardupilot.org/copter/docs/flight-modes.html", "https://ardupilot.org/copter/docs/common-gripper-landingpage.html", "https://ardupilot.org/copter/docs/common-rangefinder-landingpage.html"]},
+  "px4": {"caps": ["stabilise", "position_hold", "missions", "return_home", "gripper", "rangefinder", "telemetry"],
+          "sources": ["https://docs.px4.io/main/en/flight_modes_mc/", "https://docs.px4.io/main/en/peripherals/gripper.html"]},
+  "inav": {"caps": ["stabilise", "position_hold", "missions", "return_home", "osd", "telemetry"],
+           "sources": ["https://github.com/iNavFlight/inav/blob/master/docs/Navigation.md"]},
+  "betaflight": {"caps": ["stabilise", "osd", "telemetry"],
+                 "sources": ["https://betaflight.com/docs/wiki/guides/current/Modes"]}
+ },
+ "preference": {"why": "among firmwares with every capability needed, prefer the one whose documented scope is closest to the build: manual-only builds prefer betaflight, builds with navigation prefer ardupilot",
+                "manual": ["betaflight", "inav", "ardupilot", "px4"], "navigation": ["ardupilot", "px4", "inav", "betaflight"]}
+}

@@ -8,7 +8,7 @@ from pathlib import Path
 from benchwright.design.general import blocks as BK
 from benchwright.design.general import learned as LR
 from benchwright.design.general.breakdown import rule_breakdown
-from benchwright.design.general.spec import build_spec, is_drone, parse_rules, title_of
+from benchwright.design.general.spec import build_spec, parse_rules, title_of
 
 HAVE_CAD = all(importlib.util.find_spec(m) for m in ("cadquery", "matplotlib", "trimesh"))
 
@@ -32,12 +32,6 @@ class SpecTest(unittest.TestCase):
         self.assertEqual(title_of("I want a wall-mounted bike hook that holds 15 kg"), "wall-mounted bike hook")
         _, flags, _ = parse_rules("a phone stand")
         self.assertNotIn("alert", flags)                     # "phone" alone is not a request for alerts
-
-    def test_dispatch_words(self):
-        self.assertTrue(is_drone("a drone with a claw that picks up litter"))
-        self.assertTrue(is_drone("a carbon frame quad that flies for 10 minutes"))
-        self.assertFalse(is_drone("a slingshot"))
-        self.assertFalse(is_drone("a 3D scanner for small objects"))
 
     def test_model_numbers_need_request_words(self):
         class M:

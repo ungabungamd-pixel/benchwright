@@ -25,6 +25,7 @@ from .cache import Cache
 from .model import Listing, Pick, Req, ReqSet, Value
 
 TOL = 1e-6
+PROOF_SEARCHES = 4          # searches for other listings of the same product, per part
 
 
 def check(req: Req, val: Value | None) -> tuple[bool, str]:
@@ -180,10 +181,10 @@ class Picker:
                 break
         return sorted(set(used))
 
-    def pick(self, rs: ReqSet, extra: Callable | None = None) -> Pick:
+    def pick(self, rs: ReqSet, extra: Callable | None = None, sources: list | None = None) -> Pick:
         screened, searched, cands = [], [], []
-        for src in self.sources:
-            for q in [rs.query] + list(rs.alt_queries[:1]):
+        for src in (self.sources if sources is None else sources):
+            for q in [rs.query] + list(rs.alt_queries[:2]):
                 res = self._search(src, q)
                 searched.append({"shop": src.name, "query": q, "results": None if res is None else len(res)})
                 if not res:
@@ -195,8 +196,8 @@ class Picker:
                         screened.append({"shop": src.name, "title": s.get("title"), "url": s.get("url"),
                                          "price": s.get("price_usd"), "ok": False, "failed": rej})
                         continue
-                    if opened >= rs.max_items:
-                        break
+                    if hasattr(src, "item") and opened >= rs.max_items:
+                        break                        # page reads are paced; a search result needs no page read
                     if any(c[0].url == s.get("url") for c in cands):
                         continue
                     d = self._item(src, s)
@@ -206,13 +207,16 @@ class Picker:
                     L = Listing.from_dict(d)
                     specs = X.read(L)
                     cands.append((L, specs, d))
-                if res and cands:
-                    break                            # the first query that found candidates is enough
+                if hasattr(src, "item") and res and cands:
+                    break                            # one search per part at a paced source
         rows_by = []
-        for L, specs, d in cands:
+        proofs_left = PROOF_SEARCHES
+        # the cheapest candidates first, so the proof searches (a few per part) go where they can win
+        for L, specs, d in sorted(cands, key=lambda c: (c[0].price_usd is None, c[0].price_usd or 0, c[0].url)):
             rows = evaluate(rs, L, specs, extra)
-            if any(not r["ok"] and r["value"] == "not stated" for r in rows if r["must"]) and \
+            if proofs_left > 0 and any(not r["ok"] and r["value"] == "not stated" for r in rows if r["must"]) and \
                     all(r["ok"] or r["value"] == "not stated" for r in rows if r["must"]):
+                proofs_left -= 1
                 used = self._fill_from_same_product(rs, L, specs)
                 if used:
                     rows = evaluate(rs, L, specs, extra)
