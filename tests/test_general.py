@@ -54,15 +54,21 @@ class SpecTest(unittest.TestCase):
 class BreakdownTest(unittest.TestCase):
     def blocks(self, text):
         s, _ = build_spec(text)
-        return [i["block"] for i in rule_breakdown(s, BK.match_archetype(text))]
+        return [i["block"] for i in rule_breakdown(s)]
 
-    def test_archetypes_and_word_triggers(self):
-        self.assertEqual(self.blocks("a slingshot"), ["structure", "elastic_launcher", "ammo"])
+    def test_function_rules_and_word_triggers(self):
+        self.assertEqual(sorted(self.blocks("a slingshot")), ["ammo", "elastic_launcher", "structure"])
         self.assertIn("rotary_axis", self.blocks("a 3D scanner for small objects"))
-        b = self.blocks("a door alarm that beeps when someone walks in")       # no archetype: from the words
+        b = self.blocks("a door alarm that beeps when someone walks in")       # from the words
         self.assertTrue({"sensing", "alert", "controller", "power", "enclosure"} <= set(b))
         self.assertEqual(self.blocks("a phone stand"), ["structure"])        # mechanical only: no electronics
         self.assertIn("structure", self.blocks("a desk lamp with a dimmer"))  # a lamp keeps its stand
+
+
+def _subs(d):
+    """Sub-assemblies of a finished design with their block type (design.json keeps them by name)."""
+    return [{"block": b["block"], "numbers": d.numbers["subassemblies"].get(b["name"], {})}
+            for b in d.numbers.get("breakdown_items", [])] or         [{"block": k, "numbers": v} for k, v in d.numbers["subassemblies"].items()]
 
 
 class LearnedTableTest(unittest.TestCase):
@@ -105,7 +111,7 @@ class GeneralRunTest(unittest.TestCase):
             d, ledger, _ = self.run_one("a slingshot", tmp)
             self.assertEqual(d.variant, "general")
             self.assertFalse(d.failed, [c.message for c in d.failed])
-            n = d.numbers["subassemblies"]["bands and pouch"]
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "elastic_launcher")
             self.assertGreater(n["speed_mps"], 20)
             self.assertTrue({"learned.neo_hookean_uniaxial_force", "learned.neo_hookean_uniaxial_energy"}
                             <= set(d.numbers["learned_used"]))
