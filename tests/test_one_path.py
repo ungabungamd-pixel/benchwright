@@ -65,6 +65,14 @@ class Functions(unittest.TestCase):
         self.assertIn("navigation", self.blocks("a drone with GPS that returns home"))
         self.assertIn("grip", self.blocks("a robot arm that picks up blocks"))
 
+    def test_a_carried_object_is_payload_not_a_part(self):
+        from benchwright.design.general.breakdown import rule_breakdown
+        from benchwright.design.general.spec import build_spec
+        s, _ = build_spec("a camera drone that carries a 300 g camera for 20 minutes")
+        self.assertNotIn("imaging", [i["block"] for i in rule_breakdown(s)])
+        s, _ = build_spec("a camera drone under 300 g that records video")
+        self.assertIn("imaging", [i["block"] for i in rule_breakdown(s)])
+
     def test_flying_builds_get_a_control_link_by_rule(self):
         from benchwright.design.general.breakdown import rule_breakdown
         from benchwright.design.general.spec import build_spec

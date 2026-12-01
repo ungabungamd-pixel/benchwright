@@ -148,7 +148,8 @@ def _flag(f, design, subs, info):
     if f == "bluetooth":
         return bool(sp.get("ble")), "controller Bluetooth"
     if f == "battery" or f == "handheld":
-        b = any(p["family"] == "battery" for p in parts) or not any(s["loads"] for s in subs)
+        b = any("battery" in str(p.get("family", "")) and "charger" not in str(p.get("family", ""))
+                for p in parts) or not any(s["loads"] for s in subs)
         return b, "battery in the bill" if b else "no battery"
     if f == "display":
         return any(p["family"] == "display" for p in parts), "display module"

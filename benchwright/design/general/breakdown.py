@@ -106,10 +106,19 @@ def rule_breakdown(spec, archetype=None) -> list[dict]:
     text = spec.request.lower()
     items: list[dict] = []
     have: set = set()
-    for b in BK.triggered(text):
+    # a thing the request says the build carries, with its mass ("carries a 300 g camera"), is the payload: the
+    # buyer's own object, not a part to design, so its noun does not call for a block
+    trig_text = text
+    for n in spec.needs:
+        if n.kind == "load_kg":
+            m = re.search(r"\d+(?:[.,]\d+)?\s*(?:kg|g|grams?|lbs?|pounds?|oz)\b\s+(?:of\s+)?(?:a |an |the )?([a-z-]+)",
+                          n.text.lower())
+            if m and m.group(1) not in ("bike", "load", "payload", "weight", "max", "maximum"):
+                trig_text = re.sub(r"\b" + re.escape(m.group(1)) + r"s?\b", " ", trig_text)
+    for b in BK.triggered(trig_text, spec.title):
         if b in have:
             continue
-        if b == "structure" and BK.needs_electronics(list(have) + BK.triggered(text)) and not re.search(
+        if b == "structure" and BK.needs_electronics(list(have) + BK.triggered(trig_text, spec.title)) and not re.search(
                 r"\b(stand|lamp|arm|frame|chassis|tower|hopper|feeder|rack|hook|bracket|tripod)\b", text):
             continue                                   # an electronics project's structure is its enclosure
         items.append(_item(BK.BLOCKS[b]["title"], b, BK.BLOCKS[b]["does"], "rules: request words", True))
@@ -188,7 +197,7 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
             model_items = [x for x in m["subassemblies"] if isinstance(x, dict) and x.get("block") in BK.BLOCKS]
     validation = None
     if model_items is not None:
-        trig = set(BK.triggered(spec.request))
+        trig = {i["block"] for i in rules if i["origin"] == "rules: request words"}
         arch_blocks = {r["block"] for r in rules if str(r.get("origin", "")).startswith("rules:")}
         cand = [_item(str(x.get("name") or x["block"])[:60], x["block"], str(x.get("purpose") or "")[:200], "model")
                 for x in model_items]

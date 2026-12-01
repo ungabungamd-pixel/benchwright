@@ -61,6 +61,11 @@ class Checks(Isolated):
         self.assertTrue(ok)
         self.assertIn("choose the 1750 option", note)
 
+    def test_pack_choice_is_not_a_pack(self):
+        self.assertIsNone(X.read(Listing(shop="", url="", title="1/4PCS M3115 900KV Motor")).get("pack_qty"))
+        sp = X.read(Listing(shop="", url="", title="1/4PCS M3115 900KV Motor", fields={"Option": "4PCS"}))
+        self.assertEqual(sp["pack_qty"].v, 4)
+
     def test_30x30_is_the_30_5_stack(self):
         sp = X.read(Listing(shop="", url="", title="F405 flight controller 30x30mm"))
         self.assertEqual(sp["mount_mm"].v, 30.5)

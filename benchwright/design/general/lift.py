@@ -228,7 +228,7 @@ class Lift:
         def extra(L, specs):
             kv, rm, i0 = _num(specs, "kv"), _num(specs, "resistance_ohm"), _num(specs, "no_load_current_a")
             imax = _num(specs, "current_burst_a", "current_a", "current_cont_a")
-            if not (kv and rm and i0 is not None):
+            if not (kv and rm and i0 is not None) or rm > 1.0:      # a listing's mis-stated resistance fails above
                 return []
             m_each = (X.number(specs.get("mass_g")) or [None])[0]
             # the motor lifts its own weight too: the thrust needed includes this motor's stated mass

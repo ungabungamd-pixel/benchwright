@@ -72,7 +72,8 @@ SPECS: dict[str, tuple[str, list]] = {
                              1000)]),
     "torque_kgcm": ("kgf*cm", [(N + r"\s*kg[\s.-]*cm\b", 1), (r"torque\s*[:=\s]\s*" + N + r"\s*kg\b", 1),
                                (N + r"\s*kg\b(?=[^.]{0,40}(?:servo|torque))", 1)]),
-    "pack_qty": ("1", [(r"(?<![\d.])(\d{1,3})\s*(?:pcs|pc|pieces|pack|count|ct)\b", 1, "title"),
+    # "1/4PCS" and "2/4 pcs" are a choice of pack sizes, not a pack: the option the listing sells states it
+    "pack_qty": ("1", [(r"(?<![\d./])(\d{1,3})\s*(?:pcs|pc|pieces|pack|count|ct)\b(?!\s*/)", 1, "title"),
                        (r"\bpack of\s*(\d{1,3})\b", 1, "title"), (r"\bset of\s*(\d{1,3})\b", 1, "title"),
                        (r"(?<![\d.])(\d{1,2})\s*x\s*(?=[a-z])", 1, "title")]),
     "range_m": ("m", [(r"range\s*[:=\s]\s*(?:up to\s*)?" + N + r"\s*(?:m\b|meters?|metres?)", 1),
@@ -197,6 +198,12 @@ def read(listing: Listing) -> dict[str, Value]:
             w = _words(key, t)
             if w:
                 out[key] = Value(w, fname, t[:80])
+    # the option the listing sells ("4PCS", "Pack of 2") decides the pack size over the title
+    for fname, text in fields.items():
+        if fname == "Option" or fname.startswith("Option:"):
+            got = _nums(str(text), SPECS["pack_qty"][1], "title")
+            if got:
+                out["pack_qty"] = Value(max(g[0] for g in got), fname, str(text)[:80])
     kinds = [k for k, rx in PRODUCT.items() if re.search(rx, listing.title or "", re.I)]
     if kinds:
         out["product"] = Value(kinds, "title", (listing.title or "")[:80])
