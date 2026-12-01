@@ -61,6 +61,61 @@ def _bought(name, dims, pos, sub, color="#3b4252", step=1, rot=0.0, line=None):
             "kind": "bought", "line": line}
 
 
+def lift_layout(sub: dict) -> list[dict]:
+    """The flying build's bought parts where they sit, from what is known: the propellers' swept discs at the bought
+    diameter, on the frame's stated wheelbase (else the minimum the tip-clearance calculator gave), each motor from the
+    stator size in its name, the flight stack from its stated hole spacing, and the battery from its stated size.
+    A part with nothing stated to draw it from is left out. These are placed for the drawing and the vision review;
+    the propeller clearance itself is checked by power_motors.rotor_tip_clearance."""
+    import re
+    from ...picker import Listing
+    from ...picker import extract as X
+    n = sub["numbers"]
+    d = float(n["propeller_in"]) * 25.4
+
+    def spec(role, key):
+        line = next((p for p in sub["parts"] if p["role"] == role), None)
+        lst = ((line or {}).get("record") or {}).get("pick", {}).get("listing") if line else None
+        if not lst:
+            return None, line, ""
+        return (X.number(X.read(Listing.from_dict(lst)).get(key)) or [None])[0], line, lst.get("title", "")
+
+    wb, frame, _ = spec("frame", "wheelbase_mm")
+    wb = wb or n.get("min_wheelbase_mm")
+    if not wb:
+        return []
+    out = []
+    r = wb / 2 / math.sqrt(2)
+    mount, esc, _ = spec("speed controller", "mount_mm")
+    stack = (mount + 6.0) if mount else 36.0
+    _, motor, mtitle = spec("motor", "kv")
+    m = re.search(r"\b([1-4]\d)(0[4-9]|[1-3]\d)(?:\.\d)?\b", mtitle or "")
+    for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        x, y = sx * r, sy * r
+        out.append(_bought(f"arm {i + 1}", (wb / 2 - stack / 2, 8.0, 4.0), ((x / 2), (y / 2), 0.0), sub["name"],
+                           "#2e3440", 1, math.degrees(math.atan2(y, x)), frame) | {"layout": True})
+        mh = 0.0
+        if m:
+            md, mh = float(m.group(1)) + 6.0, float(m.group(2))
+            out.append(_bought(f"motor {i + 1}", (md, md, mh), (x, y, 4.0), sub["name"], "#9aa3ad", 2, 0, motor)
+                       | {"layout": True, "round": True})
+        out.append(_bought(f"propeller {i + 1}", (d, d, 1.5), (x, y, 4.0 + mh + 2.0), sub["name"], "#88c0d0", 3, 0,
+                           None) | {"layout": True, "round": True, "alpha": 0.35})
+    out.append(_bought("flight stack", (stack, stack, 12.0), (0.0, 0.0, 0.0), sub["name"], "#3b4252", 1, 0, esc)
+               | {"layout": True})
+    bd, bat, _ = spec("flight battery", "dims_mm")
+    line = bat
+    if bd and line:
+        lst = line["record"]["pick"]["listing"]
+        v = X.read(Listing.from_dict(lst)).get("dims_mm")
+        dims = v.v if isinstance(v.v, list) and len(v.v) >= 3 else None
+        if dims:
+            L_, W_, H_ = sorted(dims, reverse=True)[:3]
+            out.append(_bought("flight battery", (L_, W_, H_), (0.0, 0.0, 12.0), sub["name"], "#bf616a", 2, 0, line)
+                       | {"layout": True})
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ material checks
 def material_props(ctx, mat: str) -> dict:
     fil = K.filaments()
@@ -696,7 +751,9 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
             parts += chassis_plate(ctx, s, mat["key"], subs)
         else:
             parts += generic(ctx, s, mat["key"])
-    others = [p for p in parts[enc_n:]] + [b for b in placed[enc_placed_n:]]
+    if by.get("lift") and (by["lift"].get("numbers") or {}).get("propeller_in"):
+        placed += lift_layout(by["lift"])
+    others = [p for p in parts[enc_n:]] + [b for b in placed[enc_placed_n:] if not b.get("layout")]
     if has_enc and not rot and others:
         ymin = 1e9
         for o in others:
