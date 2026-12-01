@@ -81,6 +81,42 @@ SPECS: dict[str, tuple[str, list]] = {
     "frequency_mhz": ("MHz", [(N + r"\s*ghz\b", 1000), (N + r"\s*mhz\b", 1)]),
     "tx_power_mw": ("mW", [(N + r"\s*mw\b", 1), (N + r"\s*w\b(?=[^.]{0,30}(?:vtx|transmitter|output))", 1000)]),
     "ip_rating": ("1", [(r"\bip\s*[56x]?(\d)(\d)\b", 1)]),
+    # motors and actuators (torque kept in N*cm, the catalog's unit)
+    "holding_torque_ncm": ("N*cm", [(r"holding\s*torque" + r"(?:\s*\([^)\n]{0,30}\))?" + r"\s*[:=\s]\s*" + N
+                                     + r"\s*n[.\s·*-]*cm\b", 1),
+                                    (r"holding\s*torque\s*[:=\s]\s*" + N + r"\s*n[.\s·*-]*m\b", 100),
+                                    (r"holding\s*torque\s*[:=\s]\s*" + N + r"\s*kg[.\s·*-]*cm\b", 9.80665),
+                                    (r"holding\s*torque\s*[:=\s]\s*" + N + r"\s*mn[.\s·*-]*m\b", 0.1),
+                                    (r"holding\s*torque\s*[:=\s]\s*" + N + r"\s*oz[.\s·*-]*in\b", 0.70616)]),
+    "stall_torque_ncm": ("N*cm", [(r"stall\s*torque" + r"(?:\s*\([^)\n]{0,30}\))?" + r"\s*[:=\s]\s*" + N
+                                   + r"\s*kg[.\s·*-]*cm\b", 9.80665),
+                                  (r"stall\s*torque\s*[:=\s]\s*" + N + r"\s*n[.\s·*-]*cm\b", 1),
+                                  (r"stall\s*torque\s*[:=\s]\s*" + N + r"\s*n[.\s·*-]*m\b", 100),
+                                  (r"stall\s*torque\s*[:=\s]\s*" + N + r"\s*mn[.\s·*-]*m\b", 0.1),
+                                  (r"stall\s*torque\s*[:=\s]\s*" + N + r"\s*oz[.\s·*-]*in\b", 0.70616)]),
+    "no_load_rpm": ("rpm", [(r"no[- ]?load\s*speed\s*[:=\s]\s*" + N + r"\s*(?:rpm|r/min)\b", 1),
+                            (N + r"\s*(?:rpm|r/min)\b", 1)]),
+    "step_deg": ("deg", [(r"step\s*angle\s*[:=\s]\s*" + N + r"\s*(?:°|deg|degrees?)", 1), (N + r"\s*(?:°|deg)\s*step", 1)]),
+    "rated_current_a": ("A", [(r"rated\s*current" + r"(?:\s*\([^)\n]{0,30}\))?" + r"\s*[:=\s]\s*" + N + r"\s*a\b", 1),
+                              (r"current\s*(?:per\s*phase|/phase)\s*[:=\s]\s*" + N + r"\s*a\b", 1)]),
+    "stall_current_a": ("A", [(r"stall\s*current\s*[:=\s]\s*" + N + r"\s*a\b", 1),
+                              (r"stall\s*current\s*[:=\s]\s*" + N + r"\s*ma\b", 0.001)]),
+    # supplies, converters, drivers
+    "output_v": ("V", [(r"output\s*(?:voltage)?\s*[:=\s]\s*" + N + r"\s*v\b", 1), (N + r"\s*v\s*output", 1)]),
+    "output_a": ("A", [(r"output\s*(?:current)?\s*[:=\s]\s*(?:max\.?\s*)?" + N + r"\s*a\b", 1),
+                       (N + r"\s*a\s*output", 1)]),
+    "input_v": ("V", [(r"input\s*(?:voltage)?\s*[:=\s]\s*" + N + r"\s*(?:-|~|to)\s*\d+(?:\.\d+)?\s*v\b", 1),
+                      (r"input\s*(?:voltage)?\s*[:=\s]\s*" + N + r"\s*v\b", 1)]),
+    "input_v_max": ("V", [(r"input\s*(?:voltage)?\s*[:=\s]\s*\d+(?:\.\d+)?\s*v?\s*(?:-|~|to)\s*" + N + r"\s*v\b", 1)]),
+    # sensing, weighing, fluids
+    "capacity_kg": ("kg", [(r"(?:capacity|rated load|range|max(?:imum)? load)\s*[:=\s]\s*" + N + r"\s*kg\b", 1),
+                           (N + r"\s*kg\s*(?:load\s*cell|weighing)", 1)]),
+    "flow_l_min": ("L/min", [(r"(?:flow(?:\s*rate)?|max\.?\s*flow)\s*[:=\s]\s*" + N + r"\s*l\s*/\s*min", 1),
+                             (r"(?:flow(?:\s*rate)?)\s*[:=\s]\s*" + N + r"\s*l\s*/\s*h", 1 / 60),
+                             (N + r"\s*l\s*/\s*min\b", 1), (N + r"\s*l\s*/\s*h\b", 1 / 60)]),
+    "head_m": ("m", [(r"(?:max(?:imum)?\.?\s*)?(?:head|lift(?:ing)?\s*height)\s*[:=\s]\s*" + N + r"\s*m\b", 1),
+                     (r"(?:max(?:imum)?\.?\s*)?(?:head|lift(?:ing)?\s*height)\s*[:=\s]\s*" + N + r"\s*cm\b", 0.01)]),
+    "dims_mm": ("mm", [(r"(?:dimensions?|size)\s*[:=\s]\s*" + N + r"\s*(?:mm)?\s*[x×*]\s*\d", 1)]),
 }
 
 # word specs: key -> {canonical word: regex}
@@ -102,6 +138,15 @@ WORDS: dict[str, dict[str, str]] = {
     "rotation": {"cw": r"(?<![a-z])cw\b|\bclockwise",
                  "ccw": r"(?<![a-z])ccw\b|counter[- ]?clockwise|\b\d{4}r\b|\breverse\b|\bpusher\b"},
     "environment": {"outdoor": r"outdoors?|sunlight|weather ?proof|waterproof", "indoor": r"indoor"},
+    "radio": {"wifi": r"wi-?fi|802\.11", "ble": r"bluetooth|\bble\b", "lora": r"\blora\b", "zigbee": r"zigbee"},
+    "bus": {"i2c": r"\bi2c\b|\biic\b|qwiic|stemma qt", "spi": r"\bspi\b", "uart": r"\buart\b|\bserial\b",
+            "onewire": r"1-wire|one-?wire", "analog": r"\banalog\b", "csi": r"\bcsi\b", "usb": r"\busb\b"},
+    "measures": {"temperature": r"temperature", "humidity": r"humidity", "pressure": r"pressure|barometric",
+                 "distance": r"distance|ranging|rangefinder|time[- ]of[- ]flight|\btof\b|ultrasonic",
+                 "motion": r"\bpir\b|motion", "light": r"\blight\b|lux|ambient", "soil_moisture": r"soil|moisture",
+                 "gas": r"\bgas\b|\bco2\b|air quality", "current": r"current sensor"},
+    "motor_kind": {"stepper": r"stepper|stepping motor|nema\s*\d{2}", "servo": r"\bservo\b",
+                   "dc_gear": r"gear\s*motor|geared\s*(?:dc\s*)?motor|gearmotor", "bldc": r"brushless"},
     "form": {"4in1": r"4\s*in\s*1|4-in-1|four[- ]in[- ]one", "stack": r"\bstack\b", "aio": r"\baio\b|all[- ]in[- ]one",
              "frame kit": r"frame kit|\bframe\b"},
 }
