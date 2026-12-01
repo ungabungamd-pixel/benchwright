@@ -267,7 +267,7 @@ def firmware(design, subs: list[dict], pp: dict, spec) -> tuple[str, str]:
             loop.insert(0, "if (digitalRead(BTN1) == LOW) { scale.tare(); delay(300); }   // tare")
     if has("neopixel") or has("ws2812"):
         inc.append("Adafruit_NeoPixel.h"); libs.append("Adafruit NeoPixel")
-        n_led = next((int((p["record"].get("specs") or {}).get("count") or 16) for p in devs if p["family"] == "led"), 16)
+        n_led = int(next((s["numbers"]["led_count"] for s in subs if s["numbers"].get("led_count")), 8))  # lit LEDs
         glob.append(f"Adafruit_NeoPixel leds({n_led}, {pin('signal', 'neopixel')}, NEO_GRB + NEO_KHZ800);")
         setup += ["leds.begin();", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
     if has("ds3231"):

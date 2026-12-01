@@ -182,7 +182,7 @@ def check(ctx, info: dict, subs: list[dict]) -> None:
     rot = next((s for s in subs if s["block"] == "rotary_axis"), None)
     if plat and rot:
         m = next((p for p in rot["parts"] if p["role"] == "motor"), None)
-        sd = (m["record"].get("specs") or {}).get("shaft_d_mm", 5) if m else 5
+        sd = HS.K.spec(m["record"], "shaft_d_mm", 5) if m else 5
         gap = (plat["bore_mm"] - sd) / 2
         d.check("REV-SHAFT", 0.05 <= gap <= 0.3, f"platter bore {plat['bore_mm']:.2f} mm on a {sd:g} mm shaft: "
                 f"{gap:.2f} mm per side (FDM slip fit 0.10-0.20 mm, cadforge profile)", "review")
