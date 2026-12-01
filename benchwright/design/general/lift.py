@@ -433,6 +433,9 @@ def size_lift(ctx, sub) -> None:
         for cells in _v(R, "cells"):
             ctx.ledger.emit("note", msg=f"lift: designing for {d_in:g} in propellers on {cells}S")
             tried.append(lift.design(d_in, cells, fixed_g, {}))
+            r = tried[-1]
+            ctx.ledger.emit("note", msg=f"lift: {d_in:g} in on {cells}S: " + (
+                f"passes, ${r.get('cost', 0):.2f}" if not r["fails"] else "fails: " + "; ".join(r["fails"])[:400]))
     ok = [r for r in tried if not r["fails"]]
     best = min(ok, key=lambda r: (r.get("cost", 1e9), r["d_in"], r["cells"])) if ok else \
         min(tried, key=lambda r: (len(r["fails"]), r.get("cost", 1e9), r["d_in"], r["cells"]))

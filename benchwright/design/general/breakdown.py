@@ -217,6 +217,12 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
                 notes.append(f"the model named {c['name']!r} ({c['block']}); the request says the build carries one "
                              "(the payload), so it is not a part to buy; left out")
                 continue
+            if c["block"] in ("structure", "enclosure") and any(r["block"] == "lift" for r in final) and \
+                    c["block"] not in trig:
+                notes.append(f"the model named {c['name']!r} ({c['block']}); a build that flies sits on its bought "
+                             "frame with its electronics on the frame's stack, and the request does not ask for one; "
+                             "left out")
+                continue
             twin = next((i for i, r in enumerate(final) if i not in matched and _same(r, c)), None)
             if twin is not None:
                 matched.add(twin)
