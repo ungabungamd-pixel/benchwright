@@ -1,7 +1,25 @@
 # One path for every project: plan
 
 Status: Phase 1 implemented on `phase-1/one-path` (2026-12-01). Decisions D1-D5 taken as recommended, with the
-changes below. D6 (where the live Qwen3.5-4B run happens) is open.
+changes below. D6: the live Qwen3.5-4B runs happen on one desktop, Lemonade and the pipeline together. Phase 2
+implemented on `phase-2/live-parts` (2026-12-01): see below.
+
+## Phase 2: what was done
+
+- **No parts catalog.** Every bought part is a live listing (`design/general/live.py`): each block's sizer keeps its
+  physics and buys through one function with the role's listing rules, the specs its check reads (stated by the
+  listing or another listing of the same product) and its check run on what the listing states. Only standard
+  fasteners and stock material stay as stock (`data/stock.json`).
+- **Rules as data** for electronics (`rules/electrical.json`, the electrical rule check in `erc.py`), every actuator
+  kind (`rules/actuators.json`; linear actuator and solenoid blocks added), standard building blocks
+  (`rules/components.json`: bearing series, screw sizes, wire ampacity, connector ratings, NEMA frames, chip I2C
+  addresses), part fit (`rules/compat.json`) and what each listing must be (`rules/roles.json`).
+- **Design verification** (`verify.py`): requirements, sizing, parts, fit, electrical, mechanical, firmware and record
+  for every sub-assembly and the design, a design review, and `benchwright verify [--replay]` for CI
+  (`docs/hardware-ci.md`).
+- **Lift:** closed once per candidate motor, with a settling mass loop; frames must state what they carry.
+- **Examples:** all seven recorded live with every part from a shop listing, every one verified
+  (`bench/results/general-spread.md`).
 
 ## Phase 1: what was done
 
