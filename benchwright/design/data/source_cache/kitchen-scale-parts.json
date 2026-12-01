@@ -1,13 +1,8 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-12-01",
  "hits": {
   "battery or supply": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "battery",
-     "power",
-     "supply"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
      "battery",
      "power",
@@ -22,17 +17,12 @@
   },
   "buttons": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "control"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
-     "tare",
      "button",
      "control"
     ]
    },
    "terms": [
-    "tare",
     "button",
     "control",
     "buttons"
@@ -46,28 +36,18 @@
    },
    "terms": [
     "display",
-    "readout",
     "screen",
     "module"
    ]
   },
   "fasteners": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "platform"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
-     "platform",
-     "pan",
-     "base",
      "mount",
      "stand"
     ]
    },
    "terms": [
-    "platform",
-    "pan",
-    "base",
     "frame",
     "housing",
     "mount",
@@ -77,17 +57,9 @@
   },
   "load cell": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "load cell",
-     "strain gauge",
-     "spring",
-     "load",
-     "cell"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
      "load cell",
      "strain gauge",
-     "spring",
      "load",
      "cell"
     ]
@@ -95,25 +67,15 @@
    "terms": [
     "load cell",
     "strain gauge",
-    "spring",
     "load",
     "cell"
    ]
   },
   "load-cell amplifier": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "load cell",
-     "strain gauge",
-     "spring",
-     "load",
-     "cell",
-     "amplifier"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
      "load cell",
      "strain gauge",
-     "spring",
      "load",
      "cell"
     ]
@@ -121,7 +83,6 @@
    "terms": [
     "load cell",
     "strain gauge",
-    "spring",
     "load",
     "cell",
     "amplifier"
@@ -143,62 +104,43 @@
   },
   "microcontroller board": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "electronic",
-     "digital",
-     "controller"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
-     "electronic",
-     "digital",
-     "controller"
+     "controller",
+     "electronic"
     ]
    },
    "terms": [
     "microcontroller",
-    "electronic",
-    "digital",
     "controller",
     "computer",
+    "electronic",
     "software",
     "board"
    ]
   },
   "printed box and lid": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "case"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
-     "case",
-     "enclosure"
+     "enclosure",
+     "case"
     ]
    },
    "terms": [
+    "enclosure",
     "housing",
     "case",
-    "enclosure",
     "box",
     "printed"
    ]
   },
   "printed frame": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "platform"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
-     "platform",
-     "pan",
-     "base",
      "mount",
      "stand"
     ]
    },
    "terms": [
-    "platform",
-    "pan",
-    "base",
     "frame",
     "housing",
     "mount",
@@ -208,11 +150,6 @@
   },
   "regulator or charger": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "battery",
-     "power",
-     "supply"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
      "battery",
      "power",
@@ -230,18 +167,15 @@
   },
   "screws and inserts": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "case"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
-     "case",
-     "enclosure"
+     "enclosure",
+     "case"
     ]
    },
    "terms": [
+    "enclosure",
     "housing",
     "case",
-    "enclosure",
     "box",
     "screws",
     "inserts"
@@ -262,7 +196,6 @@
   }
  },
  "sources": [
-  "https://en.wikipedia.org/wiki/Weighing_scale",
-  "https://en.wikipedia.org/wiki/Load_cell"
+  "https://en.wikipedia.org/wiki/Weighing_scale"
  ]
 }

@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-28",
+ "checked": "2026-12-01",
  "hits": {
   "battery or supply": {
    "found": {
@@ -16,35 +16,27 @@
   "elastic bands": {
    "found": {
     "https://en.wikipedia.org/wiki/Slingshot": [
+     "elastic",
      "rubber",
      "band",
-     "elastic",
-     "pouch",
      "bands"
     ]
    },
    "terms": [
+    "elastic",
     "rubber",
     "band",
-    "elastic",
-    "pouch",
     "bands"
    ]
   },
   "fasteners": {
    "found": {
     "https://en.wikipedia.org/wiki/Slingshot": [
-     "frame",
-     "fork",
-     "handle",
-     "y-shaped"
+     "frame"
     ]
    },
    "terms": [
     "frame",
-    "fork",
-    "handle",
-    "y-shaped",
     "housing",
     "mount",
     "stand",
@@ -65,33 +57,27 @@
   "pouch": {
    "found": {
     "https://en.wikipedia.org/wiki/Slingshot": [
+     "elastic",
      "rubber",
      "band",
-     "elastic",
      "pouch"
     ]
    },
    "terms": [
+    "elastic",
     "rubber",
     "band",
-    "elastic",
     "pouch"
    ]
   },
   "printed frame": {
    "found": {
     "https://en.wikipedia.org/wiki/Slingshot": [
-     "frame",
-     "fork",
-     "handle",
-     "y-shaped"
+     "frame"
     ]
    },
    "terms": [
     "frame",
-    "fork",
-    "handle",
-    "y-shaped",
     "housing",
     "mount",
     "stand",
@@ -121,16 +107,13 @@
   "shot": {
    "found": {
     "https://en.wikipedia.org/wiki/Slingshot": [
-     "projectile",
-     "ball"
+     "projectile"
     ]
    },
    "terms": [
+    "ammunition",
     "projectile",
-    "stone",
-    "ball",
-    "shot",
-    "ammunition"
+    "shot"
    ]
   }
  },

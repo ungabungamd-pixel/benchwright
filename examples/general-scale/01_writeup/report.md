@@ -4,37 +4,36 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 
 ## What came out
 
-- Cost: $57.87, the cheapest design found that does the job (no budget given)
-- Not priced (no page gave a price): m4 (any)
+- Cost: $40.61, the cheapest design found that does the job (no budget given)
 - Requirements: 7 of 7 met
-- Checks: 21 of 23 pass
-- Calculations: 9 engcalc calculations, 1 learned formulas
+- Checks: 28 of 34 pass
+- Calculations: 16 engcalc calculations, 1 learned formulas
+- Could not ground: load cell noise-free resolution (sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5)
 
 ## Sub-assemblies
 
-Breakdown checked against: https://en.wikipedia.org/wiki/Weighing_scale, https://en.wikipedia.org/wiki/Load_cell (cache, 2026-11-29).
+Breakdown checked against: https://en.wikipedia.org/wiki/Weighing_scale (cache, 2026-12-01).
 
 | Sub-assembly | Block | Why it is there | Source check |
 |---|---|---|---|
-| load cell | weighing | archetype: scale; model agrees | named in source |
-| platform and base | structure | archetype: scale | named in source |
-| controller | controller | archetype: scale | named in source |
-| display | display | archetype: scale; model agrees | named in source |
-| tare button | user_input | archetype: scale | named in source |
-| power | power | archetype: scale | named in source |
-| electronics box | enclosure | archetype: scale | named in source |
+| weighing | weighing | rules: request words; model agrees | named in source |
+| display | display | rules: request words; model agrees | named in source |
+| frame or structure | structure | rules: a load cell needs a platform above it and a base below it that carry the load only through the cell | named in source |
+| controls | user_input | rules: a tare button zeroes the container | named in source |
+| controller | controller | rules: something reads the sensors and drives the motors | named in source |
+| power | power | rules: the electronics need a supply | named in source |
+| electronics enclosure | enclosure | rules: the electronics need a box | named in source |
 
 ## Parts and what each does
 
 | Sub-assembly | Part | Chosen | Function | Why this one |
 |---|---|---|---|---|
-| load cell | load cell | Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541) | capacity at or above the heaviest load | smallest cheap cell at or above 5 kg with 1 g resolution |
-| load cell | load-cell amplifier | SparkFun Load Cell Amplifier - HX711 (SEN-13879) | reads the bridge with enough resolution | 24-bit bridge ADC for the load cell |
-| controller | controller board | Seeed Studio XIAO ESP32C3 |  | cheapest board with the pins, buses and radio needed |
-| controller | level shifter | 4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit) |  | 5 V I2C parts on the 3.3 V bus; found by a one-time lookup |
-| display | display | DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063) |  | cheapest display that shows a line of readings |
-| tare button | buttons | Tactile Button switch (6mm) x 20 pack (Adafruit #367) | one per action | 1 push buttons |
-| power | USB supply | Raspberry Pi 15W USB-C Power Supply (5.1 V 3 A) |  | 5 V for everything, into the controller's USB port |
+| weighing | load cell | Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)) | capacity at or above the heaviest load | cheapest cell at or above 5 kg with 1 g resolution |
+| weighing | load-cell amplifier | Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)) | reads the bridge with enough resolution | 24-bit bridge ADC for the load cell |
+| display | display | 0.96 Inch OLED (LILYGO® (Shop)) |  | cheapest display that shows a line of readings |
+| controls | buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | one per action | 1 push buttons |
+| controller | controller board | Raspberry Pi Pico (My Store (Shop)) |  | cheapest board with the pins, buses and radio needed |
+| power | USB supply | ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop)) |  | 5 V for everything, into the controller's micro-usb port |
 
 ## Requirements traceability
 
@@ -42,26 +41,26 @@ Every stated requirement is a must-pass rule.
 
 | ID | Requirement | Request words | Rule | Satisfied by | Measured | Result |
 |---|---|---|---|---|---|---|
-| REQ-CAPACITY | Weighing capacity | weighs up to 5 kg | >= 5 kg | load cell rating | 5 kg | PASS |
+| REQ-CAPACITY | Weighing capacity | weighs up to 5 kg | >= 5 kg | load cell rating | 5.0 kg | PASS |
 | REQ-RESOLUTION | Weighing resolution | 1 g resolution | <= 1 g | load cell + amplifier noise-free resolution | 0.3837 g | PASS |
 | REQ-DISPLAY | Feature: display | display | present | display module | yes | PASS |
-| FUNC-LOAD-CELL | Function: load cell | a strain-gauge bar that bends slightly under the weight; its amplifier turns that into a reading | a part that does it, passing its checks | weighing | Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541), SparkFun Load Cell Amplifier - HX711 (SEN-13879) | PASS |
-| FUNC-PLATFORM-AND-BASE | Function: platform and base | the pan the load sits on and the base, joined only through the load cell | printed parts that pass their strength and print checks | structure | printed scale base, printed weighing pan | PASS |
-| FUNC-DISPLAY | Function: display | shows the weight | a part that does it, passing its checks | display | DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063) | PASS |
-| FUNC-TARE-BUTTON | Function: tare button | zeroes the scale | a part that does it, passing its checks | user_input | Tactile Button switch (6mm) x 20 pack (Adafruit #367) | PASS |
+| FUNC-WEIGHING | Function: weighing | measures a weight with a strain-gauge load cell | a part that does it, passing its checks | weighing | Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)), Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)) | PASS |
+| FUNC-DISPLAY | Function: display | shows readings to the user | a part that does it, passing its checks | display | 0.96 Inch OLED (LILYGO® (Shop)) | PASS |
+| FUNC-FRAME-OR-STRUCTURE | Function: frame or structure | carries the loads and holds the other parts where they work | printed parts that pass their strength and print checks | structure | printed scale base, printed weighing pan | PASS |
+| FUNC-CONTROLS | Function: controls | lets the user start, stop, set or zero it | a part that does it, passing its checks | user_input | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | PASS |
 
 ## Key numbers
 
-- **load cell**: capacity_kg = 5, resolution_need_g = 1, resolution_g = 0.3837, cell_capacity_kg = 5
-- **controller**: pins_needed = 5, adc_needed = 0, wifi = False, ble = False, controller = Seeed Studio XIAO ESP32C3, logic_v = 3.3
-- **power**: peak_w = 0.407
+- **weighing**: capacity_kg = 5, resolution_need_g = 1, resolution_g = 0.3837, cell_capacity_kg = 5
+- **controller**: pins_needed = 5, adc_needed = 0, wifi = False, ble = False, controller = Raspberry Pi Pico (My Store (Shop)), logic_v = 3.3
+- **power**: peak_w = 0.667, supply_draw_a = 0.14
 
 ## Printed parts
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PLA | 60 g | 144.8 x 60.8 x 26.4 mm | 2.0 mm |
-| printed enclosure lid | PLA | 25 g | 144.8 x 60.8 x 5.4 mm | 2.4 mm |
+| printed enclosure box | PLA | 38 g | 77.8 x 56.8 x 28.5 mm | 2.0 mm |
+| printed enclosure lid | PLA | 14 g | 77.8 x 56.8 x 5.4 mm | 2.4 mm |
 | printed scale base | PLA | 117 g | 180 x 180 x 10 mm | 3.0 mm |
 | printed weighing pan | PLA | 117 g | 180 x 180 x 10 mm | 4.0 mm |
 
@@ -69,17 +68,17 @@ Every stated requirement is a must-pass rule.
 
 | Check | Result | Detail |
 |---|---|---|
-| SEL-WEIGH-RES | pass | Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541) with the SparkFun Load Cell Amplifier - HX711 (SEN-13879): 0.384 g noise-free resolution against 1 g |
-| SEL-FOUND-LEVEL-SHIFTER | pass | controller: level shifter not in the catalog; found 4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit) at $3.95 (shops (2026-11-29)): name says level shift or level-shift or logic level; name says i2c or bss138 or bi-directional or bidirectional |
-| SEL-CONTROLLER | pass | Seeed Studio XIAO ESP32C3: 5 GPIO and 0 ADC needed |
-| SEL-POWER | pass | wall supply for 0.4 W peak |
-| REV-SIZE-SPARKFUN LOAD CELL | WARN | SparkFun Load Cell Amplifier - HX711 (SEN-13879): no page gave its size, so the box was drawn without it; measure the board and add its size to the catalog |
+| SEL-WEIGH-RES | pass | Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)) with the Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)): 0.384 g noise-free resolution against 1 g |
+| IO-0-96-INCH-OLED-LILYGO- | WARN | 0.96 Inch OLED (LILYGO® (Shop)): supply not stated; check it against the part's page before wiring |
+| SEL-CONTROLLER | pass | Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed |
+| SEL-POWER | pass | wall supply for 0.7 W peak |
+| REV-HEIGHT-RASPBERRY PI PIC | WARN | Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid |
 | STRUCT-PAN | pass | pan: 180 x 4 mm section, 6.9 MPa at 3.31 N*m against 13.0 MPa (39 MPa / 3) |
-| REV-CELL-HOLES | pass | Strain Gauge Load Cell - 4 Wires - 5 kg (Adafruit #4541): 4 published holes drawn into the base and pan |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 144.8 x 60.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-CELL-HOLES | WARN | Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 77.8 x 56.8 x 28.5 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 144.8 x 60.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 77.8 x 56.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-SCALE_BASE | pass | printed scale base: 180 x 180 x 10 mm, fits on a 220 x 220 x 250 mm bed |
@@ -91,7 +90,18 @@ Every stated requirement is a must-pass rule.
 | REV-FIT-BOARDS | pass | every board inside the box has 1 mm or more to the walls and lid |
 | REV-HOLES | pass | no board with published mounting holes; boards sit on the floor on foam tape |
 | REV-INT | pass | no two placed parts overlap |
-| REV-VISION | WARN | vision model scored the renders 2/10: The orange top plate has a large, unsupported overhang that will likely warp or break under load.; The blue base plate is significantly larger than the electronics box, creating a massive unsupported overhang on the sides.; The electronics box is floating in the assembly; there are no visible mounting points or structural supports to hold it in place.; The display window on the electronics box is too small and poorly positioned to be readable from a normal user distance.; The overall proportions are unbalanced, with the base being disproportionately large compared to the functional components. |
+| REV-VISION | WARN | vision model scored the renders 4/10: The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.; The grey load cell is positioned directly under the center of the orange plate, but there is no clear mechanism shown for securing it or distributing the load.; The blue electronics box is not integrated into the main structure; it appears to be a separate piece that might fall off or be difficult to mount securely.; There are no visible feet or leveling mechanisms for the scale, which could cause it to tip when placed on uneven surfaces.; The overall design lacks structural rigidity, with thin walls and no bracing, making it prone to flexing under load and affecting measurement accuracy. |
+| ERC-SUPPLY-RANGE-1 | pass | weighing: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion: on the 5 V rail; its listing states 2.6-5.5 V |
+| ERC-SUPPLY-RANGE-2 | pass | display: 0.96 Inch OLED (LILYGO® (Shop)): on the 3.3 V rail; its listing states 3.3 V |
+| ERC-SUPPLY-RANGE-3 | WARN | controller: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page |
+| ERC-RAIL-CURRENT-4 | pass | power: ALITOVE 5V 2A Power Adapter - 5V Power Supply with: 0.14 A peak against 2 A x 0.8 |
+| ERC-PIN-BUDGET-5 | pass | controller: 4 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop)) |
+| ERC-I2C-ADDRESS-6 | WARN | display: 0.96 Inch OLED (LILYGO® (Shop)): I2C address not stated |
+| ERC-CONNECTOR-CURRENT-7 | pass | power: ALITOVE 5V 2A Power Adapter - 5V Power S: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A |
+| ERC-CONNECTOR-CURRENT-8 | pass | power: ALITOVE 5V 2A Power Adapter - 5V Power S: micro-usb rated 1.8 A (USB Battery Charging 1.2: 1.8 A on a micro-B connector); the build draws 0.14 A |
+| ERC-CONNECTOR-CURRENT-9 | pass | power: ALITOVE 5V 2A Power Adapter - 5V Power S: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 0.14 A |
+| ERC-WIRE-GAUGE-10 | pass | power: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column)) |
+| ERC-WIRE-GAUGE-11 | pass | power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column)) |
 
 ## Learned formulas used
 
@@ -105,11 +115,16 @@ Values the request and the catalog did not give, with the reason for each.
 
 | Value | Used | Why |
 |---|---|---|
+| hx711_noise_nv | 50 nV rms | HX711 input-referred noise at gain 128 and 10 samples/s (Avia HX711 datasheet) |
+| excitation_v | 4.3 V | the HX711 board's bridge excitation (its AVDD regulator) on a 5 V supply (HX711 datasheet) |
+| display_active_ma | 20 mA | 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board |
+| controller_active_ma | 120 mA | Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
+| controller_sleep_ua | 150 A | Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
 | platform_mm | 180.0 mm | a 180 mm square pan fits a mixing bowl |
 
 ## Vision review
 
-Score 2/10. The orange top plate has a large, unsupported overhang that will likely warp or break under load.; The blue base plate is significantly larger than the electronics box, creating a massive unsupported overhang on the sides.; The electronics box is floating in the assembly; there are no visible mounting points or structural supports to hold it in place.; The display window on the electronics box is too small and poorly positioned to be readable from a normal user distance.; The overall proportions are unbalanced, with the base being disproportionately large compared to the functional components.
+Score 4/10. The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.; The grey load cell is positioned directly under the center of the orange plate, but there is no clear mechanism shown for securing it or distributing the load.; The blue electronics box is not integrated into the main structure; it appears to be a separate piece that might fall off or be difficult to mount securely.; There are no visible feet or leveling mechanisms for the scale, which could cause it to tip when placed on uneven surfaces.; The overall design lacks structural rigidity, with thin walls and no bracing, making it prone to flexing under load and affecting measurement accuracy.
 
 ## How you check it
 

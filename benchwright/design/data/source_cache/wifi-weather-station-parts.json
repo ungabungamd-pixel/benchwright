@@ -1,19 +1,16 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-12-01",
  "hits": {
   "battery or supply": {
    "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "solar"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "solar"
+    "https://en.wikipedia.org/wiki/List_of_WLAN_channels": [
+     "battery",
+     "power"
     ]
    },
    "terms": [
-    "power",
-    "solar",
     "battery",
+    "power",
     "supply"
    ]
   },
@@ -34,21 +31,8 @@
    ]
   },
   "fasteners": {
-   "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "shelter",
-     "screen",
-     "shield"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "shelter",
-     "screen"
-    ]
-   },
+   "found": {},
    "terms": [
-    "shelter",
-    "screen",
-    "shield",
     "frame",
     "housing",
     "mount",
@@ -71,22 +55,8 @@
    ]
   },
   "microcontroller board": {
-   "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "data",
-     "board"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "data",
-     "record",
-     "computer",
-     "software"
-    ]
-   },
+   "found": {},
    "terms": [
-    "logger",
-    "data",
-    "record",
     "microcontroller",
     "controller",
     "computer",
@@ -97,38 +67,21 @@
   },
   "printed box and lid": {
    "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "enclosure",
-     "box"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "box"
+    "https://en.wikipedia.org/wiki/List_of_WLAN_channels": [
+     "case"
     ]
    },
    "terms": [
     "enclosure",
-    "box",
     "housing",
     "case",
+    "box",
     "printed"
    ]
   },
   "printed frame": {
-   "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "shelter",
-     "screen",
-     "shield"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "shelter",
-     "screen"
-    ]
-   },
+   "found": {},
    "terms": [
-    "shelter",
-    "screen",
-    "shield",
     "frame",
     "housing",
     "mount",
@@ -138,17 +91,14 @@
   },
   "regulator or charger": {
    "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "solar"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "solar"
+    "https://en.wikipedia.org/wiki/List_of_WLAN_channels": [
+     "battery",
+     "power"
     ]
    },
    "terms": [
-    "power",
-    "solar",
     "battery",
+    "power",
     "supply",
     "regulator",
     "charger"
@@ -156,56 +106,27 @@
   },
   "screws and inserts": {
    "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "enclosure",
-     "box"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "box"
+    "https://en.wikipedia.org/wiki/List_of_WLAN_channels": [
+     "case"
     ]
    },
    "terms": [
     "enclosure",
-    "box",
     "housing",
     "case",
+    "box",
     "screws",
     "inserts"
    ]
   },
   "sensor": {
-   "found": {
-    "https://en.wikipedia.org/wiki/Stevenson_screen": [
-     "thermometer",
-     "hygrometer",
-     "barometer",
-     "temperature",
-     "humidity",
-     "pressure"
-    ],
-    "https://en.wikipedia.org/wiki/Weather_station": [
-     "thermometer",
-     "hygrometer",
-     "barometer",
-     "sensor",
-     "temperature",
-     "humidity",
-     "pressure"
-    ]
-   },
+   "found": {},
    "terms": [
-    "thermometer",
-    "hygrometer",
-    "barometer",
-    "sensor",
-    "temperature",
-    "humidity",
-    "pressure"
+    "sensor"
    ]
   }
  },
  "sources": [
-  "https://en.wikipedia.org/wiki/Weather_station",
-  "https://en.wikipedia.org/wiki/Stevenson_screen"
+  "https://en.wikipedia.org/wiki/List_of_WLAN_channels"
  ]
 }
