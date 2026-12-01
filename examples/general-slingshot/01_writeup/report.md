@@ -46,7 +46,7 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed slingshot frame (print flat, 100 % infill) | PETG | 97 g | 106.9 x 185.1 x 12 mm | 10.15 mm |
+| printed slingshot frame (print flat, 100 % infill) | PETG | 97 g | 106.9 x 185.1 x 12 mm | 10.2 mm |
 
 ## Checks
 
@@ -58,7 +58,7 @@ Every stated requirement is a must-pass rule.
 | STRUCT-HANDLE | pass | handle: 28 x 12 mm section, 8.1 MPa at 5.43 N*m against 16.0 MPa (48 MPa / 3) |
 | REV-BED-FRAME | pass | printed slingshot frame (print flat, 100 % infill): 106.9 x 185.1 x 12 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-FRAME | pass | printed slingshot frame (print flat, 100 % infill): 1 solid, valid B-rep |
-| REV-WALL-FRAME | pass | printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.15 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
+| REV-WALL-FRAME | pass | printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.20 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-INT | pass | no two placed parts overlap |
 | REV-SLOT | pass | band slots 21 mm for 20 mm bands |
 | REV-GAP | pass | fork gap 80 mm against 4 x the shot (38 mm) |
