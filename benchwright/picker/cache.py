@@ -10,6 +10,7 @@ read today) and records them in its own run log.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -39,8 +40,11 @@ class Cache:
         self.log: dict[str, object] = {}
         src = replay_from or (self.run_dir if mode == "replay" else None)
         self.replay: dict[str, object] = {}
-        if src is not None and (Path(src) / "lookups.jsonl").exists():
-            for line in (Path(src) / "lookups.jsonl").read_text(encoding="utf-8").splitlines():
+        if src is not None:
+            plain, packed = Path(src) / "lookups.jsonl", Path(src) / "lookups.jsonl.gz"
+            text = (plain.read_text(encoding="utf-8") if plain.exists() else
+                    gzip.decompress(packed.read_bytes()).decode("utf-8") if packed.exists() else "")
+            for line in text.splitlines():
                 if line.strip():
                     e = json.loads(line)
                     self.replay[e["k"]] = e["data"]
