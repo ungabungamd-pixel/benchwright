@@ -1,73 +1,239 @@
 {
  "_about": "Listings for the design-path tests (tests/shelf.py), written the way shops write them. The design reads every value from these words.",
  "listings": [
-  {"title": "Slingshot Ammo 3/8 inch Steel Balls 500 pcs", "price": 12.99, "shop": "Shelf A",
-   "description": "Diameter: 9.5mm (3/8 inch) solid carbon steel balls for slingshots. Pack of 500."},
-  {"title": "Slingshot Ammo 8mm Steel Balls 1000 pcs", "price": 11.49, "shop": "Shelf B",
-   "description": "Diameter: 8mm steel balls."},
-  {"title": "Slingshot Flat Bands Latex 0.75mm Thick 10 pcs", "price": 9.99, "shop": "Shelf A",
-   "description": "Thickness: 0.75mm. Width: 25 mm. Length: 250 mm. Natural latex flat bands."},
-  {"title": "Slingshot Pouch Microfiber 10 pcs", "price": 5.99, "shop": "Shelf B",
-   "description": "Microfiber pouch for 6-12 mm steel balls."},
-  {"title": "Safety Glasses ANSI Z87.1 Clear Anti-Fog", "price": 6.99, "shop": "Shelf C",
-   "description": "Meets ANSI Z87.1 impact protection. Polycarbonate lens."},
-  {"title": "BME280 Temperature Humidity Barometric Pressure Sensor Module I2C", "price": 8.49, "shop": "Shelf A",
-   "description": "Operating voltage: 1.71-3.6V. I2C address: 0x76. Operating current: 0.35 mA. Sleep current: 0.1 uA. Dimensions: 15 x 12 x 2.5 mm."},
-  {"title": "ESP32-DevKitC ESP32-WROOM-32 Development Board WiFi Bluetooth", "price": 9.99, "shop": "Shelf B",
-   "description": "34 GPIO. 3.3V logic. Operating current: 80 mA. Deep sleep current: 10 uA. Wi-Fi 802.11 b/g/n and Bluetooth. Micro USB. Dimensions: 54 x 28 x 10 mm."},
-  {"title": "Arduino Nano V3.0 ATmega328P Board", "price": 7.49, "shop": "Shelf C",
-   "description": "Operating voltage: 5V. 14 digital I/O pins, 8 analog inputs. Operating current: 19 mA. Dimensions: 45 x 18 x 8 mm."},
-  {"title": "3.7V 2000mAh LiPo Battery 1S Rechargeable with JST-PH Connector", "price": 11.99, "shop": "Shelf A",
-   "description": "Capacity: 2000mAh. Nominal voltage: 3.7V. Max discharge current: 2A. Built-in protection circuit. Dimensions: 60 x 36 x 7 mm. Weight: 38g."},
-  {"title": "TP4056 1A Lithium Battery Charger Module USB-C with Protection", "price": 1.99, "shop": "Shelf B",
-   "description": "Charge current: 1A. Input voltage: 4.5-5.5V. Battery protection (DW01). Dimensions: 26 x 17 x 5 mm."},
-  {"title": "MT3608 DC-DC Step Up Boost Converter Module 2A", "price": 2.49, "shop": "Shelf C",
-   "description": "Input voltage: 2-24V. Output voltage: 5-28V adjustable. Output current: 2A. Dimensions: 36 x 17 x 14 mm."},
-  {"title": "Adafruit MicroSD Card Breakout Board+ SPI 3V or 5V", "price": 7.50, "shop": "Shelf A",
-   "description": "Operating voltage: 3-5V. SPI interface. Operating current: 30 mA. Dimensions: 32 x 25 x 4 mm."},
-  {"title": "DS3231 RTC Real Time Clock Module I2C", "price": 3.99, "shop": "Shelf B",
-   "description": "Operating voltage: 3.3-5.5V. I2C address: 0x68. Operating current: 0.2 mA. Dimensions: 38 x 22 x 14 mm."},
-  {"title": "HC-SR04 Ultrasonic Distance Sensor Module", "price": 2.99, "shop": "Shelf C",
-   "description": "Operating voltage: 5V. Operating current: 15mA. Measuring range: 2-400cm. Dimensions: 45 x 20 x 15 mm."},
-  {"title": "VL53L0X Time of Flight Laser Distance Sensor Module I2C", "price": 6.99, "shop": "Shelf A",
-   "description": "Operating voltage: 2.6-5.5V. Measuring range: 30-2000mm. I2C address: 0x29. Operating current: 19mA. Dimensions: 25 x 11 x 3 mm."},
-  {"title": "Bi-Directional Logic Level Converter 3.3V 5V 4 Channel I2C Safe BSS138", "price": 3.49, "shop": "Shelf B",
-   "description": "Dimensions: 16 x 13 x 3 mm. Bidirectional, I2C safe."},
-  {"title": "74AHCT125 Level Shifter 3V to 5V Logic Level Converter", "price": 1.50, "shop": "Shelf C",
-   "description": "Operating voltage: 4.5-5.5V. Dimensions: 20 x 9 x 5 mm."},
-  {"title": "5V 3A USB-C Power Supply Adapter", "price": 8.99, "shop": "Shelf A",
-   "description": "Output voltage: 5V. Output current: 3A. USB-C plug."},
-  {"title": "5V 2A Micro USB Power Supply Adapter", "price": 6.99, "shop": "Shelf B",
-   "description": "Output voltage: 5V. Output current: 2A. Micro USB plug."},
-  {"title": "12V 2A Power Supply Adapter 5.5x2.1mm", "price": 7.99, "shop": "Shelf C",
-   "description": "Output voltage: 12V. Output current: 2A. Plug: 5.5 x 2.1mm barrel."},
-  {"title": "Panel Mount DC Barrel Jack Socket 5.5x2.1mm", "price": 1.29, "shop": "Shelf A",
-   "description": "Rated current: 3A. Dimensions: 20 x 12 x 12 mm."},
-  {"title": "LM2596 DC-DC Buck Converter Step Down Module", "price": 2.99, "shop": "Shelf B",
-   "description": "Input voltage: 4-40V. Output voltage: 1.25-37V adjustable. Output current: 3A. Dimensions: 43 x 21 x 14 mm."},
-  {"title": "12V 15W Silicone Heating Pad Heater 50x50mm", "price": 6.49, "shop": "Shelf C",
-   "description": "Voltage: 12V. Power: 15W. Size: 50 x 50 x 1 mm."},
-  {"title": "5V 10W USB Heating Pad", "price": 5.99, "shop": "Shelf A",
-   "description": "Voltage: 5V. Power: 10W."},
-  {"title": "MOSFET Switch Module Logic Level 5A with Flyback Diode", "price": 2.29, "shop": "Shelf B",
-   "description": "Max current: 5A. Logic level input 3.3V or 5V. Flyback diode on board. Dimensions: 33 x 15 x 10 mm."},
-  {"title": "DS18B20 Waterproof Temperature Sensor Probe 1m", "price": 3.49, "shop": "Shelf C",
-   "description": "Operating voltage: 3.0-5.5V. 1-Wire interface. Waterproof stainless probe."},
-  {"title": "0.96 inch OLED Display Module SSD1306 I2C 128x64", "price": 4.99, "shop": "Shelf A",
-   "description": "Operating voltage: 3.3-5V. I2C address: 0x3C. Operating current: 20 mA. Dimensions: 27 x 27 x 4 mm."},
-  {"title": "Tactile Push Button Switch 12x12mm Momentary 20 pcs", "price": 4.29, "shop": "Shelf B",
-   "description": "Momentary tactile switch, 12 x 12 x 7.3 mm."},
-  {"title": "5kg Load Cell with HX711 Amplifier Module", "price": 7.99, "shop": "Shelf C",
-   "description": "Capacity: 5kg. Rated output: 1.0±0.15 mV/V. Dimensions: 80 x 12.7 x 12.7 mm."},
-  {"title": "HX711 Load Cell Amplifier Module 24-bit ADC", "price": 2.49, "shop": "Shelf A",
-   "description": "Operating voltage: 2.6-5.5V. Operating current: 1.5 mA. Dimensions: 24 x 16 x 3 mm."},
-  {"title": "NEMA 17 Stepper Motor 0.59Nm 2A Bipolar 1.8 Deg", "price": 12.99, "shop": "Shelf B",
-   "description": "Holding torque: 59 Ncm. Rated current: 2A. Step angle: 1.8 deg. Phase resistance: 1.4 ohm. 5mm shaft. Weight: 280g."},
-  {"title": "TMC2209 Stepper Motor Driver Module 2A", "price": 5.99, "shop": "Shelf C",
-   "description": "Input voltage: 4.75-28V. 2A continuous. 1/256 microstep. Dimensions: 20 x 15 x 10 mm."},
-  {"title": "A4988 Stepper Motor Driver Module", "price": 1.99, "shop": "Shelf A",
-   "description": "Input voltage: 8-35V. Max current: 2A. 1/16 microstep. Dimensions: 20 x 15 x 10 mm."},
-  {"title": "MPU6050 Accelerometer Gyroscope Sensor Module I2C", "price": 3.29, "shop": "Shelf B",
-   "description": "Operating voltage: 3-5V. I2C address: 0x68. Acceleration and tilt."}
+  {
+   "title": "Slingshot Ammo 3/8 inch Steel Balls 500 pcs",
+   "price": 12.99,
+   "shop": "Shelf A",
+   "description": "Diameter: 9.5mm (3/8 inch) solid carbon steel balls for slingshots. Pack of 500."
+  },
+  {
+   "title": "Slingshot Ammo 8mm Steel Balls 1000 pcs",
+   "price": 11.49,
+   "shop": "Shelf B",
+   "description": "Diameter: 8mm steel balls."
+  },
+  {
+   "title": "Slingshot Flat Bands Latex 0.75mm Thick 10 pcs",
+   "price": 9.99,
+   "shop": "Shelf A",
+   "description": "Thickness: 0.75mm. Width: 25 mm. Length: 250 mm. Natural latex flat bands."
+  },
+  {
+   "title": "Slingshot Pouch Microfiber 10 pcs",
+   "price": 5.99,
+   "shop": "Shelf B",
+   "description": "Microfiber pouch for 6-12 mm steel balls."
+  },
+  {
+   "title": "Safety Glasses ANSI Z87.1 Clear Anti-Fog",
+   "price": 6.99,
+   "shop": "Shelf C",
+   "description": "Meets ANSI Z87.1 impact protection. Polycarbonate lens."
+  },
+  {
+   "title": "BME280 Temperature Humidity Barometric Pressure Sensor Module I2C",
+   "price": 8.49,
+   "shop": "Shelf A",
+   "description": "Operating voltage: 1.71-3.6V. I2C address: 0x76. Operating current: 0.35 mA. Sleep current: 0.1 uA. Dimensions: 15 x 12 x 2.5 mm."
+  },
+  {
+   "title": "ESP32-DevKitC ESP32-WROOM-32 Development Board WiFi Bluetooth",
+   "price": 9.99,
+   "shop": "Shelf B",
+   "description": "34 GPIO. 3.3V logic. Operating current: 80 mA. Deep sleep current: 10 uA. Wi-Fi 802.11 b/g/n and Bluetooth. Micro USB. Dimensions: 54 x 28 x 10 mm."
+  },
+  {
+   "title": "Arduino Nano V3.0 ATmega328P Board",
+   "price": 7.49,
+   "shop": "Shelf C",
+   "description": "Operating voltage: 5V. 14 digital I/O pins, 8 analog inputs. Operating current: 19 mA. Dimensions: 45 x 18 x 8 mm."
+  },
+  {
+   "title": "3.7V 2000mAh LiPo Battery 1S Rechargeable with JST-PH Connector",
+   "price": 11.99,
+   "shop": "Shelf A",
+   "description": "Capacity: 2000mAh. Nominal voltage: 3.7V. Max discharge current: 2A. Built-in protection circuit. Dimensions: 60 x 36 x 7 mm. Weight: 38g."
+  },
+  {
+   "title": "TP4056 1A Lithium Battery Charger Module USB-C with Protection",
+   "price": 1.99,
+   "shop": "Shelf B",
+   "description": "Charge current: 1A. Input voltage: 4.5-5.5V. Battery protection (DW01). Dimensions: 26 x 17 x 5 mm."
+  },
+  {
+   "title": "MT3608 DC-DC Step Up Boost Converter Module 2A",
+   "price": 2.49,
+   "shop": "Shelf C",
+   "description": "Input voltage: 2-24V. Output voltage: 5-28V adjustable. Output current: 2A. Dimensions: 36 x 17 x 14 mm."
+  },
+  {
+   "title": "Adafruit MicroSD Card Breakout Board+ SPI 3V or 5V",
+   "price": 7.5,
+   "shop": "Shelf A",
+   "description": "Operating voltage: 3-5V. SPI interface. Operating current: 30 mA. Dimensions: 32 x 25 x 4 mm."
+  },
+  {
+   "title": "DS3231 RTC Real Time Clock Module I2C",
+   "price": 3.99,
+   "shop": "Shelf B",
+   "description": "Operating voltage: 3.3-5.5V. I2C address: 0x68. Operating current: 0.2 mA. Dimensions: 38 x 22 x 14 mm."
+  },
+  {
+   "title": "HC-SR04 Ultrasonic Distance Sensor Module",
+   "price": 2.99,
+   "shop": "Shelf C",
+   "description": "Operating voltage: 5V. Operating current: 15mA. Measuring range: 2-400cm. Dimensions: 45 x 20 x 15 mm."
+  },
+  {
+   "title": "VL53L0X Time of Flight Laser Distance Sensor Module I2C",
+   "price": 6.99,
+   "shop": "Shelf A",
+   "description": "Operating voltage: 2.6-5.5V. Measuring range: 30-2000mm. I2C address: 0x29. Operating current: 19mA. Dimensions: 25 x 11 x 3 mm."
+  },
+  {
+   "title": "Bi-Directional Logic Level Converter 3.3V 5V 4 Channel I2C Safe BSS138",
+   "price": 3.49,
+   "shop": "Shelf B",
+   "description": "Dimensions: 16 x 13 x 3 mm. Bidirectional, I2C safe."
+  },
+  {
+   "title": "74AHCT125 Level Shifter 3V to 5V Logic Level Converter",
+   "price": 1.5,
+   "shop": "Shelf C",
+   "description": "Operating voltage: 4.5-5.5V. Dimensions: 20 x 9 x 5 mm."
+  },
+  {
+   "title": "5V 3A USB-C Power Supply Adapter",
+   "price": 8.99,
+   "shop": "Shelf A",
+   "description": "Output voltage: 5V. Output current: 3A. USB-C plug."
+  },
+  {
+   "title": "5V 2A Micro USB Power Supply Adapter",
+   "price": 6.99,
+   "shop": "Shelf B",
+   "description": "Output voltage: 5V. Output current: 2A. Micro USB plug."
+  },
+  {
+   "title": "12V 2A Power Supply Adapter 5.5x2.1mm",
+   "price": 7.99,
+   "shop": "Shelf C",
+   "description": "Output voltage: 12V. Output current: 2A. Plug: 5.5 x 2.1mm barrel."
+  },
+  {
+   "title": "Panel Mount DC Barrel Jack Socket 5.5x2.1mm",
+   "price": 1.29,
+   "shop": "Shelf A",
+   "description": "Rated current: 3A. Dimensions: 20 x 12 x 12 mm."
+  },
+  {
+   "title": "LM2596 DC-DC Buck Converter Step Down Module",
+   "price": 2.99,
+   "shop": "Shelf B",
+   "description": "Input voltage: 4-40V. Output voltage: 1.25-37V adjustable. Output current: 3A. Dimensions: 43 x 21 x 14 mm."
+  },
+  {
+   "title": "12V 15W Silicone Heating Pad Heater 50x50mm",
+   "price": 6.49,
+   "shop": "Shelf C",
+   "description": "Voltage: 12V. Power: 15W. Size: 50 x 50 x 1 mm."
+  },
+  {
+   "title": "5V 10W USB Heating Pad",
+   "price": 5.99,
+   "shop": "Shelf A",
+   "description": "Voltage: 5V. Power: 10W."
+  },
+  {
+   "title": "MOSFET Switch Module Logic Level 5A with Flyback Diode",
+   "price": 2.29,
+   "shop": "Shelf B",
+   "description": "Max current: 5A. Logic level input 3.3V or 5V. Flyback diode on board. Dimensions: 33 x 15 x 10 mm."
+  },
+  {
+   "title": "DS18B20 Waterproof Temperature Sensor Probe 1m",
+   "price": 3.49,
+   "shop": "Shelf C",
+   "description": "Operating voltage: 3.0-5.5V. 1-Wire interface. Waterproof stainless probe."
+  },
+  {
+   "title": "0.96 inch OLED Display Module SSD1306 I2C 128x64",
+   "price": 4.99,
+   "shop": "Shelf A",
+   "description": "Operating voltage: 3.3-5V. I2C address: 0x3C. Operating current: 20 mA. Dimensions: 27 x 27 x 4 mm."
+  },
+  {
+   "title": "Tactile Push Button Switch 12x12mm Momentary 20 pcs",
+   "price": 4.29,
+   "shop": "Shelf B",
+   "description": "Momentary tactile switch, 12 x 12 x 7.3 mm."
+  },
+  {
+   "title": "5kg Load Cell with HX711 Amplifier Module",
+   "price": 7.99,
+   "shop": "Shelf C",
+   "description": "Capacity: 5kg. Rated output: 1.0±0.15 mV/V. Dimensions: 80 x 12.7 x 12.7 mm."
+  },
+  {
+   "title": "HX711 Load Cell Amplifier Module 24-bit ADC",
+   "price": 2.49,
+   "shop": "Shelf A",
+   "description": "Operating voltage: 2.6-5.5V. Operating current: 1.5 mA. Dimensions: 24 x 16 x 3 mm."
+  },
+  {
+   "title": "NEMA 17 Stepper Motor 0.59Nm 2A Bipolar 1.8 Deg",
+   "price": 12.99,
+   "shop": "Shelf B",
+   "description": "Holding torque: 59 Ncm. Rated current: 2A. Step angle: 1.8 deg. Phase resistance: 1.4 ohm. 5mm shaft. Weight: 280g."
+  },
+  {
+   "title": "TMC2209 Stepper Motor Driver Module 2A",
+   "price": 5.99,
+   "shop": "Shelf C",
+   "description": "Input voltage: 4.75-28V. 2A continuous. 1/256 microstep. Dimensions: 20 x 15 x 10 mm."
+  },
+  {
+   "title": "A4988 Stepper Motor Driver Module",
+   "price": 1.99,
+   "shop": "Shelf A",
+   "description": "Input voltage: 8-35V. Max current: 2A. 1/16 microstep. Dimensions: 20 x 15 x 10 mm."
+  },
+  {
+   "title": "MPU6050 Accelerometer Gyroscope Sensor Module I2C",
+   "price": 3.29,
+   "shop": "Shelf B",
+   "description": "Operating voltage: 3-5V. I2C address: 0x68. Acceleration and tilt."
+  },
+  {
+   "title": "12V Linear Actuator 150mm Stroke 1500N Heavy Duty",
+   "price": 39.99,
+   "shop": "Shelf C",
+   "description": "Stroke: 150mm. Force: 1500N. Speed: 10mm/s. Rated current: 3A. Voltage: 12V."
+  },
+  {
+   "title": "12V Linear Actuator 100mm Stroke 200N",
+   "price": 24.99,
+   "shop": "Shelf A",
+   "description": "Stroke: 100mm. Force: 200N. Speed: 20mm/s. Rated current: 1.5A. Voltage: 12V."
+  },
+  {
+   "title": "BTS7960 43A H-Bridge DC Motor Driver Module",
+   "price": 8.99,
+   "shop": "Shelf B",
+   "description": "Input voltage: 6-27V. Continuous current: 43A. Dimensions: 50 x 50 x 43 mm."
+  },
+  {
+   "title": "L298N Dual H-Bridge DC Motor Driver Module",
+   "price": 3.99,
+   "shop": "Shelf A",
+   "description": "Input voltage: 5-35V. Max current: 2A per channel. Dimensions: 43 x 43 x 27 mm."
+  },
+  {
+   "title": "12V Push Pull Solenoid Electromagnet 10mm Stroke 25N",
+   "price": 7.49,
+   "shop": "Shelf C",
+   "description": "Stroke: 10mm. Force: 25N. Rated current: 0.6A. Voltage: 12V."
+  }
  ]
 }
