@@ -594,7 +594,7 @@ the rules alone, with every part read live. `08_live_run/` in each folder holds 
 |---|---|---|
 | Role bake-off | every candidate model for every role, on Benchwright's own gates | [bench/roles/roles.md](bench/roles/roles.md) |
 | Small models on 8 GB | Qwen3.5-4B, Qwen3.5-2B, Llama-3.2-1B, Qwen3.5-0.8B and Qwen3-0.6B running every call | [bench/results/small-models-8gb.md](bench/results/small-models-8gb.md) |
-| General-path spread | six unlike requests end to end | [bench/results/general-spread.md](bench/results/general-spread.md) |
+| Design-path spread | seven unlike requests end to end, every part live | [bench/results/general-spread.md](bench/results/general-spread.md) |
 | Tool-calling eval (`bench/tool_eval/`) | 40 questions across 14 domains: calculator, inputs and answer | `python bench/tool_eval/run_eval.py` |
 | Speed (`bench/speed.py`) | load time, time to first token, tokens per second and memory per model | `python bench/speed.py` |
 
