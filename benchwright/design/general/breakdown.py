@@ -100,14 +100,11 @@ def apply_implications(spec, items: list[dict]) -> list[dict]:
     return items
 
 
-def rule_breakdown(spec, archetype=None) -> list[dict]:
-    """The sub-assemblies the request's words call for, then what those functions imply (rules/functions.json),
-    then a controller, power and a box for anything electronic. The same for every project."""
+def payload(spec) -> tuple[str, set]:
+    """A thing the request says the build carries, with its mass ("carries a 300 g camera"), is the payload: the
+    buyer's own object, not a part to design. Returns the request text with the payload's noun taken out (what the
+    word triggers read) and the blocks that only that noun called for, which no one (rules or model) adds."""
     text = spec.request.lower()
-    items: list[dict] = []
-    have: set = set()
-    # a thing the request says the build carries, with its mass ("carries a 300 g camera"), is the payload: the
-    # buyer's own object, not a part to design, so its noun does not call for a block
     trig_text = text
     for n in spec.needs:
         if n.kind == "load_kg":
@@ -115,6 +112,17 @@ def rule_breakdown(spec, archetype=None) -> list[dict]:
                           n.text.lower())
             if m and m.group(1) not in ("bike", "load", "payload", "weight", "max", "maximum"):
                 trig_text = re.sub(r"\b" + re.escape(m.group(1)) + r"s?\b", " ", trig_text)
+    only = set(BK.triggered(text, spec.title)) - set(BK.triggered(trig_text, spec.title))
+    return trig_text, only
+
+
+def rule_breakdown(spec, archetype=None) -> list[dict]:
+    """The sub-assemblies the request's words call for, then what those functions imply (rules/functions.json),
+    then a controller, power and a box for anything electronic. The same for every project."""
+    text = spec.request.lower()
+    items: list[dict] = []
+    have: set = set()
+    trig_text, _ = payload(spec)
     for b in BK.triggered(trig_text, spec.title):
         if b in have:
             continue
@@ -203,7 +211,12 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
                 for x in model_items]
         validation = SRC.validate(spec.title, cand, archetype, online)
         kept, matched = [], set()
+        _, carried = payload(spec)
         for c in cand:
+            if c["block"] in carried and c["block"] not in {r["block"] for r in final}:
+                notes.append(f"the model named {c['name']!r} ({c['block']}); the request says the build carries one "
+                             "(the payload), so it is not a part to buy; left out")
+                continue
             twin = next((i for i, r in enumerate(final) if i not in matched and _same(r, c)), None)
             if twin is not None:
                 matched.add(twin)
