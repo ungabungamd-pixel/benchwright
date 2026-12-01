@@ -306,7 +306,7 @@ WORDS: dict[str, dict[str, str]] = {
                  "ghst": r"\bghst\b|\bghost\b", "pwm": r"\bpwm\b", "i2c": r"\bi2c\b|\biic\b", "uart": r"\buart\b"},
     "connector": {"xt60": r"\bxt-?60", "xt30": r"\bxt-?30", "xt90": r"\bxt-?90", "ec5": r"\bec-?5\b",
                   "deans": r"deans|t-?plug", "usb-c": r"usb[- ]?c\b|type[- ]?c\b", "jst-ph": r"jst[- ]?ph",
-                  "jst-gh": r"jst[- ]?gh", "jst-xh": r"jst[- ]?xh", "micro-usb": r"micro[- ]?usb",
+                  "jst-gh": r"jst[- ]?gh", "jst-xh": r"jst[- ]?xh", "micro-usb": r"micro[- ]?usb", "mini-usb": r"mini[- ]?usb",
                   "barrel-5.5x2.1": r"5\.5\s*(?:mm)?\s*[x×*]\s*2\.1", "qwiic": r"qwiic|stemma\s*qt",
                   "dupont": r"dupont|2\.54\s*mm\s*(?:pin|header)", "jst-sh": r"jst[- ]?sh"},
     "gnss": {"m10": r"\bm10\b|max-?m10", "m8": r"\bm8n?\b", "gps": r"\bgps\b|gnss", "compass": r"compass|magnetometer|"
