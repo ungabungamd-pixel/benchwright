@@ -129,9 +129,11 @@ def run(design, ctx, subs: list[dict], info: dict, pp: dict, erc: list[dict], ou
                                     "flight controller settings " + ("written" if design.files.get("firmware") else
                                                                      "not written"), "fcconfig.py"))
     # record
-    rec_ok = (Path(out) / "lookups.jsonl").exists()
-    whole["record"].append(_f(rec_ok, "warn", "every listing read is recorded in lookups.jsonl" if rec_ok else
-                              "no lookups recorded", "picker cache"))
+    replay = getattr(getattr(getattr(ctx, "picker", None), "cache", None), "mode", "") == "replay"
+    rec_ok = replay or (Path(out) / "lookups.jsonl").exists()
+    whole["record"].append(_f(rec_ok, "warn", "rebuilt from the recorded listings" if replay else
+                              "every listing read is recorded in lookups.jsonl" if rec_ok else "no lookups recorded",
+                              "picker cache"))
     cas = Path(out) / "cassette.jsonl"
     whole["record"].append(_f(True, "info", "model answers recorded in cassette.jsonl" if cas.exists() else
                               "no model ran (rule fallbacks): nothing to record", "llm"))
@@ -229,13 +231,16 @@ def review(design, ctx, subs: list[dict], info: dict, v: dict) -> str:
             for p in sub["parts"]:
                 rec = p.get("record") or {}
                 pk = rec.get("pick") or {}
-                proof = ("listing proves " + ", ".join(r["req"] for r in pk.get("proof", []) if r.get("ok"))[:120]
-                         if pk.get("listing") else "standard stock" if p.get("kind") == "hardware" else
-                         "no listing proved it")
+                shown = [f"{r['key'].replace('_', ' ')} {r['value']}" if r["key"] != "check" else str(r["value"])
+                         for r in pk.get("proof", []) if r.get("ok") and r.get("key") != "product"]
+                proof = ("; ".join(shown)[:160] or "the listing is the part named" if pk.get("listing") else
+                         "standard stock" if p.get("kind") == "hardware" or rec.get("family") in
+                         ("fastener", "hardware", "stock") else "no listing proved it")
                 L.append(f"| {p['role']} | {p['name'][:70]} | {proof} |")
             L.append("")
-        L.append("Stages: " + ", ".join(f"{st} {ICON[row.get(st, SKIP)]}" for st in v["stages"] if row.get(st) != SKIP)
-                 + ".")
+        ran = [f"{st} {ICON[row.get(st, SKIP)]}" for st in v["stages"] if row.get(st) != SKIP]
+        L.append("Stages: " + (", ".join(ran) + "." if ran else "no check applies to it on its own (its printed "
+                               "parts are checked with the design's mechanical stage)."))
         bad = [(st, f) for st, fs in v["findings"].get(sub["name"], {}).items() for f in fs if not f["ok"]]
         if bad:
             L += ["", "Findings:", ""] + [f"- {st}: {f['detail']}" for st, f in bad]
