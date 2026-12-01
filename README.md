@@ -597,7 +597,7 @@ forge_interfaces/     shared CAD and PCB interfaces
 routers/              collection.router policies per profile
 bench/                role bake-off, tool-calling eval, speed benchmark
 assets/logo/          the Benchwright logo (SVG and PNG) and the script that draws it
-demo/                 demo scripts, videos and the submission builder
+demo/                 demo scripts and videos
 docs/                 documentation
 examples/             complete design packages
 tests/                tests against a mock Lemonade server

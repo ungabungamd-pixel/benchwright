@@ -10,4 +10,4 @@
 7. Optional: `benchwright mcp` connected in an MCP client, one `calc_run` call.
 8. Browser: the GitHub repo page with the README diagram.
 
-Keep total under 2:30. Export 1080p MP4. Upload unlisted to YouTube (or attach if the form takes files).
+Keep total under 2:30. Export 1080p MP4.

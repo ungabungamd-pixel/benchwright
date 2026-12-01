@@ -11,7 +11,7 @@ so the files match the answers the model actually gave.
 - **Machine:** a rented cloud GPU capped at 8 GB, to stand in for an 8 GB card. Peak
   GPU memory in use was 4858 MiB, so the cap was never reached. That peak covers all 15 runs on the machine: these
   three drones and the same requests with Qwen3.5-2B, Llama-3.2-1B, Qwen3.5-0.8B and Qwen3-0.6B, which gave the same
-  designs (see `small-models-8gb.md`: in the source under `bench/results/`, in the submission zip under `06_docs/`).
+  designs (see `bench/results/small-models-8gb.md`).
 - **How the calls got there:** the Benchwright pipeline ran on a separate computer and sent each model request to
   Lemonade on the rented machine, then fed the answer back.
 - **Not sent:** the 4 vision calls (scoring the look of each render). Pictures could not be passed this way, so the

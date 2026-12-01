@@ -155,7 +155,7 @@ Top level:
 | `docs/troubleshooting.md` | error messages and their fixes |
 | `docs/mcp-tools.md` | the MCP server's tools |
 | `docs/hardware-run.md` | the benchmark run on real hardware |
-| `docs/submission-overview.md` | the submission summary |
+| `docs/overview.md` | the one-page overview |
 | `engcalc/CONTRIBUTING.md` | the calculator contract |
 | `bench/roles/roles.md` | the per-role bake-off results |
 
