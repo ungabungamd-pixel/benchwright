@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-12-01",
  "hits": {
   "Base Frame": {
    "found": {
@@ -151,24 +151,30 @@
   },
   "controller": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "electronic",
-     "digital",
-     "controller"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
-     "electronic",
-     "digital",
-     "controller"
+     "controller",
+     "electronic"
     ]
    },
    "terms": [
     "microcontroller",
-    "electronic",
-    "digital",
     "controller",
     "computer",
+    "electronic",
     "software"
+   ]
+  },
+  "controls": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Weighing_scale": [
+     "button",
+     "control"
+    ]
+   },
+   "terms": [
+    "button",
+    "control",
+    "controls"
    ]
   },
   "display": {
@@ -179,7 +185,6 @@
    },
    "terms": [
     "display",
-    "readout",
     "screen"
    ]
   },
@@ -200,6 +205,35 @@
     "box"
    ]
   },
+  "electronics enclosure": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Weighing_scale": [
+     "enclosure",
+     "case"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box"
+   ]
+  },
+  "frame or structure": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Weighing_scale": [
+     "mount",
+     "stand"
+    ]
+   },
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "structure"
+   ]
+  },
   "lcd_screen": {
    "found": {
     "https://en.wikipedia.org/wiki/Weighing_scale": [
@@ -208,7 +242,6 @@
    },
    "terms": [
     "display",
-    "readout",
     "screen"
    ]
   },
@@ -239,21 +272,14 @@
   },
   "load_cell": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "load cell",
-     "strain gauge",
-     "spring"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
      "load cell",
-     "strain gauge",
-     "spring"
+     "strain gauge"
     ]
    },
    "terms": [
     "load cell",
-    "strain gauge",
-    "spring"
+    "strain gauge"
    ]
   },
   "platform and base": {
@@ -281,11 +307,6 @@
   },
   "power": {
    "found": {
-    "https://en.wikipedia.org/wiki/Load_cell": [
-     "battery",
-     "power",
-     "supply"
-    ],
     "https://en.wikipedia.org/wiki/Weighing_scale": [
      "battery",
      "power",
@@ -314,10 +335,23 @@
     "button",
     "control"
    ]
+  },
+  "weighing": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Weighing_scale": [
+     "load cell",
+     "strain gauge",
+     "weighing"
+    ]
+   },
+   "terms": [
+    "load cell",
+    "strain gauge",
+    "weighing"
+   ]
   }
  },
  "sources": [
-  "https://en.wikipedia.org/wiki/Weighing_scale",
-  "https://en.wikipedia.org/wiki/Load_cell"
+  "https://en.wikipedia.org/wiki/Weighing_scale"
  ]
 }

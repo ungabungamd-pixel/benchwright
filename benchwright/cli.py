@@ -130,20 +130,6 @@ def cmd_profiles(a) -> int:
     return 0
 
 
-def ask_build_or_buy() -> tuple[str | None, str | None]:
-    """Asked once before a design starts, when someone is at the terminal. Enter keeps the cheapest path."""
-    def ask(q, opts):
-        try:
-            ans = input(f"{q} [{'/'.join(opts)}, Enter = auto]: ").strip().lower()
-        except EOFError:
-            return None
-        return ans if ans in opts else None
-    ele = ask("Electronics: design a custom PCB, or buy off-the-shelf boards?", ["custom", "buy"])
-    mech = ask("Mechanical parts: print them yourself, or send the files to a print or machining service?",
-               ["print", "service"])
-    return ele, mech
-
-
 def cmd_design(a) -> int:
     from .design import pipeline
     from .design.console import Live
@@ -170,25 +156,16 @@ def cmd_design(a) -> int:
         except Exception as e:
             print(f"Lemonade is not reachable at {prof.base} ({e}). Start it, or run with --offline.", file=sys.stderr)
             return 1
-    ele, mech = a.electronics, a.mechanical
-    from .design.general.spec import is_drone
-    if (ele is None and mech is None and not a.json and not a.replay and sys.stdin.isatty() and sys.stdout.isatty()
-            and is_drone(a.request)):
-        ele, mech = ask_build_or_buy()
     ev = None
     if getattr(a, "evidence", False):
         from .evidence import Evidence
         ev = Evidence(out, prof if not (a.replay or a.offline) else a.profile,
                       getattr(llm, "client", None), a.request).start()
     live = None if a.json else Live(calcs=not a.quiet)
-    design, ledger, _ = pipeline.run(a.request, out, llm=llm, sink=live, optimise=not a.no_optimise,
-                                     manual=not a.no_manual, allow=a.allow or None, carts=a.carts,
-                                     electronics=ele, mechanical=mech, lookup=getattr(a, "lookup", False))
-    if design.variant == "general":
-        blocked = [r for r in design.numbers.get("requirements", []) if not r["ok"] and "gap" not in r]
-    else:
-        from .design import requirements as RQ
-        blocked = RQ.unmet(design)
+    if a.shops is not None:
+        os.environ["BENCHWRIGHT_SHOPS"] = a.shops
+    design, ledger, _ = pipeline.run(a.request, out, llm=llm, sink=live)
+    blocked = [r for r in design.numbers.get("requirements", []) if not r["ok"] and "gap" not in r]
     if ev:
         d = ev.finish(llm, design)
         print(f"evidence: {d / 'README.md'}", file=sys.stderr)
@@ -250,6 +227,61 @@ def cmd_demo(a) -> int:
     return run_demo.main(["--mock"] if a.mock else [])
 
 
+def cmd_verify(a) -> int:
+    """Read (or, with --replay, rebuild) each design's verification and fail the command when one does not pass."""
+    import hashlib
+    import tempfile
+    from .design.general import verify as VF
+    results, ok_all = [], True
+    for run in a.runs:
+        run = Path(run)
+        if a.replay:
+            from .design import pipeline
+            from .design.llm import ReplayLLM
+            cas = run / "cassette.jsonl"
+            req = run / "request.txt"
+            text = req.read_text(encoding="utf-8").strip() if req.exists() else \
+                json.loads((run / "design.json").read_text(encoding="utf-8"))["spec"]["request"]
+            os.environ["BENCHWRIGHT_SHOPS"] = ""              # a replay never goes online
+            digests, v = [], None
+            for _ in range(2):
+                with tempfile.TemporaryDirectory() as t:
+                    import shutil
+                    rec = Path(t) / "recording"              # the model answers and every listing the run read
+                    rec.mkdir()
+                    for f in ("cassette.jsonl", "lookups.jsonl.gz", "lookups.jsonl", "events.jsonl"):
+                        if (run / f).exists():
+                            shutil.copy2(run / f, rec / f)
+                    if not cas.exists():                      # a run with no model: the rule fallbacks answer
+                        (rec / "cassette.jsonl").write_text("", encoding="utf-8")
+                    d, _, _ = pipeline.run(text, Path(t) / "out", llm=ReplayLLM(rec / "cassette.jsonl"))
+                    v = VF.verify_dir(Path(t) / "out")
+                    keep = {"bom": [(b.ref, b.name, b.qty, round(b.unit_price, 2)) for b in d.bom],
+                            "verification": v["table"], "requirements": [(r["id"], r["ok"]) for r in
+                                                                         d.numbers.get("requirements", [])]}
+                    digests.append(hashlib.sha256(json.dumps(keep, sort_keys=True, default=str).encode()).hexdigest())
+            same = digests[0] == digests[1]
+            ok = bool(v and v["verified"]) and same
+            results.append({"run": str(run), "verified": bool(v and v["verified"]), "replays_identical": same,
+                            "table": (v or {}).get("table")})
+        else:
+            v = VF.verify_dir(run)
+            ok = v["verified"]
+            results.append({"run": str(run), "verified": ok, "table": v["table"]})
+        ok_all &= ok
+    if a.json:
+        print(json.dumps(results, indent=1))
+    else:
+        for r in results:
+            print(f"{'PASS' if r['verified'] and r.get('replays_identical', True) else 'FAIL'}  {r['run']}"
+                  + ("" if r.get("replays_identical", True) else "  (two replays differ)"))
+            for name, row in (r.get("table") or {}).items():
+                bad = [st for st, x in row.items() if x in ("fail", "warn")]
+                if bad:
+                    print(f"      {name}: " + ", ".join(f"{st} {row[st]}" for st in bad))
+    return 0 if ok_all else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     for s in (sys.stdout, sys.stderr):            # Windows consoles default to a code page without ×, ±, Ω
         try:
@@ -294,32 +326,26 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("-o", "--out", default="runs/latest")
     g.add_argument("--offline", action="store_true", help="no model: the rule fallbacks decide (CI, no GPU)")
     g.add_argument("--replay", metavar="CASSETTE", help="answer from a recorded run's cassette.jsonl")
-    g.add_argument("--lookup", action="store_true",
-                   help="general path: look up at shops any part the catalog lacks (one search per part the design "
-                        "will buy; on by default when a model runs live)")
+    g.add_argument("--shops", default=None, metavar="LIST",
+                   help="where to look for parts: shop (Shop's catalog across Shopify stores), amazon (read in a "
+                        "browser; you clear any robot check, log in and buy). Default: shop,amazon")
     g.add_argument("--router", action="store_true", help="send every call through the Lemonade Router")
-    g.add_argument("--no-optimise", action="store_true")
-    g.add_argument("--no-manual", action="store_true")
     g.add_argument("--quiet", action="store_true", help="hide the engcalc lines in the live view")
     g.add_argument("--json", action="store_true", help="print a JSON summary instead of the live view")
-    g.add_argument("--allow", action="append", metavar="REQ-ID",
-                   help="let one stated requirement go (e.g. REQ-BUDGET, or SCOPE for unrequested parts); "
-                        "the report says you did. Without it, a run that can't meet everything stops (exit 4)")
     g.add_argument("--profile", dest="profile", default=argparse.SUPPRESS,
                    help="same as -p before the command")
     g.add_argument("--npu", action="store_true", help="run the helper role on a Ryzen AI NPU (Windows)")
     g.add_argument("--evidence", action="store_true",
                    help="record the machine, peak RAM (pipeline and Lemonade) and every call's timing in <out>/evidence")
-    g.add_argument("--electronics", choices=["auto", "custom", "buy"], default=None,
-                   help="custom: Benchwright designs the power board; buy: off-the-shelf boards only; auto (default): "
-                        "the cheapest that meets the request")
-    g.add_argument("--mechanical", choices=["auto", "print", "service", "buy"], default=None,
-                   help="print the parts yourself, send them to a service, or buy a frame where one fits "
-                        "(auto: cheapest)")
-    g.add_argument("--carts", nargs="?", const=True, default=False, metavar="DIR",
-                   help="build one checked cart per shop (needs the web; never signs in or buys); with DIR, use "
-                        "carts already fetched and tested by `benchwright carts fetch` elsewhere")
     g.set_defaults(fn=cmd_design)
+    vf = sub.add_parser("verify", help="design verification for CI: every stage for every sub-assembly; exits 1 when "
+                                        "a design does not pass")
+    vf.add_argument("runs", nargs="+", help="run folders, packages, or examples/*/08_live_run recordings")
+    vf.add_argument("--replay", action="store_true",
+                    help="rebuild each design twice from its recording (model answers and every listing read) and "
+                         "fail when the two differ or the rebuild does not verify")
+    vf.add_argument("--json", action="store_true")
+    vf.set_defaults(fn=cmd_verify)
     rp = sub.add_parser("replay")
     rp.add_argument("run", help="a run directory (or its events.jsonl)")
     rp.add_argument("--speed", type=float, default=4.0)
@@ -356,12 +382,6 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("demo")
     d.add_argument("--mock", action="store_true")
     d.set_defaults(fn=cmd_demo)
-    lk = sub.add_parser("lookup", help="check board parts at JLCPCB and price bought parts at hobby shops")
-    lk.add_argument("rest", nargs=argparse.REMAINDER, help="fetch [--design D] [-o OUT] | apply LOOKUP.json")
-    lk.set_defaults(fn=lambda a: __import__("benchwright.design.lookup", fromlist=["main"]).main(a.rest))
-    ct = sub.add_parser("carts", help="one cart per shop for a finished run, links checked when online (never buys)")
-    ct.add_argument("rest", nargs=argparse.REMAINDER, help="fetch --design D [-o OUT] [--offline] | show CARTS.json")
-    ct.set_defaults(fn=lambda a: __import__("benchwright.design.carts", fromlist=["main"]).main(a.rest))
     a = ap.parse_args(argv)
     if a.model:
         os.environ["BENCHWRIGHT_MODEL"] = a.model

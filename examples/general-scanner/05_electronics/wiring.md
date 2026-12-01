@@ -1,24 +1,18 @@
 # Wiring
 
-Controller: **Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008)** (logic at 3.3 V). Pin numbers from: Raspberry Pi GPIO pinout (BCM numbering), raspberrypi.com documentation.
+Controller: **52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))** (logic at 3.3 V). Pin numbers from: Raspberry Pi GPIO pinout (BCM numbering), raspberrypi.com documentation.
 
 | Device | Signal | Controller pin | Bus |
 |---|---|---|---|
-| JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) via its ULN2003 board | IN1 | 17 | GPIO |
-| JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) via its ULN2003 board | IN2 | 27 | GPIO |
-| JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) via its ULN2003 board | IN3 | 22 | GPIO |
-| JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) via its ULN2003 board | IN4 | 23 | GPIO |
-| Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463) | signal | 24 | GPIO |
-| Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317) | SDA | 2 | I2C (shared) |
-| Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317) | SCL | 3 | I2C (shared) |
-| DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063) | SDA | 2 | I2C (shared) |
-| DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063) | SCL | 3 | I2C (shared) |
-| Tactile Button switch (6mm) x 20 pack (Adafruit #367) | button 1 | 25 | GPIO |
-| Tactile Button switch (6mm) x 20 pack (Adafruit #367) | button 2 | 5 | GPIO |
+| A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN | STEP | 17 | GPIO |
+| A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN | DIR | 27 | GPIO |
+| A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN | EN | 22 | GPIO |
+| Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop)) | signal | 23 | GPIO |
+| GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | SDA | 2 | I2C (shared) |
+| GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | SCL | 3 | I2C (shared) |
 
 Every device also takes power and ground: the I2C boards and sensors from the controller's 3V3 pin, 5 V parts (motor driver logic, HX711, LEDs) from 5V or VBUS, and every ground to GND. Keep the motor supply's ground joined to the controller's ground.
 
-- Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463) runs on 5 V and the controller's pins are 3.3 V. Check its input-high threshold in its datasheet: TTL-style inputs take 2.0 V and read 3.3 V as high, but WS2812 LEDs need 0.7 x VDD (3.5 V at 5 V), so put a 74AHCT125 level shifter on their data line. Any 5 V signal back to the controller goes through a 10 k / 20 k divider.
 
 ## I/O of every part
 
@@ -26,18 +20,22 @@ Read from each part's own data; 'family' or 'not stated' means check that field 
 
 | Part | Bus | Signals | Supply | 3.3 V logic OK | Source |
 |---|---|---|---|---|---|
-| JSumo ULN2003A Stepper Motor Kit: 28BYJ-48 5 V (1/64) + ULN2003 driver module (RobotShop RB-Jsu-11) | - | - | 5 V | no | interface: not stated, supply: part |
-| Raspberry Pi Camera Module 3 (standard, IMX708, autofocus) | csi | - | not stated | ? | interface: part, supply: not stated |
-| Adafruit NeoPixel Ring - 16 x 5050 RGB LED (#1463) | gpio | DATA | 5 V | no | interface: part (name), supply: part |
-| Raspberry Pi Zero 2 W with pre-soldered header (Zero 2 WH, Adafruit #6008) | - | - | 5 V | yes | interface: not stated, supply: part |
-| SanDisk Ultra microSDHC 32 GB, Class 10 / UHS-I U1, blank (PiShop.us SKU 964) | - | - | not stated | ? | interface: not stated, supply: not stated |
-| 4-channel I2C-safe Bi-directional Logic Level Converter (Adafruit) | i2c | SDA, SCL | not stated | ? | interface: part (name), supply: not stated |
-| 74AHCT125 Quad Level-Shifter, 3 V to 5 V (Adafruit #1787) | - | - | 4.5-5.5 V | no | interface: not stated, supply: part |
-| Adafruit VL53L0X Time of Flight Distance Sensor ~30-1000 mm (#3317) | i2c | SDA, SCL | 3-5 V | yes | interface: part, supply: part |
-| DFRobot I2C 16x2 (1602) LCD Display Module (DFR0063) | i2c | SDA, SCL | 5 V | no | interface: part, supply: part |
-| Tactile Button switch (6mm) x 20 pack (Adafruit #367) | gpio | signal | not stated | ? | interface: part (name), supply: not needed (passive) |
+| ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)) | csi | - | not stated | ? | interface: part, supply: not stated |
+| Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
+| A4988 Stepper Driver (Filastruder (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
+| Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop)) | gpio | DATA | 4-7 V | no | interface: part (name), supply: part |
+| 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop)) | csi | - | 5 V | no | interface: part, supply: part |
+| KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
+| Camera Cable Adapter (Pimoroni Ltd (Shop)) | csi | - | not stated | ? | interface: part, supply: not stated |
+| Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop)) | i2c | SDA, SCL | not stated | ? | interface: part, supply: not stated |
+| 10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (Si Tai Electronic Components Store (Shop)) | i2c | SDA, SCL | not stated | ? | interface: part, supply: not stated |
+| Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
+| LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop)) | - | - | 3-40 V | yes | interface: not stated, supply: part |
+| GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | i2c | SDA, SCL | 3.3-5 V | no | interface: family, supply: part |
 
 ## Power
 
-Rails: 3.3 V, 5 V. Peak draw 8.71 W.
-- USB supply: 5V 2.5A Switching Power Supply with 20AWG MicroUSB Cable (Adafruit #1995) (5 V for everything, into the controller's USB port)
+Rails: 3.3 V, 5 V, 12 V. Peak draw 22.91 W.
+- wall supply: ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop)) (12 V for the motors; the logic runs from a 5 V buck)
+- DC jack: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop)) (the supply plugs in here; shipping not stated by the shop: added at checkout)
+- 5 V regulator: LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop)) (5 V for the logic from the 12 V supply)

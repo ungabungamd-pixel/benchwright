@@ -8,10 +8,11 @@ import shutil
 import zipfile
 from pathlib import Path
 
-from ..ground.outputs import ACCENT, BAD, GOOD, MUTED, WARN, Doc
+from ..doc import ACCENT, BAD, GOOD, MUTED, WARN, Doc
 from ..render import Item, _box, _mesh, draw
 from . import electrical as EL
 from . import review as RV
+from ...picker.model import product_name
 
 COLORS = ["#e2553b", "#2f6fd6", "#f2b134", "#1f8f4e", "#9b51e0", "#ff8a1f", "#2d9cdb", "#c0392b"]
 
@@ -324,6 +325,100 @@ def carts_md(design, path: Path) -> None:
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
+def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
+    """The parts list a beginner can buy from: each bought part is a specific product with its shop, link, price and
+    the date it was read; what it does in one sentence; and the specs that matter, each with why and the listing
+    field that states it. Items needed only to operate the build are listed apart (skip if you already own one)."""
+    from ...picker.amazon import cart_link
+    build, run, generic, amazon = [], [], [], []
+    for s in subs:
+        for p in s["parts"]:
+            pk = (p.get("record") or {}).get("pick")
+            if not pk:
+                continue
+            (run if p.get("to_run") else build).append((s, p, pk))
+    L = ["# Parts to buy", "",
+         f"Cost to build: **{_money(design.cost())}**. Cost to run it (things you need to use it, skip any you "
+         f"already own): **{_money(design.cost_to_run())}**.", "",
+         "Every part below is a specific product read from the shop on the date shown. Each spec that matters says "
+         "why the build needs it and which part of the listing states it, so you can judge a substitute.", ""]
+
+    def one(s, p, pk):
+        rs = pk["reqset"]
+        lst = pk.get("listing")
+        if not lst:
+            generic.append(rs["role"])
+            L.append(f"### {rs['role']}: generic, unverified")
+            L.append("")
+            L.append(f"{rs.get('does', '')}. No listing proved every requirement: " + "; ".join(pk.get("notes", [])))
+            L.append("")
+            L.append("Look for one with: " + "; ".join(f"{r['key']} {r['op']} {r['value']}" for r in rs["reqs"]
+                                                       if r.get("must", True)))
+            L.append("")
+            return
+        if "amazon.com" in (lst.get("url") or "") and lst.get("item_id"):
+            amazon.append((lst["item_id"], int(p["qty"])))
+        buy = lst.get("checkout_url") or lst.get("url")
+        L.append(f"### {rs['role']}: {product_name(lst['title'])}")
+        L.append("")
+        L.append(f"- **Buy:** {p['qty']:g} x {_money(lst.get('price_usd'))} at {lst['shop']}, read "
+                 f"{(lst.get('read_at') or '')[:10]}: [product page]({lst['url']})"
+                 + (f" · [checkout]({buy})" if buy and buy != lst.get("url") else ""))
+        L.append(f"- **What it does:** {rs.get('does', '')}.")
+        # the specs a builder can judge a substitute by: computed checks first (thrust, current, fit), then the
+        # stated specs; the product-kind checks are not shown
+        proof = [r for r in pk.get("proof", []) if r.get("ok") and r.get("why") and r.get("key") != "product"]
+        rows = ([r for r in proof if str(r.get("field", "")).startswith("engcalc")] +
+                [r for r in proof if not str(r.get("field", "")).startswith("engcalc")])[:4]
+        if rows:
+            L.append("- **Specs that matter:**")
+            for r in rows:
+                src = r.get("field") or "listing"
+                other = r.get("listing") and r["listing"] != lst.get("url")
+                L.append(f"  - {r['req']}: **{r['value']}**. {r['why'][0].upper() + r['why'][1:]}. "
+                         f"(Stated in: {src}" + (f", [another listing of the same product]({r['listing']})" if other
+                                                else "") + ")")
+        for n in pk.get("notes", []):
+            L.append(f"- Note: {n}")
+        L.append("")
+    L.append("## To build it")
+    L.append("")
+    for x in build:
+        one(*x)
+    if run:
+        L.append("## To run it (skip any you already own)")
+        L.append("")
+        for x in run:
+            one(*x)
+    if fit:
+        L.append("## How the parts fit together")
+        L.append("")
+        L.append("Each pair of bought parts that connect was checked against what both listings state "
+                 "(rules/compat.json).")
+        L.append("")
+        mark = {"fits": "fits", "not shown": "check before buying", "does not fit": "does not fit"}
+        for f in fit:
+            vals = lambda v: ", ".join(str(x).upper() if isinstance(x, str) else f"{x:g}" for x in v) or "not stated"
+            L.append(f"- **{f['what'][0].upper() + f['what'][1:]}:** {mark.get(f['status'], f['status'])}. "
+                     f"{f['a']} {vals(f['a_values'])}; {f['b']} {vals(f['b_values'])}"
+                     + (f". {f['note'][0].upper() + f['note'][1:]}." if f.get("note") else "."))
+        L.append("")
+    printed = [b for b in design.bom if b.kind == "print"]
+    if printed:
+        L.append("## Printed parts")
+        L.append("")
+        for b in printed:
+            L.append(f"- {b.name}: {_money(b.unit_price)} of filament")
+        L.append("")
+    if amazon:
+        L.append("## Amazon cart")
+        L.append("")
+        L.append(f"[Add every Amazon part to your cart]({cart_link(amazon)}). Open it signed in to Amazon and "
+                 "confirm; you buy, Benchwright never does.")
+        L.append("")
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
 def write_all(design, ctx, bd, pf, subs, info, pp, ledger, out: Path) -> None:
     power = next((s for s in subs if s["block"] == "power"), None)
     if pp.get("board"):
@@ -353,10 +448,13 @@ def package(design, events: list[dict], out: Path, name: str | None = None) -> d
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)
-    for f in ("project_report.pdf", "report.md", "design.json", "requirements_not_met.md"):
+    for f in ("project_report.pdf", "report.md", "design.json", "requirements_not_met.md", "design_review.md",
+              "verification.md", "verification.json"):
         _cp(out / f, root / "01_writeup" / f)
     bom_csv(design, root / "02_bom" / "bom.csv")
     carts_md(design, root / "02_bom" / "carts.md")
+    if design.files.get("parts"):
+        _cp(design.files["parts"], root / "02_bom" / "parts.md")
     _cp(out / "manual" / "build_book.pdf", root / "03_assembly" / "build_book.pdf")
     for p in (out / "cad").glob("*"):
         _cp(p, root / "04_3d" / ("step" if p.suffix == ".step" else "stl") / p.name)
@@ -379,6 +477,9 @@ def package(design, events: list[dict], out: Path, name: str | None = None) -> d
          f"- **Cost:** {_money(design.cost())}" + (f", the cheapest design that meets the spec, "
                                                    f"{_money(design.cost() - s.budget_usd)} above the ask" if over else ""),
          f"- **Requirements:** {sum(r['ok'] for r in reqs)} of {len(reqs)} met",
+         f"- **Verification:** " + ("verified: every stage passes for every sub-assembly"
+                                    if (design.numbers.get("verification") or {}).get("verified") else
+                                    "not verified: see `01_writeup/verification.md`"),
          f"- **Checks:** {sum(c.ok for c in design.checks)} of {len(design.checks)} pass"
          + (f"; failing: {', '.join(c.id for c in design.failed)}" if design.failed else ""), "",
          "## Folders", "", "| Folder | What's in it |", "|---|---|"]

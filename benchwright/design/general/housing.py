@@ -17,7 +17,7 @@ from pathlib import Path
 import cadquery as cq
 import yaml
 
-from . import catalog as K
+from . import stock as K
 
 FASTENERS = yaml.safe_load((Path(__file__).resolve().parents[3] / "cadforge" / "tables" / "fasteners.yaml")
                            .read_text(encoding="utf-8"))
@@ -59,6 +59,61 @@ def _part(ctx, name, title, wp, sub, material, qty=1, step=1, color="#ff8a1f", p
 def _bought(name, dims, pos, sub, color="#3b4252", step=1, rot=0.0, line=None):
     return {"name": name, "dims": dims, "pos": pos, "sub": sub, "color": color, "step": step, "rot": rot,
             "kind": "bought", "line": line}
+
+
+def lift_layout(sub: dict) -> list[dict]:
+    """The flying build's bought parts where they sit, from what is known: the propellers' swept discs at the bought
+    diameter, on the frame's stated wheelbase (else the minimum the tip-clearance calculator gave), each motor from the
+    stator size in its name, the flight stack from its stated hole spacing, and the battery from its stated size.
+    A part with nothing stated to draw it from is left out. These are placed for the drawing and the vision review;
+    the propeller clearance itself is checked by power_motors.rotor_tip_clearance."""
+    import re
+    from ...picker import Listing
+    from ...picker import extract as X
+    n = sub["numbers"]
+    d = float(n["propeller_in"]) * 25.4
+
+    def spec(role, key):
+        line = next((p for p in sub["parts"] if p["role"] == role), None)
+        lst = ((line or {}).get("record") or {}).get("pick", {}).get("listing") if line else None
+        if not lst:
+            return None, line, ""
+        return (X.number(X.read(Listing.from_dict(lst)).get(key)) or [None])[0], line, lst.get("title", "")
+
+    wb, frame, _ = spec("frame", "wheelbase_mm")
+    wb = wb or n.get("min_wheelbase_mm")
+    if not wb:
+        return []
+    out = []
+    r = wb / 2 / math.sqrt(2)
+    mount, esc, _ = spec("speed controller", "mount_mm")
+    stack = (mount + 6.0) if mount else 36.0
+    _, motor, mtitle = spec("motor", "kv")
+    m = re.search(r"\b([1-4]\d)(0[4-9]|[1-3]\d)(?:\.\d)?\b", mtitle or "")
+    for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        x, y = sx * r, sy * r
+        out.append(_bought(f"arm {i + 1}", (wb / 2 - stack / 2, 8.0, 4.0), ((x / 2), (y / 2), 0.0), sub["name"],
+                           "#2e3440", 1, math.degrees(math.atan2(y, x)), frame) | {"layout": True})
+        mh = 0.0
+        if m:
+            md, mh = float(m.group(1)) + 6.0, float(m.group(2))
+            out.append(_bought(f"motor {i + 1}", (md, md, mh), (x, y, 4.0), sub["name"], "#9aa3ad", 2, 0, motor)
+                       | {"layout": True, "round": True})
+        out.append(_bought(f"propeller {i + 1}", (d, d, 1.5), (x, y, 4.0 + mh + 2.0), sub["name"], "#88c0d0", 3, 0,
+                           None) | {"layout": True, "round": True, "alpha": 0.35})
+    out.append(_bought("flight stack", (stack, stack, 12.0), (0.0, 0.0, 0.0), sub["name"], "#3b4252", 1, 0, esc)
+               | {"layout": True})
+    bd, bat, _ = spec("flight battery", "dims_mm")
+    line = bat
+    if bd and line:
+        lst = line["record"]["pick"]["listing"]
+        v = X.read(Listing.from_dict(lst)).get("dims_mm")
+        dims = v.v if isinstance(v.v, list) and len(v.v) >= 3 else None
+        if dims:
+            L_, W_, H_ = sorted(dims, reverse=True)[:3]
+            out.append(_bought("flight battery", (L_, W_, H_), (0.0, 0.0, 12.0), sub["name"], "#bf616a", 2, 0, line)
+                       | {"layout": True})
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ material checks
@@ -120,7 +175,12 @@ def enclosure(ctx, subs, layout: dict, lid_items: list[dict], wall_items: list[d
     unsized = sorted({p["name"] for s in subs for p in s["inside"] if p not in inside})
     for n in unsized:
         ctx.design.check(f"REV-SIZE-{n.upper()[:18]}", False, f"{n}: no page gave its size, so the box was drawn "
-                         "without it; measure the board and add its size to the catalog", "housing", severity="warn")
+                         "without it; measure the board and place it by hand", "housing", severity="warn")
+    for p in inside:                                  # a listing that gives length and width but not height
+        if len(p["dims_mm"]) < 3 or p["dims_mm"][2] is None:
+            ctx.design.check(f"REV-HEIGHT-{p['name'].upper()[:16]}", False, f"{p['name']}: its listing gives "
+                             f"{p['dims_mm'][0]:g} x {p['dims_mm'][1]:g} mm but no height; the box allows 10 mm for it: "
+                             "check it fits under the lid", "housing", severity="warn")
     seen, uniq = set(), []
     for p in inside:                                  # one box per bought part, even if two sub-assemblies list it
         key = (p["id"], p["role"])
@@ -136,6 +196,8 @@ def enclosure(ctx, subs, layout: dict, lid_items: list[dict], wall_items: list[d
     corner = 2 * (ins0["hole"] / 2 + ins0["min_wall"] + 0.4) + 1.0      # the lid-screw bosses sit in the corners
     inner_l = max([x + L for _, x, _, L, _ in packed] + [min_inner[0] - 2 * CLEAR - 2 * corner]) + 2 * CLEAR + 2 * corner
     inner_w = max([y + W for _, _, y, _, W in packed] + [min_inner[1] - 2 * CLEAR]) + 2 * CLEAR
+    # a box with nothing measured to hold still gets room for its lid-screw bosses and a board
+    inner_l, inner_w = max(inner_l, 2 * corner + 40.0), max(inner_w, 2 * corner + 20.0)
     tallest = max([(p["dims_mm"][2] or 10) + (STANDOFF_H if p.get("mount_holes") else 0) for p, *_ in packed] + [10])
     inner_h = tallest + WIRE_HEADROOM + extra_h
     L, W, H = inner_l + 2 * WALL, inner_w + 2 * WALL, inner_h + FLOOR
@@ -696,7 +758,9 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
             parts += chassis_plate(ctx, s, mat["key"], subs)
         else:
             parts += generic(ctx, s, mat["key"])
-    others = [p for p in parts[enc_n:]] + [b for b in placed[enc_placed_n:]]
+    if by.get("lift") and (by["lift"].get("numbers") or {}).get("propeller_in"):
+        placed += lift_layout(by["lift"])
+    others = [p for p in parts[enc_n:]] + [b for b in placed[enc_placed_n:] if not b.get("layout")]
     if has_enc and not rot and others:
         ymin = 1e9
         for o in others:

@@ -155,15 +155,13 @@ run then exits 2 instead of 4.
 The run finished, but one or more checks are `FAIL` in the live view and in `project_report.pdf`. Each check line says what
 was measured and the limit. `design.json` has every check under `checks`.
 
-## No compatible parts
+## A part is "generic, unverified"
 
-```
-ValueError: no compatible parts in the catalog for this request
-```
-
-No combination of prop, motor, battery, ESC and flight controller passed the compatibility rules (prop class, cell
-count, mount size, GPS). Usually the request asks for a cell count or size that the catalog does not have. Change
-the request, or add parts as in [tweaking.md](tweaking.md#adding-parts-to-the-catalog).
+No listing the shops returned states every requirement that part was bought for, or passes the block's check. The
+parts sheet (`parts.md`) lists every listing screened and the requirement each one failed. Usually the listings leave
+a value out: another listing of the same product is searched for it, and when none states it, the part is named with
+what it must meet. Try `--shops amazon` or `--shops shop` to compare sources, or teach the listing reader how shops
+write that value ([tweaking.md](tweaking.md#a-spec-a-listing-states)).
 
 ## Replaying a run
 

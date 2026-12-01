@@ -615,16 +615,13 @@ def _code():
     import tomllib
     c = tomllib.loads((REPO / "benchwright" / "configs" / "gpu-8gb.toml").read_text(encoding="utf-8"))
     prof = ["[roles.general]", f'model = "{c["roles"]["general"]["model"]}"']
-    parts = json.loads((REPO / "benchwright" / "design" / "data" / "general_parts.json").read_text(encoding="utf-8"))
-    parts = parts.get("parts", parts) if isinstance(parts, dict) else parts
-    sens = next((p for p in parts if isinstance(p, dict) and p.get("family") == "sensor" and "VL53L0X" in p.get("name", "")),
-                next(p for p in parts if isinstance(p, dict)))
-    part = [f'{{"id": "{sens["id"]}",', f' "price_usd": {sens.get("price_usd")},',
-            f' "measures": {json.dumps((sens.get("specs") or {}).get("measures", []))}, ...}}']
+    rules = json.loads((REPO / "benchwright" / "rules" / "electrical.json").read_text(encoding="utf-8"))["rules"]
+    rule = next(r for r in rules if r["id"] == "ERC-RAIL-CURRENT")
+    part = [f'{{"id": "{rule["id"]}",', f' "derate": {rule["derate"]},', f' "limit": "{rule["limit"][:34]}...", ...}}']
     docs = [p.name for p in sorted((REPO / "docs").glob("*.md")) if p.name in
             ("getting-started.md", "how-it-works.md", "general-path.md", "value-sources.md", "tweaking.md", "mcp-tools.md")]
     return [("benchwright/configs/gpu-8gb.toml", prof, "swap the model for a role"),
-            ("design/data/general_parts.json", part, "add a part, with its price page"),
+            ("rules/electrical.json", part, "change a design rule, with its source"),
             ("docs/", docs, "every page linked from the README")]
 
 

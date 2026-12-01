@@ -224,11 +224,7 @@ class Evidence:
         else:
             L.append("| RAM | not recorded: install psutil (`pip install psutil`) and run again |")
         if design is not None:
-            try:
-                from .design import requirements as RQ
-                unmet = [r["id"] for r in RQ.unmet(design)]
-            except Exception:
-                unmet = []
+            unmet = [r["id"] for r in design.numbers.get("requirements", []) if not r.get("ok")]
             L.append(f"| Result | ${design.cost():.2f}, {design.mass_g():.0f} g, "
                      + ("every requirement met" if not unmet else "not met: " + ", ".join(unmet)) + " |")
         if calls and not ans:

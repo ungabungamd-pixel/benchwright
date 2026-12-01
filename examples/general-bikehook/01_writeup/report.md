@@ -4,19 +4,19 @@ Request: *a wall-mounted bike hook that holds a 15 kg bike*
 
 ## What came out
 
-- Cost: $16.01, the cheapest design found that does the job (no budget given)
+- Cost: $16.21, the cheapest design found that does the job (no budget given)
 - Requirements: 3 of 3 met
 - Checks: 6 of 7 pass
-- Calculations: 47 engcalc calculations, 1 learned formulas
+- Calculations: 53 engcalc calculations, 1 learned formulas
 
 ## Sub-assemblies
 
-Breakdown checked against: https://en.wikipedia.org/wiki/Bracket_(architecture), https://en.wikipedia.org/wiki/Bicycle_parking_rack (online, 2026-11-29).
+Breakdown checked against: https://en.wikipedia.org/wiki/Bicycle_tools (cache, 2026-12-01).
 
 | Sub-assembly | Block | Why it is there | Source check |
 |---|---|---|---|
-| bracket | structure | archetype: wall bracket; model agrees | named in source |
-| wall fixings | fixings | archetype: wall bracket; model agrees | named in source |
+| frame or structure | structure | rules: request words; shape: a load hung on a wall needs a bracket and fixings into the wall; model agrees | named in source |
+| wall fixings | fixings | rules: a load hung on a wall needs a bracket and fixings into the wall; model agrees | named in source |
 
 ## Parts and what each does
 
@@ -32,29 +32,29 @@ Every stated requirement is a must-pass rule.
 |---|---|---|---|---|---|---|
 | REQ-LOAD | Load it carries or holds | holds a 15 kg bike | >= 15 kg | printed structure sized by beam bending; screws by withdrawal | 15.0 kg | PASS |
 | REQ-WALL | Feature: wall | wall | present | wall tabs or the wall bracket | yes | PASS |
-| FUNC-BRACKET | Function: bracket | a cantilever arm off a wall plate that carries the load | printed parts that pass their strength and print checks | structure | printed wall hook (print on its side) | PASS |
+| FUNC-FRAME-OR-STRUCTURE | Function: frame or structure | carries the loads and holds the other parts where they work | printed parts that pass their strength and print checks | structure | printed wall hook (print on its side) | PASS |
 
 ## Key numbers
 
-- **wall fixings**: withdrawal_per_screw_n = 367.1, pullout_n = 230.6
+- **wall fixings**: withdrawal_per_screw_n = 367.1, pullout_n = 227.2
 
 ## Printed parts
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed wall hook (print on its side) | PETG | 168 g | 40 x 94.5 x 187 mm | 5.01 mm |
+| printed wall hook (print on its side) | PETG | 176 g | 40 x 96 x 190 mm | 5.01 mm |
 
 ## Checks
 
 | Check | Result | Detail |
 |---|---|---|
-| STRUCT-HOOK ARM | pass | hook arm: 40 x 16.5 mm section, 11.3 MPa at 20.59 N*m against 12.0 MPa (48 MPa / 4) |
-| SEL-FIXINGS | pass | Centerline #8 x 1" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 231 N it takes |
-| REV-BED-BRACKET | pass | printed wall hook (print on its side): 40 x 94.5 x 187 mm, fits on a 220 x 220 x 250 mm bed |
+| STRUCT-HOOK ARM | pass | hook arm: 40 x 18 mm section, 9.5 MPa at 20.59 N*m against 9.6 MPa (48 MPa / 5) |
+| SEL-FIXINGS | pass | Centerline #8 x 1" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 227 N it takes |
+| REV-BED-BRACKET | pass | printed wall hook (print on its side): 40 x 96 x 190 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-BRACKET | pass | printed wall hook (print on its side): 1 solid, valid B-rep |
 | REV-WALL-BRACKET | pass | printed wall hook (print on its side): thinnest measured wall 5.01 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-INT | pass | no two placed parts overlap |
-| REV-VISION | WARN | vision model scored the renders 2/10: The vertical support beam is extremely thin (likely 10-15mm), which will flex and fail under the 15kg load.; The horizontal mounting plate is too small and lacks sufficient depth to securely grip a bike frame or handlebars.; The connection between the vertical and horizontal parts is a weak, unsupported fillet that will snap under stress.; The overall geometry is inefficient; a simple L-bracket or a single piece of extruded aluminum would be far stronger and easier to print.; There are no visible mounting holes or screw threads, making it impossible to attach to a wall without additional hardware. |
+| REV-VISION | WARN | vision model scored the renders 2/10: The vertical support beam has no visible mounting holes or attachment points to the wall.; The horizontal arm is extremely thin and lacks sufficient material thickness to support a 15 kg load without bending.; The connection between the vertical and horizontal parts appears to be a simple notch, which is structurally weak and prone to failure under load.; There are no visible mounting brackets or reinforcement plates to distribute the weight to the wall anchors.; The overall proportions are unbalanced; the vertical support is too narrow relative to the load it must bear. |
 
 ## Learned formulas used
 
@@ -72,13 +72,13 @@ Values the request and the catalog did not give, with the reason for each.
 | hook_reach_mm | 70.0 mm | the hook holds the load this far from the wall (a bike wheel's rim and tyre fit) |
 | sustained_load_factor | 0.5 1 | a load left hanging for months creeps a printed plastic; the hook is sized to half the short-term strength |
 | bracket_width_mm | 40.0 mm | bracket width |
-| bracket_sf | 2.0 1 | the planner model's estimate for this project (standard for bike hooks) (planner (estimate)) |
+| bracket_sf | 2.5 1 | safety factor on the printed hook |
 | stud_specific_gravity | 0.42 1 | spruce-pine-fir stud, the lowest common framing species (NDS Table 12.3.3A) |
 | screw_penetration_in | 1.0 in | thread length in the stud behind 12.5 mm of drywall |
 
 ## Vision review
 
-Score 2/10. The vertical support beam is extremely thin (likely 10-15mm), which will flex and fail under the 15kg load.; The horizontal mounting plate is too small and lacks sufficient depth to securely grip a bike frame or handlebars.; The connection between the vertical and horizontal parts is a weak, unsupported fillet that will snap under stress.; The overall geometry is inefficient; a simple L-bracket or a single piece of extruded aluminum would be far stronger and easier to print.; There are no visible mounting holes or screw threads, making it impossible to attach to a wall without additional hardware.
+Score 2/10. The vertical support beam has no visible mounting holes or attachment points to the wall.; The horizontal arm is extremely thin and lacks sufficient material thickness to support a 15 kg load without bending.; The connection between the vertical and horizontal parts appears to be a simple notch, which is structurally weak and prone to failure under load.; There are no visible mounting brackets or reinforcement plates to distribute the weight to the wall anchors.; The overall proportions are unbalanced; the vertical support is too narrow relative to the load it must bear.
 
 ## How you check it
 

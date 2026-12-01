@@ -43,15 +43,7 @@ benchwright -p gpu-8gb doctor --fix        # pulls Qwen3.5-4B-GGUF and checks Le
 
 ## 4. The design runs
 
-The same requests as the three examples, with the same choices:
-
-```
-benchwright -p gpu-8gb design "a sleek drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars" --electronics custom --evidence -o runs\strix-claw-custom
-benchwright -p gpu-8gb design "a sleek drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars" --electronics buy --evidence -o runs\strix-claw-buy
-benchwright -p gpu-8gb design "I want a drone that carries a 300 g camera for 20 minutes, with GPS, for under 450 dollars" --electronics auto --evidence -o runs\strix-camera
-```
-
-The six general-path requests (any project that is not a drone or an RC car), the same as `examples/general-*`:
+The six requests of `examples/general-*`, plus one that flies:
 
 ```
 benchwright -p gpu-8gb design "a slingshot" --evidence -o runs\strix-slingshot
@@ -60,11 +52,13 @@ benchwright -p gpu-8gb design "a wall-mounted bike hook that holds a 15 kg bike"
 benchwright -p gpu-8gb design "a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week" --evidence -o runs\strix-weather
 benchwright -p gpu-8gb design "a motorized camera slider with 60 cm travel for a 1.5 kg camera" --evidence -o runs\strix-slider
 benchwright -p gpu-8gb design "a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display" --evidence -o runs\strix-scale
+benchwright -p gpu-8gb design "a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes" --evidence -o runs\strix-drone
 ```
 
-A live run looks up online any part the catalog lacks (one search per part it will buy) and checks the breakdown
-against Wikipedia, so keep the machine online. To check the firmware compiles, install arduino-cli with the ESP32 core
-and run `python demo/compile_firmware.py runs\strix-weather runs\strix-slider runs\strix-scale`.
+A live run looks up every bought part at the shops (Shop's catalog, and Amazon read in a browser; `--shops shop`
+leaves Amazon out) and checks the breakdown against Wikipedia, so keep the machine online. If Amazon shows a robot
+check, the run opens the page and waits for you to clear it. To check the firmware compiles, install arduino-cli with
+the ESP32 core and run `python demo/compile_firmware.py runs\strix-weather runs\strix-slider runs\strix-scale`.
 
 Each run folder holds the whole design package and `evidence\README.md`: the machine, wall time, peak RAM for the
 pipeline and for Lemonade, and every model call's time. The README says plainly if Lemonade was not on this machine

@@ -1,5 +1,5 @@
 """The sub-assembly vocabulary: every block type the general path can size, what it is for, the parts it is made of
-and what each part does, and the request words that call for it when no archetype or model names it.
+and what each part does, and the request words that call for it.
 
 A planner model's breakdown must use these block types (its schema is an enum of them), so every sub-assembly it
 names is one the harness has a sizer and CAD for. The part roles are the "parts and functions" stage: a block's
@@ -46,7 +46,17 @@ BLOCKS: dict[str, dict] = {
         "parts": [("rail", "guides the carriage straight"), ("carriage and wheels", "carries the load along the rail"),
                   ("motor", "the force and speed the carriage needs"), ("motor driver", "switches the motor current"),
                   ("belt or lead screw", "turns the motor's rotation into travel")],
-        "trigger": r"\bslider|slides?|linear|travel|rail|gantry|lift(?:s|er)?\b|actuator"},
+        "trigger": r"\bslider|slides?|(?<!linear )\btravel|\brail|gantry|linear (?:axis|stage|rail|motion)\b"},
+    "linear_actuator": {
+        "title": "linear actuator", "does": "pushes, pulls or lifts something in a straight line over a stroke",
+        "parts": [("linear actuator", "the force over the stroke"),
+                  ("motor driver", "runs it out and back (an H-bridge)")],
+        "trigger": r"\blinear actuators?|\bactuators?\b|push(?:es)? (?:it |the \w+ )?(?:open|up|out)\b|\braises?\b|"
+                   r"\blowers?\b|\blifts? (?:the|a)\b|tilts? (?:the|a) (?:lid|panel|bed)\b"},
+    "solenoid": {
+        "title": "solenoid", "does": "a short, fast push or pull: a latch, a striker, a plunger",
+        "parts": [("solenoid", "the force at its stroke"), ("MOSFET switch", "switches its coil, with a flyback diode")],
+        "trigger": r"\bsolenoids?|\bstrikers?\b|\bplungers?\b|\bknocks?\b|\btaps? (?:on|the)\b"},
     "wheel_drive": {
         "title": "wheel drive", "does": "drives a vehicle on its wheels",
         "parts": [("gearmotors", "torque at the wheels for the speed and slope"), ("wheels", "grip and size"),
@@ -61,7 +71,8 @@ BLOCKS: dict[str, dict] = {
         "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
         "trigger": r"\bsens|measur|monitor|detect|temperature|humidity|pressure|distance|motion|moisture|light level|"
                    r"current|tilt|vibration|thermometer|hygrometer|barometer|walks? (?:in|by|past)|someone|intruder|"
-                   r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*\b"},
+                   r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*|follows? (?:a |the )?"
+                   r"(?:black )?line\b"},
     "weighing": {
         "title": "weighing", "does": "measures a weight with a strain-gauge load cell",
         "parts": [("load cell", "capacity at or above the heaviest load"),
@@ -70,7 +81,7 @@ BLOCKS: dict[str, dict] = {
     "imaging": {
         "title": "camera", "does": "takes images with the resolution the job needs",
         "parts": [("camera module", "pixels and field of view for the detail asked for")],
-        "trigger": r"\bcamera|photo|image|picture|video|scan\b"},
+        "trigger": r"\bcamera|photo|image|picture|video|scan(?:s|ner|ners|ning)?\b|photogrammetry"},
     "illumination": {
         "title": "lighting", "does": "lights the subject or the room",
         "parts": [("LEDs", "light where it is needed")],
@@ -120,33 +131,54 @@ BLOCKS: dict[str, dict] = {
         "title": "ammunition", "does": "the projectile",
         "parts": [("shot", "mass and size the bands are matched to")],
         "trigger": None},
+    "lift": {
+        "title": "lift", "does": "holds the build up in the air with its own rotors and flies it",
+        "parts": [("motors", "spin the propellers fast enough for twice the weight in thrust"),
+                  ("propellers", "turn motor power into thrust"),
+                  ("speed controller", "switches the battery current to each motor"),
+                  ("flight controller", "keeps it level and flies it"),
+                  ("flight battery", "energy for the flight time asked"),
+                  ("frame", "holds the motors at their spacing and carries everything")],
+        # words that say what it does count anywhere; names of the thing itself count only as the head noun of
+        # the request's title ("a drone with a claw" is one; "a drone landing pad" is a pad)
+        "trigger": r"\b(?:flies|flying|hovers?|hovering|airborne)\b|\b(?:can|that|to|will|it|and)\s+fly\b",
+        "head": r"^(?:drones?|quad(?:copter|rotor)?s?|multi-?(?:rotor|copter)s?|hexacopters?|octocopters?|uavs?)$"},
+    "navigation": {
+        "title": "navigation", "does": "knows where it is and which way it points",
+        "parts": [("GNSS receiver with compass", "position and heading")],
+        "trigger": r"\b(?:gps|gnss|waypoints?|returns? home|return to home|position hold|holds? (?:its )?position|"
+                   r"autonomous(?:ly)?|missions?)\b"},
+    "radio_link": {
+        "title": "radio control link", "does": "lets a person steer it from a handheld transmitter",
+        "parts": [("radio receiver", "receives the stick commands"),
+                  ("radio transmitter", "the handheld controller (needed to operate it)")],
+        "trigger": r"\b(?:remote[- ]control(?:led)?|radio[- ]control(?:led)?|transmitter|rc|pilot(?:ed)?)\b"},
+    "grip": {
+        "title": "gripper", "does": "grabs an object, holds it by friction while moving, and lets it go",
+        "parts": [("gripper servo", "closes the jaws with the force the object needs"),
+                  ("printed jaws", "the fingers that touch the object")],
+        "trigger": r"\b(?:claws?|grab(?:s|bing)?|grip(?:per|s)?|pick(?:s|ing)? up|pincers?|grasp(?:s|ing)?)\b"},
     "fixings": {
         "title": "wall fixings", "does": "fasten the project to a wall or a stud",
         "parts": [("wood screws", "withdrawal strength in the stud above the pull-out force")],
         "trigger": None},
 }
 
-CONTROL_NEEDED = {"heater", "rotary_axis", "linear_axis", "wheel_drive", "positioner", "sensing", "weighing", "imaging",
+CONTROL_NEEDED = {"lift", "navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive",
+                  "positioner", "sensing", "weighing", "imaging", "linear_actuator", "solenoid",
                   "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
 
 
-def archetypes() -> list[dict]:
-    return json.loads((DATA / "archetypes.json").read_text(encoding="utf-8"))["archetypes"]
-
-
-def match_archetype(text: str) -> dict | None:
+def triggered(text: str, title: str | None = None) -> list[str]:
+    """Blocks the request's words call for: a block's trigger words anywhere in the request, or its head words as
+    the head noun (last word) of the request's title."""
     t = text.lower()
-    best = None
-    for a in archetypes():
-        m = re.search(a["match"], t)
-        if m and (best is None or len(m.group(0)) > best[1]):
-            best = (a, len(m.group(0)))
-    return best[0] if best else None
-
-
-def triggered(text: str) -> list[str]:
-    t = text.lower()
-    return [b for b, d in BLOCKS.items() if d.get("trigger") and re.search(d["trigger"], t)]
+    if title is None:
+        from .spec import title_of
+        title = title_of(text)
+    head = (title.lower().split() or [""])[-1]
+    return [b for b, d in BLOCKS.items()
+            if (d.get("trigger") and re.search(d["trigger"], t)) or (d.get("head") and re.search(d["head"], head))]
 
 
 def needs_electronics(blocks: list[str]) -> bool:

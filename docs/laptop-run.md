@@ -28,8 +28,8 @@ Set up and run Benchwright end to end on this machine, and keep everything local
 2. git clone https://github.com/ungabungamd-pixel/benchwright
    cd benchwright; py -3.12 -m venv .venv; .venv\Scripts\activate; pip install -e ".[cad,mcp,evidence]"
 3. benchwright -p cpu-2b doctor --fix   (pulls Qwen3.5-2B-GGUF; "MISS router" is fine, the design doesn't need it)
-4. benchwright -p cpu-2b design "a sleek drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars" --electronics buy --evidence -o runs/laptop-claw
-5. Zip runs/laptop-claw (it holds evidence/, the cassette and the whole design package) and tell me where the zip is.
+4. benchwright -p cpu-2b design "a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes" --evidence -o runs/laptop-drone
+5. Zip runs/laptop-drone (it holds evidence/, the cassette, the part lookups and the whole design package) and tell me where the zip is.
 If a step fails, show me the error and stop; don't work around it.
 ```
 

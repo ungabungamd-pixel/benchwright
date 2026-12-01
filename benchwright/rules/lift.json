@@ -1,0 +1,17 @@
+{
+ "_about": "Rules for the lift function: anything held up in the air by its own rotors. Every value says where it comes from; values marked 'assumed' are listed in the design report under assumptions, and can be changed here.",
+ "rotors": {"value": 4, "why": "four fixed-pitch rotors are the fewest that control roll, pitch and yaw without a tilting rotor (Leishman, Principles of Helicopter Aerodynamics 2e, Ch. 1, multirotor control by differential rotor speed)"},
+ "tw_min": {"value": 2.0, "why": "thrust at full throttle at least twice the weight, so half the thrust is left for control and climb", "source": "engcalc power_motors.multirotor_thrust_to_weight, target_ratio default: common design guideline for camera / utility multirotors (not a standard)"},
+ "prop_sizes_in": {"value": [5, 7, 10, 13], "why": "the standard multirotor propeller classes searched; every check uses the bought propeller's own size"},
+ "cells": {"value": [4, 6], "why": "the two common LiPo pack voltages for multirotors; the design keeps the one that passes at the lowest cost"},
+ "cell_nominal_v": {"value": 3.7, "source": "engcalc table power_motors.battery_chemistries, li_ion_lco (typical pouch / LiPo cells), Linden's Handbook of Batteries 4e, Ch. 26"},
+ "usable_fraction": {"value": 0.8, "why": "assumed: land with 20 % of the pack left, the usual LiPo practice that keeps the cells healthy"},
+ "plan_pitch_ratio": {"value": 0.45, "why": "planning only: where the propeller search aims; every check uses the bought propeller's own pitch"},
+ "pitch_ratio_range": {"value": [0.3, 0.75], "why": "inside the measured UIUC range (0.3-1.25) and the range multirotor propellers are sold in"},
+ "tip_gap_fraction": {"value": 0.1, "why": "assumed: a tip gap of a tenth of the propeller diameter between neighbouring propellers"},
+ "esc_efficiency": {"value": 0.95, "why": "assumed: speed controller efficiency at hover; the motor's own losses come from its listed resistance and idle current"},
+ "avionics_w": {"value": 5.0, "why": "assumed: flight controller, GNSS receiver and radio receiver together, about 1 A at 5 V"},
+ "mass_tolerance": {"value": 0.02, "why": "the mass loop stops when the all-up mass changes by less than 2 %"},
+ "hardware_g": {"value": 40, "why": "assumed: screws, standoffs, wires, straps and connectors not listed as parts"},
+ "frame_capacity": {"value": ["max_takeoff_g", "weight_class_g", "max_payload_g", "battery_max_mah"], "why": "what carries the build must state what it can carry: a maximum take-off weight, a weight class, a payload or the largest battery it is made for. Every limit it states must hold (a payload counts against everything the frame carries). A frame that states none is not picked: nothing would show it can carry the build"}
+}

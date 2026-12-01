@@ -1,19 +1,15 @@
 {
- "checked": "2026-11-28",
+ "checked": "2026-12-01",
  "hits": {
   "LEDs": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "light",
      "led"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "light"
     ]
    },
    "terms": [
     "light",
-    "illuminat",
     "led",
     "leds"
    ]
@@ -25,17 +21,17 @@
     ]
    },
    "terms": [
-    "power",
     "battery",
+    "power",
     "supply"
    ]
   },
   "bearing": {
    "found": {},
    "terms": [
-    "turntable",
-    "rotat",
     "motor",
+    "rotat",
+    "turntable",
     "bearing"
    ]
   },
@@ -58,18 +54,11 @@
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "camera",
-     "photograph",
-     "image"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "camera",
-     "photograph",
      "image"
     ]
    },
    "terms": [
     "camera",
-    "photograph",
     "image",
     "module"
    ]
@@ -90,24 +79,14 @@
   "fasteners": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
-     "mount",
-     "position",
-     "tripod",
-     "frame"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "mount",
-     "position",
-     "tripod",
-     "frame"
+     "frame",
+     "mount"
     ]
    },
    "terms": [
-    "mount",
-    "position",
-    "tripod",
     "frame",
     "housing",
+    "mount",
     "stand",
     "fasteners"
    ]
@@ -143,40 +122,32 @@
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "computer",
-     "software",
-     "control"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "computer",
-     "software",
-     "control",
-     "electronic"
+     "software"
     ]
    },
    "terms": [
-    "computer",
-    "software",
-    "control",
     "microcontroller",
     "controller",
+    "computer",
     "electronic",
+    "software",
     "board"
    ]
   },
   "motor": {
    "found": {},
    "terms": [
-    "turntable",
+    "motor",
     "rotat",
-    "motor"
+    "turntable"
    ]
   },
   "motor driver": {
    "found": {},
    "terms": [
-    "turntable",
-    "rotat",
     "motor",
+    "rotat",
+    "turntable",
     "driver"
    ]
   },
@@ -184,15 +155,11 @@
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "case"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "case"
     ]
    },
    "terms": [
-    "base",
-    "housing",
     "enclosure",
+    "housing",
     "case",
     "box",
     "printed"
@@ -201,24 +168,14 @@
   "printed frame": {
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
-     "mount",
-     "position",
-     "tripod",
-     "frame"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "mount",
-     "position",
-     "tripod",
-     "frame"
+     "frame",
+     "mount"
     ]
    },
    "terms": [
-    "mount",
-    "position",
-    "tripod",
     "frame",
     "housing",
+    "mount",
     "stand",
     "printed"
    ]
@@ -226,9 +183,9 @@
   "printed platter or rotor": {
    "found": {},
    "terms": [
-    "turntable",
-    "rotat",
     "motor",
+    "rotat",
+    "turntable",
     "printed",
     "platter",
     "rotor"
@@ -259,8 +216,8 @@
     ]
    },
    "terms": [
-    "power",
     "battery",
+    "power",
     "supply",
     "regulator",
     "charger"
@@ -270,15 +227,11 @@
    "found": {
     "https://en.wikipedia.org/wiki/3D_scanning": [
      "case"
-    ],
-    "https://en.wikipedia.org/wiki/Photogrammetry": [
-     "case"
     ]
    },
    "terms": [
-    "base",
-    "housing",
     "enclosure",
+    "housing",
     "case",
     "box",
     "screws",
@@ -314,7 +267,6 @@
   }
  },
  "sources": [
-  "https://en.wikipedia.org/wiki/3D_scanning",
-  "https://en.wikipedia.org/wiki/Photogrammetry"
+  "https://en.wikipedia.org/wiki/3D_scanning"
  ]
 }
