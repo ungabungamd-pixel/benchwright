@@ -191,6 +191,8 @@ def enclosure(ctx, subs, layout: dict, lid_items: list[dict], wall_items: list[d
     corner = 2 * (ins0["hole"] / 2 + ins0["min_wall"] + 0.4) + 1.0      # the lid-screw bosses sit in the corners
     inner_l = max([x + L for _, x, _, L, _ in packed] + [min_inner[0] - 2 * CLEAR - 2 * corner]) + 2 * CLEAR + 2 * corner
     inner_w = max([y + W for _, _, y, _, W in packed] + [min_inner[1] - 2 * CLEAR]) + 2 * CLEAR
+    # a box with nothing measured to hold still gets room for its lid-screw bosses and a board
+    inner_l, inner_w = max(inner_l, 2 * corner + 40.0), max(inner_w, 2 * corner + 20.0)
     tallest = max([(p["dims_mm"][2] or 10) + (STANDOFF_H if p.get("mount_holes") else 0) for p, *_ in packed] + [10])
     inner_h = tallest + WIRE_HEADROOM + extra_h
     L, W, H = inner_l + 2 * WALL, inner_w + 2 * WALL, inner_h + FLOOR

@@ -94,6 +94,23 @@ class Functions(unittest.TestCase):
         self.assertNotIn("imaging", [i["block"] for i in bd["items"]])
         self.assertTrue(any("payload" in n for n in bd["notes"]))
 
+    def test_the_model_cannot_add_a_box_to_a_flying_build(self):
+        from benchwright.design.general.breakdown import breakdown
+        from benchwright.design.general.spec import build_spec
+
+        class Model:
+            def ask_json(self, *a, **kw):
+                return {"subassemblies": [{"block": "lift", "name": "quadcopter", "purpose": "flies"},
+                                          {"block": "enclosure", "name": "drone_housing", "purpose": "holds it"}]}
+
+        class Ledger:
+            def emit(self, *a, **kw):
+                pass
+        s, _ = build_spec("a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes")
+        bd = breakdown(s, Model(), Ledger(), online=False)
+        self.assertNotIn("enclosure", [i["block"] for i in bd["items"]])
+        self.assertTrue(any("flies sits on its bought frame" in n for n in bd["notes"]))
+
     def test_flying_builds_get_a_control_link_by_rule(self):
         from benchwright.design.general.breakdown import rule_breakdown
         from benchwright.design.general.spec import build_spec
