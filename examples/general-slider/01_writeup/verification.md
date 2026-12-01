@@ -8,9 +8,8 @@
 | frame or structure | - | - | - | - | - | - | - | - |
 | controls | - | - | pass | - | - | - | - | - |
 | controller | - | pass | warn | - | warn | - | - | - |
-| power | - | pass | pass | warn | pass | warn | - | - |
+| power | - | pass | pass | warn | pass | - | - | - |
 | electronics enclosure | - | - | - | - | - | - | - | - |
-| lcd_screen | - | - | warn | - | warn | - | - | - |
 | (design) | pass | - | - | - | - | warn | warn | pass |
 
 ## controller
@@ -21,15 +20,9 @@
 ## power
 
 - **fit, check:** driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / TMC2209 V2.0 Silent Stepper Driver UART  (motor driver listing does not state its output_v; check it matches before buying)
-- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The motorized camera mount (blue box) is positioned too far from the center of the rail, creating a significant unbalanced load that will cause the slider to ti; The camera mount lacks any visible mounting holes or attachment points for the camera itself, making it impossible to secure the 1.5 kg load.; The orange component appears to be a loose spacer or bracket with no defined function or connection to the rail or motor housing.; The rail is a single, unsupported beam; it will likely bend or warp under the weight of the camera and motor without additional bracing or a second rail.; The motor housing is not shown attached to the rail or the camera mount, leaving the power source and control electronics unsupported and unconnected.
-
-## lcd_screen
-
-- **parts, check:** display: its listing states no active ma; 20 was taken (see the assumptions)
-- **parts, check:** 0.96 Inch OLED (LILYGO® (Shop)): supply not stated; check it against the part's page before wiring
-- **electrical, check:** ERC-I2C-ADDRESS: 0.96 Inch OLED (LILYGO® (Shop)): I2C address not stated
 
 ## (design)
 
 - **mechanical, check:** REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid
+- **mechanical, check:** REV-VISION: vision model scored the renders 2/10: The motor and control box are not mounted to the rail; they are floating in mid-air, which is physically impossible and unsafe.; The orange plate appears to be a mounting bracket for the camera, but it is not connected to the rail or any other component.; The blue motor/control unit is positioned too close to the center of the rail, creating an unbalanced load that could cause the slider to tip or bind during mov; There is no visible mechanism (such as a carriage, wheels, or guide rails) to allow the slider to move along the rail.; The overall proportions suggest the rail is too thin and light for a 1.5 kg camera, increasing the risk of deflection and vibration.
 - **firmware, check:** compile not run: arduino-cli is not installed

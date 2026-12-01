@@ -225,7 +225,26 @@ Listings that sell several variants are read for the one bought:
   size a requirement chose, and with none chosen the mass budget takes the heaviest;
 - a choice of sizes ("1mm-10mm steel balls") states no size at all: neither end is read as the size.
 
-The bill names each part by its product name, without the compatibility tail shops add to titles. Standard sizes a listing names, such as a 608
+The bill names each part by its product name, without the compatibility tail shops add to titles.
+
+### The parts list
+
+`parts.md` is written for someone building their first project. Each part says what it does in one plain sentence
+for its kind of part (`rules/roles.json`, `does`) and what it does in this build, who makes it, and why this one: the
+number it was sized for and up to three specs in plain words with units (`plain.py`), each with why and where the
+listing states it. The option to choose and shipping are their own lines. A part no listing proves says in plain
+words what to look for. What the build needs to be used comes from `rules/needs.json`: parts bought live and listed
+under "to run it" (the USB cable that fits the board's own socket, pin headers for a board sold without them), and
+the tools for the bench (a printer for the printed parts, a soldering iron, a screwdriver).
+
+### Stiffness near a vibration source
+
+A printed part that carries a motor, fan or pump declares how it holds it (span, section, support). `vib.py` works
+out its first natural frequency with engcalc (`dynamics_vibration.beam_point_mass_frequency`), with the carried mass
+and the filament's as-printed modulus, and checks it against each frequency the source excites at its running speed
+(`rules/vibration.json`: shaft speed, a stepper's full-step rate, a fan's blade-pass) with a 20 % separation margin.
+A part too close fails the mechanical stage and names a stiffer filament that would clear it. A build that flies gets
+the rule that its flight controller is soft-mounted. Standard sizes a listing names, such as a 608
 bearing, a #8 wood screw or a BME280's I2C address, read from `rules/components.json`, the standard's own table; the
 listing's own value wins when it states one. Fasteners, small hardware and stock material, whose sizes a standard
 sets, come from `data/stock.json`; a fastener that file does not carry is bought live.

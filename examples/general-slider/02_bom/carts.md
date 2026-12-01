@@ -17,7 +17,6 @@ The shop page each price was read from. Benchwright does not sign in or buy: ope
 | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon) | 1 | $7.90 | https://www.amazon.com/dp/B091XSVV1Y |
 | Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop)) | 1 | $0.50 | https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog |
 | LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop)) | 1 | $2.48 | https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog |
-| 0.96 Inch OLED (LILYGO® (Shop)) | 1 | $2.50 | https://lilygo.cc/products/0-96-inch-oled?variant=42326484746421&_gsid=aUXYXgqZg7W9&utm_source=shopify&utm_medium=catalog |
 | Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255) | 1 | $5.95 | https://www.adafruit.com/product/4255 |
 | M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076) | 1 | $2.38 | https://www.pololu.com/product/1076/specs |
 | Little rubber bumper feet, pack of 4 (Adafruit 550) | 1 | $0.95 | https://www.adafruit.com/product/550 |

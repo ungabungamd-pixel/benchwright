@@ -11,12 +11,12 @@ first.
 
 | folder | the request | what came out |
 |---|---|---|
-| `general-slingshot/` | a slingshot | $15.85: printed frame, 1745 latex tube bands, pouch, 3/8 in steel shot, safety glasses; 60 m/s |
-| `general-scanner/` | a 3D scanner for small objects | $70.59: NEMA 17 turntable on a 6000 bearing, Pi Zero 2 W with an 8 MP IMX219 camera at 0.052 mm per pixel, VL53L0X laser ranging, an 8-LED ring |
+| `general-slingshot/` | a slingshot | $15.83: printed frame, 1745 latex tube bands, pouch, 3/8 in steel shot, safety glasses; 60 m/s |
+| `general-scanner/` | a 3D scanner for small objects | $65.75: NEMA 17 turntable on a 6000 bearing, Pi Zero 2 W with an 8 MP IMX219 camera at 0.052 mm per pixel, an 8-LED ring, a start button |
 | `general-bikehook/` | a wall-mounted bike hook that holds a 15 kg bike | $16.21: printed hook, #8 wood screws checked for withdrawal (NDS 2018): 367 N each against 227 N |
-| `general-weather/` | a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week | $26.10: ESP32-C3, BME280, 231 h on a 1000 mAh cell with a protected charger, radiation shield |
-| `general-slider/` | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $122.46: NEMA 17 and a TMC2209 on a 700 mm 2020 V-slot rail, GT2 belt, 0.013 mm per step |
-| `general-scale/` | a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display | $39.41: 5 kg load cell and HX711 (0.38 g noise-free), OLED, printed pan and base |
+| `general-weather/` | a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week | $27.13: ESP32-C3 with the pin headers it is sold without, BME280, 231 h on a 1000 mAh cell with a protected charger, radiation shield |
+| `general-slider/` | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $119.96: NEMA 17 and a TMC2209 on a 700 mm 2020 V-slot rail, GT2 belt, 0.013 mm per step |
+| `general-scale/` | a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display | $40.36: 5 kg load cell and HX711 (0.38 g noise-free), OLED, printed pan and base |
 | `drone-claw-litter/` | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $376.85: 10 in propellers on 6S, a frame that states it takes up to 8000 mAh, a 7000 mAh pack; thrust-to-weight 4.7, 15.1 min |
 
 Every bought part is a specific listing read live from Shop's catalog or Amazon during the run, with the value the

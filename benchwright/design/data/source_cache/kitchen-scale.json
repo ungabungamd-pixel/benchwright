@@ -149,6 +149,20 @@
     "control"
    ]
   },
+  "base_frame": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Weighing_scale": [
+     "mount",
+     "stand"
+    ]
+   },
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
   "controller": {
    "found": {
     "https://en.wikipedia.org/wiki/Weighing_scale": [

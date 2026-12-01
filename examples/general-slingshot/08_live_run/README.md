@@ -6,22 +6,22 @@ Request: *a slingshot*
 
 - **Model:** Qwen3.5-4B-GGUF for every role (the `gpu-8gb` profile's model), thinking off, served by Lemonade on the same desktop as the pipeline.
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 53 searches and product pages read are recorded in `lookups.jsonl.gz`.
-- **Time:** 265 s for the live design.
+- **Time:** 29 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-slingshot/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 2 of 2 stated requirements met; verification passes every stage for every sub-assembly; cost to build $15.85.
+- **Result:** 2 of 2 stated requirements met; verification passes every stage for every sub-assembly; cost to build $15.83.
 
 ## Model calls (8)
 
 | Call | Role | Seconds | Answered |
 |---|---|---|---|
-| general_requirements | general | 56.70 | yes |
-| breakdown | general | 1.51 | yes |
-| args_elastic_launcher | general | 1.55 | yes |
-| args_ammo | general | 0.69 | yes |
-| args_structure | general | 2.00 | yes |
-| parts_functions | general | 2.68 | yes |
-| housing_layout | mechanical | 0.98 | yes |
-| review_vision | vision | 2.41 | yes |
+| general_requirements | general | 1.57 | yes |
+| breakdown | general | 1.59 | yes |
+| args_elastic_launcher | general | 1.71 | yes |
+| args_ammo | general | 0.65 | yes |
+| args_structure | general | 2.02 | yes |
+| parts_functions | general | 3.82 | yes |
+| housing_layout | mechanical | 1.00 | yes |
+| review_vision | vision | 2.53 | yes |
 
 ## Parts bought
 
@@ -34,11 +34,13 @@ Request: *a slingshot*
 
 ## What the gates did with the model's answers
 
-- elastic_launcher: the planner proposed draw_length_m = 0.6 m, which the request does not state; not used (the design keeps its listed default)
-- elastic_launcher: the planner proposed pouch_g = 1.5 g, which the request does not state; not used (the design keeps its listed default)
+- the model gave budget_usd = 0 from words that are not in the request ('a'); dropped
+- the model added the feature 'alert', which the request has no words for; dropped
+- elastic_launcher: the planner proposed draw_length_m = 0.8 m, which the request does not state; not used (the design keeps its listed default)
+- elastic_launcher: the planner proposed pouch_g = 2 g, which the request does not state; not used (the design keeps its listed default)
 - elastic_launcher: the planner proposed stretch = 3 1, which the request does not state; not used (the design keeps its listed default)
 - ammo: the planner proposed ammo_mm = 10 mm, which the request does not state; not used (the design keeps its listed default)
-- structure: the planner proposed height_mm = 100 mm, which the request does not state; not used (the design keeps its listed default)
-- structure: the planner proposed load_kg = 5 kg, which the request does not state; not used (the design keeps its listed default)
-- structure: the planner proposed reach_mm = 300 mm, which the request does not state; not used (the design keeps its listed default)
-- structure: the planner proposed safety_factor = 2 1, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed height_mm = 150 mm, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed load_kg = 2 kg, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed reach_mm = 200 mm, which the request does not state; not used (the design keeps its listed default)
+- structure: the planner proposed safety_factor = 3 1, which the request does not state; not used (the design keeps its listed default)

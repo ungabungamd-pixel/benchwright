@@ -76,7 +76,7 @@ Stages: parts pass, fit pass.
 
 reads the inputs and drives the outputs; runs the firmware
 
-Stages: no check applies to it on its own (its printed parts are checked with the design's mechanical stage).
+Stages: mechanical pass.
 
 ### power (power)
 
@@ -95,4 +95,4 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 ## Open items
 
 - [ ] battery-lead: the battery plugs into the speed controller's power lead: HRB 6S 22.2V 7000mAh 100C XT90 Graphene  / FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (Fp (speed controller listing does not state its connector; check it matches before buying)
-- [ ] REV-VISION: vision model scored the renders 2/10: The center hub is a floating block with no visible connection to the arms or motor mounts.; The arm structure is incomplete; one arm has a motor mount but no blade, while others lack structural definition.; The overall proportions are unrealistic for a functional drone, making it appear unstable and unbalanced.; There is no indication of how the claw mechanism or payload would be attached or secured.; The design lacks any structural integrity, as the arms appear to be single thin lines without thickness or support.
+- [ ] REV-VISION: vision model scored the renders 2/10: No visible motor mounts or structural attachment points between the red box and the arms, making it impossible to secure the components.; The propeller blades are floating in space with no connection to the arms or motor housing, indicating a missing mechanical linkage.; The overall proportions are unrealistic; the arms appear too thin and long relative to the body, which would likely lead to excessive vibration and instability.; There is no indication of a landing gear or protective frame, which is critical for a litter-picking drone that needs to interact with the ground.; The design lacks any symmetry or balance considerations, suggesting that the weight distribution would be uneven and the drone would be uncontrollable in flight

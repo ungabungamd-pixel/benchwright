@@ -7,14 +7,14 @@ Request: "a slingshot"
 | | |
 |---|---|
 | Profile | gpu-8gb |
-| Benchwright commit | b097825 |
-| Wall time, whole run | 269.5 s |
+| Benchwright commit | e8b6f4c |
+| Wall time, whole run | 32.2 s |
 | Model calls | 8 made, 8 answered, by Qwen3.5-4B-GGUF |
-| Time in model calls | 68.5 s, of which 0.0 s loading models from cold |
-| Peak system RAM in use | 30759 MiB of 31850 MiB |
-| Peak pipeline process | 805 MiB |
-| Peak model server (Lemonade, llama.cpp) | 9705 MiB |
-| RAM samples | 175, one a second (psutil) |
-| Result | $15.85, 97 g, every requirement met |
+| Time in model calls | 14.9 s, of which 0.0 s loading models from cold |
+| Peak system RAM in use | 28717 MiB of 31850 MiB |
+| Peak pipeline process | 563 MiB |
+| Peak model server (Lemonade, llama.cpp) | 11937 MiB |
+| RAM samples | 24, one a second (psutil) |
+| Result | $15.83, 96 g, every requirement met |
 
 Files: `ram.csv` (the samples), `calls.csv` (every model call with Lemonade's timing).

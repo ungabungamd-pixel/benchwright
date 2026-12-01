@@ -4,8 +4,8 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 
 ## What came out
 
-- Cost: $39.41, the cheapest design found that does the job (no budget given)
-- Requirements: 7 of 7 met
+- Cost: $40.36, the cheapest design found that does the job (no budget given)
+- Requirements: 8 of 8 met
 - Checks: 28 of 34 pass
 - Calculations: 16 engcalc calculations, 1 learned formulas
 - Could not ground: load cell noise-free resolution (sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.1 mV/V is outside the formula's valid range 0.3 to 5); load cell noise-free resolution (sensitivity = 0.15 mV/V is outside the formula's valid range 0.3 to 5)
@@ -18,7 +18,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Weighing_scale (cache, 
 |---|---|---|---|
 | weighing | weighing | rules: request words; model agrees | named in source |
 | display | display | rules: request words; model agrees | named in source |
-| frame or structure | structure | rules: a load cell needs a platform above it and a base below it that carry the load only through the cell | named in source |
+| frame or structure | structure | rules: a load cell needs a platform above it and a base below it that carry the load only through the cell; model agrees | named in source |
 | controls | user_input | rules: a tare button zeroes the container | named in source |
 | controller | controller | rules: something reads the sensors and drives the motors | named in source |
 | power | power | rules: the electronics need a supply | named in source |
@@ -33,6 +33,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Weighing_scale (cache, 
 | display | display | 0.96 Inch OLED (LILYGO® (Shop)) |  | cheapest display that shows a line of readings |
 | controls | buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | one per action | 1 push buttons |
 | controller | controller board | Raspberry Pi Pico (My Store (Shop)) |  | cheapest board with the pins, buses and radio needed |
+| controller | USB cable | Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)) |  | connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout |
 | power | USB supply | ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop)) |  | 5 V for everything, into the controller's micro-usb port |
 
 ## Requirements traceability
@@ -43,6 +44,7 @@ Every stated requirement is a must-pass rule.
 |---|---|---|---|---|---|---|
 | REQ-CAPACITY | Weighing capacity | weighs up to 5 kg | >= 5 kg | load cell rating | 5.0 kg | PASS |
 | REQ-RESOLUTION | Weighing resolution | 1 g resolution | <= 1 g | load cell + amplifier noise-free resolution | 0.3837 g | PASS |
+| REQ-LOAD | Load it carries or holds | 5 kg | >= 5 kg | printed structure sized by beam bending | 5.0 kg | PASS |
 | REQ-DISPLAY | Feature: display | display | present | display module | yes | PASS |
 | FUNC-WEIGHING | Function: weighing | measures a weight with a strain-gauge load cell | a part that does it, passing its checks | weighing | Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)), Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)) | PASS |
 | FUNC-DISPLAY | Function: display | shows readings to the user | a part that does it, passing its checks | display | 0.96 Inch OLED (LILYGO® (Shop)) | PASS |
@@ -90,7 +92,7 @@ Every stated requirement is a must-pass rule.
 | REV-FIT-BOARDS | pass | every board inside the box has 1 mm or more to the walls and lid |
 | REV-HOLES | pass | no board with published mounting holes; boards sit on the floor on foam tape |
 | REV-INT | pass | no two placed parts overlap |
-| REV-VISION | WARN | vision model scored the renders 3/10: The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing. |
+| REV-VISION | WARN | vision model scored the renders 3/10: The orange top plate has a large, unsupported overhang that will likely warp or break under its own weight.; The blue electronics box is positioned too far from the center of the base, creating a significant imbalance and risk of tipping.; The grey sensor module appears to be floating without any visible mounting holes or structural support.; The blue intermediate plate is too thin and small to effectively distribute the load from the top plate to the base.; The overall design lacks a central mounting point or structural spine to hold the components together securely. |
 | ERC-SUPPLY-RANGE-1 | pass | weighing: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion: on the 5 V rail; its listing states 2.6-5.5 V |
 | ERC-SUPPLY-RANGE-2 | pass | display: 0.96 Inch OLED (LILYGO® (Shop)): on the 3.3 V rail; its listing states 3.3 V |
 | ERC-SUPPLY-RANGE-3 | WARN | controller: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page |
@@ -125,7 +127,7 @@ Values the request and the catalog did not give, with the reason for each.
 
 ## Vision review
 
-Score 3/10. The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing.
+Score 3/10. The orange top plate has a large, unsupported overhang that will likely warp or break under its own weight.; The blue electronics box is positioned too far from the center of the base, creating a significant imbalance and risk of tipping.; The grey sensor module appears to be floating without any visible mounting holes or structural support.; The blue intermediate plate is too thin and small to effectively distribute the load from the top plate to the base.; The overall design lacks a central mounting point or structural spine to hold the components together securely.
 
 ## How you check it
 

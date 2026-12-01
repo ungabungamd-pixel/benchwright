@@ -49,6 +49,37 @@ def line(role, r, family=None):
     return {"role": role, "name": r["name"], "record": r, "family": family or r.get("family"), "kind": "buy"}
 
 
+class Vibration(unittest.TestCase):
+    """rules/vibration.json: a printed part carrying a motor is checked against what the motor excites."""
+    def run_check(self, rpm, thickness):
+        from benchwright.design.general import vib
+        from benchwright.design.general.select import Ctx
+        from benchwright.design.ledger import Ledger
+        from benchwright.design.state import Design as D
+        motor = rec("NEMA 17 Stepper Motor 1.8 deg", "Weight: 280g. Step angle: 1.8 deg", family="motor_stepper")
+        sub = {"name": "axis", "block": "linear_axis", "numbers": {"motor_rpm": rpm}, "notes": [], "pins": [],
+               "loads": [], "parts": [line("motor", motor, "motor_stepper")]}
+        part = {"name": "motor_end", "title": "printed motor end plate", "material": "petg", "mass_g": 30,
+                "carries": {"sub": "axis", "role": "motor", "case": "cantilever_tip_mass", "length_mm": 84,
+                            "width_mm": 48, "thickness_mm": thickness}}
+        ctx = Ctx(Spec(), Ledger(), D(spec=None))
+        return vib.check(ctx, {"parts": [part]}, [sub]), ctx
+
+    def test_clear_of_every_excitation(self):
+        res, ctx = self.run_check(rpm=75, thickness=8)
+        self.assertTrue(res[0]["ok"])
+        self.assertTrue(30 < res[0]["natural_hz"] < 60)
+        self.assertIn(("full-step rate", 250.0), res[0]["excitations"])
+
+    def test_resonance_fails_and_names_a_stiffer_filament(self):
+        res, ctx = self.run_check(rpm=12, thickness=8)       # 12 rpm x 200 steps = 40 Hz: on the plate's frequency
+        self.assertFalse(res[0]["ok"])
+        chk = next(c for c in ctx.design.checks if c.id.startswith("REV-VIB"))
+        self.assertFalse(chk.ok)
+        self.assertIn("full-step rate", chk.message)
+        self.assertIn("it would be", chk.message)                  # a stiffer filament that clears it
+
+
 class StandardSizes(unittest.TestCase):
     def test_bearing_named_by_its_series_reads_the_standard(self):
         r = rec("608ZZ Ball Bearing Double Shielded 10pcs")
@@ -207,6 +238,21 @@ class Verification(unittest.TestCase):
                 self.assertIn(h, review)
             from benchwright.cli import main
             self.assertEqual(main(["verify", tmp]), 0)
+
+    def test_what_it_needs_to_run(self):
+        """rules/needs.json: the board's own USB socket decides the cable bought to run it; the tools are listed."""
+        from benchwright.design import pipeline
+        from tests.shelf import Shelf
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, res = pipeline.run("a WiFi weather station that logs temperature, humidity and pressure every 5 "
+                                     "minutes and runs on battery for a week", Path(tmp), shops=[Shelf()])
+            cables = [p for s in res["subs"] for p in s["parts"] if p["role"] == "USB cable"]
+            self.assertTrue(any("Micro USB" in p["name"] and p.get("to_run") for p in cables), cables)
+            sheet = (Path(tmp) / "parts.md").read_text(encoding="utf-8")
+            self.assertIn("## To run it", sheet)
+            self.assertIn("3D printer", sheet)
+            self.assertIn("**What it does:**", sheet)
+            self.assertNotIn("capacity_mah stated", sheet)                 # plain words, not spec keys
 
     def test_linear_actuator_and_solenoid(self):
         """Both new actuator kinds: sized with rules/actuators.json margins, bought from listings, and each with the

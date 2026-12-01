@@ -7,14 +7,14 @@ Request: "a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 | | |
 |---|---|
 | Profile | gpu-8gb |
-| Benchwright commit | f71a7ff |
-| Wall time, whole run | 96.7 s |
+| Benchwright commit | e8b6f4c |
+| Wall time, whole run | 97.0 s |
 | Model calls | 9 made, 9 answered, by Qwen3.5-4B-GGUF |
-| Time in model calls | 73.8 s, of which 0.0 s loading models from cold |
-| Peak system RAM in use | 28480 MiB of 31850 MiB |
-| Peak pipeline process | 513 MiB |
-| Peak model server (Lemonade, llama.cpp) | 11936 MiB |
-| RAM samples | 71, one a second (psutil) |
-| Result | $43.83, 436 g, every requirement met |
+| Time in model calls | 19.2 s, of which 0.0 s loading models from cold |
+| Peak system RAM in use | 29701 MiB of 31850 MiB |
+| Peak pipeline process | 627 MiB |
+| Peak model server (Lemonade, llama.cpp) | 11834 MiB |
+| RAM samples | 69, one a second (psutil) |
+| Result | $40.36, 431 g, every requirement met |
 
 Files: `ram.csv` (the samples), `calls.csv` (every model call with Lemonade's timing).

@@ -1,6 +1,6 @@
 # Calculations
 
-This run made 131 engcalc calculations with 3 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
+This run made 142 engcalc calculations with 3 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
 
 ## What each calculator does
 
@@ -8,7 +8,7 @@ This run made 131 engcalc calculations with 3 calculators. The first part says w
 
 Formula: `runtime = capacity * usable_fraction / current`; `C-rate = current / (capacity / 1 h)`
 
-Ran 127 times (stages: selection). Last result: capacity = 1 Ah, current = 0.0034667 A, runtime = 230.77 h, c_rate = 0.0034667.
+Ran 138 times (stages: selection). Last result: capacity = 1 Ah, current = 0.0034667 A, runtime = 230.77 h, c_rate = 0.0034667.
 
 Sources: T. B. Reddy (ed.), Linden's Handbook of Batteries, 4th ed., McGraw-Hill (2011), Ch. 1 'Basic Concepts' (cell and battery, capacity in ampere-hours, energy in watt-hours = voltage x ampere-hours, discharge rate); IEC 61434:1996, Secondary cells and batteries containing alkaline or other non-acid electrolytes - Guide to designation of current in alkaline secondary cell and battery standards, reference test current It = Cn / 1 h (It in A, Cn = rated capacity in Ah) <https://webstore.iec.ch/publication/5453>; T. B. Reddy (ed.), Linden's Handbook of Batteries, 4th ed., McGraw-Hill (2011), Ch. 3 'Factors Affecting Battery Performance' (discharge current / C rate, Peukert equation, type of discharge: continuous, intermittent, pulse; internal resistance)
 
@@ -16,7 +16,7 @@ Sources: T. B. Reddy (ed.), Linden's Handbook of Batteries, 4th ed., McGraw-Hill
 
 Formula: `values = row(materials.fdm_filaments, material)`; `density [kg/m^3] = density [g/cm^3] * 1000`; `z_to_xy_strength_ratio = tensile_strength_z / tensile_strength_xy`
 
-Ran 1 time (stages: housing). Last result: name = Bambu Lab PLA Basic (TDS V2.0), density = 1240 kg/m^3, tensile_modulus_xy = 2680 MPa, tensile_strength_xy = 39 MPa.
+Ran 1 time (stages: housing). Last result: name = Bambu Lab PETG Basic (TDS V2.0), density = 1250 kg/m^3, tensile_modulus_xy = 1460 MPa, tensile_strength_xy = 48 MPa.
 
 Sources: Bambu Lab, Bambu Filament Technical Data Sheets (PLA Basic V2.0, PETG Basic V2.0, PC V3.0, TPU 95A V3.0, PAHT-CF V2.0), Physical and Mechanical Properties tables <https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf>; Polymaker, Technical Data Sheets (PolyLite ABS V5.5, ASA V6.0, PolyMide CoPA V5.4), Physical, Thermal and Mechanical Properties tables <https://cdn.shopify.com/s/files/1/0548/7299/7945/files/PolyLite_ABS_TDS_EN_V5.4.pdf>
 
@@ -24,7 +24,7 @@ Sources: Bambu Lab, Bambu Filament Technical Data Sheets (PLA Basic V2.0, PETG B
 
 Formula: `V_shell = min(A_s * t_shell, V)`; `V_core = V - V_shell`; `V_dep = V_shell + f_infill * V_core  (infill % refers to the interior volume)  [1]`; `m = rho * V_dep  [3]`; `L = V_dep / (pi*d^2/4)`
 
-Ran 3 times (stages: housing). Last result: deposited_volume = 113.85 cm^3, mass = 141.18 g, filament_length = 47.335 m, shell_volume = 113.85 cm^3.
+Ran 3 times (stages: housing). Last result: deposited_volume = 113.85 cm^3, mass = 142.32 g, filament_length = 47.335 m, shell_volume = 113.85 cm^3.
 
 Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, sparse infill density 'is usually calculated as a percentage of the total infill volume, not the total print volume'; not all patterns interpret density the same way <https://github.com/SoftFever/OrcaSlicer/wiki/strength_settings_infill>; Slic3r Manual, Print settings (web page), accessed 2026, fill density from 0 % to 100 % <https://manual.slic3r.org/expert-mode/print-settings>; BIPM, The International System of Units (SI Brochure), 9th ed. (2019), Table 5 (mass density kg/m^3: mass = density x volume) <https://www.bipm.org/en/publications/si-brochure>
 
@@ -158,8 +158,19 @@ Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, 
 | 124 | selection | `power_motors.battery_runtime` | capacity=1.0 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=1 Ah, current=0.0034667 A, runtime=230.77 h, c_rate=0.0034667 |
 | 125 | selection | `power_motors.battery_runtime` | capacity=1.0 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=1 Ah, current=0.0034667 A, runtime=230.77 h, c_rate=0.0034667 |
 | 126 | selection | `power_motors.battery_runtime` | capacity=1.1 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=1.1 Ah, current=0.0034667 A, runtime=253.85 h, c_rate=0.0031515 |
-| 127 | selection | `power_motors.battery_runtime` | capacity=1.0 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=1 Ah, current=0.0034667 A, runtime=230.77 h, c_rate=0.0034667 |
-| 128 | housing | `materials.filament_properties` | material=pla_bambu_basic | name=Bambu Lab PLA Basic (TDS V2.0), density=1240 kg/m^3, tensile_modulus_xy=2680 MPa, tensile_strength_xy=39 MPa |
-| 129 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=53.597406 cm^3, surface_area=420.327704 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=51.229 cm^3, mass=63.524 g, filament_length=21.298 m, shell_volume=50.439 cm^3 |
-| 130 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=8.059434 cm^3, surface_area=75.422556 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=8.0594 cm^3, mass=9.9937 g, filament_length=3.3507 m, shell_volume=8.0594 cm^3 |
-| 131 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=113.853945 cm^3, surface_area=988.330422 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2400 g/cm^3 | deposited_volume=113.85 cm^3, mass=141.18 g, filament_length=47.335 m, shell_volume=113.85 cm^3 |
+| 127 | selection | `power_motors.battery_runtime` | capacity=0.45 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=0.45 Ah, current=0.0034667 A, runtime=103.85 h, c_rate=0.0077037 |
+| 128 | selection | `power_motors.battery_runtime` | capacity=0.5 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=0.5 Ah, current=0.0034667 A, runtime=115.38 h, c_rate=0.0069333 |
+| 129 | selection | `power_motors.battery_runtime` | capacity=0.6 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=0.6 Ah, current=0.0034667 A, runtime=138.46 h, c_rate=0.0057778 |
+| 130 | selection | `power_motors.battery_runtime` | capacity=0.65 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=0.65 Ah, current=0.0034667 A, runtime=150 h, c_rate=0.0053333 |
+| 131 | selection | `power_motors.battery_runtime` | capacity=0.8 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=0.8 Ah, current=0.0034667 A, runtime=184.62 h, c_rate=0.0043333 |
+| 132 | selection | `power_motors.battery_runtime` | capacity=0.85 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=0.85 Ah, current=0.0034667 A, runtime=196.15 h, c_rate=0.0040784 |
+| 133 | selection | `power_motors.battery_runtime` | capacity=0.95 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=0.95 Ah, current=0.0034667 A, runtime=219.23 h, c_rate=0.0036491 |
+| 134 | selection | `power_motors.battery_runtime` | capacity=1.0 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=1 Ah, current=0.0034667 A, runtime=230.77 h, c_rate=0.0034667 |
+| 135 | selection | `power_motors.battery_runtime` | capacity=1.0 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=1 Ah, current=0.0034667 A, runtime=230.77 h, c_rate=0.0034667 |
+| 136 | selection | `power_motors.battery_runtime` | capacity=1.0 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=1 Ah, current=0.0034667 A, runtime=230.77 h, c_rate=0.0034667 |
+| 137 | selection | `power_motors.battery_runtime` | capacity=3.0 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=3 Ah, current=0.0034667 A, runtime=692.31 h, c_rate=0.0011556 |
+| 138 | selection | `power_motors.battery_runtime` | capacity=1.0 A*h, current=0.003466666666666667 A, usable_fraction=0.8 | capacity=1 Ah, current=0.0034667 A, runtime=230.77 h, c_rate=0.0034667 |
+| 139 | housing | `materials.filament_properties` | material=petg_bambu_basic | name=Bambu Lab PETG Basic (TDS V2.0), density=1250 kg/m^3, tensile_modulus_xy=1460 MPa, tensile_strength_xy=48 MPa |
+| 140 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=53.597406 cm^3, surface_area=420.327704 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=51.229 cm^3, mass=64.036 g, filament_length=21.298 m, shell_volume=50.439 cm^3 |
+| 141 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=8.059434 cm^3, surface_area=75.422556 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=8.0594 cm^3, mass=10.074 g, filament_length=3.3507 m, shell_volume=8.0594 cm^3 |
+| 142 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=113.853945 cm^3, surface_area=988.330422 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=113.85 cm^3, mass=142.32 g, filament_length=47.335 m, shell_volume=113.85 cm^3 |

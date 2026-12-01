@@ -22,6 +22,16 @@
     "label": "Weighing resolution",
     "text": "1 g resolution",
     "source": "rules"
+   },
+   {
+    "id": "REQ-LOAD",
+    "kind": "load_kg",
+    "value": 5.0,
+    "unit": "kg",
+    "op": ">=",
+    "label": "Load it carries or holds",
+    "text": "5 kg",
+    "source": "model"
    }
   ],
   "flags": [
@@ -29,7 +39,7 @@
   ],
   "budget_usd": null,
   "source": {
-   "title": "rules",
+   "title": "model (agrees with the rules)",
    "needs": "rules",
    "flags": "rules"
   },
@@ -83,6 +93,14 @@
     "qty": 1,
     "unit_price": 2.74,
     "why": "cheapest board with the pins, buses and radio needed"
+   },
+   {
+    "role": "USB cable",
+    "id": "pick-yahboom-shop-yahboom-micro-usb-data-cable-50cm-100cm",
+    "name": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))",
+    "qty": 1,
+    "unit_price": 0.99,
+    "why": "connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout"
    }
   ],
   "power": [
@@ -101,11 +119,11 @@
   "vision": {
    "score": 3,
    "issues": [
-    "The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.",
-    "The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.",
-    "There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.",
-    "The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.",
-    "The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing."
+    "The orange top plate has a large, unsupported overhang that will likely warp or break under its own weight.",
+    "The blue electronics box is positioned too far from the center of the base, creating a significant imbalance and risk of tipping.",
+    "The grey sensor module appears to be floating without any visible mounting holes or structural support.",
+    "The blue intermediate plate is too thin and small to effectively distribute the load from the top plate to the base.",
+    "The overall design lacks a central mounting point or structural spine to hold the components together securely."
    ]
   },
   "subassemblies": {
@@ -281,14 +299,14 @@
    "material": "pla",
    "lid": "screws",
    "ports_face": "front",
-   "mount": "none",
-   "vents": false,
+   "mount": "feet",
+   "vents": true,
    "_source": {
     "material": "model (agrees with the rules)",
     "lid": "model (agrees with the rules)",
     "ports_face": "model",
-    "mount": "model",
-    "vents": "model (agrees with the rules)"
+    "mount": "model (agrees with the rules)",
+    "vents": "model"
    }
   },
   "pins": {
@@ -371,13 +389,17 @@
       "what": "cable: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop))",
       "face": "front",
       "d_mm": 7
+     },
+     {
+      "what": "vent slots",
+      "face": "left and right"
      }
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
     "step_file": "runs\\replay-general-scale\\cad\\enclosure_box.step",
     "stl_file": "runs\\replay-general-scale\\cad\\enclosure_box.stl",
-    "volume_cm3": 25.2,
+    "volume_cm3": 24.96,
     "mass_g": 31.0,
     "price_each": 0.74,
     "infill": 0.25,
@@ -503,6 +525,17 @@
     "by": "load cell + amplifier noise-free resolution",
     "ok": true,
     "source": "rules"
+   },
+   {
+    "id": "REQ-LOAD",
+    "label": "Load it carries or holds",
+    "words": "5 kg",
+    "rule": ">= 5 kg",
+    "measured": 5.0,
+    "unit": "kg",
+    "by": "printed structure sized by beam bending",
+    "ok": true,
+    "source": "model"
    },
    {
     "id": "REQ-DISPLAY",
@@ -672,7 +705,7 @@
      "parts": "pass",
      "fit": "not run",
      "electrical": "pass",
-     "mechanical": "warn",
+     "mechanical": "pass",
      "firmware": "not run",
      "record": "not run"
     },
@@ -806,6 +839,17 @@
    "total": 2.74
   },
   {
+   "ref": "USB cable",
+   "name": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))",
+   "qty": 1,
+   "unit_price": 0.99,
+   "mass_g": 0.0,
+   "source": "https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog",
+   "kind": "run",
+   "note": "connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout",
+   "total": 0.99
+  },
+  {
    "ref": "USB supply",
    "name": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
    "qty": 1,
@@ -883,6 +927,17 @@
    "total": 2.38
   },
   {
+   "ref": "RUBBER FEET",
+   "name": "Little rubber bumper feet, pack of 4 (Adafruit 550)",
+   "qty": 1,
+   "unit_price": 0.95,
+   "mass_g": 0,
+   "source": "https://www.adafruit.com/product/550",
+   "kind": "hardware",
+   "note": "4 used (under the box); a pack of 4",
+   "total": 0.95
+  },
+  {
    "ref": "M4",
    "name": "Top Panel Screws (Set of 6) (AllFightSticks (Shop))",
    "qty": 1,
@@ -894,7 +949,7 @@
    "total": 1.95
   }
  ],
- "cost_usd": 39.41,
+ "cost_usd": 40.36,
  "checks": [
   {
    "id": "SEL-WEIGH-RES",
@@ -1119,7 +1174,7 @@
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 3/10: The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing.",
+   "message": "vision model scored the renders 3/10: The orange top plate has a large, unsupported overhang that will likely warp or break under its own weight.; The blue electronics box is positioned too far from the center of the base, creating a significant imbalance and risk of tipping.; The grey sensor module appears to be floating without any visible mounting holes or structural support.; The blue intermediate plate is too thin and small to effectively distribute the load from the top plate to the base.; The overall design lacks a central mounting point or structural spine to hold the components together securely.",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -1278,13 +1333,7 @@
      "weighing"
     ]
    },
-   "args": {
-    "capacity_kg": {
-     "value": 5.0,
-     "source": "request",
-     "words": "weighs up to 5 kg"
-    }
-   }
+   "args": {}
   },
   {
    "name": "display",
@@ -1312,10 +1361,11 @@
    "name": "frame or structure",
    "block": "structure",
    "purpose": "carries the loads and holds the other parts where they work",
-   "origin": "rules: a load cell needs a platform above it and a base below it that carry the load only through the cell",
+   "origin": "rules: a load cell needs a platform above it and a base below it that carry the load only through the cell; model agrees",
    "required": true,
    "shape": "scale_platform",
    "params": {},
+   "model_name": "base_frame",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1487,7 +1537,7 @@
    "block": "user_input",
    "part": "buttons",
    "function": "one per action",
-   "model": "named by the model",
+   "model": "not in the model's list",
    "validation": "named in source"
   },
   {

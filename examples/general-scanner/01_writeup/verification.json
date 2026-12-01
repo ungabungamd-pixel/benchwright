@@ -81,12 +81,12 @@
    "firmware": "not run",
    "record": "not run"
   },
-  "laser_sensor": {
+  "button": {
    "requirements": "not run",
-   "sizing": "pass",
-   "parts": "warn",
+   "sizing": "not run",
+   "parts": "pass",
    "fit": "not run",
-   "electrical": "pass",
+   "electrical": "not run",
    "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
@@ -289,16 +289,16 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "level shifter: Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop)): 3 of 3 requirements proved by the listing",
-     "source": "https://www.addicore.com/products/bi-directional-logic-level-converter-4-channel?variant=45759488360765&_gsid=1uXdwEC1TGej&utm_source=shopify&utm_medium=catalog",
-     "part": "Bi-Directional Logic Level Converter (4 Channel) (Addicore (Shop))"
+     "detail": "level shifter: 10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3: 3 of 3 requirements proved by the listing",
+     "source": "https://www.hengtaiyi.net/products/1005006316867573?variant=42102379085895&_gsid=adFFbn7Wg728&utm_source=shopify&utm_medium=catalog",
+     "part": "10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (Si Tai Electronic Components Store (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "level shifter: 10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3: 3 of 3 requirements proved by the listing",
-     "source": "https://www.hengtaiyi.net/products/1005006316867573?variant=42102379085895&_gsid=adFFbn7Wg728&utm_source=shopify&utm_medium=catalog",
-     "part": "10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (Si Tai Electronic Components Store (Shop))"
+     "detail": "USB cable: USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon): 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B08NXJKNNL",
+     "part": "USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon)"
     }
    ],
    "electrical": [
@@ -413,67 +413,14 @@
    ]
   },
   "electronics enclosure": {},
-  "laser_sensor": {
-   "sizing": [
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "SEL-LASER-SENSOR-METHOD: laser_sensor: senses by laser, as the function says",
-     "source": "sizer",
-     "part": null
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "SEL-LASER-SENSOR-COVER: laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) measure distance",
-     "source": "sizer",
-     "part": null
-    }
-   ],
+  "button": {
    "parts": [
     {
      "ok": true,
      "severity": "info",
-     "detail": "sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): 4 of 4 requirements proved by the listing",
-     "source": "https://zpaxo.com/products/gy-530-vl53l0x-tof-laser-ranging-sensor-module?variant=54265762119990&_gsid=FR5WVAYD7FwC&utm_source=shopify&utm_medium=catalog",
-     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "sensor: its listing states no active ma; 1.5 was taken (see the assumptions)",
-     "source": "listing",
-     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring",
-     "source": "io.py",
-     "part": null
-    }
-   ],
-   "electrical": [
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "ERC-SUPPLY-RANGE: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): on the 3.3 V rail; its listing states 3.3-5 V",
-     "source": "rules/electrical.json",
-     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "ERC-LOGIC-OVERVOLTAGE: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) drives 5 V into 3.3 V pins; a level shifter is between them",
-     "source": "rules/electrical.json",
-     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "ERC-I2C-ADDRESS: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) at 0x29",
-     "source": "rules/electrical.json",
-     "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))"
+     "detail": "buttons: SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) : 3 of 3 requirements proved by the listing",
+     "source": "https://vetco.net/products/vupn8241_spst_tactile_dome_push_button_momentary_switch_12mm_x_10mm_off_-_on_?variant=42879446253705&_gsid=6vTzLFDC1Zdx&utm_source=shopify&utm_medium=catalog",
+     "part": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))"
     }
    ]
   },
@@ -510,8 +457,8 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "FUNC-LASER_SENSOR Function: laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) against a part that does it, passing its checks",
-     "source": "sensing",
+     "detail": "FUNC-BUTTON Function: button: SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) against a part that does it, passing its checks",
+     "source": "user_input",
      "part": null
     }
    ],
@@ -608,9 +555,16 @@
      "part": null
     },
     {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-VIB-ENCLOSURE_LID: printed enclosure lid: first natural frequency 44.1 Hz carrying Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1 (300 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz",
+     "source": "review.py",
+     "part": null
+    },
+    {
      "ok": false,
      "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 3/10: The purple vertical arm has no visible mounting points or structural connection to the blue base, making it appear to float.; The yellow circular platform lacks any defined mounting interface or bearing surface, so it is unclear how it will be secured to the blue layer.; The purple foot at the bottom of the arm has no corresponding hole or slot in the blue base to allow for assembly.; The overall proportions are unbalanced; the arm is disproportionately tall and thin compared to the base, which may lead to instability.; There are no visible holes or alignment features on the blue base to match the purple arm's foot, suggesting a lack of fit.",
+     "detail": "REV-VISION: vision model scored the renders 3/10: The vertical purple support structure appears to lack a proper mounting point or connection to the base, making it unstable and likely to fall over.; The yellow circular platform is floating above the blue base without any visible support or attachment mechanism, which would cause it to drop during printing o; The overall proportions are unbalanced; the vertical support is disproportionately tall and thin compared to the base and platform, risking structural failure.; There are no visible mounting holes or alignment features on the base or platform to ensure the components fit together securely.; The design lacks clear separation between functional parts, making it difficult to assemble or disassemble the scanner.",
      "source": "review.py",
      "part": null
     }

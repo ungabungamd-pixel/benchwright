@@ -4,7 +4,7 @@ Request: *a slingshot*
 
 ## What came out
 
-- Cost: $15.85, the cheapest design found that does the job (no budget given)
+- Cost: $15.83, the cheapest design found that does the job (no budget given)
 - Requirements: 2 of 2 met
 - Checks: 10 of 11 pass
 - Calculations: 79 engcalc calculations, 2 learned formulas
@@ -46,7 +46,7 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed slingshot frame (print flat, 100 % infill) | PETG | 97 g | 106.9 x 185.1 x 12 mm | 10.93 mm |
+| printed slingshot frame (print flat, 100 % infill) | PLA | 96 g | 106.9 x 185.1 x 12 mm | 10.26 mm |
 
 ## Checks
 
@@ -54,15 +54,15 @@ Every stated requirement is a must-pass rule.
 |---|---|---|
 | SEL-BANDS | pass | 1745 High Performance Latex Slingshot Looped Tube Band with Bowstring Natural (Armament Mfg. (Shop)): 60.5 m/s with 3.552 g shot, 6.5 J; draw force 49 N |
 | SAFE-EYES | pass | the shot carries 6.5 J: shoot only at a backstop, with safety glasses on, never at people or animals |
-| STRUCT-FORK ARM | pass | fork arm: 15 x 8 mm section, 8.5 MPa at 1.36 N*m against 16.0 MPa (48 MPa / 3) |
-| STRUCT-HANDLE | pass | handle: 28 x 12 mm section, 8.1 MPa at 5.43 N*m against 16.0 MPa (48 MPa / 3) |
+| STRUCT-FORK ARM | pass | fork arm: 15 x 8 mm section, 8.5 MPa at 1.36 N*m against 13.0 MPa (39 MPa / 3) |
+| STRUCT-HANDLE | pass | handle: 28 x 12 mm section, 8.1 MPa at 5.43 N*m against 13.0 MPa (39 MPa / 3) |
 | REV-BED-FRAME | pass | printed slingshot frame (print flat, 100 % infill): 106.9 x 185.1 x 12 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-FRAME | pass | printed slingshot frame (print flat, 100 % infill): 1 solid, valid B-rep |
-| REV-WALL-FRAME | pass | printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.93 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
+| REV-WALL-FRAME | pass | printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.26 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-INT | pass | no two placed parts overlap |
 | REV-SLOT | pass | band slots 21 mm for 20 mm bands |
 | REV-GAP | pass | fork gap 80 mm against 4 x the shot (38 mm) |
-| REV-VISION | WARN | vision model scored the renders 1/10: The Y-shaped geometry is structurally unsound for a slingshot frame; it lacks the necessary tension points and will likely snap under load.; The central junction is overly thick and bulky, creating a weak stress concentration point that will fail first.; The arm ends are too short and blunt, providing no secure attachment points for rubber bands or string.; The design is completely asymmetric, meaning it cannot be used as a functional tool.; There are no mounting holes or attachment features visible on the arms, making assembly impossible. |
+| REV-VISION | WARN | vision model scored the renders 3/10: The central pivot point appears too small and thin, likely to shear under slingshot tension.; The arm ends are too blunt and lack a defined groove or channel for the rubber band to sit securely.; There are no mounting holes or attachment points visible on the frame to secure it to a handle or stand.; The overall proportions seem unbalanced; the arms appear too long relative to the pivot, risking instability.; The design lacks any structural reinforcement ribs or gussets, which could lead to warping or breakage during use. |
 
 ## Learned formulas used
 
@@ -94,7 +94,7 @@ Values the request and the catalog did not give, with the reason for each.
 
 ## Vision review
 
-Score 1/10. The Y-shaped geometry is structurally unsound for a slingshot frame; it lacks the necessary tension points and will likely snap under load.; The central junction is overly thick and bulky, creating a weak stress concentration point that will fail first.; The arm ends are too short and blunt, providing no secure attachment points for rubber bands or string.; The design is completely asymmetric, meaning it cannot be used as a functional tool.; There are no mounting holes or attachment features visible on the arms, making assembly impossible.
+Score 3/10. The central pivot point appears too small and thin, likely to shear under slingshot tension.; The arm ends are too blunt and lack a defined groove or channel for the rubber band to sit securely.; There are no mounting holes or attachment points visible on the frame to secure it to a handle or stand.; The overall proportions seem unbalanced; the arms appear too long relative to the pivot, risking instability.; The design lacks any structural reinforcement ribs or gussets, which could lead to warping or breakage during use.
 
 ## How you check it
 

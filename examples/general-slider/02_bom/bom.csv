@@ -9,10 +9,10 @@ pulley,GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Gear 
 idler,"GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop))",1,1.29,1.29,0,buy,https://checkout.tensor3d.com/products/gates-gt2-pulleys-and-idlers?variant=41290384900141&_gsid=ohhQhBt5M5mn&utm_source=shopify&utm_medium=catalog,returns the belt at the far end; shipping not stated by the shop: added at checkout
 buttons,SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)),2,0.69,1.38,0,buy,https://vetco.net/products/vupn8241_spst_tactile_dome_push_button_momentary_switch_12mm_x_10mm_off_-_on_?variant=42879446253705&_gsid=6vTzLFDC1Zdx&utm_source=shopify&utm_medium=catalog,2 push buttons
 controller board,Raspberry Pi Pico (My Store (Shop)),1,2.74,2.74,0,buy,https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog,"cheapest board with the pins, buses and radio needed"
+USB cable,Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)),1,0.99,0.99,0,run,https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog,connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout
 wall supply,"12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",1,7.90,7.90,90.0,buy,https://www.amazon.com/dp/B091XSVV1Y,12 V for the motors; the logic runs from a 5 V buck
 DC jack,Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop)),1,0.50,0.50,0,buy,https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog,the supply plugs in here; shipping not stated by the shop: added at checkout
 5 V regulator,LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop)),1,2.48,2.48,0,buy,https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog,5 V for the logic from the 12 V supply
-display,0.96 Inch OLED (LILYGO® (Shop)),1,2.50,2.50,0,buy,https://lilygo.cc/products/0-96-inch-oled?variant=42326484746421&_gsid=aUXYXgqZg7W9&utm_source=shopify&utm_medium=catalog,cheapest display that shows a line of readings
 enclosure_box,"printed enclosure box (PETG, 31 g)",1,0.75,0.75,31.2,print,printed: filament mass x the stock filament price,25 % infill
 enclosure_lid,"printed enclosure lid (PETG, 11 g)",1,0.26,0.26,10.8,print,printed: filament mass x the stock filament price,25 % infill
 motor_end,"printed motor end plate (PETG, 35 g)",1,0.83,0.83,34.7,print,printed: filament mass x the stock filament price,25 % infill
@@ -23,4 +23,4 @@ M3X8,"M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",1,2.38,2
 RUBBER FEET,"Little rubber bumper feet, pack of 4 (Adafruit 550)",1,0.95,0.95,0,hardware,https://www.adafruit.com/product/550,4 used (under the box); a pack of 4
 M5,"OpenBuilds Low Profile M5 x 8 mm screws, 10-pack (MakerTechStore)",1,0.99,0.99,0,hardware,https://www.makertechstore.com/products/low-profile-m5-screws,8 used (rail end and wheel bolts); a pack of 10
 M3X12,"M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/2696/specs,4 used (motor screws); a pack of 25
-,TOTAL,,,122.46,515.9,,,
+,TOTAL,,,119.96,515.9,,,

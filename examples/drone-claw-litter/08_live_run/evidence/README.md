@@ -7,14 +7,14 @@ Request: "a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 | | |
 |---|---|
 | Profile | gpu-8gb |
-| Benchwright commit | bbedfec |
-| Wall time, whole run | 299.5 s |
+| Benchwright commit | e8b6f4c |
+| Wall time, whole run | 523.4 s |
 | Model calls | 6 made, 6 answered, by Qwen3.5-4B-GGUF |
-| Time in model calls | 78.1 s, of which 0.0 s loading models from cold |
-| Peak system RAM in use | 28686 MiB of 31850 MiB |
-| Peak pipeline process | 833 MiB |
-| Peak model server (Lemonade, llama.cpp) | 11818 MiB |
-| RAM samples | 210, one a second (psutil) |
+| Time in model calls | 77.1 s, of which 0.0 s loading models from cold |
+| Peak system RAM in use | 31629 MiB of 31850 MiB |
+| Peak pipeline process | 856 MiB |
+| Peak model server (Lemonade, llama.cpp) | 11831 MiB |
+| RAM samples | 328, one a second (psutil) |
 | Result | $376.85, 1429 g, every requirement met |
 
 Files: `ram.csv` (the samples), `calls.csv` (every model call with Lemonade's timing).

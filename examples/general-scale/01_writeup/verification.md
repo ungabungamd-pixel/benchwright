@@ -4,7 +4,7 @@
 
 | Sub-assembly | requirements | sizing | parts | fit | electrical | mechanical | firmware | record |
 |---|---|---|---|---|---|---|---|---|
-| weighing | - | pass | pass | - | pass | warn | - | - |
+| weighing | - | pass | pass | - | pass | pass | - | - |
 | display | - | - | warn | - | warn | - | - | - |
 | frame or structure | - | - | - | - | - | - | - | - |
 | controls | - | - | pass | - | - | - | - | - |
@@ -12,10 +12,6 @@
 | power | - | pass | pass | - | pass | - | - | - |
 | electronics enclosure | - | - | - | - | - | - | - | - |
 | (design) | pass | - | - | - | - | warn | warn | pass |
-
-## weighing
-
-- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The top yellow plate has no visible mounting holes or alignment features to secure it to the blue base plate.; The blue rectangular box (likely housing the display or electronics) is not attached to the main structure and appears to be floating.; There is no clear mechanical linkage or mounting point shown for the load cell or sensor between the top plate and the base.; The small grey block under the top plate lacks any defined connection to the blue base, making its function and attachment unclear.; The overall assembly lacks structural integrity as components are not interconnected, which would lead to instability when weighing.
 
 ## display
 
@@ -32,4 +28,5 @@
 
 - **mechanical, check:** REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid
 - **mechanical, check:** REV-CELL-HOLES: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill
+- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The orange top plate has a large, unsupported overhang that will likely warp or break under its own weight.; The blue electronics box is positioned too far from the center of the base, creating a significant imbalance and risk of tipping.; The grey sensor module appears to be floating without any visible mounting holes or structural support.; The blue intermediate plate is too thin and small to effectively distribute the load from the top plate to the base.; The overall design lacks a central mounting point or structural spine to hold the components together securely.
 - **firmware, check:** compile not run: arduino-cli is not installed

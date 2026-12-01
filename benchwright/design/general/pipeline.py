@@ -183,6 +183,8 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
 
     stage(ledger, "review", "geometry checks and the vision review")
     RV.check(ctx, info, subs)
+    from . import vib as VB
+    VB.check(ctx, info, subs)                     # stiffness near a vibration source (rules/vibration.json)
     renders = RV.render(info, out / "renders")
     design.files.update({f"render_{k}": v for k, v in renders.items()})
     RV.vision(ctx, llm, renders)
