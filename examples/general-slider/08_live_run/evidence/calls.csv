@@ -1,0 +1,10 @@
+n,name,role,model,seconds,loaded,load_seconds,error
+1,general_requirements,general,Qwen3.5-4B-GGUF,57.13,warm,,
+2,breakdown,general,Qwen3.5-4B-GGUF,1.88,warm,,
+3,args_linear_axis,general,Qwen3.5-4B-GGUF,2.42,warm,,
+4,args_structure,general,Qwen3.5-4B-GGUF,1.79,warm,,
+5,args_user_input,general,Qwen3.5-4B-GGUF,0.92,warm,,
+6,args_power,general,Qwen3.5-4B-GGUF,1.18,warm,,
+7,parts_functions,general,Qwen3.5-4B-GGUF,12.37,warm,,
+8,housing_layout,mechanical,Qwen3.5-4B-GGUF,1.14,warm,,
+9,review_vision,vision,Qwen3.5-4B-GGUF,3.29,warm,,

@@ -1,0 +1,549 @@
+{
+ "verified": true,
+ "stages": [
+  "requirements",
+  "sizing",
+  "parts",
+  "fit",
+  "electrical",
+  "mechanical",
+  "firmware",
+  "record"
+ ],
+ "table": {
+  "linear axis": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "warn",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "frame or structure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "controls": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "controller": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "warn",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "power": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "pass",
+   "fit": "pass",
+   "electrical": "pass",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "electronics enclosure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "(design)": {
+   "requirements": "pass",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "warn",
+   "firmware": "warn",
+   "record": "pass"
+  }
+ },
+ "findings": {
+  "linear axis": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-LINEAR-AXIS-TORQUE: linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)) meets 1.83 N*cm",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "motor: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With: 5 of 5 requirements proved by the listing",
+     "source": "https://www.cloudraylaser.com/products/cloudray-40mm-0-42n-m-1-7a-2-phase-nema17-open-loop-stepper-motor-with-4-lead-cable?variant=40948984381601&_gsid=KyjBSFkgf9yu&utm_source=shopify&utm_medium=catalog",
+     "part": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "motor driver: Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpax: 8 of 8 requirements proved by the listing",
+     "source": "https://zpaxo.com/products/two-trees-tmc2209-v2-silent-uart-3d-printer-stepper-driver-heat-sink?variant=54265794167094&_gsid=UsUaQtj3dACz&utm_source=shopify&utm_medium=catalog",
+     "part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "rail: 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon): 4 of 4 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B0DY7CZC2G",
+     "part": "4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "carriage wheels: Delrin V-Wheel (Aus3D (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://aus3d.com.au/products/delrin-v-wheel?variant=39500604014653&_gsid=aBGVpeyvmxvi&utm_source=shopify&utm_medium=catalog",
+     "part": "Delrin V-Wheel (Aus3D (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "eccentric spacers: Aluminium Spacers (Aus3D (Shop)): 2 of 2 requirements proved by the listing",
+     "source": "https://aus3d.com.au/products/aluminium-spacers?variant=39500555190333&_gsid=5oKouTcf7VXN&utm_source=shopify&utm_medium=catalog",
+     "part": "Aluminium Spacers (Aus3D (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "belt: G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (: 5 of 5 requirements proved by the listing",
+     "source": "https://www.seemecnc.com/products/gt2-timing-belt?variant=377809645&_gsid=WWdUi3GYGzJd&utm_source=shopify&utm_medium=catalog",
+     "part": "G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "pulley: GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Ge: 5 of 5 requirements proved by the listing",
+     "source": "https://kingroon.com/products/5pcs-gt2-timing-pulley-16-20-tooth-bore-5mm-8mm-width-6mm-7075-aluminium-gear-teeth-wheel?variant=43962260291802&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog",
+     "part": "GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Gear Teeth Wheel (Kingroon 3D (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "idler: GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://checkout.tensor3d.com/products/gates-gt2-pulleys-and-idlers?variant=41290384900141&_gsid=ohhQhBt5M5mn&utm_source=shopify&utm_medium=catalog",
+     "part": "GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-SUPPLY-RANGE: Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat : its listing states no supply voltage; it is wired to the 12 V rail: check its page",
+     "source": "rules/electrical.json",
+     "part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-INDUCTIVE-SWITCH: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly",
+     "source": "rules/electrical.json",
+     "part": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-DRIVER-CURRENT: Two Trees TMC2209 V2.0 Silent UART 3D Printer Driv: current not stated",
+     "source": "rules/electrical.json",
+     "part": "Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop))"
+    }
+   ]
+  },
+  "frame or structure": {},
+  "controls": {
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "buttons: SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) : 3 of 3 requirements proved by the listing",
+     "source": "https://vetco.net/products/vupn8241_spst_tactile_dome_push_button_momentary_switch_12mm_x_10mm_off_-_on_?variant=42879446253705&_gsid=6vTzLFDC1Zdx&utm_source=shopify&utm_medium=catalog",
+     "part": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))"
+    }
+   ]
+  },
+  "controller": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-CONTROLLER: Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "controller board: Raspberry Pi Pico (My Store (Shop)): 4 of 4 requirements proved by the listing",
+     "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
+     "part": "Raspberry Pi Pico (My Store (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "Raspberry Pi Pico (My Store (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+     "source": "rules/electrical.json",
+     "part": "Raspberry Pi Pico (My Store (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-PIN-BUDGET: 5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+     "source": "rules/electrical.json",
+     "part": null
+    }
+   ]
+  },
+  "power": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-POWER: wall supply for 18.3 W peak",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "wall supply: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T: 5 of 5 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B091XSVV1Y",
+     "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "DC jack: 2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics |: 4 of 4 requirements proved by the listing",
+     "source": "https://www.switchelectronics.co.uk/products/2-1mm-x-5-5mm-panel-mount-dc-power-socket-dc-022?variant=45365909487925&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog",
+     "part": "2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "5 V regulator: LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (: 6 of 6 requirements proved by the listing",
+     "source": "https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog",
+     "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))"
+    }
+   ],
+   "fit": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / Two Trees TMC2209 V2.0 Silent UART 3D Pr (another listing of the same motor driver states it)",
+     "source": "rules/compat.json",
+     "part": null
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-RAIL-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.53 A peak against 2 A x 0.8",
+     "source": "rules/electrical.json",
+     "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-RAIL-CURRENT: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.12 A on the low rails against 3 A x 0.8",
+     "source": "rules/electrical.json",
+     "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
+     "source": "rules/electrical.json",
+     "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: 2.1mm x 5.5mm Panel Mount DC Power Socke: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A",
+     "source": "rules/electrical.json",
+     "part": "2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 12 V rail, 1.47 A peak: 26 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    }
+   ]
+  },
+  "electronics enclosure": {},
+  "(design)": {
+   "requirements": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-TRAVEL Travel: 600.0 against >= 600 mm",
+     "source": "rail length less the carriage and end plates",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-LOAD Load it carries or holds: 1.5 against >= 1.5 kg",
+     "source": "linear axis motor sized for this load (SEL torque check)",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-LINEAR-AXIS Function: linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), Two Trees TMC2209 V2.0 Silent UART 3D Printer Driver + Heat Sink (Zpaxo (Shop)) against a part that does it, passing its checks",
+     "source": "linear_axis",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-FRAME-OR-STRUCTURE Function: frame or structure: printed motor end plate, printed idler end plate, printed carriage plate with 1/4-20 camera hole against printed parts that pass their strength and print checks",
+     "source": "structure",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-CONTROLS Function: controls: SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) against a part that does it, passing its checks",
+     "source": "user_input",
+     "part": null
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-HEIGHT-2.1MM X 5.5MM PA: 2.1mm x 5.5mm Panel Mount DC Power Socket DC-022 (Switch Electronics | Your One Stop Component Shop (Shop)): its listing gives 18 x 13.6 mm but no height; the box allows 10 mm for it: check it fits under the lid",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 99.8 x 56.8 x 30.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-ENCLOSURE_BOX: printed enclosure box: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-ENCLOSURE_BOX: printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 99.8 x 56.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-ENCLOSURE_LID: printed enclosure lid: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-MOTOR_END: printed motor end plate: 80 x 30 x 108 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-MOTOR_END: printed motor end plate: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-MOTOR_END: printed motor end plate: thinnest measured wall 2.48 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-IDLER_END: printed idler end plate: 80 x 30 x 60 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-IDLER_END: printed idler end plate: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-IDLER_END: printed idler end plate: thinnest measured wall 2.10 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-CARRIAGE: printed carriage plate with 1/4-20 camera hole: 80 x 70 x 6 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-CARRIAGE: printed carriage plate with 1/4-20 camera hole: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-CARRIAGE: printed carriage plate with 1/4-20 camera hole: thinnest measured wall 6.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-FIT-BOARDS: every board inside the box has 1 mm or more to the walls and lid",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-HOLES: no board with published mounting holes; boards sit on the floor on foam tape",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-INT: no two placed parts overlap",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 2/10: The motor and control box are not physically connected to the slider rail; they appear to be floating or loosely attached, which would cause instability and pot; There is no visible mounting mechanism for the camera itself. The orange plate is disconnected from the blue rail and has no attachment point for the camera bod; The motor is positioned too close to the center of the long rail, creating a significant imbalance that could cause the slider to tip or vibrate excessively.; The rail lacks any visible guide rails, bearings, or linear motion components. A 60cm travel distance with a 1.5kg load requires robust mechanical guidance to p; The overall proportions are unrealistic for the stated load and travel distance; the rail appears too thin and the motor too small to safely support the camera ",
+     "source": "review.py",
+     "part": null
+    }
+   ],
+   "firmware": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "firmware for Raspberry Pi Pico (My Store (Shop)): firmware.ino",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "compile not run: arduino-cli is not installed",
+     "source": "arduino-cli",
+     "part": null
+    }
+   ],
+   "record": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "rebuilt from the recorded listings",
+     "source": "picker cache",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "no model ran (rule fallbacks): nothing to record",
+     "source": "llm",
+     "part": null
+    }
+   ]
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-12-01",
  "hits": {
   "Battery Pack": {
    "found": {
@@ -109,19 +109,12 @@
   },
   "controller": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "control"
-    ],
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
-     "control",
-     "motion",
-     "computer"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "electronic",
+     "software"
     ]
    },
    "terms": [
-    "motor",
-    "control",
-    "motion",
     "microcontroller",
     "controller",
     "computer",
@@ -131,16 +124,13 @@
   },
   "controls": {
    "found": {
-    "https://en.wikipedia.org/wiki/Camera_dolly": [
-     "control"
-    ],
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
-     "control"
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "button"
     ]
    },
    "terms": [
-    "control",
     "button",
+    "control",
     "controls"
    ]
   },
@@ -151,6 +141,19 @@
     "housing",
     "enclosure",
     "case"
+   ]
+  },
+  "electronics enclosure": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "case"
+    ]
+   },
+   "terms": [
+    "enclosure",
+    "housing",
+    "case",
+    "box"
    ]
   },
   "end plates and feet": {
@@ -166,6 +169,40 @@
     "frame",
     "housing",
     "feet"
+   ]
+  },
+  "frame": {
+   "found": {},
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
+  },
+  "frame or structure": {
+   "found": {},
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand",
+    "structure"
+   ]
+  },
+  "linear axis": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "slide",
+     "axis"
+    ]
+   },
+   "terms": [
+    "rail",
+    "track",
+    "linear",
+    "slide",
+    "axis"
    ]
   },
   "motion_controller": {
@@ -192,13 +229,14 @@
   },
   "power": {
    "found": {
-    "https://en.wikipedia.org/wiki/Motion_control_photography": [
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "battery",
      "power"
     ]
    },
    "terms": [
-    "power",
     "battery",
+    "power",
     "supply"
    ]
   },
@@ -245,6 +283,19 @@
     "housing"
    ]
   },
+  "slider_mechanism": {
+   "found": {
+    "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+     "slide"
+    ]
+   },
+   "terms": [
+    "rail",
+    "track",
+    "linear",
+    "slide"
+   ]
+  },
   "travel_mechanism": {
    "found": {
     "https://en.wikipedia.org/wiki/Camera_dolly": [
@@ -263,7 +314,6 @@
   }
  },
  "sources": [
-  "https://en.wikipedia.org/wiki/Camera_dolly",
-  "https://en.wikipedia.org/wiki/Motion_control_photography"
+  "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29"
  ]
 }

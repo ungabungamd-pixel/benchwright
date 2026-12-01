@@ -1,0 +1,509 @@
+{
+ "verified": true,
+ "stages": [
+  "requirements",
+  "sizing",
+  "parts",
+  "fit",
+  "electrical",
+  "mechanical",
+  "firmware",
+  "record"
+ ],
+ "table": {
+  "weighing": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "pass",
+   "mechanical": "pass",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "display": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "warn",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "frame or structure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "controls": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "controller": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "warn",
+   "fit": "not run",
+   "electrical": "warn",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "power": {
+   "requirements": "not run",
+   "sizing": "pass",
+   "parts": "pass",
+   "fit": "not run",
+   "electrical": "pass",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "electronics enclosure": {
+   "requirements": "not run",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "not run",
+   "firmware": "not run",
+   "record": "not run"
+  },
+  "(design)": {
+   "requirements": "pass",
+   "sizing": "not run",
+   "parts": "not run",
+   "fit": "not run",
+   "electrical": "not run",
+   "mechanical": "warn",
+   "firmware": "warn",
+   "record": "pass"
+  }
+ },
+ "findings": {
+  "weighing": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-WEIGH-RES: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)) with the Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)): 0.384 g noise-free resolution against 1 g",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "load cell: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop): 5 of 5 requirements proved by the listing",
+     "source": "https://everythingpi.co.uk/products/electronic-balance-weighing-load-cell-sensor-5kg-for-raspberry-pi-arduino-1?variant=35994767050&_gsid=rrZxJHVvEhoS&utm_source=shopify&utm_medium=catalog",
+     "part": "Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "load-cell amplifier: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shi: 3 of 3 requirements proved by the listing",
+     "source": "https://www.diymore.cc/products/weighing-sensor-ad-module-dual-channel-24-bit-a-d-conversion-hx711-shied?variant=16712777826362&_gsid=ddntwi3uVext&utm_source=shopify&utm_medium=catalog",
+     "part": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion: on the 5 V rail; its listing states 2.6-5.5 V",
+     "source": "rules/electrical.json",
+     "part": "Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop))"
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-SCALE_PAN: printed weighing pan: 180 x 180 x 10 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-SCALE_PAN: printed weighing pan: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-SCALE_PAN: printed weighing pan: thinnest measured wall 4.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    }
+   ]
+  },
+  "display": {
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "display: 0.96 Inch OLED (LILYGO\u00ae (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://lilygo.cc/products/0-96-inch-oled?variant=42326484746421&_gsid=aUXYXgqZg7W9&utm_source=shopify&utm_medium=catalog",
+     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "display: its listing states no active ma; 20 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "0.96 Inch OLED (LILYGO\u00ae (Shop)): supply not stated; check it against the part's page before wiring",
+     "source": "io.py",
+     "part": null
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: 0.96 Inch OLED (LILYGO\u00ae (Shop)): on the 3.3 V rail; its listing states 3.3 V",
+     "source": "rules/electrical.json",
+     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-I2C-ADDRESS: 0.96 Inch OLED (LILYGO\u00ae (Shop)): I2C address not stated",
+     "source": "rules/electrical.json",
+     "part": "0.96 Inch OLED (LILYGO\u00ae (Shop))"
+    }
+   ]
+  },
+  "frame or structure": {},
+  "controls": {
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "buttons: SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) : 3 of 3 requirements proved by the listing",
+     "source": "https://vetco.net/products/vupn8241_spst_tactile_dome_push_button_momentary_switch_12mm_x_10mm_off_-_on_?variant=42879446253705&_gsid=6vTzLFDC1Zdx&utm_source=shopify&utm_medium=catalog",
+     "part": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))"
+    }
+   ]
+  },
+  "controller": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-CONTROLLER: Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "controller board: Raspberry Pi Pico (My Store (Shop)): 4 of 4 requirements proved by the listing",
+     "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
+     "part": "Raspberry Pi Pico (My Store (Shop))"
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
+     "source": "listing",
+     "part": "Raspberry Pi Pico (My Store (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+     "source": "rules/electrical.json",
+     "part": "Raspberry Pi Pico (My Store (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-PIN-BUDGET: 4 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+     "source": "rules/electrical.json",
+     "part": null
+    }
+   ]
+  },
+  "power": {
+   "sizing": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "SEL-POWER: wall supply for 0.7 W peak",
+     "source": "sizer",
+     "part": null
+    }
+   ],
+   "parts": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "USB supply: ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add V: 6 of 6 requirements proved by the listing",
+     "source": "https://alitove.com/products/alitove-5v-2a-power-adapter-with-tips?variant=47154864095543&_gsid=wdQL5XUbjmfc&utm_source=shopify&utm_medium=catalog",
+     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+    }
+   ],
+   "electrical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-RAIL-CURRENT: ALITOVE 5V 2A Power Adapter - 5V Power Supply with: 0.14 A peak against 2 A x 0.8",
+     "source": "rules/electrical.json",
+     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: ALITOVE 5V 2A Power Adapter - 5V Power S: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A",
+     "source": "rules/electrical.json",
+     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: ALITOVE 5V 2A Power Adapter - 5V Power S: micro-usb rated 1.8 A (USB Battery Charging 1.2: 1.8 A on a micro-B connector); the build draws 0.14 A",
+     "source": "rules/electrical.json",
+     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: ALITOVE 5V 2A Power Adapter - 5V Power S: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 0.14 A",
+     "source": "rules/electrical.json",
+     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-WIRE-GAUGE: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+     "source": "rules/electrical.json",
+     "part": null
+    }
+   ]
+  },
+  "electronics enclosure": {},
+  "(design)": {
+   "requirements": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-CAPACITY Weighing capacity: 5.0 against >= 5 kg",
+     "source": "load cell rating",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-RESOLUTION Weighing resolution: 0.3837 against <= 1 g",
+     "source": "load cell + amplifier noise-free resolution",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REQ-DISPLAY Feature: display: yes against present",
+     "source": "display module",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-WEIGHING Function: weighing: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)), Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)) against a part that does it, passing its checks",
+     "source": "weighing",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-DISPLAY Function: display: 0.96 Inch OLED (LILYGO\u00ae (Shop)) against a part that does it, passing its checks",
+     "source": "display",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-FRAME-OR-STRUCTURE Function: frame or structure: printed scale base, printed weighing pan against printed parts that pass their strength and print checks",
+     "source": "structure",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "FUNC-CONTROLS Function: controls: SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) against a part that does it, passing its checks",
+     "source": "user_input",
+     "part": null
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-CELL-HOLES: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 77.8 x 56.8 x 28.5 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-ENCLOSURE_BOX: printed enclosure box: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-ENCLOSURE_BOX: printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 77.8 x 56.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-ENCLOSURE_LID: printed enclosure lid: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-SCALE_BASE: printed scale base: 180 x 180 x 10 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-SCALE_BASE: printed scale base: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-SCALE_BASE: printed scale base: thinnest measured wall 3.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-FIT-BOARDS: every board inside the box has 1 mm or more to the walls and lid",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-HOLES: no board with published mounting holes; boards sit on the floor on foam tape",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-INT: no two placed parts overlap",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 4/10: The orange top plate is floating without any visible mounting holes or attachment points to the blue base plate.; The grey load cell is positioned directly under the center of the orange plate, but there is no clear mechanism shown for securing it or distributing the load.; The blue electronics box is not integrated into the main structure; it appears to be a separate piece that might fall off or be difficult to mount securely.; There are no visible feet or leveling mechanisms for the scale, which could cause it to tip when placed on uneven surfaces.; The overall design lacks structural rigidity, with thin walls and no bracing, making it prone to flexing under load and affecting measurement accuracy.",
+     "source": "review.py",
+     "part": null
+    }
+   ],
+   "firmware": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "firmware for Raspberry Pi Pico (My Store (Shop)): firmware.ino",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "compile not run: arduino-cli is not installed",
+     "source": "arduino-cli",
+     "part": null
+    }
+   ],
+   "record": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "rebuilt from the recorded listings",
+     "source": "picker cache",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "no model ran (rule fallbacks): nothing to record",
+     "source": "llm",
+     "part": null
+    }
+   ]
+  }
+ }
+}

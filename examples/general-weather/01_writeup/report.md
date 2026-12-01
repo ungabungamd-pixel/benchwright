@@ -4,32 +4,32 @@ Request: *a WiFi weather station that logs temperature, humidity and pressure ev
 
 ## What came out
 
-- Cost: $59.02, the cheapest design found that does the job (no budget given)
+- Cost: $26.27, the cheapest design found that does the job (no budget given)
 - Requirements: 7 of 7 met
-- Checks: 15 of 16 pass
-- Calculations: 7 engcalc calculations
+- Checks: 25 of 30 pass
+- Calculations: 140 engcalc calculations
 
 ## Sub-assemblies
 
-Breakdown checked against: https://en.wikipedia.org/wiki/Weather_station, https://en.wikipedia.org/wiki/Stevenson_screen (cache, 2026-11-29).
+Breakdown checked against: https://en.wikipedia.org/wiki/Mirae_%28Wi-Fi%29 (cache, 2026-12-01).
 
 | Sub-assembly | Block | Why it is there | Source check |
 |---|---|---|---|
-| sensors | sensing | archetype: weather station; model agrees | named in source |
-| radiation shield | structure | archetype: weather station; model agrees | named in source |
-| controller | controller | archetype: weather station; model agrees | named in source |
-| power | power | archetype: weather station; model agrees | named in source |
-| electronics box | enclosure | archetype: weather station | named in source |
+| sensors | sensing | rules: request words; model agrees | not named in the sources read |
+| frame or structure | structure | rules: an air-temperature sensor in the open needs a ventilated radiation shield so sunlight does not heat it (WMO No. 8, Part I, Ch. 2); model agrees | not named in the sources read |
+| controller | controller | rules: something reads the sensors and drives the motors; model agrees | not named in the sources read |
+| power | power | rules: the electronics need a supply; model agrees | not named in the sources read |
+| electronics enclosure | enclosure | rules: the electronics need a box | not named in the sources read |
 
 ## Parts and what each does
 
 | Sub-assembly | Part | Chosen | Function | Why this one |
 |---|---|---|---|---|
-| sensors | sensor | Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652) | the cheapest sensor that covers the quantity, range and accuracy | part of the cheapest set that covers the quantities; this one: humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads |
-| controller | controller board | Seeed Studio XIAO ESP32C3 |  | cheapest board with the pins, buses and radio needed |
-| power | battery | Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258) |  | lasts 350 h at 2.74 mA average |
-| power | charger | Adafruit Micro-Lipo Charger for LiPoly, USB Type-C (#4410) |  | charges the cell over USB, with protection |
-| power | 5 V boost | Pololu 5V Step-Up Voltage Regulator U3V40F5 (#4012) |  | 5 V for the 5 V parts from the 3.7 V cell |
+| sensors | sensor | BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) | the cheapest sensor that covers the quantity, range and accuracy | measures humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads |
+| controller | controller board | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)) |  | cheapest board with the pins, buses and radio needed |
+| power | battery | 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)) |  | lasts 231 h at 3.47 mA average |
+| power | charger | TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)) |  | charges the cell over USB, with protection |
+| power | 5 V boost | Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop)) |  | 5 V for the 5 V parts from the 3.7 V cell |
 
 ## Requirements traceability
 
@@ -38,37 +38,39 @@ Every stated requirement is a must-pass rule.
 | ID | Requirement | Request words | Rule | Satisfied by | Measured | Result |
 |---|---|---|---|---|---|---|
 | REQ-INTERVAL | Reading interval | pressure every 5 minutes | <= 300 s | firmware wake interval (06_firmware) | 300.0 s | PASS |
-| REQ-RUNTIME | Battery runtime | runs on battery for a week | >= 168 h | battery runtime at the average current | 350.1 h | PASS |
+| REQ-RUNTIME | Battery runtime | runs on battery for a week | >= 168 h | battery runtime at the average current | 230.8 h | PASS |
 | REQ-BATTERY | Feature: battery | battery | present | battery in the bill | yes | PASS |
 | REQ-LOGGING | Feature: logging | logging | present | readings sent over Wi-Fi | yes | PASS |
-| REQ-WIFI | Feature: wifi | wifi | present | controller Seeed Studio XIAO ESP32C3 has Wi-Fi | yes | PASS |
-| FUNC-SENSORS | Function: sensors | measure the weather values the request names | a part that does it, passing its checks | sensing | Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652) | PASS |
-| FUNC-RADIATION-SHIELD | Function: radiation shield | keeps sun and rain off the sensor while air flows past it, so it reads air temperature | printed parts that pass their strength and print checks | structure | printed multi-plate radiation shield (print in white) | PASS |
+| REQ-WIFI | Feature: wifi | wifi | present | controller Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)) has Wi-Fi | yes | PASS |
+| FUNC-SENSORS | Function: sensors | measures what the request names | a part that does it, passing its checks | sensing | BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) | PASS |
+| FUNC-FRAME-OR-STRUCTURE | Function: frame or structure | carries the loads and holds the other parts where they work | printed parts that pass their strength and print checks | structure | printed multi-plate radiation shield (print in white) | PASS |
 
 ## Key numbers
 
-- **controller**: pins_needed = 2, adc_needed = 0, wifi = True, ble = False, controller = Seeed Studio XIAO ESP32C3, logic_v = 3.3
-- **power**: peak_w = 0.375, duty = 0.01333, avg_ma = 2.742, runtime_h = 350.1
+- **controller**: pins_needed = 2, adc_needed = 0, wifi = True, ble = False, controller = Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)), logic_v = 3.3
+- **power**: peak_w = 0.605, duty = 0.01333, avg_ma = 3.467, runtime_h = 230.8
 
 ## Printed parts
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PETG | 45 g | 95 x 65.8 x 26.4 mm | 2.0 mm |
-| printed enclosure lid | PETG | 20 g | 95 x 65.8 x 5.4 mm | 2.4 mm |
+| printed enclosure box | PETG | 69 g | 80.3 x 42.8 x 68.4 mm | 2.0 mm |
+| printed enclosure lid | PETG | 11 g | 80.3 x 42.8 x 5.4 mm | 2.4 mm |
 | printed multi-plate radiation shield (print in white) | PETG | 142 g | 100.5 x 136.3 x 72.3 mm | 1.98 mm |
 
 ## Checks
 
 | Check | Result | Detail |
 |---|---|---|
-| SEL-SENSORS-COVER | pass | sensors: Adafruit BME280 Temp/Humidity/Pressure Breakout - STEMMA QT (#2652) measure temperature, humidity, pressure |
-| SEL-CONTROLLER | pass | Seeed Studio XIAO ESP32C3: 2 GPIO and 0 ADC needed |
-| SEL-POWER | pass | Adafruit Lithium Ion Polymer Battery 3.7 V 1200 mAh (#258): 350 h at 2.74 mA average (asked 168 h) |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 95 x 65.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
+| SEL-SENSORS-COVER | pass | sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) measure temperature, humidity, pressure |
+| SEL-CONTROLLER | pass | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): 2 GPIO and 0 ADC needed |
+| SEL-POWER | pass | 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)): 231 h at 3.47 mA average (asked 168 h) |
+| REV-HEIGHT-WAVESHARE ESP32- | WARN | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): its listing gives 23.5 x 18 mm but no height; the box allows 10 mm for it: check it fits under the lid |
+| REV-HEIGHT-TP4056 USB-C 1A  | WARN | TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop)): its listing gives 26 x 17 mm but no height; the box allows 10 mm for it: check it fits under the lid |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 80.3 x 42.8 x 68.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 95 x 65.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 80.3 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-RADIATION_SHIELD | pass | printed multi-plate radiation shield (print in white): 100.5 x 136.3 x 72.3 mm, fits on a 220 x 220 x 250 mm bed |
@@ -77,7 +79,19 @@ Every stated requirement is a must-pass rule.
 | REV-FIT-BOARDS | pass | every board inside the box has 1 mm or more to the walls and lid |
 | REV-HOLES | pass | no board with published mounting holes; boards sit on the floor on foam tape |
 | REV-INT | pass | no two placed parts overlap |
-| REV-VISION | WARN | vision model scored the renders 3/10: The cylindrical sensor housing lacks a defined top cap or mounting interface, making it impossible to seal or attach the electronics.; The blue enclosure has no visible mounting points, screws, or alignment features for the cylindrical unit.; The internal layout of the blue box shows components with no clear separation or standoff spacing, risking short circuits.; The green component (likely a battery) is placed directly on top of other components without any protective housing or thermal management.; The overall design lacks a clear assembly sequence, as the parts do not interlock or fit together in a logical manner. |
+| REV-VISION | WARN | vision model scored the renders 2/10: The blue enclosure has no visible mounting holes or alignment features for the white sensor stack, making assembly impossible.; The black battery compartment is floating inside the enclosure with no visible securing mechanism (screws, clips, or brackets).; The white sensor stack lacks any mounting holes or tabs to attach it to the enclosure or to the ground.; The handle on the white stack is disconnected from the main body and has no attachment points.; The overall proportions are unbalanced; the sensor stack is disproportionately large compared to the enclosure, making the device unwieldy. |
+| ERC-SUPPLY-RANGE-1 | pass | sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V |
+| ERC-SUPPLY-RANGE-2 | WARN | controller: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page |
+| ERC-RAIL-CURRENT-3 | pass | power: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Ste: 0.12 A on the low rails against 1.2 A x 0.8 |
+| ERC-RAIL-CURRENT-4 | WARN | power: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak |
+| ERC-PIN-BUDGET-5 | pass | controller: 2 signals, each on its own pin of the Waveshare ESP32-C3 Mini Dev Board, Based |
+| ERC-I2C-ADDRESS-6 | pass | sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri at 0x76, 0x77 |
+| ERC-LITHIUM-PROTECTION-7 | pass | power: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: the charger board's listing states protection |
+| ERC-CONNECTOR-CURRENT-8 | pass | power: TP4056 USB-C 1A Li-Ion Charger & Protect: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A |
+| ERC-CONNECTOR-CURRENT-9 | pass | power: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V : dupont rated 3 A (2.54 mm crimp housings (Molex KK 254 / dupont style): 3 A per contact); the build draws 0.12 A |
+| ERC-WIRE-GAUGE-10 | pass | power: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column)) |
+| ERC-WIRE-GAUGE-11 | pass | power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column)) |
+| ERC-RUNTIME-12 | pass | power: runtime 230.8 h against 168 h asked |
 
 ## Assumptions
 
@@ -85,6 +99,9 @@ Values the request and the catalog did not give, with the reason for each.
 
 | Value | Used | Why |
 |---|---|---|
+| sensor_active_ma | 1.5 mA | BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: its listing states no active ma; small digital sensor boards draw about a milliamp measuring |
+| controller_active_ma | 120 mA | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
+| controller_sleep_ua | 150 A | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
 | awake_s_per_reading | 4.0 s | time awake per reading: wake, read, join Wi-Fi and send (a Wi-Fi join takes 1 to 3 s) |
 | wifi_tx_avg_ma | 120 mA | average extra current while the radio joins and sends (ESP32-class datasheets give 100 to 350 mA peaks) |
 | regulator_quiescent_ua | 100 uA | the board's voltage regulator and power LED while asleep; development boards vary widely |
@@ -93,7 +110,7 @@ Values the request and the catalog did not give, with the reason for each.
 
 ## Vision review
 
-Score 3/10. The cylindrical sensor housing lacks a defined top cap or mounting interface, making it impossible to seal or attach the electronics.; The blue enclosure has no visible mounting points, screws, or alignment features for the cylindrical unit.; The internal layout of the blue box shows components with no clear separation or standoff spacing, risking short circuits.; The green component (likely a battery) is placed directly on top of other components without any protective housing or thermal management.; The overall design lacks a clear assembly sequence, as the parts do not interlock or fit together in a logical manner.
+Score 2/10. The blue enclosure has no visible mounting holes or alignment features for the white sensor stack, making assembly impossible.; The black battery compartment is floating inside the enclosure with no visible securing mechanism (screws, clips, or brackets).; The white sensor stack lacks any mounting holes or tabs to attach it to the enclosure or to the ground.; The handle on the white stack is disconnected from the main body and has no attachment points.; The overall proportions are unbalanced; the sensor stack is disproportionately large compared to the enclosure, making the device unwieldy.
 
 ## How you check it
 
