@@ -164,6 +164,10 @@ class Lift:
                 auw_g = new_auw
                 break
             prev, auw_g = new_auw, new_auw
+        else:
+            # every number above was computed for the mass the pass started from; if the mass never settled, they
+            # do not describe the parts picked, so the option fails rather than report them
+            mass_fails.append(f"the all-up mass did not settle in 5 passes (last {prev:.0f} g)")
         out["fails"] = list(dict.fromkeys(out["fails"] + mass_fails + fit_fails))      # the last mass pass only
         self.final_checks(out, auw_g, V, t_need_h)
         return self.within_frame_battery(out, d_in, cells, fixed_g, others, V, t_need_h)
