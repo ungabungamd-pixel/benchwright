@@ -176,6 +176,11 @@ def enclosure(ctx, subs, layout: dict, lid_items: list[dict], wall_items: list[d
     for n in unsized:
         ctx.design.check(f"REV-SIZE-{n.upper()[:18]}", False, f"{n}: no page gave its size, so the box was drawn "
                          "without it; measure the board and place it by hand", "housing", severity="warn")
+    for p in inside:                                  # a listing that gives length and width but not height
+        if len(p["dims_mm"]) < 3 or p["dims_mm"][2] is None:
+            ctx.design.check(f"REV-HEIGHT-{p['name'].upper()[:16]}", False, f"{p['name']}: its listing gives "
+                             f"{p['dims_mm'][0]:g} x {p['dims_mm'][1]:g} mm but no height; the box allows 10 mm for it: "
+                             "check it fits under the lid", "housing", severity="warn")
     seen, uniq = set(), []
     for p in inside:                                  # one box per bought part, even if two sub-assemblies list it
         key = (p["id"], p["role"])
