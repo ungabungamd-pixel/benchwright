@@ -216,6 +216,12 @@ def build_slots(ctx) -> list[dict]:
     from .select import add_pick
     slots = []
     for b in getattr(ctx, "bought", {}).values():
+        if b.get("line") is None:                 # a part a sizer bought through live.choose: its line holds the pick
+            for s in getattr(ctx, "subs", []) or []:
+                for ln in s["parts"]:
+                    if (ln.get("record") or {}).get("_pk") is b["pk"]:
+                        b.update({"line": ln, "sub": s, "inside": ln in s.get("inside", []),
+                                  "to_run": ln.get("to_run", False)})
         line, sub = b.get("line"), b.get("sub")
         if line is None or sub is None or line not in sub["parts"]:
             continue

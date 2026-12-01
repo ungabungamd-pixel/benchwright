@@ -17,7 +17,7 @@ from pathlib import Path
 import cadquery as cq
 import yaml
 
-from . import catalog as K
+from . import stock as K
 
 FASTENERS = yaml.safe_load((Path(__file__).resolve().parents[3] / "cadforge" / "tables" / "fasteners.yaml")
                            .read_text(encoding="utf-8"))
@@ -175,7 +175,7 @@ def enclosure(ctx, subs, layout: dict, lid_items: list[dict], wall_items: list[d
     unsized = sorted({p["name"] for s in subs for p in s["inside"] if p not in inside})
     for n in unsized:
         ctx.design.check(f"REV-SIZE-{n.upper()[:18]}", False, f"{n}: no page gave its size, so the box was drawn "
-                         "without it; measure the board and add its size to the catalog", "housing", severity="warn")
+                         "without it; measure the board and place it by hand", "housing", severity="warn")
     seen, uniq = set(), []
     for p in inside:                                  # one box per bought part, even if two sub-assemblies list it
         key = (p["id"], p["role"])
