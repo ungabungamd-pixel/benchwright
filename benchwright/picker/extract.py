@@ -222,6 +222,7 @@ SPECS: dict[str, tuple[str, list]] = {
                       (r"(?:force|thrust|push(?:ing)?\s*force|load\s*capacity)" + P + r"\s*[:=\s]\s*(?:up to\s*)?" + N
                        + r"\s*(?:lbs?|pounds)\b", 4.4482216),
                       (r"(?<![\d.])" + N + r"\s*n\s*(?:force|thrust|push)", 1),
+                      (r"(?<![\d.])" + N + r"\s*kg\s*(?:holding|lifting|suction|pull(?:ing)?)\b", 9.80665),
                       (r"(?<![\d.])(\d{2,5})\s*n\b(?![./-])", 1, "title")]),
     "stroke_mm": ("mm", [(r"stroke\s*(?:length)?\s*[:=\s]?\s*" + N + r"\s*mm\b", 1), (N + r"\s*mm\s*stroke", 1),
                          (r"stroke\s*(?:length)?\s*[:=\s]?\s*" + N + r"\s*(?:inch|in\b|\")", 25.4),
@@ -331,6 +332,10 @@ WORDS: dict[str, dict[str, str]] = {
                  "distance": r"distance|ranging|rangefinder|time[- ]of[- ]flight|\btof\b|ultrasonic",
                  "motion": r"\bpir\b|motion", "light": r"\blight\b|lux|ambient", "soil_moisture": r"soil|moisture",
                  "gas": r"\bgas\b|\bco2\b|air quality", "current": r"current sensor",
+                 "sound": r"\bsound\s*(?:sensor|detect\w*|module)|microphone|\bmic\b|max4466|max9814|ky-?0?38|"
+                          r"inmp441",
+                 "color": r"colou?r\s*(?:sensor|recogni\w*|detect\w*)|tcs34725|tcs3200|tcs230|\brgb\s*sensor",
+                 "acceleration": r"accelerometer|gyro|\bimu\b|mpu-?\d{4}|adxl\d+|bno0\d\d|lsm6",
                  "line": r"\bline[- ]?(?:track\w*|follow\w*|find\w*|sens\w*)|\btcrt\s*5000|"
                          r"\breflective\s*(?:ir|infrared|optical|photoelectric)"},
     "motor_kind": {"stepper": r"stepper|stepping motor|nema\s*\d{2}", "servo": r"\bservo\b",
@@ -375,7 +380,8 @@ WORDS: dict[str, dict[str, str]] = {
 PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\b", "cable": r"\bcables?|leads?\b",
            "board": r"\bboards?\b", "motor": r"\bmotors?\b(?!\s*(?:drivers?|controllers?|shields?|hats?|mounts?|brackets?))",
            "propeller": r"\bprops?\b|propellers?",
-           "esc": r"\besc\b|speed controller", "battery": r"\bbattery|batteries|lipo pack\b",
+           "esc": r"\besc\b|speed controller", "battery": r"\bbatter(?:y|ies)\b(?!\s*(?:charg\w*|holders?|box(?:es)?|cases?|protect\w*|level|indicators?|"
+                      r"management|clips?|connectors?|testers?|monitors?|bms\b))|\blipo pack\b",
            "frame": r"\bframe\b", "receiver": r"\breceiver|\brx\b", "transmitter": r"\btransmitter|\bradio\b|\btx\b",
            "servo": r"\bservos?\b", "gps": r"\bgps|gnss\b", "flight controller": r"flight controller|\bfc\b",
            "kit": r"\bkit\b",
@@ -383,7 +389,9 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            "driver": r"\bdrivers?\b|\bh-?bridge\b|\bl298n\b|\btb6612|\bdrv88\d\d|\btmc2\d{3}\b|\ba4988\b|\buln2003\b",
            "stepper": r"\bstepper\b|\bstepping\s*motor|\bnema\s*\d{2}\b", "gear motor": r"gear\s*motor|gearmotor|"
            r"geared\s*(?:dc\s*)?motor|gear\s*box\s*motor|\btt\s*motor", "actuator": r"\bactuators?\b",
-           "solenoid": r"\bsolenoids?\b", "pump": r"\bpumps?\b", "fan": r"\bfans?\b", "heater": r"\bheat(?:er|ing)\b",
+           "solenoid": r"\bsolenoids?\b", "electromagnet": r"electro-?magnets?|lifting\s*magnet", "valve": r"\bvalves?\b", "speaker": r"\b(?:loud)?speakers?\b",
+           "mp3 player": r"\bmp3\b|dfplayer|\baudio\s*(?:player|module)\b|\bsound\s*module\b",
+           "vibration motor": r"vibrat\w*\s*motor|coin\s*motor|haptic", "pump": r"\bpumps?\b", "fan": r"\bfans?\b", "heater": r"\bheat(?:er|ing)\b",
            "sensor": r"\bsensors?\b|\bprobe\b|\bthermistor\b|\bthermocouple\b|\brangefinder\b|\bthermometer\b",
            "load cell": r"load\s*cells?|weighing\s*sensor|\bstrain\s*gauge", "amplifier": r"\bhx711\b|amplifier|\badc\b",
            "camera": r"\bcameras?\b|\bcam\b|\bov\d{4}\b|\bimx\d{3}\b", "display": r"\bdisplays?\b|\boled\b|\blcd\b|e-?paper|"
@@ -402,6 +410,7 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            r"(?:card\s*)?(?:module|breakout|adapter|reader)", "filament": r"\bfilament\b", "glasses": r"\bglasses\b|goggles",
            "pouch": r"\bpouch(?:es)?\b", "band": r"\bbands?\b|\btubes?\b|latex\s*sheet", "ammo": r"\bammo\b|steel\s*balls?",
            "header": r"\bheaders?\b", "jack": r"\bjacks?\b|\bsockets?\b", "holder": r"\bholders?\b|battery\s*box",
+           "cap": r"\b(?:button|switch|key)\s*caps?\b|\bkeycaps?\b|\bcaps?\s*(?:set|for)\b",
            "relay": r"\brelays?\b", "terminal": r"\bterminal\s*(?:blocks?|strips?)\b|\bbarrier\s*(?:blocks?|strips?)\b",
            "vtx": r"\bvtx\b|video\s*transmitter|\bair\s*unit\b", "goggles": r"\bgoggles?\b|\bfpv\s*(?:headset|glasses)",
            "antenna": r"\bantennas?\b|\baerials?\b",
@@ -419,7 +428,7 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
 
 # kinds that are sold for a product, not the product: they count only when the name leads with them
 ACCESSORY_KINDS = {"antenna", "case", "heatsink", "shield", "lens", "mount", "spare", "cable", "holder", "header",
-                   "adapter"}
+                   "adapter", "cap"}
 
 # structured field names that state one spec, lower-case substring -> key (Amazon "Technical Details", JSON-LD, ...)
 FIELD_KEYS = [("item weight", "mass_g"), ("weight", "mass_g"), ("amperage", "current_a"), ("wattage", "power_w"),
@@ -613,6 +622,8 @@ def _read(listing: Listing) -> dict[str, Value]:
 DERIVED = {"current_a_cont": ["current_cont_a", "current_a"], "current_a_peak": ["current_burst_a"],
            "phase_resistance_ohm": ["resistance_ohm"], "vin_min": ["input_v", "supply_v_min"],
            "vin_max": ["input_v_max", "supply_v_max"], "iout_a": ["output_a", "current_a"], "vout": ["output_v"],
+           # a supply's one stated current ("5V 4A") is what it gives out
+           "output_a": ["output_a", "current_a"],
            "supply_v": ["voltage_v", "supply_v_max"], "capacity_gb": ["storage_gb"], "max_rpm": ["no_load_rpm"],
            }
 
