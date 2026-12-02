@@ -568,12 +568,20 @@ def size_positioner(ctx: Ctx, sub: dict) -> None:
 def size_wheel_drive(ctx: Ctx, sub: dict) -> None:
     s, d = ctx.spec, ctx.design
     mass = s.value("load_kg") or ctx.assume("vehicle_mass_kg", 1.0, "kg", "robot mass with battery")
-    speed = s.value("speed_mps") or ctx.assume("vehicle_speed", 0.5, "m/s", "walking-pace robot")
+    speed = s.value("speed_mps") or ctx.assume("vehicle_speed", 0.3, "m/s", "no speed asked: a small robot at a slow "
+                                               "walk, slow enough that a sensor sees a line or an obstacle in time "
+                                               "to turn")
     wd = ctx.assume("wheel_d_m", 0.065, "m", "65 mm wheels (the common TT-motor wheel)")
+    flat = re.search(r"\b(?:floors?|indoors?|tables?|desks?|tracks?|mazes?|lines?|rooms?|carpets?)\b",
+                     s.request.lower())
+    slope = ctx.assume("drive_slope_deg", 0.0 if flat else 5.0, "deg",
+                       "the request says it runs on a floor or table: flat" if flat else
+                       "a gentle ramp or kerb edge outdoors")
     w = ctx.calc("power_motors.wheel_drive_sizing", {"mass": f"{mass} kg", "wheel_diameter": f"{wd} m",
                                                      "driven_wheels": 2, "speed": f"{speed} m/s",
                                                      "rolling_coefficient": 0.03, "acceleration": "0.5 m/s^2",
-                                                     "slope": "5 deg", "efficiency": 0.6, "drive_weight_fraction": 0.7})
+                                                     "slope": f"{slope} deg", "efficiency": 0.6,
+                                                     "drive_weight_fraction": 0.7})
     need_t = (w or {}).get("wheel_torque", 0.1) * 100 * 1.5
     need_rpm = speed / (math.pi * wd) * 60
     sub["numbers"].update({"wheel_torque_need_ncm": round(need_t, 2), "wheel_rpm_need": round(need_rpm, 1)})
@@ -737,6 +745,24 @@ def rail_for(p: dict) -> float:
     if isinstance(one, (int, float)) and one > 3.6:
         return 5.0
     return 3.3
+
+
+def power_rail(p: dict, default: float = 5.0) -> float:
+    """The rail a motor, pump or fan runs on, inside the supply range its listing states: 5 V when the range takes it,
+    else 12 V, else the top of the range; a single stated voltage is that rail."""
+    lo, hi = K.spec(p, "supply_v_min"), K.spec(p, "supply_v_max")
+    one = K.spec(p, "voltage_v")
+    if isinstance(one, list) and one and all(isinstance(x, (int, float)) for x in one):
+        lo, hi = (lo if isinstance(lo, (int, float)) else min(one)), (hi if isinstance(hi, (int, float)) else max(one))
+        one = None
+    if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and hi >= lo:
+        for v in (5.0, 12.0):
+            if lo - 0.05 <= v <= hi + 0.05:
+                return v
+        return float(hi)
+    if isinstance(one, (int, float)):
+        return float(one)
+    return default
 
 
 def _sensor_load(ctx: Ctx, sub: dict, p: dict) -> None:
@@ -1052,7 +1078,7 @@ def size_pump(ctx: Ctx, sub: dict) -> None:
         p["family"] = "pump"
         add_part(sub, "pump", p, 1, "cheapest pump meeting flow and head", inside=False)
         cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.3, "small DC pumps draw a few hundred mA")
-        sub["loads"].append({"name": p["name"], "rail_v": K.spec(p, "supply_v") or 5, "active_ma": cur * 1000,
+        sub["loads"].append({"name": p["name"], "rail_v": power_rail(p), "active_ma": cur * 1000,
                              "sleep_ua": 0, "motor": True})
         _switch(ctx, sub, cur * 2, "pump")
 
@@ -1063,7 +1089,7 @@ def size_fan(ctx: Ctx, sub: dict) -> None:
         p["family"] = "fan"
         add_part(sub, "fan", p, 1, "moves air", inside=False)
         cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.1, "small 5 V fans draw about 0.1 A")
-        sub["loads"].append({"name": p["name"], "rail_v": K.spec(p, "supply_v") or 5, "active_ma": cur * 1000,
+        sub["loads"].append({"name": p["name"], "rail_v": power_rail(p), "active_ma": cur * 1000,
                              "sleep_ua": 0, "motor": True})
         _switch(ctx, sub, max(1.0, cur * 2), "fan")
 
@@ -1620,7 +1646,11 @@ def size_power(ctx: Ctx, sub: dict) -> None:
         sub["notes"].append("nothing draws power")
         return
     runtime_h = s.value("runtime_h")
-    battery = s.has("battery") or bool(runtime_h) or s.has("handheld")
+    moves = any(x["block"] == "wheel_drive" for x in ctx.subs)        # a vehicle cannot trail a wall cable
+    battery = s.has("battery") or bool(runtime_h) or s.has("handheld") or moves
+    if moves and not runtime_h:
+        runtime_h = ctx.assume("vehicle_runtime_h", 0.5, "h", "no run time asked: half an hour of driving between "
+                                                              "charges")
     rails = sorted({round(l["rail_v"], 1) for l in loads})
     motor12 = any(l.get("motor") and l["rail_v"] > 6 for l in loads)
     peak_ma = {v: sum(l["active_ma"] for l in loads if round(l["rail_v"], 1) == v) for v in rails}
