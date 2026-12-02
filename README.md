@@ -12,13 +12,20 @@ from a cited engineering calculator.
 
 Tested down to 4B parameter models, and fits on GPUs with as little as 8 GB of VRAM.
 
+Benchwright lives in Lemonade's model list. Install it once, and every time you open Lemonade you can pick
+**benchwright.Benchwright** and describe something to build:
+
 ```
-$ benchwright design "a wall-mounted bike hook that holds a 15 kg bike"
-  [1/7] reading the request
-  ...
-  PASS REQ-LOAD: Load it carries or holds
-DONE: 47 engcalc calculations, $16.01, every stated requirement met
+$ pip install "benchwright[all] @ https://github.com/ungabungamd-pixel/benchwright/archive/main.zip"
+$ benchwright install
+ok    Qwen3.5-4B-GGUF
+ok    starts at log-in
+ok    benchwright.Benchwright is in Lemonade's model list
 ```
+
+Then in Lemonade's chat, pick **benchwright.Benchwright** and type *"a wall-mounted bike hook that holds a 15 kg
+bike"*. Each stage streams into the chat as it runs, and the reply is the finished design: $16.21, 53 engcalc
+calculations, every stated requirement met, with the render, parts list, build book and files.
 
 **Contents:** [Quick start](#quick-start) ·
 [How it works](#how-it-works) ·
@@ -35,47 +42,33 @@ DONE: 47 engcalc calculations, $16.01, every stated requirement met
 
 ## Quick start
 
-1. **Install Lemonade Server** from [lemonade-server.ai](https://lemonade-server.ai) and start it. Check it is up:
+1. **Install Lemonade Server** from [lemonade-server.ai](https://lemonade-server.ai) and open it.
+
+2. **Download Benchwright** (Python 3.11 to 3.14):
 
    ```
-   lemonade status
+   pip install "benchwright[all] @ https://github.com/ungabungamd-pixel/benchwright/archive/main.zip"
    ```
 
-2. **Install Benchwright** (Python 3.11 to 3.14):
+3. **Add it to Lemonade:**
 
    ```
-   git clone https://github.com/ungabungamd-pixel/benchwright
-   cd benchwright
-   python -m pip install -e ".[cad,mcp]"
+   benchwright install
    ```
 
-3. **Pull the models** for your machine. `-p auto` picks the profile that fits your GPU memory:
+   This picks the profile that fits your GPU, downloads its models into Lemonade (the first time only), adds
+   **benchwright.Benchwright** to Lemonade's model list, and starts Benchwright in the background with your computer
+   from now on. No window stays open.
 
-   ```
-   benchwright -p auto doctor --fix
-   ```
+4. **Design something.** Open Lemonade, choose **benchwright.Benchwright** in the model list, and type a request such
+   as *"a camera slider under 80 dollars"*. Progress streams into the chat, and the reply is the finished design with
+   its render, parts list, build book and files. Designs are saved in `~/benchwright-runs`.
 
-4. **Design something**, in Lemonade's chat or in the terminal.
+`benchwright uninstall` takes it off Lemonade's list and stops starting it with your computer.
 
-   In Lemonade's chat:
-
-   ```
-   benchwright -p auto serve
-   ```
-
-   Open Lemonade, choose **benchwright.Benchwright** in the model list, and type a request such as
-   *"a camera slider under 80 dollars"*. Progress streams into the chat, and the reply is the finished design with its
-   render, parts list, build book and files.
-
-   In the terminal:
-
-   ```
-   benchwright -p auto design "a WiFi weather station that logs temperature every 5 minutes"
-   ```
-
-   The finished package is in `runs/latest/`.
-
-To try it before setting up Lemonade, add `--offline`: the built-in rules make every choice.
+The same design also runs from a terminal, with `benchwright design "a WiFi weather station that logs temperature
+every 5 minutes"`; the finished package is in `runs/latest/`. To try it before setting up Lemonade, add `--offline`:
+the built-in rules make every choice.
 
 ---
 
@@ -141,7 +134,7 @@ what it does, not by what it is called:
 | `collection.router` policies | one router per profile (`routers/*.json`): images to vision, PCB to the board model, code to the coding model, CAD to the mechanical model |
 | `x-lemonade-route`, `/routing/validate` | every routed call logs which rule fired; `benchwright router test` previews a decision |
 | Vision models | scoring renders, and reading dimensions from a drawing in `benchwright check` |
-| Cloud providers (`lemonade cloud`) | `benchwright serve` registers Benchwright as a model in Lemonade's chat |
+| Cloud providers (`lemonade cloud`) | `benchwright install` registers Benchwright as a model in Lemonade's chat |
 | `/stats`, `/system-stats`, `/health` | timings and memory in every trace, and `benchwright doctor` |
 
 [docs/how-it-works.md](docs/how-it-works.md) follows one call end to end with real model answers.
@@ -168,30 +161,55 @@ lemonade backends install llamacpp:vulkan
 **2. Benchwright.**
 
 ```
+pip install "benchwright[all] @ https://github.com/ungabungamd-pixel/benchwright/archive/main.zip"
+```
+
+`pipx install` or `uv tool install` with the same argument keep it in its own environment. To work on the code
+instead, clone it and install it editable:
+
+```
 git clone https://github.com/ungabungamd-pixel/benchwright
 cd benchwright
 python -m venv .venv
 .venv\Scripts\activate                  # Windows;  source .venv/bin/activate  on Linux and macOS
-python -m pip install -e ".[cad,mcp]"
+python -m pip install -e ".[all]"
 ```
 
 | Extra | Adds |
 |---|---|
+| `all` | `cad`, `mcp` and `amazon`: everything a design uses |
 | `cad` | CadQuery, for the CAD parts, renders and STEP files |
 | `mcp` | the MCP server (`benchwright mcp`) |
+| `amazon` | Playwright, to read Amazon's public pages in the installed Edge (Shop's catalog needs nothing) |
 | `evidence` | machine and timing records for `design --evidence` |
 
-**3. Models.** `doctor` checks Lemonade and pulls each model your profile names:
+**3. Into Lemonade.**
 
 ```
-benchwright -p auto doctor --fix
+benchwright install
 ```
 
 ```
-profile gpu-8gb: 1 models, 3.58 GB, budget 7.0 GB, max_loaded_models 1
-ok    Lemonade at http://localhost:13305 (ok)
+ok    Lemonade at http://localhost:13305
 ok    Qwen3.5-4B-GGUF
+ok    starts at log-in
+ok    Benchwright started on 127.0.0.1:13306
+ok    benchwright.Benchwright is in Lemonade's model list
 ```
+
+`install` picks the profile that fits your GPU (`-p NAME` picks one, `-m MODEL` puts one model in every role), pulls
+the models it names into Lemonade, adds **benchwright.Benchwright** to Lemonade's model list, and starts Benchwright
+in the background at every log-in, so it is in the list whenever Lemonade is open:
+
+| Machine | Starts at log-in through |
+|---|---|
+| Windows | the per-user Run entry, with `pythonw` (no window) |
+| Linux | a systemd user service, `benchwright.service` (an XDG autostart entry where there is no systemd) |
+| macOS | a LaunchAgent, `ai.benchwright.serve` |
+
+No administrator rights are needed. The background server writes its log to `~/.benchwright/serve.log`.
+`benchwright doctor` says whether it is running, and `benchwright uninstall` takes it off Lemonade's list, stops it
+and removes the log-in entry.
 
 On Windows, set `PYTHONUTF8=1` for the cleanest console output. [docs/getting-started.md](docs/getting-started.md)
 has the full walkthrough, and [docs/hardware-run.md](docs/hardware-run.md) the Windows steps on AMD hardware.
@@ -199,6 +217,21 @@ has the full walkthrough, and [docs/hardware-run.md](docs/hardware-run.md) the W
 ---
 
 ## Usage
+
+### Design in Lemonade's chat
+
+After `benchwright install`, **benchwright.Benchwright** is in Lemonade's model list whenever Lemonade is open. Pick
+it in the chat and type:
+
+| You type | Benchwright does |
+|---|---|
+| something to build: *"a kitchen scale that weighs up to 5 kg"* | runs the full design. Each stage streams into Lemonade's thinking panel; the reply shows the cost, every requirement, the render, and links to the build book, report, firmware and zip |
+| anything else: *"what is PETG good for?"* | answers with the profile's general model, as a normal chat |
+
+Designs are saved in `~/benchwright-runs` (`BENCHWRIGHT_RUNS` to change it). `benchwright install` starts a small
+local OpenAI-compatible server at log-in and registers it with Lemonade as a model provider; `benchwright serve` runs
+the same server in a console instead, to watch its log (options `--port`, default 13306, `--host`, `--no-register`).
+Full guide: [docs/lemonade-app.md](docs/lemonade-app.md).
 
 ### Design in the terminal
 
@@ -223,33 +256,16 @@ benchwright design "a motorized camera slider with 60 cm travel for a 1.5 kg cam
 a robot check the run pauses for a person to clear it. Benchwright only reads: you sign in and buy. Every page read
 is cached and written to the run's `lookups.jsonl`, so `--replay` gives the identical design offline.
 
-### Design in Lemonade's chat: `benchwright serve`
-
-```
-benchwright -p auto serve
-```
-
-`serve` starts a local OpenAI-compatible server and registers it with Lemonade as a model provider, so
-**benchwright.Benchwright** appears in Lemonade's model list and chat.
-
-| You type | Benchwright does |
-|---|---|
-| something to build: *"a kitchen scale that weighs up to 5 kg"* | runs the full design. Each stage streams into Lemonade's thinking panel; the reply shows the cost, every requirement, the render, and links to the build book, report, firmware and zip |
-| anything else: *"what is PETG good for?"* | answers with the profile's general model, as a normal chat |
-
-Runs are saved in `~/benchwright-runs` (`BENCHWRIGHT_RUNS` to change it). Options: `--port` (default 13306),
-`--host`, `--no-register`. To remove the entry from Lemonade: `lemonade cloud uninstall benchwright`.
-Full guide: [docs/lemonade-app.md](docs/lemonade-app.md).
-
 ### Choose a model: `-m`
 
 Every profile names a model for each role. `-m` puts one Lemonade model in every text role instead, and keeps the
 profile's context size, backend and vision model:
 
 ```
-benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF doctor --fix
-benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF serve
+benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF install
 ```
+
+`install` pulls the model and starts Benchwright with it at every log-in from then on.
 
 `-m` takes any name from `lemonade list`. `BENCHWRIGHT_MODEL` does the same, and `BENCHWRIGHT_VISION_MODEL` sets the
 vision model. Which model sizes suit which machines: [docs/lemonade-app.md](docs/lemonade-app.md#use-a-bigger-or-different-model).
@@ -282,7 +298,9 @@ Trace:
 | `benchwright profiles` | lists the profiles, each role's model, and the `auto` pick |
 | `benchwright doctor [--fix]` | checks Lemonade and the profile's models, and pulls missing ones |
 | `benchwright router install\|test` | registers the profile's router in Lemonade, or previews a routing decision |
-| `benchwright install` | adds the MCP server to Claude Code, OpenCode, Codex and Junie |
+| `benchwright install` | puts benchwright.Benchwright in Lemonade's model list, started at every log-in |
+| `benchwright uninstall` | takes it off Lemonade's list and stops starting it at log-in |
+| `benchwright install --target claude` | adds the MCP server to a coding agent: `claude`, `opencode`, `codex`, `junie`, or `print` |
 | `python demo/run_demo.py --mock` | runs the ask flow against a built-in mock server |
 
 ---
@@ -526,7 +544,7 @@ code layout are in [CONTRIBUTING.md](CONTRIBUTING.md).
 Benchwright's tools work in any MCP client: Claude Code, OpenCode, Codex, Junie, Cursor or VS Code.
 
 ```
-benchwright install                   # adds the server to the agents it finds
+benchwright install --target claude   # adds the server to an agent (opencode, codex, junie; print to paste)
 benchwright mcp                       # stdio
 benchwright mcp --http --port 8765    # Streamable HTTP at http://127.0.0.1:8765/mcp
 ```
@@ -573,19 +591,6 @@ model answers and every listing read; the `designs` CI job rebuilds each example
 `benchwright verify --replay` and fails when a rebuild does not verify or the two differ. [examples/](examples/) also
 has prompts for the photo check, PCB review, CAD and coding roles.
 
----|---|---|
-| [general-slingshot](examples/general-slingshot/) | a slingshot | $21.22: printed frame, latex bands, pouch; 40 m/s |
-| [general-scanner](examples/general-scanner/) | a 3D scanner for small objects | $151.26: stepper turntable, Pi Zero 2 WH and Camera Module 3, capture script |
-| [general-bikehook](examples/general-bikehook/) | a wall-mounted bike hook that holds a 15 kg bike | $16.01: printed hook, screws checked for withdrawal |
-| [general-weather](examples/general-weather/) | a WiFi weather station that logs every 5 minutes and runs a week on battery | $59.02: ESP32-C3, BME280, 350 h on a 1200 mAh cell |
-| [general-slider](examples/general-slider/) | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $168.16: NEMA 17 belt axis on 2020 rail |
-| [general-scale](examples/general-scale/) | a kitchen scale up to 5 kg with 1 g resolution and a display | $57.87: load cell, HX711, LCD, printed pan |
-| [drone-claw-litter](examples/drone-claw-litter/) | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $427.51: 10 inch propellers on 4S, every part a live listing with proof; 16 min, 200 g payload |
-
-The model answers in the general examples came from Qwen3.5-4B through Lemonade; the drone example was designed by
-the rules alone, with every part read live. `08_live_run/` in each folder holds the recorded calls and part reads. The `designs` CI job replays every example through the one design path from those recorded answers
-(`tests/test_examples_replay.py`) and checks that it meets every stated requirement and comes out identical. [examples/](examples/) also has prompts for the photo check, PCB review, CAD and coding roles.
-
 ---
 
 ## Benchmarks
@@ -605,7 +610,7 @@ the rules alone, with every part read live. `08_live_run/` in each folder holds 
 | Page | Contents |
 |---|---|
 | [Getting started](docs/getting-started.md) | install, pick a profile, first design, reading the outputs |
-| [Benchwright inside Lemonade](docs/lemonade-app.md) | `benchwright serve`, and choosing bigger or different models |
+| [Benchwright inside Lemonade](docs/lemonade-app.md) | `benchwright install`, and choosing bigger or different models |
 | [How it works](docs/how-it-works.md) | the pipeline, roles, models and gates, with real model answers |
 | [The design path](docs/general-path.md) | the stages every project takes, blocks, function rules, the lift block and the part picker |
 | [Design verification](docs/hardware-ci.md) | the stages every sub-assembly passes, the electrical, actuator and building-block rules, the design review, CI |

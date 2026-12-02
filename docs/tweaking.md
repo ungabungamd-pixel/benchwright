@@ -114,7 +114,7 @@ and `router install`.
 | `BENCHWRIGHT_NO_PRELOAD` | `design/llm.py` | any value: skip the harness's own `/load` before each call and let Lemonade load on demand |
 | `BENCHWRIGHT_VISION_PX` | `design/llm.py` | longest side, in pixels, of the render sent to the vision model (default 640; needs Pillow, otherwise the PNG is sent as is) |
 | `BENCHWRIGHT_RUNS` | `mcp_server.py` | where the MCP design tools keep runs (default `~/benchwright-runs`) |
-| `BENCHWRIGHT_HOME` | `install.py` | the home directory `benchwright install` writes agent configs under (default your home) |
+| `BENCHWRIGHT_HOME` | `install.py`, `autostart.py` | the home directory `benchwright install` writes agent configs, the log-in entry and `.benchwright/serve.log` under (default your home) |
 | `BENCHWRIGHT_SHOPS` | `design/general/pipeline.py` | where the part picker looks: `shop`, `amazon` or both (default `shop,amazon`; `design --shops` sets it) |
 | `BENCHWRIGHT_CACHE` | `picker/cache.py`, `picker/amazon.py` | folder for the shared listing cache and the Amazon browser profile (default `~/.cache/benchwright`) |
 | `BENCHWRIGHT_AMAZON_PACE` | `picker/amazon.py` | seconds between Amazon pages (default 3.0) |
