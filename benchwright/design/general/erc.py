@@ -67,6 +67,11 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
                     add("ERC-SUPPLY-RANGE", v <= nv + 0.05, s["name"],
                         f"{line['name'][:60]}: on the {v:g} V rail; its listing states motor supply up to {nv:g} V",
                         part=line["name"])
+            elif isinstance(_spec(line, "voltage_v"), (int, float)) and line.get("family") in ("controller", "sbc") \
+                    and _spec(line, "voltage_v") <= 3.6 and _spec(line, "usb") and v <= 5.25:
+                # a development board's one low voltage is its logic level: it takes 5 V at its USB and 5V/VIN pins
+                add("ERC-SUPPLY-RANGE", True, s["name"], f"{line['name'][:60]}: {_spec(line, 'voltage_v'):g} V is its "
+                    f"logic level; the board takes {v:g} V at its USB port and 5V/VIN pin", part=line["name"])
             elif isinstance(_spec(line, "voltage_v"), (int, float)):
                 nv = _spec(line, "voltage_v")
                 add("ERC-SUPPLY-RANGE", abs(nv - v) <= 0.1 * nv + 0.05, s["name"],
