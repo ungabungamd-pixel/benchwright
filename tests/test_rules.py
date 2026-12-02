@@ -125,6 +125,32 @@ class StandardSizes(unittest.TestCase):
         self.assertNotIn("bare chip", X.read(Listing(shop="", url="", title="HX711 Load Cell Amplifier Module"))
                          .get("product").v)
 
+    def test_fpv_video_system_and_input(self):
+        sysv = lambda t: (X.read(Listing(shop="", url="", title=t)).get("video_system") or X.Value(None, "", "")).v
+        self.assertEqual(sysv("Caddx Ratel 2 1200TVL FPV Camera"), ["analog"])
+        self.assertEqual(sysv("5.8G 48CH 600mW VTX FPV Video Transmitter 7-26V"), ["analog"])   # 5.8 GHz, no system
+        self.assertEqual(sysv("Eachine EV800D 5.8G 40CH Diversity FPV Goggles"), ["analog"])
+        self.assertEqual(sysv("DJI O4 Air Unit Lite 5.8G"), ["dji"])
+        self.assertIsNone(sysv("Safety Glasses ANSI Z87.1 Clear"))
+        self.assertIsNone(sysv("Raspberry Pi Camera Module 3"))
+        r = X.read(Listing(shop="", url="", title="5.8G 48CH 600mW VTX FPV Video Transmitter 7-26V"))
+        self.assertEqual((r["supply_v_min"].v, r["supply_v_max"].v), (7.0, 26.0))
+
+    def test_fpv_blocks_from_words(self):
+        from benchwright.design.general import blocks as B
+        self.assertEqual(B.triggered("design me a simple FPV drone, small and fast, I need a VR controller too"),
+                         ["lift", "fpv_video"])
+        self.assertIn("imaging", B.triggered("a drone with FPV and a camera that takes photos"))
+        self.assertEqual((B.block_named("gps_module"), B.block_named("vr_controller"), B.block_named("frame")),
+                         ("navigation", "fpv_video", "structure"))
+        import re
+        covers = B.BLOCKS["lift"]["covers"]
+        for name in ("IMU", "gyro", "flight controller", "motor 1", "esc"):         # on a flight controller or the lift
+            self.assertTrue(re.search(covers, name.lower()), name)
+        self.assertFalse(re.search(covers, "gripper"))
+        self.assertEqual(B.triggered("a drone with 20 minutes of flight time"), ["lift"])   # "flight" is not a light
+        self.assertNotIn("positioner", B.triggered("an alarm clock that wakes me"))         # "clock" is not a lock
+
     def test_the_option_sold_is_the_product(self):
         """A Raspberry Pi Zero 2 W page whose $5.09 option is the case: the case arrives, not the board."""
         kinds = lambda opt: X.read(Listing(shop="", url="", title="52Pi Raspberry Pi Zero 2 W Quad-core 64-bit "
