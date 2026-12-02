@@ -49,11 +49,11 @@
   "lift": [
    {
     "role": "motor",
-    "id": "pick-pyrodrone-shop-rcinpower-ex2809-plus-800kv-4-6s-brushless-ci",
-    "name": "RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop))",
+    "id": "pick-amazon-mad-bsc-3120-500kv-700kv-1000kv-6s-12s-brushless-moto",
+    "name": "MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon)",
     "qty": 4,
-    "unit_price": 29.99,
-    "why": "spins a propeller; four of them hold the build up and steer it; shipping not stated by the shop: added at checkout"
+    "unit_price": 31.19,
+    "why": "spins a propeller; four of them hold the build up and steer it"
    },
    {
     "role": "propeller",
@@ -65,18 +65,18 @@
    },
    {
     "role": "flight battery",
-    "id": "pick-hrb-power-shop-hrb-6s-22-2v-7000mah-100c-xt90-graphene-lipo-",
-    "name": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))",
+    "id": "pick-ontproduct-shop-22-2v-6000mah-65c-6s-lipo-battery-xt60-plug-",
+    "name": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug (OntProduct (Shop))",
     "qty": 1,
-    "unit_price": 84.99,
+    "unit_price": 68.39,
     "why": "stores the energy for the flight; shipping not stated by the shop: added at checkout"
    },
    {
     "role": "speed controller",
-    "id": "pick-fpvsupplyco-shop-ft-bls60a-4in1-60a-2-6s-blheli-s-esc",
-    "name": "FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (FpvSupplyCo (Shop))",
+    "id": "pick-nis-tech-store-shop-4-in-1-brushless-esc-3-6s-30-5x30-5-m4-b",
+    "name": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (NIS Tech Store (Shop))",
     "qty": 1,
-    "unit_price": 22.99,
+    "unit_price": 31.84,
     "why": "switches the battery current to each motor at the speed the flight controller asks; shipping not stated by the shop: added at checkout"
    },
    {
@@ -158,36 +158,36 @@
   },
   "subassemblies": {
    "lift": {
-    "auw_g": 1873.1,
+    "auw_g": 1568.2,
     "masses_g": {
-     "motor": 230.4,
+     "motor": 586.0,
      "propeller": 36.0,
-     "flight battery": 782.0,
-     "speed controller": 15.0,
+     "flight battery": 326.0,
+     "speed controller": 14.5,
      "frame": 293.9,
      "flight controller": 9.0
     },
-    "hover_thrust_n": 5.395,
-    "max_thrust_need_n": 10.789,
-    "full_thrust_n": 25.552,
-    "full_current_a": 53.4,
-    "hover_throttle": 0.426,
-    "battery_power_w": 495.3,
-    "peak_current_a": 225.1,
+    "hover_thrust_n": 5.009,
+    "max_thrust_need_n": 10.018,
+    "full_thrust_n": 13.014,
+    "full_current_a": 17.29,
+    "hover_throttle": 0.616,
+    "battery_power_w": 412.6,
+    "peak_current_a": 73.0,
     "pitch_in": 4.5,
-    "kv": 800.0,
+    "kv": 500.0,
     "ct_low": 0.0781,
     "cp_high": 0.047,
-    "sized_for_g": 2200.4,
-    "thrust_to_weight": 4.737,
-    "flight_time_min": 15.1,
-    "peak_c_rate": 32.16,
+    "sized_for_g": 2043.2,
+    "thrust_to_weight": 2.598,
+    "flight_time_min": 15.5,
+    "peak_c_rate": 12.17,
     "min_wheelbase_mm": 395.1,
     "motors_tried": 1,
     "propeller_in": 10,
     "cells": 6,
     "pack_voltage_v": 22.200000000000003,
-    "lift_cost_usd": 341.52
+    "lift_cost_usd": 338.57
    },
    "navigation": {},
    "gripper": {
@@ -275,7 +275,7 @@
     "label": "Total cost",
     "words": "500 dollars",
     "rule": "<= 500 USD",
-    "measured": 376.85,
+    "measured": 373.9,
     "unit": "USD",
     "by": "the whole bill of materials",
     "ok": true,
@@ -288,7 +288,7 @@
     "rule": ">= 0.2 kg",
     "measured": 0.2,
     "unit": "kg",
-    "by": "carried in the all-up mass (1873.1 g) at thrust-to-weight 4.737; held by a 5.12 N grip",
+    "by": "carried in the all-up mass (1568.2 g) at thrust-to-weight 2.598; held by a 5.12 N grip",
     "ok": true,
     "source": "rules"
    },
@@ -297,7 +297,7 @@
     "label": "Battery runtime",
     "words": "for 15 minutes",
     "rule": ">= 0.25 h",
-    "measured": 0.2517,
+    "measured": 0.2583,
     "unit": "h",
     "by": "hover flight time from the flight battery's stated capacity, landing with the reserve (battery_runtime_power)",
     "ok": true,
@@ -319,7 +319,7 @@
     "label": "Function: lift",
     "words": "holds the build up in the air with its own rotors and flies it",
     "rule": "a part that does it, passing its checks",
-    "measured": "RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop)), Gemfan 1045 Propeller CW CCW (Dronehint.com (Shop))",
+    "measured": "MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon), Gemfan 1045 Propeller CW CCW (Dronehint.com (Shop))",
     "unit": "",
     "by": "lift",
     "ok": true,
@@ -366,25 +366,26 @@
     "what": "the battery plugs into the speed controller's power lead",
     "a": "flight battery",
     "b": "speed controller",
-    "a_part": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))",
-    "b_part": "FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (FpvSupplyCo (Shop))",
+    "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
+    "b_part": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC for RC FP (NIS Tech Store (Shop))",
     "a_values": [
-     "xt90"
+     "xt60"
     ],
-    "b_values": [],
+    "b_values": [
+     "xt60"
+    ],
     "key": "connector",
-    "status": "not shown",
-    "note": "speed controller listing does not state its connector; check it matches before buying"
+    "status": "fits"
    },
    {
     "rule": "battery-in-frame",
     "what": "the battery is no larger than the frame is made to take",
     "a": "flight battery",
     "b": "frame",
-    "a_part": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))",
+    "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
     "b_part": "DarwinFPV X10 Long Range FPV Drone Frame (DarwinFPV - Official Store (Shop))",
     "a_values": [
-     7000.0
+     6000.0
     ],
     "b_values": [
      8000.0
@@ -398,7 +399,7 @@
     "a": "flight controller",
     "b": "speed controller",
     "a_part": "MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot (RoboFusion (Shop))",
-    "b_part": "FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (FpvSupplyCo (Shop))",
+    "b_part": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC for RC FP (NIS Tech Store (Shop))",
     "a_values": [
      30.5
     ],
@@ -413,24 +414,8 @@
     "what": "the board is rated for the battery's voltage",
     "a": "flight battery",
     "b": "motor",
-    "a_part": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))",
-    "b_part": "RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop))",
-    "a_values": [
-     6.0
-    ],
-    "b_values": [
-     6.0
-    ],
-    "key": "cells_max",
-    "status": "fits"
-   },
-   {
-    "rule": "pack-voltage",
-    "what": "the board is rated for the battery's voltage",
-    "a": "flight battery",
-    "b": "speed controller",
-    "a_part": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))",
-    "b_part": "FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (FpvSupplyCo (Shop))",
+    "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
+    "b_part": "MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor for 9-11Inch FP (Amazon)",
     "a_values": [
      6.0
     ],
@@ -445,8 +430,24 @@
     "what": "the board is rated for the battery's voltage",
     "a": "flight battery",
     "b": "flight controller",
-    "a_part": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))",
+    "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
     "b_part": "MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot (RoboFusion (Shop))",
+    "a_values": [
+     6.0
+    ],
+    "b_values": [
+     6.0
+    ],
+    "key": "cells_max",
+    "status": "fits"
+   },
+   {
+    "rule": "pack-voltage",
+    "what": "the board is rated for the battery's voltage",
+    "a": "flight battery",
+    "b": "speed controller",
+    "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
+    "b_part": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC for RC FP (NIS Tech Store (Shop))",
     "a_values": [
      6.0
     ],
@@ -461,7 +462,7 @@
     "what": "the charger balances every cell of the battery",
     "a": "flight battery",
     "b": "battery charger",
-    "a_part": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))",
+    "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
     "b_part": "ISDT E625 6 Channels Lipo Battery Charger Discharger DC USB C Smart Ch (ISDT Shop (Shop))",
     "a_values": [
      6.0
@@ -514,7 +515,7 @@
     "severity": "info",
     "sub": "lift",
     "part": null,
-    "detail": "flight time 15.1 min against 15 min asked"
+    "detail": "flight time 15.5 min against 15 min asked"
    }
   ],
   "verification": {
@@ -524,7 +525,7 @@
      "requirements": "not run",
      "sizing": "pass",
      "parts": "pass",
-     "fit": "warn",
+     "fit": "pass",
      "electrical": "pass",
      "mechanical": "not run",
      "firmware": "not run",
@@ -596,14 +597,14 @@
  "bom": [
   {
    "ref": "motor",
-   "name": "RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop))",
+   "name": "MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon)",
    "qty": 4,
-   "unit_price": 29.99,
-   "mass_g": 57.6,
-   "source": "https://pyrodrone.com/products/rcinpower-ex2809-plus-800kv-4-6s-brushless-cinelifter-motors?variant=40981433450539&_gsid=CMYpxxWyxqAU&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 31.19,
+   "mass_g": 146.5,
+   "source": "https://www.amazon.com/dp/B0DC9SBPGR",
    "kind": "buy",
-   "note": "spins a propeller; four of them hold the build up and steer it; shipping not stated by the shop: added at checkout",
-   "total": 119.96
+   "note": "spins a propeller; four of them hold the build up and steer it",
+   "total": 124.76
   },
   {
    "ref": "propeller",
@@ -618,25 +619,25 @@
   },
   {
    "ref": "flight battery",
-   "name": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))",
+   "name": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug (OntProduct (Shop))",
    "qty": 1,
-   "unit_price": 84.99,
-   "mass_g": 782.0,
-   "source": "https://hrb-power.com/products/hrb-6s-22-2v-7000mah-100c-xt90-graphene-lipo-battery?variant=45465151111360&_gsid=cZors7EtwFss&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 68.39,
+   "mass_g": 326.0,
+   "source": "https://ontproduct.com/products/22-2v-6000mah-65c-6s-lipo-battery-xt60-plug-for-rc-drone?variant=49120643383521&_gsid=Ld4aQhhfZ19y&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "stores the energy for the flight; shipping not stated by the shop: added at checkout",
-   "total": 84.99
+   "total": 68.39
   },
   {
    "ref": "speed controller",
-   "name": "FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (FpvSupplyCo (Shop))",
+   "name": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (NIS Tech Store (Shop))",
    "qty": 1,
-   "unit_price": 22.99,
-   "mass_g": 15.0,
-   "source": "https://fpvsupplyco.com/products/ft-bls60a-4in1-esc-60a-burst-65a-2-6s-blheli_s-for-fpv-drone?variant=46102243049645&_gsid=zAjJMF1b28Mk&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 31.84,
+   "mass_g": 14.5,
+   "source": "https://nis-store.com/products/4-in-1-brushless-esc-3-6s-30-5x30-5-m4-blheli-s-dshot600-esc-for-rc-fpv?variant=60938748428622&_gsid=AHu9foqpWFgN&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "switches the battery current to each motor at the speed the flight controller asks; shipping not stated by the shop: added at checkout",
-   "total": 22.99
+   "total": 31.84
   },
   {
    "ref": "frame",
@@ -716,12 +717,12 @@
    "total": 43.0
   }
  ],
- "cost_usd": 376.85,
+ "cost_usd": 373.9,
  "checks": [
   {
    "id": "SEL-LIFT",
    "ok": true,
-   "message": "10 in propellers on 6S: thrust-to-weight 4.737, hover throttle 0.426, flight time 15.1 min, all-up mass 1873.1 g",
+   "message": "10 in propellers on 6S: thrust-to-weight 2.598, hover throttle 0.616, flight time 15.5 min, all-up mass 1568.2 g",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -730,10 +731,10 @@
   },
   {
    "id": "SEL-FIT-BATTERY-LEAD-1",
-   "ok": false,
-   "message": "the battery plugs into the speed controller's power lead: flight battery ['xt90'] / speed controller not stated (speed controller listing does not state its connector; check it matches before buying)",
+   "ok": true,
+   "message": "the battery plugs into the speed controller's power lead: flight battery ['xt60'] / speed controller ['xt60']",
    "stage": "selection",
-   "severity": "warn",
+   "severity": "info",
    "value": null,
    "limit": null,
    "sub": null
@@ -741,7 +742,7 @@
   {
    "id": "SEL-FIT-BATTERY-IN-FRAME-2",
    "ok": true,
-   "message": "the battery is no larger than the frame is made to take: flight battery [7000.0] / frame [8000.0]",
+   "message": "the battery is no larger than the frame is made to take: flight battery [6000.0] / frame [8000.0]",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -771,7 +772,7 @@
   {
    "id": "SEL-FIT-PACK-VOLTAGE-5",
    "ok": true,
-   "message": "the board is rated for the battery's voltage: flight battery [6.0] / speed controller [6.0]",
+   "message": "the board is rated for the battery's voltage: flight battery [6.0] / flight controller [6.0]",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -781,7 +782,7 @@
   {
    "id": "SEL-FIT-PACK-VOLTAGE-6",
    "ok": true,
-   "message": "the board is rated for the battery's voltage: flight battery [6.0] / flight controller [6.0]",
+   "message": "the board is rated for the battery's voltage: flight battery [6.0] / speed controller [6.0]",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -851,7 +852,7 @@
   {
    "id": "ERC-RUNTIME-1",
    "ok": true,
-   "message": "lift: flight time 15.1 min against 15 min asked",
+   "message": "lift: flight time 15.5 min against 15 min asked",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -860,17 +861,17 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\replay-drone-claw-litter\\renders\\assembly_iso.png",
-  "render_front": "runs\\replay-drone-claw-litter\\renders\\assembly_front.png",
-  "render_top": "runs\\replay-drone-claw-litter\\renders\\assembly_top.png",
-  "render_exploded": "runs\\replay-drone-claw-litter\\renders\\assembly_exploded.png",
-  "report": "runs\\replay-drone-claw-litter\\project_report.pdf",
-  "build_book": "runs\\replay-drone-claw-litter\\manual\\build_book.pdf",
-  "parts": "runs\\replay-drone-claw-litter\\parts.md",
-  "firmware": "runs\\replay-drone-claw-litter\\firmware\\ardupilot.param",
-  "firmware_setup": "runs\\replay-drone-claw-litter\\firmware\\setup.md",
-  "verification": "runs\\replay-drone-claw-litter\\verification.md",
-  "design_review": "runs\\replay-drone-claw-litter\\design_review.md"
+  "render_iso": "runs\\rebuild\\out-drone-claw-litter\\renders\\assembly_iso.png",
+  "render_front": "runs\\rebuild\\out-drone-claw-litter\\renders\\assembly_front.png",
+  "render_top": "runs\\rebuild\\out-drone-claw-litter\\renders\\assembly_top.png",
+  "render_exploded": "runs\\rebuild\\out-drone-claw-litter\\renders\\assembly_exploded.png",
+  "report": "runs\\rebuild\\out-drone-claw-litter\\project_report.pdf",
+  "build_book": "runs\\rebuild\\out-drone-claw-litter\\manual\\build_book.pdf",
+  "parts": "runs\\rebuild\\out-drone-claw-litter\\parts.md",
+  "firmware": "runs\\rebuild\\out-drone-claw-litter\\firmware\\ardupilot.param",
+  "firmware_setup": "runs\\rebuild\\out-drone-claw-litter\\firmware\\setup.md",
+  "verification": "runs\\rebuild\\out-drone-claw-litter\\verification.md",
+  "design_review": "runs\\rebuild\\out-drone-claw-litter\\design_review.md"
  },
  "breakdown": [
   {
@@ -945,11 +946,10 @@
    "name": "controller",
    "block": "controller",
    "purpose": "reads the inputs and drives the outputs; runs the firmware",
-   "origin": "rules: something reads the sensors and drives the motors; model agrees",
+   "origin": "rules: something reads the sensors and drives the motors",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "flight_controller",
    "validation": {
     "status": "not named in the sources read",
     "found": {},
@@ -1006,7 +1006,7 @@
    "part": "speed controller",
    "function": "switches the battery current to each motor",
    "model": "not in the model's list",
-   "validation": "not named in the sources read"
+   "validation": "named in source"
   },
   {
    "subassembly": "lift",
@@ -1014,7 +1014,7 @@
    "part": "flight controller",
    "function": "keeps it level and flies it",
    "model": "not in the model's list",
-   "validation": "not named in the sources read"
+   "validation": "named in source"
   },
   {
    "subassembly": "lift",
@@ -1022,7 +1022,7 @@
    "part": "flight battery",
    "function": "energy for the flight time asked",
    "model": "not in the model's list",
-   "validation": "not named in the sources read"
+   "validation": "named in source"
   },
   {
    "subassembly": "lift",
@@ -1038,7 +1038,7 @@
    "part": "GNSS receiver with compass",
    "function": "position and heading",
    "model": "not in the model's list",
-   "validation": "not named in the sources read"
+   "validation": "named in source"
   },
   {
    "subassembly": "gripper",
@@ -1046,7 +1046,7 @@
    "part": "gripper servo",
    "function": "closes the jaws with the force the object needs",
    "model": "named by the model",
-   "validation": "not named in the sources read"
+   "validation": "named in source"
   },
   {
    "subassembly": "gripper",
@@ -1078,7 +1078,7 @@
    "part": "microcontroller board",
    "function": "the cheapest board with the pins, buses and radio the design needs",
    "model": "named by the model",
-   "validation": "not named in the sources read"
+   "validation": "named in source"
   },
   {
    "subassembly": "power",
@@ -1086,7 +1086,7 @@
    "part": "battery or supply",
    "function": "energy for the runtime, or a wall supply",
    "model": "named by the model",
-   "validation": "not named in the sources read"
+   "validation": "named in source"
   },
   {
    "subassembly": "power",
@@ -1094,7 +1094,7 @@
    "part": "regulator or charger",
    "function": "makes the rails the parts need, charges the battery",
    "model": "not in the model's list",
-   "validation": "not named in the sources read"
+   "validation": "named in source"
   }
  ]
 }

@@ -64,7 +64,7 @@ Mode **replay**.
 ## 8. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera Parts inside: Raspberry Pi Pico (My Store (Shop)) Outdoor: no
+- **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera Parts inside: Outdoor: no
 - **Came back:** { "lid": "screws", "material": "petg", "mount": "feet", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 

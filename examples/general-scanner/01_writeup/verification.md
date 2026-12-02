@@ -5,23 +5,20 @@
 | Sub-assembly | requirements | sizing | parts | fit | electrical | mechanical | firmware | record |
 |---|---|---|---|---|---|---|---|---|
 | camera | - | pass | warn | - | warn | pass | - | - |
-| rotary axis | - | pass | pass | - | warn | - | - | - |
+| rotary axis | - | pass | pass | - | pass | - | - | - |
 | frame or structure | - | - | - | - | - | - | - | - |
 | lighting | - | - | warn | - | pass | - | - | - |
-| controller | - | pass | warn | - | pass | - | - | - |
+| controller | - | pass | warn | - | warn | - | - | - |
 | power | - | pass | pass | warn | pass | - | - | - |
 | electronics enclosure | - | - | - | - | - | - | - | - |
-| button | - | - | pass | - | - | - | - | - |
+| laser_sensor | - | pass | warn | - | pass | - | - | - |
+| start_button | - | - | pass | - | - | - | - | - |
 | (design) | pass | - | - | - | - | warn | pass | pass |
 
 ## camera
 
 - **parts, check:** camera module: its listing states no active ma; 250 was taken (see the assumptions)
 - **electrical, check:** ERC-SUPPLY-RANGE: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (: its listing states no supply voltage; it is wired to the 3.3 V rail: check its page
-
-## rotary axis
-
-- **electrical, check:** ERC-SUPPLY-RANGE: A4988 Stepper Driver (Filastruder (Shop)): its listing states no supply voltage; it is wired to the 12 V rail: check its page
 
 ## lighting
 
@@ -30,11 +27,18 @@
 ## controller
 
 - **parts, check:** controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
+- **electrical, check:** ERC-SUPPLY-RANGE: Raspberry Pi Zero W (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
 
 ## power
 
-- **fit, check:** driver-supply: the motor supply is inside the motor driver's input range: ALITOVE 12V 3A Power Supply Adapter - DC / A4988 Stepper Driver (Filastruder (Shop) (motor driver listing does not state its output_v; check it matches before buying)
+- **fit, check:** driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / DRV8825 Stepper Motor Driver Module 3D P (motor driver listing does not state its output_v; check it matches before buying)
+
+## laser_sensor
+
+- **parts, check:** sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
+- **parts, check:** GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring
 
 ## (design)
 
-- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The vertical purple support structure appears to lack a proper mounting point or connection to the base, making it unstable and likely to fall over.; The yellow circular platform is floating above the blue base without any visible support or attachment mechanism, which would cause it to drop during printing o; The overall proportions are unbalanced; the vertical support is disproportionately tall and thin compared to the base and platform, risking structural failure.; There are no visible mounting holes or alignment features on the base or platform to ensure the components fit together securely.; The design lacks clear separation between functional parts, making it difficult to assemble or disassemble the scanner.
+- **mechanical, check:** REV-HEIGHT-6 PACKS 5V BUCK : 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon): its listing gives 17.3 x 12.2 mm but no height; the box allows 10 mm for it: check it fits under the lid
+- **mechanical, check:** REV-VISION: vision model scored the renders 3/10: The purple vertical arm appears to lack any mounting points or structural connection to the blue base, making it impossible to assemble securely.; The yellow circular platform has no visible support structure or bearing mechanism, which would cause it to wobble or fall off during operation.; The overall proportions are inconsistent; the base is too thick relative to the arm and platform, suggesting poor scaling or design planning.; There are no visible fasteners, brackets, or alignment features between components, indicating a lack of practical assembly strategy.; The internal components (black plate) are not clearly integrated with the outer shell, raising concerns about how the scanner will be enclosed or protected.

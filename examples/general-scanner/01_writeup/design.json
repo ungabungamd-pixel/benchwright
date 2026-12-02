@@ -26,18 +26,18 @@
   "rotary axis": [
    {
     "role": "motor",
-    "id": "live-cloudray-laser-shop-cloudray-40mm-0-42n-m-1-7a-2-phase-nema1",
-    "name": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))",
+    "id": "live-amazon-stepperonline-nema-17-pancake-stepper-motor-1a-17ncm-",
+    "name": "STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body Length (Amazon)",
     "qty": 1,
-    "unit_price": 10.0,
+    "unit_price": 10.5,
     "why": "cheapest stepper (with its driver) giving 0.295 N*cm"
    },
    {
     "role": "motor driver",
-    "id": "live-filastruder-shop-a4988-stepper-driver",
-    "name": "A4988 Stepper Driver (Filastruder (Shop))",
+    "id": "live-diymore-shop-drv8825-stepper-motor-driver-module-3d-printer-",
+    "name": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop))",
     "qty": 1,
-    "unit_price": 1.5,
+    "unit_price": 1.39,
     "why": "drives this motor"
    },
    {
@@ -53,90 +53,100 @@
   "lighting": [
    {
     "role": "LEDs",
-    "id": "live-central-3d-printing-shop-stealthmax-v2-ws2812-7-bit-5050-led",
-    "name": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+    "id": "live-amazon-2pcs-8-leds-ws2812b-5050-rgb-pixel-led-ring-light-dc-",
+    "name": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
     "qty": 1,
-    "unit_price": 1.99,
+    "unit_price": 8.9,
     "why": "8 addressable LEDs"
    }
   ],
   "controller": [
    {
     "role": "controller board",
-    "id": "live-52pi-store-shop-52pi-raspberry-pi-zero-2-w-quad-core-64-bit-",
-    "name": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
+    "id": "live-my-store-shop-raspberry-pi-zero-w",
+    "name": "Raspberry Pi Zero W (My Store (Shop))",
     "qty": 1,
-    "unit_price": 5.09,
+    "unit_price": 8.78,
     "why": "cheapest board with the pins, buses and radio needed"
    },
    {
     "role": "microSD card",
-    "id": "pick-downtown-cellular-shop-kingston-micro-sd-memory-card-32gb",
-    "name": "KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop))",
+    "id": "pick-amazon-micro-sd-card-32gb-high-speed-performance-90mb-s-read",
+    "name": "Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon)",
     "qty": 1,
-    "unit_price": 5.99,
-    "why": "the operating system card; shipping not stated by the shop: added at checkout"
+    "unit_price": 9.99,
+    "why": "the operating system card; Amazon, for one cart: Downtown Cellular (Shop) was $4.00 less (under $10)"
    },
    {
     "role": "camera cable",
-    "id": "pick-pimoroni-ltd-shop-camera-cable-adapter-for-raspberry-pi-4",
-    "name": "Camera Cable Adapter (Pimoroni Ltd (Shop))",
+    "id": "pick-amazon-30cm-11-8inch-raspberry-pi-zero-camera-cable-ribbon-f",
+    "name": "30cm/11.8inch Raspberry Pi Zero Camera Cable Ribbon FFC 11.8 inch Extension Cable Specific Camera Cable 15 Pin 22 Pin (Amazon)",
     "qty": 1,
-    "unit_price": 2.0,
-    "why": "the Zero's smaller camera connector needs its own cable; shipping not stated by the shop: added at checkout"
+    "unit_price": 4.99,
+    "why": "the Zero's smaller camera connector needs its own cable; Amazon, for one cart: Pimoroni Ltd (Shop) was $2.99 less (under $10)"
    },
    {
     "role": "level shifter",
-    "id": "pick-si-tai-electronic-components-store-shop-10pcs-2-channels-iic",
-    "name": "10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (Si Tai Electronic Components Store (Shop))",
+    "id": "pick-amazon-teyleten-robot-4-channels-logic-level-converter-bi-di",
+    "name": "Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon)",
     "qty": 1,
-    "unit_price": 1.18,
-    "why": "lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); shipping not stated by the shop: added at checkout"
+    "unit_price": 6.99,
+    "why": "lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); Amazon, for one cart: Si Tai Electronic Components Store (Shop) was $5.81 less (under $10)"
    },
    {
     "role": "USB cable",
-    "id": "pick-amazon-usb-c-to-usb-a-3-1-gen-2-data-cable-3ft-1-pack-black",
-    "name": "USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon)",
+    "id": "pick-amazon-usb-a-to-micro-usb-cable-micro-usb-charging-cable",
+    "name": "USB-A to Micro USB Cable, Micro USB Charging Cable. (Amazon)",
     "qty": 1,
-    "unit_price": 5.99,
-    "why": "connects the board to a computer to load the firmware"
+    "unit_price": 3.99,
+    "why": "connects the board to a computer to load the firmware; Amazon, for one cart: Yahboom (Shop) was $3.00 less (under $10)"
    }
   ],
   "power": [
    {
     "role": "wall supply",
-    "id": "live-alitove-add-vivid-color-to-life-shop-alitove-12v-3a-power-su",
-    "name": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "id": "live-amazon-12-volt-2a-power-adapter-supply-ac-100-240v-to-dc-12-",
+    "name": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
     "qty": 1,
-    "unit_price": 12.99,
+    "unit_price": 7.9,
     "why": "12 V for the motors; the logic runs from a 5 V buck"
    },
    {
     "role": "DC jack",
-    "id": "pick-firgelli-robots-shop-panel-mount-dc-barrel-jack-5-5-2-5-5-5-",
-    "name": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
+    "id": "pick-amazon-10-pack-dc-power-jack-panel-mount-connector-5-5mm-x-2",
+    "name": "10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon)",
     "qty": 1,
-    "unit_price": 0.5,
-    "why": "the supply plugs in here; shipping not stated by the shop: added at checkout"
+    "unit_price": 5.79,
+    "why": "the supply plugs in here; Amazon, for one cart: Firgelli Robots (Shop) was $5.29 less (under $10)"
    },
    {
     "role": "5 V regulator",
-    "id": "live-addicore-shop-lm2596-step-down-adjustable-dc-dc-switching-bu",
-    "name": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
+    "id": "live-amazon-6-packs-5v-buck-converter-module-5v-30v-to-5v-dc-dc-v",
+    "name": "6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon)",
     "qty": 1,
-    "unit_price": 2.48,
+    "unit_price": 7.98,
     "why": "5 V for the logic from the 12 V supply"
    }
   ],
   "electronics enclosure": [],
-  "button": [
+  "laser_sensor": [
+   {
+    "role": "sensor",
+    "id": "live-zpaxo-shop-gy-530-vl53l0x-tof-laser-ranging-sensor-module",
+    "name": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+    "qty": 1,
+    "unit_price": 4.96,
+    "why": "measures distance"
+   }
+  ],
+  "start_button": [
    {
     "role": "buttons",
-    "id": "live-vetco-electronics-shop-spst-tactile-dome-push-button-momenta",
-    "name": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
-    "qty": 2,
-    "unit_price": 0.69,
-    "why": "2 push buttons"
+    "id": "live-amazon-uxcell-20pcs-grey-tactile-push-button-switch-cap-12x1",
+    "name": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
+    "qty": 1,
+    "unit_price": 6.39,
+    "why": "2 push buttons; 2 used"
    }
   ]
  },
@@ -144,11 +154,11 @@
   "vision": {
    "score": 3,
    "issues": [
-    "The vertical purple support structure appears to lack a proper mounting point or connection to the base, making it unstable and likely to fall over.",
-    "The yellow circular platform is floating above the blue base without any visible support or attachment mechanism, which would cause it to drop during printing o",
-    "The overall proportions are unbalanced; the vertical support is disproportionately tall and thin compared to the base and platform, risking structural failure.",
-    "There are no visible mounting holes or alignment features on the base or platform to ensure the components fit together securely.",
-    "The design lacks clear separation between functional parts, making it difficult to assemble or disassemble the scanner."
+    "The purple vertical arm appears to lack any mounting points or structural connection to the blue base, making it impossible to assemble securely.",
+    "The yellow circular platform has no visible support structure or bearing mechanism, which would cause it to wobble or fall off during operation.",
+    "The overall proportions are inconsistent; the base is too thick relative to the arm and platform, suggesting poor scaling or design planning.",
+    "There are no visible fasteners, brackets, or alignment features between components, indicating a lack of practical assembly strategy.",
+    "The internal components (black plate) are not clearly integrated with the outer shell, raising concerns about how the scanner will be enclosed or protected."
    ]
   },
   "subassemblies": {
@@ -175,12 +185,12 @@
     "led_count": 8
    },
    "controller": {
-    "pins_needed": 6,
+    "pins_needed": 8,
     "adc_needed": 0,
     "wifi": false,
     "ble": false,
     "camera_host": "csi",
-    "controller": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
+    "controller": "Raspberry Pi Zero W (My Store (Shop))",
     "logic_v": 3.3
    },
    "power": {
@@ -190,16 +200,16 @@
      12
     ],
     "peak_ma_by_rail": {
-     "3.3": 250,
+     "3.3": 251.5,
      "5": 880,
-     "12": 1473
+     "12": 706
     },
-    "peak_w": 22.901,
-    "supply_draw_a": 1.985,
+    "peak_w": 13.702,
+    "supply_draw_a": 1.219,
     "wires": [
      {
       "rail_v": 3.3,
-      "amps": 0.25,
+      "amps": 0.252,
       "awg": 28
      },
      {
@@ -209,13 +219,21 @@
      },
      {
       "rail_v": 12.0,
-      "amps": 1.473,
-      "awg": 26
+      "amps": 0.706,
+      "awg": 28
      }
     ]
    },
    "electronics enclosure": {},
-   "button": {}
+   "laser_sensor": {
+    "measures": [
+     "distance"
+    ],
+    "sensing_method": [
+     "laser"
+    ]
+   },
+   "start_button": {}
   },
   "breakdown_items": [
    {
@@ -247,7 +265,11 @@
     "block": "enclosure"
    },
    {
-    "name": "button",
+    "name": "laser_sensor",
+    "block": "sensing"
+   },
+   {
+    "name": "start_button",
     "block": "user_input"
    }
   ],
@@ -361,21 +383,28 @@
     "key": "led_active_ma",
     "value": 20,
     "unit": "mA",
-    "why": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: its listing states no active ma; a small LEDs board",
+    "why": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full: its listing states no active ma; a small LEDs board",
+    "source": ""
+   },
+   {
+    "key": "sensor_active_ma",
+    "value": 1.5,
+    "unit": "mA",
+    "why": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): its listing states no active ma; small digital sensor boards draw about a milliamp measuring",
     "source": ""
    },
    {
     "key": "sbc_active_ma",
     "value": 400,
     "unit": "mA",
-    "why": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
+    "why": "Raspberry Pi Zero W (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
     "source": ""
    },
    {
     "key": "sbc_sleep_ua",
     "value": 150,
     "unit": "A",
-    "why": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "why": "Raspberry Pi Zero W (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
     "source": ""
    }
   ],
@@ -391,16 +420,16 @@
     "lid": "model (agrees with the rules)",
     "ports_face": "model",
     "mount": "model",
-    "vents": "model"
+    "vents": "model (agrees with the rules)"
    }
   },
   "pins": {
-   "board": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
+   "board": "Raspberry Pi Zero W (My Store (Shop))",
    "board_id": "raspberry-pi",
    "pins": [
     {
      "block": "rotary_axis",
-     "device": "A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN",
+     "device": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop)) STEP/DIR/EN",
      "signal": "STEP",
      "pin": "17",
      "bus": "GPIO",
@@ -408,7 +437,7 @@
     },
     {
      "block": "rotary_axis",
-     "device": "A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN",
+     "device": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop)) STEP/DIR/EN",
      "signal": "DIR",
      "pin": "27",
      "bus": "GPIO",
@@ -416,7 +445,7 @@
     },
     {
      "block": "rotary_axis",
-     "device": "A4988 Stepper Driver (Filastruder (Shop)) STEP/DIR/EN",
+     "device": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop)) STEP/DIR/EN",
      "signal": "EN",
      "pin": "22",
      "bus": "GPIO",
@@ -424,15 +453,29 @@
     },
     {
      "block": "illumination",
-     "device": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+     "device": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
      "signal": "signal",
      "pin": "23",
      "bus": "GPIO",
-     "logic_v": 4.0
+     "logic_v": 5.0
+    },
+    {
+     "block": "sensing",
+     "device": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+     "signal": "SDA",
+     "pin": "2",
+     "bus": "I2C (shared)"
+    },
+    {
+     "block": "sensing",
+     "device": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+     "signal": "SCL",
+     "pin": "3",
+     "bus": "I2C (shared)"
     },
     {
      "block": "user_input",
-     "device": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
+     "device": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
      "signal": "button 1",
      "pin": "24",
      "bus": "GPIO",
@@ -440,7 +483,7 @@
     },
     {
      "block": "user_input",
-     "device": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
+     "device": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
      "signal": "button 2",
      "pin": "25",
      "bus": "GPIO",
@@ -468,14 +511,14 @@
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     91.0,
-     91.0,
-     34.0
+     190.4,
+     122.6,
+     35.9
     ],
     "outer_mm": [
-     95.8,
-     95.8,
-     36.4
+     195.2,
+     127.4,
+     38.3
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
@@ -486,7 +529,12 @@
       "d_mm": 7
      },
      {
-      "what": "cable: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+      "what": "cable: 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
+      "face": "front",
+      "d_mm": 7
+     },
+     {
+      "what": "cable: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
       "face": "front",
       "d_mm": 7
      },
@@ -499,14 +547,14 @@
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
     "step_file": "runs\\replay-general-scanner\\cad\\enclosure_box.step",
     "stl_file": "runs\\replay-general-scanner\\cad\\enclosure_box.stl",
-    "volume_cm3": 57.69,
-    "mass_g": 72.1,
-    "price_each": 1.73,
+    "volume_cm3": 119.88,
+    "mass_g": 149.8,
+    "price_each": 3.59,
     "infill": 0.25,
     "bbox_mm": [
-     95.8,
-     95.8,
-     36.4
+     195.2,
+     127.4,
+     38.3
     ],
     "wall_measured_mm": 2.0
    },
@@ -521,7 +569,7 @@
     "pos": [
      0,
      0,
-     36.4
+     38.339999999999996
     ],
     "rot": 0.0,
     "kind": "print",
@@ -531,19 +579,19 @@
      "sub": "rotary axis",
      "role": "motor",
      "case": "simply_supported_center_mass",
-     "length_mm": 91.0,
-     "width_mm": 95.8,
+     "length_mm": 190.4,
+     "width_mm": 127.4,
      "thickness_mm": 3.2
     },
     "step_file": "runs\\replay-general-scanner\\cad\\enclosure_lid.step",
     "stl_file": "runs\\replay-general-scanner\\cad\\enclosure_lid.stl",
-    "volume_cm3": 31.96,
-    "mass_g": 35.6,
-    "price_each": 0.85,
+    "volume_cm3": 83.7,
+    "mass_g": 89.7,
+    "price_each": 2.15,
     "infill": 0.25,
     "bbox_mm": [
-     95.8,
-     95.8,
+     195.2,
+     127.4,
      14.2
     ],
     "wall_measured_mm": 2.4
@@ -559,7 +607,7 @@
     "pos": [
      0,
      0,
-     48.2
+     50.14
     ],
     "rot": 0.0,
     "kind": "print",
@@ -590,24 +638,24 @@
     "color": "#9b51e0",
     "pos": [
      0,
-     -48.9,
+     -64.68,
      0
     ],
     "rot": 0.0,
     "kind": "print",
-    "distance_mm": 87.9,
-    "camera_height_mm": 99.6,
+    "distance_mm": 103.7,
+    "camera_height_mm": 101.5,
     "reach_mm": 45.0,
     "step_file": "runs\\replay-general-scanner\\cad\\camera_tower.step",
     "stl_file": "runs\\replay-general-scanner\\cad\\camera_tower.stl",
-    "volume_cm3": 43.38,
-    "mass_g": 31.2,
+    "volume_cm3": 43.73,
+    "mass_g": 31.5,
     "price_each": 0.75,
     "infill": 0.25,
     "bbox_mm": [
      50.0,
      48.0,
-     119.6
+     121.5
     ],
     "wall_measured_mm": 6.0
    }
@@ -630,7 +678,7 @@
     "label": "Function: rotary axis",
     "words": "turns a load to a position or at a speed",
     "rule": "a part that does it, passing its checks",
-    "measured": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), A4988 Stepper Driver (Filastruder (Shop))",
+    "measured": "STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body Length (Amazon), DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop))",
     "unit": "",
     "by": "rotary_axis",
     "ok": true,
@@ -652,18 +700,29 @@
     "label": "Function: lighting",
     "words": "lights the subject or the room",
     "rule": "a part that does it, passing its checks",
-    "measured": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+    "measured": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
     "unit": "",
     "by": "illumination",
     "ok": true,
     "source": "breakdown"
    },
    {
-    "id": "FUNC-BUTTON",
-    "label": "Function: button",
-    "words": "lets the user start the scan and trigger the camera shutter.",
+    "id": "FUNC-LASER_SENSOR",
+    "label": "Function: laser_sensor",
+    "words": "measures the distance to the object's surface to calculate depth for each pixel.",
     "rule": "a part that does it, passing its checks",
-    "measured": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
+    "measured": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+    "unit": "",
+    "by": "sensing",
+    "ok": true,
+    "source": "breakdown"
+   },
+   {
+    "id": "FUNC-START_BUTTON",
+    "label": "Function: start_button",
+    "words": "lets the user start, stop, or zero the scanning process.",
+    "rule": "a part that does it, passing its checks",
+    "measured": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
     "unit": "",
     "by": "user_input",
     "ok": true,
@@ -677,8 +736,8 @@
     "what": "the motor supply is inside the motor driver's input range",
     "a": "wall supply",
     "b": "motor driver",
-    "a_part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
-    "b_part": "A4988 Stepper Driver (Filastruder (Shop))",
+    "a_part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T (Amazon)",
+    "b_part": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepSti (DIYMORE (Shop))",
     "a_values": [
      12.0
     ],
@@ -701,11 +760,11 @@
    {
     "id": "ERC-SUPPLY-RANGE",
     "what": "every part runs on a rail inside the supply range its listing states",
-    "ok": false,
-    "severity": "warn",
+    "ok": true,
+    "severity": "info",
     "sub": "rotary axis",
-    "part": "A4988 Stepper Driver (Filastruder (Shop))",
-    "detail": "A4988 Stepper Driver (Filastruder (Shop)): its listing states no supply voltage; it is wired to the 12 V rail: check its page"
+    "part": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop))",
+    "detail": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepR: on the 12 V rail; its listing states motor supply up to 45 V"
    },
    {
     "id": "ERC-SUPPLY-RANGE",
@@ -713,17 +772,26 @@
     "ok": true,
     "severity": "info",
     "sub": "lighting",
-    "part": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
-    "detail": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: on the 5 V rail; its listing states 4-7 V"
+    "part": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
+    "detail": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full: on the 5 V rail; its listing states 5-5 V"
+   },
+   {
+    "id": "ERC-SUPPLY-RANGE",
+    "what": "every part runs on a rail inside the supply range its listing states",
+    "ok": false,
+    "severity": "warn",
+    "sub": "controller",
+    "part": "Raspberry Pi Zero W (My Store (Shop))",
+    "detail": "Raspberry Pi Zero W (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page"
    },
    {
     "id": "ERC-SUPPLY-RANGE",
     "what": "every part runs on a rail inside the supply range its listing states",
     "ok": true,
     "severity": "info",
-    "sub": "controller",
-    "part": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
-    "detail": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: on the 5 V rail; its listing states 5 V"
+    "sub": "laser_sensor",
+    "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+    "detail": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): on the 3.3 V rail; its listing states 3.3-5 V"
    },
    {
     "id": "ERC-RAIL-CURRENT",
@@ -731,8 +799,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
-    "detail": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 T: 1.99 A peak against 3 A x 0.8"
+    "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
+    "detail": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.22 A peak against 2 A x 0.8"
    },
    {
     "id": "ERC-RAIL-CURRENT",
@@ -740,8 +808,17 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
-    "detail": "LM2596 Step-Down Adjustable DC-DC Switching Buck C: 1.13 A on the low rails against 3 A x 0.8"
+    "part": "6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon)",
+    "detail": "6 Packs 5V Buck Converter Module, 5V-30V to 5V DC : 1.13 A on the low rails against 3 A x 0.8"
+   },
+   {
+    "id": "ERC-LOGIC-HIGH",
+    "what": "a controller pin's high level reaches what a 5 V part reads as high",
+    "ok": true,
+    "severity": "info",
+    "sub": "lighting",
+    "part": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
+    "detail": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full reads high above 3.50 V; a 3.3 V pin gives 3.3 V; a level shifter lifts it"
    },
    {
     "id": "ERC-INDUCTIVE-SWITCH",
@@ -749,8 +826,8 @@
     "ok": true,
     "severity": "info",
     "sub": "rotary axis",
-    "part": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))",
-    "detail": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly"
+    "part": "STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body Length (Amazon)",
+    "detail": "STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar: a driver or switch stage in this sub-assembly"
    },
    {
     "id": "ERC-DRIVER-CURRENT",
@@ -758,8 +835,8 @@
     "ok": true,
     "severity": "info",
     "sub": "rotary axis",
-    "part": "A4988 Stepper Driver (Filastruder (Shop))",
-    "detail": "A4988 Stepper Driver (Filastruder (Shop)): 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1"
+    "part": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop))",
+    "detail": "DRV8825 Stepper Motor Driver Module 3D Printer RAM: 0.75 A against 0.70 A for STEPPERONLINE Nema 17 Pancake Stepper Mo"
    },
    {
     "id": "ERC-PIN-BUDGET",
@@ -768,7 +845,16 @@
     "severity": "info",
     "sub": "controller",
     "part": null,
-    "detail": "6 signals, each on its own pin of the 52Pi Raspberry Pi Zero 2 W Quad-core 64-"
+    "detail": "8 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop))"
+   },
+   {
+    "id": "ERC-I2C-ADDRESS",
+    "what": "no two parts on one I2C bus answer at the same address",
+    "ok": true,
+    "severity": "info",
+    "sub": "laser_sensor",
+    "part": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+    "detail": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) at 0x29"
    },
    {
     "id": "ERC-CONNECTOR-CURRENT",
@@ -776,8 +862,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
-    "detail": "ALITOVE 12V 3A Power Supply Adapter - DC: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A"
+    "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
+    "detail": "12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.22 A"
    },
    {
     "id": "ERC-CONNECTOR-CURRENT",
@@ -785,8 +871,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
-    "detail": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A"
+    "part": "10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon)",
+    "detail": "10 Pack DC Power Jack Panel Mount Connec: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.22 A"
    },
    {
     "id": "ERC-WIRE-GAUGE",
@@ -813,7 +899,7 @@
     "severity": "info",
     "sub": "power",
     "part": null,
-    "detail": "12 V rail, 1.47 A peak: 26 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
+    "detail": "12 V rail, 0.71 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))"
    }
   ],
   "verification": {
@@ -834,7 +920,7 @@
      "sizing": "pass",
      "parts": "pass",
      "fit": "not run",
-     "electrical": "warn",
+     "electrical": "pass",
      "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
@@ -864,7 +950,7 @@
      "sizing": "pass",
      "parts": "warn",
      "fit": "not run",
-     "electrical": "pass",
+     "electrical": "warn",
      "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
@@ -889,7 +975,17 @@
      "firmware": "not run",
      "record": "not run"
     },
-    "button": {
+    "laser_sensor": {
+     "requirements": "not run",
+     "sizing": "pass",
+     "parts": "warn",
+     "fit": "not run",
+     "electrical": "pass",
+     "mechanical": "not run",
+     "firmware": "not run",
+     "record": "not run"
+    },
+    "start_button": {
      "requirements": "not run",
      "sizing": "not run",
      "parts": "pass",
@@ -926,25 +1022,25 @@
   },
   {
    "ref": "motor",
-   "name": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))",
+   "name": "STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body Length (Amazon)",
    "qty": 1,
-   "unit_price": 10.0,
-   "mass_g": 300.0,
-   "source": "https://www.cloudraylaser.com/products/cloudray-40mm-0-42n-m-1-7a-2-phase-nema17-open-loop-stepper-motor-with-4-lead-cable?variant=40948984381601&_gsid=KyjBSFkgf9yu&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 10.5,
+   "mass_g": 180.0,
+   "source": "https://www.amazon.com/dp/B0B93PNYCP",
    "kind": "buy",
    "note": "cheapest stepper (with its driver) giving 0.295 N*cm",
-   "total": 10.0
+   "total": 10.5
   },
   {
    "ref": "motor driver",
-   "name": "A4988 Stepper Driver (Filastruder (Shop))",
+   "name": "DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop))",
    "qty": 1,
-   "unit_price": 1.5,
+   "unit_price": 1.39,
    "mass_g": 0.0,
-   "source": "https://www.filastruder.com/products/a4988-stepper-driver?variant=33231174927&_gsid=VDUtxDDVNmir&utm_source=shopify&utm_medium=catalog",
+   "source": "https://www.diymore.cc/products/drv8825-stepper-motor-driver-module-3d-printer-ramps1-4-reprap-stepstick-for-arduino-8-2-45v-built-in-regulator-a4988-diy-kit-1?variant=31550389157959&_gsid=STgcpvFp26nh&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "drives this motor",
-   "total": 1.5
+   "total": 1.39
   },
   {
    "ref": "bearing",
@@ -959,135 +1055,146 @@
   },
   {
    "ref": "LEDs",
-   "name": "Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers (Central 3D Printing (Shop))",
+   "name": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
    "qty": 1,
-   "unit_price": 1.99,
+   "unit_price": 8.9,
    "mass_g": 0.0,
-   "source": "https://central3dprinting.com/products/stealthmax-v2-ws2812-7-bit-5050-led-rgb-ring-with-integrated-drivers?variant=46419457310976&_gsid=eqyQZbyruVon&utm_source=shopify&utm_medium=catalog",
+   "source": "https://www.amazon.com/dp/B0BY8ZP214",
    "kind": "buy",
    "note": "8 addressable LEDs",
-   "total": 1.99
+   "total": 8.9
   },
   {
    "ref": "controller board",
-   "name": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop))",
+   "name": "Raspberry Pi Zero W (My Store (Shop))",
    "qty": 1,
-   "unit_price": 5.09,
+   "unit_price": 8.78,
    "mass_g": 0.0,
-   "source": "https://52pi.com/products/raspberry-pi-zero-2-w-quad-core-64-bit-cortex-a53-bluetooth-ble-wifi?variant=42536774598808&_gsid=6rVsHbJYhSGb&utm_source=shopify&utm_medium=catalog",
+   "source": "https://www.dewbriar.com/products/raspberry-pi-zero-w?variant=54158618526014&_gsid=6rVsHbJYhSGb&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "cheapest board with the pins, buses and radio needed",
-   "total": 5.09
+   "total": 8.78
   },
   {
    "ref": "microSD card",
-   "name": "KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop))",
+   "name": "Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon)",
    "qty": 1,
-   "unit_price": 5.99,
-   "mass_g": 0.0,
-   "source": "https://downtowncellular.com/products/kingston-micro-sd-memory-card-32gb?variant=45228820955322&_gsid=iLGYJXMpVyuj&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 9.99,
+   "mass_g": 7.0,
+   "source": "https://www.amazon.com/dp/B0HQWYKMTN",
    "kind": "run",
-   "note": "the operating system card; shipping not stated by the shop: added at checkout",
-   "total": 5.99
+   "note": "the operating system card; Amazon, for one cart: Downtown Cellular (Shop) was $4.00 less (under $10)",
+   "total": 9.99
   },
   {
    "ref": "camera cable",
-   "name": "Camera Cable Adapter (Pimoroni Ltd (Shop))",
+   "name": "30cm/11.8inch Raspberry Pi Zero Camera Cable Ribbon FFC 11.8 inch Extension Cable Specific Camera Cable 15 Pin 22 Pin (Amazon)",
    "qty": 1,
-   "unit_price": 2.0,
+   "unit_price": 4.99,
    "mass_g": 0.0,
-   "source": "https://shop.pimoroni.com/products/camera-cable-adapter?variant=3031293263882&_gsid=zUujFfSJ9egv&utm_source=shopify&utm_medium=catalog",
+   "source": "https://www.amazon.com/dp/B07H3L3LM2",
    "kind": "buy",
-   "note": "the Zero's smaller camera connector needs its own cable; shipping not stated by the shop: added at checkout",
-   "total": 2.0
+   "note": "the Zero's smaller camera connector needs its own cable; Amazon, for one cart: Pimoroni Ltd (Shop) was $2.99 less (under $10)",
+   "total": 4.99
   },
   {
    "ref": "level shifter",
-   "name": "10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3.3V to 5V Shifter (Si Tai Electronic Components Store (Shop))",
+   "name": "Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon)",
    "qty": 1,
-   "unit_price": 1.18,
-   "mass_g": 0.0,
-   "source": "https://www.hengtaiyi.net/products/1005006316867573?variant=42102379085895&_gsid=adFFbn7Wg728&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 6.99,
+   "mass_g": 10.0,
+   "source": "https://www.amazon.com/dp/B0CKCQDH7N",
    "kind": "buy",
-   "note": "lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); shipping not stated by the shop: added at checkout",
-   "total": 1.18
+   "note": "lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); Amazon, for one cart: Si Tai Electronic Components Store (Shop) was $5.81 less (under $10)",
+   "total": 6.99
   },
   {
    "ref": "USB cable",
-   "name": "USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon)",
+   "name": "USB-A to Micro USB Cable, Micro USB Charging Cable. (Amazon)",
    "qty": 1,
-   "unit_price": 5.99,
-   "mass_g": 30.0,
-   "source": "https://www.amazon.com/dp/B08NXJKNNL",
+   "unit_price": 3.99,
+   "mass_g": 22.68,
+   "source": "https://www.amazon.com/dp/B0GHS9YWZV",
    "kind": "run",
-   "note": "connects the board to a computer to load the firmware",
-   "total": 5.99
+   "note": "connects the board to a computer to load the firmware; Amazon, for one cart: Yahboom (Shop) was $3.00 less (under $10)",
+   "total": 3.99
   },
   {
    "ref": "wall supply",
-   "name": "ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+   "name": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",
    "qty": 1,
-   "unit_price": 12.99,
-   "mass_g": 140.613635,
-   "source": "https://alitove.com/products/alitove-12v-3a-power-supply-adapter-dc-12v-10-tips?variant=47145202417975&_gsid=RuKp1vjk9r3T&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 7.9,
+   "mass_g": 90.0,
+   "source": "https://www.amazon.com/dp/B091XSVV1Y",
    "kind": "buy",
    "note": "12 V for the motors; the logic runs from a 5 V buck",
-   "total": 12.99
+   "total": 7.9
   },
   {
    "ref": "DC jack",
-   "name": "Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop))",
+   "name": "10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon)",
    "qty": 1,
-   "unit_price": 0.5,
-   "mass_g": 0.0,
-   "source": "https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 5.79,
+   "mass_g": 8.986799,
+   "source": "https://www.amazon.com/dp/B0FJF32Q87",
    "kind": "buy",
-   "note": "the supply plugs in here; shipping not stated by the shop: added at checkout",
-   "total": 0.5
+   "note": "the supply plugs in here; Amazon, for one cart: Firgelli Robots (Shop) was $5.29 less (under $10)",
+   "total": 5.79
   },
   {
    "ref": "5 V regulator",
-   "name": "LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop))",
+   "name": "6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon)",
    "qty": 1,
-   "unit_price": 2.48,
-   "mass_g": 0.0,
-   "source": "https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 7.98,
+   "mass_g": 12.0,
+   "source": "https://www.amazon.com/dp/B0GHRPDKHW",
    "kind": "buy",
    "note": "5 V for the logic from the 12 V supply",
-   "total": 2.48
+   "total": 7.98
+  },
+  {
+   "ref": "sensor",
+   "name": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop))",
+   "qty": 1,
+   "unit_price": 4.96,
+   "mass_g": 0.0,
+   "source": "https://zpaxo.com/products/gy-530-vl53l0x-tof-laser-ranging-sensor-module-2?variant=54257706533174&_gsid=FR5WVAYD7FwC&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "measures distance",
+   "total": 4.96
   },
   {
    "ref": "buttons",
-   "name": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
-   "qty": 2,
-   "unit_price": 0.69,
-   "mass_g": 0.0,
-   "source": "https://vetco.net/products/vupn8241_spst_tactile_dome_push_button_momentary_switch_12mm_x_10mm_off_-_on_?variant=42879446253705&_gsid=6vTzLFDC1Zdx&utm_source=shopify&utm_medium=catalog",
+   "name": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
+   "qty": 1,
+   "unit_price": 6.39,
+   "mass_g": 8.0,
+   "source": "https://www.amazon.com/dp/B07PHYNRNT",
    "kind": "buy",
-   "note": "2 push buttons",
-   "total": 1.38
+   "note": "2 push buttons; 2 used",
+   "total": 6.39
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PETG, 72 g)",
+   "name": "printed enclosure box (PETG, 150 g)",
    "qty": 1,
-   "unit_price": 1.73,
-   "mass_g": 72.1,
+   "unit_price": 3.59,
+   "mass_g": 149.8,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.73
+   "total": 3.59
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PETG, 36 g)",
+   "name": "printed enclosure lid (PETG, 90 g)",
    "qty": 1,
-   "unit_price": 0.85,
-   "mass_g": 35.6,
+   "unit_price": 2.15,
+   "mass_g": 89.7,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.85
+   "total": 2.15
   },
   {
    "ref": "platter",
@@ -1102,10 +1209,10 @@
   },
   {
    "ref": "camera_tower",
-   "name": "printed camera arm and column (PETG, 31 g)",
+   "name": "printed camera arm and column (PETG, 32 g)",
    "qty": 1,
    "unit_price": 0.75,
-   "mass_g": 31.2,
+   "mass_g": 31.5,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
@@ -1145,7 +1252,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 65.75,
+ "cost_usd": 104.37,
  "checks": [
   {
    "id": "SEL-CAMERA-DETAIL",
@@ -1160,7 +1267,7 @@
   {
    "id": "SEL-ROTARY-AXIS-TORQUE",
    "ok": true,
-   "message": "rotary axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)) meets the 0.295 N*cm need (worked-out 0.148 N*cm x 2)",
+   "message": "rotary axis: STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body Length (Amazon) meets the 0.295 N*cm need (worked-out 0.148 N*cm x 2)",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -1168,9 +1275,39 @@
    "sub": "rotary axis"
   },
   {
+   "id": "IO-GY-530-VL53L0X-TOF-LAS",
+   "ok": false,
+   "message": "GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring",
+   "stage": "selection",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": "laser_sensor"
+  },
+  {
+   "id": "SEL-LASER-SENSOR-METHOD",
+   "ok": true,
+   "message": "laser_sensor: senses by laser, as the function says",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": "laser_sensor"
+  },
+  {
+   "id": "SEL-LASER-SENSOR-COVER",
+   "ok": true,
+   "message": "laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) measure distance",
+   "stage": "selection",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": "laser_sensor"
+  },
+  {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop)): 6 GPIO and 0 ADC needed",
+   "message": "Raspberry Pi Zero W (My Store (Shop)): 8 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -1180,7 +1317,7 @@
   {
    "id": "SEL-POWER",
    "ok": true,
-   "message": "wall supply for 22.9 W peak",
+   "message": "wall supply for 13.7 W peak",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -1198,9 +1335,19 @@
    "sub": null
   },
   {
+   "id": "REV-HEIGHT-6 PACKS 5V BUCK ",
+   "ok": false,
+   "message": "6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon): its listing gives 17.3 x 12.2 mm but no height; the box allows 10 mm for it: check it fits under the lid",
+   "stage": "housing",
+   "severity": "warn",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 95.8 x 95.8 x 36.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 195.2 x 127.4 x 38.3 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1230,7 +1377,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 95.8 x 95.8 x 14.2 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 195.2 x 127.4 x 14.2 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1290,7 +1437,7 @@
   {
    "id": "REV-BED-CAMERA_TOWER",
    "ok": true,
-   "message": "printed camera arm and column: 50 x 48 x 119.6 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed camera arm and column: 50 x 48 x 121.5 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1360,7 +1507,7 @@
   {
    "id": "REV-VIB-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: first natural frequency 44.1 Hz carrying Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1 (300 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz",
+   "message": "printed enclosure lid: first natural frequency 20 Hz carrying STEPPERONLINE Nema 17 Pancake Stepper Mo (180 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1370,7 +1517,7 @@
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 3/10: The vertical purple support structure appears to lack a proper mounting point or connection to the base, making it unstable and likely to fall over.; The yellow circular platform is floating above the blue base without any visible support or attachment mechanism, which would cause it to drop during printing o; The overall proportions are unbalanced; the vertical support is disproportionately tall and thin compared to the base and platform, risking structural failure.; There are no visible mounting holes or alignment features on the base or platform to ensure the components fit together securely.; The design lacks clear separation between functional parts, making it difficult to assemble or disassemble the scanner.",
+   "message": "vision model scored the renders 3/10: The purple vertical arm appears to lack any mounting points or structural connection to the blue base, making it impossible to assemble securely.; The yellow circular platform has no visible support structure or bearing mechanism, which would cause it to wobble or fall off during operation.; The overall proportions are inconsistent; the base is too thick relative to the arm and platform, suggesting poor scaling or design planning.; There are no visible fasteners, brackets, or alignment features between components, indicating a lack of practical assembly strategy.; The internal components (black plate) are not clearly integrated with the outer shell, raising concerns about how the scanner will be enclosed or protected.",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -1389,10 +1536,10 @@
   },
   {
    "id": "ERC-SUPPLY-RANGE-2",
-   "ok": false,
-   "message": "rotary axis: A4988 Stepper Driver (Filastruder (Shop)): its listing states no supply voltage; it is wired to the 12 V rail: check its page",
+   "ok": true,
+   "message": "rotary axis: DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepR: on the 12 V rail; its listing states motor supply up to 45 V",
    "stage": "electrical",
-   "severity": "warn",
+   "severity": "info",
    "value": null,
    "limit": null,
    "sub": null
@@ -1400,7 +1547,7 @@
   {
    "id": "ERC-SUPPLY-RANGE-3",
    "ok": true,
-   "message": "lighting: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: on the 5 V rail; its listing states 4-7 V",
+   "message": "lighting: 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full: on the 5 V rail; its listing states 5-5 V",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1409,18 +1556,18 @@
   },
   {
    "id": "ERC-SUPPLY-RANGE-4",
-   "ok": true,
-   "message": "controller: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: on the 5 V rail; its listing states 5 V",
+   "ok": false,
+   "message": "controller: Raspberry Pi Zero W (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page",
    "stage": "electrical",
-   "severity": "info",
+   "severity": "warn",
    "value": null,
    "limit": null,
    "sub": null
   },
   {
-   "id": "ERC-RAIL-CURRENT-5",
+   "id": "ERC-SUPPLY-RANGE-5",
    "ok": true,
-   "message": "power: ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 T: 1.99 A peak against 3 A x 0.8",
+   "message": "laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): on the 3.3 V rail; its listing states 3.3-5 V",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1430,7 +1577,7 @@
   {
    "id": "ERC-RAIL-CURRENT-6",
    "ok": true,
-   "message": "power: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 1.13 A on the low rails against 3 A x 0.8",
+   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.22 A peak against 2 A x 0.8",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1438,9 +1585,9 @@
    "sub": null
   },
   {
-   "id": "ERC-INDUCTIVE-SWITCH-7",
+   "id": "ERC-RAIL-CURRENT-7",
    "ok": true,
-   "message": "rotary axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly",
+   "message": "power: 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC : 1.13 A on the low rails against 3 A x 0.8",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1448,9 +1595,9 @@
    "sub": null
   },
   {
-   "id": "ERC-DRIVER-CURRENT-8",
+   "id": "ERC-LOGIC-HIGH-8",
    "ok": true,
-   "message": "rotary axis: A4988 Stepper Driver (Filastruder (Shop)): 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
+   "message": "lighting: 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full reads high above 3.50 V; a 3.3 V pin gives 3.3 V; a level shifter lifts it",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1458,9 +1605,9 @@
    "sub": null
   },
   {
-   "id": "ERC-PIN-BUDGET-9",
+   "id": "ERC-INDUCTIVE-SWITCH-9",
    "ok": true,
-   "message": "controller: 6 signals, each on its own pin of the 52Pi Raspberry Pi Zero 2 W Quad-core 64-",
+   "message": "rotary axis: STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar: a driver or switch stage in this sub-assembly",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1468,9 +1615,9 @@
    "sub": null
   },
   {
-   "id": "ERC-CONNECTOR-CURRENT-10",
+   "id": "ERC-DRIVER-CURRENT-10",
    "ok": true,
-   "message": "power: ALITOVE 12V 3A Power Supply Adapter - DC: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A",
+   "message": "rotary axis: DRV8825 Stepper Motor Driver Module 3D Printer RAM: 0.75 A against 0.70 A for STEPPERONLINE Nema 17 Pancake Stepper Mo",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1478,9 +1625,9 @@
    "sub": null
   },
   {
-   "id": "ERC-CONNECTOR-CURRENT-11",
+   "id": "ERC-PIN-BUDGET-11",
    "ok": true,
-   "message": "power: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.99 A",
+   "message": "controller: 8 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop))",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1488,7 +1635,37 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-12",
+   "id": "ERC-I2C-ADDRESS-12",
+   "ok": true,
+   "message": "laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) at 0x29",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-13",
+   "ok": true,
+   "message": "power: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.22 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-CONNECTOR-CURRENT-14",
+   "ok": true,
+   "message": "power: 10 Pack DC Power Jack Panel Mount Connec: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.22 A",
+   "stage": "electrical",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "ERC-WIRE-GAUGE-15",
    "ok": true,
    "message": "power: 3.3 V rail, 0.25 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1498,7 +1675,7 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-13",
+   "id": "ERC-WIRE-GAUGE-16",
    "ok": true,
    "message": "power: 5 V rail, 0.88 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1508,9 +1685,9 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-14",
+   "id": "ERC-WIRE-GAUGE-17",
    "ok": true,
-   "message": "power: 12 V rail, 1.47 A peak: 26 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
+   "message": "power: 12 V rail, 0.71 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1645,7 +1822,7 @@
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "pc",
+   "model_name": "microcontroller",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1667,11 +1844,10 @@
    "name": "power",
    "block": "power",
    "purpose": "supplies every rail for as long as the request asks",
-   "origin": "rules: the electronics need a supply; model agrees",
+   "origin": "rules: the electronics need a supply",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "battery",
    "validation": {
     "status": "named in source",
     "found": {
@@ -1711,9 +1887,9 @@
    }
   },
   {
-   "name": "button",
-   "block": "user_input",
-   "purpose": "lets the user start the scan and trigger the camera shutter.",
+   "name": "laser_sensor",
+   "block": "sensing",
+   "purpose": "measures the distance to the object's surface to calculate depth for each pixel.",
    "origin": "model (a source names it)",
    "required": false,
    "shape": null,
@@ -1722,12 +1898,45 @@
     "status": "named in source",
     "found": {
      "https://en.wikipedia.org/wiki/3D_scanning": [
-      "control"
+      "sensor",
+      "laser"
+     ]
+    },
+    "terms": [
+     "sensor",
+     "laser"
+    ]
+   },
+   "args": {
+    "measures": {
+     "value": [
+      "distance"
+     ],
+     "source": "estimate",
+     "words": ""
+    }
+   }
+  },
+  {
+   "name": "start_button",
+   "block": "user_input",
+   "purpose": "lets the user start, stop, or zero the scanning process.",
+   "origin": "model (a source names it)",
+   "required": false,
+   "shape": null,
+   "params": {},
+   "validation": {
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/3D_scanning": [
+      "control",
+      "start"
      ]
     },
     "terms": [
      "button",
-     "control"
+     "control",
+     "start"
     ]
    },
    "args": {}
@@ -1839,7 +2048,15 @@
    "validation": "named in source"
   },
   {
-   "subassembly": "button",
+   "subassembly": "laser_sensor",
+   "block": "sensing",
+   "part": "sensor",
+   "function": "the cheapest sensor that covers the quantity, range and accuracy",
+   "model": "named by the model",
+   "validation": "named in source"
+  },
+  {
+   "subassembly": "start_button",
    "block": "user_input",
    "part": "buttons",
    "function": "one per action",

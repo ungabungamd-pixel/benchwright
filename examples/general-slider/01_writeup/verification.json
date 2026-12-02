@@ -16,7 +16,7 @@
    "sizing": "pass",
    "parts": "pass",
    "fit": "not run",
-   "electrical": "pass",
+   "electrical": "warn",
    "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
@@ -46,7 +46,7 @@
    "sizing": "pass",
    "parts": "warn",
    "fit": "not run",
-   "electrical": "warn",
+   "electrical": "pass",
    "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
@@ -104,9 +104,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "motor driver: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): 5 of 5 requirements proved by the listing",
-     "source": "https://primedgoods.com/products/tmc2209-v2-0-silent-stepper-motor-driver-uart-2-5a-3d-printer?variant=41439288852544&_gsid=UsUaQtj3dACz&utm_source=shopify&utm_medium=catalog",
-     "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))"
+     "detail": "motor driver: Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)): 5 of 5 requirements proved by the listing",
+     "source": "https://openscan.eu/products/schrittmotortreiber-a4988?variant=47917211582809&_gsid=wQ14WvpPSHfW&utm_source=shopify&utm_medium=catalog",
+     "part": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))"
     },
     {
      "ok": true,
@@ -139,9 +139,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "pulley: GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Ge: 5 of 5 requirements proved by the listing",
-     "source": "https://kingroon.com/products/5pcs-gt2-timing-pulley-16-20-tooth-bore-5mm-8mm-width-6mm-7075-aluminium-gear-teeth-wheel?variant=43962260291802&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog",
-     "part": "GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Gear Teeth Wheel (Kingroon 3D (Shop))"
+     "detail": "pulley: GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)): 5 of 5 requirements proved by the listing",
+     "source": "https://www.tinymachines3d.com/products/20-tooth-pulley-for-creality-machines?variant=13704114798627&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog",
+     "part": "GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop))"
     },
     {
      "ok": true,
@@ -153,11 +153,11 @@
    ],
    "electrical": [
     {
-     "ok": true,
-     "severity": "info",
-     "detail": "ERC-SUPPLY-RANGE: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): on the 12 V rail; its listing states 5.5-28 V",
+     "ok": false,
+     "severity": "warn",
+     "detail": "ERC-SUPPLY-RANGE: Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)): its listing states only 3.3 V, its logic level; the motor supply is not stated: check its page takes 12 V",
      "source": "rules/electrical.json",
-     "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))"
+     "part": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))"
     },
     {
      "ok": true,
@@ -169,9 +169,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-DRIVER-CURRENT: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIM: 2.5 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
+     "detail": "ERC-DRIVER-CURRENT: Stepper motor driver A4988 or TMC2208 (OpenScan (S: 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
      "source": "rules/electrical.json",
-     "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))"
+     "part": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))"
     }
    ]
   },
@@ -192,7 +192,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-CONTROLLER: Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
+     "detail": "SEL-CONTROLLER: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 5 GPIO and 0 ADC needed",
      "source": "sizer",
      "part": null
     }
@@ -201,37 +201,30 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "controller board: Raspberry Pi Pico (My Store (Shop)): 3 of 3 requirements proved by the listing",
-     "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
-     "part": "Raspberry Pi Pico (My Store (Shop))"
+     "detail": "controller board: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://www.pfdeal.com/products/uno-r3-official-version-atmega16u2-mega328p-chip-for-arduino-uno-r3-development-board-usb-cable?variant=67984620323122&_gsid=SvqmCPQwXctq&utm_source=shopify&utm_medium=catalog",
+     "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))"
     },
     {
      "ok": false,
      "severity": "warn",
      "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
      "source": "listing",
-     "part": "Raspberry Pi Pico (My Store (Shop))"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "USB cable: Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)): 3 of 3 requirements proved by the listing",
-     "source": "https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog",
-     "part": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))"
+     "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))"
     }
    ],
    "electrical": [
     {
-     "ok": false,
-     "severity": "warn",
-     "detail": "ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V",
      "source": "rules/electrical.json",
-     "part": "Raspberry Pi Pico (My Store (Shop))"
+     "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-PIN-BUDGET: 5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+     "detail": "ERC-PIN-BUDGET: 5 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3",
      "source": "rules/electrical.json",
      "part": null
     }
@@ -274,7 +267,7 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / TMC2209 V2.0 Silent Stepper Driver UART  (motor driver listing does not state its output_v; check it matches before buying)",
+     "detail": "driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / Stepper motor driver A4988 or TMC2208 (O (motor driver listing does not state its output_v; check it matches before buying)",
      "source": "rules/compat.json",
      "part": null
     }
@@ -351,7 +344,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "FUNC-LINEAR-AXIS Function: linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) against a part that does it, passing its checks",
+     "detail": "FUNC-LINEAR-AXIS Function: linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)) against a part that does it, passing its checks",
      "source": "linear_axis",
      "part": null
     },
@@ -372,16 +365,9 @@
    ],
    "mechanical": [
     {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-     "source": "review.py",
-     "part": null
-    },
-    {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -402,7 +388,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -416,7 +402,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
      "source": "review.py",
      "part": null
     },
@@ -523,7 +509,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "firmware for Raspberry Pi Pico (My Store (Shop)): firmware.ino",
+     "detail": "firmware for UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: firmware.ino",
      "source": "electrical.py",
      "part": null
     },

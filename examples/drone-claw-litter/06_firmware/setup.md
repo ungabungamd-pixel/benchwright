@@ -6,8 +6,8 @@ Load `ardupilot.param` into ardupilot (ArduPilot: Mission Planner > Config > Ful
 |---|---|---|
 | FRAME_CLASS | 1 | frame class: 1 quad, 2 hexa, 3 octa (https://ardupilot.org/copter/docs/frame-type-configuration.html) |
 | FRAME_TYPE | 1 | X layout (https://ardupilot.org/copter/docs/frame-type-configuration.html) |
-| BATT_CAPACITY | 7000 | the flight battery's stated capacity, mAh |
-| BATT_LOW_MAH | 1400 | low-battery failsafe at the reserve the flight time was sized with (rules/lift.json usable_fraction) |
+| BATT_CAPACITY | 6000 | the flight battery's stated capacity, mAh |
+| BATT_LOW_MAH | 1200 | low-battery failsafe at the reserve the flight time was sized with (rules/lift.json usable_fraction) |
 | BATT_LOW_VOLT | 21.0 | 3.5 V per cell, the low-voltage failsafe level ArduPilot's battery failsafe page gives for LiPo (https://ardupilot.org/copter/docs/failsafe-battery.html) |
 | BATT_CRT_VOLT | 19.8 | 3.3 V per cell, the critical level from the same page |
 | BATT_FS_LOW_ACT | 2 | low battery: 2 return to launch when it can navigate, else 1 land (https://ardupilot.org/copter/docs/failsafe-battery.html) |
