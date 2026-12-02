@@ -541,9 +541,9 @@ def size_lift(ctx, sub) -> None:
         (p.get("mass_g") or 0) * p["qty"] for s in ctx.subs if s is not sub for p in s["parts"] if not p.get("to_run"))
     lift = Lift(ctx, sub)
     tried = []
+    # every option is explored on every shop: a motor's kv and cell rating are often stated at only one of them, and
+    # a design that closes only on what one shop states fails whenever that shop's listings change
     every = ctx.picker.sources if ctx.picker is not None else None
-    if every and len(every) > 1:
-        ctx.pick_sources = every[:1]                  # explore every option on the first source
     for d_in in _v(R, "prop_sizes_in"):
         for cells in _v(R, "cells"):
             ctx.ledger.emit("note", msg=f"lift: designing for {d_in:g} in propellers on {cells}S")
