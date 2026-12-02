@@ -27,4 +27,4 @@ Read from each part's own data; 'family' or 'not stated' means check that field 
 ## Power
 
 Rails: 3.3 V, 5 V. Peak draw 0.67 W.
-- USB supply: Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop)) (5 V for everything)
+- USB supply: RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/EU/AU) | 15W Charger (RAKwireless Store (Shop)) (5 V for everything)

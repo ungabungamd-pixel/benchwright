@@ -142,10 +142,10 @@
   "start_button": [
    {
     "role": "buttons",
-    "id": "live-amazon-uxcell-20pcs-grey-tactile-push-button-switch-cap-12x1",
-    "name": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
+    "id": "live-amazon-uxcell-20-pcs-momentary-tact-tactile-push-button-swit",
+    "name": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
     "qty": 1,
-    "unit_price": 6.39,
+    "unit_price": 6.49,
     "why": "2 push buttons; 2 used"
    }
   ]
@@ -475,7 +475,7 @@
     },
     {
      "block": "user_input",
-     "device": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
+     "device": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
      "signal": "button 1",
      "pin": "24",
      "bus": "GPIO",
@@ -483,7 +483,7 @@
     },
     {
      "block": "user_input",
-     "device": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
+     "device": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
      "signal": "button 2",
      "pin": "25",
      "bus": "GPIO",
@@ -545,8 +545,8 @@
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "runs\\replay-general-scanner\\cad\\enclosure_box.step",
-    "stl_file": "runs\\replay-general-scanner\\cad\\enclosure_box.stl",
+    "step_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_box.step",
+    "stl_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_box.stl",
     "volume_cm3": 119.88,
     "mass_g": 149.8,
     "price_each": 3.59,
@@ -583,8 +583,8 @@
      "width_mm": 127.4,
      "thickness_mm": 3.2
     },
-    "step_file": "runs\\replay-general-scanner\\cad\\enclosure_lid.step",
-    "stl_file": "runs\\replay-general-scanner\\cad\\enclosure_lid.stl",
+    "step_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_lid.step",
+    "stl_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_lid.stl",
     "volume_cm3": 83.7,
     "mass_g": 89.7,
     "price_each": 2.15,
@@ -615,8 +615,8 @@
     "bore_mm": 5.3,
     "hub_d_mm": 9.7,
     "bearing_bore_mm": 10.0,
-    "step_file": "runs\\replay-general-scanner\\cad\\platter.step",
-    "stl_file": "runs\\replay-general-scanner\\cad\\platter.stl",
+    "step_file": "runs\\rebuild\\out-general-scanner\\cad\\platter.step",
+    "stl_file": "runs\\rebuild\\out-general-scanner\\cad\\platter.stl",
     "volume_cm3": 42.57,
     "mass_g": 45.8,
     "price_each": 1.1,
@@ -646,8 +646,8 @@
     "distance_mm": 103.7,
     "camera_height_mm": 101.5,
     "reach_mm": 45.0,
-    "step_file": "runs\\replay-general-scanner\\cad\\camera_tower.step",
-    "stl_file": "runs\\replay-general-scanner\\cad\\camera_tower.stl",
+    "step_file": "runs\\rebuild\\out-general-scanner\\cad\\camera_tower.step",
+    "stl_file": "runs\\rebuild\\out-general-scanner\\cad\\camera_tower.stl",
     "volume_cm3": 43.73,
     "mass_g": 31.5,
     "price_each": 0.75,
@@ -722,7 +722,7 @@
     "label": "Function: start_button",
     "words": "lets the user start, stop, or zero the scanning process.",
     "rule": "a part that does it, passing its checks",
-    "measured": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
+    "measured": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
     "unit": "",
     "by": "user_input",
     "ok": true,
@@ -1165,14 +1165,14 @@
   },
   {
    "ref": "buttons",
-   "name": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)",
+   "name": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
    "qty": 1,
-   "unit_price": 6.39,
-   "mass_g": 8.0,
-   "source": "https://www.amazon.com/dp/B07PHYNRNT",
+   "unit_price": 6.49,
+   "mass_g": 21.0,
+   "source": "https://www.amazon.com/dp/B008DGA9UY",
    "kind": "buy",
    "note": "2 push buttons; 2 used",
-   "total": 6.39
+   "total": 6.49
   },
   {
    "ref": "enclosure_box",
@@ -1252,7 +1252,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 104.37,
+ "cost_usd": 104.47,
  "checks": [
   {
    "id": "SEL-CAMERA-DETAIL",
@@ -1696,20 +1696,20 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\replay-general-scanner\\renders\\assembly_iso.png",
-  "render_front": "runs\\replay-general-scanner\\renders\\assembly_front.png",
-  "render_top": "runs\\replay-general-scanner\\renders\\assembly_top.png",
-  "render_exploded": "runs\\replay-general-scanner\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "runs\\replay-general-scanner\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "runs\\replay-general-scanner\\renders\\part_enclosure_lid.png",
-  "render_part_platter": "runs\\replay-general-scanner\\renders\\part_platter.png",
-  "render_part_camera_tower": "runs\\replay-general-scanner\\renders\\part_camera_tower.png",
-  "firmware": "runs\\replay-general-scanner\\firmware\\scan.py",
-  "report": "runs\\replay-general-scanner\\project_report.pdf",
-  "build_book": "runs\\replay-general-scanner\\manual\\build_book.pdf",
-  "parts": "runs\\replay-general-scanner\\parts.md",
-  "verification": "runs\\replay-general-scanner\\verification.md",
-  "design_review": "runs\\replay-general-scanner\\design_review.md"
+  "render_iso": "runs\\rebuild\\out-general-scanner\\renders\\assembly_iso.png",
+  "render_front": "runs\\rebuild\\out-general-scanner\\renders\\assembly_front.png",
+  "render_top": "runs\\rebuild\\out-general-scanner\\renders\\assembly_top.png",
+  "render_exploded": "runs\\rebuild\\out-general-scanner\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "runs\\rebuild\\out-general-scanner\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "runs\\rebuild\\out-general-scanner\\renders\\part_enclosure_lid.png",
+  "render_part_platter": "runs\\rebuild\\out-general-scanner\\renders\\part_platter.png",
+  "render_part_camera_tower": "runs\\rebuild\\out-general-scanner\\renders\\part_camera_tower.png",
+  "firmware": "runs\\rebuild\\out-general-scanner\\firmware\\scan.py",
+  "report": "runs\\rebuild\\out-general-scanner\\project_report.pdf",
+  "build_book": "runs\\rebuild\\out-general-scanner\\manual\\build_book.pdf",
+  "parts": "runs\\rebuild\\out-general-scanner\\parts.md",
+  "verification": "runs\\rebuild\\out-general-scanner\\verification.md",
+  "design_review": "runs\\rebuild\\out-general-scanner\\design_review.md"
  },
  "breakdown": [
   {

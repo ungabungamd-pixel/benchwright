@@ -8,7 +8,7 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 108 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 94 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-scale/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $40.56.
+- **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $37.59.
 
 ## Model calls (9)
 
@@ -33,7 +33,7 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 | display | 0.96 Inch OLED (LILYGO® (Shop)) | $2.50 |
 | buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics | $0.69 |
 | controller board | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)) | $4.10 |
-| USB supply | Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop)) | $7.97 |
+| USB supply | RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/EU/AU) | 15W Charger  | $5.00 |
 
 ## What the gates did with the model's answers
 
