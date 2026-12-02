@@ -56,7 +56,7 @@
    "sizing": "pass",
    "parts": "warn",
    "fit": "not run",
-   "electrical": "warn",
+   "electrical": "pass",
    "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
@@ -210,7 +210,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-CONTROLLER: Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
+     "detail": "SEL-CONTROLLER: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 5 GPIO and 0 ADC needed",
      "source": "sizer",
      "part": null
     }
@@ -219,37 +219,30 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "controller board: Raspberry Pi Pico (My Store (Shop)): 3 of 3 requirements proved by the listing",
-     "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
-     "part": "Raspberry Pi Pico (My Store (Shop))"
+     "detail": "controller board: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 3 of 3 requirements proved by the listing",
+     "source": "https://www.pfdeal.com/products/uno-r3-official-version-atmega16u2-mega328p-chip-for-arduino-uno-r3-development-board-usb-cable?variant=67984620323122&_gsid=SvqmCPQwXctq&utm_source=shopify&utm_medium=catalog",
+     "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))"
     },
     {
      "ok": false,
      "severity": "warn",
      "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
      "source": "listing",
-     "part": "Raspberry Pi Pico (My Store (Shop))"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "USB cable: Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)): 3 of 3 requirements proved by the listing",
-     "source": "https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog",
-     "part": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))"
+     "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))"
     }
    ],
    "electrical": [
     {
-     "ok": false,
-     "severity": "warn",
-     "detail": "ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-SUPPLY-RANGE: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V",
      "source": "rules/electrical.json",
-     "part": "Raspberry Pi Pico (My Store (Shop))"
+     "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-PIN-BUDGET: 4 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+     "detail": "ERC-PIN-BUDGET: 4 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3",
      "source": "rules/electrical.json",
      "part": null
     }
@@ -269,39 +262,25 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "USB supply: ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add V: 6 of 6 requirements proved by the listing",
-     "source": "https://alitove.com/products/alitove-5v-2a-power-adapter-with-tips?variant=47154864095543&_gsid=wdQL5XUbjmfc&utm_source=shopify&utm_medium=catalog",
-     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+     "detail": "USB supply: Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Roklan: 5 of 5 requirements proved by the listing",
+     "source": "https://store.rokland.com/products/raspberry-pi-power-supply-5v-3a-15w-usb-c-with-1-2m-long-cable-for-raspberry-pi-4-model-b-1gb-2gb-4gb-8gb?variant=41352558346323&_gsid=NSt19f9CBURH&utm_source=shopify&utm_medium=catalog",
+     "part": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))"
     }
    ],
    "electrical": [
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-RAIL-CURRENT: ALITOVE 5V 2A Power Adapter - 5V Power Supply with: 0.14 A peak against 2 A x 0.8",
+     "detail": "ERC-RAIL-CURRENT: Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2: 0.14 A peak against 3 A x 0.8",
      "source": "rules/electrical.json",
-     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+     "part": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: ALITOVE 5V 2A Power Adapter - 5V Power S: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A",
+     "detail": "ERC-CONNECTOR-CURRENT: Raspberry Pi Power Supply 5V 3A 15W USB-: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A",
      "source": "rules/electrical.json",
-     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: ALITOVE 5V 2A Power Adapter - 5V Power S: micro-usb rated 1.8 A (USB Battery Charging 1.2: 1.8 A on a micro-B connector); the build draws 0.14 A",
-     "source": "rules/electrical.json",
-     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: ALITOVE 5V 2A Power Adapter - 5V Power S: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 0.14 A",
-     "source": "rules/electrical.json",
-     "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))"
+     "part": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))"
     },
     {
      "ok": true,
@@ -383,13 +362,6 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-     "source": "review.py",
-     "part": null
-    },
-    {
-     "ok": false,
-     "severity": "warn",
      "detail": "REV-CELL-HOLES: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill",
      "source": "review.py",
      "part": null
@@ -397,7 +369,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -418,7 +390,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -432,7 +404,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
      "source": "review.py",
      "part": null
     },
@@ -490,7 +462,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "firmware for Raspberry Pi Pico (My Store (Shop)): firmware.ino",
+     "detail": "firmware for UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: firmware.ino",
      "source": "electrical.py",
      "part": null
     },
