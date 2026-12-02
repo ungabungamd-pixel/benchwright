@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$119.96**. Cost to run it (things you need to use it, skip any you already own): **$0.99**.
+Cost to build: **$106.15**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -16,13 +16,13 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Step: **1.8 deg** (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Motor driver: TMC2209 V2.0 Silent Stepper Driver UART 2.5A
+### Motor driver: Stepper motor driver A4988 or TMC2208
 
 - **What it does:** Turns the controller's small signals into the current the motor needs. Here: drives the stepper.
-- **Buy:** 1 x $21.94 at PRIMED (Shop), price read 2026-12-01: [product page](https://primedgoods.com/products/tmc2209-v2-0-silent-stepper-motor-driver-uart-2-5a-3d-printer?variant=41439288852544&_gsid=UsUaQtj3dACz&utm_source=shopify&utm_medium=catalog) · [checkout](https://primedgoods.com/buy/41439288852544:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=UsUaQtj3dACz&_gsid=UsUaQtj3dACz&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $9.00 at OpenScan (Shop), price read 2026-12-01: [product page](https://openscan.eu/products/schrittmotortreiber-a4988?variant=47917211582809&_gsid=wQ14WvpPSHfW&utm_source=shopify&utm_medium=catalog) · [checkout](https://openscan.eu/buy/47917211582809:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=wQ14WvpPSHfW&_gsid=wQ14WvpPSHfW&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
-  - Checked: 2.5 A against 1.19 A (0.7 x the motor's 1.7 A)
-  - Continuous current: **2.5** (stated in the title)
+  - Checked: 2 A against 1.19 A (0.7 x the motor's 1.7 A)
+  - Continuous current: **2** (stated in the listing's description)
   - Drives: **stepper**. It drives a stepper (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
@@ -36,7 +36,7 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ### Carriage wheels: Delrin V-Wheel
 
-- **What it does:** Roll the carriage along the rail. Here: the carriage rolls on four wheels; shipping not stated by the shop: added at checkout.
+- **What it does:** Roll the carriage along the rail. Here: the carriage rolls on four wheels.
 - **Buy:** 4 x $2.00 at Aus3D (Shop), price read 2026-12-01: [product page](https://aus3d.com.au/products/delrin-v-wheel?variant=39500604014653&_gsid=aBGVpeyvmxvi&utm_source=shopify&utm_medium=catalog) · [checkout](https://aus3d.com.au/buy/39500604014653:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=aBGVpeyvmxvi&_gsid=aBGVpeyvmxvi&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Has: **v-slot**. Runs in the V-slot (stated in the listing's description)
@@ -44,7 +44,7 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ### Eccentric spacers: Aluminium Spacers
 
-- **What it does:** Let you adjust two wheels until the carriage has no play. Here: two wheels on eccentrics take up the play; shipping not stated by the shop: added at checkout.
+- **What it does:** Let you adjust two wheels until the carriage has no play. Here: two wheels on eccentrics take up the play.
 - **Buy:** 2 x $1.00 at Aus3D (Shop), price read 2026-12-01: [product page](https://aus3d.com.au/products/aluminium-spacers?variant=39500555190333&_gsid=5oKouTcf7VXN&utm_source=shopify&utm_medium=catalog) · [checkout](https://aus3d.com.au/buy/39500555190333:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=5oKouTcf7VXN&_gsid=5oKouTcf7VXN&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Has: **eccentric**. Takes up the wheel play (stated in the listing's description)
@@ -52,7 +52,7 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ### Belt: G series 2mm pitch x 6mm wide Timing Belt (sold per METER)
 
-- **What it does:** A toothed belt that pulls the carriage. Here: closed loop round the pulley and the idler; shipping not stated by the shop: added at checkout.
+- **What it does:** A toothed belt that pulls the carriage. Here: closed loop round the pulley and the idler.
 - **Buy:** 1 x $6.50 at SeeMeCNC (Shop), price read 2026-12-01: [product page](https://www.seemecnc.com/products/gt2-timing-belt?variant=377809645&_gsid=WWdUi3GYGzJd&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.seemecnc.com/buy/377809645:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=WWdUi3GYGzJd&_gsid=WWdUi3GYGzJd&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Width: **6 mm**. Fits the 6 mm pulley (stated in the title)
@@ -60,10 +60,10 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Has: **GT2**. The GT2 profile the pulley has (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Pulley: GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium…
+### Pulley: GT2 20 Tooth Pulley | 5mm Bore
 
-- **What it does:** The toothed wheel on the motor that drives the belt. Here: 20 teeth on the motor shaft; shipping not stated by the shop: added at checkout.
-- **Buy:** 1 x $3.57 at Kingroon 3D (Shop), price read 2026-12-01: [product page](https://kingroon.com/products/5pcs-gt2-timing-pulley-16-20-tooth-bore-5mm-8mm-width-6mm-7075-aluminium-gear-teeth-wheel?variant=43962260291802&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog) · [checkout](https://kingroon.com/buy/43962260291802:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=nuqUkJ4YHEYg&_gsid=nuqUkJ4YHEYg&context/payment/0/handler=dev.shopify.shop_pay)
+- **What it does:** The toothed wheel on the motor that drives the belt. Here: 20 teeth on the motor shaft.
+- **Buy:** 1 x $1.49 at Tiny Machines 3D (Shop), price read 2026-12-01: [product page](https://www.tinymachines3d.com/products/20-tooth-pulley-for-creality-machines?variant=13704114798627&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.tinymachines3d.com/buy/13704114798627:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=nuqUkJ4YHEYg&_gsid=nuqUkJ4YHEYg&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Teeth: **20**. The tooth count the resolution is worked out with (stated in the title)
   - Bore: **5 mm**. Fits the motor shaft (stated in the title)
@@ -72,7 +72,7 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ### Idler: GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm)
 
-- **What it does:** Turns the belt around at the far end. Here: returns the belt at the far end; shipping not stated by the shop: added at checkout.
+- **What it does:** Turns the belt around at the far end. Here: returns the belt at the far end.
 - **Buy:** 1 x $1.29 at Tensor3D (Shop), price read 2026-12-01: [product page](https://checkout.tensor3d.com/products/gates-gt2-pulleys-and-idlers?variant=41290384900141&_gsid=ohhQhBt5M5mn&utm_source=shopify&utm_medium=catalog) · [checkout](https://checkout.tensor3d.com/buy/41290384900141:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=ohhQhBt5M5mn&_gsid=ohhQhBt5M5mn&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Has: **GT2**. Returns the belt (stated in the title)
@@ -86,12 +86,12 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Has: **tactile**. A momentary push button (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Controller board: Raspberry Pi Pico
+### Controller board: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip
 
 - **What it does:** The small computer that reads the inputs and drives everything. Here: cheapest board with the pins, buses and radio needed.
-- **Buy:** 1 x $2.74 at My Store (Shop), price read 2026-12-01: [product page](https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.nexorvani.com/buy/46039363747900:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=VFAGumZ84fuL&_gsid=VFAGumZ84fuL&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $4.10 at pfdeal (Shop), price read 2026-12-01: [product page](https://www.pfdeal.com/products/uno-r3-official-version-atmega16u2-mega328p-chip-for-arduino-uno-r3-development-board-usb-cable?variant=67984620323122&_gsid=SvqmCPQwXctq&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.pfdeal.com/buy/67984620323122:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=SvqmCPQwXctq&_gsid=SvqmCPQwXctq&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
-  - Checked: 15 GPIO, 3 ADC
+  - Checked: 12 GPIO, 4 ADC
 - **Shipping:** not stated by the shop; added at checkout
 
 ### Wall supply: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply…
@@ -105,7 +105,7 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ### DC jack: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1
 
-- **What it does:** The socket the power supply plugs into. Here: the supply plugs in here; shipping not stated by the shop: added at checkout.
+- **What it does:** The socket the power supply plugs into. Here: the supply plugs in here.
 - **Buy:** 1 x $0.50 at Firgelli Robots (Shop), price read 2026-12-01: [product page](https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.firgellirobots.com/buy/5979476293:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=CJs3gaU7aoCn&_gsid=CJs3gaU7aoCn&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Plug: **barrel-5.5x2.1, barrel-5.5x2.5**. Takes the supply's 5.5 x 2.1 mm plug (stated in the title)
@@ -119,16 +119,6 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Checked: buck 3.0-40.0 V in, 3.0 A, 1.23-37 V adjustable, set to 5 V out
   - Vin max: **40** (stated in the listing's description)
   - Iout: **3** (stated in the listing's description)
-- **Shipping:** not stated by the shop; added at checkout
-
-## To run it (skip any you already own)
-
-### USB cable: Yahboom Micro USB data cable 50cm/100cm
-
-- **What it does:** Connects the board to a computer to load the firmware, and to a charger. Here: connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout.
-- **Buy:** 1 x $0.99 at Yahboom (Shop), price read 2026-12-01: [product page](https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.yahboom.store/buy/45880712298812:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=2gu8RPiJpdYS&_gsid=2gu8RPiJpdYS&context/payment/0/handler=dev.shopify.shop_pay)
-- **Why this one:**
-  - Connector: **micro-usb**. Fits the board's micro-usb socket (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
 ## Tools you need (rules/needs.json)
@@ -146,8 +136,8 @@ Each pair of bought parts that connect was checked against what both listings st
 
 ## Printed parts
 
-- printed enclosure box (PETG, 31 g): $0.75 of filament
-- printed enclosure lid (PETG, 11 g): $0.26 of filament
+- printed enclosure box (PETG, 27 g): $0.65 of filament
+- printed enclosure lid (PETG, 9 g): $0.21 of filament
 - printed motor end plate (PETG, 35 g): $0.83 of filament
 - printed idler end plate (PETG, 24 g): $0.58 of filament
 - printed carriage plate with 1/4-20 camera hole (PETG, 25 g): $0.60 of filament

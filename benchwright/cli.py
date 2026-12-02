@@ -9,7 +9,10 @@
     design "REQUEST"           one request -> a buildable design: parts, CAD, power board, harness, build book
     replay RUN_DIR             play a recorded run's live view back (for screen captures; no model needed)
     record RUN_DIR -o demo.mp4 turn a recorded run into a sped-up demo video (needs ffmpeg)
-    install                    add the Benchwright MCP server to the coding agents `lemonade launch` starts
+    install                    put benchwright.Benchwright in Lemonade's model list, started at every log-in
+    install --target AGENT     add the Benchwright MCP server to a coding agent `lemonade launch` starts
+    uninstall                  take it off Lemonade's list and stop starting it at log-in
+    serve                      run Benchwright as a model in Lemonade in this console (what install starts)
     mcp [--http]               serve engcalc and the design pipeline as an MCP server
     demo [--mock]              the scripted demo; --mock runs it against a built-in fake Lemonade
 """
@@ -31,6 +34,29 @@ def _client(profile) -> Lemonade:
     return Lemonade(profile.base, profile.api_key())
 
 
+def _models(prof, c, fix: bool) -> int:
+    """Each model the profile uses: present, or pulled into Lemonade when fix. Returns how many are missing."""
+    names = c.model_names()
+    bad = 0
+    pulls = {r.model: r for r in prof.roles.values() if r.pull}
+    for m in prof.distinct_models():
+        ok = m in names
+        if not ok and fix:
+            r = pulls.get(m)
+            print(f"pull  {m} (first time only; a few GB) ...", flush=True)
+            if r:
+                c.pull_model(m, r.pull)
+            else:
+                c.post("/pull", {"model_name": m}, timeout=7200)
+            ok = m in c.model_names()
+        bad += not ok
+        hint = (f"lemonade pull {m} --checkpoint main {pulls[m].pull} --recipe llamacpp" if m in pulls
+                else f"lemonade pull {m}")
+        lic = f"   ({pulls[m].license})" if m in pulls and pulls[m].license else ""
+        print(f"{'ok  ' if ok else 'MISS'}  {m}{lic}" + ("" if ok else f"   -> {hint}  (or benchwright doctor --fix)"))
+    return bad
+
+
 def cmd_doctor(a) -> int:
     prof = load_profile(a.profile)
     print(f"profile {prof.name}: {len(prof.distinct_models())} models, {prof.total_gb()} GB, "
@@ -42,24 +68,14 @@ def cmd_doctor(a) -> int:
         print(f"FAIL  {e}")
         return 1
     print(f"ok    Lemonade at {prof.base} ({health.get('status', 'ok')})")
+    bad = _models(prof, c, getattr(a, "fix", False))
     names = c.model_names()
-    bad = 0
-    pulls = {r.model: r for r in prof.roles.values() if r.pull}
-    for m in prof.distinct_models():
-        ok = m in names
-        if not ok and getattr(a, "fix", False):
-            r = pulls.get(m)
-            print(f"pull  {m} ...", flush=True)
-            if r:
-                c.pull_model(m, r.pull)
-            else:
-                c.post("/pull", {"model_name": m}, timeout=7200)
-            ok = m in c.model_names()
-        bad += not ok
-        hint = (f"lemonade pull {m} --checkpoint main {pulls[m].pull} --recipe llamacpp" if m in pulls
-                else f"lemonade pull {m}")
-        lic = f"   ({pulls[m].license})" if m in pulls and pulls[m].license else ""
-        print(f"{'ok  ' if ok else 'MISS'}  {m}{lic}" + ("" if ok else f"   -> {hint}  (or benchwright doctor --fix)"))
+    from . import autostart
+    at_login = autostart.enabled()
+    up = autostart.running(13306)
+    print(f"{'ok  ' if up else 'note'}  benchwright.Benchwright in Lemonade: "
+          f"{'running' if up else 'not running'}, {'starts at log-in' if at_login else 'not set to start at log-in'}"
+          + ("" if up and at_login else "   -> benchwright install"))
     r = prof.router_name in names
     print(f"{'ok  ' if r else 'MISS'}  router {prof.router_name}" + ("" if r else "   -> benchwright router install"))
     mx = (health.get("max_models") or {}).get("llm")
@@ -206,8 +222,82 @@ def cmd_bench(a) -> int:
 
 
 def cmd_install(a) -> int:
-    from .install import install
-    return install(a.target, dry_run=a.dry_run, command=a.command)
+    """`benchwright install`: Benchwright in Lemonade's model list from now on. Pulls the models this machine's
+    profile needs, adds benchwright.Benchwright to Lemonade, and starts it at every log-in. With --target, adds the
+    MCP server to coding agents instead (claude, opencode, codex, junie, print)."""
+    targets = list(a.target or [])
+    agents = [t for t in targets if t != "lemonade"]
+    rc = 0
+    if not targets or "lemonade" in targets:
+        rc = _install_lemonade(a)
+    if agents:
+        from .install import install
+        rc = install(agents, dry_run=a.dry_run, command=a.command) or rc
+    return rc
+
+
+def _install_lemonade(a) -> int:
+    import time
+    from . import autostart
+    from .config import auto_profile
+    name = a.profile or os.environ.get("BENCHWRIGHT_PROFILE") or "auto"
+    if name == "auto":
+        name, why = auto_profile()
+        print(f"profile {name} ({why})")
+    prof = load_profile(name)
+    c = _client(prof)
+    try:
+        c.health()
+    except LemonadeError:
+        print(f"Lemonade is not running at {prof.base}. Install it from https://lemonade-server.ai, open it, and run "
+              "`benchwright install` again.")
+        return 1
+    print(f"ok    Lemonade at {prof.base}")
+    if a.dry_run:
+        print(autostart.enable(name, a.port, a.model, dry_run=True))
+        return 0
+    if not a.no_pull and _models(prof, c, fix=True):
+        print("Some models did not download; run `benchwright install` again to retry.")
+        return 1
+    import importlib.util
+    if importlib.util.find_spec("playwright") is None:
+        print("note  Amazon is skipped until Playwright is installed (pip install playwright); Shop's catalog is "
+              "searched either way")
+    print(f"ok    {autostart.enable(name, a.port, a.model)}")       # -m carries over to the background server
+    print(f"ok    Benchwright {autostart.start_service(name, a.port, a.model)}")
+    for _ in range(40):
+        if "benchwright.Benchwright" in c.model_names():
+            print("ok    benchwright.Benchwright is in Lemonade's model list")
+            break
+        time.sleep(0.5)
+    else:
+        print(f"note  not in Lemonade's model list yet; it registers once Lemonade answers. Log: {autostart.log_path()}")
+    print("\nOpen Lemonade, pick benchwright.Benchwright in the model list, and describe something to build.\n"
+          f"It starts with your computer from now on. Designs are saved in {Path.home() / 'benchwright-runs'}.\n"
+          "To take it out: benchwright uninstall")
+    return 0
+
+
+def cmd_uninstall(a) -> int:
+    from . import autostart
+    from .serve import PROVIDER, _cli, lemonade_exe
+    if (autostart.running(a.port) or {}).get("busy") and not a.force:
+        print("Benchwright is working on a design right now. Run `benchwright uninstall` again when it is done, or "
+              "add --force to stop it anyway.")
+        return 1
+    for line in autostart.disable():
+        print(f"ok    {line}")
+    print(f"ok    background server {autostart.stop_now(a.port)}")
+    exe = lemonade_exe()
+    if exe:
+        r = _cli(exe, load_profile(a.profile or os.environ.get("BENCHWRIGHT_PROFILE") or "gpu-8gb"),
+                 "cloud", "uninstall", PROVIDER)
+        print("ok    benchwright.Benchwright removed from Lemonade" if r.returncode == 0 else
+              f"note  lemonade cloud uninstall {PROVIDER}: {(r.stderr or r.stdout).strip()[:200]}")
+    else:
+        print(f"note  run `lemonade cloud uninstall {PROVIDER}` to take it off Lemonade's list")
+    print("Benchwright itself is still installed; `pip uninstall benchwright` removes it. The models stay in Lemonade.")
+    return 0
 
 
 def cmd_mcp(a) -> int:
@@ -218,7 +308,8 @@ def cmd_mcp(a) -> int:
 
 def cmd_serve(a) -> int:
     from .serve import serve
-    return serve(a.profile, host=a.host, port=a.port, do_register=not a.no_register, evidence=a.evidence)
+    return serve(a.profile, host=a.host, port=a.port, do_register=not a.no_register, evidence=a.evidence,
+                 log=a.log)
 
 
 def cmd_demo(a) -> int:
@@ -249,7 +340,7 @@ def cmd_verify(a) -> int:
                     import shutil
                     rec = Path(t) / "recording"              # the model answers and every listing the run read
                     rec.mkdir()
-                    for f in ("cassette.jsonl", "lookups.jsonl.gz", "lookups.jsonl", "events.jsonl"):
+                    for f in ("cassette.jsonl", "lookups.jsonl.gz", "lookups.jsonl", "events.jsonl", "shops.json"):
                         if (run / f).exists():
                             shutil.copy2(run / f, rec / f)
                     if not cas.exists():                      # a run with no model: the rule fallbacks answer
@@ -358,12 +449,21 @@ def main(argv: list[str] | None = None) -> int:
     rc.add_argument("--title", default="")
     rc.add_argument("--note", default="", help="a line for the title card, e.g. the model and GPU")
     rc.set_defaults(fn=cmd_record)
-    ins = sub.add_parser("install")
-    ins.add_argument("--target", action="append", choices=["claude", "opencode", "codex", "junie", "print"],
-                     help="which agent configs to write (default: every one found)")
+    ins = sub.add_parser("install", help="put benchwright.Benchwright in Lemonade's model list for good: pulls the "
+                                         "models, adds it to Lemonade and starts it at every log-in")
+    ins.add_argument("--target", action="append",
+                     choices=["lemonade", "claude", "opencode", "codex", "junie", "print"],
+                     help="lemonade (the default), or a coding agent to add the MCP server to; repeat for several")
+    ins.add_argument("--port", type=int, default=13306, help="where the background server listens")
+    ins.add_argument("--no-pull", action="store_true", help="don't download the profile's models")
     ins.add_argument("--dry-run", action="store_true")
     ins.add_argument("--command", default=None, help="the command that starts the server (default: this Python)")
     ins.set_defaults(fn=cmd_install)
+    un = sub.add_parser("uninstall", help="take benchwright.Benchwright off Lemonade's list and stop starting it at "
+                                          "log-in")
+    un.add_argument("--port", type=int, default=13306)
+    un.add_argument("--force", action="store_true", help="stop it even while it is working on a design")
+    un.set_defaults(fn=cmd_uninstall)
     bn = sub.add_parser("bench", help="switch the MCP tools on or off for every agent (off: the server shows no tools)")
     bn.add_argument("state", nargs="?", choices=["on", "off", "status"], default="status")
     bn.set_defaults(fn=cmd_bench)
@@ -378,6 +478,8 @@ def main(argv: list[str] | None = None) -> int:
     sv.add_argument("--port", type=int, default=13306)
     sv.add_argument("--no-register", action="store_true", help="serve only; don't add the provider to Lemonade")
     sv.add_argument("--evidence", action="store_true", help="each design also records the machine, memory and timings")
+    sv.add_argument("--log", default=None, help="write the console to this file (the log-in server uses "
+                                               "~/.benchwright/serve.log)")
     sv.set_defaults(fn=cmd_serve)
     d = sub.add_parser("demo")
     d.add_argument("--mock", action="store_true")

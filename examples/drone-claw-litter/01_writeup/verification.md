@@ -4,17 +4,13 @@
 
 | Sub-assembly | requirements | sizing | parts | fit | electrical | mechanical | firmware | record |
 |---|---|---|---|---|---|---|---|---|
-| lift | - | pass | pass | warn | pass | - | - | - |
+| lift | - | pass | pass | pass | pass | - | - | - |
 | navigation | - | - | pass | - | - | - | - | - |
 | gripper | - | - | pass | - | - | - | - | - |
 | radio control link | - | - | pass | pass | - | - | - | - |
 | controller | - | - | - | - | - | pass | - | - |
 | power | - | - | - | - | - | - | - | - |
 | (design) | pass | - | - | - | - | warn | pass | pass |
-
-## lift
-
-- **fit, check:** battery-lead: the battery plugs into the speed controller's power lead: HRB 6S 22.2V 7000mAh 100C XT90 Graphene  / FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (Fp (speed controller listing does not state its connector; check it matches before buying)
 
 ## (design)
 

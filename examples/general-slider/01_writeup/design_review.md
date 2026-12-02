@@ -1,6 +1,6 @@
 # Design review: a motorized camera slider with 60 cm travel for a 1.5 kg camera
 
-**Status: verified.** 5 of 5 requirements met; cost to build $119.96.
+**Status: verified.** 5 of 5 requirements met; cost to build $106.15.
 
 ## Sign-off
 
@@ -26,15 +26,19 @@ Sized for: travel mm 600; load kg 1.5; force n 1.296; speed mps 0.05; torque nee
 | Part | Bought | Proof |
 |---|---|---|
 | motor | Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With | holding torque ncm 42.0; step deg 1.8; 21 N*cm at speed (0.5 x holding) against 1.83 |
-| motor driver | TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) | current a cont 2.5; drives stepper; 2.5 A against 1.19 A (0.7 x the motor's 1.7 A) |
+| motor driver | Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)) | current a cont 2.0; drives stepper; 2 A against 1.19 A (0.7 x the motor's 1.7 A) |
 | rail | 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon) | length mm 700; has v-slot |
 | carriage wheels | Delrin V-Wheel (Aus3D (Shop)) | has v-slot |
 | eccentric spacers | Aluminium Spacers (Aus3D (Shop)) | has eccentric |
 | belt | G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC ( | width mm 6; length mm 2000; has gt2 |
-| pulley | GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Ge | teeth 20; bore mm 5; has gt2 |
+| pulley | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) | teeth 20; bore mm 5; has gt2 |
 | idler | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) | has gt2 |
 
-Stages: sizing pass, parts pass, electrical pass.
+Stages: sizing pass, parts pass, electrical warn.
+
+Findings:
+
+- electrical: ERC-SUPPLY-RANGE: Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)): its listing states only 3.3 V, its logic level; the motor supply is not stated: check its page takes 12 V
 
 ### frame or structure (structure)
 
@@ -56,19 +60,17 @@ Stages: parts pass.
 
 reads the inputs and drives the outputs; runs the firmware
 
-Sized for: pins needed 5; adc needed 0; controller Raspberry Pi Pico (My Store (Shop)); logic v 3.3.
+Sized for: pins needed 5; adc needed 0; controller UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)); logic v 5.
 
 | Part | Bought | Proof |
 |---|---|---|
-| controller board | Raspberry Pi Pico (My Store (Shop)) | dims mm 51.0, 21.0, None; 15 GPIO, 3 ADC |
-| USB cable | Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)) | connector micro-usb |
+| controller board | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)) | 12 GPIO, 4 ADC |
 
-Stages: sizing pass, parts warn, electrical warn.
+Stages: sizing pass, parts warn, electrical pass.
 
 Findings:
 
 - parts: controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
-- electrical: ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
 
 ### power (power)
 
@@ -86,7 +88,7 @@ Stages: sizing pass, parts pass, fit warn, electrical pass.
 
 Findings:
 
-- fit: driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / TMC2209 V2.0 Silent Stepper Driver UART  (motor driver listing does not state its output_v; check it matches before buying)
+- fit: driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / Stepper motor driver A4988 or TMC2208 (O (motor driver listing does not state its output_v; check it matches before buying)
 
 ### electronics enclosure (enclosure)
 
@@ -105,14 +107,13 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - motor torque sf = 2.0 1: torque margin over the worked-out need: stepper torque falls with speed, supply voltage and temperature, and a stepper that stalls loses its position
 - stepper torque at speed = 0.5 1: a hybrid stepper's pull-out torque falls with speed; at the low speeds of a slider or turntable about half the holding torque is available (makers' torque-speed curves, e.g. Oriental Motor PKP series)
 - microsteps = 16 1: 1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins)
-- controller active ma = 120 mA: Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
-- controller sleep ua = 150 A: Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- controller active ma = 120 mA: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
+- controller sleep ua = 150 A: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
 
 ## Open items
 
+- [ ] ERC-SUPPLY-RANGE: Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)): its listing states only 3.3 V, its logic level; the motor supply is not stated: check its page takes 12 V
 - [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
-- [ ] ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
-- [ ] driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / TMC2209 V2.0 Silent Stepper Driver UART  (motor driver listing does not state its output_v; check it matches before buying)
-- [ ] REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid
+- [ ] driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / Stepper motor driver A4988 or TMC2208 (O (motor driver listing does not state its output_v; check it matches before buying)
 - [ ] REV-VISION: vision model scored the renders 2/10: The motor and control box are not mounted to the rail; they are floating in mid-air, which is physically impossible and unsafe.; The orange plate appears to be a mounting bracket for the camera, but it is not connected to the rail or any other component.; The blue motor/control unit is positioned too close to the center of the rail, creating an unbalanced load that could cause the slider to tip or bind during mov; There is no visible mechanism (such as a carriage, wheels, or guide rails) to allow the slider to move along the rail.; The overall proportions suggest the rail is too thin and light for a 1.5 kg camera, increasing the risk of deflection and vibration.
 - [ ] compile not run: arduino-cli is not installed

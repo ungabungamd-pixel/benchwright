@@ -7,14 +7,14 @@ Request: "a 3D scanner for small objects"
 | | |
 |---|---|
 | Profile | gpu-8gb |
-| Benchwright commit | e8b6f4c |
-| Wall time, whole run | 78.8 s |
-| Model calls | 11 made, 11 answered, by Qwen3.5-4B-GGUF |
-| Time in model calls | 24.9 s, of which 0.0 s loading models from cold |
-| Peak system RAM in use | 28591 MiB of 31850 MiB |
-| Peak pipeline process | 572 MiB |
-| Peak model server (Lemonade, llama.cpp) | 11833 MiB |
-| RAM samples | 56, one a second (psutil) |
-| Result | $65.75, 644 g, every requirement met |
+| Benchwright commit | 4b1f9ad |
+| Wall time, whole run | 206.7 s |
+| Model calls | 12 made, 12 answered, by Qwen3.5-4B-GGUF |
+| Time in model calls | 86.1 s, of which 0.0 s loading models from cold |
+| Peak system RAM in use | 23588 MiB of 31850 MiB |
+| Peak pipeline process | 666 MiB |
+| Peak model server (Lemonade, llama.cpp) | 8209 MiB |
+| RAM samples | 156, one a second (psutil) |
+| Result | $104.48, 645 g, every requirement met |
 
 Files: `ram.csv` (the samples), `calls.csv` (every model call with Lemonade's timing).

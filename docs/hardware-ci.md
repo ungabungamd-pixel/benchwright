@@ -75,5 +75,7 @@ the board it was written for.
 | `rules/roles.json` | what each bought part's listing must and must not be (a load-cell amplifier is a board, not a bare chip), and the plain sentence the parts list gives for it |
 | `rules/vibration.json` | what each vibration source excites (shaft speed, a stepper's full-step rate, a fan's blade-pass) and the separation margin |
 | `rules/needs.json` | what the build needs before it can be used: parts bought to run it (the USB cable that fits the board's socket) and the tools for the bench |
+| `rules/fpv.json` | first-person video: the video systems, the default (analog), and how the transmitter is powered |
+| `rules/shops.json` | one cart: the preferred shop (Amazon) unless another saves more than $10 on a part or the preferred shop's delivery is over two weeks |
 
 Each is data: a rule changes by editing its file, and every design after that is checked against the change.

@@ -1,19 +1,41 @@
 # Benchwright inside Lemonade
 
-`benchwright serve` puts Benchwright in Lemonade's own model list. Open Lemonade's chat, pick
-**benchwright.Benchwright**, and type what you want built. There is no other window to open and no command to
-learn: the design runs while you watch, and the answer is the finished package.
+Benchwright lives in Lemonade's own model list. Install it once; from then on, whenever Lemonade is open, pick
+**benchwright.Benchwright** in its chat and type what you want built. There is no other window to open: the design
+runs while you watch, and the answer is the finished package.
 
 ```
-benchwright -p gpu-8gb serve
+pip install "benchwright[all] @ https://github.com/ungabungamd-pixel/benchwright/archive/main.zip"
+benchwright install
 ```
 
 ```
-Benchwright serving Benchwright at http://127.0.0.1:13306/v1 (profile gpu-8gb, model Qwen3.5-4B-GGUF, context 16384)
-runs saved in C:\Users\you\benchwright-runs
-registered in Lemonade as benchwright.Benchwright
-Open Lemonade's chat, pick benchwright.Benchwright, and describe something to build. Ctrl+C stops.
+ok    Lemonade at http://localhost:13305
+ok    Qwen3.5-4B-GGUF
+ok    starts at log-in
+ok    Benchwright started on 127.0.0.1:13306
+ok    benchwright.Benchwright is in Lemonade's model list
+
+Open Lemonade, pick benchwright.Benchwright in the model list, and describe something to build.
+It starts with your computer from now on. Designs are saved in C:\Users\you\benchwright-runs.
+To take it out: benchwright uninstall
 ```
+
+`install` does four things, each once:
+
+1. picks the profile that fits your GPU memory (`-p NAME` to choose one, `-m MODEL` for one model in every role);
+2. pulls the profile's models into Lemonade, the first time only (`--no-pull` skips it);
+3. adds a log-in entry that starts the Benchwright server in the background, with no window and no administrator
+   rights: the per-user Run entry on Windows (started with `pythonw`), a systemd user service on Linux (an XDG
+   autostart entry without systemd), a LaunchAgent on macOS;
+4. starts that server now, which registers **benchwright.Benchwright** with Lemonade.
+
+The background server logs to `~/.benchwright/serve.log`. `benchwright doctor` says whether it is running and set to
+start at log-in. `benchwright uninstall` removes the log-in entry, stops the server and takes
+**benchwright.Benchwright** off Lemonade's list; Benchwright and the models stay installed.
+
+To watch the server's log in a console instead, run it there: `benchwright -p gpu-8gb serve`. While the background
+server is running, `serve` says so and leaves it be.
 
 ## What happens when you type
 
@@ -33,7 +55,7 @@ gets a short "busy" answer.
 ## How it plugs into Lemonade
 
 Lemonade can serve models from any OpenAI-compatible provider next to its local ones (`lemonade cloud`).
-`benchwright serve` is that provider, running on your own machine:
+`benchwright serve` is that provider, running on your own machine (`benchwright install` starts it at log-in):
 
 1. It starts an OpenAI-compatible server on `127.0.0.1:13306` (`--port` to change it) with one model, `Benchwright`.
 2. It runs `lemonade cloud install benchwright --base-url http://127.0.0.1:13306/v1` and gives Lemonade a fresh
@@ -62,15 +84,19 @@ as `benchwright design -o`.
 
 ## Options
 
+`install` takes `-p`, `-m`, `--port`, `--no-pull` and `--dry-run`; `serve` takes:
+
 | | |
 |---|---|
 | `-p PROFILE` | the machine profile, as for every command (`-p auto` reads your GPU memory) |
 | `--port N`, `--host H` | where the provider listens (default `127.0.0.1:13306`) |
 | `--evidence` | each design also records the machine, memory and timings in `evidence/`, as `design --evidence` does |
 | `--no-register` | serve only, and print the token, to register by hand or from another Lemonade |
+| `--log FILE` | write the console to a file (the log-in server uses `~/.benchwright/serve.log`) |
 | `BENCHWRIGHT_THINK=1` | let Qwen think before plain chat answers (off by default so short answers stay short) |
 
-To remove the entry from Lemonade: `lemonade cloud uninstall benchwright`.
+To remove the entry from Lemonade: `benchwright uninstall` (or `lemonade cloud uninstall benchwright` for a
+`serve` you started yourself).
 
 ## Use a bigger or different model
 
@@ -88,16 +114,14 @@ fits. The bigger profiles already use bigger models:
 | `gpu-96gb`, `strix-halo-128gb` | 96 GB, Ryzen AI Max+ 395 with 128 GB | Qwen3.5-122B-A10B | Qwen3-4B-Instruct-2507 |
 
 ```
-benchwright -p strix-halo-128gb doctor --fix      # pulls the 122B and the helper
-benchwright -p strix-halo-128gb serve
+benchwright -p strix-halo-128gb install      # pulls the 122B and the helper, and starts it at log-in
 ```
 
 **2. One model for every role: `-m`.** Keeps the profile's context size, backend and vision model, and puts the model
 you name in every text role:
 
 ```
-benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF doctor --fix
-benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF serve
+benchwright -p gpu-8gb -m Qwen3.6-35B-A3B-GGUF install
 ```
 
 `BENCHWRIGHT_MODEL` does the same as `-m`; `BENCHWRIGHT_VISION_MODEL` swaps the vision model too (keep a model that
@@ -118,7 +142,7 @@ A model Lemonade doesn't list can be added from Hugging Face first, then named w
 
 ```
 lemonade pull user.gpt-oss-120b --checkpoint <hugging-face-repo>:<file.gguf> --recipe llamacpp
-benchwright -p strix-halo-128gb -m user.gpt-oss-120b serve
+benchwright -p strix-halo-128gb -m user.gpt-oss-120b install
 ```
 
 **3. Your own profile.** For a different model per role (a coder model for firmware, a vision model for the
@@ -131,8 +155,10 @@ every number and check comes from engcalc and the rule gates.
 
 ## Troubleshooting
 
-- **No benchwright.Benchwright in the list.** Check the `serve` console said "registered in Lemonade". If the
-  `lemonade` CLI isn't on PATH, `serve` prints the two `lemonade cloud` commands to run yourself.
+- **No benchwright.Benchwright in the list.** Run `benchwright doctor`: it says whether the background server is
+  running. Its log, `~/.benchwright/serve.log`, says "registered in Lemonade" once it is in the list. If the
+  `lemonade` CLI isn't on PATH, the log gives the two `lemonade cloud` commands to run yourself. Running
+  `benchwright install` again restarts it.
 - **The first design stays on "[ 1/7] reading the request" for a minute.** Lemonade is loading the model, or the
   general path is looking up parts online for a new kind of project. Later runs start straight away.
 - **Checking the context size.** `/api/v1/health` shows `recipe_options.ctx_size` for each loaded model; it matches

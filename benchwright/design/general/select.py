@@ -25,6 +25,13 @@ from . import learned as LR
 G = 9.80665
 
 
+def _heaviest(m) -> float | None:
+    """A stated mass as one number: a listing that states one per variant counts as its heaviest."""
+    if isinstance(m, (list, tuple)):
+        m = max((x for x in m if isinstance(x, (int, float))), default=None)
+    return float(m) if isinstance(m, (int, float)) else None
+
+
 # ------------------------------------------------------------------------------------------------ shared helpers
 # a sizer's default name -> (block, the planner argument that replaces it, scale from the argument's unit)
 ALIASES = {
@@ -169,7 +176,7 @@ def add_part(sub: dict, role: str, p: dict, qty: float = 1, why: str = "", insid
         why = (why + "; " if why else "") + f"the shop sells at least {moq:g}"
         qty = moq
     line = {"role": role, "id": p["id"], "name": p["name"], "qty": qty, "unit_price": K.price(p),
-            "mass_g": p.get("mass_g"), "source": p.get("price_source") or "", "datasheet": p.get("datasheet") or "",
+            "mass_g": _heaviest(p.get("mass_g")), "source": p.get("price_source") or "", "datasheet": p.get("datasheet") or "",
             "kind": "hardware" if p.get("family") in ("fastener", "hardware", "stock") else "buy",
             "dims_mm": p.get("dims_mm"), "mount_holes": p.get("mount_holes"), "family": p.get("family"),
             "why": why, "record": p}
@@ -565,15 +572,129 @@ def size_positioner(ctx: Ctx, sub: dict) -> None:
         _motor_load(ctx, sub, p, None)
 
 
+_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7}
+
+
+def arm_joints(text: str) -> int | None:
+    """How many joints the request gives the arm ("4 joints", "a 5-DOF arm", "six axis"), else None."""
+    m = re.search(r"\b(\d+|one|two|three|four|five|six|seven)[- ]?(?:joints?|dof|axis|axes|degrees? of freedom)\b",
+                  text.lower())
+    return None if not m else int(_NUM.get(m.group(1)) or m.group(1))
+
+
+def size_arm(ctx: Ctx, sub: dict) -> None:
+    """A serial arm of servo joints. The first joint turns the arm about a vertical axis (the base); the next ones,
+    up to three, lift it (shoulder, elbow, wrist pitch); any more turn the wrist about its own axis. A lifting joint
+    holds everything beyond it with the arm straight out, the worst case for gravity: the payload and gripper at the
+    tip, each servo further out at its own place, and the links. The joints are sized from the tip inwards, so each
+    one carries the stated mass of the servos already chosen beyond it."""
+    s = ctx.spec
+    reach = (s.value("reach_mm") or ctx.assume("arm_reach_mm", 250.0, "mm", "no reach in the request; 250 mm is a "
+                                                "desktop arm")) / 1000.0
+    load = s.value("load_kg") or ctx.assume("arm_payload_kg", 0.1, "kg", "no payload in the request")
+    n = arm_joints(s.request) or int(ctx.assume("arm_joints", 4, "1", "no joint count in the request; 4 is base, "
+                                                                      "shoulder, elbow and wrist"))
+    lifting = max(1, min(n - 1, 3))
+    rolling = max(0, n - 1 - lifting)
+    rho = ctx.assume("arm_link_kg_per_m", 0.25, "kg/m", "printed PLA links at 20-30 % infill weigh about 25 g per "
+                                                        "100 mm")
+    servo_g = ctx.assume("arm_servo_mass_g", 60.0, "g", "a standard-size metal-gear servo when a listing states no "
+                                                        "mass")
+    alpha = ctx.assume("arm_accel", 2.0, "rad/s^2", "a joint reaches 60 deg/s in about half a second")
+    sf = ctx.assume("servo_sf", _rule("servo", "safety_factor"), "1", _rule("servo", "safety_factor_why"))
+    grip = next((x for x in ctx.subs if x["block"] == "grip"), None)
+    grip_g = sum((_heaviest(p.get("mass_g")) or 0) * p["qty"] for p in grip["parts"]) if grip and grip["parts"] else 0
+    if grip is not None and not grip_g:
+        grip_g = ctx.assume("arm_gripper_g", 100.0, "g", "a servo gripper with printed jaws when its mass is not stated")
+    tip_kg = load + grip_g / 1000.0
+    link = reach / lifting
+    sub["numbers"].update({"joints": n, "lifting_joints": lifting, "wrist_roll_joints": rolling, "reach_mm":
+                           round(reach * 1000), "link_mm": round(link * 1000), "payload_kg": load,
+                           "gripper_g": round(grip_g, 1)})
+    names = {1: ["shoulder"], 2: ["elbow", "shoulder"], 3: ["wrist", "elbow", "shoulder"]}[lifting]   # tip first
+    held_kg = tip_kg + rolling * servo_g / 1000.0   # wrist-roll servos ride at the tip with the gripper
+    out: list[tuple[float, float]] = []        # (distance from the tip, mass kg) of each servo already chosen
+    ok_all = True
+
+    def pick(role_name: str, need: float, why: str) -> dict | None:
+        q = ("high torque digital servo 35kg" if need > 250 else "high torque digital servo 25kg" if need > 150
+             else "metal gear servo mg996r" if need > 40 else "micro servo mg90s")
+        p = LV.choose(ctx, sub, "joint servo", q,
+                      lambda p: (K.spec(p, "stall_torque_ncm") >= need,
+                                 f"{_f(K.spec(p, 'stall_torque_ncm'))} N*cm against {_f(need)}"),
+                      f"{role_name} servo torque", states=["stall_torque_ncm"],
+                      alt=["metal gear servo", "digital servo high torque"])
+        if p:
+            p["family"] = "servo"
+            add_part(sub, f"{role_name} servo", p, 1, why, inside=False)
+            _motor_load(ctx, sub, p, None)
+        return p
+
+    for i in range(lifting):                   # from the tip in: wrist, elbow, shoulder
+        name = names[i]
+        d = link * (i + 1)                      # this joint's distance from the tip
+        moment = held_kg * d + sum(m * (d - r) for r, m in out)
+        t = ctx.calc("power_motors.robot_arm_joint_torque", {
+            "link_length": f"{d} m", "link_mass": f"{rho * d} kg", "payload_mass": f"{moment / d} kg",
+            "angle": "0 deg", "angular_acceleration": f"{alpha} rad/s^2"})
+        need = (t or {}).get("total_torque", 0) * 100 * sf
+        sub["numbers"][f"{name}_torque_need_ncm"] = round(need, 1)
+        p = pick(name, need, f"holds {moment * 1000 + rho * d * d / 2 * 1000:.0f} g*m straight out at {d * 1000:.0f} "
+                             f"mm, x {sf:g}: {_f(need)} N*cm")
+        if not p:
+            ok_all = False
+            continue
+        out.append((d, (_heaviest(p.get("mass_g")) or servo_g) / 1000.0))
+    for k in range(rolling):                    # wrist roll: turns the gripper and payload about its own axis
+        r = ctx.assume("arm_wrist_roll_radius_m", 0.03, "m", "the gripper and object sit within 30 mm of the "
+                                                             "wrist-roll axis")
+        t = ctx.calc("power_motors.robot_arm_joint_torque", {
+            "link_length": f"{r} m", "link_mass": "0 kg", "payload_mass": f"{tip_kg} kg", "angle": "0 deg",
+            "angular_acceleration": f"{alpha} rad/s^2"})
+        need = (t or {}).get("total_torque", 0) * 100 * sf
+        ok_all = bool(pick(f"wrist roll {k + 1}" if rolling > 1 else "wrist roll", need,
+                           f"turns {tip_kg * 1000:.0f} g held off its axis, x {sf:g}: {_f(need)} N*cm")) and ok_all
+    # the base turns everything about a vertical axis: no gravity torque, only the arm's inertia and the friction
+    # of the turntable bearing carrying the arm's weight
+    total = held_kg + sum(m for _, m in out) + rho * reach
+    j_eq = (held_kg * reach ** 2 + sum(m * (reach - r) ** 2 for r, m in out)) / reach ** 2
+    t = ctx.calc("power_motors.robot_arm_joint_torque", {
+        "link_length": f"{reach} m", "link_mass": f"{rho * reach} kg", "payload_mass": f"{j_eq} kg",
+        "angle": "90 deg", "angular_acceleration": f"{alpha} rad/s^2"})
+    mu = ctx.assume("arm_base_mu", 0.3, "1", "a printed turntable bearing, plastic on plastic")
+    r_b = ctx.assume("arm_base_bearing_radius_m", 0.03, "m", "the base bearing ring 60 mm across")
+    fr = ctx.calc("dynamics_vibration.torque_from_force", {"force": f"{mu * total * G} N", "lever_arm": f"{r_b} m",
+                                                           "angle": "90 deg"})
+    need = ((t or {}).get("total_torque", 0) + (fr or {}).get("torque", 0)) * 100 * sf
+    sub["numbers"]["base_torque_need_ncm"] = round(need, 1)
+    sub["numbers"]["arm_mass_g"] = round(total * 1000)
+    ok_all = bool(pick("base", need, f"turns the {total * 1000:.0f} g arm and load (inertia and bearing friction), "
+                                     f"x {sf:g}: {_f(need)} N*cm")) and ok_all
+    sub["numbers"]["all_joints_sized"] = ok_all
+    sub["notes"].append(f"links: {lifting} printed links of {link * 1000:.0f} mm between the lifting joints, "
+                        f"{reach * 1000:.0f} mm reach to the gripper tip")
+    ctx.design.check("SEL-ARM", ok_all, f"{n} joints for {load * 1000:.0f} g at {reach * 1000:.0f} mm: "
+                     + ", ".join(f"{k.replace('_torque_need_ncm', '')} {v:g} N*cm" for k, v in sub["numbers"].items()
+                                 if k.endswith("_torque_need_ncm")), "selection")
+
+
 def size_wheel_drive(ctx: Ctx, sub: dict) -> None:
     s, d = ctx.spec, ctx.design
     mass = s.value("load_kg") or ctx.assume("vehicle_mass_kg", 1.0, "kg", "robot mass with battery")
-    speed = s.value("speed_mps") or ctx.assume("vehicle_speed", 0.5, "m/s", "walking-pace robot")
+    speed = s.value("speed_mps") or ctx.assume("vehicle_speed", 0.3, "m/s", "no speed asked: a small robot at a slow "
+                                               "walk, slow enough that a sensor sees a line or an obstacle in time "
+                                               "to turn")
     wd = ctx.assume("wheel_d_m", 0.065, "m", "65 mm wheels (the common TT-motor wheel)")
+    flat = re.search(r"\b(?:floors?|indoors?|tables?|desks?|tracks?|mazes?|lines?|rooms?|carpets?)\b",
+                     s.request.lower())
+    slope = ctx.assume("drive_slope_deg", 0.0 if flat else 5.0, "deg",
+                       "the request says it runs on a floor or table: flat" if flat else
+                       "a gentle ramp or kerb edge outdoors")
     w = ctx.calc("power_motors.wheel_drive_sizing", {"mass": f"{mass} kg", "wheel_diameter": f"{wd} m",
                                                      "driven_wheels": 2, "speed": f"{speed} m/s",
                                                      "rolling_coefficient": 0.03, "acceleration": "0.5 m/s^2",
-                                                     "slope": "5 deg", "efficiency": 0.6, "drive_weight_fraction": 0.7})
+                                                     "slope": f"{slope} deg", "efficiency": 0.6,
+                                                     "drive_weight_fraction": 0.7})
     need_t = (w or {}).get("wheel_torque", 0.1) * 100 * 1.5
     need_rpm = speed / (math.pi * wd) * 60
     sub["numbers"].update({"wheel_torque_need_ncm": round(need_t, 2), "wheel_rpm_need": round(need_rpm, 1)})
@@ -737,6 +858,24 @@ def rail_for(p: dict) -> float:
     if isinstance(one, (int, float)) and one > 3.6:
         return 5.0
     return 3.3
+
+
+def power_rail(p: dict, default: float = 5.0) -> float:
+    """The rail a motor, pump or fan runs on, inside the supply range its listing states: 5 V when the range takes it,
+    else 12 V, else the top of the range; a single stated voltage is that rail."""
+    lo, hi = K.spec(p, "supply_v_min"), K.spec(p, "supply_v_max")
+    one = K.spec(p, "voltage_v")
+    if isinstance(one, list) and one and all(isinstance(x, (int, float)) for x in one):
+        lo, hi = (lo if isinstance(lo, (int, float)) else min(one)), (hi if isinstance(hi, (int, float)) else max(one))
+        one = None
+    if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and hi >= lo:
+        for v in (5.0, 12.0):
+            if lo - 0.05 <= v <= hi + 0.05:
+                return v
+        return float(hi)
+    if isinstance(one, (int, float)):
+        return float(one)
+    return default
 
 
 def _sensor_load(ctx: Ctx, sub: dict, p: dict) -> None:
@@ -1052,7 +1191,7 @@ def size_pump(ctx: Ctx, sub: dict) -> None:
         p["family"] = "pump"
         add_part(sub, "pump", p, 1, "cheapest pump meeting flow and head", inside=False)
         cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.3, "small DC pumps draw a few hundred mA")
-        sub["loads"].append({"name": p["name"], "rail_v": K.spec(p, "supply_v") or 5, "active_ma": cur * 1000,
+        sub["loads"].append({"name": p["name"], "rail_v": power_rail(p), "active_ma": cur * 1000,
                              "sleep_ua": 0, "motor": True})
         _switch(ctx, sub, cur * 2, "pump")
 
@@ -1063,7 +1202,7 @@ def size_fan(ctx: Ctx, sub: dict) -> None:
         p["family"] = "fan"
         add_part(sub, "fan", p, 1, "moves air", inside=False)
         cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.1, "small 5 V fans draw about 0.1 A")
-        sub["loads"].append({"name": p["name"], "rail_v": K.spec(p, "supply_v") or 5, "active_ma": cur * 1000,
+        sub["loads"].append({"name": p["name"], "rail_v": power_rail(p), "active_ma": cur * 1000,
                              "sleep_ua": 0, "motor": True})
         _switch(ctx, sub, max(1.0, cur * 2), "fan")
 
@@ -1365,6 +1504,79 @@ def size_radio_link(ctx: Ctx, sub: dict) -> None:
     add_pick(ctx, sub, ctx.buy(sub, tx), to_run=True)
 
 
+def fpv_rules() -> dict:
+    import json
+    from pathlib import Path
+    return json.loads((Path(__file__).resolve().parents[2] / "rules" / "fpv.json").read_text(encoding="utf-8"))
+
+
+def size_fpv_video(ctx: Ctx, sub: dict) -> None:
+    """rules/fpv.json: camera, video transmitter and goggles on one video system, the one the request names or the
+    default; each listing must state that system."""
+    from ...picker import Req, ReqSet
+    r = fpv_rules()
+    text = ctx.spec.request.lower()
+    system = next((k for k, v in r["systems"].items() if re.search(v["words"], text)), r["default"])
+    s = r["systems"][system]
+    why = (f"the request names {system}" if system != r["default"] or re.search(s["words"], text)
+           else r["default_why"])
+    sub["numbers"]["video_system"] = system
+    ctx.ledger.emit("note", msg=f"{sub['name']}: {system} video ({why})")
+    same = Req("video_system", "has_any", [system], "", f"{system} video, so the parts work together ({why})",
+               "rules/fpv.json")
+    band = Req("video_band", "has_any", [s["band"]], "", f"sends on {s['band'][:-3]} GHz, the band the goggles "
+               "receive", "rules/fpv.json", must=False)
+    mass = Req("mass_g", ">=", 0.1, "g", "its mass goes into the all-up mass", "mass loop", must=False)
+    if s["combined"]:
+        unit = ReqSet("video air unit", f"{system} air unit camera vtx", [same, mass], qty=1,
+                      does="the camera and video transmitter in one, sending the picture to the goggles")
+        add_pick(ctx, sub, ctx.buy(sub, unit))
+    else:
+        cam = ReqSet("FPV camera", f"{system} fpv camera", [same, mass], qty=1,
+                     does="the small camera the pilot sees through")
+        add_pick(ctx, sub, ctx.buy(sub, cam))
+        vtx = ReqSet("video transmitter", f"{system} 5.8ghz fpv vtx video transmitter",
+                     [same, band, mass,
+                      Req("supply_v_max", "stated", None, "V", "its input range, to wire it to the flight pack or "
+                          "5 V", "rules/fpv.json vtx_power", must=False)],
+                     qty=1, does="sends the camera's picture to the goggles")
+        add_pick(ctx, sub, ctx.buy(sub, vtx))
+    gog = ReqSet("FPV goggles", f"{system} fpv goggles 5.8ghz", [same], qty=1,
+                 does="show the pilot what the camera sees, live")
+    add_pick(ctx, sub, ctx.buy(sub, gog), to_run=True)
+
+
+def check_fpv_power(ctx: Ctx, subs: list[dict]) -> None:
+    """After the lift has chosen its pack: the video transmitter runs from the pack (VBAT pad) or from 5 V."""
+    sub = next((s for s in subs if s["block"] == "fpv_video"), None)
+    if sub is None or ctx.lift is None:
+        return
+    line = next((p for p in sub["parts"] if p["role"] in ("video transmitter", "video air unit")), None)
+    if line is None:
+        return
+    from . import stock as K
+    rec = line.get("record") or {}
+    lo, hi = K.spec(rec, "supply_v_min"), K.spec(rec, "supply_v_max")
+    cmin, cmax = K.spec(rec, "cells_min"), K.spec(rec, "cells_max")
+    if not isinstance(lo, (int, float)) and isinstance(cmin, (int, float)) and isinstance(cmax, (int, float)):
+        lo, hi = cmin * 3.5, cmax * 4.2                # "2-6S": the packs it is rated for, empty to full
+    cells = ctx.lift["cells"]
+    pack = (cells * 3.5, cells * 4.2)                   # a LiPo pack from loaded empty to full charge
+    if isinstance(lo, (int, float)) and isinstance(hi, (int, float)):
+        if lo <= pack[0] and hi >= pack[1]:
+            ok, how = True, f"on the flight controller's battery pad: {lo:g}-{hi:g} V covers the {cells}S pack " \
+                            f"({pack[0]:.1f}-{pack[1]:.1f} V)"
+        elif lo <= 5.0 <= hi:
+            ok, how = True, f"on the flight controller's 5 V pad: {lo:g}-{hi:g} V takes 5 V (not the {cells}S pack)"
+        else:
+            ok, how = False, f"{lo:g}-{hi:g} V takes neither the {cells}S pack ({pack[0]:.1f}-{pack[1]:.1f} V) nor 5 V"
+    else:
+        ok, how = True, "its input range is not stated: wire it as its manual says (most take 2-6S or 5 V)"
+    sub["notes"].append(f"video transmitter {how}")
+    ctx.design.check("ERC-VTX-POWER", ok, f"{line['name'][:50]}: {how}", "electrical",
+                     severity="error" if not ok else "warn" if "not stated" in how else "error")
+
+
 def size_grip(ctx: Ctx, sub: dict) -> None:
     from ...picker import Req, ReqSet
     m = ctx.spec.value("load_kg") or ctx.assume("grip_mass_kg", 0.1, "kg", "no object mass in the request")
@@ -1394,7 +1606,8 @@ SIZERS = {"heater": size_heater, "rotary_axis": size_rotary, "linear_axis": size
           "user_input": size_user_input, "alert": size_alert, "timekeeping": size_timekeeping,
           "storage": size_storage, "fluid_pump": size_pump, "fan": size_fan, "ammo": size_ammo,
           "linear_actuator": size_linear_actuator, "solenoid": size_solenoid,
-          "navigation": size_navigation, "radio_link": size_radio_link, "grip": size_grip}
+          "navigation": size_navigation, "radio_link": size_radio_link, "grip": size_grip,
+          "fpv_video": size_fpv_video, "arm": size_arm}
 
 
 # ------------------------------------------------------------------------------------------------ controller
@@ -1546,7 +1759,11 @@ def size_power(ctx: Ctx, sub: dict) -> None:
         sub["notes"].append("nothing draws power")
         return
     runtime_h = s.value("runtime_h")
-    battery = s.has("battery") or bool(runtime_h) or s.has("handheld")
+    moves = any(x["block"] == "wheel_drive" for x in ctx.subs)        # a vehicle cannot trail a wall cable
+    battery = s.has("battery") or bool(runtime_h) or s.has("handheld") or moves
+    if moves and not runtime_h:
+        runtime_h = ctx.assume("vehicle_runtime_h", 0.5, "h", "no run time asked: half an hour of driving between "
+                                                              "charges")
     rails = sorted({round(l["rail_v"], 1) for l in loads})
     motor12 = any(l.get("motor") and l["rail_v"] > 6 for l in loads)
     peak_ma = {v: sum(l["active_ma"] for l in loads if round(l["rail_v"], 1) == v) for v in rails}
@@ -1579,6 +1796,34 @@ def size_power(ctx: Ctx, sub: dict) -> None:
                 if buck:
                     buck["family"] = "regulator"
                     add_part(sub, "5 V regulator", buck, 1, "5 V for the logic from the 12 V supply", inside=True)
+            ok = sup is not None
+        elif sum(l["active_ma"] for l in loads if l.get("motor") and l["rail_v"] <= 6) > ctx.assume(
+                "usb_board_ma", 500.0, "mA", "a development board's USB input passes about 500 mA through its fuse "
+                                             "and diode; motors past that take their own 5 V supply"):
+            # servos and 5 V motors draw more than a board's USB input passes: a 5 V supply with a barrel plug
+            # feeds the motor rail directly, and the controller takes 5 V from the same rail
+            need_a = sum(peak_ma.values()) / 1000
+            sup = LV.choose(ctx, sub, "wall supply", "5v 10a power supply adapter", lambda p: (
+                abs(K.spec(p, "output_v") - 5) < 0.6 and K.spec(p, "output_a") * derate >= need_a,
+                f"{K.spec(p, 'output_v'):g} V {K.spec(p, 'output_a'):g} A x {derate:g} against {need_a:.2f} A"),
+                "5 V supply for the motors and logic", states=["output_v", "output_a"],
+                alt=["5v 6a power supply", "5v 8a power adapter", "5v 10a power supply"])
+            if sup:
+                sup["family"] = "power_supply"
+                add_part(sub, "wall supply", sup, 1, f"5 V at {need_a:.1f} A peak to the motor rail; the controller "
+                                                     "takes 5 V from the same rail", inside=False)
+                jack_a = LV.component("connectors")["barrel-5.5x2.1"]["current_a"]
+                if need_a <= jack_a:
+                    LV.need(ctx, sub, "DC jack", "panel mount dc barrel jack 5.5x2.1mm",
+                            [LV.words_req("power_plug", ["barrel-5.5x2.1"], "takes the supply's 5.5 x 2.1 mm plug")],
+                            why="the supply plugs in here", inside=True)
+                else:                            # past a barrel jack's rating the supply's wires screw in
+                    Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
+                    LV.need(ctx, sub, "power terminal", "screw terminal block 2 pin 5.08mm", [
+                        Rq("current_a", ">=", round(need_a * 1.25, 2), "A", f"carries the {need_a:.1f} A peak with "
+                           "margin, past a barrel jack's rating", "rules/electrical.json ERC-CONNECTOR-CURRENT")],
+                        why=f"the supply's wires screw in here: {need_a:.1f} A is past a 5.5 x 2.1 mm jack's "
+                            f"{jack_a:g} A", inside=True, alt=["pcb screw terminal block", "terminal block 2 position"])
             ok = sup is not None
         else:
             port = str(K.spec(ctrl, "usb") or "")
@@ -1680,7 +1925,7 @@ def run(ctx: Ctx, items: list[dict]) -> list[dict]:
     subs = [new_sub(i) for i in items]
     ctx.subs = subs
     ammo = next((x for x in subs if x["block"] == "ammo"), None)
-    for sub in subs:
+    for sub in sorted(subs, key=lambda x: x["block"] == "arm"):   # the arm carries the gripper: size it after
         b = sub["block"]
         if b in SIZERS:
             ctx.cur = sub
@@ -1705,6 +1950,7 @@ def run(ctx: Ctx, items: list[dict]) -> list[dict]:
             ctx.design.current_sub = sub["name"]
             from .lift import size_lift
             size_lift(ctx, sub)
+    check_fpv_power(ctx, subs)
     for sub in subs:
         if sub["block"] == "controller":
             ctx.cur = sub

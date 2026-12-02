@@ -47,6 +47,27 @@ MODEL_ID = "Benchwright"
 DEFAULT_PORT = 13306
 KEEPALIVE_S = 10
 EVIDENCE = False                 # serve --evidence: each run also records the machine and timings
+NO_WINDOW = 0x08000000 if os.name == "nt" else 0          # CREATE_NO_WINDOW: a console tool opens no window
+
+
+def _background(log: str | None) -> None:
+    """Running at log-in with no console (pythonw on Windows, a service elsewhere): the console goes to the log file,
+    and on Windows every console program a design starts (the lemonade CLI, the browser driver, git) gets no window
+    of its own, so nothing flashes on the desktop. Windowed programs, such as the browser shown for a robot check,
+    still open."""
+    if log:
+        Path(log).parent.mkdir(parents=True, exist_ok=True)
+        f = open(log, "a", encoding="utf-8", buffering=1)
+        sys.stdout = sys.stderr = f
+    if os.name == "nt" and (sys.stdout is None or log):
+        orig = subprocess.Popen.__init__
+
+        def quiet(self, *a, **kw):
+            kw["creationflags"] = kw.get("creationflags", 0) | NO_WINDOW
+            orig(self, *a, **kw)
+        subprocess.Popen.__init__ = quiet
+    if sys.stdout is None:                                    # no console and no log: drop the output
+        sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8")
 
 CHAT_SYSTEM = ("You are Benchwright, a hardware-project designer running on the user's own machine through Lemonade. "
                "When the user describes something physical they want built (\"a camera slider under $80\", "
@@ -97,7 +118,8 @@ def _cli(exe: str, profile: Profile, *args: str) -> subprocess.CompletedProcess:
     env = dict(os.environ)
     if profile.api_key():
         env["LEMONADE_API_KEY"] = profile.api_key()
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=60, env=env)
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=60, env=env,
+                          creationflags=NO_WINDOW)
 
 
 def register(profile: Profile, base_url: str, token: str) -> str:
@@ -174,6 +196,10 @@ def design(profile: Profile, request: str, q: queue.Queue, public: str) -> None:
             ev.finish(llm, d)
         q.put(("answer", summary(d, ledger, out, name, public, time.time() - t0, profile, request)))
     except Exception as e:                                       # the chat gets the reason; the server keeps running
+        import traceback
+        tb = traceback.format_exc()
+        (out / "error.txt").write_text(tb, encoding="utf-8")     # and the run folder and the log keep the details
+        sys.stderr.write(f"  design failed ({name}): {type(e).__name__}: {e}\n{tb}")
         q.put(("error", f"{type(e).__name__}: {e}"))
 
 
@@ -309,7 +335,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         path = urllib.parse.unquote(self.path.split("?")[0])
         if path in ("/health", "/v1/health"):
-            return self._json(200, {"status": "ok", "model": MODEL_ID, "busy": self.server.busy.locked()})
+            return self._json(200, {"status": "ok", "service": "benchwright", "model": MODEL_ID,
+                                    "busy": self.server.busy.locked()})
         if path.rstrip("/") == "/v1/models":
             if not self._authed():
                 return
@@ -445,13 +472,28 @@ def _watch(profile: Profile, base_url: str, token: str, stop: threading.Event) -
 
 
 def serve(profile_name: str | None = None, host: str = "127.0.0.1", port: int = DEFAULT_PORT,
-          do_register: bool = True, evidence: bool = False) -> int:
+          do_register: bool = True, evidence: bool = False, log: str | None = None) -> int:
     global EVIDENCE
     EVIDENCE = evidence
+    _background(log)
+    if log:
+        print(f"\n--- {time.strftime('%Y-%m-%d %H:%M:%S')} starting")
     profile = load_profile(profile_name)
     token = secrets.token_urlsafe(24)
     public = f"http://{host}:{port}"
-    srv = Server((host, port), profile, token, public)
+    from .autostart import running
+    if running(port):                 # checked before binding: on Windows a second bind to the port would succeed
+        print(f"Benchwright is already running on {host}:{port}, so benchwright.Benchwright is in Lemonade's "
+              "model list. `benchwright uninstall` stops it and takes it off the list.")
+        return 0
+    try:
+        srv = Server((host, port), profile, token, public)
+    except OSError as e:
+        print(f"port {port} is taken by another program ({e}); start with --port N")
+        return 1
+    from .autostart import pid_file
+    if log:                                       # the background server: `benchwright uninstall` stops this process
+        pid_file().write_text(str(os.getpid()), encoding="utf-8")
     base_url = public + "/v1"
     print(f"Benchwright serving {MODEL_ID} at {base_url} (profile {profile.name}, "
           f"model {profile.model_for('general')}, context {profile.ctx_size or 'Lemonade default'})")
@@ -480,4 +522,6 @@ def serve(profile_name: str | None = None, host: str = "127.0.0.1", port: int = 
         stop.set()
         srv.shutdown()
         srv.server_close()
+        if log and pid_file().exists() and pid_file().read_text(encoding="utf-8").strip() == str(os.getpid()):
+            pid_file().unlink(missing_ok=True)
     return 0

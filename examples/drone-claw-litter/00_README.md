@@ -4,10 +4,10 @@ Designed by Benchwright from that one sentence, with Qwen3.5-4B answering the mo
 
 ## What came out
 
-- **Cost:** $376.85
+- **Cost:** $373.90
 - **Requirements:** 8 of 8 met
 - **Verification:** verified: every stage passes for every sub-assembly
-- **Checks:** 12 of 14 pass
+- **Checks:** 13 of 14 pass
 
 ## Folders
 

@@ -19,6 +19,7 @@ from . import requirements as RQ
 from . import review as RV
 from . import select as SL
 from .spec import build_spec
+from .shopping import make_picker  # noqa: F401  (the picker setup, kept apart from the CAD stages)
 
 STAGES = ["requirements", "breakdown", "parts", "selection", "housing", "review", "package"]
 
@@ -102,31 +103,6 @@ def _buy_hardware(ctx, words: str, n: int):
                         "housing"))
     q = f"M{m.group(1)} x {m.group(2)}mm screws" if m.group(2) else f"M{m.group(1)} screws assortment"
     return ctx.buy(None, ReqSet("screws", q, reqs, qty=n, does=f"{n} {words} screws"))
-
-
-def make_picker(out: Path, llm, online: bool, ledger: Ledger, shops: list | None = None):
-    """The part picker for this run: the shops (Shop's catalog, then Amazon unless BENCHWRIGHT_SHOPS leaves it out),
-    recorded in the run's lookups.jsonl. A replay of a recorded run answers from that run's lookups only."""
-    import os
-    from ...picker import Picker
-    from ...picker.cache import Cache
-    from ...picker.shopcat import ShopCatalog
-    cassette = getattr(llm, "cassette", None)
-    if getattr(llm, "mode", "") == "replay" and cassette is not None:
-        cache = Cache(None, "replay", replay_from=Path(cassette).parent)
-    else:
-        cache = Cache(out, "live" if online else "offline")
-    want = [w.strip().lower() for w in os.environ.get("BENCHWRIGHT_SHOPS", "shop,amazon").split(",") if w.strip()]
-    if cache.mode == "replay":
-        want = ["shop", "amazon"]          # a replay answers from the recorded reads of every source, never the network
-    shop = ShopCatalog()
-    sources = [shop] if "shop" in want else []
-    if "amazon" in want:
-        from ...picker.amazon import Amazon
-        sources.append(Amazon(notify=lambda m: ledger.emit("note", msg=m)))
-    if shops is not None:                 # the shops a caller gives (a test's stub shops)
-        return Picker(list(shops), cache, ledger, proof_source=shops[0] if shops else None)
-    return Picker(sources, cache, ledger, proof_source=shop)
 
 
 def save(design: Design, ledger: Ledger, out: Path, extra: dict) -> None:

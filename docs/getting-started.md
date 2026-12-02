@@ -24,14 +24,26 @@ unpack its llama.cpp backends (`apt install xz-utils`).
 Python 3.11 to 3.14 (3.12 is what the examples used; CadQuery has no Windows builds past 3.14).
 
 ```
+pip install "benchwright[all] @ https://github.com/ungabungamd-pixel/benchwright/archive/main.zip"
+benchwright install
+```
+
+`benchwright install` picks the profile that fits your GPU, pulls its models into Lemonade, adds
+**benchwright.Benchwright** to Lemonade's model list and starts Benchwright at every log-in, so it is there whenever
+you open Lemonade. Pick it in Lemonade's chat and describe something to build. `benchwright uninstall` takes it out.
+The rest of this page is for the terminal and for choosing your own profile.
+
+To work on the code, clone it and install it editable instead:
+
+```
 git clone https://github.com/ungabungamd-pixel/benchwright
 cd benchwright
-python -m pip install -e ".[cad,mcp]"
+python -m pip install -e ".[all]"
 ```
 
 The agent and engcalc use only the standard library. The `cad` extra adds CadQuery and the mesh tools for the CAD
-parts, renders and build book; `mcp` adds the MCP server. Without `cad` you can still use `ask`, `check` and the
-calculators.
+parts, renders and build book; `mcp` adds the MCP server; `amazon` adds Playwright to read Amazon's pages; `all` is
+the three. Without `cad` you can still use `ask`, `check` and the calculators.
 
 ## 3. Pick a profile
 
@@ -170,8 +182,8 @@ benchwright record runs/latest -o demo.mp4    # a sped-up video with renders and
 ## 7. Use the tools from a coding agent
 
 ```
-benchwright install --dry-run     # shows what it would add
-benchwright install               # adds the MCP server to Claude Code, OpenCode, Codex and Junie
+benchwright install --target claude --dry-run   # shows what it would add
+benchwright install --target claude             # adds the MCP server to Claude Code (or opencode, codex, junie)
 ```
 
 The tools are listed in [mcp-tools.md](mcp-tools.md).

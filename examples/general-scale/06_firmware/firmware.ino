@@ -1,5 +1,5 @@
 // Benchwright firmware starting point for: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display
-// Board: Raspberry Pi Pico (My Store (Shop))
+// Board: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))
 // Libraries (Arduino Library Manager): HX711 (Bogdan Necula)
 // Pins match 05_electronics/wiring.md. Set every value marked 'set' before flashing.
 #include <Arduino.h>

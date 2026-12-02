@@ -369,8 +369,11 @@ def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
         maker = (lst.get("brand") or "").strip()
         L.append(f"### {cap(role)}: {PL.short_name(lst['title'])}")
         L.append("")
-        L.append(f"- **What it does:** {cap(does)}." + (f" Here: {p['why']}." if p.get("why") and p["why"] != does
-                                                       else ""))
+        here = p.get("why") or ""
+        for n in pk.get("notes", []):                 # the pick's notes get their own lines below
+            here = here.replace("; " + n, "").replace(n, "")
+        here = here.strip("; ")
+        L.append(f"- **What it does:** {cap(does)}." + (f" Here: {here}." if here and here != does else ""))
         L.append(f"- **Buy:** {p['qty']:g} x {_money(lst.get('price_usd'))} at {lst['shop']}"
                  + (f" (made by {maker})" if maker and maker.lower() not in ("generic", "unbranded") else "")
                  + f", price read {(lst.get('read_at') or '')[:10]}: [product page]({lst['url']})"
@@ -399,10 +402,13 @@ def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
         for n in pk.get("notes", []):
             if "choose the" in n:
                 key, _, rest = n.partition(": ")
-                L.append(f"- **Choose:** the {rest.replace('choose the ', '').split(' (listed')[0]} "
-                         f"{PL.spec_unit(key) or PL.spec_name(key)} option on the page")
+                m = re.search(r"choose the (.+?) option", rest)
+                L.append(f"- **Choose:** the {m.group(1) if m else rest} {PL.spec_unit(key) or PL.spec_name(key)} "
+                         "option on the page")
             elif n.startswith("shipping not stated"):
                 L.append("- **Shipping:** not stated by the shop; added at checkout")
+            elif ", for one cart:" in n or re.match(r".+ over \w+: ", n):
+                L.append(f"- **Shop:** {n}")
             else:
                 L.append(f"- Note: {n}")
         L.append("")

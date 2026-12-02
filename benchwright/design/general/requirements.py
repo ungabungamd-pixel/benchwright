@@ -45,6 +45,13 @@ def evaluate(design, subs: list[dict], info: dict) -> list[dict]:
             by = (f"carried in the all-up mass ({N['lift'].get('auw_g')} g) at thrust-to-weight "
                   f"{N['lift'].get('thrust_to_weight')}" + (f"; held by a {N['grip'].get('grip_force_n')} N grip"
                                                              if "grip" in N else ""))
+        elif k == "load_kg" and "arm" in N:
+            a = N["arm"]
+            got = a.get("payload_kg") if a.get("all_joints_sized") else None
+            by = (f"every joint's servo holds it straight out at {a.get('reach_mm')} mm (shoulder needs "
+                  f"{a.get('shoulder_torque_need_ncm')} N*cm with the safety factor)")
+        elif k == "reach_mm":
+            got, by = N.get("arm", {}).get("reach_mm"), "the arm's links from the shoulder to the gripper tip"
         elif k == "load_kg":
             if "linear_axis" in N:
                 got, by = N["linear_axis"].get("load_kg"), "linear axis motor sized for this load (SEL torque check)"

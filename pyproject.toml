@@ -19,7 +19,9 @@ cad = [
   "pyyaml>=6", "pydantic>=2.7", "matplotlib>=3.8",   # matplotlib: renders and the build book
   "gerbonara>=1.6", "pillow",                          # gerbonara: reads the Gerbers back; pillow: images
 ]
+amazon = ["playwright"]      # reads Amazon's public pages in the installed Edge (or Playwright's Chromium)
 evidence = ["psutil"]       # only for `design --evidence` on Windows and macOS (Linux reads /proc)
+all = ["benchwright[mcp,cad,amazon]"]   # everything a design uses: `pip install "benchwright[all] @ git+..."`
 dev = ["pillow", "pytest"]   # pillow only to regenerate the example drawing
 
 [project.scripts]
@@ -31,7 +33,7 @@ include = ["benchwright*", "engcalc*", "cadforge*", "forge_interfaces*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-benchwright = ["configs/*.toml", "design/data/*.json"]
+benchwright = ["configs/*.toml", "design/data/*.json", "design/data/source_cache/*.json", "rules/*.json"]
 engcalc = ["domains/*/tables/*.json"]
 cadforge = ["rules/*.yaml", "tables/*.yaml", "profiles/*.yaml", "profiles/printers/*.yaml", "catalog/*.yaml",
             "assembly/fcscripts/*.py"]

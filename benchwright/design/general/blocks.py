@@ -19,7 +19,8 @@ BLOCKS: dict[str, dict] = {
         "title": "frame or structure", "does": "carries the loads and holds the other parts where they work",
         "parts": [("printed frame", "the load path: sized from the forces on it by beam bending"),
                   ("fasteners", "join the printed parts and hold bought parts to them")],
-        "trigger": r"\bframe|stand|mount|bracket|holder|base|chassis|hook|rack|shelf|tower|hopper|lamp|arm\b"},
+        "trigger": r"\b(?:frames?|stands?|mounts?|brackets?|holders?|base|chassis|hooks?|racks?|shel(?:f|ves)|towers?|"
+                   r"hoppers?|lamps?|arms?)\b"},
     "enclosure": {
         "title": "electronics enclosure", "does": "holds and protects the electronics, with openings for ports, "
                                                    "controls, sensors and air",
@@ -62,10 +63,22 @@ BLOCKS: dict[str, dict] = {
         "parts": [("gearmotors", "torque at the wheels for the speed and slope"), ("wheels", "grip and size"),
                   ("motor driver", "switches the motor current")],
         "trigger": r"\bwheels?|drives? around|robot car|rover\b"},
+    "arm": {
+        "title": "articulated arm", "does": "reaches a point and holds the load there through a chain of servo joints",
+        "parts": [("joint servo", "each joint's torque, sized from the tip in: a joint carries everything beyond it"),
+                  ("printed links", "the arm segments between the joints")],
+        # what it already is: a planner's joint, link or shoulder by name is part of it
+        "covers": r"\b(?:joints?\s*\d*|links?\s*\d*|shoulder|elbow|wrist|base (?:rotation|servo|motor|joint)|"
+                  r"(?:arm|joint) (?:servos?|motors?|actuators?)\s*\d*)\b",
+        # a "lift a 200 g ..." or "raise" on an arm is the arm's own work, not a separate actuator
+        "replaces": ["linear_actuator", "positioner"],
+        "trigger": r"\b(?:robot(?:ic)? arms?|manipulators?|(?:\d+|one|two|three|four|five|six|seven)[- ]?"
+                   r"(?:joints?|dof|axis arm|axes arm)|degrees? of freedom|shoulder|elbow)\b"},
     "positioner": {
         "title": "positioner (servo)", "does": "moves a flap, latch or arm to a set angle",
         "parts": [("servo", "the torque at the arm length"), ("printed horn or arm", "the moving part")],
-        "trigger": r"\blatch|flap|lid that opens|opens? and closes?|lock|unlock|point(?:s|ing)? at|tilt|pan\b"},
+        "trigger": r"\b(?:latch(?:es)?|flaps?|lid that opens|opens? and closes?|locks?|unlock\w*|point(?:s|ing)? at|"
+                   r"tilts?|pan)\b"},
     "sensing": {
         "title": "sensors", "does": "measures what the request names",
         "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
@@ -85,7 +98,7 @@ BLOCKS: dict[str, dict] = {
     "illumination": {
         "title": "lighting", "does": "lights the subject or the room",
         "parts": [("LEDs", "light where it is needed")],
-        "trigger": r"\blamp|light(?:ing|s)?\b|led\b|glow|illuminat"},
+        "trigger": r"\b(?:lamp|light(?:ing|s)?|leds?|glow\w*|illuminat\w*)\b"},
     "display": {
         "title": "display", "does": "shows readings to the user",
         "parts": [("display module", "enough characters or pixels for the readings")],
@@ -139,6 +152,10 @@ BLOCKS: dict[str, dict] = {
                   ("flight controller", "keeps it level and flies it"),
                   ("flight battery", "energy for the flight time asked"),
                   ("frame", "holds the motors at their spacing and carries everything")],
+        # what its bought parts already are or carry: a planner's sub-assembly by one of these names is part of it
+        # (a flight controller has the IMU, barometer and OSD on board; the ESC drives the motors)
+        "covers": r"\b(?:imu|gyro\w*|accelerometers?|baro(?:meter)?s?|osd|escs?|esc\d|motors?\d*|propellers?\d*|"
+                  r"props?\d*|flight (?:controller|battery|stack)|fc|frame|arms?|stack)\b",
         # words that say what it does count anywhere; names of the thing itself count only as the head noun of
         # the request's title ("a drone with a claw" is one; "a drone landing pad" is a pad)
         "trigger": r"\b(?:flies|flying|hovers?|hovering|airborne)\b|\b(?:can|that|to|will|it|and)\s+fly\b",
@@ -153,6 +170,13 @@ BLOCKS: dict[str, dict] = {
         "parts": [("radio receiver", "receives the stick commands"),
                   ("radio transmitter", "the handheld controller (needed to operate it)")],
         "trigger": r"\b(?:remote[- ]control(?:led)?|radio[- ]control(?:led)?|transmitter|rc|pilot(?:ed)?)\b"},
+    "fpv_video": {
+        "title": "FPV video", "does": "sends a live picture from the camera on board to goggles the pilot wears",
+        "parts": [("FPV camera", "the picture the pilot flies by"),
+                  ("video transmitter", "sends it on 5.8 GHz"),
+                  ("FPV goggles", "show it to the pilot (needed to fly by the camera)")],
+        "trigger": r"\bfpv\b|first[- ]person|\bgoggles?\b|\bvr\b|\bheadset\b|live (?:video|view|feed)|"
+                   r"video (?:feed|link|stream|downlink)"},
     "grip": {
         "title": "gripper", "does": "grabs an object, holds it by friction while moving, and lets it go",
         "parts": [("gripper servo", "closes the jaws with the force the object needs"),
@@ -164,7 +188,7 @@ BLOCKS: dict[str, dict] = {
         "trigger": None},
 }
 
-CONTROL_NEEDED = {"lift", "navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive",
+CONTROL_NEEDED = {"arm", "lift","navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive",
                   "positioner", "sensing", "weighing", "imaging", "linear_actuator", "solenoid",
                   "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
 
@@ -177,8 +201,24 @@ def triggered(text: str, title: str | None = None) -> list[str]:
         from .spec import title_of
         title = title_of(text)
     head = (title.lower().split() or [""])[-1]
-    return [b for b, d in BLOCKS.items()
-            if (d.get("trigger") and re.search(d["trigger"], t)) or (d.get("head") and re.search(d["head"], head))]
+    out = [b for b, d in BLOCKS.items()
+           if (d.get("trigger") and re.search(d["trigger"], t)) or (d.get("head") and re.search(d["head"], head))]
+    for b in list(out):                  # a block that does another's job takes its place ("robot arm" + "lift a")
+        for r in BLOCKS[b].get("replaces", []):
+            if r in out:
+                out.remove(r)
+    # an FPV build's camera is the FPV camera: a separate camera only when the request asks for photos or a scan
+    if "fpv_video" in out and "imaging" in out and not re.search(r"\bphoto|picture|image|scan|photogrammetry", t):
+        out.remove("imaging")
+    return out
+
+
+def block_named(name: str, purpose: str = "") -> str | None:
+    """The block a sub-assembly's own name calls for, when exactly one block's trigger words match it ("gps_module"
+    is navigation, "vr_controller" is FPV video), else None."""
+    words = re.sub(r"[_\-]+", " ", f"{name}").lower()
+    hits = [b for b, d in BLOCKS.items() if d.get("trigger") and re.search(d["trigger"], words)]
+    return hits[0] if len(hits) == 1 else None
 
 
 def needs_electronics(blocks: list[str]) -> bool:
