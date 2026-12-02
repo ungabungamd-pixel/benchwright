@@ -63,6 +63,17 @@ BLOCKS: dict[str, dict] = {
         "parts": [("gearmotors", "torque at the wheels for the speed and slope"), ("wheels", "grip and size"),
                   ("motor driver", "switches the motor current")],
         "trigger": r"\bwheels?|drives? around|robot car|rover\b"},
+    "arm": {
+        "title": "articulated arm", "does": "reaches a point and holds the load there through a chain of servo joints",
+        "parts": [("joint servo", "each joint's torque, sized from the tip in: a joint carries everything beyond it"),
+                  ("printed links", "the arm segments between the joints")],
+        # what it already is: a planner's joint, link or shoulder by name is part of it
+        "covers": r"\b(?:joints?\s*\d*|links?\s*\d*|shoulder|elbow|wrist|base (?:rotation|servo|motor|joint)|"
+                  r"(?:arm|joint) (?:servos?|motors?|actuators?)\s*\d*)\b",
+        # a "lift a 200 g ..." or "raise" on an arm is the arm's own work, not a separate actuator
+        "replaces": ["linear_actuator", "positioner"],
+        "trigger": r"\b(?:robot(?:ic)? arms?|manipulators?|(?:\d+|one|two|three|four|five|six|seven)[- ]?"
+                   r"(?:joints?|dof|axis arm|axes arm)|degrees? of freedom|shoulder|elbow)\b"},
     "positioner": {
         "title": "positioner (servo)", "does": "moves a flap, latch or arm to a set angle",
         "parts": [("servo", "the torque at the arm length"), ("printed horn or arm", "the moving part")],
@@ -177,7 +188,7 @@ BLOCKS: dict[str, dict] = {
         "trigger": None},
 }
 
-CONTROL_NEEDED = {"lift", "navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive",
+CONTROL_NEEDED = {"arm", "lift","navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive",
                   "positioner", "sensing", "weighing", "imaging", "linear_actuator", "solenoid",
                   "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
 
@@ -192,6 +203,10 @@ def triggered(text: str, title: str | None = None) -> list[str]:
     head = (title.lower().split() or [""])[-1]
     out = [b for b, d in BLOCKS.items()
            if (d.get("trigger") and re.search(d["trigger"], t)) or (d.get("head") and re.search(d["head"], head))]
+    for b in list(out):                  # a block that does another's job takes its place ("robot arm" + "lift a")
+        for r in BLOCKS[b].get("replaces", []):
+            if r in out:
+                out.remove(r)
     # an FPV build's camera is the FPV camera: a separate camera only when the request asks for photos or a scan
     if "fpv_video" in out and "imaging" in out and not re.search(r"\bphoto|picture|image|scan|photogrammetry", t):
         out.remove("imaging")
