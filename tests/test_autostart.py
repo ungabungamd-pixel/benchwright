@@ -152,7 +152,7 @@ class Install(unittest.TestCase):
                 mock.patch.object(extras.subprocess, "run", side_effect=lambda *a, **k: (state.update(missing=[]),
                                                                                        run(*a, **k))[1]):
             self.assertTrue(cli._ensure_cad())
-        self.assertEqual(calls[0][1:4], ["-m", "pip", "install"])
+        self.assertEqual(calls[0][1:5], ["-P", "-m", "pip", "install"])   # the current folder stays off the path
         self.assertIn("cadquery==2.8.0", calls[0])
 
     def test_cad_already_there_installs_nothing(self):

@@ -33,9 +33,9 @@ def missing(modules: list[str] = CAD_IMPORTS) -> list[str]:
 
 def cad_works(timeout: float = 300) -> bool:
     """CadQuery imports in a fresh interpreter (its geometry kernel loads native libraries, which only an import
-    proves)."""
+    proves). -P keeps the current folder off the import path, so a file there cannot stand in for a package."""
     try:
-        return subprocess.run([sys.executable, "-c", "import cadquery"], capture_output=True,
+        return subprocess.run([sys.executable, "-P", "-c", "import cadquery"], capture_output=True,
                               timeout=timeout).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         return False
@@ -46,5 +46,5 @@ def install(extra: str, run=None) -> tuple[bool, str]:
     reqs = requirements(extra)
     if not reqs:
         return False, f"Benchwright's package metadata lists no '{extra}' extra"
-    r = (run or subprocess.run)([sys.executable, "-m", "pip", "install", *reqs], capture_output=True, text=True)
+    r = (run or subprocess.run)([sys.executable, "-P", "-m", "pip", "install", *reqs], capture_output=True, text=True)
     return r.returncode == 0, ((r.stderr or "") + (r.stdout or "")).strip()[-800:]
