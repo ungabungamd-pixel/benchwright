@@ -330,7 +330,9 @@ WORDS: dict[str, dict[str, str]] = {
     "measures": {"temperature": r"temperature", "humidity": r"humidity", "pressure": r"pressure|barometric",
                  "distance": r"distance|ranging|rangefinder|time[- ]of[- ]flight|\btof\b|ultrasonic",
                  "motion": r"\bpir\b|motion", "light": r"\blight\b|lux|ambient", "soil_moisture": r"soil|moisture",
-                 "gas": r"\bgas\b|\bco2\b|air quality", "current": r"current sensor"},
+                 "gas": r"\bgas\b|\bco2\b|air quality", "current": r"current sensor",
+                 "line": r"\bline[- ]?(?:track\w*|follow\w*|find\w*|sens\w*)|\btcrt\s*5000|"
+                         r"\breflective\s*(?:ir|infrared|optical|photoelectric)"},
     "motor_kind": {"stepper": r"stepper|stepping motor|nema\s*\d{2}", "servo": r"\bservo\b",
                    "dc_gear": r"gear\s*motor|geared\s*(?:dc\s*)?motor|gearmotor", "bldc": r"brushless"},
     "form": {"4in1": r"4\s*in\s*1|4-in-1|four[- ]in[- ]one", "stack": r"\bstack\b", "aio": r"\baio\b|all[- ]in[- ]one",
@@ -371,7 +373,8 @@ WORDS: dict[str, dict[str, str]] = {
 # what the product is, read from the title only: a requirement set can ask that the title names its kind (a charger,
 # not a charger adapter board)
 PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\b", "cable": r"\bcables?|leads?\b",
-           "board": r"\bboards?\b", "motor": r"\bmotors?\b", "propeller": r"\bprops?\b|propellers?",
+           "board": r"\bboards?\b", "motor": r"\bmotors?\b(?!\s*(?:drivers?|controllers?|shields?|hats?|mounts?|brackets?))",
+           "propeller": r"\bprops?\b|propellers?",
            "esc": r"\besc\b|speed controller", "battery": r"\bbattery|batteries|lipo pack\b",
            "frame": r"\bframe\b", "receiver": r"\breceiver|\brx\b", "transmitter": r"\btransmitter|\bradio\b|\btx\b",
            "servo": r"\bservos?\b", "gps": r"\bgps|gnss\b", "flight controller": r"flight controller|\bfc\b",
