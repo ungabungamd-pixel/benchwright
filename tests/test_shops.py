@@ -67,7 +67,7 @@ class Recorded(unittest.TestCase):
         import tempfile
         from pathlib import Path
         from types import SimpleNamespace
-        from benchwright.design.general.pipeline import make_picker
+        from benchwright.design.general.shopping import make_picker
         d = Path(tempfile.mkdtemp())
         (d / "cassette.jsonl").write_text("", encoding="utf-8")
         (d / "lookups.jsonl").write_text("", encoding="utf-8")
@@ -90,7 +90,7 @@ class Recorded(unittest.TestCase):
         import tempfile
         from pathlib import Path
         from types import SimpleNamespace
-        from benchwright.design.general.pipeline import make_picker
+        from benchwright.design.general.shopping import make_picker
         out = Path(tempfile.mkdtemp()) / "run"
         make_picker(out, SimpleNamespace(mode="live"), True, None)
         self.assertEqual(json.loads((out / "shops.json").read_text(encoding="utf-8")), P.shop_rules())
