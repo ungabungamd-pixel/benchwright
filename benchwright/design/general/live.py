@@ -64,12 +64,20 @@ def record(L: Listing, specs: dict, role: str) -> dict:
                 if s.get(k) is not None:
                     s[key] = s[k]
                     break
-    if "torque_kgcm" in s and s.get("stall_torque_ncm") is None and "servo" in (specs.get("product") or Value([], "", "")).v:
+    # a servo sold in several torques ("20kg 25kg 30kg 35kg") is picked by option: one torque in its description
+    # describes only one of them
+    multi = isinstance(s.get("torque_kgcm"), list) and len(s["torque_kgcm"]) > 1 and \
+        not isinstance(s.get("stall_torque_ncm"), list)
+    if "torque_kgcm" in s and (s.get("stall_torque_ncm") is None or multi) and \
+            "servo" in (specs.get("product") or Value([], "", "")).v:
         v = s["torque_kgcm"]
         s["stall_torque_ncm"] = [x * 9.80665 for x in v] if isinstance(v, list) else v * 9.80665
     words = lambda k: [w for w in (specs[k].v if k in specs and isinstance(specs[k].v, list) else [])]
     if words("bus"):
         s["interface"] = " ".join(words("bus"))
+    if "servo" in words("product") and not re.search(r"\bbus\s*servo|serial\s*(?:bus\s*)?servo|smart\s*servo|"
+                                                     r"dynamixel|\blx-?\d+", L.title.lower()):
+        s["interface"] = "pwm"            # a hobby servo takes a pulse; a page's "uart" or "analog" is about something else
     radio = words("radio")
     s["wifi"], s["ble"] = "wifi" in radio, "ble" in radio
     has = words("has")
@@ -140,6 +148,10 @@ def _stated(pk) -> dict:
     return {k: Value(v["v"], v["field"], v["text"], v.get("listing", "")) for k, v in (pk.stated or {}).items()}
 
 
+# a spec worked out from another one the listing states: name the option in the listing's own terms
+SOLD_AS = {"stall_torque_ncm": "torque_kgcm"}
+
+
 def choose(ctx, sub: dict, role: str, query: str, test=None, what: str = "", states=(), reqs=(), key=None,
            qty: int = 1, alt=(), inside: bool = False, does: str = "", generic: bool = True):
     """The cheapest live listing for a role that passes the block's check, as a part record (None when no listing
@@ -166,9 +178,16 @@ def choose(ctx, sub: dict, role: str, query: str, test=None, what: str = "", sta
         for k in states:
             v = (p.get("specs") or {}).get(k)
             if isinstance(v, list) and len(v) > 1 and all(isinstance(x, (int, float)) for x in v):
+                # say it as the listing sells it: a servo's torque derived from its kg*cm options in kg*cm
+                sold = SOLD_AS.get(k, k)
+                shown = (p.get("specs") or {}).get(sold)
+                if not (isinstance(shown, list) and len(shown) == len(v)):
+                    sold, shown = k, v
+                by = dict(zip(sorted(v), sorted(shown)))
                 for x in sorted(v):
                     q = dict(p, specs=dict(p["specs"], **{k: x}))
-                    yield q, f"{k}: choose the {x:g} option (listed: {', '.join(f'{y:g}' for y in v)})"
+                    yield q, (f"{sold}: choose the {by[x]:.4g} option (listed: "
+                              f"{', '.join(f'{y:.4g}' for y in sorted(shown))})")
                 return
         yield p, None
 

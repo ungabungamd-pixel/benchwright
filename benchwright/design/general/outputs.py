@@ -402,8 +402,9 @@ def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
         for n in pk.get("notes", []):
             if "choose the" in n:
                 key, _, rest = n.partition(": ")
-                L.append(f"- **Choose:** the {rest.replace('choose the ', '').split(' (listed')[0]} "
-                         f"{PL.spec_unit(key) or PL.spec_name(key)} option on the page")
+                m = re.search(r"choose the (.+?) option", rest)
+                L.append(f"- **Choose:** the {m.group(1) if m else rest} {PL.spec_unit(key) or PL.spec_name(key)} "
+                         "option on the page")
             elif n.startswith("shipping not stated"):
                 L.append("- **Shipping:** not stated by the shop; added at checkout")
             elif ", for one cart:" in n or re.match(r".+ over \w+: ", n):
