@@ -12,6 +12,7 @@ benchwright install
 ```
 ok    Lemonade at http://localhost:13305
 ok    Qwen3.5-4B-GGUF
+ok    3D toolkit (CadQuery)
 ok    starts at log-in
 ok    Benchwright started on 127.0.0.1:13306
 ok    benchwright.Benchwright is in Lemonade's model list

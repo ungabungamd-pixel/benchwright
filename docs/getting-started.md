@@ -28,7 +28,8 @@ pip install "benchwright[all] @ https://github.com/ungabungamd-pixel/benchwright
 benchwright install
 ```
 
-`benchwright install` picks the profile that fits your GPU, pulls its models into Lemonade, adds
+`benchwright install` picks the profile that fits your GPU, pulls its models into Lemonade, installs the 3D toolkit
+(the `cad` extra: CadQuery and the mesh tools) into the same Python when it is missing, adds
 **benchwright.Benchwright** to Lemonade's model list and starts Benchwright at every log-in, so it is there whenever
 you open Lemonade. Pick it in Lemonade's chat and describe something to build. `benchwright uninstall` takes it out.
 The rest of this page is for the terminal and for choosing your own profile.
@@ -43,7 +44,8 @@ python -m pip install -e ".[all]"
 
 The agent and engcalc use only the standard library. The `cad` extra adds CadQuery and the mesh tools for the CAD
 parts, renders and build book; `mcp` adds the MCP server; `amazon` adds Playwright to read Amazon's pages; `all` is
-the three. Without `cad` you can still use `ask`, `check` and the calculators.
+the three. Without `cad` you can still use `ask`, `check` and the calculators; `benchwright install` adds it, and
+`benchwright doctor` says whether it is there.
 
 ## 3. Pick a profile
 
