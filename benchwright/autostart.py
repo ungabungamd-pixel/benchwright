@@ -71,11 +71,34 @@ def running(port: int) -> dict | None:
             h = json.loads(r.read().decode() or "{}")
     except (OSError, ValueError):
         return None
-    return h if h.get("model") == NAME or h.get("service") == "benchwright" else None
+    return h if h.get("service") == "benchwright" else None
 
 
-def _pid_file() -> Path:
+def pid_file() -> Path:
+    """Written by the background server itself (serve --log), read by `uninstall` to stop it."""
     return state_dir() / "serve.pid"
+
+
+def _command_line(pid: int) -> str:
+    """The command line of a running process, or "" when there is none."""
+    try:
+        if os.name == "nt":
+            r = subprocess.run(["powershell", "-NoProfile", "-Command",
+                                f"(Get-CimInstance Win32_Process -Filter 'ProcessId={int(pid)}').CommandLine"],
+                               capture_output=True, text=True, timeout=30, creationflags=0x08000000)
+            return r.stdout.strip()
+        proc = Path(f"/proc/{int(pid)}/cmdline")
+        if proc.exists():
+            return proc.read_bytes().replace(b"\0", b" ").decode(errors="replace")
+        r = subprocess.run(["ps", "-o", "command=", "-p", str(int(pid))], capture_output=True, text=True, timeout=10)
+        return r.stdout.strip()
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return ""
+
+
+def is_benchwright_serve(cmdline: str) -> bool:
+    words = cmdline.replace('"', " ").split()
+    return "benchwright" in " ".join(words) and "serve" in words
 
 
 def start_now(profile: str, port: int, model: str | None = None) -> str:
@@ -88,7 +111,6 @@ def start_now(profile: str, port: int, model: str | None = None) -> str:
     else:
         kw["start_new_session"] = True
     p = subprocess.Popen(argv, **kw)
-    _pid_file().write_text(str(p.pid), encoding="utf-8")
     for _ in range(60):
         if running(port):
             return f"started on 127.0.0.1:{port}"
@@ -99,24 +121,28 @@ def start_now(profile: str, port: int, model: str | None = None) -> str:
 
 
 def stop_now(port: int) -> str:
-    h = running(port)
-    if not h:
+    """Stop the background server: the process its own pid file names, and only while that process is still a
+    `benchwright ... serve` (a process id is reused once its process ends)."""
+    if not running(port):
+        pid_file().unlink(missing_ok=True)
         return "not running"
-    pid = h.get("pid")
-    if not pid and _pid_file().exists():
-        pid = int(_pid_file().read_text(encoding="utf-8").strip() or 0)
-    if not pid:
-        return "running, but its process id is unknown; stop it from the task manager"
+    try:
+        pid = int(pid_file().read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return "running, but not started by `benchwright install`; stop it where it was started (Ctrl+C)"
+    if not is_benchwright_serve(_command_line(pid)):
+        return f"running, but process {pid} is not it; stop it where it was started"
     try:
         if os.name == "nt":
-            subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, timeout=30)
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, timeout=30,
+                           creationflags=0x08000000)
         else:
-            os.kill(int(pid), 15)
+            os.kill(pid, 15)
     except (OSError, subprocess.SubprocessError) as e:
         return f"could not stop process {pid}: {e}"
     for _ in range(20):
         if not running(port):
-            _pid_file().unlink(missing_ok=True)
+            pid_file().unlink(missing_ok=True)
             return "stopped"
         time.sleep(0.25)
     return f"asked process {pid} to stop"

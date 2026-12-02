@@ -332,7 +332,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.unquote(self.path.split("?")[0])
         if path in ("/health", "/v1/health"):
             return self._json(200, {"status": "ok", "service": "benchwright", "model": MODEL_ID,
-                                    "busy": self.server.busy.locked(), "pid": os.getpid()})
+                                    "busy": self.server.busy.locked()})
         if path.rstrip("/") == "/v1/models":
             if not self._authed():
                 return
@@ -487,6 +487,9 @@ def serve(profile_name: str | None = None, host: str = "127.0.0.1", port: int = 
     except OSError as e:
         print(f"port {port} is taken by another program ({e}); start with --port N")
         return 1
+    from .autostart import pid_file
+    if log:                                       # the background server: `benchwright uninstall` stops this process
+        pid_file().write_text(str(os.getpid()), encoding="utf-8")
     base_url = public + "/v1"
     print(f"Benchwright serving {MODEL_ID} at {base_url} (profile {profile.name}, "
           f"model {profile.model_for('general')}, context {profile.ctx_size or 'Lemonade default'})")
@@ -515,4 +518,6 @@ def serve(profile_name: str | None = None, host: str = "127.0.0.1", port: int = 
         stop.set()
         srv.shutdown()
         srv.server_close()
+        if log and pid_file().exists() and pid_file().read_text(encoding="utf-8").strip() == str(os.getpid()):
+            pid_file().unlink(missing_ok=True)
     return 0
