@@ -551,6 +551,15 @@ def _read(listing: Listing) -> dict[str, Value]:
     kinds = [k for k, rx in PRODUCT.items() if re.search(rx, listing.title or "", re.I)]
     if kinds:
         out["product"] = Value(kinds, "title", (listing.title or "")[:80])
+    # the option sold is what arrives: a "Raspberry Pi Zero 2 W" listing whose option is "Case with Header" sells the
+    # case. An option that names other kinds than the title, and none of the title's, is an accessory sold on the
+    # product's page; one that also names the title's kind ("Pi Zero 2 W + Case") is a bundle with the product in it.
+    for fname, text in fields.items():
+        if fname == "Option" or fname.startswith("Option:"):
+            ok = [k for k, rx in PRODUCT.items() if re.search(rx, str(text), re.I)]
+            if ok and not set(ok) & set(kinds):
+                out["product"] = Value(ok, fname, f"{str(text)[:40]} (the option sold, on a page for "
+                                                  f"{(listing.title or '')[:40]})")
     _clean(out)
     for key, srcs in DERIVED.items():                 # the names the design's checks read, from what was stated
         if key not in out:

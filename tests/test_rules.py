@@ -125,6 +125,14 @@ class StandardSizes(unittest.TestCase):
         self.assertNotIn("bare chip", X.read(Listing(shop="", url="", title="HX711 Load Cell Amplifier Module"))
                          .get("product").v)
 
+    def test_the_option_sold_is_the_product(self):
+        """A Raspberry Pi Zero 2 W page whose $5.09 option is the case: the case arrives, not the board."""
+        kinds = lambda opt: X.read(Listing(shop="", url="", title="52Pi Raspberry Pi Zero 2 W Quad-core 64-bit "
+                                           "Cortex-A53 Bluetooth BLE & WiFi", fields={"Option: Type": opt}))["product"].v
+        self.assertEqual(kinds("Case with Header"), ["header", "case"])
+        self.assertIn("sbc", kinds("Raspberry Pi Zero 2 W + Case"))     # a bundle with the board in it
+        self.assertIn("sbc", kinds("Black"))                             # an option that names no kind
+
 
 class ElectricalRules(unittest.TestCase):
     def ctrl(self):
