@@ -110,7 +110,8 @@ class Stop(unittest.TestCase):
 
 class Install(unittest.TestCase):
     def args(self, **kw):
-        base = dict(profile="gpu-8gb", model=None, target=None, port=13306, no_pull=True, dry_run=False, command=None)
+        base = dict(profile="gpu-8gb", model=None, target=None, port=13306, no_pull=True, dry_run=False, command=None,
+                    no_cad=True)
         base.update(kw)
         return SimpleNamespace(**base)
 
@@ -131,6 +132,46 @@ class Install(unittest.TestCase):
             self.assertEqual(cli.cmd_install(self.args(model="M")), 0)
         en.assert_called_once_with("gpu-8gb", 13306, "M")
         st.assert_called_once_with("gpu-8gb", 13306, "M")
+
+    def test_cad_extra_comes_from_the_package_metadata(self):
+        from benchwright import extras
+        reqs = extras.requirements("cad")
+        self.assertIn("cadquery==2.8.0", reqs)               # the pins pyproject.toml states, one list
+        self.assertTrue(all(";" not in r for r in reqs))
+
+    def test_cad_is_installed_when_missing(self):
+        from benchwright import extras
+        calls = []
+
+        def run(cmd, **kw):
+            calls.append(cmd)
+            return SimpleNamespace(returncode=0, stdout="Successfully installed cadquery", stderr="")
+        state = {"missing": ["cadquery", "OCP"]}
+        with mock.patch.object(extras, "missing", side_effect=lambda *a: state["missing"]), \
+                mock.patch.object(extras, "cad_works", return_value=True), \
+                mock.patch.object(extras.subprocess, "run", side_effect=lambda *a, **k: (state.update(missing=[]),
+                                                                                       run(*a, **k))[1]):
+            self.assertTrue(cli._ensure_cad())
+        self.assertEqual(calls[0][1:4], ["-m", "pip", "install"])
+        self.assertIn("cadquery==2.8.0", calls[0])
+
+    def test_cad_already_there_installs_nothing(self):
+        from benchwright import extras
+        with mock.patch.object(extras, "missing", return_value=[]), \
+                mock.patch.object(extras, "cad_works", return_value=True), \
+                mock.patch.object(extras, "install") as ins:
+            self.assertTrue(cli._ensure_cad())
+        ins.assert_not_called()
+
+    def test_install_stops_when_cad_fails(self):
+        from benchwright import extras
+        c = mock.Mock()
+        with mock.patch.object(cli, "_client", return_value=c), \
+                mock.patch.object(extras, "missing", return_value=["cadquery"]), \
+                mock.patch.object(extras, "install", return_value=(False, "no matching distribution")), \
+                mock.patch.object(A, "enable") as en:
+            self.assertEqual(cli.cmd_install(self.args(no_cad=False)), 1)
+        en.assert_not_called()                               # nothing is added to Lemonade that cannot design
 
     def test_agent_target_skips_lemonade(self):
         with mock.patch.object(cli, "_install_lemonade") as lem, mock.patch("benchwright.install.install", return_value=0):
