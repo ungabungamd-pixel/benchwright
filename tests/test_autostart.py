@@ -62,6 +62,38 @@ class Entry(unittest.TestCase):
         self.assertFalse((Path(self.home) / "Library").exists())
 
 
+class Stop(unittest.TestCase):
+    def setUp(self):
+        self.home = tempfile.mkdtemp()
+        self.env = mock.patch.dict(os.environ, {"BENCHWRIGHT_HOME": self.home})
+        self.env.start()
+
+    def tearDown(self):
+        self.env.stop()
+
+    def test_only_the_process_its_pid_file_names_and_only_if_it_is_benchwright_serve(self):
+        A.pid_file().write_text("4242", encoding="utf-8")
+        with mock.patch.object(A, "running", return_value={"service": "benchwright"}), \
+                mock.patch.object(A, "_command_line", return_value="C:\\Windows\\notepad.exe"), \
+                mock.patch("subprocess.run") as run, mock.patch("os.kill") as kill:
+            self.assertIn("is not it", A.stop_now(13306))
+        run.assert_not_called()
+        kill.assert_not_called()
+
+    def test_no_pid_file_stops_nothing(self):
+        with mock.patch.object(A, "running", return_value={"service": "benchwright"}), \
+                mock.patch("subprocess.run") as run, mock.patch("os.kill") as kill:
+            self.assertIn("not started by", A.stop_now(13306))
+        run.assert_not_called()
+        kill.assert_not_called()
+
+    def test_recognizes_the_server(self):
+        self.assertTrue(A.is_benchwright_serve('"C:\\venv\\Scripts\\pythonw.exe" -m benchwright -p gpu-8gb serve '
+                                               '--port 13306 --log "C:\\Users\\a\\.benchwright\\serve.log"'))
+        self.assertFalse(A.is_benchwright_serve("python -m benchwright design a lamp"))
+        self.assertFalse(A.is_benchwright_serve(""))
+
+
 class Install(unittest.TestCase):
     def args(self, **kw):
         base = dict(profile="gpu-8gb", model=None, target=None, port=13306, no_pull=True, dry_run=False, command=None)
