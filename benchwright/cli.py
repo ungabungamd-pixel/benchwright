@@ -78,6 +78,11 @@ def cmd_doctor(a) -> int:
           + ("" if up and at_login else "   -> benchwright install"))
     r = prof.router_name in names
     print(f"{'ok  ' if r else 'MISS'}  router {prof.router_name}" + ("" if r else "   -> benchwright router install"))
+    from . import extras
+    gone = extras.missing()
+    print(f"{'ok  ' if not gone else 'MISS'}  3D toolkit (CadQuery)" + (f": {', '.join(gone)} missing   -> "
+                                                                         "benchwright install" if gone else ""))
+    bad = bad or bool(gone)
     mx = (health.get("max_models") or {}).get("llm")
     if mx is not None and mx < prof.max_loaded_models:
         print(f"note  Lemonade keeps {mx} LLMs loaded; the profile wants {prof.max_loaded_models}: "
@@ -254,10 +259,15 @@ def _install_lemonade(a) -> int:
         return 1
     print(f"ok    Lemonade at {prof.base}")
     if a.dry_run:
+        from . import extras
+        if not getattr(a, "no_cad", False) and extras.missing():
+            print("would install the 3D toolkit: " + " ".join(extras.requirements("cad")))
         print(autostart.enable(name, a.port, a.model, dry_run=True))
         return 0
     if not a.no_pull and _models(prof, c, fix=True):
         print("Some models did not download; run `benchwright install` again to retry.")
+        return 1
+    if not getattr(a, "no_cad", False) and not _ensure_cad():
         return 1
     import importlib.util
     if importlib.util.find_spec("playwright") is None:
@@ -276,6 +286,28 @@ def _install_lemonade(a) -> int:
           f"It starts with your computer from now on. Designs are saved in {Path.home() / 'benchwright-runs'}.\n"
           "To take it out: benchwright uninstall")
     return 0
+
+
+def _ensure_cad() -> bool:
+    """The 3D toolkit every design draws its parts with (the `cad` extra): installed into this Python when missing,
+    then proven by importing CadQuery in a fresh interpreter."""
+    import sys
+    from . import extras
+    if not extras.missing() and extras.cad_works():
+        print("ok    3D toolkit (CadQuery)")
+        return True
+    print("...   installing the 3D toolkit (CadQuery and the libraries the models and build book are drawn with); "
+          "a few minutes the first time")
+    ok, tail = extras.install("cad")
+    if ok and not extras.missing() and extras.cad_works():
+        print("ok    3D toolkit (CadQuery) installed")
+        return True
+    print("FAIL  the 3D toolkit did not install, and every design needs it to draw its parts:")
+    for line in tail.splitlines()[-6:]:
+        print(f"      {line}")
+    print(f'      Install it yourself with: "{sys.executable}" -m pip install "benchwright[cad]"')
+    print("      then run `benchwright install` again.")
+    return False
 
 
 def cmd_uninstall(a) -> int:
@@ -457,6 +489,7 @@ def main(argv: list[str] | None = None) -> int:
     ins.add_argument("--port", type=int, default=13306, help="where the background server listens")
     ins.add_argument("--no-pull", action="store_true", help="don't download the profile's models")
     ins.add_argument("--dry-run", action="store_true")
+    ins.add_argument("--no-cad", action="store_true", help="don't install the 3D toolkit (CadQuery); designs need it")
     ins.add_argument("--command", default=None, help="the command that starts the server (default: this Python)")
     ins.set_defaults(fn=cmd_install)
     un = sub.add_parser("uninstall", help="take benchwright.Benchwright off Lemonade's list and stop starting it at "
