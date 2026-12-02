@@ -1,0 +1,72 @@
+{
+ "_about": "What a relay block switches when the request names the user's own appliance: its power at the mains voltage, or a dry contact (a garage door opener's wall button closes two low-voltage terminals). A number of watts in the request replaces the table's.",
+ "mains_v": 120,
+ "mains_v_why": "US outlets are 120 V; the parts are bought from US shops",
+ "continuous_sf": 1.25,
+ "continuous_sf_why": "a load that runs for hours is held to 80 % of the contact rating (NEC 210.19(A)(1): 125 % of a continuous load)",
+ "inrush_sf": 2.0,
+ "inrush_sf_why": "a motor or lamp draws several times its running current for a moment at switch-on; a relay rated at twice the running current takes it",
+ "loads": [
+  {
+   "words": "\\b(?:space )?heaters?\\b",
+   "w": 1500,
+   "resistive": true,
+   "why": "a portable space heater is limited to 1500 W on a 15 A outlet"
+  },
+  {
+   "words": "\\bkettle\\b",
+   "w": 1500,
+   "resistive": true,
+   "why": "US electric kettles draw up to 1500 W"
+  },
+  {
+   "words": "\\bcoffee maker\\b",
+   "w": 1000,
+   "resistive": true,
+   "why": "drip coffee makers draw 800-1200 W"
+  },
+  {
+   "words": "\\b(?:air conditioner|ac unit)\\b",
+   "w": 1000,
+   "resistive": false,
+   "why": "a window air conditioner draws 500-1400 W, with a compressor start surge"
+  },
+  {
+   "words": "\\bfans?\\b",
+   "w": 100,
+   "resistive": false,
+   "why": "box and pedestal fans draw 50-100 W"
+  },
+  {
+   "words": "\\b(?:tv|television)\\b",
+   "w": 200,
+   "resistive": false,
+   "why": "a large LED TV draws 100-200 W"
+  },
+  {
+   "words": "\\bchristmas lights\\b",
+   "w": 200,
+   "resistive": false,
+   "why": "a few strings of LED or incandescent lights"
+  },
+  {
+   "words": "\\b(?:lamps?|lights?)\\b",
+   "w": 100,
+   "resistive": false,
+   "why": "a household lamp takes up to a 100 W incandescent or its LED equivalent"
+  },
+  {
+   "words": "\\b(?:garage door|gate opener)\\b",
+   "dry_contact": true,
+   "v": 24,
+   "a": 0.1,
+   "why": "the opener's wall button closes two terminals at about 24 V and a few tens of mA; the relay is wired across them"
+  },
+  {
+   "words": "\\bappliances?|smart plug|power outlet|mains\\b",
+   "w": 1800,
+   "resistive": false,
+   "why": "a 15 A, 120 V outlet supplies at most 1800 W"
+  }
+ ]
+}

@@ -100,6 +100,10 @@ def apply_implications(spec, items: list[dict]) -> list[dict]:
     return items
 
 
+# things people own that a build holds: "a camera mount", "a stand for my phone"
+OWNED = r"cameras?|gopros?|dslrs?|phones?|smartphones?|tablets?|ipads?|laptops?|speakers?|monitors?"
+
+
 def payload(spec) -> tuple[str, set]:
     """A thing the request says the build carries, with its mass ("carries a 300 g camera"), is the payload: the
     buyer's own object, not a part to design. Returns the request text with the payload's noun taken out (what the
@@ -112,6 +116,10 @@ def payload(spec) -> tuple[str, set]:
                           n.text.lower())
             if m and m.group(1) not in ("bike", "load", "payload", "weight", "max", "maximum"):
                 trig_text = re.sub(r"\b" + re.escape(m.group(1)) + r"s?\b", " ", trig_text)
+    holds = r"(?:mounts?|holders?|stands?|rigs?|gimbals?|brackets?|sliders?|dolly|docks?|cradles?|tripods?)"
+    for m in re.finditer(r"\b(" + OWNED + r")\s+" + holds + r"\b|\b" + holds + r"\s+for\s+(?:my|a|an|the|your)\s+(?:\w+\s+)?("
+                         + OWNED + r")\b", text):
+        trig_text = re.sub(r"\b" + re.escape(m.group(1) or m.group(2)) + r"\b", " ", trig_text)
     only = set(BK.triggered(text, spec.title)) - set(BK.triggered(trig_text, spec.title))
     return trig_text, only
 

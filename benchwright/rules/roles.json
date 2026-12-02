@@ -821,6 +821,73 @@
     "vtx"
    ],
    "does": "show the pilot what the camera sees, live"
+  },
+  "relay module": {
+   "is": [
+    "relay"
+   ],
+   "not": [
+    "socket",
+    "base",
+    "kit",
+    "spare"
+   ],
+   "does": "a relay on a board with its driver transistor and flyback diode"
+  },
+  "solenoid valve": {
+   "is": [
+    "valve"
+   ],
+   "not": [
+    "spare",
+    "kit",
+    "fitting"
+   ],
+   "does": "opens the water line while powered"
+  },
+  "MP3 player": {
+   "is": [
+    "mp3 player"
+   ],
+   "not": [
+    "case",
+    "kit"
+   ],
+   "does": "plays the sound files"
+  },
+  "speaker": {
+   "is": [
+    "speaker"
+   ],
+   "not": [
+    "amplifier",
+    "bluetooth",
+    "cable",
+    "kit",
+    "mp3 player"
+   ],
+   "does": "turns the player's output into sound"
+  },
+  "vibration motor": {
+   "is": [
+    "vibration motor"
+   ],
+   "not": [
+    "kit",
+    "spare"
+   ],
+   "does": "buzzes when switched on"
+  },
+  "electromagnet": {
+   "is": [
+    "electromagnet"
+   ],
+   "not": [
+    "kit",
+    "spare",
+    "door lock"
+   ],
+   "does": "holds steel while its coil is powered"
   }
  }
 }
