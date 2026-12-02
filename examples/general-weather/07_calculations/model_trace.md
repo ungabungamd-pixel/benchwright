@@ -23,28 +23,28 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Stated requirements: Reading interval <= 300 s; Battery runtime >= 168 h Features asked for: ba…
-- **Came back:** { "subassemblies": [ { "block": "structure", "name": "main_frame", "purpose": "holds the electronics and sensors in place while protecting them from the elements." }, { "block": "enclosure", "name": "weatherproof_case",…
+- **Came back:** { "subassemblies": [ { "block": "structure", "name": "chassis", "purpose": "holds the sensors and electronics together to protect them from the elements." }, { "block": "sensing", "name": "sensor_pack", "purpose": "meas…
 - **Harness:** checked where it is used
 
 ## 3. args_sensing: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Sub-assembly: sensors (measures what the request names) Tool: size_sensing. Arguments: measures…
-- **Came back:** {"args": [{"name": "measures", "source": "request", "value": ["temperature", "humidity", "pressure"], "words": "temperature, humidity, pressure"}]}
+- **Came back:** {"args": [{"name": "measures", "source": "estimate", "value": ["temperature", "humidity", "pressure"],"words": "requested by user"}]}
 - **Harness:** checked where it is used
 
 ## 4. args_structure: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Sub-assembly: frame or structure (carries the loads and holds the other parts where they work) …
-- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "typical height for a weather station housing sensors"}, {"name": "load_kg", "source": "estimate", "value": 2, "words": "weight of sensors, ba…
+- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "fits typical weather station housing"}, {"name": "load_kg", "source": "estimate", "value": 2, "words": "weight of sensor electronics and fram…
 - **Harness:** checked where it is used
 
 ## 5. args_power: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Sub-assembly: power (supplies every rail for as long as the request asks) Tool: size_power. Arg…
-- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.02, "words": "logging every 5 minutes implies low duty cycle"}, {"name": "runtime_h", "source": "request", "value": 168, "words": "a week"}]}
+- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.05, "words": "logging every 5 minutes implies low average activity"}, {"name": "runtime_h", "source": "request", "value": 168, "words": "a week"}]}
 - **Harness:** checked where it is used
 
 ## 6. parts_functions: general → replay of Qwen3.5-4B-GGUF
@@ -57,7 +57,7 @@ Mode **replay**.
 ## 7. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Parts inside: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)), Mini Dc-Dc 1.2A…
+- **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Parts inside: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon), AITRIP…
 - **Came back:** { "lid": "screws", "material": "petg", "mount": "none", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 
@@ -65,5 +65,5 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
-- **Came back:** { "issues": [ "The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.", "The blue enclosure lid is shown floating without any correspon…
+- **Came back:** { "issues": [ "The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue box, making assembly impossible.", "The blue box appears to be a simple enclosure with no…
 - **Harness:** checked where it is used

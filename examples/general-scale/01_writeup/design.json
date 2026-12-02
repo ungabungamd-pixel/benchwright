@@ -98,10 +98,10 @@
   "power": [
    {
     "role": "USB supply",
-    "id": "live-rokland-shop-raspberry-pi-power-supply-5v-3a-15w-usb-c-with-",
-    "name": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))",
+    "id": "live-rakwireless-store-shop-rak-5v-3a-usb-c-power-supply-adapter-",
+    "name": "RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/EU/AU) | 15W Charger (RAKwireless Store (Shop))",
     "qty": 1,
-    "unit_price": 7.97,
+    "unit_price": 5.0,
     "why": "5 V for everything"
    }
   ],
@@ -235,6 +235,13 @@
     "value": 150,
     "unit": "A",
     "why": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "source": ""
+   },
+   {
+    "key": "usb_board_ma",
+    "value": 500.0,
+    "unit": "mA",
+    "why": "a development board's USB input passes about 500 mA through its fuse and diode; motors past that take their own 5 V supply",
     "source": ""
    },
    {
@@ -613,8 +620,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))",
-    "detail": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2: 0.14 A peak against 3 A x 0.8"
+    "part": "RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/EU/AU) | 15W Charger (RAKwireless Store (Shop))",
+    "detail": "RAK 5V 3A USB-C Power Supply Adapter | Universal P: 0.14 A peak against 3 A x 0.8"
    },
    {
     "id": "ERC-PIN-BUDGET",
@@ -640,8 +647,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))",
-    "detail": "Raspberry Pi Power Supply 5V 3A 15W USB-: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A"
+    "part": "RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/EU/AU) | 15W Charger (RAKwireless Store (Shop))",
+    "detail": "RAK 5V 3A USB-C Power Supply Adapter | U: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A"
    },
    {
     "id": "ERC-WIRE-GAUGE",
@@ -806,14 +813,14 @@
   },
   {
    "ref": "USB supply",
-   "name": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))",
+   "name": "RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/EU/AU) | 15W Charger (RAKwireless Store (Shop))",
    "qty": 1,
-   "unit_price": 7.97,
+   "unit_price": 5.0,
    "mass_g": 0.0,
-   "source": "https://store.rokland.com/products/raspberry-pi-power-supply-5v-3a-15w-usb-c-with-1-2m-long-cable-for-raspberry-pi-4-model-b-1gb-2gb-4gb-8gb?variant=41352558346323&_gsid=NSt19f9CBURH&utm_source=shopify&utm_medium=catalog",
+   "source": "https://store.rakwireless.com/products/power-supply-for-raspberry-pi-5v-3a-usb-c-with-1-2m-long-cable?variant=42467574939846&_gsid=NSt19f9CBURH&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "5 V for everything",
-   "total": 7.97
+   "total": 5.0
   },
   {
    "ref": "enclosure_box",
@@ -904,7 +911,7 @@
    "total": 1.95
   }
  ],
- "cost_usd": 40.56,
+ "cost_usd": 37.59,
  "checks": [
   {
    "id": "SEL-WEIGH-RES",
@@ -1159,7 +1166,7 @@
   {
    "id": "ERC-RAIL-CURRENT-4",
    "ok": true,
-   "message": "power: Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2: 0.14 A peak against 3 A x 0.8",
+   "message": "power: RAK 5V 3A USB-C Power Supply Adapter | Universal P: 0.14 A peak against 3 A x 0.8",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1189,7 +1196,7 @@
   {
    "id": "ERC-CONNECTOR-CURRENT-7",
    "ok": true,
-   "message": "power: Raspberry Pi Power Supply 5V 3A 15W USB-: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A",
+   "message": "power: RAK 5V 3A USB-C Power Supply Adapter | U: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A",
    "stage": "electrical",
    "severity": "info",
    "value": null,
