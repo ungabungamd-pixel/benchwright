@@ -4,7 +4,7 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 
 ## What came out
 
-- Cost: $40.56, the cheapest design found that does the job (no budget given)
+- Cost: $37.59, the cheapest design found that does the job (no budget given)
 - Requirements: 8 of 8 met
 - Checks: 27 of 31 pass
 - Calculations: 16 engcalc calculations, 1 learned formulas
@@ -33,7 +33,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Weighing_scale (cache, 
 | display | display | 0.96 Inch OLED (LILYGO® (Shop)) |  | cheapest display that shows a line of readings |
 | controls | buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | one per action | 1 push buttons |
 | controller | controller board | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)) |  | cheapest board with the pins, buses and radio needed |
-| power | USB supply | Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop)) |  | 5 V for everything |
+| power | USB supply | RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/EU/AU) | 15W Charger (RAKwireless Store (Shop)) |  | 5 V for everything |
 
 ## Requirements traceability
 
@@ -94,10 +94,10 @@ Every stated requirement is a must-pass rule.
 | ERC-SUPPLY-RANGE-1 | pass | weighing: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion: on the 5 V rail; its listing states 2.6-5.5 V |
 | ERC-SUPPLY-RANGE-2 | pass | display: 0.96 Inch OLED (LILYGO® (Shop)): on the 3.3 V rail; its listing states 3.3 V |
 | ERC-SUPPLY-RANGE-3 | pass | controller: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V |
-| ERC-RAIL-CURRENT-4 | pass | power: Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2: 0.14 A peak against 3 A x 0.8 |
+| ERC-RAIL-CURRENT-4 | pass | power: RAK 5V 3A USB-C Power Supply Adapter | Universal P: 0.14 A peak against 3 A x 0.8 |
 | ERC-PIN-BUDGET-5 | pass | controller: 4 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3 |
 | ERC-I2C-ADDRESS-6 | WARN | display: 0.96 Inch OLED (LILYGO® (Shop)): I2C address not stated |
-| ERC-CONNECTOR-CURRENT-7 | pass | power: Raspberry Pi Power Supply 5V 3A 15W USB-: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A |
+| ERC-CONNECTOR-CURRENT-7 | pass | power: RAK 5V 3A USB-C Power Supply Adapter | U: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A |
 | ERC-WIRE-GAUGE-8 | pass | power: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column)) |
 | ERC-WIRE-GAUGE-9 | pass | power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column)) |
 
@@ -119,6 +119,7 @@ Values the request and the catalog did not give, with the reason for each.
 | display_active_ma | 20 mA | 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board |
 | controller_active_ma | 120 mA | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
 | controller_sleep_ua | 150 A | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
+| usb_board_ma | 500.0 mA | a development board's USB input passes about 500 mA through its fuse and diode; motors past that take their own 5 V supply |
 | platform_mm | 180.0 mm | a 180 mm square pan fits a mixing bowl |
 
 ## Vision review

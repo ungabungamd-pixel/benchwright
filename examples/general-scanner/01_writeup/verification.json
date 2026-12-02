@@ -492,9 +492,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "buttons: uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon): 3 of 3 requirements proved by the listing",
-     "source": "https://www.amazon.com/dp/B07PHYNRNT",
-     "part": "uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon)"
+     "detail": "buttons: uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Ama: 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B008DGA9UY",
+     "part": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)"
     }
    ]
   },
@@ -538,7 +538,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "FUNC-START_BUTTON Function: start_button: uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon) against a part that does it, passing its checks",
+     "detail": "FUNC-START_BUTTON Function: start_button: uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) against a part that does it, passing its checks",
      "source": "user_input",
      "part": null
     }

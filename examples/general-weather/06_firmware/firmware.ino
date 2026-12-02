@@ -1,5 +1,5 @@
 // Benchwright firmware starting point for: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
-// Board: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))
+// Board: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon)
 // Libraries (Arduino Library Manager): Adafruit BME280 Library
 // Pins match 05_electronics/wiring.md. Set every value marked 'set' before flashing.
 #include <Arduino.h>

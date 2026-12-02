@@ -17,7 +17,7 @@
    "parts": "warn",
    "fit": "not run",
    "electrical": "pass",
-   "mechanical": "warn",
+   "mechanical": "not run",
    "firmware": "not run",
    "record": "not run"
   },
@@ -67,7 +67,7 @@
    "parts": "not run",
    "fit": "not run",
    "electrical": "not run",
-   "mechanical": "pass",
+   "mechanical": "warn",
    "firmware": "warn",
    "record": "pass"
   }
@@ -78,7 +78,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-SENSORS-COVER: sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) measure temperature, humidity, pressure",
+     "detail": "SEL-SENSORS-COVER: sensors: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon) measure temperature, humidity, pressure",
      "source": "sizer",
      "part": null
     }
@@ -87,41 +87,32 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "sensor: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure: 4 of 4 requirements proved by the listing",
-     "source": "https://www.pfdeal.com/products/bme280-3-3v-5v-digital-sensor-temperature-humidity-barometric-pressure-sensor-module-i2c-spi-1-8-5v-bme280-sensor-module?variant=33038720696395&_gsid=En3jPVvHdy9J&utm_source=shopify&utm_medium=catalog",
-     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
+     "detail": "sensor: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Ba: 4 of 4 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B0GRRDXGH8",
+     "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)"
     },
     {
      "ok": false,
      "severity": "warn",
      "detail": "sensor: its listing states no active ma; 1.5 was taken (see the assumptions)",
      "source": "listing",
-     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
+     "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)"
     }
    ],
    "electrical": [
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-SUPPLY-RANGE: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V",
+     "detail": "ERC-SUPPLY-RANGE: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H: on the 3.3 V rail; its listing states 3.3 V",
      "source": "rules/electrical.json",
-     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
+     "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-I2C-ADDRESS: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri at 0x76, 0x77",
+     "detail": "ERC-I2C-ADDRESS: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H at 0x76, 0x77",
      "source": "rules/electrical.json",
-     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
-    }
-   ],
-   "mechanical": [
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.",
-     "source": "review.py",
-     "part": null
+     "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)"
     }
    ]
   },
@@ -131,7 +122,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-CONTROLLER: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)): 2 GPIO and 0 ADC needed",
+     "detail": "SEL-CONTROLLER: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon): 2 GPIO and 0 ADC needed",
      "source": "sizer",
      "part": null
     }
@@ -140,44 +131,30 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "controller board: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GH: 3 of 3 requirements proved by the listing",
-     "source": "https://www.robotshop.com/products/waveshare-esp32-c3-mini-dev-board-based-on-esp32-c3fn4-160mhz-24ghz-wi-fi-bluetooth-5-no-headers?variant=51841197572460&_gsid=Z6mW4ZJHnEWQ&utm_source=shopify&utm_medium=catalog",
-     "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))"
+     "detail": "controller board: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + B: 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B07WCG1PLV",
+     "part": "ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon)"
     },
     {
      "ok": false,
      "severity": "warn",
      "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
      "source": "listing",
-     "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "USB cable: USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon): 3 of 3 requirements proved by the listing",
-     "source": "https://www.amazon.com/dp/B08NXJKNNL",
-     "part": "USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon)"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "header: Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aide: 3 of 3 requirements proved by the listing",
-     "source": "https://www.aideepen.com/products/yellow-40pin-1x40p-male-pin-header-strip-connector-row-2-54mm-at?variant=27914583408704&_gsid=He4QA2dkeucW&utm_source=shopify&utm_medium=catalog",
-     "part": "Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aideepen (Shop))"
+     "part": "ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon)"
     }
    ],
    "electrical": [
     {
      "ok": false,
      "severity": "warn",
-     "detail": "ERC-SUPPLY-RANGE: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+     "detail": "ERC-SUPPLY-RANGE: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no supply voltage; it is wired to the 5 V rail: check its page",
      "source": "rules/electrical.json",
-     "part": "Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop))"
+     "part": "ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-PIN-BUDGET: 2 signals, each on its own pin of the Waveshare ESP32-C3 Mini Dev Board, Based",
+     "detail": "ERC-PIN-BUDGET: 2 signals, each on its own pin of the ESP-WROOM-32 ESP32 ESP-32S Development B",
      "source": "rules/electrical.json",
      "part": null
     }
@@ -188,7 +165,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-POWER: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)): 231 h at 3.47 mA average (asked 168 h)",
+     "detail": "SEL-POWER: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon): 231 h at 3.47 mA average (asked 168 h)",
      "source": "sizer",
      "part": null
     }
@@ -197,60 +174,81 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "battery: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)): 4 of 4 requirements proved by the listing",
-     "source": "https://ydlbattery.com/products/3-7v-1000mah-102050-lithium-polymer-ion-battery?variant=42093651787929&_gsid=ysQRJwQDpedh&utm_source=shopify&utm_medium=catalog",
-     "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))"
+     "detail": "battery: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amaz: 4 of 4 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B0GDQJXJZM",
+     "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "charger: TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop: 3 of 3 requirements proved by the listing",
-     "source": "https://diy500amp.com/products/tp4056-usb-c-1a-li-ion-charger-protection-board?variant=42973020782663&_gsid=qvK32abR74tH&utm_source=shopify&utm_medium=catalog",
-     "part": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop))"
+     "detail": "charger: HiLetgo 3pcs TP4056 Type-c USB 5V 1A 18650 Lithium Battery Charger Mod: 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B07PKND8KG",
+     "part": "HiLetgo 3pcs TP4056 Type-c USB 5V 1A 18650 Lithium Battery Charger Module Charging Board with Dual Protection Functions (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "5 V boost: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pw: 3 of 3 requirements proved by the listing",
-     "source": "https://eletechsup.com/products/mini-dc-dc-1-2a-3v-3-3v-3-7v-4-5v-to-5v-9v-12v-step-up-current-mode-pwm-converter-dc-voltage-inverter?variant=46474309566621&_gsid=dP8Aog75GvF4&utm_source=shopify&utm_medium=catalog",
-     "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))"
+     "detail": "5 V boost: AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost: 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B0C6KHYJJN",
+     "part": "AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost Step up Converter Module 2V-24V to 5V 9V 12V 28V Power Module Booster (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "USB cable: JXMOX USB Type C Cable,USB A to USB C 3A Fast Charging 3.3ft 2-Pack Br: 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B0794M53HQ",
+     "part": "JXMOX USB Type C Cable,USB A to USB C 3A Fast Charging 3.3ft 2-Pack Braided (Amazon)"
     }
    ],
    "electrical": [
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-RAIL-CURRENT: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Ste: 0.12 A on the low rails against 1.2 A x 0.8",
+     "detail": "ERC-RAIL-CURRENT: AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost M: 0.12 A on the low rails against 2 A x 0.8",
      "source": "rules/electrical.json",
-     "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))"
+     "part": "AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost Step up Converter Module 2V-24V to 5V 9V 12V 28V Power Module Booster (Amazon)"
     },
     {
      "ok": false,
      "severity": "warn",
-     "detail": "ERC-RAIL-CURRENT: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak",
+     "detail": "ERC-RAIL-CURRENT: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: maximum discharge current not stated; the build draws 0.12 A at its peak",
      "source": "rules/electrical.json",
-     "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))"
+     "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-LITHIUM-PROTECTION: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: the charger board's listing states protection",
+     "detail": "ERC-LITHIUM-PROTECTION: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: its listing states protection",
      "source": "rules/electrical.json",
-     "part": "3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop))"
+     "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: TP4056 USB-C 1A Li-Ion Charger & Protect: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
+     "detail": "ERC-CONNECTOR-CURRENT: 3.7V 1000mAh 803040 Lipo Battery Pack wi: jst-ph rated 2 A (JST PH series: 2 A AC/DC); the build draws 0.12 A",
      "source": "rules/electrical.json",
-     "part": "TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop))"
+     "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V : dupont rated 3 A (2.54 mm crimp housings (Molex KK 254 / dupont style): 3 A per contact); the build draws 0.12 A",
+     "detail": "ERC-CONNECTOR-CURRENT: HiLetgo 3pcs TP4056 Type-c USB 5V 1A 186: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
      "source": "rules/electrical.json",
-     "part": "Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pwm Converter Dc Voltage Inverter (Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop))"
+     "part": "HiLetgo 3pcs TP4056 Type-c USB 5V 1A 18650 Lithium Battery Charger Module Charging Board with Dual Protection Functions (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: AITRIP 5pcs Type-C MT3608 DC-DC Adjustab: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
+     "source": "rules/electrical.json",
+     "part": "AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost Step up Converter Module 2V-24V to 5V 9V 12V 28V Power Module Booster (Amazon)"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "ERC-CONNECTOR-CURRENT: JXMOX USB Type C Cable,USB A to USB C 3A: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
+     "source": "rules/electrical.json",
+     "part": "JXMOX USB Type C Cable,USB A to USB C 3A Fast Charging 3.3ft 2-Pack Braided (Amazon)"
     },
     {
      "ok": true,
@@ -310,13 +308,13 @@
      "ok": true,
      "severity": "info",
      "detail": "REQ-WIFI Feature: wifi: yes against present",
-     "source": "controller Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)) has Wi-Fi",
+     "source": "controller ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon) has Wi-Fi",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "FUNC-SENSORS Function: sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) against a part that does it, passing its checks",
+     "detail": "FUNC-SENSORS Function: sensors: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon) against a part that does it, passing its checks",
      "source": "sensing",
      "part": null
     },
@@ -332,7 +330,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 71.3 x 42.8 x 68.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 90.8 x 42.8 x 56.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -353,7 +351,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 71.3 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 90.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -412,13 +410,20 @@
      "detail": "REV-INT: no two placed parts overlap",
      "source": "review.py",
      "part": null
+    },
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue box, making assembly impossible.; The blue box appears to be a simple enclosure with no defined internal structure for mounting the white sensor or battery, leading to a floating component.; The black rectangular object inside the blue box (likely a battery) has no visible securing mechanism, risking it falling out during transport or vibration.; The white sensor housing lacks any weatherproofing features like a gasket or seal, which is critical for a weather station exposed to elements.; The overall design lacks a clear assembly sequence or orientation guide, making it difficult to put together without trial and error.",
+     "source": "review.py",
+     "part": null
     }
    ],
    "firmware": [
     {
      "ok": true,
      "severity": "info",
-     "detail": "firmware for Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: firmware.ino",
+     "detail": "firmware for ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: firmware.ino",
      "source": "electrical.py",
      "part": null
     },

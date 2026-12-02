@@ -35,19 +35,19 @@ KINDS = {
 
 # feature words: flag -> regex of request words that state it
 FLAGS = {
-    "wifi": r"\bwi-?fi|wireless|internet|online|cloud|mqtt|home assistant\b",
-    "bluetooth": r"\bbluetooth|ble\b",
+    "wifi": r"\b(?:wi-?fi|wireless|internet|online|cloud|mqtt|home assistant)\b",
+    "bluetooth": r"\b(?:bluetooth|ble)\b",
     "battery": r"\bbattery|batteries|cordless|portable|runs? for (?:a|\d)",
     "solar": r"\bsolar\b",
     "handheld": r"\bhand-?held|pocket|handheld\b",
     "outdoor": r"\boutdoors?|outside|weather-?proof|garden|yard|rain\b",
-    "display": r"\bdisplay|screen|shows?|readout|lcd|oled\b",
+    "display": r"\b(?:display|screen|shows?|readout|lcd|oled)\b",
     "logging": r"\blogs?|logging|records?|history|data ?logger\b",
     "alert": r"\balerts?|notif(?:y|ies|ication)|warns?|alarm|beeps?|text(?:s)? me|messages? me|tells? me\b",
     "quiet": r"\bquiet|silent|silently\b",
     "wall": r"\bwall-?mount(?:ed)?|on the wall|on a wall|wall\b",
     "waterproof": r"\bwaterproof|submersible|underwater\b",
-    "app": r"\bapp\b|smartphone|(?:from|with|on|via|over|using|by|through) (?:my|a|your|the|their) (?:smart)?phones?\b",
+    "app": r"\bapp\b|smartphone|(?:from|with|on|via|over|using|by|through|when) (?:my|a|your|the|their) (?:smart)?phones?\b",
     "automatic": r"\bautomatic(?:ally)?|auto\b|by itself|scheduled?\b",
     "standalone": r"\bstandalone|stand-alone|without a (?:pc|computer)\b",
 }

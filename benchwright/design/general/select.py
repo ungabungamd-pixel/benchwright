@@ -443,10 +443,25 @@ def _motor_load(ctx: Ctx, sub: dict, m: dict, drv: dict | None) -> None:
                             "device": (drv or {}).get("name", "driver"), "logic_v": 3.3})
 
 
+PAPER_MM = {"a5": (210, 148), "a4": (297, 210), "a3": (420, 297), "letter": (279, 216), "legal": (356, 216)}
+
+
 def size_linear(ctx: Ctx, sub: dict) -> None:
     s, d = ctx.spec, ctx.design
-    travel = s.value("travel_mm") or ctx.assume("travel_mm", 500, "mm", "no travel in the request; 500 mm assumed")
-    load = s.value("load_kg") or ctx.assume("linear_load_kg", 1.0, "kg", "no load in the request; 1 kg assumed")
+    t = s.request.lower()
+    axes = 3 if re.search(r"\bcnc\b|3[- ]axis", t) else 2 if re.search(
+        r"\b(?:plotters?|drawbots?|draw(?:ing)? (?:robot|machine)|engravers?|xy\b|draws? on|writes? on)", t) else 1
+    paper = next((k for k in PAPER_MM if re.search(rf"\b{k}\b", t)), None)
+    if axes > 1 and not s.value("travel_mm"):
+        travel = ctx.assume("travel_mm", float(PAPER_MM[paper][0]) if paper else 300.0, "mm",
+                            f"the long side of {paper.upper() if paper != 'letter' else 'Letter'} paper" if paper
+                            else "no size in the request; a 300 mm desktop bed")
+    else:
+        travel = s.value("travel_mm") or ctx.assume("travel_mm", 500, "mm", "no travel in the request; 500 mm assumed")
+    sub["numbers"]["axes"] = axes
+    load = s.value("load_kg") or (ctx.assume("xy_head_kg", 0.3, "kg", "the pen or tool head and the other axis' "
+                                                                   "moving parts") if axes > 1 else
+                                  ctx.assume("linear_load_kg", 1.0, "kg", "no load in the request; 1 kg assumed"))
     carriage_kg = ctx.assume("carriage_mass", 0.25, "kg", "carriage plate, wheels and camera mount")
     speed = sub["params"].get("speed_mps") or s.value("speed_mps") or ctx.assume(
         "linear_speed", 0.05, "m/s", "no speed in the request; 50 mm/s covers smooth video moves (a timelapse runs "
@@ -482,14 +497,16 @@ def size_linear(ctx: Ctx, sub: dict) -> None:
                 "selection")
         return
     mot["family"] = "motor_stepper"
-    add_part(sub, "motor", mot, 1, f"cheapest stepper giving {_f(need)} N*cm", inside=False)
+    per = f"; one per axis ({'X, Y and Z' if axes == 3 else 'X and Y'})" if axes > 1 else ""
+    add_part(sub, "motor", mot, axes, f"cheapest stepper giving {_f(need)} N*cm" + per, inside=False)
     drv = _stepper_driver(ctx, sub, mot, quiet)
     if drv:
-        add_part(sub, "motor driver", drv, 1, "drives the stepper", inside=True)
+        add_part(sub, "motor driver", drv, axes, "drives the stepper" + per, inside=True)
     else:
         LV.need(ctx, sub, "motor driver", "stepper motor driver", [LV.words_req("drives", ["stepper"], "drives a stepper")],
-                why="drives the stepper", inside=True)
-    _motor_load(ctx, sub, mot, drv)
+                why="drives the stepper", inside=True, qty=axes)
+    for _ in range(axes):
+        _motor_load(ctx, sub, mot, drv)
     d.check(f"SEL-{_tag(sub)}-TORQUE", True, f"{sub['name']}: {mot['name']} meets {_f(need)} N*cm", "selection")
     res = ctx.calc("power_motors.stepper_resolution", {"step_angle": f"{K.spec(mot, 'step_deg', 1.8)} deg",
                                                       "microsteps": micro, "pulley_teeth": teeth,
@@ -506,22 +523,26 @@ def size_linear(ctx: Ctx, sub: dict) -> None:
     LV.need(ctx, sub, "rail", f"2020 v-slot aluminum extrusion {int(math.ceil(rail_len / 100.0) * 100)}mm",
             [Rq("length_mm", ">=", rail_len, "mm", f"{travel:g} mm travel + the carriage and both ends", "travel"),
              LV.words_req("has", ["v-slot"], "the V-slot profile the wheels run in")],
-            why=f"{rail_len:.0f} mm of rail guides the carriage", alt=["v-slot 2020 linear rail"])
+            why=f"{rail_len:.0f} mm of rail guides the carriage" + (" on each axis" if axes > 1 else ""),
+            alt=["v-slot 2020 linear rail"], qty=axes)
     LV.need(ctx, sub, "carriage wheels", "v-slot wheel kit with bearings", [LV.words_req("has", ["v-slot"], "runs in "
-            "the V-slot")], qty=4, why="the carriage rolls on four wheels", alt=["openbuilds v wheel kit"])
+            "the V-slot")], qty=4 * axes, why="the carriage rolls on four wheels" + (" on each axis" if axes > 1 else ""),
+            alt=["openbuilds v wheel kit"])
     LV.need(ctx, sub, "eccentric spacers", "eccentric spacer 6mm v-slot", [LV.words_req("has", ["eccentric"],
-            "takes up the wheel play")], qty=2, why="two wheels on eccentrics take up the play")
+            "takes up the wheel play")], qty=2 * axes, why="two wheels on eccentrics take up the play")
     LV.need(ctx, sub, "belt", "gt2 timing belt 6mm", [Rq("width_mm", "==", 6, "mm", "fits the 6 mm pulley", "GT2"),
                                                       Rq("length_mm", ">=", belt_len, "mm", "a closed loop round the "
                                                          "pulley and the idler", "the rail length"),
                                                       LV.words_req("has", ["gt2"], "the GT2 profile the pulley has")],
-            why="closed loop round the pulley and the idler", alt=["gt2 belt 6mm 5m"])
+            why="closed loop round the pulley and the idler", alt=["gt2 belt 6mm 5m"], qty=axes)
     LV.need(ctx, sub, "pulley", f"gt2 pulley 20 teeth {shaft:g}mm bore", [
         Rq("teeth", "==", teeth, "", "the tooth count the resolution is worked out with", "power_motors.stepper_resolution"),
         Rq("bore_mm", "==", shaft, "mm", "fits the motor shaft", "the motor's listing"),
-        LV.words_req("has", ["gt2"], "the GT2 profile")], why=f"{teeth} teeth on the motor shaft")
+        LV.words_req("has", ["gt2"], "the GT2 profile"),
+        Rq("has", "has_none", ["idler"], "", "grips the motor shaft; an idler spins free on its bearing", "the drive")],
+        why=f"{teeth} teeth on the motor shaft", qty=axes)
     LV.need(ctx, sub, "idler", "gt2 idler pulley 6mm belt", [LV.words_req("has", ["gt2", "idler"], "returns the belt")],
-            why="returns the belt at the far end")
+            why="returns the belt at the far end", qty=axes)
 
 
 def io_pin(ctx: "Ctx", sub: dict, rec: dict, device: str | None = None, n: int | None = None) -> dict:
@@ -541,16 +562,26 @@ def io_pin(ctx: "Ctx", sub: dict, rec: dict, device: str | None = None, n: int |
     return pin
 
 
-def _switch(ctx: Ctx, sub: dict, amps: float, what: str) -> dict:
+def _switch(ctx: Ctx, sub: dict, amps: float, what: str, n: int = 1) -> dict:
     """A logic-level MOSFET switch board (with its flyback diode) for a load a pin cannot drive (rules/electrical.json
-    ERC-INDUCTIVE-SWITCH)."""
+    ERC-INDUCTIVE-SWITCH); one per load when n loads switch on their own."""
     Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
     line = LV.need(ctx, sub, "MOSFET switch", "mosfet switch module logic level", [
         Rq("current_a", ">=", round(amps, 2), "A", f"carries the {what}'s current with margin", "rules/electrical.json"),
         LV.words_req("has", ["mosfet", "logic level"], "a logic pin switches it")],
-        why=f"lets a logic pin switch the {what}", inside=True, alt=["mosfet trigger switch module pwm"])
-    sub["pins"].append({"type": "gpio", "n": 1, "device": line["name"], "logic_v": 3.3})
+        why=f"lets a logic pin switch the {what}" + (f"; one for each of the {n}" if n > 1 else ""), inside=True,
+        alt=["mosfet trigger switch module pwm"], qty=n)
+    sub["pins"].append({"type": "gpio", "n": n, "device": line["name"], "logic_v": 3.3})
     return line
+
+
+def count_of(text: str, nouns: str, default: int = 1) -> int:
+    """How many of a thing the request asks for: "4 pumps", "two servos", "a pan-tilt" (two axes)."""
+    t = text.lower()
+    m = re.search(r"\b(\d+|one|two|three|four|five|six|seven|eight)[- ](?:\w+[- ]){0,2}?(?:" + nouns + r")\b", t)
+    if m:
+        return int(_NUM.get(m.group(1)) or m.group(1))
+    return default
 
 
 def size_positioner(ctx: Ctx, sub: dict) -> None:
@@ -562,14 +593,22 @@ def size_positioner(ctx: Ctx, sub: dict) -> None:
     sf = ctx.assume("servo_sf", _rule("servo", "safety_factor"), "1", _rule("servo", "safety_factor_why"))
     need = (t or {}).get("total_torque", 0.05) * 100 * sf
     sub["numbers"]["servo_torque_need_ncm"] = round(need, 2)
+    t = ctx.spec.request.lower()
+    hand = re.search(r"\b(?:robot(?:ic)? )?hands?\b|\bfingers?\b", t) and not re.search(r"\bhand-?held\b", t)
+    n = 2 if re.search(r"\bpan[- /]?(?:and[- ])?tilt\b", t) else count_of(
+        t, r"servos?|axes|flaps?|latch(?:es)?|fingers?", default=5 if hand else 1)
+    sub["numbers"]["servos"] = n
     p = LV.choose(ctx, sub, "servo", f"{'metal gear servo' if need > 150 else 'micro servo'}",
                   lambda p: (K.spec(p, "stall_torque_ncm") >= need, f"{_f(K.spec(p, 'stall_torque_ncm'))} N*cm "
                                                                      f"against {_f(need)}"),
                   "servo for the arm torque", states=["stall_torque_ncm"], alt=["servo motor 180 degree"])
     if p:
         p["family"] = "servo"
-        add_part(sub, "servo", p, 1, f"cheapest servo above {_f(need)} N*cm", inside=False)
-        _motor_load(ctx, sub, p, None)
+        add_part(sub, "servo", p, n, f"cheapest servo above {_f(need)} N*cm" + (" (one per axis: pan and tilt)"
+                                                                                if n == 2 and "tilt" in t else ""),
+                 inside=False)
+        for _ in range(n):
+            _motor_load(ctx, sub, p, None)
 
 
 _NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7}
@@ -799,17 +838,24 @@ def size_solenoid(ctx: Ctx, sub: dict) -> None:
 
 # ------------------------------------------------------------------------------------------------ sensing
 MEASURES = {
-    "temperature": r"\btemperature|thermo|hot|cold|heat\b", "humidity": r"\bhumid", "pressure": r"\bpressure|baro",
-    "distance": r"\bdistance|obstacle|range finder|how far|proximity|level\b",
-    "motion": r"\bmotion|presence|intruder|pir|walks? (?:in|by|past)|someone|comes? in|enters?|counts?|visits?\b",
-    "light": r"\blight level|brightness|lux|daylight\b", "soil_moisture": r"\bsoil|moisture|plant|water(?:ing|s)? the\b",
-    "acceleration": r"\btilt|vibration|acceleration|orientation|imu\b", "current": r"\bcurrent|power use|watt",
-    "line": r"\bline[- ]follow\w*|follows? a (?:black )?line\b",
+    "temperature": r"\b(?:temperature|thermo\w*|hot|cold|heat)\b", "humidity": r"\bhumid",
+    "pressure": r"\b(?:pressure|baro\w*)\b",
+    "distance": r"\b(?:distance|obstacles?|range finder|how far|proximity|level)\b",
+    "motion": r"\b(?:motion|presence|intruders?|pir|walks? (?:in|by|past)|someone|comes? in|enters?|counts?|visits?)\b",
+    "light": r"\b(?:light level|brightness|lux|daylight|sunrise|sunset|dark)\b",
+    "soil_moisture": r"\b(?:soil|moisture|plants?|water(?:ing|s)? the)\b",
+    "acceleration": r"(?<!pan )(?<!pan-)(?<!pan/)\b(?:tilt|vibration|acceleration|orientation|imu|balanc\w*)\b",
+    "current": r"\b(?:current|power use|watts?)\b",
+    "line": r"\bline[- ]follow\w*|\bfollows? a (?:black )?line\b",
+    "sound": r"\b(?:sound|music)[- ]reactive|\b(?:with|to) (?:the )?music\b|\bclap(?:s|ping)?\b|noise level|"
+             r"\bmicrophone|\bloudness|\bsound level",
+    "color": r"\b(?:by|its|their) colou?rs?\b|colou?r sensor|\b(?:detects?|reads?|sorts?) \w* ?colou?rs?\b",
 }
 # the search words for each quantity
 SENSE_WORDS = {"temperature": "temperature", "humidity": "humidity", "pressure": "barometric pressure",
                "distance": "distance", "motion": "pir motion", "light": "light lux", "soil_moisture": "soil moisture",
-               "acceleration": "accelerometer", "current": "current", "line": "line tracking ir"}
+               "acceleration": "accelerometer", "current": "current", "line": "line tracking ir",
+               "sound": "sound microphone", "color": "color"}
 
 
 # how a sensor senses: named for a function (its name, its purpose, or the request's '<method> sensor' words), the
@@ -1185,15 +1231,19 @@ def size_pump(ctx: Ctx, sub: dict) -> None:
         if h is None:
             return False, "not stated"
         return q >= flow and h >= head, f"{q} L/min, {h} m head"
+    n = count_of(ctx.spec.request, r"pumps?|liquids?|bottles?|drinks?|ingredients?|plants?|pots?")
+    sub["numbers"]["pumps"] = n
     p = LV.choose(ctx, sub, "pump", "mini dc water pump 5v", ptest, "pump for flow and head", states=["flow_l_min"],
                   alt=["peristaltic pump 12v", "submersible water pump 3-6v"])
     if p:
         p["family"] = "pump"
-        add_part(sub, "pump", p, 1, "cheapest pump meeting flow and head", inside=False)
+        add_part(sub, "pump", p, n, "cheapest pump meeting flow and head" + (f"; one for each of the {n}" if n > 1
+                                                                            else ""), inside=False)
         cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.3, "small DC pumps draw a few hundred mA")
-        sub["loads"].append({"name": p["name"], "rail_v": power_rail(p), "active_ma": cur * 1000,
-                             "sleep_ua": 0, "motor": True})
-        _switch(ctx, sub, cur * 2, "pump")
+        for _ in range(n):
+            sub["loads"].append({"name": p["name"], "rail_v": power_rail(p), "active_ma": cur * 1000,
+                                 "sleep_ua": 0, "motor": True})
+        _switch(ctx, sub, cur * 2, "pump", n)
 
 
 def size_fan(ctx: Ctx, sub: dict) -> None:
@@ -1205,6 +1255,221 @@ def size_fan(ctx: Ctx, sub: dict) -> None:
         sub["loads"].append({"name": p["name"], "rail_v": power_rail(p), "active_ma": cur * 1000,
                              "sleep_ua": 0, "motor": True})
         _switch(ctx, sub, max(1.0, cur * 2), "fan")
+
+
+def size_relay(ctx: Ctx, sub: dict) -> None:
+    """A relay board that switches the user's own appliance: the load from the request's watts or the appliance's
+    entry in rules/loads.json, at the mains voltage; contacts rated for it with the continuous or inrush margin. A
+    garage door opener's button is a dry contact: the relay closes its two terminals."""
+    Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
+    rules = LV.rules("loads")
+    t = ctx.spec.request.lower()
+    load = next((x for x in rules["loads"] if re.search(x["words"], t)), rules["loads"][-1])
+    what = re.search(load["words"], t).group(0) if re.search(load["words"], t) else "appliance"
+    if load.get("dry_contact"):
+        v, amps = load["v"], load["a"]
+        need = ctx.assume("relay_min_a", 1.0, "A", "the smallest relay boards are rated 1 A or more; the opener's "
+                                                  "button carries far less")
+        how = f"closes the {what}'s button terminals ({load['why']})"
+    else:
+        mw = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:w|watts?)\b", t)
+        w = float(mw.group(1)) if mw else ctx.assume(f"{what.replace(' ', '_')}_w", load["w"], "W", load["why"])
+        v = ctx.assume("mains_v", rules["mains_v"], "V", rules["mains_v_why"])
+        amps = w / v
+        sf = ctx.assume("relay_sf", rules["continuous_sf"] if load.get("resistive") else rules["inrush_sf"], "1",
+                        rules["continuous_sf_why"] if load.get("resistive") else rules["inrush_sf_why"])
+        need = amps * sf
+        how = f"switches the {what}: {w:g} W at {v:g} V is {amps:.2f} A, x {sf:g}"
+    sub["numbers"].update({"switched": what, "load_a": round(amps, 3), "relay_need_a": round(need, 2),
+                           "dry_contact": bool(load.get("dry_contact"))})
+    line = LV.need(ctx, sub, "relay module", f"{'30a' if need > 10 else '10a'} relay module 1 channel 5v", [
+        Rq("current_a", ">=", round(need, 2), "A", how, "rules/loads.json")],
+        why=how, inside=True, alt=["5v relay module 1 channel", "relay module high low level trigger"])
+    sub["loads"].append({"name": line["name"], "rail_v": 5, "active_ma": 75, "sleep_ua": 0,
+                         "note": "a 5 V relay coil draws 70-90 mA while on"})
+    sub["pins"].append({"type": "gpio", "n": 1, "device": line["name"], "logic_v": 3.3})
+    if not load.get("dry_contact"):
+        amp = LV.component("wire_ampacity_a")
+        g = next((int(k) for k, x in sorted(((k, x) for k, x in amp.items() if not k.startswith("_")),
+                                             key=lambda y: -int(y[0])) if x >= need), 12)
+        sub["notes"].append(f"the relay goes in the {what}'s live wire at {v:g} V: {g} AWG or thicker for "
+                            f"{need:.1f} A, every mains joint inside the closed box")
+
+
+def size_valve(ctx: Ctx, sub: dict) -> None:
+    """A normally closed solenoid valve on a line already under pressure (a tap, a hose): it shuts when the power is
+    off, and a MOSFET board with a flyback diode switches its coil."""
+    def test(p):
+        nm = (p.get("name") or "").lower() + " " + str((p.get("specs") or {}).get("description", "")).lower()
+        nc = bool(re.search(r"normally[- ]closed|\bn/?c\b", nm))
+        return nc, "normally closed" if nc else "not stated as normally closed"
+    p = LV.choose(ctx, sub, "solenoid valve", "12v solenoid valve normally closed 1/2 inch", test,
+                  "valve that shuts without power", alt=["solenoid valve 12v water", "electric solenoid valve n/c"])
+    if not p:
+        ctx.design.check(f"SEL-{_tag(sub)}-VALVE", False, f"{sub['name']}: no listing proves a normally closed valve",
+                         "selection")
+        return
+    p["family"] = "valve"
+    add_part(sub, "solenoid valve", p, 1, "normally closed: shuts when the power is off", inside=False)
+    v = K.spec(p, "voltage_v") or 12
+    cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.5, "a 12 V, 1/2 in solenoid valve coil draws "
+                                                                      "about 0.5 A")
+    if cur > 20:                                     # read in mA
+        cur = cur / 1000
+    sub["loads"].append({"name": p["name"], "rail_v": v, "active_ma": cur * 1000, "sleep_ua": 0, "motor": True})
+    _switch(ctx, sub, cur * 2, "valve coil")
+    sub["notes"].append("direct-acting and pilot valves need some line pressure to seal: a tap or hose has it; a "
+                        "tank with no head above the valve needs a pump instead")
+
+
+def size_audio(ctx: Ctx, sub: dict) -> None:
+    """An MP3 player board with its own amplifier, a speaker within its output, and a card for the files."""
+    pl = LV.choose(ctx, sub, "MP3 player", "dfplayer mini mp3 module", None, "plays the sound files", inside=True,
+                   alt=["mp3 player module micro sd uart", "audio player module"])
+    if not pl:
+        ctx.design.check(f"SEL-{_tag(sub)}-AUDIO", False, f"{sub['name']}: no listing for an MP3 player",
+                         "selection")
+        return
+    pl["family"] = "audio"
+    pl.setdefault("specs", {}).setdefault("interface", "uart")
+    add_part(sub, "MP3 player", pl, 1, "decodes the files and drives a small speaker from its own amplifier",
+             inside=True)
+    io_pin(ctx, sub, pl)
+    sub["loads"].append({"name": pl["name"], "rail_v": 5.0, "sleep_ua": 0, "active_ma": _load_ma(
+        ctx, pl, "active_ma", 400, "a 3 W speaker at full volume takes about 0.4 A from 5 V")})
+    sp = LV.choose(ctx, sub, "speaker", "3w 4 ohm speaker 40mm", None, "makes the sound", inside=False,
+                   alt=["small speaker 8 ohm 2w", "mini speaker 3w"])
+    if sp:
+        sp["family"] = "audio"
+        add_part(sub, "speaker", sp, 1, "within the player's 3 W output, 4 ohm or more", inside=False)
+    card = LV.choose(ctx, sub, "microSD card", "micro sd card 16gb", None, "holds the sound files", inside=False,
+                     alt=["microsd card 8gb", "micro sd memory card"])
+    if card:
+        card["family"] = "misc"
+        add_part(sub, "microSD card", card, 1, "holds the sound files (FAT32)", inside=False)
+
+
+def size_conveyor(ctx: Ctx, sub: dict) -> None:
+    """A belt over two rollers, the drive roller on a DC gearmotor: the roller torque carries the belt's load against
+    the friction of the belt sliding on its bed, the roller speed gives the belt speed."""
+    s, d = ctx.spec, ctx.design
+    load = s.value("load_kg") or ctx.assume("conveyor_load_kg", 0.5, "kg", "small objects spread along a desktop belt")
+    speed = s.value("speed_mps") or ctx.assume("conveyor_speed", 0.05, "m/s", "slow enough for a sensor or a camera "
+                                                                              "to read each object as it passes")
+    r = ctx.assume("conveyor_roller_r_m", 0.015, "m", "30 mm printed rollers")
+    mu = ctx.assume("conveyor_bed_mu", 0.4, "1", "a fabric or rubber belt sliding on a printed bed")
+    belt_kg = ctx.assume("conveyor_belt_kg", 0.1, "kg", "a 50 mm x 1 m rubber belt")
+    fr = ctx.calc("dynamics_vibration.torque_from_force", {"force": f"{mu * (load + belt_kg) * G} N",
+                                                           "lever_arm": f"{r} m", "angle": "90 deg"})
+    sf = ctx.assume("conveyor_sf", 2.0, "1", "belt tension and roller bearings add to the bed friction")
+    need_t = (fr or {}).get("torque", 0.05) * 100 * sf
+    need_rpm = speed / (2 * math.pi * r) * 60
+    sub["numbers"].update({"load_kg": load, "belt_speed_mps": speed, "roller_torque_need_ncm": round(need_t, 2),
+                           "roller_rpm_need": round(need_rpm, 1)})
+    _gear_drive(ctx, sub, need_t, need_rpm, "turns the drive roller", "runs the motor; PWM sets the belt speed")
+
+
+def _gear_drive(ctx: Ctx, sub: dict, need_t: float, need_rpm: float, does: str, drv_does: str) -> dict | None:
+    """A DC gearmotor that gives the torque at the speed (at the rules' working fractions of its stall torque and
+    no-load speed), and an H-bridge rated for its stall current, two pins: direction and speed."""
+    tf = ctx.assume("gearmotor_torque_fraction", _rule("dc_gear", "torque_fraction"), "1", _rule("dc_gear", "torque_why"))
+    sp = ctx.assume("gearmotor_speed_fraction", _rule("dc_gear", "speed_fraction"), "1", _rule("dc_gear", "speed_why"))
+
+    def test(p):
+        tq = K.spec(p, "stall_torque_ncm") * tf
+        rpm = K.spec(p, "no_load_rpm") * sp
+        return tq >= need_t and rpm >= need_rpm, f"{_f(tq)} N*cm ({tf:g} of stall) and {rpm:.0f} rpm at load"
+    m = LV.choose(ctx, sub, "gear motor", "dc gear motor 12v low rpm" if need_rpm < 150 else "dc gear motor tt 3-6v",
+                  test, f"gearmotor: {does}", states=["stall_torque_ncm", "no_load_rpm"],
+                  alt=["jga25-370 gear motor 12v", "n20 gear motor", "dc gear motor tt 3-6v"])
+    if not m:
+        ctx.design.check(f"SEL-{_tag(sub)}-MOTOR", False, f"{sub['name']}: no listing proves a gearmotor gives "
+                                                          f"{_f(need_t)} N*cm at {need_rpm:.0f} rpm", "selection")
+        return None
+    m["family"] = "motor_dc_gear"
+    add_part(sub, "gear motor", m, 1, f"{does}: {_f(need_t)} N*cm at {need_rpm:.0f} rpm", inside=False)
+    stall = K.spec(m, "stall_current_a") or 1.0
+    df = _rule("dc_gear", "driver_stall_fraction")
+    drv = LV.choose(ctx, sub, "motor driver", "dc motor driver pwm",
+                    lambda p: (K.spec(p, "current_a_cont") >= df * stall,
+                               f"{K.spec(p, 'current_a_cont'):g} A against {df * stall:.2f} A"),
+                    "driver for the gearmotor", states=["current_a_cont"], inside=True,
+                    reqs=[LV.words_req("drives", ["dc"], "drives brushed DC motors")],
+                    alt=["l298n motor driver", "tb6612fng motor driver"])
+    if drv:
+        drv["family"] = "motor_driver"
+        add_part(sub, "motor driver", drv, 1, drv_does, inside=True)
+    _motor_load(ctx, sub, m, drv)
+    sub["pins"][-1].update({"n": 2, "device": f"{(drv or {}).get('name', 'motor driver')} IN1-IN2"})
+    return m
+
+
+def size_blinds(ctx: Ctx, sub: dict) -> None:
+    """A roller blind or curtain wound by a gearmotor: the roller holds the blind's weight at its radius (the worst
+    case, fully lowered, the whole blind hangs from it), and turns fast enough to open the window in the time set."""
+    s = ctx.spec
+    t = s.request.lower()
+    mass = s.value("load_kg") or ctx.assume("blind_mass_kg", 1.0, "kg", "a fabric roller blind for a 1 m window "
+                                                                        "with its bottom bar")
+    drop = ctx.assume("blind_drop_m", 1.5, "m", "a household window's height")
+    secs = ctx.assume("blind_open_s", 30.0, "s", "opens in half a minute")
+    r = ctx.assume("blind_roller_r_m", 0.015, "m", "a 28-32 mm roller tube; curtain-cord pulleys are similar")
+    sf = ctx.assume("blind_sf", 2.0, "1", "the spring-less roller's friction and the blind's bottom bar catching")
+    if re.search(r"\btilt|venetian|slats?\b", t):
+        mass = ctx.assume("tilt_rod_kg", 0.2, "kg", "a venetian blind's tilt rod turns the slats, not the whole blind")
+    hold = ctx.calc("dynamics_vibration.torque_from_force", {"force": f"{mass * G} N", "lever_arm": f"{r} m",
+                                                             "angle": "90 deg"})
+    need_t = (hold or {}).get("torque", 0.15) * 100 * sf
+    need_rpm = drop / secs / (2 * math.pi * r) * 60
+    sub["numbers"].update({"blind_mass_kg": mass, "roller_torque_need_ncm": round(need_t, 2),
+                           "roller_rpm_need": round(need_rpm, 1), "open_s": secs})
+    _gear_drive(ctx, sub, need_t, need_rpm, "winds the blind", "runs the motor up and down")
+    sub["notes"].append("the firmware stops the motor by run time; a limit switch at each end makes it exact")
+
+
+def size_electromagnet(ctx: Ctx, sub: dict) -> None:
+    """A lifting electromagnet: holding force above the heaviest steel part's weight with a margin for an air gap
+    and a rough surface; a MOSFET board with a flyback diode switches the coil."""
+    s, d = ctx.spec, ctx.design
+    load = s.value("load_kg") or ctx.assume("magnet_load_kg", 0.2, "kg", "no mass in the request: a handful of "
+                                                                         "screws or a small steel part")
+    sf = ctx.assume("magnet_sf", 3.0, "1", "a rated holding force is on flat, thick, clean steel; a screw or a thin "
+                                          "part with an air gap holds a third of it or less")
+    need = load * G * sf
+    sub["numbers"].update({"load_kg": load, "holding_force_need_n": round(need, 2)})
+    p = LV.choose(ctx, sub, "electromagnet", "12v electromagnet holding solenoid lifting magnet",
+                  lambda p: (K.spec(p, "force_n") >= need, f"{_f(K.spec(p, 'force_n'))} N against {_f(need)} N"),
+                  "electromagnet for the holding force", states=["force_n"],
+                  alt=["electromagnet 12v 25n", "lifting electromagnet 5v"])
+    if not p:
+        d.check(f"SEL-{_tag(sub)}-MAGNET", False, f"{sub['name']}: no listing proves {need:.0f} N of holding force",
+                "selection")
+        return
+    p["family"] = "solenoid"
+    add_part(sub, "electromagnet", p, 1, f"holds {need:.0f} N: {load * 1000:.0f} g x g x {sf:g}", inside=False)
+    cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.3, "a 20-25 mm, 12 V holding magnet draws about "
+                                                                     "0.2-0.4 A")
+    sub["loads"].append({"name": p["name"], "rail_v": K.spec(p, "voltage_v") or 12, "active_ma": cur * 1000,
+                         "sleep_ua": 0, "motor": True})
+    _switch(ctx, sub, max(1.0, cur * 2), "electromagnet")
+
+
+def size_haptic(ctx: Ctx, sub: dict) -> None:
+    """A coin vibration motor on a MOSFET board: a pin cannot drive a motor, and the board's diode takes its
+    switch-off spike."""
+    p = LV.choose(ctx, sub, "vibration motor", "coin vibration motor 3v 10mm", None, "buzzes when switched on",
+                  alt=["mini vibration motor 3v", "vibration motor module"])
+    if not p:
+        ctx.design.check(f"SEL-{_tag(sub)}-HAPTIC", False, f"{sub['name']}: no listing for a vibration motor",
+                         "selection")
+        return
+    p["family"] = "motor"
+    add_part(sub, "vibration motor", p, 1, "a coin motor small enough to wear", inside=False)
+    cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.08, "a 10 mm coin motor draws about 80 mA at 3 V")
+    if cur > 5:                                       # read in mA
+        cur = cur / 1000
+    sub["loads"].append({"name": p["name"], "rail_v": 3.3, "active_ma": cur * 1000, "sleep_ua": 0, "motor": True})
+    _switch(ctx, sub, max(0.5, cur * 2), "vibration motor")
 
 
 # ------------------------------------------------------------------------------------------------ the slingshot
@@ -1607,7 +1872,9 @@ SIZERS = {"heater": size_heater, "rotary_axis": size_rotary, "linear_axis": size
           "storage": size_storage, "fluid_pump": size_pump, "fan": size_fan, "ammo": size_ammo,
           "linear_actuator": size_linear_actuator, "solenoid": size_solenoid,
           "navigation": size_navigation, "radio_link": size_radio_link, "grip": size_grip,
-          "fpv_video": size_fpv_video, "arm": size_arm}
+          "fpv_video": size_fpv_video, "arm": size_arm,
+          "relay": size_relay, "valve": size_valve, "audio": size_audio, "haptic": size_haptic,
+          "conveyor": size_conveyor, "electromagnet": size_electromagnet, "blinds": size_blinds}
 
 
 # ------------------------------------------------------------------------------------------------ controller
@@ -1803,17 +2070,21 @@ def size_power(ctx: Ctx, sub: dict) -> None:
             # servos and 5 V motors draw more than a board's USB input passes: a 5 V supply with a barrel plug
             # feeds the motor rail directly, and the controller takes 5 V from the same rail
             need_a = sum(peak_ma.values()) / 1000
-            sup = LV.choose(ctx, sub, "wall supply", "5v 10a power supply adapter", lambda p: (
+            jack_a = LV.component("connectors")["barrel-5.5x2.1"]["current_a"]
+            barrel = need_a <= jack_a                 # within a barrel jack's rating: a plug-in adapter
+            sup = LV.choose(ctx, sub, "wall supply", "5v 3a power supply adapter 5.5x2.1mm" if barrel else
+                            "5v 10a power supply", lambda p: (
                 abs(K.spec(p, "output_v") - 5) < 0.6 and K.spec(p, "output_a") * derate >= need_a,
                 f"{K.spec(p, 'output_v'):g} V {K.spec(p, 'output_a'):g} A x {derate:g} against {need_a:.2f} A"),
                 "5 V supply for the motors and logic", states=["output_v", "output_a"],
-                alt=["5v 6a power supply", "5v 8a power adapter", "5v 10a power supply"])
+                reqs=[LV.words_req("power_plug", ["barrel-5.5x2.1"], "its plug fits the 5.5 x 2.1 mm jack")]
+                if barrel else [],
+                alt=["5v 4a power adapter 5.5x2.1mm", "5v 6a power supply", "5v 10a power supply"])
             if sup:
                 sup["family"] = "power_supply"
                 add_part(sub, "wall supply", sup, 1, f"5 V at {need_a:.1f} A peak to the motor rail; the controller "
                                                      "takes 5 V from the same rail", inside=False)
-                jack_a = LV.component("connectors")["barrel-5.5x2.1"]["current_a"]
-                if need_a <= jack_a:
+                if barrel:
                     LV.need(ctx, sub, "DC jack", "panel mount dc barrel jack 5.5x2.1mm",
                             [LV.words_req("power_plug", ["barrel-5.5x2.1"], "takes the supply's 5.5 x 2.1 mm plug")],
                             why="the supply plugs in here", inside=True)
@@ -1833,12 +2104,14 @@ def size_power(ctx: Ctx, sub: dict) -> None:
                 v, a = K.spec(p, "output_v"), K.spec(p, "output_a")
                 return abs(v - 5) < 0.6 and a * derate >= need_a, (f"{v:g} V {a:g} A x {derate:g} against "
                                                                    f"{need_a:.2f} A")
-            want = [port] if port in ("usb-c", "micro-usb") else []
+            # a USB supply has a USB plug: the board's own port when its listing names it, else any USB
+            want = [port] if port in ("usb-c", "micro-usb") else ["usb-c", "micro-usb", "usb-a", "mini-usb"]
             sup = LV.choose(ctx, sub, "USB supply", "5v usb power supply " + ("usb-c" if port == "usb-c" else
                                                                              "micro usb" if port else "adapter"),
                             test, "5 V USB supply", states=["output_v", "output_a"],
-                            reqs=[LV.words_req("power_plug", want, f"its plug fits the board's {port} port")]
-                            if want else [], alt=["5v 2a power adapter", "5v 3a usb power supply"])
+                            reqs=[LV.words_req("power_plug", want, f"its plug fits the board's {port} port" if port
+                                               in ("usb-c", "micro-usb") else "a USB plug for the board's USB port")],
+                            alt=["5v 2a power adapter", "5v 3a usb power supply"])
             if sup:
                 sup["family"] = "power_supply"
                 add_part(sub, "USB supply", sup, 1, "5 V for everything" + (f", into the controller's {port} port"
@@ -1878,12 +2151,13 @@ def size_power(ctx: Ctx, sub: dict) -> None:
         h = (r or {}).get("runtime", 0)
         maxa = K.spec(p, "max_discharge_a")
         p["_rt"] = h
-        okc = maxa is None or maxa >= peak_a
+        okc = maxa is None or maxa * derate >= peak_a     # the same derating the rail-current check applies
         nom = K.spec(p, "nominal_v") or K.spec(p, "voltage_v")
         if nom is not None and not (3.0 <= nom <= 4.3):
             return False, f"{nom:g} V: not a single lithium cell"
         return h >= want_h * margin and okc, (f"{h:.1f} h against {want_h:g} h x {margin:g}"
-                                              + (f"; {maxa:g} A max against {peak_a:.2f} A peak" if maxa else ""))
+                                              + (f"; {maxa:g} A max x {derate:g} against {peak_a:.2f} A peak"
+                                                 if maxa else ""))
     size = next((c for c in (500, 1000, 1200, 2000, 2500, 3000, 3500, 5000, 6000, 10000) if c >= need_mah), need_mah)
     bat = LV.choose(ctx, sub, "battery", f"3.7v lipo battery {size:.0f}mah jst", test, "battery for the runtime",
                     states=["capacity_mah"], inside=True,
@@ -1909,9 +2183,11 @@ def size_power(ctx: Ctx, sub: dict) -> None:
             ch["family"] = "charger"
             add_part(sub, "charger", ch, 1, "charges the cell over USB, with protection", inside=True)
         if any(v >= 4.5 for v in rails):
+            boosted = sum(a for v, a in peak_ma.items() if v <= 6)   # every rail the boost feeds, motors too
             boost = LV.choose(ctx, sub, "5 V boost", "5v boost converter module", lambda p: (
-                "boost" in str(K.spec(p, "type")) and (K.spec(p, "iout_a") or 0) * 1000 >= 1.25 * peak_ma.get(5.0, 0)
-                and makes_5v(p), f"{K.spec(p, 'type')}, {K.spec(p, 'iout_a')} A, {out_text(p)} out"), "5 V boost from the cell", inside=True,
+                "boost" in str(K.spec(p, "type")) and (K.spec(p, "iout_a") or 0) * 1000 * derate >= boosted
+                and makes_5v(p), f"{K.spec(p, 'type')}, {K.spec(p, 'iout_a')} A x {derate:g} against "
+                                 f"{boosted / 1000:.2f} A, {out_text(p)} out"), "5 V boost from the cell", inside=True,
                 alt=["mt3608 boost converter", "step up 3.7v to 5v"])
             if boost:
                 boost["family"] = "regulator"
