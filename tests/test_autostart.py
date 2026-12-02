@@ -139,6 +139,12 @@ class Install(unittest.TestCase):
         self.assertIn("cadquery==2.8.0", reqs)               # the pins pyproject.toml states, one list
         self.assertTrue(all(";" not in r for r in reqs))
 
+    def test_cad_extra_from_a_source_folder(self):
+        from importlib import metadata
+        from benchwright import extras
+        with mock.patch.object(extras.metadata, "requires", side_effect=metadata.PackageNotFoundError("benchwright")):
+            self.assertIn("cadquery==2.8.0", extras.requirements("cad"))   # read from the pyproject.toml beside it
+
     def test_cad_is_installed_when_missing(self):
         from benchwright import extras
         calls = []
