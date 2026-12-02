@@ -402,7 +402,7 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            r"(?:card\s*)?(?:module|breakout|adapter|reader)", "filament": r"\bfilament\b", "glasses": r"\bglasses\b|goggles",
            "pouch": r"\bpouch(?:es)?\b", "band": r"\bbands?\b|\btubes?\b|latex\s*sheet", "ammo": r"\bammo\b|steel\s*balls?",
            "header": r"\bheaders?\b", "jack": r"\bjacks?\b|\bsockets?\b", "holder": r"\bholders?\b|battery\s*box",
-           "relay": r"\brelays?\b",
+           "relay": r"\brelays?\b", "terminal": r"\bterminal\s*(?:blocks?|strips?)\b|\bbarrier\s*(?:blocks?|strips?)\b",
            "vtx": r"\bvtx\b|video\s*transmitter|\bair\s*unit\b", "goggles": r"\bgoggles?\b|\bfpv\s*(?:headset|glasses)",
            "antenna": r"\bantennas?\b|\baerials?\b",
            # accessories sold for a part, not the part
