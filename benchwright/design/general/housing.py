@@ -89,7 +89,8 @@ def lift_layout(sub: dict) -> list[dict]:
     mount, esc, _ = spec("speed controller", "mount_mm")
     stack = (mount + 6.0) if mount else 36.0
     _, motor, mtitle = spec("motor", "kv")
-    m = re.search(r"\b([1-4]\d)(0[4-9]|[1-3]\d)(?:\.\d)?\b", mtitle or "")
+    # the stator size in the motor's name: "2207" in "X2207S" or "2207-1750KV" (diameter 22 mm, height 7 mm)
+    m = re.search(r"(?<![\d.])([1-4]\d)(0[4-9]|[1-3]\d)(?:\.\d)?(?![\d.]|\s*(?:mah|kv|mm|g)\b)", mtitle or "", re.I)
     for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
         x, y = sx * r, sy * r
         out.append(_bought(f"arm {i + 1}", (wb / 2 - stack / 2, 8.0, 4.0), ((x / 2), (y / 2), 0.0), sub["name"],
@@ -105,14 +106,20 @@ def lift_layout(sub: dict) -> list[dict]:
                | {"layout": True})
     bd, bat, _ = spec("flight battery", "dims_mm")
     line = bat
+    dims = None
     if bd and line:
         lst = line["record"]["pick"]["listing"]
         v = X.read(Listing.from_dict(lst)).get("dims_mm")
         dims = v.v if isinstance(v.v, list) and len(v.v) >= 3 else None
-        if dims:
-            L_, W_, H_ = sorted(dims, reverse=True)[:3]
-            out.append(_bought("flight battery", (L_, W_, H_), (0.0, 0.0, 12.0), sub["name"], "#bf616a", 2, 0, line)
-                       | {"layout": True})
+    if not dims and line and isinstance(line.get("mass_g"), (int, float)) and line["mass_g"] > 0:
+        # no size stated: drawn from its weight at a LiPo pack's typical 1.8 g/cm^3, in the common 2 : 1 : 1 shape
+        vol = line["mass_g"] / 1.8 * 1000.0
+        w = (vol / 2.0) ** (1 / 3)
+        dims = [2 * w, w, w]
+    if dims and line:
+        L_, W_, H_ = sorted(dims, reverse=True)[:3]
+        out.append(_bought("flight battery", (L_, W_, H_), (0.0, 0.0, 12.0), sub["name"], "#bf616a", 2, 0, line)
+                   | {"layout": True})
     return out
 
 

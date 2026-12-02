@@ -1,6 +1,6 @@
 # Design review: a 3D scanner for small objects
 
-**Status: verified.** 5 of 5 requirements met; cost to build $65.75.
+**Status: verified.** 6 of 6 requirements met; cost to build $104.37.
 
 ## Sign-off
 
@@ -42,15 +42,11 @@ Sized for: platter mm 130; load kg 1; inertia kgm2 0.00235051; torque need ncm 0
 
 | Part | Bought | Proof |
 |---|---|---|
-| motor | Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With | holding torque ncm 42.0; step deg 1.8; 21 N*cm at speed (0.5 x holding) against 0.295; 1.8 deg full step / 16 |
-| motor driver | A4988 Stepper Driver (Filastruder (Shop)) | current a cont 2.0; drives stepper; 2 A against 1.19 A (0.7 x the motor's 1.7 A) |
+| motor | STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degre | holding torque ncm 17.0; step deg 1.8; 8.5 N*cm at speed (0.5 x holding) against 0.295; 1.8 deg full step / 16 |
+| motor driver | DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepSti | current a cont 0.75, 1.5, 2.2; drives stepper; 0.75 A against 0.70 A (0.7 x the motor's 1 A); current_a_cont: choose the 0.75 option (listed: 0.75, 1.5, 2.2) |
 | bearing | 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)) | od mm 26.0; static load 1960 N against 33 N (3 x the load); OD 26.0 mm for a 130 mm platter |
 
-Stages: sizing pass, parts pass, electrical warn.
-
-Findings:
-
-- electrical: ERC-SUPPLY-RANGE: A4988 Stepper Driver (Filastruder (Shop)): its listing states no supply voltage; it is wired to the 12 V rail: check its page
+Stages: sizing pass, parts pass, electrical pass.
 
 ### frame or structure (structure)
 
@@ -66,7 +62,7 @@ Sized for: led count 8.
 
 | Part | Bought | Proof |
 |---|---|---|
-| LEDs | Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated Drivers ( | count 5050 |
+| LEDs | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Col | count 8 |
 
 Stages: parts warn, electrical pass.
 
@@ -78,39 +74,40 @@ Findings:
 
 reads the inputs and drives the outputs; runs the firmware
 
-Sized for: pins needed 6; adc needed 0; camera host csi; controller 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & WiFi (52Pi Store (Shop)); logic v 3.3.
+Sized for: pins needed 8; adc needed 0; camera host csi; controller Raspberry Pi Zero W (My Store (Shop)); logic v 3.3.
 
 | Part | Bought | Proof |
 |---|---|---|
-| controller board | 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluetooth BLE & | 12 GPIO, 0 ADC, Wi-Fi |
-| microSD card | KINGSTON MICRO-SD MEMORY CARD -32GB (Downtown Cellular (Shop)) | storage gb 32 |
-| camera cable | Camera Cable Adapter (Pimoroni Ltd (Shop)) | has camera cable |
-| level shifter | 10pcs 2 Channels IIC I2C Logic Level Converter Bi-Directional Module 3 | has bidirectional, level shifter, logic level |
-| USB cable | USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon) | connector usb-c |
+| controller board | Raspberry Pi Zero W (My Store (Shop)) | 12 GPIO, 0 ADC, Wi-Fi |
+| microSD card | Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write)  | storage gb 32 |
+| camera cable | 30cm/11.8inch Raspberry Pi Zero Camera Cable Ribbon FFC 11.8 inch Exte | has camera cable |
+| level shifter | Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module  | dims mm 14.99, 12.45, 2.03; has bidirectional, level shifter, logic level |
+| USB cable | USB-A to Micro USB Cable, Micro USB Charging Cable. (Amazon) | connector micro-usb |
 
-Stages: sizing pass, parts warn, electrical pass.
+Stages: sizing pass, parts warn, electrical warn.
 
 Findings:
 
 - parts: controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
+- electrical: ERC-SUPPLY-RANGE: Raspberry Pi Zero W (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
 
 ### power (power)
 
 supplies every rail for as long as the request asks
 
-Sized for: peak w 22.901; supply draw a 1.985.
+Sized for: peak w 13.702; supply draw a 1.219.
 
 | Part | Bought | Proof |
 |---|---|---|
-| wall supply | ALITOVE 12V 3A Power Supply Adapter - DC 12V, 10 Tips (ALITOVE-Add Viv | output v 12.0; output a 3.0; 12 V 3 A x 0.8 against 22.9 W |
-| DC jack | Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop) | power plug barrel-5.5x2.1, barrel-5.5x2.5 |
-| 5 V regulator | LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore ( | vin max 40.0; iout a 3.0; buck 3.0-40.0 V in, 3.0 A, 1.23-37 V adjustable, set to 5 V out |
+| wall supply | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T | output v 12.0; output a 2.0; 12 V 2 A x 0.8 against 13.7 W |
+| DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Su | dims mm 147.07, 102.11, 11.94; power plug barrel-5.5x2.1 |
+| 5 V regulator | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator | vin max 30.0; iout a 3.0; dims mm 17.3, 12.2, None; buck 6.0-30.0 V in, 3.0 A, 6-30 V adjustable, set to 5 V out |
 
 Stages: sizing pass, parts pass, fit warn, electrical pass.
 
 Findings:
 
-- fit: driver-supply: the motor supply is inside the motor driver's input range: ALITOVE 12V 3A Power Supply Adapter - DC / A4988 Stepper Driver (Filastruder (Shop) (motor driver listing does not state its output_v; check it matches before buying)
+- fit: driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / DRV8825 Stepper Motor Driver Module 3D P (motor driver listing does not state its output_v; check it matches before buying)
 
 ### electronics enclosure (enclosure)
 
@@ -118,13 +115,28 @@ holds and protects the electronics, with openings for ports, controls, sensors a
 
 Stages: no check applies to it on its own (its printed parts are checked with the design's mechanical stage).
 
-### button (user input)
+### laser_sensor (sensing)
 
-lets the user start the scan and trigger the camera shutter.
+measures the distance to the object's surface to calculate depth for each pixel.
 
 | Part | Bought | Proof |
 |---|---|---|
-| buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON)  | has tactile |
+| sensor | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | measures distance; measures distance by laser |
+
+Stages: sizing pass, parts warn, electrical pass.
+
+Findings:
+
+- parts: sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
+- parts: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring
+
+### start_button (user input)
+
+lets the user start, stop, or zero the scanning process.
+
+| Part | Bought | Proof |
+|---|---|---|
+| buttons | uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon) | has tactile |
 
 Stages: parts pass.
 
@@ -147,16 +159,20 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - stepper torque at speed = 0.5 1: a hybrid stepper's pull-out torque falls with speed; at the low speeds of a slider or turntable about half the holding torque is available (makers' torque-speed curves, e.g. Oriental Motor PKP series)
 - microsteps = 16 1: 1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins)
 - led count = 8 LEDs: eight addressable LEDs light a small subject or a lamp shade evenly (a ring of 8)
-- led active ma = 20 mA: Stealthmax V2 WS2812 7-Bit 5050 LED RGB Ring With Integrated: its listing states no active ma; a small LEDs board
-- sbc active ma = 400 mA: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
-- sbc sleep ua = 150 A: 52Pi Raspberry Pi Zero 2 W Quad-core 64-bit Cortex-A53 Bluet: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- led active ma = 20 mA: 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full: its listing states no active ma; a small LEDs board
+- sensor active ma = 1.5 mA: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): its listing states no active ma; small digital sensor boards draw about a milliamp measuring
+- sbc active ma = 400 mA: Raspberry Pi Zero W (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
+- sbc sleep ua = 150 A: Raspberry Pi Zero W (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
 
 ## Open items
 
 - [ ] camera module: its listing states no active ma; 250 was taken (see the assumptions)
 - [ ] ERC-SUPPLY-RANGE: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (: its listing states no supply voltage; it is wired to the 3.3 V rail: check its page
-- [ ] ERC-SUPPLY-RANGE: A4988 Stepper Driver (Filastruder (Shop)): its listing states no supply voltage; it is wired to the 12 V rail: check its page
 - [ ] LEDs: its listing states no active ma; 20 was taken (see the assumptions)
 - [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
-- [ ] driver-supply: the motor supply is inside the motor driver's input range: ALITOVE 12V 3A Power Supply Adapter - DC / A4988 Stepper Driver (Filastruder (Shop) (motor driver listing does not state its output_v; check it matches before buying)
-- [ ] REV-VISION: vision model scored the renders 3/10: The vertical purple support structure appears to lack a proper mounting point or connection to the base, making it unstable and likely to fall over.; The yellow circular platform is floating above the blue base without any visible support or attachment mechanism, which would cause it to drop during printing o; The overall proportions are unbalanced; the vertical support is disproportionately tall and thin compared to the base and platform, risking structural failure.; There are no visible mounting holes or alignment features on the base or platform to ensure the components fit together securely.; The design lacks clear separation between functional parts, making it difficult to assemble or disassemble the scanner.
+- [ ] ERC-SUPPLY-RANGE: Raspberry Pi Zero W (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
+- [ ] driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / DRV8825 Stepper Motor Driver Module 3D P (motor driver listing does not state its output_v; check it matches before buying)
+- [ ] sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
+- [ ] GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring
+- [ ] REV-HEIGHT-6 PACKS 5V BUCK : 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon): its listing gives 17.3 x 12.2 mm but no height; the box allows 10 mm for it: check it fits under the lid
+- [ ] REV-VISION: vision model scored the renders 3/10: The purple vertical arm appears to lack any mounting points or structural connection to the blue base, making it impossible to assemble securely.; The yellow circular platform has no visible support structure or bearing mechanism, which would cause it to wobble or fall off during operation.; The overall proportions are inconsistent; the base is too thick relative to the arm and platform, suggesting poor scaling or design planning.; There are no visible fasteners, brackets, or alignment features between components, indicating a lack of practical assembly strategy.; The internal components (black plate) are not clearly integrated with the outer shell, raising concerns about how the scanner will be enclosed or protected.

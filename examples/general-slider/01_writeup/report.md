@@ -4,9 +4,9 @@ Request: *a motorized camera slider with 60 cm travel for a 1.5 kg camera*
 
 ## What came out
 
-- Cost: $119.96, the cheapest design found that does the job (no budget given)
+- Cost: $106.15, the cheapest design found that does the job (no budget given)
 - Requirements: 5 of 5 met
-- Checks: 33 of 37 pass
+- Checks: 33 of 36 pass
 - Calculations: 10 engcalc calculations
 
 ## Sub-assemblies
@@ -27,16 +27,15 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Form_factor_%28mobile_p
 | Sub-assembly | Part | Chosen | Function | Why this one |
 |---|---|---|---|---|
 | linear axis | motor | Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)) | the force and speed the carriage needs | cheapest stepper giving 1.83 N*cm |
-| linear axis | motor driver | TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) | switches the motor current | drives the stepper |
+| linear axis | motor driver | Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)) | switches the motor current | drives the stepper |
 | linear axis | rail | 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon) | guides the carriage straight | 696 mm of rail guides the carriage |
 | linear axis | carriage wheels | Delrin V-Wheel (Aus3D (Shop)) |  | the carriage rolls on four wheels; shipping not stated by the shop: added at checkout |
 | linear axis | eccentric spacers | Aluminium Spacers (Aus3D (Shop)) |  | two wheels on eccentrics take up the play; shipping not stated by the shop: added at checkout |
 | linear axis | belt | G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (Shop)) |  | closed loop round the pulley and the idler; shipping not stated by the shop: added at checkout |
-| linear axis | pulley | GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Gear Teeth Wheel (Kingroon 3D (Shop)) |  | 20 teeth on the motor shaft; shipping not stated by the shop: added at checkout |
+| linear axis | pulley | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) |  | 20 teeth on the motor shaft; shipping not stated by the shop: added at checkout |
 | linear axis | idler | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) |  | returns the belt at the far end; shipping not stated by the shop: added at checkout |
 | controls | buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | one per action | 2 push buttons |
-| controller | controller board | Raspberry Pi Pico (My Store (Shop)) |  | cheapest board with the pins, buses and radio needed |
-| controller | USB cable | Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)) |  | connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout |
+| controller | controller board | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)) |  | cheapest board with the pins, buses and radio needed |
 | power | wall supply | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon) |  | 12 V for the motors; the logic runs from a 5 V buck |
 | power | DC jack | Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop)) |  | the supply plugs in here; shipping not stated by the shop: added at checkout |
 | power | 5 V regulator | LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop)) |  | 5 V for the logic from the 12 V supply |
@@ -49,22 +48,22 @@ Every stated requirement is a must-pass rule.
 |---|---|---|---|---|---|---|
 | REQ-TRAVEL | Travel | 60 cm travel for a 1.5 kg camera | >= 600 mm | rail length less the carriage and end plates | 600.0 mm | PASS |
 | REQ-LOAD | Load it carries or holds | 60 cm travel for a 1.5 kg camera | >= 1.5 kg | linear axis motor sized for this load (SEL torque check) | 1.5 kg | PASS |
-| FUNC-LINEAR-AXIS | Function: linear axis | moves a carriage along a straight line | a part that does it, passing its checks | linear_axis | Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) | PASS |
+| FUNC-LINEAR-AXIS | Function: linear axis | moves a carriage along a straight line | a part that does it, passing its checks | linear_axis | Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)) | PASS |
 | FUNC-FRAME-OR-STRUCTURE | Function: frame or structure | carries the loads and holds the other parts where they work | printed parts that pass their strength and print checks | structure | printed motor end plate, printed idler end plate, printed carriage plate with 1/4-20 camera hole | PASS |
 | FUNC-CONTROLS | Function: controls | lets the user start, stop, set or zero it | a part that does it, passing its checks | user_input | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | PASS |
 
 ## Key numbers
 
 - **linear axis**: travel_mm = 600, load_kg = 1.5, force_n = 1.296, speed_mps = 0.05, torque_need_sf_ncm = 1.833, motor_rpm = 75, vertical = False, resolution_mm = 0.0125, steps_per_mm = 80, rail_len_mm = 696
-- **controller**: pins_needed = 5, adc_needed = 0, wifi = False, ble = False, controller = Raspberry Pi Pico (My Store (Shop)), logic_v = 3.3
+- **controller**: pins_needed = 5, adc_needed = 0, wifi = False, ble = False, controller = UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)), logic_v = 5
 - **power**: peak_w = 18.28, supply_draw_a = 1.532
 
 ## Printed parts
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PETG | 31 g | 77.8 x 42.8 x 26.4 mm | 2.0 mm |
-| printed enclosure lid | PETG | 11 g | 77.8 x 42.8 x 5.4 mm | 2.4 mm |
+| printed enclosure box | PETG | 27 g | 62.8 x 42.8 x 26.4 mm | 2.0 mm |
+| printed enclosure lid | PETG | 9 g | 62.8 x 42.8 x 5.4 mm | 2.0 mm |
 | printed motor end plate | PETG | 35 g | 80 x 30 x 108 mm | 2.48 mm |
 | printed idler end plate | PETG | 24 g | 80 x 30 x 60 mm | 2.1 mm |
 | printed carriage plate with 1/4-20 camera hole | PETG | 25 g | 80 x 70 x 6 mm | 6.0 mm |
@@ -74,16 +73,15 @@ Every stated requirement is a must-pass rule.
 | Check | Result | Detail |
 |---|---|---|
 | SEL-LINEAR-AXIS-TORQUE | pass | linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)) meets 1.83 N*cm |
-| SEL-CONTROLLER | pass | Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed |
+| SEL-CONTROLLER | pass | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 5 GPIO and 0 ADC needed |
 | SEL-POWER | pass | wall supply for 18.3 W peak |
 | SEL-FIT-DRIVER-SUPPLY-1 | WARN | the motor supply is inside the motor driver's input range: wall supply [12.0] / motor driver not stated (motor driver listing does not state its output_v; check it matches before buying) |
-| REV-HEIGHT-RASPBERRY PI PIC | WARN | Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
-| REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
+| REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-MOTOR_END | pass | printed motor end plate: 80 x 30 x 108 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-MOTOR_END | pass | printed motor end plate: 1 solid, valid B-rep |
 | REV-WALL-MOTOR_END | pass | printed motor end plate: thinnest measured wall 2.48 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
@@ -98,13 +96,13 @@ Every stated requirement is a must-pass rule.
 | REV-INT | pass | no two placed parts overlap |
 | REV-VIB-MOTOR_END | pass | printed motor end plate: first natural frequency 35.3 Hz carrying Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1 (300 g, cantilever tip mass); excitations shaft speed 1.25 Hz, full-step rate 250 Hz |
 | REV-VISION | WARN | vision model scored the renders 2/10: The motor and control box are not mounted to the rail; they are floating in mid-air, which is physically impossible and unsafe.; The orange plate appears to be a mounting bracket for the camera, but it is not connected to the rail or any other component.; The blue motor/control unit is positioned too close to the center of the rail, creating an unbalanced load that could cause the slider to tip or bind during mov; There is no visible mechanism (such as a carriage, wheels, or guide rails) to allow the slider to move along the rail.; The overall proportions suggest the rail is too thin and light for a 1.5 kg camera, increasing the risk of deflection and vibration. |
-| ERC-SUPPLY-RANGE-1 | pass | linear axis: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): on the 12 V rail; its listing states 5.5-28 V |
-| ERC-SUPPLY-RANGE-2 | WARN | controller: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page |
+| ERC-SUPPLY-RANGE-1 | WARN | linear axis: Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)): its listing states only 3.3 V, its logic level; the motor supply is not stated: check its page takes 12 V |
+| ERC-SUPPLY-RANGE-2 | pass | controller: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V |
 | ERC-RAIL-CURRENT-3 | pass | power: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC: 1.53 A peak against 2 A x 0.8 |
 | ERC-RAIL-CURRENT-4 | pass | power: LM2596 Step-Down Adjustable DC-DC Switching Buck C: 0.12 A on the low rails against 3 A x 0.8 |
 | ERC-INDUCTIVE-SWITCH-5 | pass | linear axis: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper : a driver or switch stage in this sub-assembly |
-| ERC-DRIVER-CURRENT-6 | pass | linear axis: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIM: 2.5 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1 |
-| ERC-PIN-BUDGET-7 | pass | controller: 5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop)) |
+| ERC-DRIVER-CURRENT-6 | pass | linear axis: Stepper motor driver A4988 or TMC2208 (OpenScan (S: 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1 |
+| ERC-PIN-BUDGET-7 | pass | controller: 5 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3 |
 | ERC-CONNECTOR-CURRENT-8 | pass | power: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A |
 | ERC-CONNECTOR-CURRENT-9 | pass | power: Panel Mount DC Barrel Jack: 5.5* 2.5 / 5: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.53 A |
 | ERC-WIRE-GAUGE-10 | pass | power: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column)) |
@@ -124,8 +122,8 @@ Values the request and the catalog did not give, with the reason for each.
 | motor_torque_sf | 2.0 1 | torque margin over the worked-out need: stepper torque falls with speed, supply voltage and temperature, and a stepper that stalls loses its position |
 | stepper_torque_at_speed | 0.5 1 | a hybrid stepper's pull-out torque falls with speed; at the low speeds of a slider or turntable about half the holding torque is available (makers' torque-speed curves, e.g. Oriental Motor PKP series) |
 | microsteps | 16 1 | 1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins) |
-| controller_active_ma | 120 mA | Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
-| controller_sleep_ua | 150 A | Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
+| controller_active_ma | 120 mA | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
+| controller_sleep_ua | 150 A | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
 
 ## Vision review
 

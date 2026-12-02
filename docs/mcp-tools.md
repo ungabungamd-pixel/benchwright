@@ -101,20 +101,25 @@ To change the name, the instructions or the defaults, edit `INSTRUCTIONS`, `buil
 
 ## Registering it with clients: `benchwright install`
 
-`benchwright install` merges one server entry named `benchwright` into each coding agent's MCP config file. It
-keeps every other entry, backs a file up once as `<file>.bak-benchwright` before the first change, and changes
-nothing when the entry is already there.
+`benchwright install --target AGENT` merges one server entry named `benchwright` into that coding agent's MCP
+config file. It keeps every other entry, backs a file up once as `<file>.bak-benchwright` before the first change,
+and changes nothing when the entry is already there. (`benchwright install` with no `--target` puts Benchwright in
+Lemonade's model list instead: [lemonade-app.md](lemonade-app.md).)
 
 ```
 $ benchwright install --help
-usage: benchwright install [-h] [--target {claude,opencode,codex,junie,print}]
-                           [--dry-run] [--command COMMAND]
+usage: benchwright install [-h]
+                           [--target {lemonade,claude,opencode,codex,junie,print}]
+                           [--port PORT] [--no-pull] [--dry-run]
+                           [--command COMMAND]
 
 options:
   -h, --help            show this help message and exit
-  --target {claude,opencode,codex,junie,print}
-                        which agent configs to write (default: every one
-                        found)
+  --target {lemonade,claude,opencode,codex,junie,print}
+                        lemonade (the default), or a coding agent to add the
+                        MCP server to; repeat for several
+  --port PORT           where the background server listens
+  --no-pull             don't download the profile's models
   --dry-run
   --command COMMAND     the command that starts the server (default: this
                         Python)
@@ -122,7 +127,7 @@ options:
 
 | Option | Meaning |
 |---|---|
-| `--target NAME` | Write only this agent's config. Repeat it for more than one. Without it, every target whose file or folder exists is written (see [Notes](#notes) for `claude`). |
+| `--target NAME` | Write this agent's config. Repeat it for more than one. Without it, `install` sets Benchwright up in Lemonade and writes no agent config. |
 | `--target print` | Print a JSON entry and a TOML block to paste into any other client. Writes nothing. |
 | `--dry-run` | Say what would change and write nothing. |
 | `--command "CMD"` | The command line the client runs to start the server. Default: the Python running `benchwright install`, with `-m benchwright mcp`, so it works inside a virtual environment without `benchwright` on `PATH`. |
@@ -136,15 +141,6 @@ options:
 
 The file locations are in `targets()` in `benchwright/install.py`. Set `BENCHWRIGHT_HOME` to use another folder in
 place of your home folder, for example to try it out first.
-
-Dry run on a machine where only `~/.claude.json` exists:
-
-```
-$ benchwright install --dry-run
-server: ~/cadenv/bin/python3 -m benchwright mcp
-would add      claude    ~/.claude.json
-Then: lemonade launch <agent>, and ask it to design something with the benchwright tools.
-```
 
 Dry run for named targets:
 
@@ -187,7 +183,7 @@ args = ["-m", "benchwright", "mcp"]
 Changing the start command reports `would update` (or `updated`) for entries that differ:
 
 ```
-$ benchwright install --dry-run --command "benchwright mcp"
+$ benchwright install --target claude --target opencode --target codex --dry-run --command "benchwright mcp"
 server: benchwright mcp
 would add      claude    ~/.claude.json
 would update   opencode  ~/.config/opencode/opencode.json
@@ -196,7 +192,7 @@ Then: lemonade launch <agent>, and ask it to design something with the benchwrig
 ```
 
 A file that is not valid JSON is skipped with `skip  <target> <path>: could not read it (...)` and the others are
-still written. The command exits 0, or 1 when no target is chosen and none is found.
+still written. The command exits 0.
 
 ## Client config example
 
@@ -1096,6 +1092,5 @@ Seen on mcp 2.3.0:
   client as `Error executing tool <name>`, and the full message goes to the server's stderr. This applies to
   `_run_dir()` in `mcp_server.py` (a missing run for `design_why`, `design_checks`, `design_bom` or
   `design_explain`) and to `q()` in `bracket_check` (a dimension like `"120mm"` with no space).
-- **`benchwright install` with no `--target` includes `claude`.** It chooses a target when its file or its parent
-  folder exists (`install.py:108`). The parent of `~/.claude.json` is the home folder, so a plain install writes
-  `~/.claude.json`. Use `--target` to choose exactly which agents get the entry.
+- **Agent configs are written only for the `--target`s named.** `benchwright install` with no `--target` sets
+  Benchwright up in Lemonade and leaves every agent config alone.

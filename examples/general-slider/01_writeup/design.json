@@ -45,10 +45,10 @@
    },
    {
     "role": "motor driver",
-    "id": "live-primed-shop-tmc2209-v2-0-silent-stepper-driver-uart-2-5a-for",
-    "name": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
+    "id": "live-openscan-shop-stepper-motor-driver-a4988-or-tmc2208",
+    "name": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))",
     "qty": 1,
-    "unit_price": 21.94,
+    "unit_price": 9.0,
     "why": "drives the stepper"
    },
    {
@@ -85,10 +85,10 @@
    },
    {
     "role": "pulley",
-    "id": "pick-kingroon-3d-shop-gt2-timing-pulley-16-20-tooth-bore-5mm-8mm-",
-    "name": "GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Gear Teeth Wheel (Kingroon 3D (Shop))",
+    "id": "pick-tiny-machines-3d-shop-gt2-20-tooth-pulley-5mm-bore-fits-6mm-",
+    "name": "GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop))",
     "qty": 1,
-    "unit_price": 3.57,
+    "unit_price": 1.49,
     "why": "20 teeth on the motor shaft; shipping not stated by the shop: added at checkout"
    },
    {
@@ -114,19 +114,11 @@
   "controller": [
    {
     "role": "controller board",
-    "id": "live-my-store-shop-raspberry-pi-pico",
-    "name": "Raspberry Pi Pico (My Store (Shop))",
+    "id": "live-pfdeal-shop-uno-r3-official-version-atmega16u2-mega328p-chip",
+    "name": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
     "qty": 1,
-    "unit_price": 2.74,
+    "unit_price": 4.1,
     "why": "cheapest board with the pins, buses and radio needed"
-   },
-   {
-    "role": "USB cable",
-    "id": "pick-yahboom-shop-yahboom-micro-usb-data-cable-50cm-100cm",
-    "name": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))",
-    "qty": 1,
-    "unit_price": 0.99,
-    "why": "connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout"
    }
   ],
   "power": [
@@ -190,8 +182,8 @@
     "wifi": false,
     "ble": false,
     "camera_host": null,
-    "controller": "Raspberry Pi Pico (My Store (Shop))",
-    "logic_v": 3.3
+    "controller": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
+    "logic_v": 5.0
    },
    "power": {
     "rails_v": [
@@ -306,14 +298,14 @@
     "key": "controller_active_ma",
     "value": 120,
     "unit": "mA",
-    "why": "Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
+    "why": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
     "source": ""
    },
    {
     "key": "controller_sleep_ua",
     "value": 150,
     "unit": "A",
-    "why": "Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "why": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
     "source": ""
    }
   ],
@@ -333,12 +325,12 @@
    }
   },
   "pins": {
-   "board": "Raspberry Pi Pico (My Store (Shop))",
-   "board_id": "pico",
+   "board": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
+   "board_id": "uno",
    "pins": [
     {
      "block": "linear_axis",
-     "device": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) STEP/DIR/EN",
+     "device": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)) STEP/DIR/EN",
      "signal": "STEP",
      "pin": "2",
      "bus": "GPIO",
@@ -346,7 +338,7 @@
     },
     {
      "block": "linear_axis",
-     "device": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) STEP/DIR/EN",
+     "device": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)) STEP/DIR/EN",
      "signal": "DIR",
      "pin": "3",
      "bus": "GPIO",
@@ -354,9 +346,9 @@
     },
     {
      "block": "linear_axis",
-     "device": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)) STEP/DIR/EN",
+     "device": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)) STEP/DIR/EN",
      "signal": "EN",
-     "pin": "6",
+     "pin": "4",
      "bus": "GPIO",
      "logic_v": 3.3
     },
@@ -364,7 +356,7 @@
      "block": "user_input",
      "device": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
      "signal": "button 1",
-     "pin": "7",
+     "pin": "5",
      "bus": "GPIO",
      "logic_v": 3.3
     },
@@ -372,14 +364,14 @@
      "block": "user_input",
      "device": "SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop))",
      "signal": "button 2",
-     "pin": "8",
+     "pin": "6",
      "bus": "GPIO",
      "logic_v": 3.3
     }
    ],
-   "source": "Raspberry Pi Pico W datasheet, pinout (I2C0 on GP4/GP5)",
-   "logic_v": 3.3,
-   "fqbn": null
+   "source": "Arduino Uno R3/R4 pinout (docs.arduino.cc)",
+   "logic_v": 5.0,
+   "fqbn": "arduino:avr:uno"
   },
   "printed": [
    {
@@ -398,26 +390,18 @@
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     73.0,
+     58.0,
      38.0,
      24.0
     ],
     "outer_mm": [
-     77.8,
+     62.8,
      42.8,
      26.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
-     {
-      "what": "USB",
-      "face": "front",
-      "size_mm": [
-       14,
-       9
-      ]
-     },
      {
       "what": "cable: Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop))",
       "face": "front",
@@ -430,14 +414,14 @@
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "runs\\replay-general-slider\\cad\\enclosure_box.step",
-    "stl_file": "runs\\replay-general-slider\\cad\\enclosure_box.stl",
-    "volume_cm3": 24.96,
-    "mass_g": 31.2,
-    "price_each": 0.75,
+    "step_file": "runs\\rebuild\\out-general-slider\\cad\\enclosure_box.step",
+    "stl_file": "runs\\rebuild\\out-general-slider\\cad\\enclosure_box.stl",
+    "volume_cm3": 22.01,
+    "mass_g": 27.3,
+    "price_each": 0.65,
     "infill": 0.25,
     "bbox_mm": [
-     77.8,
+     62.8,
      42.8,
      26.4
     ],
@@ -460,18 +444,18 @@
     "kind": "print",
     "lid_t_mm": 2.4,
     "screw_clearance_mm": 3.4,
-    "step_file": "runs\\replay-general-slider\\cad\\enclosure_lid.step",
-    "stl_file": "runs\\replay-general-slider\\cad\\enclosure_lid.stl",
-    "volume_cm3": 8.66,
-    "mass_g": 10.8,
-    "price_each": 0.26,
+    "step_file": "runs\\rebuild\\out-general-slider\\cad\\enclosure_lid.step",
+    "stl_file": "runs\\rebuild\\out-general-slider\\cad\\enclosure_lid.stl",
+    "volume_cm3": 6.97,
+    "mass_g": 8.7,
+    "price_each": 0.21,
     "infill": 0.25,
     "bbox_mm": [
-     77.8,
+     62.8,
      42.8,
      5.4
     ],
-    "wall_measured_mm": 2.4
+    "wall_measured_mm": 2.0
    },
    {
     "name": "motor_end",
@@ -497,8 +481,8 @@
      "width_mm": 48.0,
      "thickness_mm": 8.0
     },
-    "step_file": "runs\\replay-general-slider\\cad\\motor_end.step",
-    "stl_file": "runs\\replay-general-slider\\cad\\motor_end.stl",
+    "step_file": "runs\\rebuild\\out-general-slider\\cad\\motor_end.step",
+    "stl_file": "runs\\rebuild\\out-general-slider\\cad\\motor_end.stl",
     "volume_cm3": 48.56,
     "mass_g": 34.7,
     "price_each": 0.83,
@@ -525,8 +509,8 @@
     ],
     "rot": 90.0,
     "kind": "print",
-    "step_file": "runs\\replay-general-slider\\cad\\idler_end.step",
-    "stl_file": "runs\\replay-general-slider\\cad\\idler_end.stl",
+    "step_file": "runs\\rebuild\\out-general-slider\\cad\\idler_end.step",
+    "stl_file": "runs\\rebuild\\out-general-slider\\cad\\idler_end.stl",
     "volume_cm3": 33.56,
     "mass_g": 24.1,
     "price_each": 0.58,
@@ -554,8 +538,8 @@
     "rot": 0.0,
     "kind": "print",
     "wheel_spacing_mm": 39.9,
-    "step_file": "runs\\replay-general-slider\\cad\\carriage.step",
-    "stl_file": "runs\\replay-general-slider\\cad\\carriage.stl",
+    "step_file": "runs\\rebuild\\out-general-slider\\cad\\carriage.step",
+    "stl_file": "runs\\rebuild\\out-general-slider\\cad\\carriage.stl",
     "volume_cm3": 31.98,
     "mass_g": 25.1,
     "price_each": 0.6,
@@ -597,7 +581,7 @@
     "label": "Function: linear axis",
     "words": "moves a carriage along a straight line",
     "rule": "a part that does it, passing its checks",
-    "measured": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
+    "measured": "Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema17 Open Loop Stepper Motor With 4-lead Cable (Cloudray Laser (Shop)), Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))",
     "unit": "",
     "by": "linear_axis",
     "ok": true,
@@ -634,7 +618,7 @@
     "a": "wall supply",
     "b": "motor driver",
     "a_part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T (Amazon)",
-    "b_part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A for 3D Printers (PRIMED (Shop))",
+    "b_part": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))",
     "a_values": [
      12.0
     ],
@@ -648,20 +632,20 @@
    {
     "id": "ERC-SUPPLY-RANGE",
     "what": "every part runs on a rail inside the supply range its listing states",
-    "ok": true,
-    "severity": "info",
+    "ok": false,
+    "severity": "warn",
     "sub": "linear axis",
-    "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
-    "detail": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): on the 12 V rail; its listing states 5.5-28 V"
+    "part": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))",
+    "detail": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)): its listing states only 3.3 V, its logic level; the motor supply is not stated: check its page takes 12 V"
    },
    {
     "id": "ERC-SUPPLY-RANGE",
     "what": "every part runs on a rail inside the supply range its listing states",
-    "ok": false,
-    "severity": "warn",
+    "ok": true,
+    "severity": "info",
     "sub": "controller",
-    "part": "Raspberry Pi Pico (My Store (Shop))",
-    "detail": "Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page"
+    "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
+    "detail": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V"
    },
    {
     "id": "ERC-RAIL-CURRENT",
@@ -696,8 +680,8 @@
     "ok": true,
     "severity": "info",
     "sub": "linear axis",
-    "part": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
-    "detail": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIM: 2.5 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1"
+    "part": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))",
+    "detail": "Stepper motor driver A4988 or TMC2208 (OpenScan (S: 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1"
    },
    {
     "id": "ERC-PIN-BUDGET",
@@ -706,7 +690,7 @@
     "severity": "info",
     "sub": "controller",
     "part": null,
-    "detail": "5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))"
+    "detail": "5 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3"
    },
    {
     "id": "ERC-CONNECTOR-CURRENT",
@@ -762,7 +746,7 @@
      "sizing": "pass",
      "parts": "pass",
      "fit": "not run",
-     "electrical": "pass",
+     "electrical": "warn",
      "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
@@ -792,7 +776,7 @@
      "sizing": "pass",
      "parts": "warn",
      "fit": "not run",
-     "electrical": "warn",
+     "electrical": "pass",
      "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
@@ -844,14 +828,14 @@
   },
   {
    "ref": "motor driver",
-   "name": "TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop))",
+   "name": "Stepper motor driver A4988 or TMC2208 (OpenScan (Shop))",
    "qty": 1,
-   "unit_price": 21.94,
+   "unit_price": 9.0,
    "mass_g": 0.0,
-   "source": "https://primedgoods.com/products/tmc2209-v2-0-silent-stepper-motor-driver-uart-2-5a-3d-printer?variant=41439288852544&_gsid=UsUaQtj3dACz&utm_source=shopify&utm_medium=catalog",
+   "source": "https://openscan.eu/products/schrittmotortreiber-a4988?variant=47917211582809&_gsid=wQ14WvpPSHfW&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "drives the stepper",
-   "total": 21.94
+   "total": 9.0
   },
   {
    "ref": "rail",
@@ -899,14 +883,14 @@
   },
   {
    "ref": "pulley",
-   "name": "GT2 Timing Pulley 16/20 Tooth Bore 5mm 8mm Width 6mm 7075 Aluminium Gear Teeth Wheel (Kingroon 3D (Shop))",
+   "name": "GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop))",
    "qty": 1,
-   "unit_price": 3.57,
+   "unit_price": 1.49,
    "mass_g": 0.0,
-   "source": "https://kingroon.com/products/5pcs-gt2-timing-pulley-16-20-tooth-bore-5mm-8mm-width-6mm-7075-aluminium-gear-teeth-wheel?variant=43962260291802&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog",
+   "source": "https://www.tinymachines3d.com/products/20-tooth-pulley-for-creality-machines?variant=13704114798627&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "20 teeth on the motor shaft; shipping not stated by the shop: added at checkout",
-   "total": 3.57
+   "total": 1.49
   },
   {
    "ref": "idler",
@@ -932,25 +916,14 @@
   },
   {
    "ref": "controller board",
-   "name": "Raspberry Pi Pico (My Store (Shop))",
+   "name": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
    "qty": 1,
-   "unit_price": 2.74,
+   "unit_price": 4.1,
    "mass_g": 0.0,
-   "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
+   "source": "https://www.pfdeal.com/products/uno-r3-official-version-atmega16u2-mega328p-chip-for-arduino-uno-r3-development-board-usb-cable?variant=67984620323122&_gsid=SvqmCPQwXctq&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "cheapest board with the pins, buses and radio needed",
-   "total": 2.74
-  },
-  {
-   "ref": "USB cable",
-   "name": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))",
-   "qty": 1,
-   "unit_price": 0.99,
-   "mass_g": 0.0,
-   "source": "https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog",
-   "kind": "run",
-   "note": "connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout",
-   "total": 0.99
+   "total": 4.1
   },
   {
    "ref": "wall supply",
@@ -987,25 +960,25 @@
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PETG, 31 g)",
+   "name": "printed enclosure box (PETG, 27 g)",
    "qty": 1,
-   "unit_price": 0.75,
-   "mass_g": 31.2,
+   "unit_price": 0.65,
+   "mass_g": 27.3,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.75
+   "total": 0.65
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PETG, 11 g)",
+   "name": "printed enclosure lid (PETG, 9 g)",
    "qty": 1,
-   "unit_price": 0.26,
-   "mass_g": 10.8,
+   "unit_price": 0.21,
+   "mass_g": 8.7,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.26
+   "total": 0.21
   },
   {
    "ref": "motor_end",
@@ -1096,7 +1069,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 119.96,
+ "cost_usd": 106.15,
  "checks": [
   {
    "id": "SEL-LINEAR-AXIS-TORQUE",
@@ -1111,7 +1084,7 @@
   {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
+   "message": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 5 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -1139,19 +1112,9 @@
    "sub": null
   },
   {
-   "id": "REV-HEIGHT-RASPBERRY PI PIC",
-   "ok": false,
-   "message": "Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-   "stage": "housing",
-   "severity": "warn",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1181,7 +1144,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1201,7 +1164,7 @@
   {
    "id": "REV-WALL-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "message": "printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1350,20 +1313,20 @@
   },
   {
    "id": "ERC-SUPPLY-RANGE-1",
-   "ok": true,
-   "message": "linear axis: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIMED (Shop)): on the 12 V rail; its listing states 5.5-28 V",
+   "ok": false,
+   "message": "linear axis: Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)): its listing states only 3.3 V, its logic level; the motor supply is not stated: check its page takes 12 V",
    "stage": "electrical",
-   "severity": "info",
+   "severity": "warn",
    "value": null,
    "limit": null,
    "sub": null
   },
   {
    "id": "ERC-SUPPLY-RANGE-2",
-   "ok": false,
-   "message": "controller: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+   "ok": true,
+   "message": "controller: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V",
    "stage": "electrical",
-   "severity": "warn",
+   "severity": "info",
    "value": null,
    "limit": null,
    "sub": null
@@ -1401,7 +1364,7 @@
   {
    "id": "ERC-DRIVER-CURRENT-6",
    "ok": true,
-   "message": "linear axis: TMC2209 V2.0 Silent Stepper Driver UART 2.5A (PRIM: 2.5 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
+   "message": "linear axis: Stepper motor driver A4988 or TMC2208 (OpenScan (S: 2 A against 1.19 A for Cloudray 40mm 0.42N.m 1.7A 2 Phase Nema1",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1411,7 +1374,7 @@
   {
    "id": "ERC-PIN-BUDGET-7",
    "ok": true,
-   "message": "controller: 5 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+   "message": "controller: 5 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1470,21 +1433,21 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\replay-general-slider\\renders\\assembly_iso.png",
-  "render_front": "runs\\replay-general-slider\\renders\\assembly_front.png",
-  "render_top": "runs\\replay-general-slider\\renders\\assembly_top.png",
-  "render_exploded": "runs\\replay-general-slider\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "runs\\replay-general-slider\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "runs\\replay-general-slider\\renders\\part_enclosure_lid.png",
-  "render_part_motor_end": "runs\\replay-general-slider\\renders\\part_motor_end.png",
-  "render_part_idler_end": "runs\\replay-general-slider\\renders\\part_idler_end.png",
-  "render_part_carriage": "runs\\replay-general-slider\\renders\\part_carriage.png",
-  "firmware": "runs\\replay-general-slider\\firmware\\firmware.ino",
-  "report": "runs\\replay-general-slider\\project_report.pdf",
-  "build_book": "runs\\replay-general-slider\\manual\\build_book.pdf",
-  "parts": "runs\\replay-general-slider\\parts.md",
-  "verification": "runs\\replay-general-slider\\verification.md",
-  "design_review": "runs\\replay-general-slider\\design_review.md"
+  "render_iso": "runs\\rebuild\\out-general-slider\\renders\\assembly_iso.png",
+  "render_front": "runs\\rebuild\\out-general-slider\\renders\\assembly_front.png",
+  "render_top": "runs\\rebuild\\out-general-slider\\renders\\assembly_top.png",
+  "render_exploded": "runs\\rebuild\\out-general-slider\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "runs\\rebuild\\out-general-slider\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "runs\\rebuild\\out-general-slider\\renders\\part_enclosure_lid.png",
+  "render_part_motor_end": "runs\\rebuild\\out-general-slider\\renders\\part_motor_end.png",
+  "render_part_idler_end": "runs\\rebuild\\out-general-slider\\renders\\part_idler_end.png",
+  "render_part_carriage": "runs\\rebuild\\out-general-slider\\renders\\part_carriage.png",
+  "firmware": "runs\\rebuild\\out-general-slider\\firmware\\firmware.ino",
+  "report": "runs\\rebuild\\out-general-slider\\project_report.pdf",
+  "build_book": "runs\\rebuild\\out-general-slider\\manual\\build_book.pdf",
+  "parts": "runs\\rebuild\\out-general-slider\\parts.md",
+  "verification": "runs\\rebuild\\out-general-slider\\verification.md",
+  "design_review": "runs\\rebuild\\out-general-slider\\design_review.md"
  },
  "breakdown": [
   {

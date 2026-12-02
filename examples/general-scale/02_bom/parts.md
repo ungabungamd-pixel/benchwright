@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$40.36**. Cost to run it (things you need to use it, skip any you already own): **$0.99**.
+Cost to build: **$40.56**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -39,32 +39,22 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Has: **tactile**. A momentary push button (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Controller board: Raspberry Pi Pico
+### Controller board: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip
 
 - **What it does:** The small computer that reads the inputs and drives everything. Here: cheapest board with the pins, buses and radio needed.
-- **Buy:** 1 x $2.74 at My Store (Shop), price read 2026-12-01: [product page](https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.nexorvani.com/buy/46039363747900:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=VFAGumZ84fuL&_gsid=VFAGumZ84fuL&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $4.10 at pfdeal (Shop), price read 2026-12-01: [product page](https://www.pfdeal.com/products/uno-r3-official-version-atmega16u2-mega328p-chip-for-arduino-uno-r3-development-board-usb-cable?variant=67984620323122&_gsid=SvqmCPQwXctq&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.pfdeal.com/buy/67984620323122:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=SvqmCPQwXctq&_gsid=SvqmCPQwXctq&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
-  - Checked: 15 GPIO, 3 ADC
+  - Checked: 12 GPIO, 4 ADC
 - **Shipping:** not stated by the shop; added at checkout
 
-### USB supply: ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips
+### USB supply: Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable
 
-- **What it does:** Turns mains power into 5 V for the build. Here: 5 V for everything, into the controller's micro-usb port.
-- **Buy:** 1 x $8.99 at ALITOVE-Add Vivid Color to Life (Shop), price read 2026-12-01: [product page](https://alitove.com/products/alitove-5v-2a-power-adapter-with-tips?variant=47154864095543&_gsid=wdQL5XUbjmfc&utm_source=shopify&utm_medium=catalog) · [checkout](https://alitove.com/buy/47154864095543:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=wdQL5XUbjmfc&_gsid=wdQL5XUbjmfc&context/payment/0/handler=dev.shopify.shop_pay)
+- **What it does:** Turns mains power into 5 V for the build. Here: 5 V for everything.
+- **Buy:** 1 x $7.97 at Rokland (Shop), price read 2026-12-01: [product page](https://store.rokland.com/products/raspberry-pi-power-supply-5v-3a-15w-usb-c-with-1-2m-long-cable-for-raspberry-pi-4-model-b-1gb-2gb-4gb-8gb?variant=41352558346323&_gsid=NSt19f9CBURH&utm_source=shopify&utm_medium=catalog) · [checkout](https://store.rokland.com/buy/41352558346323:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=NSt19f9CBURH&_gsid=NSt19f9CBURH&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
-  - Checked: 5 V 2 A x 0.8 against 0.14 A
+  - Checked: 5 V 3 A x 0.8 against 0.14 A
   - Output: **5 V** (stated in the listing's description)
-  - Output: **2 A** (stated in the listing's description)
-- **Shipping:** not stated by the shop; added at checkout
-
-## To run it (skip any you already own)
-
-### USB cable: Yahboom Micro USB data cable 50cm/100cm
-
-- **What it does:** Connects the board to a computer to load the firmware, and to a charger. Here: connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout.
-- **Buy:** 1 x $0.99 at Yahboom (Shop), price read 2026-12-01: [product page](https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.yahboom.store/buy/45880712298812:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=2gu8RPiJpdYS&_gsid=2gu8RPiJpdYS&context/payment/0/handler=dev.shopify.shop_pay)
-- **Why this one:**
-  - Connector: **micro-usb**. Fits the board's micro-usb socket (stated in the title)
+  - Output: **3 A** (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
 
 ## Tools you need (rules/needs.json)
@@ -75,8 +65,8 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ## Printed parts
 
-- printed enclosure box (PLA, 31 g): $0.74 of filament
-- printed enclosure lid (PLA, 11 g): $0.26 of filament
+- printed enclosure box (PLA, 27 g): $0.65 of filament
+- printed enclosure lid (PLA, 9 g): $0.21 of filament
 - printed scale base (PLA, 117 g): $2.81 of filament
 - printed weighing pan (PLA, 117 g): $2.81 of filament
 

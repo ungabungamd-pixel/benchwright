@@ -57,6 +57,16 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
             if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and hi >= lo:
                 add("ERC-SUPPLY-RANGE", lo - 0.05 <= v <= hi + 0.05, s["name"],
                     f"{line['name'][:60]}: on the {v:g} V rail; its listing states {lo:g}-{hi:g} V", part=line["name"])
+            elif isinstance(_spec(line, "voltage_v"), (int, float)) and line.get("family") == "motor_driver":
+                nv = _spec(line, "voltage_v")              # one voltage on a driver is its highest motor supply,
+                if nv <= 5.5:                              # or, at a logic level, its logic supply
+                    add("ERC-SUPPLY-RANGE", False, s["name"], f"{line['name'][:60]}: its listing states only "
+                        f"{nv:g} V, its logic level; the motor supply is not stated: check its page takes {v:g} V",
+                        severity="warn", part=line["name"])
+                else:
+                    add("ERC-SUPPLY-RANGE", v <= nv + 0.05, s["name"],
+                        f"{line['name'][:60]}: on the {v:g} V rail; its listing states motor supply up to {nv:g} V",
+                        part=line["name"])
             elif isinstance(_spec(line, "voltage_v"), (int, float)):
                 nv = _spec(line, "voltage_v")
                 add("ERC-SUPPLY-RANGE", abs(nv - v) <= 0.1 * nv + 0.05, s["name"],
@@ -217,8 +227,17 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
         for p in power["parts"]:
             plug = str(_spec(p, "connector") or "")
             peak_a = sum((power["numbers"].get("peak_ma_by_rail") or {}).values()) / 1000
-            if p["role"] in ("wall supply", "USB supply", "DC jack") and power["numbers"].get("supply_draw_a") is not None:
+            if p["role"] in ("wall supply", "USB supply", "DC jack", "power terminal") and \
+                    power["numbers"].get("supply_draw_a") is not None:
                 peak_a = power["numbers"]["supply_draw_a"]    # the supply side: its input, not every rail's sum
+            own = _spec(p, "current_a")
+            if isinstance(own, list):
+                own = min((x for x in own if isinstance(x, (int, float))), default=None)
+            if p["role"] in ("DC jack", "power terminal") and isinstance(own, (int, float)):
+                # the part is the connector: its own listing's rating decides, not a table's for a type it mentions
+                add("ERC-CONNECTOR-CURRENT", peak_a <= own, power["name"],
+                    f"{p['name'][:40]}: rated {own:g} A (its listing); the build draws {peak_a:.2f} A", part=p["name"])
+                continue
             for c in plug.split():
                 if c in conns:
                     add("ERC-CONNECTOR-CURRENT", peak_a <= conns[c]["current_a"], power["name"],

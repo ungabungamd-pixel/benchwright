@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from .model import Listing, Value
+from .model import Listing, Value, product_name
 
 N = r"(\d+(?:\.\d+)?)"
 P = r"(?:\s*\([^)\n]{0,30}\))?"          # an optional bracketed note after a label
@@ -319,12 +319,20 @@ WORDS: dict[str, dict[str, str]] = {
                  "ccw": r"(?<![a-z])ccw\b|counter[- ]?clockwise|\b\d{4}r\b|\breverse\b|\bpusher\b"},
     "environment": {"outdoor": r"outdoors?|sunlight|weather ?proof|waterproof", "indoor": r"indoor"},
     "radio": {"wifi": r"wi-?fi|802\.11", "ble": r"bluetooth|\bble\b", "lora": r"\blora\b", "zigbee": r"zigbee"},
+    # first-person video: the system a camera, transmitter or pair of goggles works on, and its band
+    "video_system": {"analog": r"\banalog(?:ue)?\b|\bcvbs\b|\b\d{3,4}\s*tvl\b|\bpal\s*/\s*ntsc\b",
+                     "dji": r"\bdji\b(?!\s*(?:mini|mavic|avata|neo|air\s*[23s]))|\bo[34]\s*(?:air|lite|pro)?\s*unit|"
+                            r"\bdji\s*o[34]\b|\bvista\b",
+                     "walksnail": r"walksnail|\bavatar\s*(?:hd|pro|mini|v2)?\b", "hdzero": r"hdzero"},
+    "video_band": {"5.8ghz": r"5\.8\s*g(?:hz)?\b|5800\s*mhz", "1.2ghz": r"1\.2\s*g(?:hz)?\b", "2.4ghz": r"2\.4\s*g(?:hz)?\b"},
     "bus": {"i2c": r"\bi2c\b|\biic\b|qwiic|stemma qt", "spi": r"\bspi\b", "uart": r"\buart\b|\bserial\b",
             "onewire": r"1-wire|one-?wire", "analog": r"\banalog\b", "csi": r"\bcsi\b", "usb": r"\busb\b"},
     "measures": {"temperature": r"temperature", "humidity": r"humidity", "pressure": r"pressure|barometric",
                  "distance": r"distance|ranging|rangefinder|time[- ]of[- ]flight|\btof\b|ultrasonic",
                  "motion": r"\bpir\b|motion", "light": r"\blight\b|lux|ambient", "soil_moisture": r"soil|moisture",
-                 "gas": r"\bgas\b|\bco2\b|air quality", "current": r"current sensor"},
+                 "gas": r"\bgas\b|\bco2\b|air quality", "current": r"current sensor",
+                 "line": r"\bline[- ]?(?:track\w*|follow\w*|find\w*|sens\w*)|\btcrt\s*5000|"
+                         r"\breflective\s*(?:ir|infrared|optical|photoelectric)"},
     "motor_kind": {"stepper": r"stepper|stepping motor|nema\s*\d{2}", "servo": r"\bservo\b",
                    "dc_gear": r"gear\s*motor|geared\s*(?:dc\s*)?motor|gearmotor", "bldc": r"brushless"},
     "form": {"4in1": r"4\s*in\s*1|4-in-1|four[- ]in[- ]one", "stack": r"\bstack\b", "aio": r"\baio\b|all[- ]in[- ]one",
@@ -365,7 +373,8 @@ WORDS: dict[str, dict[str, str]] = {
 # what the product is, read from the title only: a requirement set can ask that the title names its kind (a charger,
 # not a charger adapter board)
 PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\b", "cable": r"\bcables?|leads?\b",
-           "board": r"\bboards?\b", "motor": r"\bmotors?\b", "propeller": r"\bprops?\b|propellers?",
+           "board": r"\bboards?\b", "motor": r"\bmotors?\b(?!\s*(?:drivers?|controllers?|shields?|hats?|mounts?|brackets?))",
+           "propeller": r"\bprops?\b|propellers?",
            "esc": r"\besc\b|speed controller", "battery": r"\bbattery|batteries|lipo pack\b",
            "frame": r"\bframe\b", "receiver": r"\breceiver|\brx\b", "transmitter": r"\btransmitter|\bradio\b|\btx\b",
            "servo": r"\bservos?\b", "gps": r"\bgps|gnss\b", "flight controller": r"flight controller|\bfc\b",
@@ -393,7 +402,9 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            r"(?:card\s*)?(?:module|breakout|adapter|reader)", "filament": r"\bfilament\b", "glasses": r"\bglasses\b|goggles",
            "pouch": r"\bpouch(?:es)?\b", "band": r"\bbands?\b|\btubes?\b|latex\s*sheet", "ammo": r"\bammo\b|steel\s*balls?",
            "header": r"\bheaders?\b", "jack": r"\bjacks?\b|\bsockets?\b", "holder": r"\bholders?\b|battery\s*box",
-           "relay": r"\brelays?\b",
+           "relay": r"\brelays?\b", "terminal": r"\bterminal\s*(?:blocks?|strips?)\b|\bbarrier\s*(?:blocks?|strips?)\b",
+           "vtx": r"\bvtx\b|video\s*transmitter|\bair\s*unit\b", "goggles": r"\bgoggles?\b|\bfpv\s*(?:headset|glasses)",
+           "antenna": r"\bantennas?\b|\baerials?\b",
            # accessories sold for a part, not the part
            "case": r"\bcases?\b|\benclosures?\b|\bhousings?\b", "heatsink": r"heat\s*sinks?",
            "shield": r"\bshields?\b|\bhats?\b", "lens": r"\blens(?:es)?\b", "mount": r"\bmounts?\b|\bbrackets?\b",
@@ -405,6 +416,10 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
                         r"\b\w*\d\w*(?:sog|soic|ssop|tssop|msop|qfn|dfn|lqfp)\b|translators,|\binterface\s*ics?\b|"
                         r"\blogic\s*ics?\b",
            "spare": r"\bspares?\b|\breplacement (?:arms?|parts?|plates?|bells?|shafts?)\b|\bmount(?:ing)? (?:plate|kit)\b"}
+
+# kinds that are sold for a product, not the product: they count only when the name leads with them
+ACCESSORY_KINDS = {"antenna", "case", "heatsink", "shield", "lens", "mount", "spare", "cable", "holder", "header",
+                   "adapter"}
 
 # structured field names that state one spec, lower-case substring -> key (Amazon "Technical Details", JSON-LD, ...)
 FIELD_KEYS = [("item weight", "mass_g"), ("weight", "mass_g"), ("amperage", "current_a"), ("wattage", "power_w"),
@@ -548,9 +563,38 @@ def _read(listing: Listing) -> dict[str, Value]:
             if d:
                 out["dims_mm"] = Value(d[0], fname, d[1][:80])
                 break
-    kinds = [k for k, rx in PRODUCT.items() if re.search(rx, listing.title or "", re.I)]
+    # what the product is, from its name: "... Antenna ... for FPV Goggles" is an antenna, not goggles
+    # and an accessory named after "with" comes in the box ("Goggles with Dual Antennas" are goggles)
+    name = product_name(listing.title or "")
+    core = re.split(r"\s(?:with|w/|\+|&|incl\w*|plus)\s", name, maxsplit=1, flags=re.I)[0]
+    kinds = [k for k, rx in PRODUCT.items() if re.search(rx, core if k in ACCESSORY_KINDS else name, re.I)]
     if kinds:
         out["product"] = Value(kinds, "title", (listing.title or "")[:80])
+    # first-person video. Analog is the 5.8 GHz channel system and digital ones always name their system, so a
+    # video transmitter or goggles on 5.8 GHz, or an FPV camera, that names no digital system is analog; and a bare
+    # voltage range on one ("7-26V") is its input
+    if set(kinds) & {"vtx", "goggles"} or ("camera" in kinds and re.search(r"\bfpv\b", listing.title or "", re.I)):
+        if "video_system" not in out and ("video_band" in out and "5.8ghz" in out["video_band"].v
+                                          or "camera" in kinds):
+            out["video_system"] = Value(["analog"], "title", (listing.title or "")[:80] + " (5.8 GHz video that "
+                                        "names no digital system is analog)")
+        if "supply_v_min" not in out:
+            for fname, text in order:
+                m = re.search(r"(?<![\d.])(\d{1,2}(?:\.\d+)?)\s*v?\s*(?:-|~|–|to)\s*(\d{1,2}(?:\.\d+)?)\s*v\b",
+                              str(text), re.I)
+                if m and float(m.group(1)) < float(m.group(2)):
+                    out["supply_v_min"] = Value(float(m.group(1)), fname, m.group(0))
+                    out["supply_v_max"] = Value(float(m.group(2)), fname, m.group(0))
+                    break
+    # the option sold is what arrives: a "Raspberry Pi Zero 2 W" listing whose option is "Case with Header" sells the
+    # case. An option that names other kinds than the title, and none of the title's, is an accessory sold on the
+    # product's page; one that also names the title's kind ("Pi Zero 2 W + Case") is a bundle with the product in it.
+    for fname, text in fields.items():
+        if fname == "Option" or fname.startswith("Option:"):
+            ok = [k for k, rx in PRODUCT.items() if re.search(rx, str(text), re.I)]
+            if ok and not set(ok) & set(kinds):
+                out["product"] = Value(ok, fname, f"{str(text)[:40]} (the option sold, on a page for "
+                                                  f"{(listing.title or '')[:40]})")
     _clean(out)
     for key, srcs in DERIVED.items():                 # the names the design's checks read, from what was stated
         if key not in out:

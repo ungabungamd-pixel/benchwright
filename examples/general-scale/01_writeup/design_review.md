@@ -1,6 +1,6 @@
 # Design review: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display
 
-**Status: verified.** 8 of 8 requirements met; cost to build $40.36.
+**Status: verified.** 8 of 8 requirements met; cost to build $40.56.
 
 ## Sign-off
 
@@ -66,19 +66,17 @@ Stages: parts pass.
 
 reads the inputs and drives the outputs; runs the firmware
 
-Sized for: pins needed 5; adc needed 0; controller Raspberry Pi Pico (My Store (Shop)); logic v 3.3.
+Sized for: pins needed 5; adc needed 0; controller UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)); logic v 5.
 
 | Part | Bought | Proof |
 |---|---|---|
-| controller board | Raspberry Pi Pico (My Store (Shop)) | dims mm 51.0, 21.0, None; 15 GPIO, 3 ADC |
-| USB cable | Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop)) | connector micro-usb |
+| controller board | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)) | 12 GPIO, 4 ADC |
 
-Stages: sizing pass, parts warn, electrical warn.
+Stages: sizing pass, parts warn, electrical pass.
 
 Findings:
 
 - parts: controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
-- electrical: ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
 
 ### power (power)
 
@@ -88,7 +86,7 @@ Sized for: peak w 0.673; supply draw a 0.141.
 
 | Part | Bought | Proof |
 |---|---|---|
-| USB supply | ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add V | output v 5.0; output a 2.0; power plug barrel-5.5x2.1, barrel-5.5x2.5, micro-usb, usb-c; 5 V 2 A x 0.8 against 0.14 A |
+| USB supply | Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Roklan | output v 5.0; output a 3.0; 5 V 3 A x 0.8 against 0.14 A |
 
 Stages: sizing pass, parts pass, electrical pass.
 
@@ -106,8 +104,8 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - excitation v = 4.3 V: the HX711 board's bridge excitation (its AVDD regulator) on a 5 V supply (HX711 datasheet)
 - hx711 active ma = 1.5 mA: HX711 datasheet: 1.5 mA typical
 - display active ma = 20 mA: 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board
-- controller active ma = 120 mA: Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
-- controller sleep ua = 150 A: Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- controller active ma = 120 mA: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
+- controller sleep ua = 150 A: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
 - platform mm = 180.0 mm: a 180 mm square pan fits a mixing bowl
 
 ## Open items
@@ -116,8 +114,6 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - [ ] 0.96 Inch OLED (LILYGO® (Shop)): supply not stated; check it against the part's page before wiring
 - [ ] ERC-I2C-ADDRESS: 0.96 Inch OLED (LILYGO® (Shop)): I2C address not stated
 - [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
-- [ ] ERC-SUPPLY-RANGE: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
-- [ ] REV-HEIGHT-RASPBERRY PI PIC: Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid
 - [ ] REV-CELL-HOLES: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill
 - [ ] REV-VISION: vision model scored the renders 3/10: The orange top plate has a large, unsupported overhang that will likely warp or break under its own weight.; The blue electronics box is positioned too far from the center of the base, creating a significant imbalance and risk of tipping.; The grey sensor module appears to be floating without any visible mounting holes or structural support.; The blue intermediate plate is too thin and small to effectively distribute the load from the top plate to the base.; The overall design lacks a central mounting point or structural spine to hold the components together securely.
 - [ ] compile not run: arduino-cli is not installed

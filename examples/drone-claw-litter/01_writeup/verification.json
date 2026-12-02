@@ -15,7 +15,7 @@
    "requirements": "not run",
    "sizing": "pass",
    "parts": "pass",
-   "fit": "warn",
+   "fit": "pass",
    "electrical": "pass",
    "mechanical": "not run",
    "firmware": "not run",
@@ -88,7 +88,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-LIFT: 10 in propellers on 6S: thrust-to-weight 4.737, hover throttle 0.426, flight time 15.1 min, all-up mass 1873.1 g",
+     "detail": "SEL-LIFT: 10 in propellers on 6S: thrust-to-weight 2.598, hover throttle 0.616, flight time 15.5 min, all-up mass 1568.2 g",
      "source": "sizer",
      "part": null
     }
@@ -97,9 +97,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "motor: RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodron: 9 of 9 requirements proved by the listing",
-     "source": "https://pyrodrone.com/products/rcinpower-ex2809-plus-800kv-4-6s-brushless-cinelifter-motors?variant=40981433450539&_gsid=CMYpxxWyxqAU&utm_source=shopify&utm_medium=catalog",
-     "part": "RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop))"
+     "detail": "motor: MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon): 9 of 9 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B0DC9SBPGR",
+     "part": "MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon)"
     },
     {
      "ok": true,
@@ -111,21 +111,21 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "flight battery: HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop): 9 of 9 requirements proved by the listing",
-     "source": "https://hrb-power.com/products/hrb-6s-22-2v-7000mah-100c-xt90-graphene-lipo-battery?variant=45465151111360&_gsid=cZors7EtwFss&utm_source=shopify&utm_medium=catalog",
-     "part": "HRB 6S 22.2V 7000mAh 100C XT90 Graphene Lipo Battery (HRB-POWER (Shop))"
+     "detail": "flight battery: 22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug (OntProduct (Shop)): 9 of 9 requirements proved by the listing",
+     "source": "https://ontproduct.com/products/22-2v-6000mah-65c-6s-lipo-battery-xt60-plug-for-rc-drone?variant=49120643383521&_gsid=Ld4aQhhfZ19y&utm_source=shopify&utm_medium=catalog",
+     "part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug (OntProduct (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "speed controller: FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (FpvSupplyCo (Shop)): 6 of 6 requirements proved by the listing",
-     "source": "https://fpvsupplyco.com/products/ft-bls60a-4in1-esc-60a-burst-65a-2-6s-blheli_s-for-fpv-drone?variant=46102243049645&_gsid=zAjJMF1b28Mk&utm_source=shopify&utm_medium=catalog",
-     "part": "FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (FpvSupplyCo (Shop))"
+     "detail": "speed controller: 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (NIS Tech: 7 of 7 requirements proved by the listing",
+     "source": "https://nis-store.com/products/4-in-1-brushless-esc-3-6s-30-5x30-5-m4-blheli-s-dshot600-esc-for-rc-fpv?variant=60938748428622&_gsid=AHu9foqpWFgN&utm_source=shopify&utm_medium=catalog",
+     "part": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (NIS Tech Store (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "frame: DarwinFPV X10 Long Range FPV Drone Frame (DarwinFPV - Official Store (: 5 of 5 requirements proved by the listing",
+     "detail": "frame: DarwinFPV X10 Long Range FPV Drone Frame (DarwinFPV - Official Store (: 6 of 6 requirements proved by the listing",
      "source": "https://darwinfpv.com/products/darwinfpv-x10-long-range-fpv-drone-frame?variant=43677843947695&_gsid=FVNVjKXoiWbt&utm_source=shopify&utm_medium=catalog",
      "part": "DarwinFPV X10 Long Range FPV Drone Frame (DarwinFPV - Official Store (Shop))"
     },
@@ -146,51 +146,51 @@
    ],
    "fit": [
     {
-     "ok": false,
-     "severity": "warn",
-     "detail": "battery-lead: the battery plugs into the speed controller's power lead: HRB 6S 22.2V 7000mAh 100C XT90 Graphene  / FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (Fp (speed controller listing does not state its connector; check it matches before buying)",
+     "ok": true,
+     "severity": "info",
+     "detail": "battery-lead: the battery plugs into the speed controller's power lead: 22.2V 6000mAh 65C 6S LiPo Battery XT60 P / 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 B",
      "source": "rules/compat.json",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "battery-in-frame: the battery is no larger than the frame is made to take: HRB 6S 22.2V 7000mAh 100C XT90 Graphene  / DarwinFPV X10 Long Range FPV Drone Frame",
+     "detail": "battery-in-frame: the battery is no larger than the frame is made to take: 22.2V 6000mAh 65C 6S LiPo Battery XT60 P / DarwinFPV X10 Long Range FPV Drone Frame",
      "source": "rules/compat.json",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "stack: the flight controller bolts onto the speed controller's stack: MicoAir F405 V2 Flight Controller with B / FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (Fp",
+     "detail": "stack: the flight controller bolts onto the speed controller's stack: MicoAir F405 V2 Flight Controller with B / 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 B",
      "source": "rules/compat.json",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "pack-voltage: the board is rated for the battery's voltage: HRB 6S 22.2V 7000mAh 100C XT90 Graphene  / RCINPOWER EX2809 Plus 800KV 4-6S Brushle",
+     "detail": "pack-voltage: the board is rated for the battery's voltage: 22.2V 6000mAh 65C 6S LiPo Battery XT60 P / MAD BSC 3120 500KV 700KV 1000KV 6S-12S B",
      "source": "rules/compat.json",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "pack-voltage: the board is rated for the battery's voltage: HRB 6S 22.2V 7000mAh 100C XT90 Graphene  / FT-BLS60A 4in1 60A 2-6S BLHeli_S ESC (Fp",
+     "detail": "pack-voltage: the board is rated for the battery's voltage: 22.2V 6000mAh 65C 6S LiPo Battery XT60 P / MicoAir F405 V2 Flight Controller with B",
      "source": "rules/compat.json",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "pack-voltage: the board is rated for the battery's voltage: HRB 6S 22.2V 7000mAh 100C XT90 Graphene  / MicoAir F405 V2 Flight Controller with B",
+     "detail": "pack-voltage: the board is rated for the battery's voltage: 22.2V 6000mAh 65C 6S LiPo Battery XT60 P / 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 B",
      "source": "rules/compat.json",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "charger-cells: the charger balances every cell of the battery: HRB 6S 22.2V 7000mAh 100C XT90 Graphene  / ISDT E625 6 Channels Lipo Battery Charge",
+     "detail": "charger-cells: the charger balances every cell of the battery: 22.2V 6000mAh 65C 6S LiPo Battery XT60 P / ISDT E625 6 Channels Lipo Battery Charge",
      "source": "rules/compat.json",
      "part": null
     }
@@ -199,7 +199,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-RUNTIME: flight time 15.1 min against 15 min asked",
+     "detail": "ERC-RUNTIME: flight time 15.5 min against 15 min asked",
      "source": "rules/electrical.json",
      "part": null
     }
@@ -278,7 +278,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REQ-BUDGET Total cost: 376.85 against <= 500 USD",
+     "detail": "REQ-BUDGET Total cost: 373.9 against <= 500 USD",
      "source": "the whole bill of materials",
      "part": null
     },
@@ -286,13 +286,13 @@
      "ok": true,
      "severity": "info",
      "detail": "REQ-LOAD Load it carries or holds: 0.2 against >= 0.2 kg",
-     "source": "carried in the all-up mass (1873.1 g) at thrust-to-weight 4.737; held by a 5.12 N grip",
+     "source": "carried in the all-up mass (1568.2 g) at thrust-to-weight 2.598; held by a 5.12 N grip",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "REQ-RUNTIME Battery runtime: 0.2517 against >= 0.25 h",
+     "detail": "REQ-RUNTIME Battery runtime: 0.2583 against >= 0.25 h",
      "source": "hover flight time from the flight battery's stated capacity, landing with the reserve (battery_runtime_power)",
      "part": null
     },
@@ -306,7 +306,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "FUNC-LIFT Function: lift: RCINPOWER EX2809 Plus 800KV 4-6S Brushless Cinelifter Motors (Pyrodrone (Shop)), Gemfan 1045 Propeller CW CCW (Dronehint.com (Shop)) against a part that does it, passing its checks",
+     "detail": "FUNC-LIFT Function: lift: MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon), Gemfan 1045 Propeller CW CCW (Dronehint.com (Shop)) against a part that does it, passing its checks",
      "source": "lift",
      "part": null
     },

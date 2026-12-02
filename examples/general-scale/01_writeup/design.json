@@ -88,29 +88,21 @@
   "controller": [
    {
     "role": "controller board",
-    "id": "live-my-store-shop-raspberry-pi-pico",
-    "name": "Raspberry Pi Pico (My Store (Shop))",
+    "id": "live-pfdeal-shop-uno-r3-official-version-atmega16u2-mega328p-chip",
+    "name": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
     "qty": 1,
-    "unit_price": 2.74,
+    "unit_price": 4.1,
     "why": "cheapest board with the pins, buses and radio needed"
-   },
-   {
-    "role": "USB cable",
-    "id": "pick-yahboom-shop-yahboom-micro-usb-data-cable-50cm-100cm",
-    "name": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))",
-    "qty": 1,
-    "unit_price": 0.99,
-    "why": "connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout"
    }
   ],
   "power": [
    {
     "role": "USB supply",
-    "id": "live-alitove-add-vivid-color-to-life-shop-alitove-5v-2a-power-ada",
-    "name": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+    "id": "live-rokland-shop-raspberry-pi-power-supply-5v-3a-15w-usb-c-with-",
+    "name": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))",
     "qty": 1,
-    "unit_price": 8.99,
-    "why": "5 V for everything, into the controller's micro-usb port"
+    "unit_price": 7.97,
+    "why": "5 V for everything"
    }
   ],
   "electronics enclosure": []
@@ -143,8 +135,8 @@
     "wifi": false,
     "ble": false,
     "camera_host": null,
-    "controller": "Raspberry Pi Pico (My Store (Shop))",
-    "logic_v": 3.3
+    "controller": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
+    "logic_v": 5.0
    },
    "power": {
     "rails_v": [
@@ -235,14 +227,14 @@
     "key": "controller_active_ma",
     "value": 120,
     "unit": "mA",
-    "why": "Raspberry Pi Pico (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
+    "why": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)",
     "source": ""
    },
    {
     "key": "controller_sleep_ua",
     "value": 150,
     "unit": "A",
-    "why": "Raspberry Pi Pico (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "why": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
     "source": ""
    },
    {
@@ -310,8 +302,8 @@
    }
   },
   "pins": {
-   "board": "Raspberry Pi Pico (My Store (Shop))",
-   "board_id": "pico",
+   "board": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
+   "board_id": "uno",
    "pins": [
     {
      "block": "weighing",
@@ -325,14 +317,14 @@
      "block": "display",
      "device": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
      "signal": "SDA",
-     "pin": "4",
+     "pin": "A4",
      "bus": "I2C (shared)"
     },
     {
      "block": "display",
      "device": "0.96 Inch OLED (LILYGO\u00ae (Shop))",
      "signal": "SCL",
-     "pin": "5",
+     "pin": "A5",
      "bus": "I2C (shared)"
     },
     {
@@ -344,9 +336,9 @@
      "logic_v": 3.3
     }
    ],
-   "source": "Raspberry Pi Pico W datasheet, pinout (I2C0 on GP4/GP5)",
-   "logic_v": 3.3,
-   "fqbn": null
+   "source": "Arduino Uno R3/R4 pinout (docs.arduino.cc)",
+   "logic_v": 5.0,
+   "fqbn": "arduino:avr:uno"
   },
   "printed": [
    {
@@ -365,26 +357,18 @@
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     73.0,
+     58.0,
      38.0,
      24.0
     ],
     "outer_mm": [
-     77.8,
+     62.8,
      42.8,
      26.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
-     {
-      "what": "USB",
-      "face": "front",
-      "size_mm": [
-       14,
-       9
-      ]
-     },
      {
       "what": "cable: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop))",
       "face": "front",
@@ -397,14 +381,14 @@
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "runs\\replay-general-scale\\cad\\enclosure_box.step",
-    "stl_file": "runs\\replay-general-scale\\cad\\enclosure_box.stl",
-    "volume_cm3": 24.96,
-    "mass_g": 31.0,
-    "price_each": 0.74,
+    "step_file": "runs\\rebuild\\out-general-scale\\cad\\enclosure_box.step",
+    "stl_file": "runs\\rebuild\\out-general-scale\\cad\\enclosure_box.stl",
+    "volume_cm3": 22.01,
+    "mass_g": 27.1,
+    "price_each": 0.65,
     "infill": 0.25,
     "bbox_mm": [
-     77.8,
+     62.8,
      42.8,
      26.4
     ],
@@ -427,18 +411,18 @@
     "kind": "print",
     "lid_t_mm": 2.4,
     "screw_clearance_mm": 3.4,
-    "step_file": "runs\\replay-general-scale\\cad\\enclosure_lid.step",
-    "stl_file": "runs\\replay-general-scale\\cad\\enclosure_lid.stl",
-    "volume_cm3": 8.71,
-    "mass_g": 10.8,
-    "price_each": 0.26,
+    "step_file": "runs\\rebuild\\out-general-scale\\cad\\enclosure_lid.step",
+    "stl_file": "runs\\rebuild\\out-general-scale\\cad\\enclosure_lid.stl",
+    "volume_cm3": 6.97,
+    "mass_g": 8.6,
+    "price_each": 0.21,
     "infill": 0.25,
     "bbox_mm": [
-     77.8,
+     62.8,
      42.8,
      5.4
     ],
-    "wall_measured_mm": 2.4
+    "wall_measured_mm": 2.0
    },
    {
     "name": "scale_base",
@@ -456,8 +440,8 @@
     "rot": 0.0,
     "kind": "print",
     "size_mm": 180.0,
-    "step_file": "runs\\replay-general-scale\\cad\\scale_base.step",
-    "stl_file": "runs\\replay-general-scale\\cad\\scale_base.stl",
+    "step_file": "runs\\rebuild\\out-general-scale\\cad\\scale_base.step",
+    "stl_file": "runs\\rebuild\\out-general-scale\\cad\\scale_base.stl",
     "volume_cm3": 132.53,
     "mass_g": 117.3,
     "price_each": 2.81,
@@ -486,8 +470,8 @@
     "kind": "print",
     "size_mm": 180.0,
     "thickness_mm": 4,
-    "step_file": "runs\\replay-general-scale\\cad\\scale_pan.step",
-    "stl_file": "runs\\replay-general-scale\\cad\\scale_pan.stl",
+    "step_file": "runs\\rebuild\\out-general-scale\\cad\\scale_pan.step",
+    "stl_file": "runs\\rebuild\\out-general-scale\\cad\\scale_pan.stl",
     "volume_cm3": 132.84,
     "mass_g": 117.2,
     "price_each": 2.81,
@@ -617,11 +601,11 @@
    {
     "id": "ERC-SUPPLY-RANGE",
     "what": "every part runs on a rail inside the supply range its listing states",
-    "ok": false,
-    "severity": "warn",
+    "ok": true,
+    "severity": "info",
     "sub": "controller",
-    "part": "Raspberry Pi Pico (My Store (Shop))",
-    "detail": "Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page"
+    "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
+    "detail": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V"
    },
    {
     "id": "ERC-RAIL-CURRENT",
@@ -629,8 +613,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
-    "detail": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with: 0.14 A peak against 2 A x 0.8"
+    "part": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))",
+    "detail": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2: 0.14 A peak against 3 A x 0.8"
    },
    {
     "id": "ERC-PIN-BUDGET",
@@ -639,7 +623,7 @@
     "severity": "info",
     "sub": "controller",
     "part": null,
-    "detail": "4 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))"
+    "detail": "4 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3"
    },
    {
     "id": "ERC-I2C-ADDRESS",
@@ -656,26 +640,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
-    "detail": "ALITOVE 5V 2A Power Adapter - 5V Power S: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A"
-   },
-   {
-    "id": "ERC-CONNECTOR-CURRENT",
-    "what": "each power connector is rated for the current through it",
-    "ok": true,
-    "severity": "info",
-    "sub": "power",
-    "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
-    "detail": "ALITOVE 5V 2A Power Adapter - 5V Power S: micro-usb rated 1.8 A (USB Battery Charging 1.2: 1.8 A on a micro-B connector); the build draws 0.14 A"
-   },
-   {
-    "id": "ERC-CONNECTOR-CURRENT",
-    "what": "each power connector is rated for the current through it",
-    "ok": true,
-    "severity": "info",
-    "sub": "power",
-    "part": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
-    "detail": "ALITOVE 5V 2A Power Adapter - 5V Power S: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 0.14 A"
+    "part": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))",
+    "detail": "Raspberry Pi Power Supply 5V 3A 15W USB-: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A"
    },
    {
     "id": "ERC-WIRE-GAUGE",
@@ -744,7 +710,7 @@
      "sizing": "pass",
      "parts": "warn",
      "fit": "not run",
-     "electrical": "warn",
+     "electrical": "pass",
      "mechanical": "not run",
      "firmware": "not run",
      "record": "not run"
@@ -829,58 +795,47 @@
   },
   {
    "ref": "controller board",
-   "name": "Raspberry Pi Pico (My Store (Shop))",
+   "name": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))",
    "qty": 1,
-   "unit_price": 2.74,
+   "unit_price": 4.1,
    "mass_g": 0.0,
-   "source": "https://www.nexorvani.com/products/raspberry-pi-pico?variant=46039363747900&_gsid=VFAGumZ84fuL&utm_source=shopify&utm_medium=catalog",
+   "source": "https://www.pfdeal.com/products/uno-r3-official-version-atmega16u2-mega328p-chip-for-arduino-uno-r3-development-board-usb-cable?variant=67984620323122&_gsid=SvqmCPQwXctq&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "cheapest board with the pins, buses and radio needed",
-   "total": 2.74
-  },
-  {
-   "ref": "USB cable",
-   "name": "Yahboom Micro USB data cable 50cm/100cm (Yahboom (Shop))",
-   "qty": 1,
-   "unit_price": 0.99,
-   "mass_g": 0.0,
-   "source": "https://www.yahboom.store/products/micro-usb-cable?variant=45880712298812&_gsid=2gu8RPiJpdYS&utm_source=shopify&utm_medium=catalog",
-   "kind": "run",
-   "note": "connects the board to a computer to load the firmware; shipping not stated by the shop: added at checkout",
-   "total": 0.99
+   "total": 4.1
   },
   {
    "ref": "USB supply",
-   "name": "ALITOVE 5V 2A Power Adapter - 5V Power Supply with Tips (ALITOVE-Add Vivid Color to Life (Shop))",
+   "name": "Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Rokland (Shop))",
    "qty": 1,
-   "unit_price": 8.99,
-   "mass_g": 127.005864,
-   "source": "https://alitove.com/products/alitove-5v-2a-power-adapter-with-tips?variant=47154864095543&_gsid=wdQL5XUbjmfc&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 7.97,
+   "mass_g": 0.0,
+   "source": "https://store.rokland.com/products/raspberry-pi-power-supply-5v-3a-15w-usb-c-with-1-2m-long-cable-for-raspberry-pi-4-model-b-1gb-2gb-4gb-8gb?variant=41352558346323&_gsid=NSt19f9CBURH&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "5 V for everything, into the controller's micro-usb port",
-   "total": 8.99
+   "note": "5 V for everything",
+   "total": 7.97
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PLA, 31 g)",
+   "name": "printed enclosure box (PLA, 27 g)",
    "qty": 1,
-   "unit_price": 0.74,
-   "mass_g": 31.0,
+   "unit_price": 0.65,
+   "mass_g": 27.1,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.74
+   "total": 0.65
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PLA, 11 g)",
+   "name": "printed enclosure lid (PLA, 9 g)",
    "qty": 1,
-   "unit_price": 0.26,
-   "mass_g": 10.8,
+   "unit_price": 0.21,
+   "mass_g": 8.6,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.26
+   "total": 0.21
   },
   {
    "ref": "scale_base",
@@ -949,7 +904,7 @@
    "total": 1.95
   }
  ],
- "cost_usd": 40.36,
+ "cost_usd": 40.56,
  "checks": [
   {
    "id": "SEL-WEIGH-RES",
@@ -974,7 +929,7 @@
   {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Raspberry Pi Pico (My Store (Shop)): 5 GPIO and 0 ADC needed",
+   "message": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 5 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -990,16 +945,6 @@
    "value": null,
    "limit": null,
    "sub": "power"
-  },
-  {
-   "id": "REV-HEIGHT-RASPBERRY PI PIC",
-   "ok": false,
-   "message": "Raspberry Pi Pico (My Store (Shop)): its listing gives 51 x 21 mm but no height; the box allows 10 mm for it: check it fits under the lid",
-   "stage": "housing",
-   "severity": "warn",
-   "value": null,
-   "limit": null,
-   "sub": null
   },
   {
    "id": "STRUCT-PAN",
@@ -1024,7 +969,7 @@
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 77.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1054,7 +999,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 77.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1074,7 +1019,7 @@
   {
    "id": "REV-WALL-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "message": "printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1203,10 +1148,10 @@
   },
   {
    "id": "ERC-SUPPLY-RANGE-3",
-   "ok": false,
-   "message": "controller: Raspberry Pi Pico (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page",
+   "ok": true,
+   "message": "controller: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V",
    "stage": "electrical",
-   "severity": "warn",
+   "severity": "info",
    "value": null,
    "limit": null,
    "sub": null
@@ -1214,7 +1159,7 @@
   {
    "id": "ERC-RAIL-CURRENT-4",
    "ok": true,
-   "message": "power: ALITOVE 5V 2A Power Adapter - 5V Power Supply with: 0.14 A peak against 2 A x 0.8",
+   "message": "power: Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2: 0.14 A peak against 3 A x 0.8",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1224,7 +1169,7 @@
   {
    "id": "ERC-PIN-BUDGET-5",
    "ok": true,
-   "message": "controller: 4 signals, each on its own pin of the Raspberry Pi Pico (My Store (Shop))",
+   "message": "controller: 4 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1244,7 +1189,7 @@
   {
    "id": "ERC-CONNECTOR-CURRENT-7",
    "ok": true,
-   "message": "power: ALITOVE 5V 2A Power Adapter - 5V Power S: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A",
+   "message": "power: Raspberry Pi Power Supply 5V 3A 15W USB-: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1252,27 +1197,7 @@
    "sub": null
   },
   {
-   "id": "ERC-CONNECTOR-CURRENT-8",
-   "ok": true,
-   "message": "power: ALITOVE 5V 2A Power Adapter - 5V Power S: micro-usb rated 1.8 A (USB Battery Charging 1.2: 1.8 A on a micro-B connector); the build draws 0.14 A",
-   "stage": "electrical",
-   "severity": "info",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
-   "id": "ERC-CONNECTOR-CURRENT-9",
-   "ok": true,
-   "message": "power: ALITOVE 5V 2A Power Adapter - 5V Power S: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 0.14 A",
-   "stage": "electrical",
-   "severity": "info",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
-   "id": "ERC-WIRE-GAUGE-10",
+   "id": "ERC-WIRE-GAUGE-8",
    "ok": true,
    "message": "power: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1282,7 +1207,7 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-11",
+   "id": "ERC-WIRE-GAUGE-9",
    "ok": true,
    "message": "power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1293,20 +1218,20 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\replay-general-scale\\renders\\assembly_iso.png",
-  "render_front": "runs\\replay-general-scale\\renders\\assembly_front.png",
-  "render_top": "runs\\replay-general-scale\\renders\\assembly_top.png",
-  "render_exploded": "runs\\replay-general-scale\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "runs\\replay-general-scale\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "runs\\replay-general-scale\\renders\\part_enclosure_lid.png",
-  "render_part_scale_base": "runs\\replay-general-scale\\renders\\part_scale_base.png",
-  "render_part_scale_pan": "runs\\replay-general-scale\\renders\\part_scale_pan.png",
-  "firmware": "runs\\replay-general-scale\\firmware\\firmware.ino",
-  "report": "runs\\replay-general-scale\\project_report.pdf",
-  "build_book": "runs\\replay-general-scale\\manual\\build_book.pdf",
-  "parts": "runs\\replay-general-scale\\parts.md",
-  "verification": "runs\\replay-general-scale\\verification.md",
-  "design_review": "runs\\replay-general-scale\\design_review.md"
+  "render_iso": "runs\\rebuild\\out-general-scale\\renders\\assembly_iso.png",
+  "render_front": "runs\\rebuild\\out-general-scale\\renders\\assembly_front.png",
+  "render_top": "runs\\rebuild\\out-general-scale\\renders\\assembly_top.png",
+  "render_exploded": "runs\\rebuild\\out-general-scale\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "runs\\rebuild\\out-general-scale\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "runs\\rebuild\\out-general-scale\\renders\\part_enclosure_lid.png",
+  "render_part_scale_base": "runs\\rebuild\\out-general-scale\\renders\\part_scale_base.png",
+  "render_part_scale_pan": "runs\\rebuild\\out-general-scale\\renders\\part_scale_pan.png",
+  "firmware": "runs\\rebuild\\out-general-scale\\firmware\\firmware.ino",
+  "report": "runs\\rebuild\\out-general-scale\\project_report.pdf",
+  "build_book": "runs\\rebuild\\out-general-scale\\manual\\build_book.pdf",
+  "parts": "runs\\rebuild\\out-general-scale\\parts.md",
+  "verification": "runs\\rebuild\\out-general-scale\\verification.md",
+  "design_review": "runs\\rebuild\\out-general-scale\\design_review.md"
  },
  "breakdown": [
   {

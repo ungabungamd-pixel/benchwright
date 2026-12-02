@@ -1,0 +1,8 @@
+{
+ "_about": "Where a part is bought when several shops sell one that passes every requirement. Every part that can come from the preferred shop does, so the build is one cart and one delivery instead of a package from each small store. Another shop's listing wins only when it saves more than switch_saving_usd on that part (its price and any shipping it states, against the preferred shop's), or when the preferred shop's own delivery date is more than long_lead_days after the page was read. Nothing here names a project; change the numbers to taste.",
+ "prefer": "Amazon",
+ "switch_saving_usd": 10.0,
+ "switch_saving_why": "a second order from another store adds its own shipping and checkout; a saving under $10 on one part is not worth that",
+ "long_lead_days": 14,
+ "long_lead_why": "the preferred shop's listing says it arrives more than two weeks after the page was read (shipped from overseas or made to order), so a shop that can send it sooner is used instead"
+}

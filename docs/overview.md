@@ -10,7 +10,7 @@ Benchwright is an open-source hardware project builder that runs on your own com
 
 **Built on Lemonade.** One Lemonade server runs every model, loaded per role. Nine machine profiles run from an 8 GB graphics card to a Ryzen AI Max+ 395 with 128 GB, with ROCm, Vulkan and NPU paths. The tools also run as an MCP server for any coding agent.
 
-**What it has done.** Seven unlike requests, from a slingshot and a bike hook to a 3D scanner, a weather station, a camera slider, a kitchen scale and the litter-picking drone, ran live with Qwen3.5-4B through Lemonade on one desktop, every part bought from a live listing. Every one met every stated requirement and verifies; the drone came out at $376.85 against the $500 asked, with 15.1 minutes of flight. When a requirement can't be met, it builds the closest design and says which requirement failed and by how much.
+**What it has done.** Seven unlike requests, from a slingshot and a bike hook to a 3D scanner, a weather station, a camera slider, a kitchen scale and the litter-picking drone, ran live with Qwen3.5-4B through Lemonade on one desktop, every part bought from a live listing. Every one met every stated requirement and verifies; the drone came out at $373.90 against the $500 asked, with 15.5 minutes of flight. When a requirement can't be met, it builds the closest design and says which requirement failed and by how much.
 
 **How you check it.** Every package lists each part's listing and the words that prove each value, each calculation with its formula, each check it passed, and a design review with what is left to check by hand.
 

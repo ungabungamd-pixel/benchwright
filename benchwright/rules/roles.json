@@ -549,6 +549,19 @@
    ],
    "does": "the socket the power supply plugs into"
   },
+  "power terminal": {
+   "is": [
+    "terminal"
+   ],
+   "not": [
+    "crimp",
+    "ring",
+    "spade",
+    "tool",
+    "cable"
+   ],
+   "does": "where the power supply's wires screw in, for more current than a barrel jack carries"
+  },
   "plug adapter": {
    "is": [
     "adapter",
@@ -745,6 +758,69 @@
     "hub"
    ],
    "does": "connects the board to a computer to load the firmware, and to a charger"
+  },
+  "FPV camera": {
+   "is": [
+    "camera"
+   ],
+   "not": [
+    "vtx",
+    "goggles",
+    "glasses",
+    "kit",
+    "spare",
+    "case",
+    "mount",
+    "lens",
+    "cable",
+    "holder"
+   ],
+   "does": "the small camera the pilot sees through"
+  },
+  "video transmitter": {
+   "is": [
+    "vtx"
+   ],
+   "not": [
+    "goggles",
+    "glasses",
+    "kit",
+    "spare",
+    "case",
+    "antenna",
+    "cable",
+    "receiver"
+   ],
+   "does": "sends the camera's picture to the goggles"
+  },
+  "video air unit": {
+   "is": [
+    "vtx"
+   ],
+   "not": [
+    "goggles",
+    "glasses",
+    "spare",
+    "case",
+    "cable",
+    "receiver"
+   ],
+   "does": "the camera and video transmitter in one, sending the picture to the goggles"
+  },
+  "FPV goggles": {
+   "is": [
+    "goggles"
+   ],
+   "not": [
+    "spare",
+    "case",
+    "cable",
+    "battery",
+    "strap",
+    "antenna",
+    "vtx"
+   ],
+   "does": "show the pilot what the camera sees, live"
   }
  }
 }
