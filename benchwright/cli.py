@@ -340,7 +340,7 @@ def cmd_verify(a) -> int:
                     import shutil
                     rec = Path(t) / "recording"              # the model answers and every listing the run read
                     rec.mkdir()
-                    for f in ("cassette.jsonl", "lookups.jsonl.gz", "lookups.jsonl", "events.jsonl"):
+                    for f in ("cassette.jsonl", "lookups.jsonl.gz", "lookups.jsonl", "events.jsonl", "shops.json"):
                         if (run / f).exists():
                             shutil.copy2(run / f, rec / f)
                     if not cas.exists():                      # a run with no model: the rule fallbacks answer

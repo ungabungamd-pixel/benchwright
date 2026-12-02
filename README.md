@@ -256,7 +256,9 @@ benchwright design "a motorized camera slider with 60 cm travel for a 1.5 kg cam
 a robot check the run pauses for a person to clear it. Benchwright only reads: you sign in and buy. Every page read
 is cached and written to the run's `lookups.jsonl`, so `--replay` gives the identical design offline.
 
-**One cart.** When Amazon sells a part that passes every requirement, the part is bought there, so the build is one Amazon cart (`parts.md` links it) instead of a package from each small store. Another shop wins only when it saves more than $10 on that part, or when Amazon's own delivery date is more than two weeks away. Both numbers are in `rules/shops.json`, and each part says which way it went and why.
+**One cart.** When Amazon sells a part that passes every requirement, the part is bought there, so the build is one Amazon cart (`parts.md` links it) instead of a package from each small store. Another shop wins only when it saves more than $10 on that part, or when Amazon's own delivery date is more than two weeks away. Both numbers are in `rules/shops.json`, and each part says which way it went and why. A run saves the shop rules it used
+(`shops.json`) next to its recording, and a replay buys by those, so a recording rebuilds the same design after the
+rules change; the examples were recorded before this rule and replay with the cheapest listing winning.
 
 ### Choose a model: `-m`
 

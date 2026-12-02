@@ -66,13 +66,14 @@ def lead_days(L: Listing) -> int | None:
         return None
 
 
-def prefer_one_cart(ranked: list, cost: Callable) -> tuple[list, str]:
-    """rules/shops.json: the preferred shop's passing listing comes first unless another shop saves more than
-    switch_saving_usd on this part, or the preferred shop's delivery is more than long_lead_days away."""
-    if not ranked:
+def prefer_one_cart(ranked: list, cost: Callable, rules: dict | None = None) -> tuple[list, str]:
+    """rules/shops.json (or the rules a recorded run was made with): the preferred shop's passing listing comes first
+    unless another shop saves more than switch_saving_usd on this part, or the preferred shop's delivery is more than
+    long_lead_days away. No preferred shop: the cheapest wins."""
+    r = shop_rules() if rules is None else rules
+    pref = r.get("prefer") or ""
+    if not ranked or not pref:
         return ranked, ""
-    r = shop_rules()
-    pref = r["prefer"]
     best = ranked[0]
     if best[0].shop == pref:
         return ranked, ""
@@ -233,8 +234,9 @@ def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> lis
 
 
 class Picker:
-    def __init__(self, sources: list, cache: Cache, ledger=None, proof_source=None):
+    def __init__(self, sources: list, cache: Cache, ledger=None, proof_source=None, shops: dict | None = None):
         self.sources, self.cache, self.ledger = sources, cache, ledger
+        self.shops = shops                         # where to buy (rules/shops.json, or a recorded run's own)
         self.proof_source = proof_source           # the source searched for other listings of the same product
         self.proof_sources = None                  # several, when set (the final comparison also asks Amazon)
 
@@ -411,7 +413,7 @@ class Picker:
             return round(total(it)[0], 2)
         ranked = sorted(passing, key=lambda it: (0 if it[0].in_stock is True else 1, cost(it),
                                                  -sum(1 for r in it[2] if r["ok"]), it[0].shop, it[0].url))
-        ranked, why_shop = prefer_one_cart(ranked, cost)
+        ranked, why_shop = prefer_one_cart(ranked, cost, self.shops)
         L, d, rows = ranked[0]
         t, packs = total(ranked[0])
         pk.listing, pk.proof, pk.packs, pk.unit_price, pk.total = d, rows, packs, L.price_usd, round(t, 2)

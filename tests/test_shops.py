@@ -59,5 +59,42 @@ class OneCart(unittest.TestCase):
         self.assertEqual((out[0][0].shop, why), ("Amazon", ""))
 
 
+class Recorded(unittest.TestCase):
+    """A replay buys where its recorded run did: the shop rules saved with the recording, none for an older one."""
+
+    def picker(self, saved: dict | None):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from benchwright.design.general.pipeline import make_picker
+        d = Path(tempfile.mkdtemp())
+        (d / "cassette.jsonl").write_text("", encoding="utf-8")
+        (d / "lookups.jsonl").write_text("", encoding="utf-8")
+        if saved is not None:
+            (d / "shops.json").write_text(json.dumps(saved), encoding="utf-8")
+        return make_picker(d / "out", SimpleNamespace(mode="replay", cassette=d / "cassette.jsonl"), False, None)
+
+    def test_older_recording_has_no_preference(self):
+        out, why = P.prefer_one_cart(sorted([(shop(2.0), {}, []), (amazon(9.0), {}, [])],
+                                            key=lambda it: it[0].price_usd),
+                                     lambda it: it[0].price_usd, self.picker(None).shops)
+        self.assertEqual((out[0][0].shop, why), ("Small Store (Shop)", ""))
+
+    def test_recording_keeps_its_own_rules(self):
+        self.assertEqual(self.picker({"prefer": "Amazon", "switch_saving_usd": 3, "long_lead_days": 14}).shops
+                         ["switch_saving_usd"], 3)
+
+    def test_a_live_run_saves_the_rules_it_used(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from benchwright.design.general.pipeline import make_picker
+        out = Path(tempfile.mkdtemp()) / "run"
+        make_picker(out, SimpleNamespace(mode="live"), True, None)
+        self.assertEqual(json.loads((out / "shops.json").read_text(encoding="utf-8")), P.shop_rules())
+
+
 if __name__ == "__main__":
     unittest.main()
