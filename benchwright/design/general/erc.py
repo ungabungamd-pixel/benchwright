@@ -57,6 +57,16 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
             if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and hi >= lo:
                 add("ERC-SUPPLY-RANGE", lo - 0.05 <= v <= hi + 0.05, s["name"],
                     f"{line['name'][:60]}: on the {v:g} V rail; its listing states {lo:g}-{hi:g} V", part=line["name"])
+            elif isinstance(_spec(line, "voltage_v"), (int, float)) and line.get("family") == "motor_driver":
+                nv = _spec(line, "voltage_v")              # one voltage on a driver is its highest motor supply,
+                if nv <= 5.5:                              # or, at a logic level, its logic supply
+                    add("ERC-SUPPLY-RANGE", False, s["name"], f"{line['name'][:60]}: its listing states only "
+                        f"{nv:g} V, its logic level; the motor supply is not stated: check its page takes {v:g} V",
+                        severity="warn", part=line["name"])
+                else:
+                    add("ERC-SUPPLY-RANGE", v <= nv + 0.05, s["name"],
+                        f"{line['name'][:60]}: on the {v:g} V rail; its listing states motor supply up to {nv:g} V",
+                        part=line["name"])
             elif isinstance(_spec(line, "voltage_v"), (int, float)):
                 nv = _spec(line, "voltage_v")
                 add("ERC-SUPPLY-RANGE", abs(nv - v) <= 0.1 * nv + 0.05, s["name"],
