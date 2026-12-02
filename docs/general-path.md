@@ -54,6 +54,10 @@ part roles and the request words that call for it.
   sensor implies a radiation shield; wheel drive implies a chassis. No rule names a project.
 - **General rules in code** (`breakdown.py`): anything that lifts itself gets a radio control link; anything with a
   motor or a sensor gets a controller, power and, unless it flies on a bought frame, an enclosure.
+- **The planner's own sub-assemblies** are checked by name: a name that is another block's words is sized as that
+  block ("gps_module" is navigation, "vr_controller" is FPV video); one named after a part another block already
+  buys or carries (a flight controller's IMU, the lift's motors) is left out; and an FPV build's camera is the FPV
+  camera unless the request asks for photos.
 
 `design_spec` (MCP) and `rule_breakdown` return the sub-assemblies and the rule behind each one, so the breakdown can
 be read before a run.
@@ -94,7 +98,8 @@ rules. The model's contribution is recorded call by call in `07_calculations/mod
 
 `structure`, `enclosure`, `controller`, `power`, `rotary_axis`, `linear_axis`, `wheel_drive`, `positioner`,
 `sensing`, `weighing`, `imaging`, `illumination`, `display`, `user_input`, `alert`, `timekeeping`, `storage`,
-`fluid_pump`, `heater`, `fan`, `elastic_launcher`, `ammo`, `lift`, `navigation`, `radio_link`, `grip`, `fixings`.
+`fluid_pump`, `heater`, `fan`, `elastic_launcher`, `ammo`, `lift`, `navigation`, `radio_link`, `fpv_video`, `grip`,
+`fixings`.
 Each is defined in `blocks.py` and sized in `select.py` (`SIZERS`; lift in `lift.py`).
 
 | Block | How it is sized | Calculators |
@@ -110,6 +115,7 @@ Each is defined in `blocks.py` and sized in `select.py` (`SIZERS`; lift in `lift
 | lift | each standard propeller class and pack voltage designed in turn (below) | `power_motors.propeller_static_coefficients`, `power_motors.motor_propeller_operating_point`, `power_motors.multirotor_thrust_to_weight`, `power_motors.battery_runtime_power`, `power_motors.battery_c_rate`, `power_motors.rotor_tip_clearance` |
 | navigation | a GNSS receiver with a compass, for position hold and return home | |
 | radio_link | a receiver the flight controller reads over a serial link, and a handheld transmitter on the same protocol | |
+| fpv_video | an FPV camera, a video transmitter and goggles on one video system (`rules/fpv.json`: the one the request names, else analog, whose parts all work together on 5.8 GHz); each listing must state it, and the transmitter must run from the flight pack or 5 V (`ERC-VTX-POWER`) | |
 | grip | jaw force to hold the object by friction through the build's acceleration, then the servo torque at the jaw arm | `machine_elements.friction_grip_force` |
 | structure | section thickness from the bending moment at the load, against the filament's strength over the safety factor; stands sized against tipping | `mechanics_solids.section_rectangle`, `mechanics_solids.bending_stress`, `materials.filament_properties`, `dynamics_vibration.tip_over_stability` |
 | fixings | withdrawal of the top screw against the bracket's pull-out | learned `wood_screw_withdrawal_nds` |

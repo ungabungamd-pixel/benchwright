@@ -111,11 +111,21 @@ def make_picker(out: Path, llm, online: bool, ledger: Ledger, shops: list | None
     from ...picker import Picker
     from ...picker.cache import Cache
     from ...picker.shopcat import ShopCatalog
+    import json as _json
+    from ...picker.pick import shop_rules
     cassette = getattr(llm, "cassette", None)
     if getattr(llm, "mode", "") == "replay" and cassette is not None:
         cache = Cache(None, "replay", replay_from=Path(cassette).parent)
+        # a replay buys where the recorded run did: the shop rules saved with it, or none for a run recorded before
+        # rules/shops.json existed
+        saved = Path(cassette).parent / "shops.json"
+        shop_rules_used = _json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else {"prefer": ""}
     else:
         cache = Cache(out, "live" if online else "offline")
+        shop_rules_used = shop_rules()
+        if online:                         # saved with the recording, so a replay buys the same way
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "shops.json").write_text(_json.dumps(shop_rules_used, indent=1), encoding="utf-8")
     want = [w.strip().lower() for w in os.environ.get("BENCHWRIGHT_SHOPS", "shop,amazon").split(",") if w.strip()]
     if cache.mode == "replay":
         want = ["shop", "amazon"]          # a replay answers from the recorded reads of every source, never the network
@@ -126,7 +136,7 @@ def make_picker(out: Path, llm, online: bool, ledger: Ledger, shops: list | None
         sources.append(Amazon(notify=lambda m: ledger.emit("note", msg=m)))
     if shops is not None:                 # the shops a caller gives (a test's stub shops)
         return Picker(list(shops), cache, ledger, proof_source=shops[0] if shops else None)
-    return Picker(sources, cache, ledger, proof_source=shop)
+    return Picker(sources, cache, ledger, proof_source=shop, shops=shop_rules_used)
 
 
 def save(design: Design, ledger: Ledger, out: Path, extra: dict) -> None:
