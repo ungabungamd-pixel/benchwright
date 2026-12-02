@@ -209,6 +209,12 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
         arch_blocks = {r["block"] for r in rules if str(r.get("origin", "")).startswith("rules:")}
         cand = [_item(str(x.get("name") or x["block"])[:60], x["block"], str(x.get("purpose") or "")[:200], "model")
                 for x in model_items]
+        for c in cand:                   # the name says what it is: "gps_module" is navigation, not a sensor
+            named = BK.block_named(c["name"])
+            if named and named != c["block"]:
+                notes.append(f"the model named {c['name']!r} as {c['block']}; its name is {named} "
+                             f"({BK.BLOCKS[named]['title']}), so it is sized as that")
+                c["block"] = named
         validation = SRC.validate(spec.title, cand, archetype, online)
         kept, matched = [], set()
         _, carried = payload(spec)
@@ -222,6 +228,20 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
                 notes.append(f"the model named {c['name']!r} ({c['block']}); a build that flies sits on its bought "
                              "frame with its electronics on the frame's stack, and the request does not ask for one; "
                              "left out")
+                continue
+            words = re.sub(r"[_\-]+", " ", c["name"]).lower()
+            part_of = next((r for r in final if any(re.search(rf"\b{re.escape(role)}s?\b", words)
+                                                    for role, _ in BK.BLOCKS[r["block"]].get("parts", []))
+                            or (BK.BLOCKS[r["block"]].get("covers") and
+                                re.search(BK.BLOCKS[r["block"]]["covers"], words))), None)
+            if part_of is not None and c["block"] != part_of["block"]:
+                notes.append(f"the model named {c['name']!r} ({c['block']}); it is a part of {part_of['name']!r} "
+                             f"({part_of['block']}), bought there; left out")
+                continue
+            if c["block"] == "imaging" and any(r["block"] == "fpv_video" for r in final) and \
+                    not re.search(r"\bphoto|picture|image|scan|photogrammetry", spec.request.lower()):
+                notes.append(f"the model named {c['name']!r} (imaging); the FPV camera is the build's camera and the "
+                             "request asks for no photos; left out")
                 continue
             twin = next((i for i, r in enumerate(final) if i not in matched and _same(r, c)), None)
             if twin is not None:
