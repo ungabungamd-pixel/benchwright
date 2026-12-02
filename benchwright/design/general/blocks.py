@@ -41,13 +41,16 @@ BLOCKS: dict[str, dict] = {
         "parts": [("motor", "the torque and step size the load needs"), ("motor driver", "switches the motor current"),
                   ("bearing", "carries the load so the motor only turns it"),
                   ("printed platter or rotor", "the part that turns")],
-        "trigger": r"\brotat|turntable|spin|turns?\b|dispens|auger|wind(?:s|er)?\b|crank"},
+        "trigger": r"\brotat|turntable|\bspin|\bturns?\b(?!\s+(?:\w+\s+){0,3}?(?:on|off)\b)|dispens|auger|"
+                   r"\bwind(?:s|er)?\b|crank"},
     "linear_axis": {
         "title": "linear axis", "does": "moves a carriage along a straight line",
         "parts": [("rail", "guides the carriage straight"), ("carriage and wheels", "carries the load along the rail"),
                   ("motor", "the force and speed the carriage needs"), ("motor driver", "switches the motor current"),
                   ("belt or lead screw", "turns the motor's rotation into travel")],
-        "trigger": r"\bslider|slides?|(?<!linear )\btravel|\brail|gantry|linear (?:axis|stage|rail|motion)\b"},
+        "trigger": r"\bslider|slides?|(?<!linear )\btravel|\brail|gantry|linear (?:axis|stage|rail|motion)\b|"
+                   r"\b(?:plotters?|drawbots?|draw(?:ing)? (?:robot|machine)|cnc|engravers?|xy (?:table|stage|plotter)|"
+                   r"draws? on|writes? on)\b"},
     "linear_actuator": {
         "title": "linear actuator", "does": "pushes, pulls or lifts something in a straight line over a stroke",
         "parts": [("linear actuator", "the force over the stroke"),
@@ -78,14 +81,19 @@ BLOCKS: dict[str, dict] = {
         "title": "positioner (servo)", "does": "moves a flap, latch or arm to a set angle",
         "parts": [("servo", "the torque at the arm length"), ("printed horn or arm", "the moving part")],
         "trigger": r"\b(?:latch(?:es)?|flaps?|lid that opens|opens? and closes?|locks?|unlock\w*|point(?:s|ing)? at|"
+                   r"pen lift|plotters?|drawbots?|draws? on|writes? on|fingers?|robot(?:ic)? hands?|sorts?|sorting|"
                    r"tilts?|pan)\b"},
     "sensing": {
         "title": "sensors", "does": "measures what the request names",
         "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
         "trigger": r"\bsens|measur|monitor|detect|temperature|humidity|pressure|distance|motion|moisture|light level|"
-                   r"current|tilt|vibration|thermometer|hygrometer|barometer|walks? (?:in|by|past)|someone|intruder|"
+                   r"current|(?<!pan )(?<!pan-)(?<!pan/)tilt|vibration|thermometer|hygrometer|barometer|walks? (?:in|by|past)|someone|intruder|"
                    r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*|follows? (?:a |the )?"
-                   r"(?:black )?line\b"},
+                   r"(?:black )?line\b|\b(?:sound|music)[- ]reactive|(?:with|to) (?:the )?music\b|\bclaps?\b|"
+                   r"\bclapping\b|noise level|\bmicrophone|\b(?:by|its|their) colou?rs?\b|colou?r sensor|"
+                   r"(?:detects?|reads?|sorts?) \w* ?colou?rs?\b|\b(?:gets?|is|too) (?:hot|cold|warm)\b|"
+                   r"room (?:is|gets) (?:hot|cold)|\bsunrise|\bsunset|gets dark|\bat dusk|\bat dawn|"
+                   r"self[- ]balancing|\bbalanc(?:es|ing)\b"},
     "weighing": {
         "title": "weighing", "does": "measures a weight with a strain-gauge load cell",
         "parts": [("load cell", "capacity at or above the heaviest load"),
@@ -111,7 +119,7 @@ BLOCKS: dict[str, dict] = {
     "alert": {
         "title": "alert", "does": "makes a sound or sends a message when something happens",
         "parts": [("buzzer", "sound at the device")],
-        "trigger": r"\balarm|alert|beep|buzz|warns?|door ?bell|chime|rings?\b"},
+        "trigger": r"\b(?:alarm\w*|alerts?|beeps?|buzz(?:es|er|ing)?|warns?|door ?bell|chimes?|rings?)\b"},
     "timekeeping": {
         "title": "clock", "does": "keeps the time through a power cut",
         "parts": [("real-time clock", "keeps time on a coin cell")],
@@ -182,13 +190,61 @@ BLOCKS: dict[str, dict] = {
         "parts": [("gripper servo", "closes the jaws with the force the object needs"),
                   ("printed jaws", "the fingers that touch the object")],
         "trigger": r"\b(?:claws?|grab(?:s|bing)?|grip(?:per|s)?|pick(?:s|ing)? up|pincers?|grasp(?:s|ing)?)\b"},
+    "relay": {
+        "title": "relay switch", "does": "switches something you already own on and off: a lamp, a heater, a "
+                                         "garage door opener",
+        "parts": [("relay module", "contacts rated for the load's current at its voltage")],
+        # the thing switched is the user's own: "my lamp", "my space heater", an appliance, a garage door
+        "replaces": ["heater", "fan", "illumination"],
+        "trigger": r"\b(?:relays?|appliances?|smart plug|power outlet|mains|garage door|gate opener)\b|"
+                   r"\bmy (?:\w+ )?(?:lamps?|lights?|heaters?|fans?|kettle|coffee maker|tv|television|air "
+                   r"conditioner|ac unit|christmas lights)\b"},
+    "valve": {
+        "title": "water valve", "does": "opens and closes a water line that is already under pressure: a tap, a "
+                                        "hose, a sprinkler line",
+        "parts": [("solenoid valve", "normally closed, so it shuts when power is off"),
+                  ("MOSFET switch", "lets a 3.3 V pin switch the coil, with its flyback diode")],
+        "replaces": ["fluid_pump"],
+        "trigger": r"\b(?:valves?|sprinklers?|hose|garden tap|faucet|drip line|irrigation line)\b"},
+    "audio": {
+        "title": "audio player", "does": "plays sounds or music from a memory card through a speaker",
+        "parts": [("MP3 player", "decodes the files and drives the speaker"), ("speaker", "makes the sound"),
+                  ("microSD card", "holds the sound files")],
+        "replaces": ["alert"],                # the speaker makes the alert's sound
+        "trigger": r"\b(?:speakers?|music player|mp3|plays? (?:music|sounds?|songs?|audio|a sound|a song|"
+                   r"messages?)|sound effects?|talks?|talking|voice lines?)\b"},
+    "haptic": {
+        "title": "vibration", "does": "buzzes against the skin or a surface to get attention",
+        "parts": [("vibration motor", "a coin motor small enough to wear"),
+                  ("MOSFET switch", "switches the motor current, with its flyback diode")],
+        "replaces": ["alert"],
+        "trigger": r"\b(?:vibrat(?:e|es|ing|or)|haptic|wristband|wearable)\b"},
+    "conveyor": {
+        "title": "conveyor belt", "does": "carries objects along a belt at a steady speed",
+        "parts": [("gear motor", "the roller torque for the belt's load and friction, at the belt speed"),
+                  ("motor driver", "runs the motor and sets its speed"),
+                  ("printed rollers and frame", "carry the belt")],
+        "trigger": r"\bconveyors?\b|conveyor belt|\bbelt that (?:carries|moves)\b"},
+    "blinds": {
+        "title": "blind or curtain drive", "does": "winds a roller blind, a curtain cord or a tilt rod open and shut",
+        "parts": [("gear motor", "the roller torque to lift the blind, at the speed that opens it in under a minute"),
+                  ("motor driver", "runs the motor both ways"),
+                  ("printed coupler and bracket", "joins the motor to the roller or rod and holds it at the window")],
+        "replaces": ["rotary_axis"],
+        "trigger": r"\b(?:blinds|curtains?|roller shades?|window shades?|drapes)\b"},
+    "electromagnet": {
+        "title": "electromagnet", "does": "holds or picks up steel by switching a magnet on and off",
+        "parts": [("electromagnet", "holding force above the heaviest steel part's weight with margin"),
+                  ("MOSFET switch", "switches the coil, with its flyback diode")],
+        "replaces": ["grip", "solenoid"],
+        "trigger": r"\belectro-?magnets?\b|\bmagnetic (?:pick|lift|grip)\w*|lifting magnet"},
     "fixings": {
         "title": "wall fixings", "does": "fasten the project to a wall or a stud",
         "parts": [("wood screws", "withdrawal strength in the stud above the pull-out force")],
         "trigger": None},
 }
 
-CONTROL_NEEDED = {"arm", "lift","navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive",
+CONTROL_NEEDED = {"blinds", "conveyor", "electromagnet", "relay", "valve", "audio", "haptic", "arm", "lift", "navigation", "radio_link", "grip", "heater", "rotary_axis", "linear_axis", "wheel_drive",
                   "positioner", "sensing", "weighing", "imaging", "linear_actuator", "solenoid",
                   "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
 
