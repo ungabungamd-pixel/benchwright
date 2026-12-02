@@ -535,8 +535,10 @@ def _per_listing(pk, role, n) -> int:
 
 def size_lift(ctx, sub) -> None:
     R = rules()
+    # what it carries: the payload and every part on board; a part used on the ground (the handheld transmitter,
+    # the goggles, the charger) is not lifted
     fixed_g = 1000.0 * (ctx.spec.value("load_kg") or 0.0) + sum(
-        (p.get("mass_g") or 0) * p["qty"] for s in ctx.subs if s is not sub for p in s["parts"])
+        (p.get("mass_g") or 0) * p["qty"] for s in ctx.subs if s is not sub for p in s["parts"] if not p.get("to_run"))
     lift = Lift(ctx, sub)
     tried = []
     every = ctx.picker.sources if ctx.picker is not None else None
