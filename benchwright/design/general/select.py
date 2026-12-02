@@ -1365,6 +1365,79 @@ def size_radio_link(ctx: Ctx, sub: dict) -> None:
     add_pick(ctx, sub, ctx.buy(sub, tx), to_run=True)
 
 
+def fpv_rules() -> dict:
+    import json
+    from pathlib import Path
+    return json.loads((Path(__file__).resolve().parents[2] / "rules" / "fpv.json").read_text(encoding="utf-8"))
+
+
+def size_fpv_video(ctx: Ctx, sub: dict) -> None:
+    """rules/fpv.json: camera, video transmitter and goggles on one video system, the one the request names or the
+    default; each listing must state that system."""
+    from ...picker import Req, ReqSet
+    r = fpv_rules()
+    text = ctx.spec.request.lower()
+    system = next((k for k, v in r["systems"].items() if re.search(v["words"], text)), r["default"])
+    s = r["systems"][system]
+    why = (f"the request names {system}" if system != r["default"] or re.search(s["words"], text)
+           else r["default_why"])
+    sub["numbers"]["video_system"] = system
+    ctx.ledger.emit("note", msg=f"{sub['name']}: {system} video ({why})")
+    same = Req("video_system", "has_any", [system], "", f"{system} video, so the parts work together ({why})",
+               "rules/fpv.json")
+    band = Req("video_band", "has_any", [s["band"]], "", f"sends on {s['band'][:-3]} GHz, the band the goggles "
+               "receive", "rules/fpv.json", must=False)
+    mass = Req("mass_g", ">=", 0.1, "g", "its mass goes into the all-up mass", "mass loop", must=False)
+    if s["combined"]:
+        unit = ReqSet("video air unit", f"{system} air unit camera vtx", [same, mass], qty=1,
+                      does="the camera and video transmitter in one, sending the picture to the goggles")
+        add_pick(ctx, sub, ctx.buy(sub, unit))
+    else:
+        cam = ReqSet("FPV camera", f"{system} fpv camera", [same, mass], qty=1,
+                     does="the small camera the pilot sees through")
+        add_pick(ctx, sub, ctx.buy(sub, cam))
+        vtx = ReqSet("video transmitter", f"{system} 5.8ghz fpv vtx video transmitter",
+                     [same, band, mass,
+                      Req("supply_v_max", "stated", None, "V", "its input range, to wire it to the flight pack or "
+                          "5 V", "rules/fpv.json vtx_power", must=False)],
+                     qty=1, does="sends the camera's picture to the goggles")
+        add_pick(ctx, sub, ctx.buy(sub, vtx))
+    gog = ReqSet("FPV goggles", f"{system} fpv goggles 5.8ghz", [same], qty=1,
+                 does="show the pilot what the camera sees, live")
+    add_pick(ctx, sub, ctx.buy(sub, gog), to_run=True)
+
+
+def check_fpv_power(ctx: Ctx, subs: list[dict]) -> None:
+    """After the lift has chosen its pack: the video transmitter runs from the pack (VBAT pad) or from 5 V."""
+    sub = next((s for s in subs if s["block"] == "fpv_video"), None)
+    if sub is None or ctx.lift is None:
+        return
+    line = next((p for p in sub["parts"] if p["role"] in ("video transmitter", "video air unit")), None)
+    if line is None:
+        return
+    from . import stock as K
+    rec = line.get("record") or {}
+    lo, hi = K.spec(rec, "supply_v_min"), K.spec(rec, "supply_v_max")
+    cmin, cmax = K.spec(rec, "cells_min"), K.spec(rec, "cells_max")
+    if not isinstance(lo, (int, float)) and isinstance(cmin, (int, float)) and isinstance(cmax, (int, float)):
+        lo, hi = cmin * 3.5, cmax * 4.2                # "2-6S": the packs it is rated for, empty to full
+    cells = ctx.lift["cells"]
+    pack = (cells * 3.5, cells * 4.2)                   # a LiPo pack from loaded empty to full charge
+    if isinstance(lo, (int, float)) and isinstance(hi, (int, float)):
+        if lo <= pack[0] and hi >= pack[1]:
+            ok, how = True, f"on the flight controller's battery pad: {lo:g}-{hi:g} V covers the {cells}S pack " \
+                            f"({pack[0]:.1f}-{pack[1]:.1f} V)"
+        elif lo <= 5.0 <= hi:
+            ok, how = True, f"on the flight controller's 5 V pad: {lo:g}-{hi:g} V takes 5 V (not the {cells}S pack)"
+        else:
+            ok, how = False, f"{lo:g}-{hi:g} V takes neither the {cells}S pack ({pack[0]:.1f}-{pack[1]:.1f} V) nor 5 V"
+    else:
+        ok, how = True, "its input range is not stated: wire it as its manual says (most take 2-6S or 5 V)"
+    sub["notes"].append(f"video transmitter {how}")
+    ctx.design.check("ERC-VTX-POWER", ok, f"{line['name'][:50]}: {how}", "electrical",
+                     severity="error" if not ok else "warn" if "not stated" in how else "error")
+
+
 def size_grip(ctx: Ctx, sub: dict) -> None:
     from ...picker import Req, ReqSet
     m = ctx.spec.value("load_kg") or ctx.assume("grip_mass_kg", 0.1, "kg", "no object mass in the request")
@@ -1394,7 +1467,8 @@ SIZERS = {"heater": size_heater, "rotary_axis": size_rotary, "linear_axis": size
           "user_input": size_user_input, "alert": size_alert, "timekeeping": size_timekeeping,
           "storage": size_storage, "fluid_pump": size_pump, "fan": size_fan, "ammo": size_ammo,
           "linear_actuator": size_linear_actuator, "solenoid": size_solenoid,
-          "navigation": size_navigation, "radio_link": size_radio_link, "grip": size_grip}
+          "navigation": size_navigation, "radio_link": size_radio_link, "grip": size_grip,
+          "fpv_video": size_fpv_video}
 
 
 # ------------------------------------------------------------------------------------------------ controller
@@ -1705,6 +1779,7 @@ def run(ctx: Ctx, items: list[dict]) -> list[dict]:
             ctx.design.current_sub = sub["name"]
             from .lift import size_lift
             size_lift(ctx, sub)
+    check_fpv_power(ctx, subs)
     for sub in subs:
         if sub["block"] == "controller":
             ctx.cur = sub

@@ -1,0 +1,12 @@
+{
+ "_about": "First-person video: a camera on the aircraft, a video transmitter that sends its picture, and goggles that show it. The three only work together on one video system: an analog camera feeds an analog transmitter, and analog goggles receive it on the same 5.8 GHz channels; a digital system's camera and transmitter come as one air unit that only that maker's goggles receive. The system is the one the request names, else the default. Each part's listing must state its system, and the transmitter must run from the flight pack or the flight controller's 5 V.",
+ "default": "analog",
+ "default_why": "analog is the cheapest, and every analog camera, transmitter and pair of goggles work together on the 5.8 GHz raceband channels, whoever makes them",
+ "systems": {
+  "analog": {"words": "\\banalog(?:ue)?\\b", "combined": false, "band": "5.8ghz"},
+  "dji": {"words": "\\bdji\\b|\\bo[34]\\b|air\\s*unit|\\bvista\\b", "combined": true, "band": "5.8ghz"},
+  "walksnail": {"words": "walksnail|\\bavatar\\b", "combined": true, "band": "5.8ghz"},
+  "hdzero": {"words": "hdzero", "combined": false, "band": "5.8ghz"}
+ },
+ "vtx_power": "the video transmitter is wired to the flight controller's battery (VBAT) pad when its input range covers the flight pack, else to its 5 V pad when it takes 5 V (Betaflight wiring guides: VTX power)"
+}
