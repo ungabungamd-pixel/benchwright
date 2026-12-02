@@ -9,15 +9,21 @@
 4. Extra checks the block supplies (a calculator run on the listing's values, e.g. thrust at full throttle) add proof
    rows the same way.
 5. Choose: passes every requirement, then in stock, then the lowest total for the quantity (whole packs, plus
-   shipping when the shop states it), then the most requirements proved, then shop name and URL.
+   shipping when the shop states it), then the most requirements proved, then shop name and URL. Then one cart
+   (rules/shops.json): the preferred shop's passing listing is bought unless another shop saves more than $10 on
+   the part, or the preferred shop's delivery is more than two weeks away.
 
 No listing passes: the pick is "generic, unverified", says which requirement failed at which shop, and the design
 goes on.
 """
 from __future__ import annotations
 
+import json
 import math
 import re
+from datetime import date, datetime
+from functools import lru_cache
+from pathlib import Path
 from typing import Callable
 
 from . import extract as X
@@ -27,6 +33,63 @@ from .model import Listing, Pick, Req, ReqSet, Value, product_name
 TOL = 1e-6
 PROOF_SEARCHES = 8          # searches for other listings of the same product, per part per source
 PROOF_PAGES = 2             # product pages read per proof search at a paced source
+
+
+SHOPS = Path(__file__).resolve().parents[1] / "rules" / "shops.json"
+_MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                       "september", "october", "november", "december"], 1)}
+
+
+@lru_cache(maxsize=1)
+def shop_rules() -> dict:
+    return json.loads(SHOPS.read_text(encoding="utf-8"))
+
+
+def lead_days(L: Listing) -> int | None:
+    """Days from reading the page to the latest date of the first delivery estimate it states ("FREE delivery
+    Sunday, December 6", "December 17 - 24"), or None when it states none."""
+    text = str((L.fields or {}).get("Delivery") or "")
+    m = re.search(r"\b(" + "|".join(_MONTHS) + r")\s+(\d{1,2})(?:\s*-\s*(?:(" + "|".join(_MONTHS) + r")\s+)?(\d{1,2}))?",
+                  text, re.I)
+    if not m or not L.read_at:
+        return None
+    try:
+        read = datetime.fromisoformat(L.read_at.replace("Z", "+00:00")).date()
+    except ValueError:
+        return None
+    month = _MONTHS[(m.group(3) or m.group(1)).lower()]
+    day = int(m.group(4) or m.group(2))
+    year = read.year + (1 if month < read.month else 0)        # a December read, a January delivery
+    try:
+        return (date(year, month, day) - read).days
+    except ValueError:
+        return None
+
+
+def prefer_one_cart(ranked: list, cost: Callable) -> tuple[list, str]:
+    """rules/shops.json: the preferred shop's passing listing comes first unless another shop saves more than
+    switch_saving_usd on this part, or the preferred shop's delivery is more than long_lead_days away."""
+    if not ranked:
+        return ranked, ""
+    r = shop_rules()
+    pref = r["prefer"]
+    best = ranked[0]
+    if best[0].shop == pref:
+        return ranked, ""
+    mine = [it for it in ranked if it[0].shop == pref and it[0].in_stock is not False]
+    if not mine:
+        return ranked, ""
+    p = mine[0]
+    days = lead_days(p[0])
+    saving = cost(p) - cost(best)
+    if days is not None and days > r["long_lead_days"]:
+        return ranked, (f"{best[0].shop} over {pref}: {pref}'s listing arrives in {days} days "
+                        f"(more than {r['long_lead_days']})")
+    if saving > r["switch_saving_usd"]:
+        return ranked, f"{best[0].shop} over {pref}: ${saving:.2f} less (more than ${r['switch_saving_usd']:.0f})"
+    return [p] + [it for it in ranked if it is not p], (
+        f"{pref}, for one cart: {best[0].shop} was ${saving:.2f} less (under ${r['switch_saving_usd']:.0f})"
+        if saving > 0 else "")
 
 
 def check(req: Req, val: Value | None) -> tuple[bool, str]:
@@ -348,6 +411,7 @@ class Picker:
             return round(total(it)[0], 2)
         ranked = sorted(passing, key=lambda it: (0 if it[0].in_stock is True else 1, cost(it),
                                                  -sum(1 for r in it[2] if r["ok"]), it[0].shop, it[0].url))
+        ranked, why_shop = prefer_one_cart(ranked, cost)
         L, d, rows = ranked[0]
         t, packs = total(ranked[0])
         pk.listing, pk.proof, pk.packs, pk.unit_price, pk.total = d, rows, packs, L.price_usd, round(t, 2)
@@ -363,6 +427,8 @@ class Picker:
                                       packs=packs2, unit_price=it[0].price_usd, total=round(t2, 2),
                                       stated={k: {"v": v.v, "field": v.field, "text": v.text,
                                                   "listing": v.listing or it[0].url} for k, v in sp2.items()}))
+        if why_shop:
+            pk.notes.append(why_shop)
         if L.shipping_usd is None:
             pk.notes.append("shipping not stated by the shop: added at checkout")
         for r in rows:
