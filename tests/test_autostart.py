@@ -1,0 +1,105 @@
+"""`benchwright install` for Lemonade: the log-in entry on each kind of machine, the background server's command,
+and `serve` stepping aside when one is already running."""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+from benchwright import autostart as A
+from benchwright import cli
+
+
+class Entry(unittest.TestCase):
+    def setUp(self):
+        self.home = tempfile.mkdtemp()
+        self.env = mock.patch.dict(os.environ, {"BENCHWRIGHT_HOME": self.home})
+        self.env.start()
+
+    def tearDown(self):
+        self.env.stop()
+
+    def test_the_server_command(self):
+        argv = A.serve_argv("gpu-8gb", 13306)
+        self.assertEqual(argv[1:], ["-m", "benchwright", "-p", "gpu-8gb", "serve", "--port", "13306",
+                                    "--log", str(Path(self.home) / ".benchwright" / "serve.log")])
+        self.assertEqual(A.serve_argv("gpu-8gb", 13306, "Qwen3.6-35B-A3B-GGUF")[3:5], ["-m", "Qwen3.6-35B-A3B-GGUF"])
+
+    def test_macos_launch_agent(self):
+        with mock.patch.object(A, "platform", return_value="macos"):
+            A.enable("gpu-16gb", 13306)
+            p = Path(self.home) / "Library" / "LaunchAgents" / "ai.benchwright.serve.plist"
+            text = p.read_text(encoding="utf-8")
+            self.assertIn("<string>gpu-16gb</string>", text)
+            self.assertIn("<key>RunAtLoad</key><true/>", text)
+            self.assertEqual(A.enabled(), str(p))
+            with mock.patch("subprocess.run"):
+                self.assertEqual(A.disable(), [f"removed {p}"])
+            self.assertFalse(p.exists())
+
+    def test_linux_systemd_user_service(self):
+        with mock.patch.object(A, "platform", return_value="linux"), mock.patch.object(A, "_systemd", return_value=True), \
+                mock.patch("subprocess.run") as run:
+            A.enable("gpu-8gb", 13306)
+            unit = Path(self.home) / ".config" / "systemd" / "user" / "benchwright.service"
+            self.assertIn("ExecStart=", unit.read_text(encoding="utf-8"))
+            self.assertIn(["systemctl", "--user", "enable", "benchwright.service"], [c.args[0] for c in run.call_args_list])
+            A.disable()
+            self.assertFalse(unit.exists())
+
+    def test_linux_without_systemd_uses_xdg_autostart(self):
+        with mock.patch.object(A, "platform", return_value="linux"), mock.patch.object(A, "_systemd", return_value=False):
+            A.enable("gpu-8gb", 13306)
+            d = Path(self.home) / ".config" / "autostart" / "benchwright.desktop"
+            self.assertIn("Exec=", d.read_text(encoding="utf-8"))
+            A.disable()
+            self.assertFalse(d.exists())
+
+    def test_dry_run_writes_nothing(self):
+        with mock.patch.object(A, "platform", return_value="macos"):
+            A.enable("gpu-8gb", 13306, dry_run=True)
+        self.assertFalse((Path(self.home) / "Library").exists())
+
+
+class Install(unittest.TestCase):
+    def args(self, **kw):
+        base = dict(profile="gpu-8gb", model=None, target=None, port=13306, no_pull=True, dry_run=False, command=None)
+        base.update(kw)
+        return SimpleNamespace(**base)
+
+    def test_lemonade_not_running(self):
+        from benchwright.lemonade import LemonadeError
+        c = mock.Mock()
+        c.health.side_effect = LemonadeError(0, "connection refused")
+        with mock.patch.object(cli, "_client", return_value=c), mock.patch.object(A, "enable") as en:
+            self.assertEqual(cli.cmd_install(self.args()), 1)
+        en.assert_not_called()
+
+    def test_install_adds_the_entry_and_starts_it(self):
+        c = mock.Mock()
+        c.model_names.return_value = ["Qwen3.5-4B-GGUF", "benchwright.Benchwright"]
+        with mock.patch.object(cli, "_client", return_value=c), \
+                mock.patch.object(A, "enable", return_value="starts at log-in") as en, \
+                mock.patch.object(A, "start_service", return_value="started") as st:
+            self.assertEqual(cli.cmd_install(self.args(model="M")), 0)
+        en.assert_called_once_with("gpu-8gb", 13306, "M")
+        st.assert_called_once_with("gpu-8gb", 13306, "M")
+
+    def test_agent_target_skips_lemonade(self):
+        with mock.patch.object(cli, "_install_lemonade") as lem, mock.patch("benchwright.install.install", return_value=0):
+            cli.cmd_install(self.args(target=["claude"]))
+        lem.assert_not_called()
+
+
+class Serve(unittest.TestCase):
+    def test_steps_aside_when_one_is_running(self):
+        from benchwright import serve as S
+        with mock.patch.object(A, "running", return_value={"service": "benchwright"}), \
+                mock.patch.object(S, "Server") as srv:
+            self.assertEqual(S.serve("gpu-8gb", port=13399, do_register=False), 0)
+        srv.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
