@@ -19,6 +19,7 @@ Benchwright lives in Lemonade's model list. Install it once, and every time you 
 $ pip install "benchwright[all] @ https://github.com/ungabungamd-pixel/benchwright/archive/main.zip"
 $ benchwright install
 ok    Qwen3.5-4B-GGUF
+ok    3D toolkit (CadQuery)
 ok    starts at log-in
 ok    benchwright.Benchwright is in Lemonade's model list
 ```
@@ -56,7 +57,8 @@ calculations, every stated requirement met, with the render, parts list, build b
    benchwright install
    ```
 
-   This picks the profile that fits your GPU, downloads its models into Lemonade (the first time only), adds
+   This picks the profile that fits your GPU, downloads its models into Lemonade (the first time only), installs
+   the 3D toolkit (CadQuery) the parts are drawn with if it is not there yet, adds
    **benchwright.Benchwright** to Lemonade's model list, and starts Benchwright in the background with your computer
    from now on. No window stays open.
 
@@ -302,7 +304,7 @@ Trace:
 | `benchwright profiles` | lists the profiles, each role's model, and the `auto` pick |
 | `benchwright doctor [--fix]` | checks Lemonade and the profile's models, and pulls missing ones |
 | `benchwright router install\|test` | registers the profile's router in Lemonade, or previews a routing decision |
-| `benchwright install` | puts benchwright.Benchwright in Lemonade's model list, started at every log-in |
+| `benchwright install` | puts benchwright.Benchwright in Lemonade's model list, started at every log-in, and installs the 3D toolkit (CadQuery) if it is missing (`--no-cad` skips it) |
 | `benchwright uninstall` | takes it off Lemonade's list and stops starting it at log-in |
 | `benchwright install --target claude` | adds the MCP server to a coding agent: `claude`, `opencode`, `codex`, `junie`, or `print` |
 | `python demo/run_demo.py --mock` | runs the ask flow against a built-in mock server |
