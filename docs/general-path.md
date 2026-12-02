@@ -232,7 +232,7 @@ The bill names each part by its product name, without the compatibility tail sho
 `parts.md` is written for someone building their first project. Each part says what it does in one plain sentence
 for its kind of part (`rules/roles.json`, `does`) and what it does in this build, who makes it, and why this one: the
 number it was sized for and up to three specs in plain words with units (`plain.py`), each with why and where the
-listing states it. The option to choose and shipping are their own lines. A part no listing proves says in plain
+listing states it. The option to choose, shipping and the shop are their own lines: a part bought at another shop than Amazon says it saved more than $10 there or Amazon's delivery was over two weeks (`rules/shops.json`), and one bought at Amazon though a small store was cheaper says by how much. A part no listing proves says in plain
 words what to look for. What the build needs to be used comes from `rules/needs.json`: parts bought live and listed
 under "to run it" (the USB cable that fits the board's own socket, pin headers for a board sold without them), and
 the tools for the bench (a printer for the printed parts, a soldering iron, a screwdriver).
