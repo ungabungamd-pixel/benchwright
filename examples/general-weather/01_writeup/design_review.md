@@ -1,6 +1,6 @@
 # Design review: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
 
-**Status: verified.** 7 of 7 requirements met; cost to build $27.13.
+**Status: verified.** 7 of 7 requirements met; cost to build $52.51.
 
 ## Sign-off
 
@@ -23,14 +23,13 @@ measures what the request names
 
 | Part | Bought | Proof |
 |---|---|---|
-| sensor | BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure | measures temperature, humidity, pressure; measures humidity, pressure, temperature |
+| sensor | BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Ba | measures temperature, humidity, pressure; measures humidity, pressure, temperature |
 
-Stages: sizing pass, parts warn, electrical pass, mechanical warn.
+Stages: sizing pass, parts warn, electrical pass.
 
 Findings:
 
 - parts: sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
-- mechanical: REV-VISION: vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.
 
 ### frame or structure (structure)
 
@@ -42,20 +41,18 @@ Stages: no check applies to it on its own (its printed parts are checked with th
 
 reads the inputs and drives the outputs; runs the firmware
 
-Sized for: pins needed 2; adc needed 0; controller Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GHz Wi-Fi & Bluetooth 5 (No Headers) (RobotShop USA (Shop)); logic v 3.3.
+Sized for: pins needed 2; adc needed 0; controller ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon); logic v 3.3.
 
 | Part | Bought | Proof |
 |---|---|---|
-| controller board | Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160MHz, 2.4GH | 9 GPIO, 3 ADC, Wi-Fi |
-| USB cable | USB C to USB A 3.1 Gen 2 Data Cable, 3ft, 1-Pack, Black (Amazon) | connector usb-c |
-| header | Yellow 40Pin 1x40P Male Pin Header Strip Connector Row 2.54mm AT (Aide | has header |
+| controller board | ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + B | 10 GPIO, 4 ADC, Wi-Fi |
 
 Stages: sizing pass, parts warn, electrical warn.
 
 Findings:
 
 - parts: controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
-- electrical: ERC-SUPPLY-RANGE: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page
+- electrical: ERC-SUPPLY-RANGE: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no supply voltage; it is wired to the 5 V rail: check its page
 
 ### power (power)
 
@@ -65,15 +62,16 @@ Sized for: peak w 0.605; duty 0.0133333; avg ma 3.4667; runtime h 230.8.
 
 | Part | Bought | Proof |
 |---|---|---|
-| battery | 3.7V 102050 1000mAh Lithium Polymer Battery (YDL Battery (Shop)) | capacity mah 1000.0; dims mm 10.0, 20.0, 52.0; 230.8 h against 168 h x 1.25 |
-| charger | TP4056 USB-C 1A Li-Ion Charger & Protection Board (DIY500AMP.COM (Shop | has protection |
-| 5 V boost | Mini Dc-Dc 1.2A 3V 3.3V 3.7V 4.5V To 5V 9V 12V Step-Up Current Mode Pw | dims mm 20.5, 10.16, 5.6; boost, 1.2 A, 5 V out |
+| battery | 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amaz | capacity mah 1000.0; dims mm 7.8, 30.0, 40.0; 230.8 h against 168 h x 1.25 |
+| charger | HiLetgo 3pcs TP4056 Type-c USB 5V 1A 18650 Lithium Battery Charger Mod | has protection |
+| 5 V boost | AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost | dims mm 30.0, 17.0, 6.0; boost, 2.0 A x 0.8 against 0.12 A, 5-28 V adjustable, set to 5 V out |
+| USB cable | JXMOX USB Type C Cable,USB A to USB C 3A Fast Charging 3.3ft 2-Pack Br | connector usb-c |
 
 Stages: sizing pass, parts pass, electrical warn.
 
 Findings:
 
-- electrical: ERC-RAIL-CURRENT: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak
+- electrical: ERC-RAIL-CURRENT: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: maximum discharge current not stated; the build draws 0.12 A at its peak
 
 ### electronics enclosure (enclosure)
 
@@ -85,9 +83,9 @@ Stages: no check applies to it on its own (its printed parts are checked with th
 
 Each one is a reviewer's question: confirm it or give the real value and design again.
 
-- sensor active ma = 1.5 mA: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: its listing states no active ma; small digital sensor boards draw about a milliamp measuring
-- controller active ma = 120 mA: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
-- controller sleep ua = 150 A: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- sensor active ma = 1.5 mA: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H: its listing states no active ma; small digital sensor boards draw about a milliamp measuring
+- controller active ma = 120 mA: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
+- controller sleep ua = 150 A: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
 - awake s per reading = 4.0 s: time awake per reading: wake, read, join Wi-Fi and send (a Wi-Fi join takes 1 to 3 s)
 - wifi tx avg ma = 120 mA: average extra current while the radio joins and sends (ESP32-class datasheets give 100 to 350 mA peaks)
 - regulator quiescent ua = 100 uA: the board's voltage regulator and power LED while asleep; development boards vary widely
@@ -97,8 +95,8 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 ## Open items
 
 - [ ] sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
-- [ ] REV-VISION: vision model scored the renders 2/10: The white cylindrical sensor housing has no visible mounting holes or attachment points to the blue enclosure, making assembly impossible.; The blue enclosure lid is shown floating without any corresponding mounting holes or clips to secure it to the base.; The black rectangular component inside the blue box has no visible connection points (pins, wires, or slots) to interface with the electronics.; The white sensor housing appears to be a single solid piece with no ventilation slots or openings for the sensors to function.; The overall design lacks a clear structural relationship between the two main components, suggesting they are not designed to fit together.
 - [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
-- [ ] ERC-SUPPLY-RANGE: Waveshare ESP32-C3 Mini Dev Board, Based on ESP32-C3FN4, 160: its listing states no supply voltage; it is wired to the 5 V rail: check its page
-- [ ] ERC-RAIL-CURRENT: 3.7V 102050 1000mAh Lithium Polymer Battery (YDL B: maximum discharge current not stated; the build draws 0.12 A at its peak
+- [ ] ERC-SUPPLY-RANGE: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no supply voltage; it is wired to the 5 V rail: check its page
+- [ ] ERC-RAIL-CURRENT: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: maximum discharge current not stated; the build draws 0.12 A at its peak
+- [ ] REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue box, making assembly impossible.; The blue box appears to be a simple enclosure with no defined internal structure for mounting the white sensor or battery, leading to a floating component.; The black rectangular object inside the blue box (likely a battery) has no visible securing mechanism, risking it falling out during transport or vibration.; The white sensor housing lacks any weatherproofing features like a gasket or seal, which is critical for a weather station exposed to elements.; The overall design lacks a clear assembly sequence or orientation guide, making it difficult to put together without trial and error.
 - [ ] compile not run: arduino-cli is not installed

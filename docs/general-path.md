@@ -96,11 +96,32 @@ rules. The model's contribution is recorded call by call in `07_calculations/mod
 
 ## Blocks
 
-`structure`, `enclosure`, `controller`, `power`, `rotary_axis`, `linear_axis`, `wheel_drive`, `positioner`,
-`sensing`, `weighing`, `imaging`, `illumination`, `display`, `user_input`, `alert`, `timekeeping`, `storage`,
-`fluid_pump`, `heater`, `fan`, `elastic_launcher`, `ammo`, `lift`, `navigation`, `radio_link`, `fpv_video`, `grip`,
+`structure`, `enclosure`, `controller`, `power`, `rotary_axis`, `linear_axis`, `wheel_drive`, `arm`, `positioner`,
+`sensing`, `weighing`, `imaging`, `illumination`, `display`, `user_input`, `alert`, `audio`, `haptic`,
+`timekeeping`, `storage`, `fluid_pump`, `valve`, `relay`, `heater`, `fan`, `conveyor`, `blinds`, `electromagnet`,
+`linear_actuator`, `solenoid`, `elastic_launcher`, `ammo`, `lift`, `navigation`, `radio_link`, `fpv_video`, `grip`,
 `fixings`.
-Each is defined in `blocks.py` and sized in `select.py` (`SIZERS`; lift in `lift.py`).
+Each is defined in `blocks.py` and sized in `select.py` (`SIZERS`; lift in `lift.py`). A block can name blocks it
+`replaces` (an arm does the lifting a "lift a 200 g ..." would otherwise call a linear actuator for; a relay switches
+the user's own heater, so no heater is bought) and words it `covers` (a planner's "joint_motor_1" is part of the arm).
+
+Which projects each block serves, most common first:
+
+| Projects | Blocks |
+|---|---|
+| robot cars, line followers, obstacle avoiders, self-balancing robots | `wheel_drive`, `sensing` |
+| smart home: lamps, appliances, garage doors, thermostats for a heater you own | `relay`, `sensing` |
+| plant watering, cocktail machines (one pump per liquid), sprinklers on a tap or hose | `fluid_pump`, `valve` |
+| locks, flaps, pan-tilt mounts (two servos), robotic hands (a servo per finger), sorting flaps | `positioner` |
+| robot arms | `arm`, `grip` |
+| plotters, drawbots, CNC (two or three belt axes), camera sliders | `linear_axis` |
+| turntables, feeders, scanners | `rotary_axis` |
+| motorized blinds and curtains | `blinds` |
+| conveyor belts and sorters | `conveyor`, `sensing`, `positioner` |
+| music players, talking doorbells, sound effects | `audio` |
+| wearables and notifiers | `haptic` |
+| magnetic pick-up | `electromagnet` |
+| drones | `lift`, `navigation`, `radio_link`, `fpv_video`, `grip` |
 
 | Block | How it is sized | Calculators |
 |---|---|---|
@@ -117,10 +138,19 @@ Each is defined in `blocks.py` and sized in `select.py` (`SIZERS`; lift in `lift
 | radio_link | a receiver the flight controller reads over a serial link, and a handheld transmitter on the same protocol | |
 | fpv_video | an FPV camera, a video transmitter and goggles on one video system (`rules/fpv.json`: the one the request names, else analog, whose parts all work together on 5.8 GHz); each listing must state it, and the transmitter must run from the flight pack or 5 V (`ERC-VTX-POWER`) | |
 | grip | jaw force to hold the object by friction through the build's acceleration, then the servo torque at the jaw arm | `machine_elements.friction_grip_force` |
+| arm | joints sized from the tip in, arm straight out: each lifting joint holds the payload, the gripper, every servo beyond it at its stated mass and the links; torque x 2; the base by the arm's inertia and its bearing's friction | `power_motors.robot_arm_joint_torque`, `dynamics_vibration.torque_from_force` |
+| positioner | servo torque at the arm length, x 2; one servo per axis (pan-tilt: two) or per finger | `power_motors.robot_arm_joint_torque` |
+| relay | the appliance's watts (the request's, or `rules/loads.json`) at the mains voltage, x 1.25 for a steady load or x 2 for a motor or lamp's switch-on surge; a garage door opener's button is a dry contact | |
+| valve | a normally closed solenoid valve, so the line shuts without power, on a MOSFET board with a flyback diode | |
+| audio | an MP3 board with its amplifier, a speaker within its output, a card for the files | |
+| haptic | a coin vibration motor on a MOSFET board | |
+| conveyor | roller torque for the load sliding on the bed, roller speed for the belt speed; a gearmotor at 40 % of stall and 70 % of no-load speed, and an H-bridge | `dynamics_vibration.torque_from_force` |
+| blinds | the blind's weight on the roller (a tilt rod: the rod alone), x 2; the speed that opens the window in the time set; a gearmotor and an H-bridge | `dynamics_vibration.torque_from_force` |
+| electromagnet | holding force above the steel's weight x 3 (a rated force is on thick flat steel) | |
 | structure | section thickness from the bending moment at the load, against the filament's strength over the safety factor; stands sized against tipping | `mechanics_solids.section_rectangle`, `mechanics_solids.bending_stress`, `materials.filament_properties`, `dynamics_vibration.tip_over_stability` |
 | fixings | withdrawal of the top screw against the bracket's pull-out | learned `wood_screw_withdrawal_nds` |
 | controller | GPIO, ADC, buses, Wi-Fi or Bluetooth, a camera port; parts that drive 5 V back need a 5 V board or a level shifter; a Linux board is refused for a battery build | board pinouts in `electrical.py` |
-| power | wall supply for the peak draw x 1.25, or the cheapest battery whose runtime at the average current (duty cycle, sleep currents, regulator) beats the runtime asked x 1.25 | `power_motors.battery_runtime` |
+| power | wall supply for the peak draw x 1.25, or the cheapest battery whose runtime at the average current (duty cycle, sleep currents, regulator) beats the runtime asked x 1.25, and whose rated current, derated, covers the peak; motors on 5 V past what a board's USB passes get their own 5 V supply, wired through a screw terminal past a barrel jack's 2.5 A | `power_motors.battery_runtime` |
 
 ## The lift block
 

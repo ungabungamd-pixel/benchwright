@@ -375,11 +375,12 @@ class Picker:
         passing = []
         for L, d, rows in rows_by:
             failed = [f"{r['req']}: {r['value']}" for r in rows if r["must"] and not r["ok"]]
-            usable = L.price_usd is not None and L.in_stock is not False and \
+            gone = bool(re.search(r"\bdiscontinued\b|\bno longer (?:available|sold|made)\b", L.title or "", re.I))
+            usable = L.price_usd is not None and L.in_stock is not False and not gone and \
                 not any(c for c in (d.get("condition") or []) if c not in ("new",))
             if not failed and not usable:
                 failed.append("no price" if L.price_usd is None else "out of stock" if L.in_stock is False
-                              else "not sold new")
+                              else "discontinued" if gone else "not sold new")
             screened.append({"shop": L.shop, "title": L.title, "url": L.url, "price": L.price_usd,
                              "ok": not failed, "failed": failed})
             if not failed:

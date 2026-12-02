@@ -288,6 +288,186 @@
    "price": 4.99,
    "shop": "Shelf A",
    "description": "Pitch: 5.08 mm. Rated: 300V 16A."
+  },
+  {
+   "title": "5V Relay Module 1 Channel 10A 250VAC High Low Level Trigger with Optocoupler",
+   "price": 5.99,
+   "shop": "Shelf A",
+   "description": "Contact rating: 10A 250VAC / 10A 30VDC. Coil voltage: 5V. Trigger: high or low level, 3.3V compatible."
+  },
+  {
+   "title": "30A Relay Module 1 Channel 5V High Power",
+   "price": 8.99,
+   "shop": "Shelf B",
+   "description": "Contact rating: 30A 250VAC. Coil voltage: 5V."
+  },
+  {
+   "title": "12V Solenoid Valve 1/2 inch Normally Closed Brass Water",
+   "price": 9.99,
+   "shop": "Shelf A",
+   "description": "Voltage: 12V DC. Current: 0.5A. Normally closed. Pressure: 0.02-0.8 MPa."
+  },
+  {
+   "title": "DFPlayer Mini MP3 Player Module Micro SD UART",
+   "price": 3.49,
+   "shop": "Shelf B",
+   "description": "Supply voltage: 3.2-5V. Interface: UART serial. Built-in 3W amplifier for a 4-8 ohm speaker."
+  },
+  {
+   "title": "3W 4 Ohm Speaker 40mm Full Range 2 pcs",
+   "price": 5.49,
+   "shop": "Shelf A",
+   "description": "Power: 3W. Impedance: 4 ohm. Diameter: 40 mm."
+  },
+  {
+   "title": "16GB Micro SD Card Class 10",
+   "price": 5.99,
+   "shop": "Shelf B",
+   "description": "Capacity: 16GB microSDHC."
+  },
+  {
+   "title": "10mm Coin Vibration Motor 3V 10 pcs",
+   "price": 4.99,
+   "shop": "Shelf A",
+   "description": "Rated voltage: 3V DC. Rated current: 80mA. Diameter: 10 mm."
+  },
+  {
+   "title": "MAX4466 Microphone Amplifier Sound Sensor Module",
+   "price": 3.99,
+   "shop": "Shelf B",
+   "description": "Supply voltage: 2.4-5V. Analog output. Electret microphone with adjustable gain."
+  },
+  {
+   "title": "TCS34725 RGB Color Sensor Module I2C",
+   "price": 7.99,
+   "shop": "Shelf A",
+   "description": "Supply voltage: 3.3-5V. Interface: I2C. Color recognition sensor with IR filter."
+  },
+  {
+   "title": "Mini DC Water Pump 5V Submersible 1.2L/min 1m head",
+   "price": 2.99,
+   "shop": "Shelf B",
+   "description": "Voltage: 3-5V DC. Current: 0.2A. Flow: 1.2 L/min. Max head: 1 m."
+  },
+  {
+   "title": "5V 4A Power Supply Adapter 5.5x2.1mm DC Plug",
+   "price": 9.49,
+   "shop": "Shelf A",
+   "description": "Output: 5V DC 4A. Plug: 5.5 x 2.1 mm barrel, center positive."
+  },
+  {
+   "title": "JGA25-370 DC Gear Motor 12V 30RPM High Torque",
+   "price": 11.99,
+   "shop": "Shelf B",
+   "description": "Rated voltage: 12V. No-load speed: 30 RPM. Stall torque: 8 kg.cm. Stall current: 1.2A. Shaft: 4 mm D."
+  },
+  {
+   "title": "12V Electromagnet 2.5KG Holding Force 20mm Lifting Solenoid",
+   "price": 6.99,
+   "shop": "Shelf A",
+   "description": "Holding force: 25N. Voltage: 12V DC. Current: 0.2A. Diameter: 20 mm."
+  },
+  {
+   "title": "2020 V-Slot Aluminum Extrusion 500mm Linear Rail",
+   "price": 8.99,
+   "shop": "Shelf A",
+   "description": "Profile: 2020 V-slot. Length: 500 mm."
+  },
+  {
+   "title": "V-Slot Wheel Kit with Bearings Delrin 10 pcs",
+   "price": 9.99,
+   "shop": "Shelf B",
+   "description": "Delrin V-slot wheels with 625ZZ bearings, spacers and nuts."
+  },
+  {
+   "title": "Eccentric Spacer 6mm for V-Slot 10 pcs",
+   "price": 4.99,
+   "shop": "Shelf A",
+   "description": "Eccentric spacer, 6 mm, for V-slot wheels."
+  },
+  {
+   "title": "GT2 Timing Belt 6mm Width 5m",
+   "price": 7.99,
+   "shop": "Shelf B",
+   "description": "Profile: GT2, 2 mm pitch. Width: 6mm. Length: 5m."
+  },
+  {
+   "title": "GT2 Pulley 20 Teeth 5mm Bore for 6mm Belt 5 pcs",
+   "price": 6.49,
+   "shop": "Shelf A",
+   "description": "GT2 timing pulley, 20 teeth, bore 5 mm, belt width 6 mm."
+  },
+  {
+   "title": "GT2 Idler Pulley 20 Teeth 5mm Bore with Bearing 5 pcs",
+   "price": 5.99,
+   "shop": "Shelf B",
+   "description": "GT2 idler pulley with bearing for 6mm belt."
+  },
+  {
+   "title": "12V 5A Power Supply Adapter 5.5x2.1mm 60W",
+   "price": 12.49,
+   "shop": "Shelf B",
+   "description": "Output: 12V DC 5A. Plug: 5.5 x 2.1 mm barrel."
+  },
+  {
+   "title": "JGA25-370 DC Gear Motor 12V 100RPM",
+   "price": 12.49,
+   "shop": "Shelf A",
+   "description": "Rated voltage: 12V. No-load speed: 100 RPM. Stall torque: 4 kg.cm. Stall current: 1.2A."
+  },
+  {
+   "title": "TT DC Gear Motor 3-6V 1:48 200RPM Dual Shaft 4 pcs",
+   "price": 7.99,
+   "shop": "Shelf B",
+   "description": "Voltage: 3-6V. No-load speed: 200 RPM at 6V. Stall torque: 0.8 kg.cm. Stall current: 1A."
+  },
+  {
+   "title": "BH1750 Light Intensity Sensor Module I2C Lux",
+   "price": 2.99,
+   "shop": "Shelf A",
+   "description": "Ambient light sensor, 1-65535 lux. Interface: I2C. Supply voltage: 3-5V."
+  },
+  {
+   "title": "TB6612FNG Dual DC Motor Driver Module 1.2A",
+   "price": 4.49,
+   "shop": "Shelf A",
+   "description": "Dual H-bridge DC motor driver. Continuous current: 1.2A per channel, peak 3.2A. Motor voltage: 4.5-13.5V."
+  },
+  {
+   "title": "65mm Robot Wheel for TT Gear Motor 4 pcs",
+   "price": 6.99,
+   "shop": "Shelf B",
+   "description": "Diameter: 65 mm rubber tyre, fits TT motor D shaft."
+  },
+  {
+   "title": "JGA25-370 DC Gear Motor 12V 60RPM 10kg.cm",
+   "price": 12.99,
+   "shop": "Shelf B",
+   "description": "Rated voltage: 12V. No-load speed: 60 RPM. Stall torque: 10 kg.cm. Stall current: 1.5A."
+  },
+  {
+   "title": "JGA25-370 DC Gear Motor 6V 280RPM with Encoder",
+   "price": 13.99,
+   "shop": "Shelf A",
+   "description": "Rated voltage: 6V. No-load speed: 280 RPM. Stall torque: 2.4 kg.cm. Stall current: 1.8A. Hall encoder."
+  },
+  {
+   "title": "18650 Rechargeable Battery 3.7V 3000mAh 15A High Drain Li-ion 2 pcs",
+   "price": 12.99,
+   "shop": "Shelf A",
+   "description": "Nominal voltage: 3.7V. Capacity: 3000mAh. Max continuous discharge: 15A. Chemistry: Li-ion."
+  },
+  {
+   "title": "18650 Battery Holder 1 Slot with Leads 4 pcs",
+   "price": 4.99,
+   "shop": "Shelf B",
+   "description": "Holds one 18650 cell. Wire leads."
+  },
+  {
+   "title": "XL6009 DC-DC Boost Converter Step Up Module 4A",
+   "price": 3.99,
+   "shop": "Shelf B",
+   "description": "Input: 3-32V. Output: 5-35V adjustable. Output current: 4A max."
   }
  ]
 }

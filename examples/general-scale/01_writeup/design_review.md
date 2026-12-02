@@ -1,6 +1,6 @@
 # Design review: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display
 
-**Status: verified.** 8 of 8 requirements met; cost to build $40.56.
+**Status: verified.** 8 of 8 requirements met; cost to build $37.59.
 
 ## Sign-off
 
@@ -86,7 +86,7 @@ Sized for: peak w 0.673; supply draw a 0.141.
 
 | Part | Bought | Proof |
 |---|---|---|
-| USB supply | Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable (Roklan | output v 5.0; output a 3.0; 5 V 3 A x 0.8 against 0.14 A |
+| USB supply | RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/E | output v 5.0; output a 3.0; power plug usb-c; 5 V 3 A x 0.8 against 0.14 A |
 
 Stages: sizing pass, parts pass, electrical pass.
 
@@ -106,6 +106,7 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - display active ma = 20 mA: 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board
 - controller active ma = 120 mA: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
 - controller sleep ua = 150 A: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- usb board ma = 500.0 mA: a development board's USB input passes about 500 mA through its fuse and diode; motors past that take their own 5 V supply
 - platform mm = 180.0 mm: a 180 mm square pan fits a mixing bowl
 
 ## Open items

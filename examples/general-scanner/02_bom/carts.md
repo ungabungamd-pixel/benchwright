@@ -16,7 +16,7 @@ The shop page each price was read from. Benchwright does not sign in or buy: ope
 | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon) | 1 | $5.79 | https://www.amazon.com/dp/B0FJF32Q87 |
 | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon) | 1 | $7.98 | https://www.amazon.com/dp/B0GHRPDKHW |
 | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | 1 | $4.96 | https://zpaxo.com/products/gy-530-vl53l0x-tof-laser-ranging-sensor-module-2?variant=54257706533174&_gsid=FR5WVAYD7FwC&utm_source=shopify&utm_medium=catalog |
-| uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon) | 1 | $6.39 | https://www.amazon.com/dp/B07PHYNRNT |
+| uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | 1 | $6.49 | https://www.amazon.com/dp/B008DGA9UY |
 | Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255) | 1 | $5.95 | https://www.adafruit.com/product/4255 |
 | M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076) | 1 | $2.38 | https://www.pololu.com/product/1076/specs |
 | M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696) | 1 | $2.38 | https://www.pololu.com/product/2696/specs |

@@ -4,7 +4,7 @@ Request: *a 3D scanner for small objects*
 
 ## What came out
 
-- Cost: $104.37, the cheapest design found that does the job (no budget given)
+- Cost: $104.47, the cheapest design found that does the job (no budget given)
 - Requirements: 6 of 6 met
 - Checks: 38 of 44 pass
 - Calculations: 34 engcalc calculations
@@ -43,7 +43,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/3D_scanning (cache, 202
 | power | DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon) |  | the supply plugs in here; Amazon, for one cart: Firgelli Robots (Shop) was $5.29 less (under $10) |
 | power | 5 V regulator | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon) |  | 5 V for the logic from the 12 V supply |
 | laser_sensor | sensor | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | the cheapest sensor that covers the quantity, range and accuracy | measures distance |
-| start_button | buttons | uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon) | one per action | 2 push buttons; 2 used |
+| start_button | buttons | uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | one per action | 2 push buttons; 2 used |
 
 ## Requirements traceability
 
@@ -56,7 +56,7 @@ Every stated requirement is a must-pass rule.
 | FUNC-FRAME-OR-STRUCTURE | Function: frame or structure | carries the loads and holds the other parts where they work | printed parts that pass their strength and print checks | structure | printed camera arm and column | PASS |
 | FUNC-LIGHTING | Function: lighting | lights the subject or the room | a part that does it, passing its checks | illumination | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon) | PASS |
 | FUNC-LASER_SENSOR | Function: laser_sensor | measures the distance to the object's surface to calculate depth for each pixel. | a part that does it, passing its checks | sensing | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | PASS |
-| FUNC-START_BUTTON | Function: start_button | lets the user start, stop, or zero the scanning process. | a part that does it, passing its checks | user_input | uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon) | PASS |
+| FUNC-START_BUTTON | Function: start_button | lets the user start, stop, or zero the scanning process. | a part that does it, passing its checks | user_input | uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | PASS |
 
 ## Key numbers
 

@@ -81,6 +81,52 @@ class BreakdownTest(unittest.TestCase):
         self.assertIsNone(arm_joints("a robot arm"))
 
 
+class BlockWordsTest(unittest.TestCase):
+    """Each popular project's words call for the blocks that build it, and only those."""
+    def blocks(self, text):
+        s, _ = build_spec(text)
+        return {i["block"] for i in rule_breakdown(s)}
+
+    def test_switching_and_water(self):
+        self.assertIn("relay", self.blocks("a relay box that turns my desk lamp on and off over wifi"))
+        self.assertNotIn("rotary_axis", self.blocks("a relay box that turns my desk lamp on and off over wifi"))
+        b = self.blocks("a thermostat that turns my space heater on when the room is cold")
+        self.assertTrue({"relay", "sensing"} <= b and "heater" not in b, b)     # the heater is the user's own
+        self.assertIn("relay", self.blocks("a garage door opener I can trigger from my phone"))
+        b = self.blocks("a smart sprinkler that opens a water valve on a schedule")
+        self.assertIn("valve", b)
+        self.assertNotIn("fluid_pump", b)                    # the line is under pressure already
+        self.assertIn("fan", self.blocks("a fan that turns on when the room gets hot"))
+
+    def test_sound_touch_and_sensing(self):
+        self.assertIn("audio", self.blocks("a music player with a speaker and buttons"))
+        b = self.blocks("a vibrating wristband that buzzes when my phone rings")
+        self.assertIn("haptic", b)
+        self.assertNotIn("alert", b)
+        self.assertIn("sensing", self.blocks("an RGB LED strip that changes color with music"))
+        self.assertIn("sensing", self.blocks("a conveyor belt that sorts candies by color"))
+        b = self.blocks("a pan tilt camera mount I can aim from my phone")
+        self.assertIn("positioner", b)
+        self.assertFalse({"sensing", "imaging"} & b, b)      # "tilt" is an axis; the camera is the user's
+
+    def test_machines(self):
+        b = self.blocks("a pen plotter that draws on A4 paper")
+        self.assertTrue({"linear_axis", "positioner"} <= b, b)          # two belt axes and a pen lift
+        b = self.blocks("a conveyor belt that sorts candies by color")
+        self.assertTrue({"conveyor", "sensing", "positioner"} <= b, b)  # belt, color sensor, a flap that sorts
+        b = self.blocks("an electromagnet that picks up steel screws")
+        self.assertIn("electromagnet", b)
+        self.assertNotIn("grip", b)
+        b = self.blocks("motorized blinds that open at sunrise")
+        self.assertTrue({"blinds", "sensing"} <= b and "rotary_axis" not in b, b)
+        self.assertIn("sensing", self.blocks("a self-balancing robot on two wheels"))
+
+    def test_flags_are_whole_words(self):
+        self.assertNotIn("bluetooth", parse_rules("a bubble machine")[1])
+        self.assertNotIn("bluetooth", parse_rules("a rotating display turntable")[1])
+        self.assertIn("app", parse_rules("a wristband that buzzes when my phone rings")[1])
+
+
 def _subs(d):
     """Sub-assemblies of a finished design with their block type (design.json keeps them by name)."""
     return [{"block": b["block"], "numbers": d.numbers["subassemblies"].get(b["name"], {})}
@@ -189,6 +235,45 @@ class GeneralRunTest(_ShelfCase):
             reqs = {r["id"]: r for r in d.numbers["requirements"]}
             self.assertTrue(reqs["REQ-LOAD"]["ok"] and reqs["REQ-REACH"]["ok"], reqs)
             self.assertNotIn("REQ-RANGE", reqs)
+
+    def test_popular_actuator_blocks(self):
+        cases = {
+            "a thermostat that turns my space heater on when the room is cold": ("relay module", "30A"),
+            "a garage door opener I can trigger from my phone": ("relay module", "Relay"),
+            "a smart sprinkler that opens a water valve on a schedule": ("solenoid valve", "Normally Closed"),
+            "a music player with a speaker and buttons": ("MP3 player", "DFPlayer"),
+            "a vibrating wristband that buzzes when my phone rings": ("vibration motor", "Coin"),
+            "a cocktail machine with 4 pumps": ("pump", "Pump"),
+            "a pan tilt camera mount I can aim from my phone": ("servo", "Servo"),
+            "a pen plotter that draws on A4 paper": ("pulley", "GT2 Pulley"),
+            "a conveyor belt that sorts candies by color": ("gear motor", "Gear Motor"),
+            "an electromagnet that picks up steel screws": ("electromagnet", "Electromagnet"),
+            "a robotic hand with 5 fingers": ("servo", "Servo"),
+            "motorized blinds that open at sunrise": ("gear motor", "60RPM"),
+            "a self-balancing robot on two wheels": ("charger", "TP4056"),
+        }
+        for text, (ref, word) in cases.items():
+            with self.subTest(text), tempfile.TemporaryDirectory() as tmp:
+                d, _, _ = self.run_one(text, tmp)
+                parts = {b.ref: b for b in d.bom}
+                self.assertIn(word, parts[ref].name)
+                self.assertTrue(d.numbers["verification"]["verified"], [c.message for c in d.failed])
+                if "heater" in text:                         # 1500 W at 120 V, x 1.25 continuous
+                    n = next(x["numbers"] for x in _subs(d) if x["block"] == "relay")
+                    self.assertAlmostEqual(n["relay_need_a"], 15.62, places=1)
+                if "4 pumps" in text:
+                    self.assertEqual(parts["MOSFET switch"].qty, 4)     # one switch per pump
+                    self.assertIn("5.5x2.1", parts["wall supply"].name)  # four pumps: past a board's USB
+                if "plotter" in text:                        # X and Y: a motor, a driver and a belt each
+                    self.assertEqual((parts["motor"].qty, parts["motor driver"].qty, parts["belt"].qty), (2, 2, 2))
+                    self.assertNotIn("Idler", parts["pulley"].name)          # the drive pulley grips the shaft
+                if "fingers" in text:
+                    n = next(x["numbers"] for x in _subs(d) if x["block"] == "positioner")
+                    self.assertEqual(n["servos"], 5)
+                if "pan tilt" in text:
+                    self.assertNotIn("camera module", parts)
+                    n = next(x["numbers"] for x in _subs(d) if x["block"] == "positioner")
+                    self.assertEqual(n["servos"], 2)
 
     def test_weather_station_meets_runtime(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$40.56**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
+Cost to build: **$37.59**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -15,7 +15,7 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Capacity: **5 kg** (stated in the listing's description)
   - Sensitivity: **0.1, 1 mV/V** (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
-- **Choose:** the 1 option mV/V option on the page
+- **Choose:** the 1 mV/V option on the page
 
 ### Load-cell amplifier: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711…
 
@@ -47,14 +47,14 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Checked: 12 GPIO, 4 ADC
 - **Shipping:** not stated by the shop; added at checkout
 
-### USB supply: Raspberry Pi Power Supply 5V 3A 15W USB-C with 1.2m Long Cable
+### USB supply: RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options…
 
 - **What it does:** Turns mains power into 5 V for the build. Here: 5 V for everything.
-- **Buy:** 1 x $7.97 at Rokland (Shop), price read 2026-12-01: [product page](https://store.rokland.com/products/raspberry-pi-power-supply-5v-3a-15w-usb-c-with-1-2m-long-cable-for-raspberry-pi-4-model-b-1gb-2gb-4gb-8gb?variant=41352558346323&_gsid=NSt19f9CBURH&utm_source=shopify&utm_medium=catalog) · [checkout](https://store.rokland.com/buy/41352558346323:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=NSt19f9CBURH&_gsid=NSt19f9CBURH&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $5.00 at RAKwireless Store (Shop), price read 2026-12-01: [product page](https://store.rakwireless.com/products/power-supply-for-raspberry-pi-5v-3a-usb-c-with-1-2m-long-cable?variant=42467574939846&_gsid=NSt19f9CBURH&utm_source=shopify&utm_medium=catalog) · [checkout](https://store.rakwireless.com/buy/42467574939846:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=NSt19f9CBURH&_gsid=NSt19f9CBURH&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Checked: 5 V 3 A x 0.8 against 0.14 A
   - Output: **5 V** (stated in the listing's description)
-  - Output: **3 A** (stated in the listing's description)
+  - Output: **3 A** (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
 ## Tools you need (rules/needs.json)

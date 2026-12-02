@@ -1,6 +1,6 @@
 # Design review: a 3D scanner for small objects
 
-**Status: verified.** 6 of 6 requirements met; cost to build $104.37.
+**Status: verified.** 6 of 6 requirements met; cost to build $104.47.
 
 ## Sign-off
 
@@ -136,7 +136,7 @@ lets the user start, stop, or zero the scanning process.
 
 | Part | Bought | Proof |
 |---|---|---|
-| buttons | uxcell 20Pcs Grey Tactile Push Button Switch Cap 12x12mm (Amazon) | has tactile |
+| buttons | uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Ama | has tactile |
 
 Stages: parts pass.
 
