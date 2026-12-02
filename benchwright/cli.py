@@ -281,6 +281,10 @@ def _install_lemonade(a) -> int:
 def cmd_uninstall(a) -> int:
     from . import autostart
     from .serve import PROVIDER, _cli, lemonade_exe
+    if (autostart.running(a.port) or {}).get("busy") and not a.force:
+        print("Benchwright is working on a design right now. Run `benchwright uninstall` again when it is done, or "
+              "add --force to stop it anyway.")
+        return 1
     for line in autostart.disable():
         print(f"ok    {line}")
     print(f"ok    background server {autostart.stop_now(a.port)}")
@@ -458,6 +462,7 @@ def main(argv: list[str] | None = None) -> int:
     un = sub.add_parser("uninstall", help="take benchwright.Benchwright off Lemonade's list and stop starting it at "
                                           "log-in")
     un.add_argument("--port", type=int, default=13306)
+    un.add_argument("--force", action="store_true", help="stop it even while it is working on a design")
     un.set_defaults(fn=cmd_uninstall)
     bn = sub.add_parser("bench", help="switch the MCP tools on or off for every agent (off: the server shows no tools)")
     bn.add_argument("state", nargs="?", choices=["on", "off", "status"], default="status")

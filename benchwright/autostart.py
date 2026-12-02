@@ -257,6 +257,8 @@ def enabled() -> str | None:
 
 def start_service(profile: str, port: int, model: str | None = None) -> str:
     """Start it now the same way log-in will: through the service manager where there is one."""
+    if (running(port) or {}).get("busy"):          # never cut off a design someone is waiting for
+        return "is working on a design; the new settings apply when it next starts"
     if platform() == "macos" and _plist_path().exists():
         subprocess.run(["launchctl", "load", "-w", str(_plist_path())], capture_output=True)
     elif platform() == "linux" and _unit_path().exists():

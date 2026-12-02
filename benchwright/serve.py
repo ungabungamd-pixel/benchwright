@@ -196,6 +196,10 @@ def design(profile: Profile, request: str, q: queue.Queue, public: str) -> None:
             ev.finish(llm, d)
         q.put(("answer", summary(d, ledger, out, name, public, time.time() - t0, profile, request)))
     except Exception as e:                                       # the chat gets the reason; the server keeps running
+        import traceback
+        tb = traceback.format_exc()
+        (out / "error.txt").write_text(tb, encoding="utf-8")     # and the run folder and the log keep the details
+        sys.stderr.write(f"  design failed ({name}): {type(e).__name__}: {e}\n{tb}")
         q.put(("error", f"{type(e).__name__}: {e}"))
 
 
