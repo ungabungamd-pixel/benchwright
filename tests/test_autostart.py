@@ -87,6 +87,20 @@ class Stop(unittest.TestCase):
         run.assert_not_called()
         kill.assert_not_called()
 
+    def test_uninstall_leaves_a_running_design_alone(self):
+        with mock.patch.object(A, "running", return_value={"service": "benchwright", "busy": True}), \
+                mock.patch.object(A, "disable") as dis, mock.patch.object(A, "stop_now") as stop:
+            self.assertEqual(cli.cmd_uninstall(SimpleNamespace(port=13306, force=False, profile=None)), 1)
+        dis.assert_not_called()
+        stop.assert_not_called()
+
+    def test_install_does_not_restart_a_busy_server(self):
+        with mock.patch.object(A, "running", return_value={"service": "benchwright", "busy": True}), \
+                mock.patch("subprocess.run") as run, mock.patch("subprocess.Popen") as popen:
+            self.assertIn("working on a design", A.start_service("gpu-8gb", 13306))
+        run.assert_not_called()
+        popen.assert_not_called()
+
     def test_recognizes_the_server(self):
         self.assertTrue(A.is_benchwright_serve('"C:\\venv\\Scripts\\pythonw.exe" -m benchwright -p gpu-8gb serve '
                                                '--port 13306 --log "C:\\Users\\a\\.benchwright\\serve.log"'))
