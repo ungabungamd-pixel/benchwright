@@ -109,7 +109,8 @@ class Amazon:
     # ------------------------------------------------------------------------------------------- reads
     def search(self, query: str) -> list[dict]:
         """The search results page: one summary per result (no sponsored placements)."""
-        page = self._get(f"{BASE}/s?k={re.sub(r'\s+', '+', query.strip())}",
+        words = re.sub(r"\s+", "+", query.strip())        # outside the f-string: Python 3.11 allows no backslash there
+        page = self._get(f"{BASE}/s?k={words}",
                          "div[data-component-type='s-search-result']")
         out = []
         for c in page.query_selector_all("div[data-component-type='s-search-result']"):
