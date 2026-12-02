@@ -238,6 +238,11 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
                 notes.append(f"the model named {c['name']!r} ({c['block']}); it is a part of {part_of['name']!r} "
                              f"({part_of['block']}), bought there; left out")
                 continue
+            by = next((r for r in final if c["block"] in BK.BLOCKS[r["block"]].get("replaces", [])), None)
+            if by is not None:
+                notes.append(f"the model named {c['name']!r} ({c['block']}); {by['name']!r} ({by['block']}) does that "
+                             "job; left out")
+                continue
             if c["block"] == "imaging" and any(r["block"] == "fpv_video" for r in final) and \
                     not re.search(r"\bphoto|picture|image|scan|photogrammetry", spec.request.lower()):
                 notes.append(f"the model named {c['name']!r} (imaging); the FPV camera is the build's camera and the "

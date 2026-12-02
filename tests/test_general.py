@@ -26,12 +26,18 @@ class SpecTest(unittest.TestCase):
                          {"capacity_kg": 5.0, "resolution_g": 1.0})
         k = self.kinds("a WiFi weather station that logs temperature every 5 minutes and runs on battery for a week")
         self.assertEqual((k["interval_s"], k["runtime_h"]), (300.0, 168.0))
+        # an arm's reach is a reach, not a throw; a slingshot's still is
+        self.assertEqual(self.kinds("a robot arm that can lift a 200 g object at 30 cm reach"),
+                         {"load_kg": 0.2, "reach_mm": 300.0})
+        self.assertEqual(self.kinds("a slingshot that can reach 30 m"), {"range_m": 30.0})
 
     def test_titles_and_flags(self):
         self.assertEqual(title_of("a 3D scanner for small objects"), "3D scanner")
         self.assertEqual(title_of("I want a wall-mounted bike hook that holds 15 kg"), "wall-mounted bike hook")
         _, flags, _ = parse_rules("a phone stand")
         self.assertNotIn("alert", flags)                     # "phone" alone is not a request for alerts
+        self.assertNotIn("app", flags)
+        self.assertIn("app", parse_rules("a robot arm controlled from my phone")[1])
 
     def test_model_numbers_need_request_words(self):
         class M:
@@ -63,6 +69,16 @@ class BreakdownTest(unittest.TestCase):
         self.assertTrue({"sensing", "alert", "controller", "power", "enclosure"} <= set(b))
         self.assertEqual(self.blocks("a phone stand"), ["structure"])        # mechanical only: no electronics
         self.assertIn("structure", self.blocks("a desk lamp with a dimmer"))  # a lamp keeps its stand
+
+    def test_a_block_that_does_the_job_replaces_another(self):
+        from benchwright.design.general.select import arm_joints
+        b = self.blocks("a desktop robot arm with 4 joints and a gripper that can lift a 200 g object")
+        self.assertTrue({"arm", "grip", "controller", "power"} <= set(b), b)
+        self.assertNotIn("linear_actuator", b)               # "lift a" is the arm's own work
+        self.assertIn("linear_actuator", self.blocks("a box that lifts the lid with a linear actuator"))
+        self.assertEqual(arm_joints("a 6-DOF robotic arm"), 6)
+        self.assertEqual(arm_joints("an arm with four joints"), 4)
+        self.assertIsNone(arm_joints("a robot arm"))
 
 
 def _subs(d):
@@ -153,6 +169,26 @@ class GeneralRunTest(_ShelfCase):
             v = json.loads((Path(tmp) / "verification.json").read_text(encoding="utf-8"))
             self.assertFalse(v["verified"])                     # the parts stage fails for that sub-assembly
             self.assertTrue(any(row["parts"] == "fail" for row in v["table"].values()))
+
+    def test_robot_arm_sizes_each_joint_from_the_tip_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a robot arm with 4 joints and a gripper that can lift a 200 g object at 30 cm "
+                                   "reach, controlled from my phone", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "arm")
+            self.assertEqual((n["joints"], n["lifting_joints"], n["reach_mm"]), (4, 3, 300))
+            # each lifting joint carries everything beyond it: the need grows from the wrist to the shoulder
+            self.assertLess(n["wrist_torque_need_ncm"], n["elbow_torque_need_ncm"])
+            self.assertLess(n["elbow_torque_need_ncm"], n["shoulder_torque_need_ncm"])
+            # 200 g + a 55 g gripper servo at 300 mm, the other servos and the links, x 2: about 22 kg*cm
+            self.assertGreater(n["shoulder_torque_need_ncm"], 180)
+            parts = {b.ref: b.name for b in d.bom}
+            self.assertIn("25kg", parts["shoulder servo"])
+            self.assertIn("ESP32", parts["controller board"])   # the phone needs a radio
+            self.assertIn("10A", parts["wall supply"])          # five servos: past what a board's USB passes
+            self.assertIn("power terminal", parts)               # past a barrel jack's 2.5 A
+            reqs = {r["id"]: r for r in d.numbers["requirements"]}
+            self.assertTrue(reqs["REQ-LOAD"]["ok"] and reqs["REQ-REACH"]["ok"], reqs)
+            self.assertNotIn("REQ-RANGE", reqs)
 
     def test_weather_station_meets_runtime(self):
         with tempfile.TemporaryDirectory() as tmp:

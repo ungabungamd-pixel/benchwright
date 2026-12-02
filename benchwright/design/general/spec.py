@@ -23,6 +23,7 @@ KINDS = {
     "runtime_h":    ("h", ">=", "Battery runtime"),
     "interval_s":   ("s", "<=", "Reading interval"),
     "range_m":      ("m", ">=", "Range"),
+    "reach_mm":     ("mm", ">=", "Reach"),
     "speed_mps":    ("m/s", ">=", "Speed"),
     "ammo_mm":      ("mm", "==", "Ammunition size"),
     "max_mass_g":   ("g", "<=", "Mass"),
@@ -46,7 +47,7 @@ FLAGS = {
     "quiet": r"\bquiet|silent|silently\b",
     "wall": r"\bwall-?mount(?:ed)?|on the wall|on a wall|wall\b",
     "waterproof": r"\bwaterproof|submersible|underwater\b",
-    "app": r"\bapp\b|smartphone",
+    "app": r"\bapp\b|smartphone|(?:from|with|on|via|over|using|by|through) (?:my|a|your|the|their) (?:smart)?phones?\b",
     "automatic": r"\bautomatic(?:ally)?|auto\b|by itself|scheduled?\b",
     "standalone": r"\bstandalone|stand-alone|without a (?:pc|computer)\b",
 }
@@ -214,6 +215,8 @@ def _kinds_in(q: tuple, t: str, c: str, last: bool) -> list[str]:
             out.append("object_mm")
         if re.search(r"travel|slide|rail|stroke|long|length|track", c):
             out.append("travel_mm")
+        if re.search(r"\breach", c) and re.search(r"\barms?\b|lift|hold|grab|pick|carr|joint|grip", t):
+            out.append("reach_mm")     # an arm's reach, not a throw
         if re.search(r"shoots?|range|throws?|launch|reach|away|distance|far", c):
             out.append("range_m")
         if re.search(r"fits? in|smaller than|at most|no bigger|max", c):

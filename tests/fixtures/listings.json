@@ -258,6 +258,36 @@
    "price": 2.99,
    "shop": "Shelf A",
    "description": "Break-away male headers, 2.54 mm pitch."
+  },
+  {
+   "title": "MG90S Micro Servo Metal Gear 2.2kg 4 pcs",
+   "price": 9.99,
+   "shop": "Shelf A",
+   "description": "Stall torque: 2.2 kg.cm (4.8V). Weight: 13.4 g. Operating voltage: 4.8-6V. Control: PWM."
+  },
+  {
+   "title": "MG996R Metal Gear Servo 13kg 15kg High Torque",
+   "price": 6.99,
+   "shop": "Shelf B",
+   "description": "Stall torque: 13 kg.cm (4.8V), 15 kg.cm (6V). Weight: 55 g. Operating voltage: 4.8-7.2V. Stall current: 2.5A."
+  },
+  {
+   "title": "25kg Digital Servo High Torque Metal Gear 180 Degree",
+   "price": 14.99,
+   "shop": "Shelf A",
+   "description": "Stall torque: 25 kg.cm (6.8V). Weight: 60 g. Operating voltage: 4.8-6.8V. Stall current: 3A."
+  },
+  {
+   "title": "5V 10A 50W Switching Power Supply AC to DC",
+   "price": 12.99,
+   "shop": "Shelf B",
+   "description": "Output voltage: 5V DC. Output current: 10A. Screw terminal output."
+  },
+  {
+   "title": "2 Pin 5.08mm PCB Screw Terminal Block 300V 16A 20 pcs",
+   "price": 4.99,
+   "shop": "Shelf A",
+   "description": "Pitch: 5.08 mm. Rated: 300V 16A."
   }
  ]
 }
