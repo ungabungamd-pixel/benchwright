@@ -27,11 +27,10 @@ import board, busio, adafruit_vl53l0x
 TOF = adafruit_vl53l0x.VL53L0X(busio.I2C(board.SCL, board.SDA))
 OBJECT_MM = 150   # set: an object on the platter reads closer than this
 
-BUTTONS = [Button(23), Button(24)]   # the first starts a scan
+BUTTONS = []
 cam = Picamera2(); cam.configure(cam.create_still_configuration()); cam.start(); time.sleep(2)
 VIEW_DEG = 10
 
-BUTTONS[1].when_pressed = lambda: turn(int(STEPS_PER_REV / 8))   # the second nudges the platter round
 
 
 def scan(run):
@@ -47,7 +46,7 @@ def scan(run):
 
 run = 0
 while True:
-    BUTTONS[0].wait_for_press()
+    input('put the object on the platter and press Enter to scan ')
     if TOF.range > OBJECT_MM:
         print('nothing on the platter:', TOF.range, 'mm')
         continue

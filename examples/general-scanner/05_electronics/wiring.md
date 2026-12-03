@@ -10,8 +10,6 @@ Controller: **Raspberry Pi Zero W (My Store (Shop))** (logic at 3.3 V). Pin numb
 | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon) | signal | 18 | GPIO |
 | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | SDA | 2 | I2C (shared) |
 | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | SCL | 3 | I2C (shared) |
-| uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | button 1 | 23 | GPIO |
-| uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | button 2 | 24 | GPIO |
 
 Every device also takes power and ground: the I2C boards and sensors from the controller's 3V3 pin, 5 V parts (motor driver logic, HX711, LEDs) from 5V or VBUS, and every ground to GND. Keep the motor supply's ground joined to the controller's ground.
 
@@ -35,7 +33,6 @@ Read from each part's own data; 'family' or 'not stated' means check that field 
 | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon) | - | - | not stated | ? | interface: not stated, supply: not stated |
 | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon) | - | - | 5-30 V | no | interface: not stated, supply: part |
 | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | i2c | SDA, SCL | 3.3-5 V | yes | interface: family, supply: part |
-| uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | gpio | signal | not stated | ? | interface: part (name), supply: not needed (passive) |
 
 ## Power
 

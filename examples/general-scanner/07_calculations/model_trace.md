@@ -4,11 +4,11 @@ Every model call in this run, in order. The harness sends each role's question t
 
 Mode **replay**.
 
-12 calls, 0 s answering, 0 s loading models.
+11 calls, 0 s answering, 0 s loading models.
 
 | Role | Model | Calls | Answer time | Loads (time) | Gated answers used |
 |---|---|---|---|---|---|
-| general | replay of Qwen3.5-4B-GGUF | 10 | 0.0 s | 0 (0.0 s) | n/a |
+| general | replay of Qwen3.5-4B-GGUF | 9 | 0.0 s | 0 (0.0 s) | n/a |
 | mechanical | replay of Qwen3.5-4B-GGUF | 1 | 0.0 s | 0 (0.0 s) | n/a |
 | vision | replay of Qwen3.5-4B-GGUF | 1 | 0.0 s | 0 (0.0 s) | n/a |
 
@@ -68,28 +68,21 @@ Mode **replay**.
 - **Came back:** {"args": [{"name": "measures", "source": "estimate", "value": ["distance"],"words": "laser sensors measure distance to object surface"}]}
 - **Harness:** checked where it is used
 
-## 9. args_user_input: general → replay of Qwen3.5-4B-GGUF
-
-- **Lemonade:** n/a
-- **Sent:** Request: a 3D scanner for small objects Sub-assembly: start_button (lets the user start, stop, or zero the scanning process.) Tool: size_user_input. Arguments: buttons (1, 1 to 8): number of buttons
-- **Came back:** {"args": [{"name": "buttons", "source": "estimate", "value": 1, "words": "single start button suffices for basic control"}]}
-- **Harness:** checked where it is used
-
-## 10. parts_functions: general → replay of Qwen3.5-4B-GGUF
+## 9. parts_functions: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Project: a 3D scanner for small objects Sub-assemblies: camera (takes images with the resolution the job needs); rotary axis (turns a load to a position or at a speed); frame or structure (carries the loads and holds th…
 - **Came back:** { "subassemblies": [ { "name": "camera", "parts": [ { "function": "takes images with the resolution the job needs","part": "camera module" } ] }, { "name": "rotary axis", "parts": [ { "function": "turns a load to a posi…
 - **Harness:** numbers not written in the listing are dropped; the part must exist in the catalog to be bought
 
-## 11. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
+## 10. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Project: a 3D scanner for small objects Parts inside: Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon), 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm …
 - **Came back:** { "lid": "screws", "material": "petg", "mount": "none", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 
-## 12. review_vision: vision → replay of Qwen3.5-4B-GGUF
+## 11. review_vision: vision → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Project: a 3D scanner for small objects

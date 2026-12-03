@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$107.03**. Cost to run it (things you need to use it, skip any you already own): **$13.98**.
+Cost to build: **$100.54**. Cost to run it (things you need to use it, skip any you already own): **$13.98**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -115,14 +115,6 @@ Every part below is a specific product read from the shop on the date shown. Eac
 - **Shop:** Zpaxo (Shop) over Amazon: $10.03 less (more than $10)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Buttons: uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm
-
-- **What it does:** Let you start, stop or zero it. Here: 2 push buttons; 2 used.
-- **Buy:** 1 x $6.49 at Amazon (made by sourcing map), price read 2026-12-01: [product page](https://www.amazon.com/dp/B008DGA9UY)
-- **Why this one:**
-  - Has: **tactile**. A momentary push button (stated in the title)
-- **Shop:** Amazon, for one cart: Vetco Electronics (Shop) was $5.11 less (under $10)
-
 ## To run it (skip any you already own)
 
 ### MicroSD card: Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write)
@@ -163,5 +155,5 @@ Each pair of bought parts that connect was checked against what both listings st
 
 ## Amazon cart
 
-[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0B93PNYCP&Quantity.1=1&ASIN.2=B0BY8ZP214&Quantity.2=1&ASIN.3=B07H3L3LM2&Quantity.3=1&ASIN.4=B0CKCQDH7N&Quantity.4=1&ASIN.5=B091XSVV1Y&Quantity.5=1&ASIN.6=B0FJF32Q87&Quantity.6=1&ASIN.7=B0GHRPDKHW&Quantity.7=1&ASIN.8=B008DGA9UY&Quantity.8=1&ASIN.9=B0HQWYKMTN&Quantity.9=1&ASIN.10=B0GHS9YWZV&Quantity.10=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
+[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0B93PNYCP&Quantity.1=1&ASIN.2=B0BY8ZP214&Quantity.2=1&ASIN.3=B07H3L3LM2&Quantity.3=1&ASIN.4=B0CKCQDH7N&Quantity.4=1&ASIN.5=B091XSVV1Y&Quantity.5=1&ASIN.6=B0FJF32Q87&Quantity.6=1&ASIN.7=B0GHRPDKHW&Quantity.7=1&ASIN.8=B0HQWYKMTN&Quantity.8=1&ASIN.9=B0GHS9YWZV&Quantity.9=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
 
