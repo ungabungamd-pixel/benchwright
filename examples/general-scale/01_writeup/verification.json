@@ -369,7 +369,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 95.4 x 86.2 x 31.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -390,7 +390,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 95.4 x 86.2 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -404,7 +404,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "detail": "REV-WALL-ENCLOSURE_LID: printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
      "source": "review.py",
      "part": null
     },

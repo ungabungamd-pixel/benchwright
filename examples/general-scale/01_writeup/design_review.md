@@ -1,6 +1,6 @@
 # Design review: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display
 
-**Status: verified.** 8 of 8 requirements met; cost to build $37.59.
+**Status: verified.** 8 of 8 requirements met; cost to build $38.78.
 
 ## Sign-off
 

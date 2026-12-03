@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$37.59**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
+Cost to build: **$38.78**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -72,8 +72,8 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ## Printed parts
 
-- printed enclosure box (PLA, 27 g): $0.65 of filament
-- printed enclosure lid (PLA, 9 g): $0.21 of filament
+- printed enclosure box (PLA, 60 g): $1.44 of filament
+- printed enclosure lid (PLA, 25 g): $0.61 of filament
 - printed scale base (PLA, 117 g): $2.81 of filament
 - printed weighing pan (PLA, 117 g): $2.81 of filament
 

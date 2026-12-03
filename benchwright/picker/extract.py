@@ -332,6 +332,12 @@ WORDS: dict[str, dict[str, str]] = {
                  "distance": r"distance|ranging|rangefinder|time[- ]of[- ]flight|\btof\b|ultrasonic",
                  "motion": r"\bpir\b|motion", "light": r"\blight\b|lux|ambient", "soil_moisture": r"soil|moisture",
                  "gas": r"\bgas\b|\bco2\b|air quality", "current": r"current sensor",
+                 # true CO2 needs an NDIR or photoacoustic cell; an MQ-135 "air quality" sensor only estimates it
+                 "co2": r"\bscd[34]\d\b|\bmh-?z1[49]\w*|\bsenseair\b|\bndir\b|\bs8\s*lp\b|\bstcc4\b|carbon dioxide sensor",
+                 "speed": r"\bhall[- ]?(?:effect)?\s*(?:sensor|switch|module)|\ba3144\b|\bah3144\b|\bus5881\b|"
+                          r"\breed\s*switch|\btachometer\b|\bspeed\s*sensor",
+                 "contact": r"\breed\s*(?:switch|sensor|contact)|magnetic\s*(?:door|window|contact|reed)\w*|"
+                            r"\bdoor\s*(?:window\s*)?(?:sensor|contact|switch)|\bmc-?38\b",
                  "sound": r"\bsound\s*(?:sensor|detect\w*|module)|microphone|\bmic\b|max4466|max9814|ky-?0?38|"
                           r"inmp441",
                  "color": r"colou?r\s*(?:sensor|recogni\w*|detect\w*)|tcs34725|tcs3200|tcs230|\brgb\s*sensor",
@@ -369,6 +375,7 @@ WORDS: dict[str, dict[str, str]] = {
             "microsd": r"micro\s*sd|\btf\s*card", "sdhc": r"\bsdhc\b|\bsdxc\b", "camera cable": r"camera\s*cable|"
             r"ribbon\s*cable|\bffc\b", "pla": r"\bpla\b", "petg": r"\bpetg\b", "1.75mm": r"1\.75\s*mm",
             "tubing": r"\btub(?:e|es|ing)\b|\bhoses?\b",
+            "grow light": r"\bgrow(?:ing)?\s*(?:lights?|lamps?|leds?)\b|full[- ]spectrum|\bplant\s*(?:grow\s*)?lights?\b",
             # an adapter whose output is AC (a transformer), not the DC a board or motor runs on
             "ac output": r"\bac[- /]?(?:to[- ])?ac\b|\b\d+(?:\.\d+)?\s*v(?:olts?)?\s*ac\s*(?:out|output)\b|"
                          r"\boutput\s*:?\s*\d+(?:\.\d+)?\s*v(?:olts?)?\s*ac\b|\bvac\s*out"},
@@ -404,7 +411,8 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            "rfid": r"\brfid\b|\bnfc\b|\bm?fr?c-?522\b|\bpn532\b|\brdm6300\b",
            "buzzer": r"\bbuzzers?\b|\bpiezo\b|\bspeaker\b",
            "controller": r"\besp32|\besp8266|\barduino\b|\bnano\b|\buno\b|\bpico\b|\brp2040\b|\bdevkit|\bmicrocontroller|"
-           r"\bxiao\b|\bdevelopment\s*board|\bstm32", "sbc": r"raspberry\s*pi|\bsingle[- ]board\s*computer",
+           r"\bxiao\b|\bdevelopment\s*board|\bstm32|\bpro\s*micro\b|\batmega32u4\b|\bleonardo\b|\bteensy\b|"
+           r"\bqt\s*py\b", "sbc": r"raspberry\s*pi|\bsingle[- ]board\s*computer",
            "supply": r"power\s*supply|power\s*adapter|wall\s*(?:charger|adapter|plug)|\bac\s*adapter|\bpsu\b|"
            r"usb\s*(?:power\s*)?(?:charger|adapter)", "regulator": r"\bregulators?\b|\bbuck\b|\bboost\b|step[- ]?(?:down|up)|"
            r"\bdc-?dc\b|converter", "bearing": r"\bbearings?\b|lazy\s*susan", "pulley": r"\bpulleys?\b",
