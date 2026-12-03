@@ -138,7 +138,16 @@ def record(L: Listing, specs: dict, role: str) -> dict:
             s["ma_per_led_max"] = v["ma_per_led_max"]
             s.setdefault("_standard", {})["ma_per_led_max"] = v["source"]
     dims = s.get("dims_mm") if isinstance(s.get("dims_mm"), list) and len(s.get("dims_mm")) == 3 else None
-    slug = re.sub(r"[^a-z0-9]+", "-", (L.shop + " " + L.title).lower()).strip("-")[:60]
+    if dims is None:                   # no size stated: a standard board or module's own, so it still gets its place
+        for key, v in component("module_footprints").items():
+            if key.startswith("_"):
+                continue
+            if re.search(v["match"], title):
+                dims = list(v["dims_mm"])
+                s["dims_mm"] = dims
+                s.setdefault("_standard", {})["dims_mm"] = v["source"]
+                break
+    slug =re.sub(r"[^a-z0-9]+", "-", (L.shop + " " + L.title).lower()).strip("-")[:60]
     return {"id": "live-" + slug, "name": f"{product_name(L.title)} ({L.shop})", "family": role, "price_usd": L.price_usd,
             "price_source": L.url, "datasheet": L.url, "mass_g": s.get("mass_g"), "dims_mm": dims,
             "mount_holes": None, "specs": s, "read": L.read_at, "listing": L.to_dict()}
