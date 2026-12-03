@@ -877,6 +877,8 @@ MEASURES = {
     "color": r"\b(?:by|its|their) colou?rs?\b|colou?r sensor|\b(?:detects?|reads?|sorts?) \w* ?colou?rs?\b",
     "co2": r"\bco2\b|carbon dioxide|\bstuffy\b|\bventilat\w* (?:needed|alert)|\bair quality\b",
     "speed": r"\bspeedometers?\b|\bodometers?\b|\bhow fast\b|\bcadence\b|\bwheel speed\b|\brpm\b|\btachometer\b",
+    "alcohol": r"\balcohol\b|\bbreath(?:alyz|alys)\w*|\bbreath tester\b|\bbac\b|\bdrunk\b",
+    "heart_rate": r"\bheart[- ]?(?:rate|beat)s?\b|\bpulse (?:ox\w*|rate|sensor)\b|\bbpm\b|\bspo2\b|\bblood oxygen\b",
     # a door, window, lid or gate left open: a magnetic reed contact on the frame
     "contact": r"\b(?:doors?|windows?|lids?|gates?|drawers?|mailbox(?:es)?)\b(?: \w+){0,4} (?:is|was|are|gets|got|"
                r"been|left) (?:left )?(?:open(?:ed)?|closed|shut)\b|\bopen or (?:closed|shut)\b|"
@@ -887,7 +889,7 @@ SENSE_WORDS = {"temperature": "temperature", "humidity": "humidity", "pressure":
                "distance": "distance", "motion": "pir motion", "light": "light lux", "soil_moisture": "soil moisture",
                "acceleration": "accelerometer", "current": "current", "line": "line tracking ir",
                "sound": "sound microphone", "color": "color", "co2": "scd40 co2", "speed": "hall effect",
-               "contact": "magnetic reed door"}
+               "contact": "magnetic reed door", "alcohol": "mq-3 alcohol", "heart_rate": "max30102 heart rate"}
 
 
 # how a sensor senses: named for a function (its name, its purpose, or the request's '<method> sensor' words), the
@@ -1935,41 +1937,71 @@ def proven_num(pk, key: str):
     return v if isinstance(v, (int, float)) else None
 
 
+def request_temp_c(text: str) -> float | None:
+    """A temperature the request states: "holds 25 C", "at 26 degrees", "140 F" (not a LiPo's "25C" rating)."""
+    t = text.lower()
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:°\s*|deg(?:rees?)?\s*)?(c|celsius|f|fahrenheit)\b"
+                  r"(?!\s*(?:lipo|li-?po|batter|rating|discharge|burst))", t)
+    if not m or (m.group(2) == "c" and not re.search(r"°|deg|\s", m.group(0)[len(m.group(1)):] or "")):
+        return None                                    # "25c" glued to the number is a battery's C rating
+    v = float(m.group(1))
+    v = (v - 32) * 5 / 9 if m.group(2).startswith("f") else v
+    return v if -40 <= v <= 250 else None
+
+
 def size_heater(ctx: Ctx, sub: dict) -> None:
     """Heat lost from the warm surface at the set temperature: natural convection from the side (vertical plate)
-    and the top (horizontal plate facing up) through engcalc, plus radiation; the heater supplies that x 1.5."""
-    t_set = ctx.spec.value("temp_c") or ctx.assume("hold_temp_c", 60.0, "degC", "drinking-warm coffee is served "
-                                                  "around 60 degC; no temperature in the request")
+    and the top (horizontal plate facing up) through engcalc, plus radiation; the heater supplies that x 1.5. A water
+    tank (an aquarium) is held at the request's temperature by a submersible heater; anything else by a pad."""
+    t = ctx.spec.request.lower()
+    tank = re.search(r"\baquariums?\b|\bfish ?tanks?\b|\bturtle tanks?\b|\bwater (?:tank|bath)\b|\breptile water\b", t)
+    t_set = ctx.spec.value("temp_c") or request_temp_c(ctx.spec.request) or (
+        ctx.assume("hold_temp_c", 25.0, "degC", "tropical fish keep well at 24-26 degC; no temperature in the "
+                   "request") if tank else
+        ctx.assume("hold_temp_c", 60.0, "degC", "drinking-warm coffee is served around 60 degC; no temperature in "
+                   "the request"))
     room = ctx.assume("room_temp_c", 20.0, "degC", "indoor air")
-    d_mm = ctx.assume("warm_object_d_mm", 85.0, "mm", "a typical mug's diameter")
-    h_mm = ctx.assume("warm_object_h_mm", 95.0, "mm", "a typical mug's height")
-    side = math.pi * d_mm * h_mm * 1e-6
-    top = math.pi * (d_mm / 2) ** 2 * 1e-6
+    if tank:
+        # the tank's glass is at the water's temperature: its sides and its open top lose the heat
+        l_mm = ctx.assume("tank_length_mm", 500.0, "mm", "a common 40 L (10 gal) tank: 50 x 25 x 32 cm")
+        w_mm = ctx.assume("tank_width_mm", 250.0, "mm", "the same tank's depth front to back")
+        h_mm = ctx.assume("tank_height_mm", 320.0, "mm", "the same tank's height")
+        side = 2 * (l_mm + w_mm) * h_mm * 1e-6
+        top = l_mm * w_mm * 1e-6
+        top_len = top / (2 * (l_mm + w_mm) * 1e-3)    # area over perimeter, the plate's characteristic length
+    else:
+        d_mm = ctx.assume("warm_object_d_mm", 85.0, "mm", "a typical mug's diameter")
+        h_mm = ctx.assume("warm_object_h_mm", 95.0, "mm", "a typical mug's height")
+        side = math.pi * d_mm * h_mm * 1e-6
+        top = math.pi * (d_mm / 2) ** 2 * 1e-6
+        top_len = d_mm / 4000
     q = 0.0
-    for geo, L, A in (("vertical_plate", h_mm / 1000, side), ("horizontal_plate_facing_up", d_mm / 4000, top)):
+    for geo, L, A in (("vertical_plate", h_mm / 1000, side), ("horizontal_plate_facing_up", top_len, top)):
         r = ctx.calc("thermal.natural_convection", {"geometry": geo, "length": f"{L} m", "t_surface": f"{t_set} degC",
                                                     "t_fluid": f"{room} degC", "fluid": "air", "area": f"{A} m^2"})
         q += (r or {}).get("q", 0)
-    eps = ctx.assume("emissivity", 0.9, "1", "a glazed ceramic mug")
+    eps = ctx.assume("emissivity", 0.9, "1", "glass" if tank else "a glazed ceramic mug")
     rad = ctx.calc("thermal.radiation_small_body", {"emissivity": eps, "area": f"{side + top} m^2",
                                                     "t_surface": f"{t_set} degC", "t_surroundings": f"{room} degC"})
     q += (rad or {}).get("q", 0) if rad else 0
     sf = ctx.assume("heater_sf", _rule("heater", "safety_factor"), "1", _rule("heater", "safety_factor_why"))
     need_w = q * sf
     sub["numbers"].update({"heat_loss_w": round(q, 2), "heater_need_w": round(need_w, 2), "hold_temp_c": t_set})
-    v = 12 if need_w > 8 else 5
-    pad = LV.choose(ctx, sub, "heater pad", f"{v}v heating pad", lambda p: (
+    v = 12 if need_w > 8 or tank else 5
+    role, query, alt = (("water heater", "12v submersible aquarium heater", ["12v aquarium heater", "12v immersion "
+                         "heater water"]) if tank else
+                        ("heater pad", f"{v}v heating pad", [f"{v}v silicone heater pad", f"{v}v heating film"]))
+    pad = LV.choose(ctx, sub, role, query, lambda p: (
         abs(K.spec(p, "voltage_v") - v) <= 0.6 and K.spec(p, "power_w") >= need_w,
         f"{K.spec(p, 'voltage_v'):g} V, {K.spec(p, 'power_w'):g} W against {v} V, {need_w:.1f} W"),
-        f"heater for {need_w:.1f} W at {v} V", states=["voltage_v", "power_w"],
-        alt=[f"{v}v silicone heater pad", f"{v}v heating film"])
+        f"heater for {need_w:.1f} W at {v} V", states=["voltage_v", "power_w"], alt=alt)
     if pad:
         pad["family"] = "heater"
-        add_part(sub, "heater pad", pad, 1, f"loses {q:.1f} W at {t_set:g} degC; x {sf:g} to warm up", inside=False)
+        add_part(sub, role, pad, 1, f"loses {q:.1f} W at {t_set:g} degC; x {sf:g} to warm up", inside=False)
         name = pad["name"]
         w = K.spec(pad, "power_w")
     else:
-        name, w = f"{v} V heater pad", need_w
+        name, w = f"{v} V {role}", need_w
     sub["loads"].append({"name": name, "rail_v": v, "active_ma": round(w / v * 1000), "sleep_ua": 0,
                          "motor": True})
     _switch(ctx, sub, w / v * 2, "heater")

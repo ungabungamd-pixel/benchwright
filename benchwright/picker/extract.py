@@ -336,6 +336,8 @@ WORDS: dict[str, dict[str, str]] = {
                  "co2": r"\bscd[34]\d\b|\bmh-?z1[49]\w*|\bsenseair\b|\bndir\b|\bs8\s*lp\b|\bstcc4\b|carbon dioxide sensor",
                  "speed": r"\bhall[- ]?(?:effect)?\s*(?:sensor|switch|module)|\ba3144\b|\bah3144\b|\bus5881\b|"
                           r"\breed\s*switch|\btachometer\b|\bspeed\s*sensor",
+                 "alcohol": r"\bmq-?3\b|alcohol\s*(?:sensor|gas|detect\w*)|breath\s*alcohol",
+                 "heart_rate": r"\bmax3010[0-2]\b|pulse\s*oximeter|heart[- ]?rate\s*(?:sensor|module)|\bspo2\b",
                  "contact": r"\breed\s*(?:switch|sensor|contact)|magnetic\s*(?:door|window|contact|reed)\w*|"
                             r"\bdoor\s*(?:window\s*)?(?:sensor|contact|switch)|\bmc-?38\b",
                  "sound": r"\bsound\s*(?:sensor|detect\w*|module)|microphone|\bmic\b|max4466|max9814|ky-?0?38|"
