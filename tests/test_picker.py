@@ -189,6 +189,33 @@ class Choice(Isolated):
         self.assertTrue(same_product(Li(shop="", url="", title="iFlight XING2 2207 1750KV Motor"),
                                      Li(shop="", url="", title="XING2 2207 1750KV FPV Motor iFlight")))
 
+    def test_a_listing_sold_by_the_metre_is_ordered_by_length(self):
+        """A belt 'sold by the METER' is 1 m per unit, whatever length its description uses as an example: a 1.4 m
+        loop needs 2 units, and the pick says so in its quantity and its length."""
+        desc = ("Full radius profile G series 2mm pitch x 6mm wide timing belt is open ended and sold by the METER so "
+                "you only need to buy what you need. Order quantity 2 and receive ONE PIECE 2 METERs long. "
+                "Specifications: 2mm pitch, 6mm wide, GT2 compatible, 2000 mm.")
+        belt = ReqSet("belt", "gt2 timing belt 6mm", [Req("width_mm", "==", 6, "mm"),
+                                                      Req("length_mm", ">=", 1400, "mm")], qty=1)
+        res = [L("G series 2mm pitch x 6mm wide Timing Belt (sold per METER)", 6.50, "SeeMeCNC",
+                 fields={"Description": desc})]
+        pk = Picker([Stub("Stub", res)], Cache(Path(tempfile.mkdtemp()), "live")).pick(belt)
+        self.assertEqual(pk.packs, 2)
+        self.assertAlmostEqual(pk.total, 13.0)
+        self.assertEqual(pk.stated["length_mm"]["v"], 2000.0)
+        # a belt sold as a closed loop, or a 5 m roll, is one piece
+        from benchwright.picker.pick import sold_by_length_mm
+        self.assertIsNone(sold_by_length_mm(Listing(shop="", url="", title="GT2 6mm Closed Loop Timing Belt 1500mm")))
+        self.assertIsNone(sold_by_length_mm(Listing(shop="", url="", title="GT2 Timing Belt 6mm 5 Meters Roll")))
+        self.assertEqual(sold_by_length_mm(Listing(shop="", url="", title="Silicone wire 18AWG (sold per foot)"))[0],
+                         304.8)
+        # said only in the description: the price may be for a cut or a sample variant, so it states no length
+        rail = ReqSet("rail", "v-slot", [Req("length_mm", ">=", 700, "mm")], qty=1)
+        res = [L("Silver V-Slot 40 x 40mm (20 Series )", 1.00, "RM components",
+                 fields={"Description": "4040 V-Slot 20 Series Aluminum Profile (Price per meter)"})]
+        pk = Picker([Stub("Stub", res)], Cache(Path(tempfile.mkdtemp()), "live")).pick(rail)
+        self.assertIsNone(pk.listing)
+
     def test_the_option_sold_decides_the_variant(self):
         """A shop's variant page lists every size but sells one: the option it sells is the capacity bought, and a
         spec listed once per size (the weight) follows it."""

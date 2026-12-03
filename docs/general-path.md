@@ -329,7 +329,9 @@ hand-checked tables are never touched.
 
 - **A function rule:** an entry in `implies` in `benchwright/rules/functions.json`.
 - **A block:** a definition in `blocks.py`, a sizer in `select.py` (`SIZERS`), and, if it needs a shape, a generator
-  in `housing.py`.
+  in `housing.py`, or in `mechanisms.py` for a block whose servos or gear motor need printed parts to hold them and to
+  ride on them. A block whose working parts must be printed is listed in `UNDRAWN` in `review.py`, so a design that
+  draws nothing for it fails `REV-CAD-<BLOCK>` instead of passing with a placeholder plate.
 - **A part role:** an entry in `benchwright/rules/roles.json` saying what the listing must and must not name.
 - **A fit rule:** an entry in `benchwright/rules/compat.json`: two roles, the spec each listing states, how they
   relate (`share`, `le`, `ge`, `within`), which to buy again first, and whether an adapter may join them.
