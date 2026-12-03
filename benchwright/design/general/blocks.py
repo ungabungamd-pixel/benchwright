@@ -132,7 +132,8 @@ BLOCKS: dict[str, dict] = {
     "timekeeping": {
         "title": "clock", "does": "keeps the time through a power cut",
         "parts": [("real-time clock", "keeps time on a coin cell")],
-        "trigger": r"\bschedul|times? a day|every day|daily|at \d+ ?(?:am|pm)|clock|alarm clock\b"},
+        "trigger": r"\bschedul|times? a day|every day|daily|\b(?:at|from|until|till) \d{1,2}(?::\d\d)? ?(?:am|pm)\b|clock|alarm clock\b|\bon a timer\b|"
+                   r"\b(?:sunrise|sunset) (?:timer|alarm)\b|\b\d+ ?hours? (?:a|per) day\b"},
     "storage": {
         "title": "data storage", "does": "stores readings on a memory card",
         "parts": [("microSD module", "writes the readings to a card")],
