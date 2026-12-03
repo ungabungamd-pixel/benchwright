@@ -9,7 +9,7 @@ The shop page each price was read from. Benchwright does not sign in or buy: ope
 | 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon) | 1 | $35.99 | https://www.amazon.com/dp/B0DY7CZC2G |
 | Delrin V-Wheel (Aus3D (Shop)) | 4 | $2.00 | https://aus3d.com.au/products/delrin-v-wheel?variant=39500604014653&_gsid=aBGVpeyvmxvi&utm_source=shopify&utm_medium=catalog |
 | Aluminium Spacers (Aus3D (Shop)) | 2 | $1.00 | https://aus3d.com.au/products/aluminium-spacers?variant=39500555190333&_gsid=5oKouTcf7VXN&utm_source=shopify&utm_medium=catalog |
-| G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (Shop)) | 1 | $6.50 | https://www.seemecnc.com/products/gt2-timing-belt?variant=377809645&_gsid=WWdUi3GYGzJd&utm_source=shopify&utm_medium=catalog |
+| 3D Printer Belt 5 Meters/ 16.4 Ft Length 2GT 6mm Timing Belt 2mm Pitch 6mm Width Rubber Fiberglass Reinforced (Amazon) | 1 | $8.88 | https://www.amazon.com/dp/B07BRKZGMS |
 | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) | 1 | $1.49 | https://www.tinymachines3d.com/products/20-tooth-pulley-for-creality-machines?variant=13704114798627&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog |
 | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) | 1 | $1.29 | https://checkout.tensor3d.com/products/gates-gt2-pulleys-and-idlers?variant=41290384900141&_gsid=ohhQhBt5M5mn&utm_source=shopify&utm_medium=catalog |
 | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | 2 | $0.69 | https://vetco.net/products/vupn8241_spst_tactile_dome_push_button_momentary_switch_12mm_x_10mm_off_-_on_?variant=42879446253705&_gsid=6vTzLFDC1Zdx&utm_source=shopify&utm_medium=catalog |

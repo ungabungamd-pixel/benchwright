@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$377.37**. Cost to run it (things you need to use it, skip any you already own): **$72.74**.
+Cost to build: **$378.21**. Cost to run it (things you need to use it, skip any you already own): **$72.74**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -110,6 +110,10 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Protocol: **ELRS**. The same protocol as the receiver (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
+## Tools you need (rules/needs.json)
+
+- **A 3D printer with a bed of at least 220 x 220 mm, or a print service:** the printed parts are in 04_3d/stl; any print service takes those files
+
 ## How the parts fit together
 
 Each pair of bought parts that connect was checked against what both listings state (rules/compat.json).
@@ -123,6 +127,12 @@ Each pair of bought parts that connect was checked against what both listings st
 - **The charger balances every cell of the battery:** fits. flight battery 6; battery charger 6.
 - **The transmitter speaks the receiver's radio protocol:** fits. radio receiver ELRS; radio transmitter ELRS.
 - **The transmitter and receiver use the same band:** fits. radio receiver 2400; radio transmitter 2400, 2480.
+
+## Printed parts
+
+- printed gripper mount with the servo's cradle (PETG, 25 g): $0.60 of filament
+- printed jaw on the servo horn (PETG, 3 g): $0.08 of filament
+- printed fixed jaw, screwed to the mount (PETG, 7 g): $0.16 of filament
 
 ## Amazon cart
 

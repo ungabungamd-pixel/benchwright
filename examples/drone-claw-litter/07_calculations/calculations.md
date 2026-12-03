@@ -1,6 +1,6 @@
 # Calculations
 
-This run made 779 engcalc calculations with 8 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
+This run made 782 engcalc calculations with 9 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
 
 ## What each calculator does
 
@@ -67,6 +67,14 @@ Formula: `values = row(materials.fdm_filaments, material)`; `density [kg/m^3] = 
 Ran 1 time (stages: housing). Last result: name = Bambu Lab PETG Basic (TDS V2.0), density = 1250 kg/m^3, tensile_modulus_xy = 1460 MPa, tensile_strength_xy = 48 MPa.
 
 Sources: Bambu Lab, Bambu Filament Technical Data Sheets (PLA Basic V2.0, PETG Basic V2.0, PC V3.0, TPU 95A V3.0, PAHT-CF V2.0), Physical and Mechanical Properties tables <https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf>; Polymaker, Technical Data Sheets (PolyLite ABS V5.5, ASA V6.0, PolyMide CoPA V5.4), Physical, Thermal and Mechanical Properties tables <https://cdn.shopify.com/s/files/1/0548/7299/7945/files/PolyLite_ABS_TDS_EN_V5.4.pdf>
+
+### `manufacturing.fdm_part_mass_estimate`: 3D printed part: estimated plastic used, mass and filament length (shells + infill %)
+
+Formula: `V_shell = min(A_s * t_shell, V)`; `V_core = V - V_shell`; `V_dep = V_shell + f_infill * V_core  (infill % refers to the interior volume)  [1]`; `m = rho * V_dep  [3]`; `L = V_dep / (pi*d^2/4)`
+
+Ran 3 times (stages: housing). Last result: deposited_volume = 5.4751 cm^3, mass = 6.8439 g, filament_length = 2.2763 m, shell_volume = 4.6474 cm^3.
+
+Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, sparse infill density 'is usually calculated as a percentage of the total infill volume, not the total print volume'; not all patterns interpret density the same way <https://github.com/SoftFever/OrcaSlicer/wiki/strength_settings_infill>; Slic3r Manual, Print settings (web page), accessed 2026, fill density from 0 % to 100 % <https://manual.slic3r.org/expert-mode/print-settings>; BIPM, The International System of Units (SI Brochure), 9th ed. (2019), Table 5 (mass density kg/m^3: mass = density x volume) <https://www.bipm.org/en/publications/si-brochure>
 
 ## Every run, in order
 
@@ -851,3 +859,6 @@ Sources: Bambu Lab, Bambu Filament Technical Data Sheets (PLA Basic V2.0, PETG B
 | 777 | selection | `power_motors.battery_c_rate` | capacity=8.0 Ah, current=73.0 A | current=73 A, c_rate=9.125, time_at_rate=0.10959 h |
 | 778 | selection | `power_motors.rotor_tip_clearance` | rotors=4, propeller_diameter=10 in, gap=1.0 in | axis_spacing=0.2794 m, tip_gap=0.0254 m, min_circle_diameter=0.39513 m |
 | 779 | housing | `materials.filament_properties` | material=petg_bambu_basic | name=Bambu Lab PETG Basic (TDS V2.0), density=1250 kg/m^3, tensile_modulus_xy=1460 MPa, tensile_strength_xy=48 MPa |
+| 780 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=29.052488 cm^3, surface_area=140.286825 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=19.889 cm^3, mass=24.861 g, filament_length=8.2689 m, shell_volume=16.834 cm^3 |
+| 781 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=2.802329 cm^3, surface_area=21.067221 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=2.5966 cm^3, mass=3.2458 g, filament_length=1.0796 m, shell_volume=2.5281 cm^3 |
+| 782 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=7.958400 cm^3, surface_area=38.728000 cm^2, shell_thickness=1.2 mm, infill=0.25, density=1.2500 g/cm^3 | deposited_volume=5.4751 cm^3, mass=6.8439 g, filament_length=2.2763 m, shell_volume=4.6474 cm^3 |
