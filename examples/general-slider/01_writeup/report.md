@@ -123,7 +123,7 @@ Values the request and the catalog did not give, with the reason for each.
 | stepper_torque_at_speed | 0.5 1 | a hybrid stepper's pull-out torque falls with speed; at the low speeds of a slider or turntable about half the holding torque is available (makers' torque-speed curves, e.g. Oriental Motor PKP series) |
 | microsteps | 16 1 | 1/16 microstepping, the setting most driver boards ship with (A4988, TMC2209 default MS pins) |
 | controller_active_ma | 120 mA | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
-| controller_sleep_ua | 150 uA | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
+| controller_sleep_ua | 6000.0 uA | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's AMS1117-class regulator draws about 5 mA with nothing on it (its datasheet's quiescent current), and its power LED about 1 mA, whether the chip sleeps or not |
 
 ## Vision review
 

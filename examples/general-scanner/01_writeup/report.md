@@ -146,7 +146,7 @@ Values the request and the catalog did not give, with the reason for each.
 | led_active_ma | 20 mA | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full: its listing states no active ma; a small LEDs board |
 | sensor_active_ma | 1.5 mA | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): its listing states no active ma; small digital sensor boards draw about a milliamp measuring |
 | sbc_active_ma | 400 mA | Raspberry Pi Zero W (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
-| sbc_sleep_ua | 150 uA | Raspberry Pi Zero W (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
+| sbc_sleep_ua | 1000.0 uA | Raspberry Pi Zero W (My Store (Shop)): its listing states no sleep ua; a board whose regulator and LED are not stated: about 1 mA kept on while the chip sleeps |
 
 ## Vision review
 
