@@ -117,7 +117,8 @@ BLOCKS: dict[str, dict] = {
         "title": "controls", "does": "lets the user start, stop, set or zero it",
         "parts": [("buttons", "one per action")],
         "trigger": r"\bbuttons?|knob|switch(?:es)?\b|control panel|tare|dimm(?:er|able|ing)|adjustable brightness|door ?bell|"
-                   r"speed control|press(?:es)?\b|\bkeys\b|\bkey ?pads?\b|\bmacro ?pads?\b|\bhot ?keys?\b"},
+                   r"speed control|press(?:es)?\b|\bkeys\b|\bkey ?pads?\b|\bmacro ?pads?\b|\bhot ?keys?\b|"
+                   r"\bjoy-?sticks?\b|\bthumb-?sticks?\b"},
     "alert": {
         "title": "alert", "does": "makes a sound or sends a message when something happens",
         "parts": [("buzzer", "sound at the device")],
