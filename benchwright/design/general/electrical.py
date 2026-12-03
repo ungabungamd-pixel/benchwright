@@ -126,6 +126,8 @@ def _signals(device: str, n: int) -> list[str]:
         return ["DOUT", "SCK"][:n]
     if "button" in d:
         return [f"button {i + 1}" for i in range(n)]
+    if n == 1 and d.endswith(" rst"):
+        return ["RST"]
     if n == 1:
         return ["signal"]
     return [f"signal {i + 1}" for i in range(n)]
@@ -329,11 +331,19 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
     wifi = (spec.has("wifi") or spec.has("app")) and esp32
     serve = wifi and not interval              # a page on the network to drive it from a phone
     # buttons: each feature below takes the ones it needs, in order
-    btn_pins = P.of("user_input")
+    btn_pins = P.of("user_input", bus="GPIO")                 # push buttons, and a joystick's push switch
     for i, bp in enumerate(btn_pins):
         glob.append(f"const int BTN{i + 1} = {bp};")
         setup.append(f"pinMode(BTN{i + 1}, INPUT_PULLUP);")
     free_btn = list(range(1, len(btn_pins) + 1))
+    # a joystick's two analog axes: read centred, with a dead zone, so a stick at rest moves nothing
+    joy = P.of("user_input", bus="ADC")
+    if len(joy) >= 2:
+        mid = 2048 if esp32 else 512                          # half the ADC's range (12-bit ESP32, 10-bit Arduino)
+        glob += [f"const int JOY_X = {joy[0]}, JOY_Y = {joy[1]};",
+                 f"const int JOY_MID = {mid}, JOY_DEAD = {mid // 6};   // set: the dead zone round the centre"]
+        loop += ["int jx = analogRead(JOY_X) - JOY_MID, jy = analogRead(JOY_Y) - JOY_MID;   // -mid to +mid",
+                 "if (abs(jx) < JOY_DEAD) jx = 0;", "if (abs(jy) < JOY_DEAD) jy = 0;"]
 
     def take(k: int) -> list[int]:
         if len(free_btn) < k:
@@ -458,6 +468,37 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             continue                                       # a reading another sensor already gives: left unread
         P.dev(rx)
         inc += inc_; libs.append(lib); glob += glob_; setup += setup_; loop += loop_; show += show_
+    # an I2C sensor board no pattern above knows (a BMI160, an ENS160): find it on the bus and read its raw bytes, so
+    # the wired part reports something; the part's own library replaces this ('set')
+    other_i2c = [i for i in P.unused("sensing") if str(P.rows[i].get("bus", "")).upper().startswith("I2C")]
+    if other_i2c:
+        names = list(dict.fromkeys(_txt(P.rows[i]["device"], 40) for i in other_i2c))
+        for i in other_i2c:
+            P.used.add(i)
+        known = (["0x3C"] if _display_kind(devs)[0] in ("ssd1306", "sh1106") else []) + \
+            (["0x27"] if _display_kind(devs)[0] == "lcd" else []) + (["0x68"] if has("ds3231") else [])
+        skip = "".join(f" && a != {k}" for k in known)
+        glob += [f"uint8_t SENSOR_ADDR = 0;   // {', '.join(names)}: found on the I2C bus at start-up",
+                 "float raw = -1;   // set: read the sensor with its own library (the part's page names it)"]
+        setup += [f"for (uint8_t a = 8; a < 120 && !SENSOR_ADDR; a++) {{ Wire.beginTransmission(a); "
+                  f"if (Wire.endTransmission() == 0{skip}) SENSOR_ADDR = a; }}",
+                  'Serial.print("sensor at I2C address 0x"); Serial.println(SENSOR_ADDR, HEX);']
+        loop.append("if (SENSOR_ADDR) { Wire.requestFrom((int)SENSOR_ADDR, 2); if (Wire.available() >= 2) "
+                    "{ int hi = Wire.read(); raw = (hi << 8) | Wire.read(); } }   // two raw bytes")
+        show.append(("raw", "raw"))
+    # a microphone board's analog output: the loudness is how far the signal swings over a short window (its
+    # peak-to-peak), not one sample
+    mic = next((i for i in P.unused("sensing") if P.rows[i].get("bus") == "ADC" and re.search(
+        r"microphone|sound|ky-?0?3[78]|max4466|max9814", str(P.rows[i]["device"]), re.I)), None)
+    if mic is not None:
+        P.used.add(mic)
+        glob.append(f"const int MIC = {P.rows[mic]['pin']};   // {_txt(P.rows[mic]['device'], 50)}: analog out")
+        funcs.append("float loudness() {   // the signal's peak-to-peak over 30 ms: louder sound, bigger swing\n"
+                     "  int lo = 4095, hi = 0;\n  unsigned long t0 = millis();\n"
+                     "  while (millis() - t0 < 30) { int v = analogRead(MIC); lo = min(lo, v); hi = max(hi, v); }\n"
+                     "  return hi - lo;\n}")
+        loop.append("float loud = loudness();")
+        show.append(("loud", "p-p"))
     has_temp = any(v == "tC" for v, _ in show)
     # any other sensor pin: read it and print it, so every wired sensor reports
     for k, i in enumerate(P.unused("sensing")):
@@ -500,8 +541,12 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                     "digitalWrite(HEAT, HIGH);   // no temperature sensor read: add one before leaving it on")
     pumps = P.of("fluid_pump") if "fluid_pump" in by else []
     if pumps:
-        glob += [f"const int NPUMP = {len(pumps)};", "const int PUMP[NPUMP] = {" + ", ".join(pumps) + "};",
-                 "const unsigned long WATER_MS = 3000;   // set: how long each pump runs per watering"]
+        # the run time the pump sizer worked out (its dose at the pump's stated flow), else a starting value to set
+        run_ms = (by["fluid_pump"].get("numbers") or {}).get("run_ms")
+        water = (f"const unsigned long WATER_MS = {int(round(run_ms))};   // each pump's dose at its stated flow "
+                 "(the report's pump sizing); adjust after a test run" if isinstance(run_ms, (int, float)) and
+                 run_ms > 0 else "const unsigned long WATER_MS = 3000;   // set: how long each pump runs per watering")
+        glob += [f"const int NPUMP = {len(pumps)};", "const int PUMP[NPUMP] = {" + ", ".join(pumps) + "};", water]
         if soil:
             glob.append(f"int DRY = {2400 if esp32 else 500};   // set: the soil reading when it needs water (read it "
                         f"in dry soil; 0-{4095 if esp32 else 1023} on this board)")
@@ -557,11 +602,25 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                         f"if (digitalRead(BTN{lv[1]}) == LOW) bright = max(0, bright - 32);   // brighter / dimmer")
         elif pir and not any(b in by for b in SWITCH_OUT if b != "alert"):
             loop.append("bright = motion > 0 ? 255 : 0;   // on while someone is there")
-        if pixel:
+        sound = any(v == "loud" for v, _ in show)
+        if sound:
+            glob.append("float QUIET = 20, LOUD = 400;   // set: the loudness of the room when quiet and at its loudest")
+            loop.append("float amt = constrain((loud - QUIET) / (LOUD - QUIET), 0.0, 1.0);   // 0 quiet to 1 loud")
+        if pixel and sound:
+            # a level meter: as many pixels lit as the sound is loud, green at the bottom to red at the top
+            loop += ["int lit = round(amt * leds.numPixels());",
+                     "for (int i = 0; i < (int)leds.numPixels(); i++) leds.setPixelColor(i, i < lit ? "
+                     "leds.Color(255 * i / leds.numPixels(), 255 - 255 * i / leds.numPixels(), 0) : 0);",
+                     "leds.setBrightness(bright);", "leds.show();"]
+        elif pixel:
             loop += ["leds.setBrightness(bright);", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
+        elif sound:
+            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], (int)(amt * bright));"
+                        "   // brighter as it gets louder")
         else:
             loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], bright);")
-        loop.append("delay(150);")
+        if not sound:                  # a sound meter redraws every loudness window; a lamp only needs a key repeat
+            loop.append("delay(150);")
         cmds.append('if (name == "LIGHT") bright = constrain(arg.toInt(), 0, 255);')
     if "wheel_drive" in by and P.has("IN1", block="wheel_drive"):
         glob += [f"const int IN1 = {P.one('IN1', block='wheel_drive')}, IN2 = {P.one('IN2', block='wheel_drive')}, "
@@ -571,7 +630,15 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                   "  analogWrite(IN3, right > 0 ? right : 0); analogWrite(IN4, right < 0 ? -right : 0);", "}"]
         setup += ["pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);"]
         line = [r for r in P.rows if r.get("block") == "sensing" and re.search(r"reflectance|line", r["device"], re.I)]
-        if line:
+        if len(joy) >= 2:
+            # the stick drives it: up-down is speed, left-right turns (each side gets the speed plus or minus the turn)
+            loop += ["{ int sp = map(jy, -JOY_MID, JOY_MID, -255, 255), tu = map(jx, -JOY_MID, JOY_MID, -255, 255);",
+                     "  drive(constrain(sp + tu, -255, 255), constrain(sp - tu, -255, 255)); }   // the stick drives it"]
+            bb = take(1)
+            if bb:
+                loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) drive(0, 0);   // press the stick: stop")
+            joy = []
+        elif line:
             P.dev(r"reflectance|line")
             glob.append(f"const int LINE = {line[0]['pin']};")
             setup.append("pinMode(LINE, INPUT);")
@@ -733,7 +800,20 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                 loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ moveGRIP(0, GRIP_DEG[0] > 90 ? 30 : 150); "
                             "delay(300); }   // close or open the jaws")
         else:
-            for i in range(n):
+            steered = 0
+            if len(joy) >= 2:
+                # the stick steers the first two: left-right turns the first, up-down the second, 2 degrees a pass
+                for i, axis in enumerate(("jx", "jy")[:n]):
+                    loop.append(f"if ({axis} != 0) move{base}({i}, {base}_DEG[{i}] + ({axis} > 0 ? 2 : -2));"
+                                f"   // stick {'left-right' if axis == 'jx' else 'up-down'} steers {base.lower()} {i + 1}")
+                loop.append("if (jx != 0 || jy != 0) delay(20);   // about 100 degrees a second while held")
+                steered = min(2, n)
+                bb = take(1)                                  # the stick's push switch: back to the middle
+                if bb:
+                    loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ for (int i = 0; i < {steered}; i++) "
+                                f"move{base}(i, 90); delay(200); }}   // press the stick: centre")
+                joy = []                                      # one stick steers one set of servos
+            for i in range(steered, n):
                 bb = take(1)
                 if bb:
                     loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ move{base}({i}, {base}_DEG[{i}] >= 180 ? 0 : "
@@ -741,6 +821,39 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         cmds.append(f'if (name.startsWith("{base}")) {{ int i = name.length() > {len(base)} ? '
                     f'name.substring({len(base)}).toInt() - 1 : 0; if (i >= 0 && i < {base}_N) move{base}(i, '
                     f'(int)arg.toInt()); }}')
+    # ---- a card reader: a known card's ID opens the lock (the servo, solenoid or relay the build has) for a while
+    if "card_reader" in by and P.has("CS", block="card_reader"):
+        ss, rst = P.one("CS", block="card_reader"), P.one("RST", block="card_reader")
+        P.of("card_reader")                                # MOSI, MISO and SCK: the board's hardware SPI pins
+        inc += ["SPI.h", "MFRC522.h"]; libs.append("MFRC522")
+        glob += [f"MFRC522 reader({ss}, {rst});   // SDA (chip select) and RST",
+                 'String ALLOWED[] = {"SET-ME"};   // set: the IDs the serial monitor prints when a known card is shown',
+                 "const unsigned long OPEN_MS = 5000;   // set: how long the lock stays open"]
+        setup += ["SPI.begin();", "reader.PCD_Init();", 'Serial.println("show a card: its ID prints here");']
+        funcs.append("String cardId() {   // the card's UID as hex, e.g. 04A1B2C3\n"
+                     "  String id = \"\";\n"
+                     "  for (byte i = 0; i < reader.uid.size; i++) { if (reader.uid.uidByte[i] < 0x10) id += \"0\"; "
+                     "id += String(reader.uid.uidByte[i], HEX); }\n"
+                     "  id.toUpperCase();\n  return id;\n}")
+        if "positioner" in by and P.has(block="positioner"):
+            opener = ("moveSERVO(0, 0); delay(OPEN_MS); moveSERVO(0, 90);", "the latch servo turns open, then back")
+        elif "solenoid" in by:
+            nm = next((g.split()[2] for g in glob if g.startswith("const int SOLENOID")), "SOLENOID")
+            opener = (f"set{nm}(true); delay(OPEN_MS); set{nm}(false);", "the solenoid pulls the bolt, then lets go")
+        elif "relay" in by:
+            nm = next((g.split()[2] for g in glob if g.startswith("const int RELAY")), "RELAY")
+            opener = (f"set{nm}(true); delay(OPEN_MS); set{nm}(false);", "the relay switches the strike, then off")
+        else:
+            opener = ('Serial.println("known card");', "no lock in this build: it reports the card")
+        funcs.append(f"void unlock() {{ {opener[0]} }}   // {opener[1]}")
+        loop.append("if (reader.PICC_IsNewCardPresent() && reader.PICC_ReadCardSerial()) {\n"
+                    "    String id = cardId(); bool known = false;\n"
+                    "    for (unsigned int i = 0; i < sizeof(ALLOWED) / sizeof(ALLOWED[0]); i++) if (id == ALLOWED[i]) "
+                    "known = true;\n"
+                    '    Serial.print("card "); Serial.print(id); Serial.println(known ? ": open" : ": not known");\n'
+                    + ("    logCard(id, known);   // every card shown goes in the log\n"
+                       if "storage" in by and P.has("CS", block="storage") else "")
+                    + "    if (known) unlock();\n    reader.PICC_HaltA();\n  }")
     # ---- show every reading
     if show:
         loop.append("// print every reading, then show it")
@@ -759,6 +872,29 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                   "oled.display();"]
     elif dk == "lcd":
         setup.append('lcd.print("ready");')
+    # ---- a memory card: every reading appended to a CSV file, one line per pass (the SPI pins the sheet wires)
+    if "storage" in by and P.has("CS", block="storage"):
+        cs = P.one("CS", block="storage")
+        P.of("storage")                                    # MOSI, MISO and SCK are the board's hardware SPI pins
+        inc += ["SPI.h", "SD.h"]; libs.append("SD")
+        clock = has("ds3231") and any("rtc" in g for g in glob)
+        glob += [f"const int SD_CS = {cs};", 'const char* LOG_FILE = "/log.csv";']
+        cards = "card_reader" in by and P.has("CS", block="card_reader")
+        cols = "time,card,known" if cards else ",".join(["time"] + [v for v, _ in show])
+        setup += ["if (!SD.begin(SD_CS)) Serial.println(\"SD card not found\");",
+                  "else if (!SD.exists(LOG_FILE)) { File f = SD.open(LOG_FILE, FILE_WRITE); "
+                  f"if (f) {{ f.println(\"{cols}\"); f.close(); }} }}   // a header row on a new card"]
+        stamp = "DateTime now = rtc.now(); f.print(now.unixtime());" if clock else "f.print(millis() / 1000);"
+        when = "the clock's (Unix seconds)" if clock else "seconds since power-on (add a clock for the date)"
+        if cards:                                          # a door log: one line per card shown
+            funcs.append("void logCard(String id, bool known) {   // time is " + when + "\n"
+                         "  File f = SD.open(LOG_FILE, FILE_WRITE);\n"
+                         "  if (f) { " + stamp + " f.print(','); f.print(id); f.print(','); f.println(known ? 1 : 0); "
+                         "f.close(); }\n}")
+        else:
+            line = " ".join([f"f.print(','); f.print({v});" for v, _ in show])
+            loop.append("{ File f = SD.open(LOG_FILE, FILE_WRITE); if (f) { " + stamp + " " + line +
+                        " f.println(); f.close(); } }   // one line per reading; time is " + when)
     # ---- commands from the serial monitor (and the web page): every output answers to its name
     if cmds:
         funcs += ["void command(String c) {   // \"NAME value\", e.g. " + _example(cmds),
@@ -809,8 +945,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                  "esp_deep_sleep_start();"]
     elif interval:
         loop.append(f"delay({int(interval * 1000)}UL);")
-    elif show and not stepper:
-        loop.append("delay(200);")
+    elif show and not stepper and not any(v == "loud" for v, _ in show):
+        loop.append("delay(200);")     # a sound reading paces itself (its 30 ms window)
     head = ["// Benchwright firmware starting point for: " + _txt(spec.request),
             "// Board: " + _txt(pp.get("board")),
             "// Libraries (Arduino Library Manager): " + (", ".join(dict.fromkeys(libs)) or "none"),

@@ -84,6 +84,20 @@ def io_of(p: dict) -> dict:
         bus, signals, src["interface"] = "gpio", ["DOUT", "SCK"], "part (name)"
     elif re.search(r"\bdfplayer|\bmp3[- ](?:player|module|decoder)", text):
         bus, signals, src["interface"] = "uart", ["TX", "RX"], "part (name)"
+    elif bus in (None, "i2c") and src["interface"] in ("family", "not stated") and re.search(
+            r"\bmicrophone|\bsound (?:sensor|detect\w*|module)|\bky-?0?3[78]\b|\bmq-?\d{1,3}\b|\bgas sensor|"
+            r"\bflame sensor|\brain(?:drop)? sensor|\bwater level sensor|\bphoto-?resistor|\bldr\b|"
+            r"\blight dependent|\bpotentiometer|\bjoystick|\bsoil (?:moisture|hygrometer)|\bforce sensitive|\bfsr\b",
+            text):
+        # boards built on a comparator or a divider: an analog output (and often a threshold digital one), never a
+        # bus; read the analog output (a joystick has one per axis)
+        bus, src["interface"] = "analog", "part (name)"
+        signals = ["X", "Y"] if re.search(r"\bjoystick", text) else ["analog out"]
+    elif bus in (None, "i2c") and src["interface"] in ("family", "not stated") and re.search(
+            r"\bhall(?:[- ]effect)? (?:sensor|switch|module)|\breed (?:switch|sensor)|\bir (?:obstacle|infrared) "
+            r"(?:sensor|avoid\w*)|\bobstacle avoid\w* sensor|\btilt (?:switch|sensor)|\bvibration (?:switch|sensor)|"
+            r"\bwater leak|\bleak (?:sensor|detector)|\btouch (?:sensor|switch)|\bttp223\b", text):
+        bus, signals, src["interface"] = "gpio", ["signal"], "part (name)"   # one digital output
     # supply: explicit min/max, else a supply_v range, else logic_v
     lo, hi = s.get("supply_v_min"), s.get("supply_v_max")
     rng = (float(lo), float(hi)) if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else None
