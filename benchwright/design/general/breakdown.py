@@ -95,6 +95,11 @@ def apply_implications(spec, items: list[dict]) -> list[dict]:
                         if k not in it["params"]:
                             it["params"][k] = v
                             changed = True
+                        elif isinstance(v, list) and isinstance(it["params"][k], list) and \
+                                any(x not in it["params"][k] for x in v):
+                            # a list (what a sensor measures): the rule's entries join the ones already named
+                            it["params"][k] = it["params"][k] + [x for x in v if x not in it["params"][k]]
+                            changed = True
         if not changed:
             break
     return items

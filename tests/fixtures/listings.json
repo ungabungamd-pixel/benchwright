@@ -630,6 +630,24 @@
    "price": 4.99,
    "shop": "Shelf B",
    "description": "2 position PCB screw terminal block, 5.08 mm pitch. Rated 300V 20A."
+  },
+  {
+   "title": "TCRT5000 IR Line Tracking Sensor Module Reflective Infrared Obstacle 5 pcs",
+   "price": 6.49,
+   "shop": "Shelf A",
+   "description": "Infrared reflective line tracking sensor, digital output (LOW on a black line), adjustable threshold. Operating voltage 3.3-5V. Board 32 x 14 mm."
+  },
+  {
+   "title": "GY-NEO6MV2 NEO-6M GPS Module with Ceramic Antenna UART",
+   "price": 11.99,
+   "shop": "Shelf B",
+   "description": "u-blox NEO-6M GPS receiver, UART serial at 9600 baud, NMEA output, 1 Hz update. Supply voltage 3.3-5V, 45 mA. Board 25 x 35 mm, antenna 25 x 25 mm."
+  },
+  {
+   "title": "5V 40mm DC Brushless Cooling Fan 4010 2-Pin",
+   "price": 7.99,
+   "shop": "Shelf C",
+   "description": "40 x 40 x 10 mm brushless fan, rated voltage 5V DC, current 0.15A, airflow 5.5 CFM, 6000 RPM."
   }
  ]
 }

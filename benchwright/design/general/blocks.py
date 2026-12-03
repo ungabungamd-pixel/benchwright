@@ -42,13 +42,13 @@ BLOCKS: dict[str, dict] = {
                   ("bearing", "carries the load so the motor only turns it"),
                   ("printed platter or rotor", "the part that turns")],
         "trigger": r"\brotat|turntable|\bspin|\bturns?\b(?!\s+(?:\w+\s+){0,3}?(?:on|off)\b)|dispens|auger|"
-                   r"\bwind(?:s|er)?\b|crank"},
+                   r"\bwind(?:s|er)?\b(?! ?(?:speed|direction|gauge|meter|vane|sensor|turbine|chime|break|shield))|crank"},
     "linear_axis": {
         "title": "linear axis", "does": "moves a carriage along a straight line",
         "parts": [("rail", "guides the carriage straight"), ("carriage and wheels", "carries the load along the rail"),
                   ("motor", "the force and speed the carriage needs"), ("motor driver", "switches the motor current"),
                   ("belt or lead screw", "turns the motor's rotation into travel")],
-        "trigger": r"\bslider|slides?|(?<!linear )\btravel|\brail|gantry|linear (?:axis|stage|rail|motion)\b|"
+        "trigger": r"\bslider|slides?|(?<!linear )\btravel|\brail(?!way|road)|gantry|linear (?:axis|stage|rail|motion)\b|"
                    r"\b(?:plotters?|drawbots?|draw(?:ing)? (?:robot|machine)|cnc|engravers?|xy (?:table|stage|plotter)|"
                    r"draws? on|writes? on)\b"},
     "linear_actuator": {
@@ -83,7 +83,8 @@ BLOCKS: dict[str, dict] = {
         "parts": [("servo", "the torque at the arm length"), ("printed horn or arm", "the moving part")],
         "trigger": r"\b(?:latch(?:es)?|flaps?|lid that opens|opens? and closes?|locks?|unlock\w*|point(?:s|ing)? at|"
                    r"pen lift|plotters?|drawbots?|draws? on|writes? on|fingers?|robot(?:ic)? hands?|sorts?|sorting|"
-                   r"tilts?|pan|shutter(?: button| release)?|laser (?:toy|pointer)|cat laser)\b"},
+                   r"tilts?|pan|shutter(?: button| release)?|laser (?:toy|pointer)|cat laser|barriers?|boom gate|"
+                   r"crossing gate|level crossing)\b"},
     "sensing": {
         "title": "sensors", "does": "measures what the request names",
         "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
@@ -313,6 +314,11 @@ def triggered(text: str, title: str | None = None) -> list[str]:
         what = next(g for g in moved.groups() if g)
         out.append("linear_actuator" if re.match(r"doors?|gates?|windows?", what) else "positioner")
     # an FPV build's camera is the FPV camera: a separate camera only when the request asks for photos or a scan
+    # an "RC car" driven over Bluetooth, WiFi or a phone app: the controller's own radio is the link, not a hobby
+    # radio receiver and transmitter
+    if "radio_link" in out and re.search(r"\bbluetooth|\bble\b|\bwi-?fi\b|\bphone\b|\bapp\b", t) and \
+            not re.search(r"\btransmitter|\bpilot|\belrs\b|\bcrsf\b|\bfpv\b|\b2\.4 ?ghz radio", t):
+        out.remove("radio_link")
     # a build that works the user's own camera (presses its shutter, turns the subject for its photos) buys none
     if "imaging" in out and re.search(r"\bshutter\b|\bfor (?:\w+ ){0,2}(?:photos|pictures|photography|photo ?shoots?|"
                                       r"filming|videos?)\b|\bphoto turntable", t) and \
