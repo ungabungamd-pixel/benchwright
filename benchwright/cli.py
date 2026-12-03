@@ -199,7 +199,10 @@ def cmd_design(a) -> int:
         print((out / "requirements_not_met.md").read_text(encoding="utf-8"), file=sys.stderr)
     if blocked:
         return 4                       # stopped: a stated requirement can't be met (see requirements_not_met.md)
-    return 0 if not design.failed else 2
+    v = design.numbers.get("verification") or {}
+    if design.failed or (v and not v.get("verified")):
+        return 2                       # built, but a check or a verification stage fails (see verification.md)
+    return 0
 
 
 def cmd_replay(a) -> int:

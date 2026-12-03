@@ -110,7 +110,7 @@ cheapest that passes, and the firmware folder gets the flight controller's setti
 
 If the design can't meet everything you asked for, it still builds the closest design, writes
 `requirements_not_met.md` saying which requirement failed and by how much, and exits with code 4. A failed check
-gives exit code 2.
+or a verification stage that fails (`verification.md`) gives exit code 2.
 
 **Verification.** Every design is verified stage by stage for each sub-assembly (requirements, sizing, parts, fit,
 electrical, mechanical, firmware, record) in `verification.md`, with a `design_review.md` to sign it off.

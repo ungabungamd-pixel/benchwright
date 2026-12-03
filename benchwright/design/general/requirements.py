@@ -156,6 +156,17 @@ def evaluate(design, subs: list[dict], info: dict) -> list[dict]:
         rows.append({"id": f"REQ-{f.upper().replace('_', '-')}", "label": f"Feature: {f.replace('_', '-')}",
                      "words": f, "rule": "present", "measured": "yes" if ok else "no", "unit": "", "by": by, "ok": ok,
                      "source": "rules"})
+    # a design must do something: a lone placeholder plate (no block that works, no structure drawn for a job)
+    # means nothing in it does what the request asks
+    support = {"structure", "enclosure", "controller", "power", "fixings"}
+    working = [s for s in subs if s["block"] not in support]
+    shaped = [s for s in subs if s["block"] == "structure" and (s.get("shape") or "generic") != "generic"]
+    if not working and not shaped:
+        rows.append({"id": "REQ-FUNCTION", "label": "Does what the request asks", "words": spec.request,
+                     "rule": "a block that does the job, or a structure drawn for it", "measured": "a generic plate",
+                     "unit": "", "by": "no block's trigger words are in the request, so nothing in the design works "
+                     "toward it; the request may name a function no block designs yet", "ok": False,
+                     "source": "breakdown"})
     for r in beyond_scope(spec.request):
         rows.append({"id": f"REQ-SCOPE-{r['id']}", "label": f"Does it: {r['what']}", "words": r["matched"],
                      "rule": "a building block that designs it", "measured": "no block", "unit": "",
