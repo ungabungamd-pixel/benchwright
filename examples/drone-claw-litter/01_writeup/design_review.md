@@ -1,6 +1,6 @@
 # Design review: a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars
 
-**Status: verified.** 8 of 8 requirements met; cost to build $377.37.
+**Status: verified.** 8 of 8 requirements met; cost to build $378.21.
 
 ## Sign-off
 
@@ -55,7 +55,7 @@ Sized for: grip force n 5.12; servo torque need kgcm 3.66.
 |---|---|---|
 | gripper servo | MG996R 55g Metal Gear Torque Digital Servo 15KG (DIYMORE (Shop)) | torque kgcm choose the 13 option (listed: 13, 15); mass g 55 |
 
-Stages: parts pass.
+Stages: parts pass, mechanical pass.
 
 ### radio control link (radio link)
 

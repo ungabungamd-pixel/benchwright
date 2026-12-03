@@ -1,6 +1,6 @@
 # Design review: a motorized camera slider with 60 cm travel for a 1.5 kg camera
 
-**Status: verified.** 5 of 5 requirements met; cost to build $106.15.
+**Status: verified.** 5 of 5 requirements met; cost to build $108.53.
 
 ## Sign-off
 
@@ -30,7 +30,7 @@ Sized for: axes 1; travel mm 600; load kg 1.5; force n 1.296; speed mps 0.05; to
 | rail | 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon) | length mm 700; has v-slot |
 | carriage wheels | Delrin V-Wheel (Aus3D (Shop)) | has v-slot |
 | eccentric spacers | Aluminium Spacers (Aus3D (Shop)) | has eccentric |
-| belt | G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC ( | width mm 6; length mm 2000; has gt2 |
+| belt | 3D Printer Belt 5 Meters/ 16.4 Ft Length 2GT 6mm Timing Belt 2mm Pitch | width mm 6; length mm 5000; has gt2 |
 | pulley | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) | teeth 20; bore mm 5; has gt2; has gt2 |
 | idler | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) | has gt2 |
 

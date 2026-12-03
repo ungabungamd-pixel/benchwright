@@ -206,6 +206,43 @@ SPEC_WORDS = re.compile(
     r"\d+(?:\.\d+)?x\d+(?:\.\d+)?(?:mm)?|\d+-?in-?1|pwm|oled|lcd|tft|ips|fpv|hd|4k|\d{3,4}p|ac|dc|ul|ce|fcc)$", re.I)
 
 
+SOLD_BY_LENGTH = re.compile(r"\b(?:sold|priced|price|price is|charged)\s+(?:by|per)\s+(?:the\s+)?(?:(meter|metre|m)|(foot|feet|ft)|"
+                            r"(yard|yd))\b|\(\s*per\s+(?:(meter|metre)|(foot|ft))\s*\)", re.I)
+
+
+def sold_by_length_mm(L: Listing) -> tuple[float, str] | None:
+    """The length one unit of a listing sold by length is ("sold per METER" -> 1000 mm), with the words that say so;
+    None for a listing sold by the piece. Ordering 1 of a per-metre belt gets 1 m, whatever length its description
+    uses as an example."""
+    texts = [("title", L.title or "")] + [(k, str(v)) for k, v in (L.fields or {}).items()
+                                           if k.lower().startswith(("description", "about", "product description"))]
+    for field, text in texts:
+        m = SOLD_BY_LENGTH.search(text)
+        if m:
+            unit = 1000.0 if (m.group(1) or m.group(4)) else 304.8 if (m.group(2) or m.group(5)) else 914.4
+            return unit, f"{field}: {text[max(0, m.start() - 20):m.end() + 20].strip()}"
+    return None
+
+
+def _per_length(rs: ReqSet, L: Listing, specs: dict) -> int:
+    """For a listing sold by length: the length the build gets is whole units of it, so its length spec is that,
+    and the number of units to order is enough for the longest length requirement. 1 for anything else."""
+    sold = sold_by_length_mm(L)
+    if not sold:
+        return 1
+    unit, words = sold
+    if not words.startswith("title"):
+        # only the description says it is sold by length: whether the price is for a metre, a cut or a sample
+        # variant is not known, so the listing states no length the build can count on
+        specs.pop("length_mm", None)
+        return 1
+    need = max([float(r.value) for r in rs.reqs if r.key == "length_mm" and r.op in (">=", ">")
+                and isinstance(r.value, (int, float))] or [unit])
+    units = max(1, math.ceil(round(need / unit, 6)))
+    specs["length_mm"] = Value(units * unit, "sold by length", f"{units} x {unit:g} mm ({words[:100]})")
+    return units
+
+
 def same_product(a: Listing, b: Listing) -> bool:
     """Two listings of one product: they share its maker and model words, and every model number one names (a word
     with a digit, "E625", "KO50A") is in the other. Ratings many products share ("3-6S", "Dshot600") never count."""
@@ -336,6 +373,7 @@ class Picker:
         """rank(listing, specs) -> a number to choose by in place of the listing's total for the quantity: a block
         that buys a part with what it needs (a motor with its driver) ranks on the whole cost."""
         screened, searched, cands = [], [], []
+        units_of: dict[str, int] = {}              # units to order of a listing sold by length (a belt per metre)
         for src in (self.sources if sources is None else sources):
             for q in [rs.query] + list(rs.alt_queries[:4]):
                 res = self._search(src, q)
@@ -359,6 +397,7 @@ class Picker:
                         continue
                     L = Listing.from_dict(d)
                     specs = X.read(L)
+                    units_of[L.url] = _per_length(rs, L, specs)
                     cands.append((L, specs, d))
                 if hasattr(src, "item") and res and cands:
                     break                            # one search per part at a paced source
@@ -417,7 +456,7 @@ class Picker:
         def total(item):
             L = item[0]
             pack = int(max(X.number(X.read(Listing(shop="", url="", title=L.title)).get("pack_qty")) or [1]))
-            packs = math.ceil(rs.qty / pack)
+            packs = math.ceil(rs.qty / pack) * units_of.get(L.url, 1)
             return packs * (L.price_usd + (L.shipping_usd or 0.0)), packs
         def cost(it):
             if rank is not None:

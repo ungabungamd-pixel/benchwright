@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | lift | - | pass | pass | pass | pass | - | - | - |
 | navigation | - | - | pass | - | - | - | - | - |
-| gripper | - | - | pass | - | - | - | - | - |
+| gripper | - | - | pass | - | - | pass | - | - |
 | radio control link | - | - | pass | pass | - | - | - | - |
 | controller | - | - | - | - | - | pass | - | - |
 | power | - | - | - | - | - | - | - | - |
