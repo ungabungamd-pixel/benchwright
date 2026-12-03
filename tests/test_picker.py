@@ -106,6 +106,23 @@ class FrameCapacity(Isolated):
         self.assertFalse(same_product(frame, Listing(shop="C", url="c",
                                                      title="DarwinFPV X10 Large Load and Long Range 10\" FPV Drone")))
 
+    def test_same_product_needs_the_same_model_number(self):
+        from benchwright.picker.pick import same_product
+        e625 = Listing(shop="A", url="a", title="ISDT E625 Smart Charger 6S")
+        # a different model of the same maker never lends its specs
+        self.assertFalse(same_product(e625, Listing(shop="B", url="b", title="ISDT Q6 Retro LiHV Charger 6 cells")))
+        self.assertTrue(same_product(e625, Listing(shop="C", url="c", title="ISDT E625 6 Ports 1S LiHV Charger Board")))
+        # ratings many products share do not name a product
+        esc = Listing(shop="A", url="a", title="4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600")
+        self.assertFalse(same_product(esc, Listing(shop="B", url="b",
+                                                   title="Skystars KO50A 4in1 ESC 3-6S BLHELI_S Dshot600 30.5x30.5")))
+
+    def test_inch_wood_screw_sizes(self):
+        sp = X.read(Listing(shop="", url="", title='#8 x 2-1/2" Wood Screws Flat Head, 100 pcs'))
+        self.assertEqual((sp["wood_gauge"].v, sp["length_mm"].v), (8.0, 63.5))
+        sp = X.read(Listing(shop="", url="", title="#10 x 3/4 inch screws"))
+        self.assertEqual(sp["length_mm"].v, 19.0)
+
 
 class Choice(Isolated):
     def _pick(self, results, mode="live", d=None):
