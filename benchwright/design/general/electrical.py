@@ -24,6 +24,9 @@ PINOUTS = [
     ("nano", r"\bnano\b", ("A4", "A5"), ("11", "12", "13", "10"),
      ["2", "3", "4", "5", "6", "7", "8", "9", "10", "A0", "A1", "A2", "A3"], ["A0", "A1", "A2", "A3", "A6", "A7"],
      "Arduino Nano pinout (docs.arduino.cc)"),
+    ("pro-micro", r"pro ?micro|32u4|leonardo", ("2", "3"), ("16", "14", "15", "10"),
+     ["4", "5", "6", "7", "8", "9", "10", "A0", "A1", "A2", "A3"], ["A0", "A1", "A2", "A3"],
+     "SparkFun Pro Micro hookup guide, pinout (ATmega32U4: I2C on 2/3, SPI on 14-16, interrupts on 0, 1, 2, 3, 7)"),
     ("uno", r"\buno\b", ("A4", "A5"), ("11", "12", "13", "10"),
      ["2", "3", "4", "5", "6", "7", "8", "9", "A0", "A1", "A2", "A3"], ["A0", "A1", "A2", "A3"],
      "Arduino Uno R3/R4 pinout (docs.arduino.cc)"),
@@ -38,9 +41,11 @@ PINOUTS = [
 
 # arduino-cli board ids, for compile checks (demo/compile_firmware.py)
 FQBN = {"esp32-devkit": "esp32:esp32:esp32", "xiao-esp32c3": "esp32:esp32:XIAO_ESP32C3",
-        "esp32-cam": "esp32:esp32:esp32cam", "nano": "arduino:megaavr:nona4809", "uno": "arduino:avr:uno"}
+        "esp32-cam": "esp32:esp32:esp32cam", "nano": "arduino:megaavr:nona4809", "uno": "arduino:avr:uno",
+        "pro-micro": "arduino:avr:leonardo"}   # a Pro Micro is a Leonardo with fewer pins broken out
 
 LOGIC_V = {"esp32-devkit": 3.3, "xiao-esp32c3": 3.3, "esp32-cam": 3.3, "nano": 5.0, "uno": 5.0, "pico": 3.3,
+           "pro-micro": 5.0,
            "raspberry-pi": 3.3}           # the boards' I/O voltage, from the same pinout pages
 
 

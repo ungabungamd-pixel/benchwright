@@ -72,6 +72,27 @@ class ReedIsPassive(unittest.TestCase):
         self.assertEqual(_open_alarm_s("a door alarm as soon as it opens"), 30)
 
 
+class Keyboard(unittest.TestCase):
+    def test_a_macro_pad_on_a_usb_chip_is_a_keyboard(self):
+        from benchwright.design.general.electrical import _hid
+        self.assertTrue(_hid("a 6 key macro pad for video editing shortcuts", "pro micro atmega32u4 5v board"))
+        self.assertTrue(_hid("a stream deck", "raspberry pi pico rp2040"))
+        self.assertFalse(_hid("a 6 key macro pad", "arduino nano v3.0 atmega328p"))   # no native USB
+        self.assertFalse(_hid("a doorbell with a button", "pro micro atmega32u4"))
+
+    def test_a_pro_micro_has_its_own_pins(self):
+        from benchwright.design.general.electrical import board_pinout, FQBN
+        b = board_pinout({"name": "Pro Micro ATmega32U4 5V 16MHz Board with USB-C"})
+        self.assertEqual((b[0], b[2]), ("pro-micro", ("2", "3")))
+        self.assertTrue(all(not p.startswith("IO") for p in b[4]))
+        self.assertEqual(FQBN["pro-micro"], "arduino:avr:leonardo")
+
+    def test_video_editing_is_not_a_camera(self):
+        from benchwright.design.general.blocks import triggered
+        self.assertNotIn("imaging", triggered("a 6 key macro pad for video editing shortcuts"))
+        self.assertIn("imaging", triggered("a video doorbell"))
+
+
 @unittest.skipUnless(HAVE_CAD, "needs the CAD extra")
 class Firmware(unittest.TestCase):
     def setUp(self):
@@ -110,6 +131,13 @@ class Firmware(unittest.TestCase):
         ino = self.run_one("a bicycle speedometer")
         self.assertIn("attachInterrupt(digitalPinToInterrupt(HALL), onPulse, FALLING);", ino)
         self.assertIn("float kmh = moving ? WHEEL_MM / per * 3600.0 : 0;", ino)
+
+    @unittest.skipUnless(_shelf_has("pro micro"), "needs a native-USB board on the shelf")
+    def test_a_macro_pad_types_shortcuts(self):
+        ino = self.run_one("a 6 key macro pad for video editing shortcuts")
+        self.assertIn("#include <Keyboard.h>", ino)
+        self.assertIn("Keyboard.press(KEY_LEFT_CTRL); Keyboard.press('c');", ino)
+        self.assertNotIn("IO", ino.split("const int BTN1 = ")[1][:3])
 
     @unittest.skipUnless(_measures("co2") and _shelf_has("scd40"), "needs the CO2 sizer and an SCD40 listing")
     def test_a_co2_monitor_reads_ppm(self):
