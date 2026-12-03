@@ -36,6 +36,23 @@ REQUESTS = [
     "a music player that plays mp3 files from an SD card",
     "a robotic hand with 5 fingers",
     "a motorized camera slider with 60 cm travel",
+    # the blocks added since: each compiles on its board, so a sketch error in one shows up here
+    "a pet camera I can watch from my phone",
+    "a smart doorbell with a camera",
+    "an RFID door lock",
+    "a 6 key macro pad for video editing shortcuts",
+    "a pulse oximeter",
+    "a GPS tracker for my bike",
+    "a bluetooth controlled RC car",
+    "a CO2 monitor for the office",
+    "a bicycle speedometer",
+    "a theremin",
+    "a desk occupancy sensor that logs when I sit down",
+    "a plant grow light on a timer",
+    "a magic 8 ball",
+    "a vending machine for candy with a coin slot",
+    "a garden weather station with wind speed",
+    "a fridge alarm if the door is left open for a minute",
 ]
 
 
