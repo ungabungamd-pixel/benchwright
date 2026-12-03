@@ -262,6 +262,22 @@ I2C_SENSORS = [
      ['if (!scd.begin()) Serial.println("SCD4x not found");   // starts a reading every 5 s'],
      ["static float co2 = 0;", "if (scd.readMeasurement()) co2 = scd.getCO2();   // ppm: outdoor air is about 420"],
      [("co2", "ppm")]),
+    # a MAX30102 pulse oximeter: 100 samples (4 s at 25 a second) give the heart rate and SpO2 by Maxim's algorithm
+    (r"max3010[25]", "SparkFun MAX3010x Pulse and Proximity Sensor Library", ["MAX30105.h", "spo2_algorithm.h"],
+     ["MAX30105 pox;",
+      "#if defined(__AVR_ATmega328P__) || defined(__AVR_ATmega168__)\n"
+      "uint16_t irBuf[100], redBuf[100];   // 16-bit samples: a 328P has 2 KB of RAM\n#else\n"
+      "uint32_t irBuf[100], redBuf[100];\n#endif"],
+     ['if (!pox.begin(Wire, I2C_SPEED_FAST)) Serial.println("MAX30102 not found");',
+      "pox.setup(60, 4, 2, 100, 411, 4096);   // LED power, averaging, red+IR, 100 samples/s, pulse width, range"],
+     ["for (int i = 0; i < 100; i++) { while (!pox.available()) pox.check(); redBuf[i] = pox.getRed(); "
+      "irBuf[i] = pox.getIR(); pox.nextSample(); }   // 4 s of a finger on the sensor",
+      "int32_t spo2i, bpmi; int8_t spo2ok, bpmok;",
+      "maxim_heart_rate_and_oxygen_saturation(irBuf, 100, redBuf, &spo2i, &spo2ok, &bpmi, &bpmok);",
+      "bool finger = irBuf[99] > 50000;   // set: the IR level with a finger on it",
+      "float bpm = finger && bpmok ? bpmi : 0;",
+      "float spo2 = finger && spo2ok ? spo2i : 0;   // a hobby reading, not a medical one"],
+     [("bpm", "bpm"), ("spo2", "% SpO2")]),
     (r"ina219", "Adafruit INA219", ["Adafruit_INA219.h"], ["Adafruit_INA219 ina;"],
      ['if (!ina.begin()) Serial.println("INA219 not found");'],
      ["float mA = ina.getCurrent_mA();", "float volts = ina.getBusVoltage_V();"], [("mA", "mA"), ("volts", "V")]),
