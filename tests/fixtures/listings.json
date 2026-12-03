@@ -648,6 +648,18 @@
    "price": 7.99,
    "shop": "Shelf C",
    "description": "40 x 40 x 10 mm brushless fan, rated voltage 5V DC, current 0.15A, airflow 5.5 CFM, 6000 RPM."
+  },
+  {
+   "title": "50 Pcs 6x3mm Neodymium Disc Magnets N52",
+   "price": 6.99,
+   "shop": "Shelf A",
+   "description": "Small round rare earth magnets, 6 mm diameter x 3 mm thick. Pack of 50."
+  },
+  {
+   "title": "608ZZ Bearing 8x22x7mm Shielded 10 pcs",
+   "price": 7.49,
+   "shop": "Shelf B",
+   "description": "Deep groove ball bearing 608ZZ, bore 8 mm, outer diameter 22 mm, width 7 mm."
   }
  ]
 }

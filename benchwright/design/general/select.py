@@ -1067,6 +1067,19 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
         for _ in range(each - 1):
             sub["pins"].append(dict(first))
             _sensor_load(ctx, sub, p)
+    if "speed" in want and chosen:
+        # a hall or reed sensor counts a magnet going past: one on the spoke, the shaft or the rotor
+        Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
+        LV.need(ctx, sub, "magnet", "6x3mm neodymium disc magnet", [
+            Rq("product", "has_any", ["magnet"], "", "a small permanent magnet the sensor counts", "the sensor")],
+            why="passes the hall sensor once a turn (a spoke magnet on a bike wheel, a disc in a rotor)",
+            alt=["neodymium disc magnets small"])
+        if re.search(r"\bwind ?speed\b|\banemometers?\b", t):
+            LV.need(ctx, sub, "bearing", "608zz bearing", [
+                Rq("bore_mm", "==", 8.0, "mm", "the printed stub axle the cup rotor turns on", "housing"),
+                Rq("od_mm", "==", 22.0, "mm", "the rotor's bearing seat", "housing")],
+                why="the cup rotor turns on it with little friction, so light wind still turns it",
+                alt=["608 2rs bearing 8x22x7"])
     if how:
         bought = [p for p in sub["parts"] if p.get("role") == "sensor"]
         off = [p["name"] for p in bought if not (part_methods(p.get("record") or p) | methods_in(p["name"])) & how]
