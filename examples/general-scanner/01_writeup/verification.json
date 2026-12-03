@@ -275,7 +275,7 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
+     "detail": "controller board: its listing states no sleep ua; 1000 was taken (see the assumptions)",
      "source": "listing",
      "part": "Raspberry Pi Zero W (My Store (Shop))"
     },
@@ -339,7 +339,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "wall supply: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T: 5 of 5 requirements proved by the listing",
+     "detail": "wall supply: 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T: 6 of 6 requirements proved by the listing",
      "source": "https://www.amazon.com/dp/B091XSVV1Y",
      "part": "12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)"
     },
