@@ -666,6 +666,12 @@
    "price": 15.99,
    "shop": "Shelf A",
    "description": "Profile: 2020 V-slot. Length: 1000 mm."
+  },
+  {
+   "title": "ESP32-CAM WiFi Bluetooth Camera Development Board with OV2640 2MP Camera",
+   "price": 9.99,
+   "shop": "Shelf C",
+   "description": "ESP32 with an OV2640 2MP camera (1600 x 1200), Wi-Fi and Bluetooth, microSD slot. Supply 5V. Size 40 x 27 mm."
   }
  ]
 }

@@ -165,6 +165,8 @@ def _quantities(text: str) -> list[tuple]:
             out.append((raw * u[1], u[0], raw, m.group(2), clause, after, before))
         for m in re.finditer(r"\b(a|an|one|two|three|four|five|six|seven|ten|twelve|twenty|thirty|few)\s+"
                              r"(seconds?|minutes?|hours?|days?|weeks?|months?)\b", c):
+            if re.search(r"(?:hours?|hrs?|minutes?|mins?|times|\d\s*h)\s*$", c[:m.start()]):
+                continue                             # "12 hours a day", "twice a day": a rate, not a duration
             u = _unit(m.group(2))
             out.append((_WORDNUM[m.group(1)] * u[1], u[0], _WORDNUM[m.group(1)], m.group(2), clause,
                         " ".join(c[m.end():].split()[:3]), c[:m.start()]))
@@ -186,6 +188,8 @@ def _kind_for(q: tuple, t: str, taken: set = frozenset()) -> str | None:
     """Which requirement a number is, from its unit and the words next to it: the words after it first ("15 kg
     bike"), then the words before it ("shoots ... 50 m"), then the whole clause. A kind an earlier number already
     took is skipped, and a mass with no other words is a load only at the clause level."""
+    if q[1] == "s" and re.match(r"\s*(?:a|per|each|every) (?:day|night)\b|\s*daily\b", q[5].lower()):
+        return None                                  # "12 hours a day" is a schedule (a light's photoperiod), not a runtime
     for i, c in enumerate((q[5], q[6], q[4])):
         for k in _kinds_in(q, t, c.lower(), last=i == 2):
             if k not in taken:
