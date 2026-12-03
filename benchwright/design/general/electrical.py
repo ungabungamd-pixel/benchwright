@@ -458,6 +458,37 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             continue                                       # a reading another sensor already gives: left unread
         P.dev(rx)
         inc += inc_; libs.append(lib); glob += glob_; setup += setup_; loop += loop_; show += show_
+    # an I2C sensor board no pattern above knows (a BMI160, an ENS160): find it on the bus and read its raw bytes, so
+    # the wired part reports something; the part's own library replaces this ('set')
+    other_i2c = [i for i in P.unused("sensing") if str(P.rows[i].get("bus", "")).upper().startswith("I2C")]
+    if other_i2c:
+        names = list(dict.fromkeys(_txt(P.rows[i]["device"], 40) for i in other_i2c))
+        for i in other_i2c:
+            P.used.add(i)
+        known = (["0x3C"] if _display_kind(devs)[0] in ("ssd1306", "sh1106") else []) + \
+            (["0x27"] if _display_kind(devs)[0] == "lcd" else []) + (["0x68"] if has("ds3231") else [])
+        skip = "".join(f" && a != {k}" for k in known)
+        glob += [f"uint8_t SENSOR_ADDR = 0;   // {', '.join(names)}: found on the I2C bus at start-up",
+                 "float raw = -1;   // set: read the sensor with its own library (the part's page names it)"]
+        setup += [f"for (uint8_t a = 8; a < 120 && !SENSOR_ADDR; a++) {{ Wire.beginTransmission(a); "
+                  f"if (Wire.endTransmission() == 0{skip}) SENSOR_ADDR = a; }}",
+                  'Serial.print("sensor at I2C address 0x"); Serial.println(SENSOR_ADDR, HEX);']
+        loop.append("if (SENSOR_ADDR) { Wire.requestFrom((int)SENSOR_ADDR, 2); if (Wire.available() >= 2) "
+                    "{ int hi = Wire.read(); raw = (hi << 8) | Wire.read(); } }   // two raw bytes")
+        show.append(("raw", "raw"))
+    # a microphone board's analog output: the loudness is how far the signal swings over a short window (its
+    # peak-to-peak), not one sample
+    mic = next((i for i in P.unused("sensing") if P.rows[i].get("bus") == "ADC" and re.search(
+        r"microphone|sound|ky-?0?3[78]|max4466|max9814", str(P.rows[i]["device"]), re.I)), None)
+    if mic is not None:
+        P.used.add(mic)
+        glob.append(f"const int MIC = {P.rows[mic]['pin']};   // {_txt(P.rows[mic]['device'], 50)}: analog out")
+        funcs.append("float loudness() {   // the signal's peak-to-peak over 30 ms: louder sound, bigger swing\n"
+                     "  int lo = 4095, hi = 0;\n  unsigned long t0 = millis();\n"
+                     "  while (millis() - t0 < 30) { int v = analogRead(MIC); lo = min(lo, v); hi = max(hi, v); }\n"
+                     "  return hi - lo;\n}")
+        loop.append("float loud = loudness();")
+        show.append(("loud", "p-p"))
     has_temp = any(v == "tC" for v, _ in show)
     # any other sensor pin: read it and print it, so every wired sensor reports
     for k, i in enumerate(P.unused("sensing")):
@@ -561,11 +592,25 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                         f"if (digitalRead(BTN{lv[1]}) == LOW) bright = max(0, bright - 32);   // brighter / dimmer")
         elif pir and not any(b in by for b in SWITCH_OUT if b != "alert"):
             loop.append("bright = motion > 0 ? 255 : 0;   // on while someone is there")
-        if pixel:
+        sound = any(v == "loud" for v, _ in show)
+        if sound:
+            glob.append("float QUIET = 20, LOUD = 400;   // set: the loudness of the room when quiet and at its loudest")
+            loop.append("float amt = constrain((loud - QUIET) / (LOUD - QUIET), 0.0, 1.0);   // 0 quiet to 1 loud")
+        if pixel and sound:
+            # a level meter: as many pixels lit as the sound is loud, green at the bottom to red at the top
+            loop += ["int lit = round(amt * leds.numPixels());",
+                     "for (int i = 0; i < (int)leds.numPixels(); i++) leds.setPixelColor(i, i < lit ? "
+                     "leds.Color(255 * i / leds.numPixels(), 255 - 255 * i / leds.numPixels(), 0) : 0);",
+                     "leds.setBrightness(bright);", "leds.show();"]
+        elif pixel:
             loop += ["leds.setBrightness(bright);", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
+        elif sound:
+            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], (int)(amt * bright));"
+                        "   // brighter as it gets louder")
         else:
             loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], bright);")
-        loop.append("delay(150);")
+        if not sound:                  # a sound meter redraws every loudness window; a lamp only needs a key repeat
+            loop.append("delay(150);")
         cmds.append('if (name == "LIGHT") bright = constrain(arg.toInt(), 0, 255);')
     if "wheel_drive" in by and P.has("IN1", block="wheel_drive"):
         glob += [f"const int IN1 = {P.one('IN1', block='wheel_drive')}, IN2 = {P.one('IN2', block='wheel_drive')}, "
@@ -763,6 +808,22 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                   "oled.display();"]
     elif dk == "lcd":
         setup.append('lcd.print("ready");')
+    # ---- a memory card: every reading appended to a CSV file, one line per pass (the SPI pins the sheet wires)
+    if "storage" in by and P.has("CS", block="storage"):
+        cs = P.one("CS", block="storage")
+        P.of("storage")                                    # MOSI, MISO and SCK are the board's hardware SPI pins
+        inc += ["SPI.h", "SD.h"]; libs.append("SD")
+        clock = has("ds3231") and any("rtc" in g for g in glob)
+        glob += [f"const int SD_CS = {cs};", 'const char* LOG_FILE = "/log.csv";']
+        cols = ",".join(["time"] + [v for v, _ in show])
+        setup += ["if (!SD.begin(SD_CS)) Serial.println(\"SD card not found\");",
+                  "else if (!SD.exists(LOG_FILE)) { File f = SD.open(LOG_FILE, FILE_WRITE); "
+                  f"if (f) {{ f.println(\"{cols}\"); f.close(); }} }}   // a header row on a new card"]
+        stamp = "DateTime now = rtc.now(); f.print(now.unixtime());" if clock else "f.print(millis() / 1000);"
+        line = " ".join([f"f.print(','); f.print({v});" for v, _ in show])
+        loop.append("{ File f = SD.open(LOG_FILE, FILE_WRITE); if (f) { " + stamp + " " + line +
+                    " f.println(); f.close(); } }   // one line per reading; time is "
+                    + ("the clock's (Unix seconds)" if clock else "seconds since power-on (add a clock for the date)"))
     # ---- commands from the serial monitor (and the web page): every output answers to its name
     if cmds:
         funcs += ["void command(String c) {   // \"NAME value\", e.g. " + _example(cmds),
@@ -813,8 +874,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                  "esp_deep_sleep_start();"]
     elif interval:
         loop.append(f"delay({int(interval * 1000)}UL);")
-    elif show and not stepper:
-        loop.append("delay(200);")
+    elif show and not stepper and not any(v == "loud" for v, _ in show):
+        loop.append("delay(200);")     # a sound reading paces itself (its 30 ms window)
     head = ["// Benchwright firmware starting point for: " + _txt(spec.request),
             "// Board: " + _txt(pp.get("board")),
             "// Libraries (Arduino Library Manager): " + (", ".join(dict.fromkeys(libs)) or "none"),
