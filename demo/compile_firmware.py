@@ -35,8 +35,25 @@ def libraries(ino: Path) -> list[str]:
     return [re.sub(r"\s*\([^)]*\)\s*$", "", x).strip() for x in m.group(1).split(",") if x.strip()]
 
 
+def family(fq: str) -> list[str]:
+    """The other boards of a sketch's family (a Nano: the classic, Every and R4), the ones whose cores are installed
+    by name in --cores; a sketch for one should compile for each, since the design picks among them by listing."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from benchwright.design.general.electrical import FQBN_BY_CHIP
+    for fam in FQBN_BY_CHIP.values():
+        ids = [x for _, x in fam]
+        if fq in ids:
+            return [x for x in ids if ":".join(x.split(":")[:2]) in CORES]
+    return [fq]
+
+
+# the cores CI installs (vendor:architecture); Arduino's own esp32 core (Nano ESP32) and rp2040 (Pico) are not
+CORES = {"arduino:avr", "arduino:megaavr", "arduino:renesas_uno", "esp32:esp32"}
+
+
 def main(argv) -> int:
     install = "--install-libs" in argv
+    variants = "--family-variants" in argv
     dirs = [Path(a) for a in argv if not a.startswith("--")]
     cli = shutil.which("arduino-cli") or r"C:\Program Files\Arduino CLI\arduino-cli.exe"
     bad, done, have = 0, 0, set()
@@ -57,19 +74,22 @@ def main(argv) -> int:
                     r = subprocess.run([cli, "lib", "install", lib], capture_output=True, text=True)
                     if r.returncode:
                         print(f"  library {lib!r} would not install: {(r.stderr or r.stdout).strip()[:160]}")
-        with tempfile.TemporaryDirectory() as tmp:
-            sk = Path(tmp) / "firmware"
-            sk.mkdir()
-            shutil.copy(ino, sk / "firmware.ino")
-            r = subprocess.run([cli, "compile", "--fqbn", fq, str(sk)], capture_output=True, text=True)
-        done += 1
-        if r.returncode == 0:
-            size = next((l for l in r.stdout.splitlines() if "Sketch uses" in l), "")
-            print(f"{d.name}: {pins.get('board')} ({fq}): OK. {size}")
-        else:
-            bad += 1
-            err = [l for l in (r.stderr + r.stdout).splitlines() if "error" in l.lower()][:6]
-            print(f"{d.name}: {pins.get('board')} ({fq}): FAILED\n    " + "\n    ".join(err or [r.stderr[-300:]]))
+        boards = [fq] + ([x for x in family(fq) if x != fq] if variants else [])
+        for b in boards:
+            with tempfile.TemporaryDirectory() as tmp:
+                sk = Path(tmp) / "firmware"
+                sk.mkdir()
+                shutil.copy(ino, sk / "firmware.ino")
+                r = subprocess.run([cli, "compile", "--fqbn", b, str(sk)], capture_output=True, text=True)
+            done += 1
+            tag = "" if b == fq else " (same family)"
+            if r.returncode == 0:
+                size = next((l for l in r.stdout.splitlines() if "Sketch uses" in l), "")
+                print(f"{d.name}: {pins.get('board')} ({b}){tag}: OK. {size}")
+            else:
+                bad += 1
+                err = [l for l in (r.stderr + r.stdout).splitlines() if "error" in l.lower()][:6]
+                print(f"{d.name}: {pins.get('board')} ({b}){tag}: FAILED\n    " + "\n    ".join(err or [r.stderr[-300:]]))
     print(f"{done} sketches compiled, {bad} failed")
     return 1 if bad else 0
 

@@ -48,6 +48,9 @@ def logic_v(rec: dict) -> float:
     v = (rec.get("specs") or {}).get("logic_v")
     if isinstance(v, (int, float)):
         return float(v)
+    name = (rec.get("id", "") + " " + rec.get("name", "")).lower()
+    if re.search(r"\bnano\s*(?:esp32|33)\b|rp2040|esp32-?s3", name):
+        return 3.3                     # Nano-sized boards on 3.3 V chips (Arduino's Nano ESP32 and Nano 33 pages)
     return LOGIC_V.get(board_pinout(rec)[0], 3.3)
 
 
@@ -108,10 +111,32 @@ def plan(subs: list[dict]) -> dict:
                         pin = free.pop(0) if free else None
                     rows.append({"block": s["block"], "device": p["device"], "signal": sig, "pin": pin or "NO PIN LEFT",
                                  "bus": "PWM" if t == "pwm" else "GPIO", "logic_v": p.get("logic_v")})
-    fq = FQBN.get(bid)
-    if bid == "nano" and "every" not in rec["name"].lower():
-        fq = "arduino:avr:nano"
+    fq = board_fqbn(bid, rec)
     return {"board": rec["name"], "board_id": bid, "pins": rows, "source": src, "logic_v": logic_v(rec), "fqbn": fq}
+
+
+# boards of one family that are different chips, told apart by the words in the listing: the same Nano or Uno
+# pinout, a different compiler (arduino-cli board ids; each core is the maker's own)
+FQBN_BY_CHIP = {
+    "nano": [(r"\bnano\s*r4\b|ra4m1|renesas", "arduino:renesas_uno:nanor4"),
+             (r"\bnano\s*esp32\b|esp32-?s3", "arduino:esp32:nano_nora"),
+             (r"\bevery\b|4809", "arduino:megaavr:nona4809"),
+             (r"", "arduino:avr:nano")],                       # the classic Nano: ATmega328P
+    "uno": [(r"\br4\b.*\bwi-?fi\b|\buno\s*r4\s*wifi\b", "arduino:renesas_uno:unor4wifi"),
+            (r"\br4\b|minima|ra4m1|renesas", "arduino:renesas_uno:minima"),
+            (r"", "arduino:avr:uno")],
+    "pico": [(r"pico\s*2\s*w", "rp2040:rp2040:rpipico2w"), (r"pico\s*2", "rp2040:rp2040:rpipico2"),
+             (r"pico\s*w|picow", "rp2040:rp2040:rpipicow"), (r"", "rp2040:rp2040:rpipico")],
+}
+
+
+def board_fqbn(bid: str, rec: dict) -> str | None:
+    """The arduino-cli board id for the board bought: the family's, refined by the chip its listing names."""
+    name = (rec.get("id", "") + " " + rec.get("name", "")).lower()
+    for rx, fq in FQBN_BY_CHIP.get(bid, []):
+        if re.search(rx, name):
+            return fq
+    return FQBN.get(bid)
 
 
 def _signals(device: str, n: int) -> list[str]:
