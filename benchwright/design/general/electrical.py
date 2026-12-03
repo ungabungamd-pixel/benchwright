@@ -988,7 +988,13 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                 funcs.append(f"void press{nm}() {{ set{nm}(true); delay(500); set{nm}(false); }}   // a button press "
                              "on the opener's terminals")
             b = take(1)
-            if b:
+            if b and block == "alert":
+                # a button and a buzzer: a bell. It rings while pressed, at least RING_MS, and does not latch on
+                glob.append("const unsigned long RING_MS = 800;   // set: how long one press rings")
+                loop.append(f"if (digitalRead(BTN{b[0]}) == LOW) {{ Serial.println(\"ding\"); set{nm}(true); "
+                            f"delay(RING_MS); while (digitalRead(BTN{b[0]}) == LOW) delay(10); set{nm}(false); }}"
+                            "   // press to ring")
+            elif b:
                 loop.append(f"if (digitalRead(BTN{b[0]}) == LOW) {{ " + (f"press{nm}();" if pulse else
                             f"set{nm}(!{nm}_on);") + " delay(300); }   // press to " + ("operate it" if pulse else
                                                                                          "switch it on or off"))
@@ -1342,6 +1348,36 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             setup.append('SerialBT.begin("Benchwright");   // set: the name the phone sees when it pairs')
             loop.insert(1, "if (SerialBT.available()) btCommand(SerialBT.readStringUntil('\\n'));   // from a paired "
                            "phone's Bluetooth terminal, token first")
+    # ---- a camera to look through, on an ESP32-CAM that runs the build: the picture streams to a phone's browser
+    cam_stream = False
+    if "esp32-cam" in board or "esp32cam" in board:
+        if any(s["block"] == "imaging" and (s.get("numbers") or {}).get("viewing") for s in subs):
+            serve = False                          # this page and stream replace the plain web page
+            cam_stream = True                      # and its WiFi: no second SSID/PASS from the readings uploader
+            inc += ["esp_camera.h", "WiFi.h", "esp_http_server.h"]
+            glob += _CAM_GLOB + ['const char* SSID = "your-network";   // set',
+                                 'const char* PASS = "your-password";  // set',
+                                 'const char* TOKEN = "change-me";   // set: a word only you know; the page, the '
+                                 'picture and every command need it (?t=...)']
+            funcs += _CAM_FUNCS
+            if cmds:
+                funcs.append("static esp_err_t cmdHandler(httpd_req_t *req) {   // /cmd?t=TOKEN&c=NAME%20value\n"
+                             "  if (!tokenOk(req)) return refuse(req);\n"
+                             "  char q[160], c[96];\n"
+                             "  if (httpd_req_get_url_query_str(req, q, sizeof q) != ESP_OK || "
+                             'httpd_query_key_value(q, "c", c, sizeof c) != ESP_OK) return httpd_resp_send(req, "no c", '
+                             "HTTPD_RESP_USE_STRLEN);\n"
+                             "  String s(c); s.replace(\"%20\", \" \"); command(s);\n"
+                             '  return httpd_resp_send(req, "done", HTTPD_RESP_USE_STRLEN);\n}')
+            else:
+                funcs.append("static esp_err_t cmdHandler(httpd_req_t *req) { return refuse(req); }   // nothing to "
+                             "drive")
+            setup += ["startCamera();", "WiFi.begin(SSID, PASS);", "while (WiFi.status() != WL_CONNECTED) delay(200);",
+                      "startServers(" + ("true" if cmds else "false") + ");",
+                      'Serial.print("watch at http://"); Serial.print(WiFi.localIP()); Serial.print("/?t="); '
+                      "Serial.println(TOKEN);"]
+            if not loop:
+                loop.append("delay(1000);   // the camera streams from its own server tasks")
     if serve:
         inc += ["WiFi.h", "WebServer.h"]
         glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set',
@@ -1367,7 +1403,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             setup.append('server.on("/cmd", handleCmd);')
         setup.append("server.begin();")
         loop.insert(0, "server.handleClient();")
-    elif wifi:
+    elif wifi and not cam_stream:
         inc += ["WiFi.h", "HTTPClient.h"]
         glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set',
                  'const char* SERVER = "http://192.168.1.10:8000/readings";   // set: where the readings go']
@@ -1377,7 +1413,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                  "  HTTPClient http; http.begin(SERVER); http.addHeader(\"Content-Type\", \"application/json\");",
                  f"  int code = http.POST(String(\"{{\") + {body} + \"}}\");",
                  '  Serial.print("sent: "); Serial.println(code); http.end();', "}"]
-    if interval and esp32:
+    if interval and esp32 and not cam_stream:      # a streaming camera stays awake
         loop += [f"esp_sleep_enable_timer_wakeup({int(interval)}ULL * 1000000ULL);   // every {interval:g} s",
                  "esp_deep_sleep_start();"]
     elif interval:
@@ -1394,7 +1430,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         head.append("// Serial monitor at 115200 baud: type a part's name and a value to drive it, e.g. "
                     + _example(cmds))
     body = head + [f"#include <{i}>" for i in dict.fromkeys(inc)] + [""] + glob + [""] + funcs + \
-        ["", "void setup() {", "  Serial.begin(115200);", "  Wire.begin();"] + ["  " + x for x in setup] + \
+        ["", "void setup() {", "  Serial.begin(115200);"] + \
+        ([] if re.search(r"esp32-?cam", board) else ["  Wire.begin();"]) + ["  " + x for x in setup] + \
         ["}", "", "void loop() {"] + ["  " + x for x in loop if x] + ["}"]
     return "firmware.ino", "\n".join(body) + "\n"
 
@@ -1420,6 +1457,72 @@ def _hid(request: str, board: str) -> bool:
         rx = None
     rx = rx or r"pro ?micro|atmega ?32u4|leonardo|teensy|qt ?py|rp2040|\bpico\b|esp32-?s[23]|uno r4|nano r4|minima"
     return bool(re.search(rx, board, re.I))
+
+
+# an ESP32-CAM (AI-Thinker pinout) streaming MJPEG: the page on port 80, the picture on port 81 so a viewer watching
+# never blocks the page or a command; every request carries the token
+_CAM_GLOB = [
+    "// AI-Thinker ESP32-CAM camera pins",
+    "#define PWDN_GPIO_NUM 32\n#define RESET_GPIO_NUM -1\n#define XCLK_GPIO_NUM 0\n#define SIOD_GPIO_NUM 26\n"
+    "#define SIOC_GPIO_NUM 27\n#define Y9_GPIO_NUM 35\n#define Y8_GPIO_NUM 34\n#define Y7_GPIO_NUM 39\n"
+    "#define Y6_GPIO_NUM 36\n#define Y5_GPIO_NUM 21\n#define Y4_GPIO_NUM 19\n#define Y3_GPIO_NUM 18\n"
+    "#define Y2_GPIO_NUM 5\n#define VSYNC_GPIO_NUM 25\n#define HREF_GPIO_NUM 23\n#define PCLK_GPIO_NUM 22",
+    "#define BOUNDARY \"frame\"",
+    "httpd_handle_t webHttpd = NULL, streamHttpd = NULL;",
+]
+_CAM_FUNCS = [
+    "void startCamera() {\n"
+    "  camera_config_t c = {};\n"
+    "  c.ledc_channel = LEDC_CHANNEL_0; c.ledc_timer = LEDC_TIMER_0;\n"
+    "  c.pin_d0 = Y2_GPIO_NUM; c.pin_d1 = Y3_GPIO_NUM; c.pin_d2 = Y4_GPIO_NUM; c.pin_d3 = Y5_GPIO_NUM;\n"
+    "  c.pin_d4 = Y6_GPIO_NUM; c.pin_d5 = Y7_GPIO_NUM; c.pin_d6 = Y8_GPIO_NUM; c.pin_d7 = Y9_GPIO_NUM;\n"
+    "  c.pin_xclk = XCLK_GPIO_NUM; c.pin_pclk = PCLK_GPIO_NUM; c.pin_vsync = VSYNC_GPIO_NUM; c.pin_href = HREF_GPIO_NUM;\n"
+    "  c.pin_sccb_sda = SIOD_GPIO_NUM; c.pin_sccb_scl = SIOC_GPIO_NUM; c.pin_pwdn = PWDN_GPIO_NUM; "
+    "c.pin_reset = RESET_GPIO_NUM;\n"
+    "  c.xclk_freq_hz = 20000000; c.pixel_format = PIXFORMAT_JPEG;\n"
+    "  c.frame_size = FRAMESIZE_VGA;   // set: FRAMESIZE_SVGA or larger for more detail, at fewer frames a second\n"
+    "  c.jpeg_quality = 12; c.fb_count = psramFound() ? 2 : 1;\n"
+    '  if (esp_camera_init(&c) != ESP_OK) Serial.println("camera not found: check the ribbon cable");\n}',
+    "static bool tokenOk(httpd_req_t *req) {   // the request's ?t= matches TOKEN\n"
+    "  char q[160], t[48];\n"
+    "  return httpd_req_get_url_query_str(req, q, sizeof q) == ESP_OK && "
+    'httpd_query_key_value(q, "t", t, sizeof t) == ESP_OK && strcmp(t, TOKEN) == 0;\n}',
+    "static esp_err_t refuse(httpd_req_t *req) { httpd_resp_send_err(req, HTTPD_403_FORBIDDEN, \"wrong token\"); "
+    "return ESP_FAIL; }",
+    "static esp_err_t pageHandler(httpd_req_t *req) {   // the page: the live picture, full width\n"
+    "  if (!tokenOk(req)) return refuse(req);\n"
+    "  String ip = WiFi.localIP().toString();\n"
+    "  String page = \"<html><body style='margin:0;background:#000'><img style='width:100%' src='http://\" + ip + "
+    "\":81/stream?t=\" + String(TOKEN) + \"'></body></html>\";\n"
+    '  httpd_resp_set_type(req, "text/html");\n'
+    "  return httpd_resp_send(req, page.c_str(), page.length());\n}",
+    "static esp_err_t streamHandler(httpd_req_t *req) {   // MJPEG: one JPEG after another, as fast as they come\n"
+    "  if (!tokenOk(req)) return refuse(req);\n"
+    '  httpd_resp_set_type(req, "multipart/x-mixed-replace;boundary=" BOUNDARY);\n'
+    "  char part[80];\n"
+    "  while (true) {\n"
+    "    camera_fb_t *fb = esp_camera_fb_get();\n"
+    "    if (!fb) return ESP_FAIL;\n"
+    '    size_t n = snprintf(part, sizeof part, "\\r\\n--" BOUNDARY "\\r\\nContent-Type: image/jpeg\\r\\n'
+    'Content-Length: %u\\r\\n\\r\\n", (unsigned)fb->len);\n'
+    "    esp_err_t r = httpd_resp_send_chunk(req, part, n);\n"
+    "    if (r == ESP_OK) r = httpd_resp_send_chunk(req, (const char *)fb->buf, fb->len);\n"
+    "    esp_camera_fb_return(fb);\n"
+    "    if (r != ESP_OK) return ESP_OK;   // the viewer left\n"
+    "  }\n}",
+    "static esp_err_t cmdHandler(httpd_req_t *req);",
+    "void startServers(bool commands) {\n"
+    "  httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();\n"
+    "  httpd_uri_t page = {\"/\", HTTP_GET, pageHandler, NULL};\n"
+    "  if (httpd_start(&webHttpd, &cfg) == ESP_OK) {\n"
+    "    httpd_register_uri_handler(webHttpd, &page);\n"
+    "    if (commands) { httpd_uri_t cmd = {\"/cmd\", HTTP_GET, cmdHandler, NULL}; "
+    "httpd_register_uri_handler(webHttpd, &cmd); }\n"
+    "  }\n"
+    "  cfg.server_port = 81; cfg.ctrl_port += 1;\n"
+    "  httpd_uri_t stream = {\"/stream\", HTTP_GET, streamHandler, NULL};\n"
+    "  if (httpd_start(&streamHttpd, &cfg) == ESP_OK) httpd_register_uri_handler(streamHttpd, &stream);\n}",
+]
 
 
 def _declare(glob: list[str], decl: str) -> None:
