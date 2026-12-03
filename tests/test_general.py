@@ -115,6 +115,8 @@ class RailTest(unittest.TestCase):
         self.assertEqual(rail(4.5, 5.5), 5.0)
         self.assertEqual(rail(1.71, 3.6), 3.3)
         self.assertEqual(logic_rail({"name": "board", "specs": {}}), 3.3)
+        # "3.3V/5V": a list of voltages it works at takes the 3.3 V rail
+        self.assertEqual(logic_rail({"name": "buzzer", "specs": {"voltage_v": [3.3, 5.0], "logic_v": 5.0}}), 3.3)
 
 
 class ScopeTest(unittest.TestCase):
