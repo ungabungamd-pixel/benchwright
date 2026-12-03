@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$108.53**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
+Cost to build: **$109.87**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -143,8 +143,8 @@ Each pair of bought parts that connect was checked against what both listings st
 
 ## Printed parts
 
-- printed enclosure box (PETG, 27 g): $0.65 of filament
-- printed enclosure lid (PETG, 9 g): $0.21 of filament
+- printed enclosure box (PETG, 65 g): $1.56 of filament
+- printed enclosure lid (PETG, 27 g): $0.64 of filament
 - printed motor end plate (PETG, 35 g): $0.83 of filament
 - printed idler end plate (PETG, 24 g): $0.58 of filament
 - printed carriage plate with 1/4-20 camera hole (PETG, 25 g): $0.60 of filament
