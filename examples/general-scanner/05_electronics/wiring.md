@@ -28,7 +28,7 @@ Read from each part's own data; 'family' or 'not stated' means check that field 
 | Raspberry Pi Zero W (My Store (Shop)) | csi | - | not stated | ? | interface: part, supply: not stated |
 | Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon) | - | - | not stated | ? | interface: not stated, supply: not stated |
 | 30cm/11.8inch Raspberry Pi Zero Camera Cable Ribbon FFC 11.8 inch Extension Cable Specific Camera Cable 15 Pin 22 Pin (Amazon) | - | - | 5 V | no | interface: not stated, supply: part |
-| Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon) | i2c | SDA, SCL | 3.3 V | yes | interface: part, supply: part |
+| WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirectional 3.3V to 5V, 5V to 3.3V Support UART IIC I2C SPI 1-Wire (Amazon) | i2c | SDA, SCL | 5 V | no | interface: part, supply: part |
 | USB-A to Micro USB Cable, Micro USB Charging Cable. (Amazon) | - | - | 5 V | no | interface: not stated, supply: part |
 | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon) | - | - | not stated | ? | interface: not stated, supply: not stated |
 | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon) | - | - | 5-30 V | no | interface: not stated, supply: part |

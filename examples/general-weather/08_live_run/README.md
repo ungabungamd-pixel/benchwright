@@ -8,7 +8,7 @@ Request: *a WiFi weather station that logs temperature, humidity and pressure ev
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 74 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 98 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-weather/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 7 of 7 stated requirements met; verification passes every stage for every sub-assembly; cost to build $43.42.
+- **Result:** 7 of 7 stated requirements met; verification passes every stage for every sub-assembly; cost to build $43.99.
 
 ## Model calls (8)
 

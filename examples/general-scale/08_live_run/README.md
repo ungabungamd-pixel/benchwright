@@ -8,7 +8,7 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 108 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 94 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-scale/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $37.59.
+- **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $38.78.
 
 ## Model calls (9)
 
