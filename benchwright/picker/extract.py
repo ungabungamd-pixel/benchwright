@@ -466,8 +466,8 @@ def _nums(text: str, rules: list, where: str = "any") -> list[tuple[float, str]]
                         out.append((max(ns), m.group(0)))
                 else:
                     out.append((round(float(m.group(1)) * scale, 6), m.group(0)))
-            except (ValueError, IndexError):
-                continue
+            except (ValueError, IndexError, ZeroDivisionError):
+                continue                                     # "3/0 inch" in a listing states nothing
         if out:
             return out
     return out
@@ -506,16 +506,16 @@ def read(listing: Listing) -> dict[str, Value]:
     return {k: copy.copy(v) for k, v in hit.items()}
 
 
-WOOD_SIZE = re.compile(r"#\s*(\d{1,2})\s*[x×*]\s*(\d+[- ]\d/\d+|\d/\d+|\d+(?:\.\d+)?)\s*(?:\"|''|in(?:ch(?:es)?)?\b)",
-                       re.I)
+WOOD_SIZE = re.compile(r"#\s*(\d{1,2})\s*[x×*]\s*(\d+[- ]\d/[1-9]\d*|\d/[1-9]\d*|\d+(?:\.\d+)?)\s*"
+                       r"(?:\"|''|in(?:ch(?:es)?)?\b)", re.I)
 
 
 def _inches(s: str) -> float | None:
-    """'2-1/2' -> 2.5, '3/4' -> 0.75, '1.25' -> 1.25."""
-    m = re.fullmatch(r"(\d+)[- ](\d)/(\d+)", s.strip())
+    """'2-1/2' -> 2.5, '3/4' -> 0.75, '1.25' -> 1.25; None for anything else (a zero denominator included)."""
+    m = re.fullmatch(r"(\d+)[- ](\d)/([1-9]\d*)", s.strip())
     if m:
         return int(m.group(1)) + int(m.group(2)) / int(m.group(3))
-    m = re.fullmatch(r"(\d)/(\d+)", s.strip())
+    m = re.fullmatch(r"(\d)/([1-9]\d*)", s.strip())
     if m:
         return int(m.group(1)) / int(m.group(2))
     try:

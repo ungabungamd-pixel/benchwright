@@ -228,6 +228,13 @@ I2C_SENSORS = [
 ]
 
 
+def _txt(s, n: int = 200) -> str:
+    """Text from outside (a listing's title, the request) as it goes into generated code: one line of plain
+    characters, with no quotes, backslashes or comment marks that could end a comment or a string."""
+    t = re.sub(r"[^A-Za-z0-9 .,;:!?%()+&#'-]", " ", str(s or "").replace("*/", " "))
+    return re.sub(r"\s+", " ", t).strip()[:n]
+
+
 class Pins:
     """The wiring sheet's rows and which of them the firmware drives or reads. A row the firmware never touches, or a
     pin the firmware needs that the sheet does not wire, is a firmware check that fails (verify.py)."""
@@ -455,7 +462,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             continue
         P.used.add(i)
         v = f"in{k + 1}"
-        glob.append(f"const int IN{k + 1}_PIN = {r['pin']};   // {r['device'][:50]}: {r['signal']}")
+        glob.append(f"const int IN{k + 1}_PIN = {r['pin']};   // {_txt(r['device'], 50)}: {_txt(r['signal'], 20)}")
         if r.get("bus") == "ADC":
             loop.append(f"float {v} = analogRead(IN{k + 1}_PIN);")
         else:
@@ -762,14 +769,18 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         inc += ["WiFi.h", "WebServer.h"]
         glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set',
                  "WebServer server(80);"]
-        page = ("String page = \"<h1>" + re.sub(r"[\"\\<>]", "", spec.title or "Benchwright")[:40] + "</h1>\";")
+        page = ("String page = \"<h1>" + _txt(spec.title or "Benchwright", 40) + "</h1>\";")
         funcs += ["void handleRoot() {", "  " + page]
         for v, u in show:
             funcs.append(f'  page += "<p>{v}: " + String(last_{v}) + " {u}</p>";')
-        funcs += ['  page += "<p>Send a command: /cmd?c=NAME%20value</p>";',
+        funcs += ['  page += "<p>Send a command: /cmd?t=TOKEN&c=NAME%20value</p>";',
                   '  server.send(200, "text/html", page);', "}"]
         if cmds:
-            funcs += ["void handleCmd() { command(server.arg(\"c\")); server.send(200, \"text/plain\", \"done\"); }"]
+            glob.append('const char* TOKEN = "change-me";   // set: a word only you know; every command must carry '
+                        'it')
+            funcs += ["void handleCmd() {   // only a request that carries the token drives an output",
+                      '  if (server.arg("t") != TOKEN) { server.send(403, "text/plain", "wrong token"); return; }',
+                      '  command(server.arg("c"));', '  server.send(200, "text/plain", "done");', "}"]
         for v, _ in show:
             glob.append(f"float last_{v} = 0;")
             loop.append(f"last_{v} = {v};")
@@ -796,8 +807,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         loop.append(f"delay({int(interval * 1000)}UL);")
     elif show and not stepper:
         loop.append("delay(200);")
-    head = ["// Benchwright firmware starting point for: " + spec.request,
-            "// Board: " + str(pp.get("board")),
+    head = ["// Benchwright firmware starting point for: " + _txt(spec.request),
+            "// Board: " + _txt(pp.get("board")),
             "// Libraries (Arduino Library Manager): " + (", ".join(dict.fromkeys(libs)) or "none"),
             "// Pins match 05_electronics/wiring.md. Set every value marked 'set' before flashing."]
     if cmds:
@@ -823,7 +834,7 @@ def _pi(subs: list[dict], P: Pins, spec) -> tuple[str, str]:
     if "rotary_axis" in by and "imaging" in by:
         ins = [P.one(f"IN{i}") for i in range(1, 5)]
         return "scan.py", _pi_scan(by, ins, spec)
-    L = [f'"""Benchwright script for: {spec.request}',
+    L = [f'"""Benchwright script for: {_txt(spec.request)}',
          "Runs on the Raspberry Pi. Needs: sudo apt install python3-gpiozero python3-pigpio, then sudo systemctl "
          "enable --now pigpiod",
          "(steady servo pulses). Pins match 05_electronics/wiring.md (BCM numbers). Type a part's name and a value to",
@@ -848,7 +859,7 @@ def _pi(subs: list[dict], P: Pins, spec) -> tuple[str, str]:
         r = P.rows[i]
         if r.get("bus") in ("GPIO", "PWM"):
             P.used.add(i)
-            ins.append((f"IN{len(ins) + 1}", r["pin"], r["device"][:40]))
+            ins.append((f"IN{len(ins) + 1}", r["pin"], _txt(r["device"], 40)))
     L += ["SERVOS = {" + ", ".join(f'"{n}": AngularServo({p}, min_angle=0, max_angle=180)' for n, p in servos) + "}",
           "OUTS = {" + ", ".join(f'"{n}": OutputDevice({p})' for n, p in outs) + "}",
           "INPUTS = {" + ", ".join(f'"{n}": DigitalInputDevice({p})' for n, p, _ in ins) + "}   # "
@@ -872,7 +883,7 @@ def _pi(subs: list[dict], P: Pins, spec) -> tuple[str, str]:
 def _pi_scan(by, ins, spec) -> str:
     steps = (by.get("rotary_axis") or {}).get("numbers", {}).get("steps_per_rev", 2048)
     deg = (by.get("rotary_axis") or {}).get("numbers", {}).get("view_step_deg", 10)
-    return f'''"""Benchwright scan script for: {spec.request}
+    return f'''"""Benchwright scan script for: {_txt(spec.request)}
 Runs on the Raspberry Pi: turns the table {deg} degrees, takes a photo with the camera module, repeats for a full
 turn. Needs: sudo apt install python3-picamera2 python3-gpiozero. Pins match 05_electronics/wiring.md (BCM)."""
 import time
