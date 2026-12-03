@@ -65,7 +65,8 @@ BLOCKS: dict[str, dict] = {
         "title": "wheel drive", "does": "drives a vehicle on its wheels",
         "parts": [("gearmotors", "torque at the wheels for the speed and slope"), ("wheels", "grip and size"),
                   ("motor driver", "switches the motor current")],
-        "trigger": r"\bwheels?|drives? around|robot car|rover\b"},
+        "trigger": r"\bwheels?|drives? around|robot car|rover\b|\b(?:rc|r/c|remote[- ]control(?:led)?|radio[- ]"
+                   r"control(?:led)?|toy|robot(?:ic)?)\s+(?:cars?|trucks?|tanks?|buggy|buggies|crawlers?)\b"},
     "arm": {
         "title": "articulated arm", "does": "reaches a point and holds the load there through a chain of servo joints",
         "parts": [("joint servo", "each joint's torque, sized from the tip in: a joint carries everything beyond it"),
