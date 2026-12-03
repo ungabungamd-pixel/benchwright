@@ -122,6 +122,10 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     ledger = Ledger(sink)
     if online is None:
         online = llm is not None and getattr(llm, "mode", "") == "live"
+    # the source check's verdicts go with the run (sources.json); a replay reads its recording's, not the shared cache
+    from . import sources as SRC
+    cassette = getattr(llm, "cassette", None) if getattr(llm, "mode", "") == "replay" else None
+    SRC.begin_run(out / "sources.json", Path(cassette).parent / "sources.json" if cassette else None)
     if llm is not None:
         llm.on_call = lambda c: ledger.emit("model", name=c.get("name"), role=c.get("role"), model=c.get("model"),
                                             seconds=c.get("seconds"), error=c.get("error"),
@@ -222,4 +226,5 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
                                       encoding="utf-8")
     pk = GO.package(design, ledger.events, out)
     ledger.emit("package", dir=str(pk["dir"]), zip=str(pk["zip"]))
+    SRC.end_run()
     return design, ledger, {"chosen": design, "subs": subs, "info": info, "breakdown": bd}

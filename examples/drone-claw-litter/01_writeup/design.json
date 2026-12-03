@@ -274,7 +274,94 @@
    "pins": [],
    "source": null
   },
-  "printed": [],
+  "printed": [
+   {
+    "name": "gripper_mount",
+    "title": "printed gripper mount with the servo's cradle",
+    "sub": "gripper",
+    "material": "petg",
+    "qty": 1,
+    "step": 1,
+    "color": "#2d9cdb",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "step_file": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\gripper_mount.step",
+    "stl_file": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\gripper_mount.stl",
+    "volume_cm3": 29.05,
+    "mass_g": 24.9,
+    "price_each": 0.6,
+    "infill": 0.25,
+    "bbox_mm": [
+     67.5,
+     49.7,
+     22.8
+    ],
+    "wall_measured_mm": 3.0
+   },
+   {
+    "name": "jaw_moving",
+    "title": "printed jaw on the servo horn",
+    "sub": "gripper",
+    "material": "petg",
+    "qty": 1,
+    "step": 2,
+    "color": "#ff8a1f",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "jaw_mm": 45.0,
+    "step_file": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\jaw_moving.step",
+    "stl_file": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\jaw_moving.stl",
+    "volume_cm3": 2.8,
+    "mass_g": 3.2,
+    "price_each": 0.08,
+    "infill": 0.25,
+    "bbox_mm": [
+     12.0,
+     16.0,
+     51.0
+    ],
+    "wall_measured_mm": 1.81
+   },
+   {
+    "name": "jaw_fixed",
+    "title": "printed fixed jaw, screwed to the mount",
+    "sub": "gripper",
+    "material": "petg",
+    "qty": 1,
+    "step": 2,
+    "color": "#56b870",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": 0.0,
+    "kind": "print",
+    "jaw_mm": 45.0,
+    "step_file": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\jaw_fixed.step",
+    "stl_file": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\jaw_fixed.stl",
+    "volume_cm3": 7.96,
+    "mass_g": 6.8,
+    "price_each": 0.16,
+    "infill": 0.25,
+    "bbox_mm": [
+     8.0,
+     68.7,
+     49.0
+    ],
+    "wall_measured_mm": 4.0
+   }
+  ],
   "learned_used": [],
   "requirements": [
    {
@@ -282,7 +369,7 @@
     "label": "Total cost",
     "words": "500 dollars",
     "rule": "<= 500 USD",
-    "measured": 377.37,
+    "measured": 378.21,
     "unit": "USD",
     "by": "the whole bill of materials",
     "ok": true,
@@ -554,7 +641,7 @@
      "parts": "pass",
      "fit": "not run",
      "electrical": "not run",
-     "mechanical": "not run",
+     "mechanical": "pass",
      "firmware": "not run",
      "record": "not run"
     },
@@ -722,9 +809,42 @@
    "kind": "run",
    "note": "the handheld controller the pilot flies with (needed to operate the receiver); shipping not stated by the shop: added at checkout",
    "total": 43.0
+  },
+  {
+   "ref": "gripper_mount",
+   "name": "printed gripper mount with the servo's cradle (PETG, 25 g)",
+   "qty": 1,
+   "unit_price": 0.6,
+   "mass_g": 24.9,
+   "source": "printed: filament mass x the stock filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.6
+  },
+  {
+   "ref": "jaw_moving",
+   "name": "printed jaw on the servo horn (PETG, 3 g)",
+   "qty": 1,
+   "unit_price": 0.08,
+   "mass_g": 3.2,
+   "source": "printed: filament mass x the stock filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.08
+  },
+  {
+   "ref": "jaw_fixed",
+   "name": "printed fixed jaw, screwed to the mount (PETG, 7 g)",
+   "qty": 1,
+   "unit_price": 0.16,
+   "mass_g": 6.8,
+   "source": "printed: filament mass x the stock filament price",
+   "kind": "print",
+   "note": "25 % infill",
+   "total": 0.16
   }
  ],
- "cost_usd": 377.37,
+ "cost_usd": 378.21,
  "checks": [
   {
    "id": "SEL-LIFT",
@@ -827,9 +947,109 @@
    "sub": null
   },
   {
+   "id": "REV-BED-GRIPPER_MOUNT",
+   "ok": true,
+   "message": "printed gripper mount with the servo's cradle: 67.5 x 49.7 x 22.8 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-SOLID-GRIPPER_MOUNT",
+   "ok": true,
+   "message": "printed gripper mount with the servo's cradle: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-WALL-GRIPPER_MOUNT",
+   "ok": true,
+   "message": "printed gripper mount with the servo's cradle: thinnest measured wall 3.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-BED-JAW_MOVING",
+   "ok": true,
+   "message": "printed jaw on the servo horn: 12 x 16 x 51 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-SOLID-JAW_MOVING",
+   "ok": true,
+   "message": "printed jaw on the servo horn: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-WALL-JAW_MOVING",
+   "ok": true,
+   "message": "printed jaw on the servo horn: thinnest measured wall 1.81 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-BED-JAW_FIXED",
+   "ok": true,
+   "message": "printed fixed jaw, screwed to the mount: 8 x 68.7 x 49 mm, fits on a 220 x 220 x 250 mm bed",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-SOLID-JAW_FIXED",
+   "ok": true,
+   "message": "printed fixed jaw, screwed to the mount: 1 solid, valid B-rep",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-WALL-JAW_FIXED",
+   "ok": true,
+   "message": "printed fixed jaw, screwed to the mount: thinnest measured wall 4.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
    "id": "REV-INT",
    "ok": true,
    "message": "no two placed parts overlap",
+   "stage": "review",
+   "severity": "info",
+   "value": null,
+   "limit": null,
+   "sub": null
+  },
+  {
+   "id": "REV-CAD-GRIP",
+   "ok": true,
+   "message": "gripper: drawn",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -868,17 +1088,20 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\rebuild\\out-drone-claw-litter\\renders\\assembly_iso.png",
-  "render_front": "runs\\rebuild\\out-drone-claw-litter\\renders\\assembly_front.png",
-  "render_top": "runs\\rebuild\\out-drone-claw-litter\\renders\\assembly_top.png",
-  "render_exploded": "runs\\rebuild\\out-drone-claw-litter\\renders\\assembly_exploded.png",
-  "report": "runs\\rebuild\\out-drone-claw-litter\\project_report.pdf",
-  "build_book": "runs\\rebuild\\out-drone-claw-litter\\manual\\build_book.pdf",
-  "parts": "runs\\rebuild\\out-drone-claw-litter\\parts.md",
-  "firmware": "runs\\rebuild\\out-drone-claw-litter\\firmware\\ardupilot.param",
-  "firmware_setup": "runs\\rebuild\\out-drone-claw-litter\\firmware\\setup.md",
-  "verification": "runs\\rebuild\\out-drone-claw-litter\\verification.md",
-  "design_review": "runs\\rebuild\\out-drone-claw-litter\\design_review.md"
+  "render_iso": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\assembly_iso.png",
+  "render_front": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\assembly_front.png",
+  "render_top": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\assembly_top.png",
+  "render_exploded": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\assembly_exploded.png",
+  "render_part_gripper_mount": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\part_gripper_mount.png",
+  "render_part_jaw_moving": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\part_jaw_moving.png",
+  "render_part_jaw_fixed": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\part_jaw_fixed.png",
+  "report": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\project_report.pdf",
+  "build_book": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\manual\\build_book.pdf",
+  "parts": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\parts.md",
+  "firmware": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\firmware\\ardupilot.param",
+  "firmware_setup": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\firmware\\setup.md",
+  "verification": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\verification.md",
+  "design_review": "C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\design_review.md"
  },
  "breakdown": [
   {

@@ -1328,7 +1328,7 @@ def size_user_input(ctx: Ctx, sub: dict) -> None:
                 sub["loads"][-1].update({"active_ma": 1, "sleep_ua": 0})
         return
     n = sub["params"].get("buttons") or (1 if re.search(r"scale|weigh|tare", t) else 2)
-    n = count_of(t, r"keys?|buttons?|switch(?:es)?", n) if re.search(r"\bkey ?pads?|\bmacro|\bkeys?\b", t) else n
+    n = count_of(t, r"keys?|buttons?|switch(?:es)?", n)   # "6 keys", "a stream deck with 12 buttons"
     sub["params"]["qty"] = n
     p = size_simple(ctx, sub, "buttons", "tactile push button switch 12mm", "input",
                     {"type": "gpio", "n": n, "logic_v": 3.3}, f"{n} push buttons", inside=False, qty=n,

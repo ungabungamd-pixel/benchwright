@@ -4,7 +4,7 @@ Request: *a motorized camera slider with 60 cm travel for a 1.5 kg camera*
 
 ## What came out
 
-- Cost: $107.49, the cheapest design found that does the job (no budget given)
+- Cost: $108.53, the cheapest design found that does the job (no budget given)
 - Requirements: 5 of 5 met
 - Checks: 33 of 36 pass
 - Calculations: 10 engcalc calculations
@@ -31,7 +31,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Form_factor_%28mobile_p
 | linear axis | rail | 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon) | guides the carriage straight | 696 mm of rail guides the carriage |
 | linear axis | carriage wheels | Delrin V-Wheel (Aus3D (Shop)) |  | the carriage rolls on four wheels; shipping not stated by the shop: added at checkout |
 | linear axis | eccentric spacers | Aluminium Spacers (Aus3D (Shop)) |  | two wheels on eccentrics take up the play; shipping not stated by the shop: added at checkout |
-| linear axis | belt | G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (Shop)) |  | closed loop round the pulley and the idler; shipping not stated by the shop: added at checkout |
+| linear axis | belt | 3D Printer Belt 5 Meters/ 16.4 Ft Length 2GT 6mm Timing Belt 2mm Pitch 6mm Width Rubber Fiberglass Reinforced (Amazon) |  | closed loop round the pulley and the idler |
 | linear axis | pulley | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) |  | 20 teeth on the motor shaft; shipping not stated by the shop: added at checkout |
 | linear axis | idler | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) |  | returns the belt at the far end; shipping not stated by the shop: added at checkout |
 | controls | buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | one per action | 2 push buttons |
@@ -62,8 +62,8 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PETG | 65 g | 95.4 x 87.2 x 34.4 mm | 2.0 mm |
-| printed enclosure lid | PETG | 27 g | 95.4 x 87.2 x 5.4 mm | 2.4 mm |
+| printed enclosure box | PETG | 27 g | 62.8 x 42.8 x 26.4 mm | 2.0 mm |
+| printed enclosure lid | PETG | 9 g | 62.8 x 42.8 x 5.4 mm | 2.0 mm |
 | printed motor end plate | PETG | 35 g | 80 x 30 x 108 mm | 2.48 mm |
 | printed idler end plate | PETG | 24 g | 80 x 30 x 60 mm | 2.1 mm |
 | printed carriage plate with 1/4-20 camera hole | PETG | 25 g | 80 x 70 x 6 mm | 6.0 mm |
@@ -76,12 +76,12 @@ Every stated requirement is a must-pass rule.
 | SEL-CONTROLLER | pass | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 5 GPIO and 0 ADC needed |
 | SEL-POWER | pass | wall supply for 18.3 W peak |
 | SEL-FIT-DRIVER-SUPPLY-1 | WARN | the motor supply is inside the motor driver's input range: wall supply [12.0] / motor driver not stated (motor driver listing does not state its output_v; check it matches before buying) |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 95.4 x 87.2 x 34.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 95.4 x 87.2 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
-| REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
+| REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-MOTOR_END | pass | printed motor end plate: 80 x 30 x 108 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-MOTOR_END | pass | printed motor end plate: 1 solid, valid B-rep |
 | REV-WALL-MOTOR_END | pass | printed motor end plate: thinnest measured wall 2.48 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |

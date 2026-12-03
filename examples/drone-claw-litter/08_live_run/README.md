@@ -8,7 +8,7 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 1200 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 521 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/drone-claw-litter/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $377.37.
+- **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $378.21.
 
 ## Model calls (6)
 
