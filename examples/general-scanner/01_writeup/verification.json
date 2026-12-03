@@ -142,7 +142,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-CAMERA_TOWER: printed camera arm and column: 50 x 48 x 121.5 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-CAMERA_TOWER: printed camera arm and column: 50 x 48 x 127.6 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -296,9 +296,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "level shifter: Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module : 3 of 3 requirements proved by the listing",
-     "source": "https://www.amazon.com/dp/B0CKCQDH7N",
-     "part": "Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon)"
+     "detail": "level shifter: WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirect: 3 of 3 requirements proved by the listing",
+     "source": "https://www.amazon.com/dp/B0CCF6TCSJ",
+     "part": "WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirectional 3.3V to 5V, 5V to 3.3V Support UART IIC I2C SPI 1-Wire (Amazon)"
     },
     {
      "ok": true,
@@ -526,7 +526,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 195.2 x 127.4 x 38.3 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 95.8 x 95.8 x 44.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -547,7 +547,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 195.2 x 127.4 x 14.2 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 95.8 x 95.8 x 14.2 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -617,7 +617,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-VIB-ENCLOSURE_LID: printed enclosure lid: first natural frequency 20 Hz carrying STEPPERONLINE Nema 17 Pancake Stepper Mo (180 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz",
+     "detail": "REV-VIB-ENCLOSURE_LID: printed enclosure lid: first natural frequency 55.9 Hz carrying STEPPERONLINE Nema 17 Pancake Stepper Mo (180 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz",
      "source": "review.py",
      "part": null
     },

@@ -1,6 +1,6 @@
 # Design review: a 3D scanner for small objects
 
-**Status: verified.** 5 of 5 requirements met; cost to build $100.54.
+**Status: verified.** 5 of 5 requirements met; cost to build $97.65.
 
 ## Sign-off
 
@@ -81,7 +81,7 @@ Sized for: pins needed 6; adc needed 0; camera host csi; controller Raspberry Pi
 | controller board | Raspberry Pi Zero W (My Store (Shop)) | 12 GPIO, 0 ADC, Wi-Fi |
 | microSD card | Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write)  | storage gb 32 |
 | camera cable | 30cm/11.8inch Raspberry Pi Zero Camera Cable Ribbon FFC 11.8 inch Exte | has camera cable |
-| level shifter | Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module  | dims mm 14.99, 12.45, 2.03; has bidirectional, level shifter, logic level |
+| level shifter | WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirect | has bidirectional, level shifter, logic level |
 | USB cable | USB-A to Micro USB Cable, Micro USB Charging Cable. (Amazon) | connector micro-usb |
 
 Stages: sizing pass, parts warn, electrical warn.
@@ -100,7 +100,7 @@ Sized for: peak w 13.702; supply draw a 1.219.
 | Part | Bought | Proof |
 |---|---|---|
 | wall supply | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T | output v 12.0; output a 2.0; has none named; 12 V 2 A x 0.8 against 13.7 W |
-| DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Su | dims mm 147.07, 102.11, 11.94; power plug barrel-5.5x2.1 |
+| DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Su | power plug barrel-5.5x2.1 |
 | 5 V regulator | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator | vin max 30.0; iout a 3.0; dims mm 17.3, 12.2, None; buck 6.0-30.0 V in, 3.0 A, 6-30 V adjustable, set to 5 V out |
 
 Stages: sizing pass, parts pass, fit warn, electrical pass.

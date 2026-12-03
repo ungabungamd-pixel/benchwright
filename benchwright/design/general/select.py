@@ -875,12 +875,19 @@ MEASURES = {
     "sound": r"\b(?:sound|music)[- ]reactive|\b(?:with|to) (?:the )?music\b|\bclap(?:s|ping)?\b|noise level|"
              r"\bmicrophone|\bloudness|\bsound level",
     "color": r"\b(?:by|its|their) colou?rs?\b|colou?r sensor|\b(?:detects?|reads?|sorts?) \w* ?colou?rs?\b",
+    "co2": r"\bco2\b|carbon dioxide|\bstuffy\b|\bventilat\w* (?:needed|alert)|\bair quality\b",
+    "speed": r"\bspeedometers?\b|\bodometers?\b|\bhow fast\b|\bcadence\b|\bwheel speed\b|\brpm\b|\btachometer\b",
+    # a door, window, lid or gate left open: a magnetic reed contact on the frame
+    "contact": r"\b(?:doors?|windows?|lids?|gates?|drawers?|mailbox(?:es)?)\b(?: \w+){0,4} (?:is|was|are|gets|got|"
+               r"been|left) (?:left )?(?:open(?:ed)?|closed|shut)\b|\bopen or (?:closed|shut)\b|"
+               r"\b(?:door|window|gate) (?:sensor|alarm|contact)s?\b",
 }
 # the search words for each quantity
 SENSE_WORDS = {"temperature": "temperature", "humidity": "humidity", "pressure": "barometric pressure",
                "distance": "distance", "motion": "pir motion", "light": "light lux", "soil_moisture": "soil moisture",
                "acceleration": "accelerometer", "current": "current", "line": "line tracking ir",
-               "sound": "sound microphone", "color": "color"}
+               "sound": "sound microphone", "color": "color", "co2": "scd40 co2", "speed": "hall effect",
+               "contact": "magnetic reed door"}
 
 
 # how a sensor senses: named for a function (its name, its purpose, or the request's '<method> sensor' words), the
@@ -934,11 +941,19 @@ def rail_for(p: dict) -> float:
 def logic_rail(p: dict) -> float:
     """The rail a board or sensor runs on, inside the supply range its own data states (io.py reads it): 3.3 V when
     the range takes it, else 5 V when it does, else the bottom of the range; 3.3 V when nothing is stated."""
-    from .io import io_of
-    rng = io_of(p)["supply_v"]
-    if not rng:
-        return 3.3
-    lo, hi = rng
+    sp = p.get("specs") or {}
+    for key in ("supply_v", "voltage_v"):           # "3.3V/5V": a list of voltages it works at
+        vals = [x for x in (sp.get(key) if isinstance(sp.get(key), list) else []) if isinstance(x, (int, float))]
+        for v in (3.3, 5.0):
+            if any(abs(x - v) <= 0.1 for x in vals):
+                return v
+    lo, hi = K.spec(p, "supply_v_min"), K.spec(p, "supply_v_max")   # read as the supply-range check reads them
+    if not (isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and hi >= lo):
+        from .io import io_of
+        rng = io_of(p)["supply_v"]
+        if not rng:
+            return 3.3
+        lo, hi = rng
     for v in (3.3, 5.0):
         if lo - 0.05 <= v <= hi + 0.05:
             return v
@@ -999,6 +1014,12 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
             m = _measures(p) & set(group)
             if not m:
                 return False, f"measures {', '.join(sorted(_measures(p))) or 'nothing named'}, not {', '.join(group)}"
+            from .io import io_of
+            rng = io_of(p)["supply_v"]
+            if rng and rng[1] < 3.0:              # a listing whose stated supply no rail reaches
+                return False, f"its listing states a supply of at most {rng[1]:g} V, below the 3.3 V rail"
+            if rng and rng[0] > 5.5:              # a 12-24 V industrial switch or a mains product, not a module
+                return False, f"its listing states {rng[0]:g} V or more, past the 5 V rail a sensor board runs on"
             if how and not (part_methods(p) & how):
                 return False, f"does not sense by {', '.join(sorted(how))}"
             return True, f"measures {', '.join(sorted(m))}" + (f" by {', '.join(sorted(part_methods(p) & how))}"
@@ -1016,9 +1037,16 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
                           generic=False)
         if p is None:
             Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
-            LV.need(ctx, sub, "sensor", f"{mword}{SENSE_WORDS.get(group[0], group[0])} sensor",
-                    [Rq("measures", "has_any", [group[0]], "", f"measures {group[0]}", "the request")],
-                    why=f"measures {group[0].replace('_', ' ')}")
+            line = LV.need(ctx, sub, "sensor", f"{mword}{SENSE_WORDS.get(group[0], group[0])} sensor",
+                           [Rq("measures", "has_any", [group[0]], "", f"measures {group[0]}", "the request")],
+                           why=f"measures {group[0].replace('_', ' ')}")
+            rec = line.get("record") or {}
+            if rec and not str(line.get("name", "")).startswith("generic"):
+                # a sensor bought here is wired and powered like one the check above chose
+                rec["family"] = "sensor"
+                chosen.append(rec)
+                io_pin(ctx, sub, rec)
+                _sensor_load(ctx, sub, rec)
             left = left[1:]
             continue
         m = _measures(p) & set(left)
@@ -1224,7 +1252,45 @@ def task_light_leds(ctx: Ctx) -> int | None:
     return max(8, math.ceil(flux / each))
 
 
+def grow_light(ctx: Ctx, sub: dict) -> bool:
+    """A light for growing plants: full-spectrum LEDs with the electrical power that gives the plants the photon flux
+    they need (PPFD over the plant area, at what LED grow lights deliver per joule). False when not a grow light."""
+    t = ctx.spec.request.lower()
+    if not re.search(r"\bgrow(?:ing)?[- ]?(?:lights?|lamps?|leds?)\b|\bplants?[- ]lights?\b|\bseedlings?\b|"
+                     r"\bindoor (?:garden|herbs?)\b|\blights? for (?:my |the )?(?:plants?|herbs?)\b", t):
+        return False
+    ppfd = ctx.assume("grow_ppfd", 200.0, "umol/m^2/s", "herbs, leafy greens and seedlings grow well at 150-300 "
+                                                        "umol/m^2/s of light on the leaves")
+    area = ctx.assume("grow_area_m2", 0.09, "m^2", "a 30 x 30 cm tray or a few pots")
+    reach = ctx.assume("grow_light_fraction", 0.7, "1", "about 70 % of the light lands on the plants from close above")
+    eff = ctx.assume("grow_led_umol_per_j", 1.5, "umol/J", "budget full-spectrum LED strips and panels give about "
+                                                           "1-2 umol of plant light per joule")
+    need_w = ppfd * area / reach / eff
+    hours = ctx.assume("grow_light_hours", 16.0, "h", "herbs, greens and seedlings take 14-16 h of light a day")
+    start = ctx.assume("grow_light_on_hour", 6.0, "h", "lights on at 6 am, off at 10 pm")
+    sub["numbers"].update({"grow_ppfd": ppfd, "grow_area_m2": area, "grow_light_w_need": round(need_w, 1),
+                           "light_on_h": start, "light_hours": hours})
+    p = LV.choose(ctx, sub, "grow light", "full spectrum led grow light strip 12v", lambda p: (
+        (K.spec(p, "power_w") or 0) >= need_w, f"{_f(K.spec(p, 'power_w'))} W against {need_w:.1f} W"),
+        "grow light for the plant area", states=["power_w"],
+        reqs=[LV.words_req("has", ["grow light"], "a full-spectrum grow light, made for plants")],
+        alt=["full spectrum led grow light panel", "usb grow light full spectrum"])
+    if not p:
+        return True
+    p["family"] = "led"
+    add_part(sub, "grow light", p, 1, f"{_f(K.spec(p, 'power_w'))} W of full-spectrum LEDs: {ppfd:g} umol/m^2/s on "
+                                      f"{area:g} m^2 needs {need_w:.1f} W", inside=False)
+    v = power_rail(p, 12.0)
+    w = K.spec(p, "power_w")
+    sub["loads"].append({"name": p["name"], "rail_v": v, "active_ma": round(w / v * 1000), "sleep_ua": 0,
+                         "motor": True})
+    _switch(ctx, sub, w / v * 1.25, "grow light")
+    return True
+
+
 def size_illumination(ctx: Ctx, sub: dict) -> None:
+    if not sub["params"].get("count") and grow_light(ctx, sub):
+        return
     task = None if sub["params"].get("count") else task_light_leds(ctx)
     n = sub["params"].get("count") or task or ctx.assume("led_count", 8, "LEDs", "eight addressable LEDs light a "
                                                          "small subject or a lamp shade evenly (a ring of 8)")
@@ -1262,6 +1328,7 @@ def size_user_input(ctx: Ctx, sub: dict) -> None:
                 sub["loads"][-1].update({"active_ma": 1, "sleep_ua": 0})
         return
     n = sub["params"].get("buttons") or (1 if re.search(r"scale|weigh|tare", t) else 2)
+    n = count_of(t, r"keys?|buttons?|switch(?:es)?", n)   # "6 keys", "a stream deck with 12 buttons"
     sub["params"]["qty"] = n
     p = size_simple(ctx, sub, "buttons", "tactile push button switch 12mm", "input",
                     {"type": "gpio", "n": n, "logic_v": 3.3}, f"{n} push buttons", inside=False, qty=n,
@@ -2089,6 +2156,10 @@ def board_sleep_ua(c: dict) -> tuple[float, str]:
     return 1000.0, "a board whose regulator and LED are not stated: about 1 mA kept on while the chip sleeps"
 
 
+NATIVE_USB = (r"pro ?micro|32u4|leonardo|rp2040|\bpico\b|uno r4|nano r4|\br4\b|ra4m1|esp32-?s[23]|samd\d*|"
+              r"\bxiao\b(?!.*esp32-?c3)|teensy|qt ?py|feather m[04]")
+
+
 def size_controller(ctx: Ctx, sub: dict) -> None:
     s, d = ctx.spec, ctx.design
     others = [x for x in ctx.subs if x is not sub]
@@ -2096,7 +2167,10 @@ def size_controller(ctx: Ctx, sub: dict) -> None:
     wifi = s.has("wifi") or s.has("app") or (s.has("alert") and not any(x["block"] == "alert" for x in others))
     ble = s.has("bluetooth")
     host = next((x.get("needs_host") for x in others if x.get("needs_host")), None)
-    battery = s.has("battery") or bool(s.value("runtime_h"))
+    # a macro pad or keyboard types into a computer: a chip with native USB (USB HID), not a USB-serial bridge
+    hid = bool(re.search(r"\bmacro ?(?:pad|keyboard|keys?)\b|\bkeyboard\b|\bshortcut keys?\b|\bstream ?deck\b|"
+                         r"\bhot ?keys?\b|\bhid\b", s.request.lower()))
+    battery = s.has("battery") or bool(s.value("runtime_h")) or s.has("solar")
     # pins: i2c uses 2, spi 4, uart 2 each
     gpio_total = need["gpio"] + need["pwm"] + 2 * need["i2c"] + 4 * need["spi"] + 2 * need["uart"]
     sub["numbers"].update({"pins_needed": gpio_total, "adc_needed": need["adc"], "wifi": wifi, "ble": ble,
@@ -2125,6 +2199,8 @@ def size_controller(ctx: Ctx, sub: dict) -> None:
             return False, "no Wi-Fi stated"
         if ble and not K.spec(p, "ble"):
             return False, "no Bluetooth stated"
+        if hid and not re.search(NATIVE_USB, p.get("name", ""), re.I):
+            return False, "its chip has no native USB, so it cannot type as a keyboard"
         back5 = [q["device"] for x in others for q in x["pins"] if q.get("drives5")]
         p["_back5"] = bool(back5 and logic_v(p) < 4.5)
         if battery and sbc:
@@ -2143,7 +2219,8 @@ def size_controller(ctx: Ctx, sub: dict) -> None:
             q, alt = "esp32 development board wifi", ["esp32-devkitc", "esp32-c3 development board",
                                                       "raspberry pi pico w"]
         else:
-            q, alt = "arduino nano board", ["esp32 development board", "raspberry pi pico", "arduino uno r3"]
+            q, alt = (("pro micro atmega32u4", ["raspberry pi pico rp2040", "arduino nano r4"]) if hid else
+                      ("arduino nano board", ["esp32 development board", "raspberry pi pico", "arduino uno r3"]))
         c = LV.choose(ctx, sub, "controller board", q, test, "controller for the pins, radio and camera",
                       key=lambda p: (K.price(p) or 99) + (3.0 if p.get("_back5") else 0)
                       # a USB-C input asked for: a board whose own port is USB-C, unless it costs $5 more
@@ -2227,7 +2304,7 @@ def size_power(ctx: Ctx, sub: dict) -> None:
         return
     runtime_h = s.value("runtime_h")
     moves = any(x["block"] == "wheel_drive" for x in ctx.subs)        # a vehicle cannot trail a wall cable
-    battery = s.has("battery") or bool(runtime_h) or s.has("handheld") or moves
+    battery = s.has("battery") or bool(runtime_h) or s.has("handheld") or moves or s.has("solar")   # a panel charges a cell
     if moves and not runtime_h:
         runtime_h = ctx.assume("vehicle_runtime_h", 0.5, "h", "no run time asked: half an hour of driving between "
                                                               "charges")
@@ -2238,6 +2315,13 @@ def size_power(ctx: Ctx, sub: dict) -> None:
     sub["numbers"].update({"rails_v": rails, "peak_ma_by_rail": peak_ma, "peak_w": round(peak_w, 3)})
     derate = LV.rules("electrical")["rules"][1]["derate"]
     ctrl = next((x.get("record") for x in ctx.subs if x["block"] == "controller"), None) or {}
+    hid = re.search(r"\bmacro ?(?:pad|keyboard|keys?)\b|\bkeyboard\b|\bshortcut keys?\b|\bstream ?deck\b|"
+                    r"\bhot ?keys?\b|\bhid\b", s.request.lower())
+    if not battery and hid and sum(peak_ma.values()) <= 500 and not motor12:
+        # a keyboard is powered by the computer it types into, through its USB cable
+        sub["notes"].append("powered from the computer's USB port it types into")
+        d.check("SEL-POWER", True, f"{peak_w:.2f} W from the computer's USB port (500 mA available)", "selection")
+        return
     if not battery:
         if motor12:
             # what the 12 V supply's plug carries: the 12 V loads, plus the low rails through a buck (85 %)
@@ -2405,6 +2489,26 @@ def size_power(ctx: Ctx, sub: dict) -> None:
         if ch:
             ch["family"] = "charger"
             add_part(sub, "charger", ch, 1, "charges the cell over USB, with protection", inside=True)
+        if s.has("solar"):
+            # the panel refills each day what the build uses in a day, on a short winter day's sun
+            daily_wh = avg_ma / 1000 * 3.7 * 24
+            sun_h = ctx.assume("solar_peak_sun_h", 2.5, "h", "a winter day gives 2-3 peak sun hours in most of the "
+                                                             "US and Europe")
+            eff = ctx.assume("solar_charge_eff", 0.6, "1", "a small panel into a linear charger: about 60 % of its "
+                                                           "rated power reaches the cell (heat, angle, the charger's "
+                                                           "voltage drop)")
+            panel_w = daily_wh / (sun_h * eff)
+            sub["numbers"].update({"daily_wh": round(daily_wh, 3), "solar_w_need": round(panel_w, 2)})
+            pv = LV.choose(ctx, sub, "solar panel", "6v solar panel 2w", lambda p: (
+                (K.spec(p, "power_w") or 0) >= panel_w and 5.0 <= (K.spec(p, "voltage_v") or 0) <= 7.0,
+                f"{_f(K.spec(p, 'power_w'))} W at {_f(K.spec(p, 'voltage_v'))} V against {panel_w:.2f} W; the "
+                "charger takes 4.5-8 V in"), "solar panel for a day's use", states=["power_w", "voltage_v"],
+                alt=["6v solar panel 3w", "5v solar panel 1w"])
+            if pv:
+                pv["family"] = "power_supply"
+                add_part(sub, "solar panel", pv, 1, f"refills the {daily_wh:.2f} Wh a day uses on {sun_h:g} sun "
+                                                    "hours; its leads go to the charger's IN+ and IN- pads",
+                         inside=False)
         if any(v >= 4.5 for v in rails):
             boosted = sum(a for v, a in peak_ma.items() if v <= 6)   # every rail the boost feeds, motors too
             boost = LV.choose(ctx, sub, "5 V boost", "5v boost converter module", lambda p: (

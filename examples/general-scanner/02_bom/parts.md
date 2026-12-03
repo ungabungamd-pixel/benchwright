@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$100.54**. Cost to run it (things you need to use it, skip any you already own): **$13.98**.
+Cost to build: **$97.65**. Cost to run it (things you need to use it, skip any you already own): **$13.98**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -70,10 +70,10 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Has: **camera cable**. The Zero's 22-pin camera connector (stated in the title)
 - **Shop:** Amazon, for one cart: Pimoroni Ltd (Shop) was $2.99 less (under $10)
 
-### Level shifter: Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module…
+### Level shifter: WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel…
 
 - **What it does:** Translates signals between 3.3 V and 5 V parts so neither is damaged or misread. Here: lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD).
-- **Buy:** 1 x $6.99 at Amazon (made by Teyleten Robot), price read 2026-12-01: [product page](https://www.amazon.com/dp/B0CKCQDH7N)
+- **Buy:** 1 x $6.99 at Amazon (made by WWZMDiB), price read 2026-12-01: [product page](https://www.amazon.com/dp/B0CCF6TCSJ)
 - **Why this one:**
   - Has: **logic level, level shifter, bidirectional**. Lifts a 3.3 V signal to 5 V (stated in the title)
 - **Shop:** Amazon, for one cart: Si Tai Electronic Components Store (Shop) was $5.81 less (under $10)
@@ -154,12 +154,12 @@ Each pair of bought parts that connect was checked against what both listings st
 
 ## Printed parts
 
-- printed enclosure box (PETG, 150 g): $3.59 of filament
-- printed enclosure lid (PETG, 90 g): $2.15 of filament
+- printed enclosure box (PETG, 82 g): $1.97 of filament
+- printed enclosure lid (PETG, 36 g): $0.86 of filament
 - printed turntable platter, 130 mm (PETG, 46 g): $1.10 of filament
-- printed camera arm and column (PETG, 32 g): $0.75 of filament
+- printed camera arm and column (PETG, 32 g): $0.77 of filament
 
 ## Amazon cart
 
-[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0B93PNYCP&Quantity.1=1&ASIN.2=B0BY8ZP214&Quantity.2=1&ASIN.3=B07H3L3LM2&Quantity.3=1&ASIN.4=B0CKCQDH7N&Quantity.4=1&ASIN.5=B091XSVV1Y&Quantity.5=1&ASIN.6=B0FJF32Q87&Quantity.6=1&ASIN.7=B0GHRPDKHW&Quantity.7=1&ASIN.8=B0HQWYKMTN&Quantity.8=1&ASIN.9=B0GHS9YWZV&Quantity.9=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
+[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0B93PNYCP&Quantity.1=1&ASIN.2=B0BY8ZP214&Quantity.2=1&ASIN.3=B07H3L3LM2&Quantity.3=1&ASIN.4=B0CCF6TCSJ&Quantity.4=1&ASIN.5=B091XSVV1Y&Quantity.5=1&ASIN.6=B0FJF32Q87&Quantity.6=1&ASIN.7=B0GHRPDKHW&Quantity.7=1&ASIN.8=B0HQWYKMTN&Quantity.8=1&ASIN.9=B0GHS9YWZV&Quantity.9=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
 

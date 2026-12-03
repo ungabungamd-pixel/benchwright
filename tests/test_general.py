@@ -91,6 +91,21 @@ class WallWordsTest(unittest.TestCase):
         self.assertFalse(on("a robot that turns when it hits a wall"))
 
 
+class MeasureWordsTest(unittest.TestCase):
+    def test_co2_and_speed(self):
+        import re
+        from benchwright.design.general.select import MEASURES
+        hit = lambda t: {k for k, rx in MEASURES.items() if re.search(rx, t)}
+        self.assertIn("co2", hit("a co2 monitor for my office"))
+        self.assertIn("speed", hit("a bicycle speedometer"))
+        self.assertIn("contact", hit("an alarm when the fridge door is left open"))
+        self.assertNotIn("contact", hit("a chicken coop door that opens at sunrise"))   # that door is moved
+        from benchwright.picker import extract as X
+        from benchwright.picker.model import Listing
+        sp = X.read(Listing(shop="", url="", title="SCD40 CO2 Sensor Module NDIR I2C"))
+        self.assertIn("co2", sp["measures"].v)
+
+
 class RailTest(unittest.TestCase):
     def test_a_part_runs_on_a_rail_its_range_takes(self):
         from benchwright.design.general.select import logic_rail
@@ -100,6 +115,8 @@ class RailTest(unittest.TestCase):
         self.assertEqual(rail(4.5, 5.5), 5.0)
         self.assertEqual(rail(1.71, 3.6), 3.3)
         self.assertEqual(logic_rail({"name": "board", "specs": {}}), 3.3)
+        # "3.3V/5V": a list of voltages it works at takes the 3.3 V rail
+        self.assertEqual(logic_rail({"name": "buzzer", "specs": {"voltage_v": [3.3, 5.0], "logic_v": 5.0}}), 3.3)
 
 
 class ScopeTest(unittest.TestCase):
@@ -420,6 +437,33 @@ class GeneralRunTest(_ShelfCase):
             d, _, _ = self.run_one("a robot car that avoids obstacles", tmp)
             slope = next(a["value"] for a in d.numbers["assumptions"] if a["key"] == "drive_slope_deg")
             self.assertEqual(slope, 2.0)
+
+    def test_a_grow_light_gives_the_plants_their_light(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a plant grow light on a timer", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "illumination")
+            # 200 umol/m^2/s on a 30 x 30 cm tray, 70 % reaching it, at 1.5 umol/J: about 17 W
+            self.assertAlmostEqual(n["grow_light_w_need"], 17.1, places=1)
+            self.assertIn("grow light", {b.ref for b in d.bom})
+            self.assertIn("timekeeping", {x["block"] for x in _subs(d)})
+            self.assertTrue(d.numbers["verification"]["verified"])
+
+    def test_a_solar_build_gets_a_panel_for_a_days_use(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a solar powered WiFi weather station that logs temperature every 10 minutes", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "power")
+            self.assertGreater(n["solar_w_need"], 0)
+            self.assertIn("solar panel", {b.ref for b in d.bom})
+            self.assertTrue({r["id"]: r for r in d.numbers["requirements"]}["REQ-SOLAR"]["ok"])
+
+    def test_a_macro_pad_types_through_native_usb(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a macro pad with 6 buttons", tmp)
+            parts = {b.ref: b.name for b in d.bom}
+            self.assertIn("Pro Micro", parts["controller board"])       # an ATmega328 Nano cannot be a keyboard
+            self.assertNotIn("USB supply", parts)                        # the computer powers it
+            buttons = [r for r in d.numbers["pins"]["pins"] if r["block"] == "user_input"]
+            self.assertEqual(len(buttons), 6)                            # "6 buttons": one pin each
 
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:

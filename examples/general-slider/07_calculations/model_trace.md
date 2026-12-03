@@ -64,7 +64,7 @@ Mode **replay**.
 ## 8. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera Parts inside: Outdoor: no
+- **Sent:** Project: a motorized camera slider with 60 cm travel for a 1.5 kg camera Parts inside: Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)), UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)), LM2596 St…
 - **Came back:** { "lid": "screws", "material": "petg", "mount": "feet", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 
