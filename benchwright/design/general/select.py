@@ -941,11 +941,19 @@ def rail_for(p: dict) -> float:
 def logic_rail(p: dict) -> float:
     """The rail a board or sensor runs on, inside the supply range its own data states (io.py reads it): 3.3 V when
     the range takes it, else 5 V when it does, else the bottom of the range; 3.3 V when nothing is stated."""
-    from .io import io_of
-    rng = io_of(p)["supply_v"]
-    if not rng:
-        return 3.3
-    lo, hi = rng
+    sp = p.get("specs") or {}
+    for key in ("supply_v", "voltage_v"):           # "3.3V/5V": a list of voltages it works at
+        vals = [x for x in (sp.get(key) if isinstance(sp.get(key), list) else []) if isinstance(x, (int, float))]
+        for v in (3.3, 5.0):
+            if any(abs(x - v) <= 0.1 for x in vals):
+                return v
+    lo, hi = K.spec(p, "supply_v_min"), K.spec(p, "supply_v_max")   # read as the supply-range check reads them
+    if not (isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and hi >= lo):
+        from .io import io_of
+        rng = io_of(p)["supply_v"]
+        if not rng:
+            return 3.3
+        lo, hi = rng
     for v in (3.3, 5.0):
         if lo - 0.05 <= v <= hi + 0.05:
             return v
@@ -1010,8 +1018,8 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
             rng = io_of(p)["supply_v"]
             if rng and rng[1] < 3.0:              # a listing whose stated supply no rail reaches
                 return False, f"its listing states a supply of at most {rng[1]:g} V, below the 3.3 V rail"
-            if rng and rng[0] > 12.5:             # a mains product (a wall switch with a PIR), not a sensor module
-                return False, f"its listing states {rng[0]:g} V or more: a mains product, not a sensor board"
+            if rng and rng[0] > 5.5:              # a 12-24 V industrial switch or a mains product, not a module
+                return False, f"its listing states {rng[0]:g} V or more, past the 5 V rail a sensor board runs on"
             if how and not (part_methods(p) & how):
                 return False, f"does not sense by {', '.join(sorted(how))}"
             return True, f"measures {', '.join(sorted(m))}" + (f" by {', '.join(sorted(part_methods(p) & how))}"
