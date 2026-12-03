@@ -47,7 +47,7 @@
    "parts": "pass",
    "fit": "not run",
    "electrical": "warn",
-   "mechanical": "not run",
+   "mechanical": "warn",
    "firmware": "not run",
    "record": "not run"
   },
@@ -67,7 +67,7 @@
    "parts": "not run",
    "fit": "not run",
    "electrical": "not run",
-   "mechanical": "warn",
+   "mechanical": "pass",
    "firmware": "warn",
    "record": "pass"
   }
@@ -78,7 +78,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-SENSORS-COVER: sensors: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon) measure temperature, humidity, pressure",
+     "detail": "SEL-SENSORS-COVER: sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) measure temperature, humidity, pressure",
      "source": "sizer",
      "part": null
     }
@@ -87,32 +87,32 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "sensor: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Ba: 4 of 4 requirements proved by the listing",
-     "source": "https://www.amazon.com/dp/B0GRRDXGH8",
-     "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)"
+     "detail": "sensor: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure: 4 of 4 requirements proved by the listing",
+     "source": "https://www.pfdeal.com/products/bme280-3-3v-5v-digital-sensor-temperature-humidity-barometric-pressure-sensor-module-i2c-spi-1-8-5v-bme280-sensor-module?variant=33038720696395&_gsid=Wm5nP2HnVjVo&utm_source=shopify&utm_medium=catalog",
+     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
     },
     {
      "ok": false,
      "severity": "warn",
      "detail": "sensor: its listing states no active ma; 1.5 was taken (see the assumptions)",
      "source": "listing",
-     "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)"
+     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
     }
    ],
    "electrical": [
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-SUPPLY-RANGE: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H: on the 3.3 V rail; its listing states 3.3 V",
+     "detail": "ERC-SUPPLY-RANGE: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V",
      "source": "rules/electrical.json",
-     "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)"
+     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-I2C-ADDRESS: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H at 0x76, 0x77",
+     "detail": "ERC-I2C-ADDRESS: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri at 0x76, 0x77",
      "source": "rules/electrical.json",
-     "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)"
+     "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))"
     }
    ]
   },
@@ -138,7 +138,7 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
+     "detail": "controller board: its listing states no sleep ua; 6000 was taken (see the assumptions)",
      "source": "listing",
      "part": "ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon)"
     }
@@ -165,7 +165,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-POWER: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon): 231 h at 3.47 mA average (asked 168 h)",
+     "detail": "SEL-POWER: IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop)): 216 h at 9.24 mA average (asked 168 h)",
      "source": "sizer",
      "part": null
     }
@@ -174,9 +174,16 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "battery: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amaz: 4 of 4 requirements proved by the listing",
-     "source": "https://www.amazon.com/dp/B0GDQJXJZM",
-     "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)"
+     "detail": "battery: IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop)): 4 of 4 requirements proved by the listing",
+     "source": "https://18650battery.com/products/imren-25rs-18650-2500mah-20a-battery?variant=48703013159222&_gsid=8kpBvFoBNbus&utm_source=shopify&utm_medium=catalog",
+     "part": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop))"
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "battery holder: 18650 Battery Holder with Leads (Alpha 3D Lab (Shop)): 1 of 1 requirements proved by the listing",
+     "source": "https://alpha3dlab.com/products/18650-battery-holder-with-leads?variant=50048345735448&_gsid=afVGFqhXjDS2&utm_source=shopify&utm_medium=catalog",
+     "part": "18650 Battery Holder with Leads (Alpha 3D Lab (Shop))"
     },
     {
      "ok": true,
@@ -211,23 +218,16 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "ERC-RAIL-CURRENT: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: maximum discharge current not stated; the build draws 0.12 A at its peak",
+     "detail": "ERC-RAIL-CURRENT: IMREN 25RS 18650 2500mAh 20A Battery (18650Battery: maximum discharge current not stated; the build draws 0.12 A at its peak",
      "source": "rules/electrical.json",
-     "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)"
+     "part": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop))"
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-LITHIUM-PROTECTION: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: its listing states protection",
+     "detail": "ERC-LITHIUM-PROTECTION: IMREN 25RS 18650 2500mAh 20A Battery (18650Battery: its listing states protection",
      "source": "rules/electrical.json",
-     "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)"
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "ERC-CONNECTOR-CURRENT: 3.7V 1000mAh 803040 Lipo Battery Pack wi: jst-ph rated 2 A (JST PH series: 2 A AC/DC); the build draws 0.12 A",
-     "source": "rules/electrical.json",
-     "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)"
+     "part": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop))"
     },
     {
      "ok": true,
@@ -267,8 +267,17 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-RUNTIME: runtime 230.8 h against 168 h asked",
+     "detail": "ERC-RUNTIME: runtime 216.5 h against 168 h asked",
      "source": "rules/electrical.json",
+     "part": null
+    }
+   ],
+   "mechanical": [
+    {
+     "ok": false,
+     "severity": "warn",
+     "detail": "REV-VISION: vision model scored the renders 2/10: The white cylindrical housing has no visible mounting points or structural integrity; it appears to be a stack of flat rings with no way to be assembled securel; The blue electronics enclosure is completely detached and floating, with no visible mounting brackets, screws, or alignment features for assembly.; The top of the white cylinder has a central hole and four peripheral holes, but there is no corresponding mechanism shown to connect the electronics box to the ; The overall proportions are unbalanced; the sensor housing is excessively tall and narrow relative to the small electronics box, making it awkward to handle and; There is no indication of how the device will be powered or connected to the WiFi network; the battery is inside the box, but there are no visible ports or conn",
+     "source": "review.py",
      "part": null
     }
    ]
@@ -286,7 +295,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REQ-RUNTIME Battery runtime: 230.8 against >= 168 h",
+     "detail": "REQ-RUNTIME Battery runtime: 216.5 against >= 168 h",
      "source": "battery runtime at the average current",
      "part": null
     },
@@ -314,7 +323,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "FUNC-SENSORS Function: sensors: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon) against a part that does it, passing its checks",
+     "detail": "FUNC-SENSORS Function: sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) against a part that does it, passing its checks",
      "source": "sensing",
      "part": null
     },
@@ -330,7 +339,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 90.8 x 42.8 x 56.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_BOX: printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -351,7 +360,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 90.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+     "detail": "REV-BED-ENCLOSURE_LID: printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
      "source": "review.py",
      "part": null
     },
@@ -408,13 +417,6 @@
      "ok": true,
      "severity": "info",
      "detail": "REV-INT: no two placed parts overlap",
-     "source": "review.py",
-     "part": null
-    },
-    {
-     "ok": false,
-     "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue box, making assembly impossible.; The blue box appears to be a simple enclosure with no defined internal structure for mounting the white sensor or battery, leading to a floating component.; The black rectangular object inside the blue box (likely a battery) has no visible securing mechanism, risking it falling out during transport or vibration.; The white sensor housing lacks any weatherproofing features like a gasket or seal, which is critical for a weather station exposed to elements.; The overall design lacks a clear assembly sequence or orientation guide, making it difficult to put together without trial and error.",
      "source": "review.py",
      "part": null
     }

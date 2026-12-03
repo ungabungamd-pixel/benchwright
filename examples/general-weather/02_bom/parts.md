@@ -1,36 +1,42 @@
 # Parts to buy
 
-Cost to build: **$52.51**. Cost to run it (things you need to use it, skip any you already own): **$3.99**.
+Cost to build: **$43.42**. Cost to run it (things you need to use it, skip any you already own): **$3.99**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
 ## To build it
 
-### Sensor: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity…
+### Sensor: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric…
 
 - **What it does:** Measures what the build needs to know. Here: measures humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads.
-- **Buy:** 1 x $9.99 at Amazon (made by HJHYUL), price read 2026-12-02: [product page](https://www.amazon.com/dp/B0GRRDXGH8)
+- **Buy:** 1 x $1.91 at pfdeal (Shop), price read 2026-12-03: [product page](https://www.pfdeal.com/products/bme280-3-3v-5v-digital-sensor-temperature-humidity-barometric-pressure-sensor-module-i2c-spi-1-8-5v-bme280-sensor-module?variant=33038720696395&_gsid=Wm5nP2HnVjVo&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.pfdeal.com/buy/33038720696395:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=Wm5nP2HnVjVo&_gsid=Wm5nP2HnVjVo&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Checked: measures humidity, pressure, temperature
   - Measures: **temperature, humidity, pressure** (stated in the title)
-- **Shop:** Amazon, for one cart: pfdeal (Shop) was $2.69 less (under $10)
+- **Shipping:** not stated by the shop; added at checkout
 
 ### Controller board: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi +…
 
 - **What it does:** The small computer that reads the inputs and drives everything. Here: cheapest board with the pins, buses and radio needed.
-- **Buy:** 1 x $8.99 at Amazon (made by AITRIP), price read 2026-12-01: [product page](https://www.amazon.com/dp/B07WCG1PLV)
+- **Buy:** 1 x $8.99 at Amazon (made by AITRIP), price read 2026-12-03: [product page](https://www.amazon.com/dp/B07WCG1PLV)
 - **Why this one:**
   - Checked: 10 GPIO, 4 ADC, Wi-Fi
 - **Shop:** Amazon, for one cart: RobotShop USA (Shop) was $5.30 less (under $10)
 
-### Battery: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector
+### Battery: IMREN 25RS 18650 2500mAh 20A Battery
 
-- **What it does:** Stores the energy so it runs without a cable. Here: lasts 231 h at 3.47 mA average.
-- **Buy:** 1 x $7.99 at Amazon (made by Winfox), price read 2026-12-01: [product page](https://www.amazon.com/dp/B0GDQJXJZM)
+- **What it does:** Stores the energy so it runs without a cable. Here: lasts 216 h at 9.24 mA average.
+- **Buy:** 1 x $4.99 at 18650Battery (Shop), price read 2026-12-03: [product page](https://18650battery.com/products/imren-25rs-18650-2500mah-20a-battery?variant=48703013159222&_gsid=8kpBvFoBNbus&utm_source=shopify&utm_medium=catalog) · [checkout](https://18650battery.com/buy/48703013159222:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=8kpBvFoBNbus&_gsid=8kpBvFoBNbus&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
-  - Checked: 230.8 h against 168 h x 1.25
-  - Capacity: **1000 mAh** (stated in the title)
-- **Shop:** Amazon, for one cart: YDL Battery (Shop) was $5.19 less (under $10)
+  - Checked: 216.5 h against 168 h x 1.25
+  - Capacity: **2500 mAh** (stated in the listing's battery capacity)
+- **Shipping:** not stated by the shop; added at checkout
+
+### Battery holder: 18650 Battery Holder with Leads
+
+- **What it does:** Holds the cell and connects it. Here: holds the 18650 cell.
+- **Buy:** 1 x $2.95 at Alpha 3D Lab (Shop), price read 2026-12-03: [product page](https://alpha3dlab.com/products/18650-battery-holder-with-leads?variant=50048345735448&_gsid=afVGFqhXjDS2&utm_source=shopify&utm_medium=catalog) · [checkout](https://alpha3dlab.com/buy/50048345735448:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=afVGFqhXjDS2&_gsid=afVGFqhXjDS2&context/payment/0/handler=dev.shopify.shop_pay)
+- **Shipping:** not stated by the shop; added at checkout
 
 ### Charger: HiLetgo 3pcs TP4056 Type-c USB 5V 1A 18650 Lithium Battery Charger…
 
@@ -43,7 +49,7 @@ Every part below is a specific product read from the shop on the date shown. Eac
 ### 5 V boost: AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC…
 
 - **What it does:** Raises the battery's voltage to the 5 V some parts need. Here: 5 V for the 5 V parts from the 3.7 V cell.
-- **Buy:** 1 x $5.99 at Amazon (made by AITRIP), price read 2026-12-01: [product page](https://www.amazon.com/dp/B0C6KHYJJN)
+- **Buy:** 1 x $5.99 at Amazon (made by AITRIP), price read 2026-12-02: [product page](https://www.amazon.com/dp/B0C6KHYJJN)
 - **Why this one:**
   - Checked: boost, 2.0 A x 0.8 against 0.12 A, 5-28 V adjustable, set to 5 V out
 - **Shop:** Amazon, for one cart: Eletechsup Ready Stock Factory Store 6-10days to Worldwide (Shop) was $4.76 less (under $10)
@@ -71,11 +77,11 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ## Printed parts
 
-- printed enclosure box (PETG, 63 g): $1.51 of filament
-- printed enclosure lid (PETG, 13 g): $0.31 of filament
+- printed enclosure box (PETG, 27 g): $0.65 of filament
+- printed enclosure lid (PETG, 9 g): $0.21 of filament
 - printed multi-plate radiation shield (print in white) (PETG, 142 g): $3.41 of filament
 
 ## Amazon cart
 
-[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0GRRDXGH8&Quantity.1=1&ASIN.2=B07WCG1PLV&Quantity.2=1&ASIN.3=B0GDQJXJZM&Quantity.3=1&ASIN.4=B07PKND8KG&Quantity.4=1&ASIN.5=B0C6KHYJJN&Quantity.5=1&ASIN.6=B0794M53HQ&Quantity.6=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
+[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B07WCG1PLV&Quantity.1=1&ASIN.2=B07PKND8KG&Quantity.2=1&ASIN.3=B0C6KHYJJN&Quantity.3=1&ASIN.4=B0794M53HQ&Quantity.4=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
 
