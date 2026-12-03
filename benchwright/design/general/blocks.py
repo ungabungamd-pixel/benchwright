@@ -105,7 +105,9 @@ BLOCKS: dict[str, dict] = {
     "imaging": {
         "title": "camera", "does": "takes images with the resolution the job needs",
         "parts": [("camera module", "pixels and field of view for the detail asked for")],
-        "trigger": r"\bcamera|photo|image|picture|video|scan(?:s|ner|ners|ning)?\b|photogrammetry"},
+        # "video editing", "video calls", a "video game": what the user does on a computer, not a camera to buy
+        "trigger": r"\bcamera|photo|image|picture|video(?! ?(?:edit\w*|calls?|conferenc\w*|games?|player|chat))|"
+                   r"scan(?:s|ner|ners|ning)?\b|photogrammetry"},
     "illumination": {
         "title": "lighting", "does": "lights the subject or the room",
         "parts": [("LEDs", "light where it is needed")],
