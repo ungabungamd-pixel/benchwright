@@ -24,6 +24,9 @@ PINOUTS = [
     ("nano", r"\bnano\b", ("A4", "A5"), ("11", "12", "13", "10"),
      ["2", "3", "4", "5", "6", "7", "8", "9", "10", "A0", "A1", "A2", "A3"], ["A0", "A1", "A2", "A3", "A6", "A7"],
      "Arduino Nano pinout (docs.arduino.cc)"),
+    ("pro-micro", r"pro ?micro|32u4|leonardo", ("2", "3"), ("16", "14", "15", "10"),
+     ["4", "5", "6", "7", "8", "9", "10", "A0", "A1", "A2", "A3"], ["A0", "A1", "A2", "A3"],
+     "SparkFun Pro Micro hookup guide, pinout (ATmega32U4: I2C on 2/3, SPI on 14-16, interrupts on 0, 1, 2, 3, 7)"),
     ("uno", r"\buno\b", ("A4", "A5"), ("11", "12", "13", "10"),
      ["2", "3", "4", "5", "6", "7", "8", "9", "A0", "A1", "A2", "A3"], ["A0", "A1", "A2", "A3"],
      "Arduino Uno R3/R4 pinout (docs.arduino.cc)"),
@@ -38,9 +41,11 @@ PINOUTS = [
 
 # arduino-cli board ids, for compile checks (demo/compile_firmware.py)
 FQBN = {"esp32-devkit": "esp32:esp32:esp32", "xiao-esp32c3": "esp32:esp32:XIAO_ESP32C3",
-        "esp32-cam": "esp32:esp32:esp32cam", "nano": "arduino:megaavr:nona4809", "uno": "arduino:avr:uno"}
+        "esp32-cam": "esp32:esp32:esp32cam", "nano": "arduino:megaavr:nona4809", "uno": "arduino:avr:uno",
+        "pro-micro": "arduino:avr:leonardo"}   # a Pro Micro is a Leonardo with fewer pins broken out
 
 LOGIC_V = {"esp32-devkit": 3.3, "xiao-esp32c3": 3.3, "esp32-cam": 3.3, "nano": 5.0, "uno": 5.0, "pico": 3.3,
+           "pro-micro": 5.0,
            "raspberry-pi": 3.3}           # the boards' I/O voltage, from the same pinout pages
 
 
@@ -253,6 +258,10 @@ I2C_SENSORS = [
      ['if (!aht.begin()) Serial.println("AHT sensor not found");'],
      ["sensors_event_t hum, temp;", "aht.getEvent(&hum, &temp);", "float tC = temp.temperature;",
       "float rh = hum.relative_humidity;"], [("tC", "C"), ("rh", "%RH")]),
+    (r"scd-?4[01x]", "SparkFun SCD4x Arduino Library", ["SparkFun_SCD4x_Arduino_Library.h"], ["SCD4x scd;"],
+     ['if (!scd.begin()) Serial.println("SCD4x not found");   // starts a reading every 5 s'],
+     ["static float co2 = 0;", "if (scd.readMeasurement()) co2 = scd.getCO2();   // ppm: outdoor air is about 420"],
+     [("co2", "ppm")]),
     (r"ina219", "Adafruit INA219", ["Adafruit_INA219.h"], ["Adafruit_INA219 ina;"],
      ['if (!ina.begin()) Serial.println("INA219 not found");'],
      ["float mA = ina.getCurrent_mA();", "float volts = ina.getBusVoltage_V();"], [("mA", "mA"), ("volts", "V")]),
@@ -377,6 +386,23 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         del free_btn[:k]
         return got
 
+    # a macro pad or keyboard on a board with native USB: every key types a shortcut on the computer it plugs into
+    if free_btn and _hid(spec.request, board):
+        keys = take(len(free_btn))
+        if esp32:                                  # ESP32-S2/S3: the core's own USB keyboard
+            inc += ["USB.h", "USBHIDKeyboard.h"]
+            glob.append("USBHIDKeyboard Keyboard;")
+            setup += ["Keyboard.begin();", "USB.begin();"]
+        else:
+            inc.append("Keyboard.h"); libs.append("Keyboard")
+            setup.append("Keyboard.begin();")
+        for k, b in enumerate(keys):
+            combo, what = HID_KEYS[k] if k < len(HID_KEYS) else ((f"KEY_F{13 + k - len(HID_KEYS)}",),
+                                                                  f"F{13 + k - len(HID_KEYS)}")
+            press = " ".join(f"Keyboard.press({c});" for c in combo)
+            loop.append(f"if (digitalRead(BTN{b}) == LOW) {{ {press} delay(30); Keyboard.releaseAll(); "
+                        f"while (digitalRead(BTN{b}) == LOW) delay(5); delay(20); }}   // set: key {b} types {what}")
+
     stepper = None
     if P.has("IN1", "28byj") or P.has("IN1", "uln2003") or has("28byj") or has("uln2003"):
         stepper = "half4"
@@ -473,8 +499,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             for i in range(1, len(soil)):
                 loop.append(f"float soil{i + 1} = analogRead(SOIL[{i}]);")
                 show.append((f"soil{i + 1}", "raw"))
-    if has("ds3231") or "timekeeping" in by:
-        P.of("timekeeping")
+    clock = has("ds3231") or "timekeeping" in by           # its pins count as used where the firmware reads it
+    if clock:
         inc.append("RTClib.h"); libs.append("RTClib")
         glob.append("RTC_DS3231 rtc;")
         setup.append('if (!rtc.begin()) Serial.println("DS3231 not found");')
@@ -493,6 +519,64 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             continue                                       # a reading another sensor already gives: left unread
         P.dev(rx)
         inc += inc_; libs.append(lib); glob += glob_; setup += setup_; loop += loop_; show += show_
+    # a door contact: a magnetic reed switch to ground on a pulled-up input, closed (LOW) while the magnet is near
+    reed = [i for i in P.unused("sensing") if P.rows[i].get("bus") == "GPIO" and re.search(
+        r"\breed\b|door (?:contact|sensor)|magnetic (?:door|window|contact|switch)|\bmc-?3[18]\b",
+        str(P.rows[i]["device"]), re.I)]
+    doors = []
+    for k, i in enumerate(reed):
+        P.used.add(i)
+        nm, v = ("DOOR", "doorOpen") if len(reed) == 1 else (f"DOOR{k + 1}", f"door{k + 1}Open")
+        doors.append(v)
+        glob.append(f"const int {nm} = {P.rows[i]['pin']};   // {_txt(P.rows[i]['device'], 50)}: reed to GND")
+        setup.append(f"pinMode({nm}, INPUT_PULLUP);")
+        loop += [f"float {v} = digitalRead({nm}) == HIGH;   // the magnet is away: open",
+                 f"{{ static float was = -1; if ({v} != was) {{ Serial.println({v} ? \"{nm.lower()} open\" : "
+                 f"\"{nm.lower()} closed\"); was = {v}; }} }}"]
+        show.append((v, "(1 = open)"))
+    # a hall sensor counting a wheel's magnet: speed from the time between passes, distance from their count
+    hall = next((i for i in P.unused("sensing") if P.rows[i].get("bus") == "GPIO" and re.search(
+        r"\bhall\b|a3144|ky-?003|us5881|\b44e\b", str(P.rows[i]["device"]), re.I)), None)
+    if hall is not None:
+        P.used.add(hall)
+        turns = bool(re.search(r"\brpm\b|tachometer|cadence|\bfan speed|motor speed", spec.request.lower()))
+        glob += [f"const int HALL = {P.rows[hall]['pin']};   // {_txt(P.rows[hall]['device'], 50)}: one magnet "
+                 "passes it each turn",
+                 "const float WHEEL_MM = 2105;   // set: the wheel's rolling circumference in mm (700x25c: 2105, "
+                 "26 x 2.1 in: 2070)",
+                 "volatile unsigned long pulses = 0, lastUs = 0, periodUs = 0;"]
+        funcs.append("void onPulse() {   // each pass of the magnet; passes closer than 20 ms apart are a bounce\n"
+                     "  unsigned long t = micros();\n"
+                     "  if (t - lastUs > 20000UL) { periodUs = t - lastUs; lastUs = t; pulses++; }\n}")
+        setup += ["pinMode(HALL, INPUT_PULLUP);",
+                  "#ifdef NOT_AN_INTERRUPT\n  if (digitalPinToInterrupt(HALL) == NOT_AN_INTERRUPT) "
+                  "Serial.println(\"the hall sensor needs an interrupt pin (2 or 3 on an Uno or Nano)\");\n  #endif",
+                  "attachInterrupt(digitalPinToInterrupt(HALL), onPulse, FALLING);"]
+        loop += ["noInterrupts(); unsigned long per = periodUs, last = lastUs, n = pulses; interrupts();",
+                 "bool moving = per && micros() - last < 3000000UL;   // no pass for 3 s: stopped",
+                 "float rpm = moving ? 60e6 / per : 0;"]
+        if turns:
+            show.append(("rpm", "rpm"))
+        else:
+            loop += ["float kmh = moving ? WHEEL_MM / per * 3600.0 : 0;   // 1 mm per microsecond is 3600 km/h",
+                     "float km = n * WHEEL_MM / 1e6;   // distance since power-on"]
+            show += [("kmh", "km/h"), ("km", "km")]
+    # an MH-Z19 CO2 sensor on a serial port: its TX to our RX and back, 9600 baud
+    if P.has("TX", "z19", block="sensing") and not any(v == "co2" for v, _ in show):
+        tx, rx = P.one("TX", "z19", block="sensing"), P.one("RX", "z19", block="sensing")
+        inc.append("MHZ19.h"); libs.append("MH-Z19")
+        if esp32:
+            glob.append("HardwareSerial co2Serial(1);")
+            setup.append(f"co2Serial.begin(9600, SERIAL_8N1, {tx}, {rx});   // the sensor's TX to our RX and back")
+        else:
+            inc.append("SoftwareSerial.h")
+            glob.append(f"SoftwareSerial co2Serial({tx}, {rx});   // the sensor's TX to our RX and back")
+            setup.append("co2Serial.begin(9600);")
+        glob.append("MHZ19 mhz;")
+        setup += ["mhz.begin(co2Serial);", "mhz.autoCalibration(true);   // set: false indoors where it never sees "
+                                           "fresh air"]
+        loop.append("float co2 = mhz.getCO2();   // ppm: outdoor air is about 420; it warms up for 3 minutes")
+        show.append(("co2", "ppm"))
     # an I2C sensor board no pattern above knows (a BMI160, an ENS160): find it on the bus and read its raw bytes, so
     # the wired part reports something; the part's own library replaces this ('set')
     other_i2c = [i for i in P.unused("sensing") if str(P.rows[i].get("bus", "")).upper().startswith("I2C")]
@@ -621,7 +705,22 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             glob.append("const int LIGHT[] = {" + ", ".join(light) + "};")
             setup.append(f"for (int i = 0; i < {len(light)}; i++) pinMode(LIGHT[i], OUTPUT);")
         lv = take(2)
-        glob.append("int bright = 128;   // brightness 0 to 255")
+        grow = bool(re.search(r"\bgrow|plant|seedling|herb|succulent", spec.request.lower()))
+        glob.append("int bright = 255;   // brightness 0 to 255: full, the level the light was sized for" if grow
+                    else "int bright = 128;   // brightness 0 to 255")
+        lit = "bright"
+        if clock:                      # a clock: the light keeps a daily on/off window
+            on_h, off_h = _light_hours(spec.request, grow)
+            sized = next((s["numbers"] for s in subs if s.get("block") == "illumination"
+                          and s.get("numbers", {}).get("light_hours")), None)
+            if sized and not re.search(r"\d ?(?:am|pm|a\.m\.|p\.m\.)|\bhours? (?:a|per) day", spec.request.lower()):
+                on_h = int(sized.get("light_on_h", on_h)) % 24   # the sizer's photoperiod, unless the request says
+                off_h = int(on_h + sized["light_hours"]) % 24
+            glob += [f"int LIGHT_ON_H = {on_h}, LIGHT_OFF_H = {off_h};   // set: the hours it switches on and off",
+                     "bool lightOn = true;"]
+            loop.append("{ int h = rtc.now().hour(); lightOn = LIGHT_ON_H <= LIGHT_OFF_H ? (h >= LIGHT_ON_H && "
+                        "h < LIGHT_OFF_H) : (h >= LIGHT_ON_H || h < LIGHT_OFF_H); }   // on between the two hours")
+            lit = "(lightOn ? bright : 0)"
         if lv:
             loop.append(f"if (digitalRead(BTN{lv[0]}) == LOW) bright = min(255, bright + 32); "
                         f"if (digitalRead(BTN{lv[1]}) == LOW) bright = max(0, bright - 32);   // brighter / dimmer")
@@ -636,14 +735,14 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             loop += ["int lit = round(amt * leds.numPixels());",
                      "for (int i = 0; i < (int)leds.numPixels(); i++) leds.setPixelColor(i, i < lit ? "
                      "leds.Color(255 * i / leds.numPixels(), 255 - 255 * i / leds.numPixels(), 0) : 0);",
-                     "leds.setBrightness(bright);", "leds.show();"]
+                     f"leds.setBrightness({lit});", "leds.show();"]
         elif pixel:
-            loop += ["leds.setBrightness(bright);", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
+            loop += [f"leds.setBrightness({lit});", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
         elif sound:
-            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], (int)(amt * bright));"
+            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], (int)(amt * {lit}));"
                         "   // brighter as it gets louder")
         else:
-            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], bright);")
+            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], {lit});")
         if not sound:                  # a sound meter redraws every loudness window; a lamp only needs a key repeat
             loop.append("delay(150);")
         cmds.append('if (name == "LIGHT") bright = constrain(arg.toInt(), 0, 255);')
@@ -757,6 +856,12 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             elif block == "relay" and has_temp and re.search(r"fan|cool|air con|\bac\b", switched + spec.request.lower()):
                 glob.append("float SET_C = 26;   // set: the room temperature to keep below")
                 loop.append(f"if (tC > SET_C + 0.5) set{nm}(true); else if (tC < SET_C - 0.5) set{nm}(false);")
+            elif doors and block in ("alert", "haptic"):
+                glob.append(f"const unsigned long OPEN_ALARM_MS = {_open_alarm_s(spec.request) * 1000}UL;   "
+                            "// set: how long the door may stay open before the alarm")
+                loop.append(f"{{ static unsigned long since = 0; bool open = {' || '.join(doors)}; if (!open) since = 0; "
+                            f"else if (!since) since = millis(); set{nm}(open && millis() - since > OPEN_ALARM_MS); }}"
+                            "   // sounds while the door is left open")
             elif pir:
                 loop.append(f"set{nm}(motion > 0);   // on while there is motion")
             elif soil and block == "valve":
@@ -879,6 +984,13 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                     + ("    logCard(id, known);   // every card shown goes in the log\n"
                        if "storage" in by and P.has("CS", block="storage") else "")
                     + "    if (known) unlock();\n    reader.PICC_HaltA();\n  }")
+    # ---- the clock: read where something keeps time by it (a schedule, a log's time stamp); else its time is shown
+    if clock:
+        logs = "storage" in by and P.has("CS", block="storage")
+        if not logs and not any("rtc.now()" in x for x in loop + funcs):
+            loop.append("DateTime clockNow = rtc.now(); float hhmm = clockNow.hour() * 100 + clockNow.minute();")
+            show.append(("hhmm", "(the clock's time, e.g. 1430)"))
+        P.of("timekeeping")
     # ---- show every reading
     if show:
         loop.append("// print every reading, then show it")
@@ -983,6 +1095,58 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         ["", "void setup() {", "  Serial.begin(115200);", "  Wire.begin();"] + ["  " + x for x in setup] + \
         ["}", "", "void loop() {"] + ["  " + x for x in loop if x] + ["}"]
     return "firmware.ino", "\n".join(body) + "\n"
+
+
+# a macro pad's keys, in order: the shortcuts most people put on one first; keys past these send F13 and up, which no
+# program uses, for the computer's own shortcut settings to bind ('set' each one to taste)
+HID_KEYS = [(("KEY_LEFT_CTRL", "'c'"), "Ctrl+C (copy)"), (("KEY_LEFT_CTRL", "'v'"), "Ctrl+V (paste)"),
+            (("KEY_LEFT_CTRL", "'z'"), "Ctrl+Z (undo)"), (("KEY_LEFT_CTRL", "'s'"), "Ctrl+S (save)"),
+            (("KEY_LEFT_CTRL", "'x'"), "Ctrl+X (cut)"), (("KEY_LEFT_CTRL", "KEY_LEFT_SHIFT", "'z'"), "Ctrl+Shift+Z (redo)"),
+            (("KEY_LEFT_CTRL", "'f'"), "Ctrl+F (find)"), (("KEY_LEFT_CTRL", "'a'"), "Ctrl+A (select all)")]
+
+
+def _hid(request: str, board: str) -> bool:
+    """A request for a keyboard-like device (a macro pad, a stream deck, hotkeys) on a board whose chip speaks USB
+    itself, so the computer sees a keyboard."""
+    if not re.search(r"\bmacro ?pads?\b|\bkeyboards?\b|\bshortcuts?\b|\bstream ?deck\b|\bhot ?keys?\b|\bhid\b|"
+                     r"\bkey ?pads? for (?:my |the )?(?:computer|pc|laptop|mac)\b", request.lower()):
+        return False
+    try:
+        from .select import NATIVE_USB
+        rx = NATIVE_USB if isinstance(NATIVE_USB, str) else getattr(NATIVE_USB, "pattern", None)
+    except ImportError:
+        rx = None
+    rx = rx or r"pro ?micro|atmega ?32u4|leonardo|teensy|qt ?py|rp2040|\bpico\b|esp32-?s[23]|uno r4|nano r4|minima"
+    return bool(re.search(rx, board, re.I))
+
+
+def _open_alarm_s(request: str) -> int:
+    """How long a door may stay open before its alarm sounds: the request's own time ("left open for 2 minutes"),
+    else 5 minutes for a garage door, else 30 s (a fridge or a room door)."""
+    t = request.lower()
+    m = re.search(r"\b(\d+ ?|(?:a|an|one|two|five|ten) )(seconds?|secs?|minutes?|mins?)\b", t)
+    if m:
+        w = m.group(1).strip()
+        n = {"a": 1, "an": 1, "one": 1, "two": 2, "five": 5, "ten": 10}.get(w) or int(w)
+        return n * (60 if m.group(2).startswith("m") else 1)
+    return 300 if "garage" in t else 30
+
+
+def _light_hours(request: str, grow: bool) -> tuple[int, int]:
+    """The hours a timed light is on, from the request's own times ("at 9 pm", "from 6 am to 10 pm", "16 hours a day")
+    or a default: a grow light's 16-hour day from 7, any other light from dusk (19) to 23."""
+    t = request.lower()
+    hours = []
+    for h, ap in re.findall(r"\b(\d{1,2})(?::\d\d)? ?(am|pm|a\.m\.|p\.m\.)", t):
+        h = int(h) % 12 + (12 if ap.startswith("p") else 0)
+        hours.append(h)
+    span = re.search(r"\b(\d{1,2}) ?hours? (?:a|per) day\b", t)
+    span = int(span.group(1)) if span and 0 < int(span.group(1)) < 24 else (16 if grow else 4)
+    if len(hours) >= 2:
+        return hours[0], hours[1]
+    if hours:
+        return hours[0], (hours[0] + span) % 24
+    return (7, (7 + span) % 24) if grow else (19, 23)
 
 
 def _example(cmds: list[str]) -> str:
