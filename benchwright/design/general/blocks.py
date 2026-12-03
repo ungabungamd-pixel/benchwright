@@ -105,7 +105,9 @@ BLOCKS: dict[str, dict] = {
     "imaging": {
         "title": "camera", "does": "takes images with the resolution the job needs",
         "parts": [("camera module", "pixels and field of view for the detail asked for")],
-        "trigger": r"\bcamera|photo|image|picture|video|scan(?:s|ner|ners|ning)?\b|photogrammetry"},
+        # "video editing", "video calls", a "video game": what the user does on a computer, not a camera to buy
+        "trigger": r"\bcamera|photo|image|picture|video(?! ?(?:edit\w*|calls?|conferenc\w*|games?|player|chat))|"
+                   r"scan(?:s|ner|ners|ning)?\b|photogrammetry"},
     "illumination": {
         "title": "lighting", "does": "lights the subject or the room",
         "parts": [("LEDs", "light where it is needed")],
@@ -263,6 +265,16 @@ CONTROL_NEEDED = {"blinds", "conveyor", "electromagnet", "relay", "valve", "audi
                   "display", "user_input", "alert", "timekeeping", "storage", "fluid_pump", "fan", "illumination"}
 
 
+DOORISH = r"doors?|lids?|hatch(?:es)?|gates?|flaps?|windows?"
+# a request that watches a door rather than moving it, and one that commands it
+WATCH = (r"\bsensors?\b|\bmonitor|\btells? me\b|\bnotif|\balerts?\b|\balarm\b|\bknow (?:if|when|whether)\b|"
+         r"\b(?:is|was|were|been|are|gets|got) (?:left )?(?:open(?:ed)?|closed|shut)\b|\bopen or (?:closed|shut)\b|"
+         r"\bleft open\b")
+COMMAND = (r"\bopener\b(?! (?:sensor|status))|\b(?:to|can|and|remotely) (?:open|close)\b|\bopens? (?:it|the|my)\b|"
+           r"\bcloses? (?:it|the|my)\b|\bbutton\b|\btrigger|\b(?:that |which )?(?:opens|closes) (?:at|when|on|for|"
+           r"every|each|by itself|automatically)\b")
+
+
 def triggered(text: str, title: str | None = None) -> list[str]:
     """Blocks the request's words call for: a block's trigger words anywhere in the request, or its head words as
     the head noun (last word) of the request's title."""
@@ -277,6 +289,27 @@ def triggered(text: str, title: str | None = None) -> list[str]:
         for r in BLOCKS[b].get("replaces", []):
             if r in out:
                 out.remove(r)
+    # a door, window or gate the request only watches ("a garage door sensor", "tells me if the door is open") is a
+    # sensor's job (a reed contact on the frame): nothing moves it, and a garage door's opener relay only when the
+    # request opens or closes it
+    door = re.search(rf"\b(?:{DOORISH})\b|\bmailbox", t)
+    watch = door and re.search(WATCH, t) and not re.search(COMMAND, t)
+    if watch and "relay" in out and re.search(r"\bgarage door|\bgate opener", t) and \
+            not re.search(BLOCKS["relay"]["trigger"], re.sub(r"garage doors?|gate openers?", " ", t)):
+        out.remove("relay")
+    if watch and "sensing" not in out:
+        out.append("sensing")
+    # a door, lid, hatch, gate or flap the build opens or closes needs something to move it: a servo for a light flap
+    # or lid, a linear actuator for a door or gate; a door an opener relay works, a lock or a mechanism already
+    # named, takes care of itself
+    moved = re.search(rf"\b({DOORISH})\b(?: \w+){{0,3}}? (?:that |which |to )?(?:automatically |auto )?"
+                      r"(?:opens?|closes?|opening|closing|lifts?|raises?)\b|"
+                      rf"\b(?:opens?|closes?|opener for) (?:and closes? )?(?:the |a |my )?(?:\w+ )?({DOORISH})\b|"
+                      rf"\bautomatic (?:\w+ )?({DOORISH})\b|\b({DOORISH}) openers?\b", t)
+    if moved and not watch and not any(b in out for b in ("positioner", "linear_actuator", "relay", "solenoid", "arm",
+                                                          "blinds", "card_reader", "lift")):
+        what = next(g for g in moved.groups() if g)
+        out.append("linear_actuator" if re.match(r"doors?|gates?|windows?", what) else "positioner")
     # an FPV build's camera is the FPV camera: a separate camera only when the request asks for photos or a scan
     if "fpv_video" in out and "imaging" in out and not re.search(r"\bphoto|picture|image|scan|photogrammetry", t):
         out.remove("imaging")
