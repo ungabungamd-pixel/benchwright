@@ -576,6 +576,42 @@
    "price": 7.99,
    "shop": "Shelf C",
    "description": "Magnetic reed contact for doors and windows. Two wires, closed when the magnet is near. Size 27 x 14 x 8 mm. Rated 100V 0.5A."
+  },
+  {
+   "title": "12V 50W Submersible Aquarium Heater for Fish Tank",
+   "price": 15.99,
+   "shop": "Shelf B",
+   "description": "Submersible water heater for aquariums up to 60 L. Voltage: 12V DC. Power: 50W."
+  },
+  {
+   "title": "MQ-3 Alcohol Sensor Module Breath Gas Detection Analog Output",
+   "price": 4.99,
+   "shop": "Shelf A",
+   "description": "Detects alcohol in breath. Analog output and digital threshold output. Supply voltage 5V."
+  },
+  {
+   "title": "MAX30102 Heart Rate and Pulse Oximeter Sensor Module I2C",
+   "price": 6.49,
+   "shop": "Shelf C",
+   "description": "Measures heart rate and SpO2 at the fingertip. Interface: I2C. Supply voltage 1.8-5V."
+  },
+  {
+   "title": "12V 10A Switching Power Supply 120W with Screw Terminals",
+   "price": 18.99,
+   "shop": "Shelf C",
+   "description": "Input AC 100-240V. Output: 12V DC 10A, 120W, on screw terminals."
+  },
+  {
+   "title": "Dual MOSFET Trigger Switch Module 15A 400W Logic Level PWM",
+   "price": 6.99,
+   "shop": "Shelf A",
+   "description": "Logic level MOSFET switch board: 3.3V or 5V trigger, DC 5-36V load, 15A continuous. Flyback diode on board."
+  },
+  {
+   "title": "Screw Terminal Block 2 Pin 5.08mm 20A 10 pcs",
+   "price": 4.99,
+   "shop": "Shelf B",
+   "description": "2 position PCB screw terminal block, 5.08 mm pitch. Rated 300V 20A."
   }
  ]
 }
