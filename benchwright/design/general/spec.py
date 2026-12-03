@@ -275,12 +275,15 @@ def parse_rules(text: str) -> tuple[list[Need], list[str], float | None]:
 SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["title", "requirements", "features"],
     "properties": {
-        "title": {"type": "string"},
-        "requirements": {"type": "array", "items": {
+        "title": {"type": "string", "maxLength": 60},
+        # bounded lists: a small model that starts repeating a word ("display", "display", ...) stops at the bound
+        # instead of running to the token cap
+        "requirements": {"type": "array", "maxItems": 8, "items": {
             "type": "object", "additionalProperties": False, "required": ["kind", "value", "words"],
             "properties": {"kind": {"type": "string", "enum": sorted(KINDS)}, "value": {"type": "number"},
                            "words": {"type": "string"}}}},
-        "features": {"type": "array", "items": {"type": "string", "enum": sorted(FLAGS)}}}}
+        "features": {"type": "array", "maxItems": 6, "uniqueItems": True,
+                     "items": {"type": "string", "enum": sorted(FLAGS)}}}}
 SYSTEM = ("You read requests for DIY hardware projects. Answer only JSON. title: the thing to build, 1 to 4 words. "
           "requirements: each number the request states, as kind (pick the closest), value in the kind's unit "
           "(budget_usd in US dollars, load_kg and capacity_kg in kg, resolution_g in g, lengths in mm except range_m "

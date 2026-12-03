@@ -36,7 +36,7 @@ ROLES = ("general", "helper", "coding", "mechanical", "pcb", "vision")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = Path(__file__).resolve().parent / "configs"   # shipped profiles
 USER_CONFIG_DIR = Path.cwd() / "configs"                     # your own profiles win over shipped ones
-DEFAULT_PROFILE = "gpu-24gb"   # the 24 GB specialist mix: same checks passed as the single 27B, twice as fast; -p auto picks by GPU memory
+DEFAULT_PROFILE = "gpu-24gb"   # when no GPU memory can be read; without -p every command picks by GPU memory (auto)
 
 
 @dataclass
@@ -197,7 +197,7 @@ def auto_profile() -> tuple[str, str]:
 
 def profile_path(name_or_path: str | os.PathLike | None) -> Path:
     if name_or_path is None:
-        name_or_path = os.environ.get("BENCHWRIGHT_PROFILE", DEFAULT_PROFILE)
+        name_or_path = os.environ.get("BENCHWRIGHT_PROFILE", "auto")   # no -p: the profile that fits this GPU
     if str(name_or_path) == "auto":
         name_or_path = auto_profile()[0]
     p = Path(name_or_path)

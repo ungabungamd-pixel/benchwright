@@ -12,7 +12,7 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 
 ## Sub-assemblies
 
-Breakdown checked against: https://en.wikipedia.org/wiki/Weighing_scale (cache, 2026-12-02).
+Breakdown checked against: https://en.wikipedia.org/wiki/Weighing_scale (cache, 2026-12-01).
 
 | Sub-assembly | Block | Why it is there | Source check |
 |---|---|---|---|
@@ -118,7 +118,7 @@ Values the request and the catalog did not give, with the reason for each.
 | hx711_active_ma | 1.5 mA | HX711 datasheet: 1.5 mA typical |
 | display_active_ma | 20 mA | 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board |
 | controller_active_ma | 120 mA | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets) |
-| controller_sleep_ua | 150 A | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
+| controller_sleep_ua | 150 uA | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep |
 | usb_board_ma | 500.0 mA | a development board's USB input passes about 500 mA through its fuse and diode; motors past that take their own 5 V supply |
 | platform_mm | 180.0 mm | a 180 mm square pan fits a mixing bowl |
 

@@ -367,7 +367,8 @@ WORDS: dict[str, dict[str, str]] = {
             "lazy susan": r"lazy\s*susan|turntable\s*bearing", "pouch": r"\bpouch\b", "latex": r"\blatex\b",
             "steel": r"\bsteel\b", "rtc": r"\bds3231\b|\bds1307\b|\bpcf8523\b|real[- ]?time\s*clock",
             "microsd": r"micro\s*sd|\btf\s*card", "sdhc": r"\bsdhc\b|\bsdxc\b", "camera cable": r"camera\s*cable|"
-            r"ribbon\s*cable|\bffc\b", "pla": r"\bpla\b", "petg": r"\bpetg\b", "1.75mm": r"1\.75\s*mm"},
+            r"ribbon\s*cable|\bffc\b", "pla": r"\bpla\b", "petg": r"\bpetg\b", "1.75mm": r"1\.75\s*mm",
+            "tubing": r"\btub(?:e|es|ing)\b|\bhoses?\b"},
     "method": {"laser": r"\blaser|\blidar|time[- ]of[- ]flight|\btof\b|\bvl53", "ultrasonic": r"\bultrason|\bsonar\b|"
                r"\bhc-?sr04|\bjsn-?sr", "pir": r"\bpir\b|passive infra-?red", "infrared": r"(?<!passive )\binfra-?red|"
                r"\bir\s*(?:distance|proximity|sensor|range)|\bgp2y", "capacitive": r"\bcapacitive",
