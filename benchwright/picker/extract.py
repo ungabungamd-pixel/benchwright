@@ -368,7 +368,10 @@ WORDS: dict[str, dict[str, str]] = {
             "steel": r"\bsteel\b", "rtc": r"\bds3231\b|\bds1307\b|\bpcf8523\b|real[- ]?time\s*clock",
             "microsd": r"micro\s*sd|\btf\s*card", "sdhc": r"\bsdhc\b|\bsdxc\b", "camera cable": r"camera\s*cable|"
             r"ribbon\s*cable|\bffc\b", "pla": r"\bpla\b", "petg": r"\bpetg\b", "1.75mm": r"1\.75\s*mm",
-            "tubing": r"\btub(?:e|es|ing)\b|\bhoses?\b"},
+            "tubing": r"\btub(?:e|es|ing)\b|\bhoses?\b",
+            # an adapter whose output is AC (a transformer), not the DC a board or motor runs on
+            "ac output": r"\bac[- /]?(?:to[- ])?ac\b|\b\d+(?:\.\d+)?\s*v(?:olts?)?\s*ac\s*(?:out|output)\b|"
+                         r"\boutput\s*:?\s*\d+(?:\.\d+)?\s*v(?:olts?)?\s*ac\b|\bvac\s*out"},
     "method": {"laser": r"\blaser|\blidar|time[- ]of[- ]flight|\btof\b|\bvl53", "ultrasonic": r"\bultrason|\bsonar\b|"
                r"\bhc-?sr04|\bjsn-?sr", "pir": r"\bpir\b|passive infra-?red", "infrared": r"(?<!passive )\binfra-?red|"
                r"\bir\s*(?:distance|proximity|sensor|range)|\bgp2y", "capacitive": r"\bcapacitive",

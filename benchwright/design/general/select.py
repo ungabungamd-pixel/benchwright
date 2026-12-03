@@ -747,9 +747,12 @@ def size_wheel_drive(ctx: Ctx, sub: dict) -> None:
     wd = ctx.assume("wheel_d_m", 0.065, "m", "65 mm wheels (the common TT-motor wheel)")
     flat = re.search(r"\b(?:floors?|indoors?|tables?|desks?|tracks?|mazes?|lines?|rooms?|carpets?)\b",
                      s.request.lower())
-    slope = ctx.assume("drive_slope_deg", 0.0 if flat else 5.0, "deg",
-                       "the request says it runs on a floor or table: flat" if flat else
-                       "a gentle ramp or kerb edge outdoors")
+    rough = s.has("outdoor") or re.search(r"\b(?:outdoors?|outside|garden|yard|off-?road|terrain|grass|gravel|"
+                                          r"ramps?|hills?|slopes?|kerbs?|curbs?)\b", s.request.lower())
+    slope = ctx.assume("drive_slope_deg", 0.0 if flat and not rough else 5.0 if rough else 2.0, "deg",
+                       "the request says it runs on a floor or table: flat" if flat and not rough else
+                       "a gentle ramp or kerb edge outdoors" if rough else
+                       "indoors unless the request says otherwise: a door threshold or a rug edge")
     w = ctx.calc("power_motors.wheel_drive_sizing", {"mass": f"{mass} kg", "wheel_diameter": f"{wd} m",
                                                      "driven_wheels": 2, "speed": f"{speed} m/s",
                                                      "rolling_coefficient": 0.03, "acceleration": "0.5 m/s^2",
@@ -926,6 +929,20 @@ def rail_for(p: dict) -> float:
     if isinstance(one, (int, float)) and one > 3.6:
         return 5.0
     return 3.3
+
+
+def logic_rail(p: dict) -> float:
+    """The rail a board or sensor runs on, inside the supply range its own data states (io.py reads it): 3.3 V when
+    the range takes it, else 5 V when it does, else the bottom of the range; 3.3 V when nothing is stated."""
+    from .io import io_of
+    rng = io_of(p)["supply_v"]
+    if not rng:
+        return 3.3
+    lo, hi = rng
+    for v in (3.3, 5.0):
+        if lo - 0.05 <= v <= hi + 0.05:
+            return v
+    return 5.0 if lo > 5.0 else 3.3       # no logic rail fits: the nearest one, which the supply-range check fails
 
 
 def power_rail(p: dict, default: float = 5.0) -> float:
@@ -1182,7 +1199,7 @@ def size_simple(ctx: Ctx, sub: dict, role: str, query: str, fam: str, pin: dict 
     ma = K.spec(p, "active_ma") or (cur * 1000 if cur else None)
     if ma is None:
         ma = 0 if fam == "input" else _load_ma(ctx, p, "active_ma", 20, f"a small {role} board")
-    sub["loads"].append({"name": p["name"], "rail_v": K.spec(p, "supply_v") or 3.3, "active_ma": ma,
+    sub["loads"].append({"name": p["name"], "rail_v": logic_rail(p), "active_ma": ma,
                          "sleep_ua": K.spec(p, "sleep_ua") or 0})
     return p
 
@@ -1287,7 +1304,7 @@ def size_timekeeping(ctx: Ctx, sub: dict) -> None:
                     "power cut", inside=True, alt=["ds3231 real time clock module"])
     if p:
         io_pin(ctx, sub, p)
-        sub["loads"][-1].update({"rail_v": 3.3, "active_ma": K.spec(p, "active_ma") or 0.2,
+        sub["loads"][-1].update({"rail_v": logic_rail(p), "active_ma": K.spec(p, "active_ma") or 0.2,
                                  "sleep_ua": K.spec(p, "sleep_ua") or 3})
 
 
@@ -1299,7 +1316,7 @@ def size_storage(ctx: Ctx, sub: dict) -> None:
             p.setdefault("specs", {})["interface"] = "spi"
         io_pin(ctx, sub, p)
         # a module with its own regulator and level shifter (4.5-5.5 V) goes on the 5 V rail
-        rail = 5.0 if (K.spec(p, "supply_v_min") or 0) > 3.6 else 3.3
+        rail = logic_rail(p)
         sub["loads"][-1].update({"rail_v": rail, "active_ma": K.spec(p, "active_ma") or
                                  _load_ma(ctx, p, "active_ma", 30, "SD cards draw tens of mA writing"),
                                  "sleep_ua": K.spec(p, "sleep_ua") or 100})
@@ -1569,7 +1586,8 @@ def size_haptic(ctx: Ctx, sub: dict) -> None:
     cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.08, "a 10 mm coin motor draws about 80 mA at 3 V")
     if cur > 5:                                       # read in mA
         cur = cur / 1000
-    sub["loads"].append({"name": p["name"], "rail_v": 3.3, "active_ma": cur * 1000, "sleep_ua": 0, "motor": True})
+    sub["loads"].append({"name": p["name"], "rail_v": logic_rail(p), "active_ma": cur * 1000, "sleep_ua": 0,
+                         "motor": True})
     _switch(ctx, sub, max(0.5, cur * 2), "vibration motor")
 
 
@@ -2195,6 +2213,12 @@ def out_text(p: dict) -> str:
     return f"{v:g} V" if isinstance(v, (int, float)) else "output not stated"
 
 
+def dc_out():
+    """Every supply the power block buys gives DC: an AC-AC transformer's output would feed AC to the board."""
+    Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
+    return Rq("has", "has_none", ["ac output"], "", "gives DC: an AC-AC adapter's output is AC", "the power block")
+
+
 def size_power(ctx: Ctx, sub: dict) -> None:
     s, d = ctx.spec, ctx.design
     loads = [l for x in ctx.subs for l in x["loads"]]
@@ -2216,18 +2240,37 @@ def size_power(ctx: Ctx, sub: dict) -> None:
     ctrl = next((x.get("record") for x in ctx.subs if x["block"] == "controller"), None) or {}
     if not battery:
         if motor12:
-            sup = LV.choose(ctx, sub, "wall supply", "12v 2a power supply adapter", lambda p: (
+            # what the 12 V supply's plug carries: the 12 V loads, plus the low rails through a buck (85 %)
+            draw = sum(a / 1000 if v > 6 else v * a / 1000 / (12 * 0.85) for v, a in peak_ma.items())
+            sub["numbers"]["supply_draw_a"] = round(draw, 3)
+            jack_a = LV.component("connectors")["barrel-5.5x2.1"]["current_a"]
+            barrel = draw <= jack_a
+            Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
+            sup = LV.choose(ctx, sub, "wall supply", "12v 2a power supply adapter" if barrel else "12v 5a power supply",
+                            lambda p: (
                 abs(K.spec(p, "output_v") - 12) <= 0.6 and K.spec(p, "output_a") * 12 * derate >= peak_w,
                 f"{K.spec(p, 'output_v'):g} V {K.spec(p, 'output_a'):g} A x {derate:g} against {peak_w:.1f} W"),
-                "12 V supply for the motors", states=["output_v", "output_a"], alt=["12v 3a power adapter",
-                                                                                      "12v 5a power supply"])
+                "12 V supply for the motors", states=["output_v", "output_a"],
+                reqs=[dc_out()] + ([] if barrel else [Rq("power_plug", "has_none", ["barrel-5.5x2.1",
+                                                                                     "barrel-5.5x2.5"], "",
+                                           f"wires to screw terminals: a barrel plug is rated below {draw:.1f} A",
+                                           "ERC-CONNECTOR-CURRENT")]),
+                alt=["12v 3a power adapter", "12v 5a power supply", "12v 10a power supply"])
             if sup:
                 sup["family"] = "power_supply"
                 add_part(sub, "wall supply", sup, 1, "12 V for the motors; the logic runs from a 5 V buck",
                          inside=False)
-                LV.need(ctx, sub, "DC jack", "panel mount dc barrel jack 5.5x2.1mm",
-                        [LV.words_req("power_plug", ["barrel-5.5x2.1"], "takes the supply's 5.5 x 2.1 mm plug")],
-                        why="the supply plugs in here", inside=True)
+                if barrel:
+                    LV.need(ctx, sub, "DC jack", "panel mount dc barrel jack 5.5x2.1mm",
+                            [LV.words_req("power_plug", ["barrel-5.5x2.1"], "takes the supply's 5.5 x 2.1 mm plug")],
+                            why="the supply plugs in here", inside=True)
+                else:                                # past a barrel jack's rating the supply's wires screw in
+                    LV.need(ctx, sub, "power terminal", "screw terminal block 2 pin 5.08mm", [
+                        Rq("current_a", ">=", round(draw * 1.25, 2), "A", f"carries the {draw:.1f} A the supply "
+                           "delivers, with margin, past a barrel jack's rating", "rules/electrical.json "
+                           "ERC-CONNECTOR-CURRENT")],
+                        why=f"the supply's wires screw in here: {draw:.1f} A is past a 5.5 x 2.1 mm jack's "
+                            f"{jack_a:g} A", inside=True, alt=["pcb screw terminal block", "terminal block 2 position"])
                 low = 1.25 * sum(a for v, a in peak_ma.items() if v <= 5.5)
                 buck = LV.choose(ctx, sub, "5 V regulator", "buck converter 12v to 5v 3a", lambda p: (
                     "buck" in str(K.spec(p, "type")) and K.spec(p, "vin_max") >= 13 and K.spec(p, "iout_a") * 1000 >= low
@@ -2253,10 +2296,11 @@ def size_power(ctx: Ctx, sub: dict) -> None:
                 abs(K.spec(p, "output_v") - 5) < 0.6 and K.spec(p, "output_a") * derate >= need_a,
                 f"{K.spec(p, 'output_v'):g} V {K.spec(p, 'output_a'):g} A x {derate:g} against {need_a:.2f} A"),
                 "5 V supply for the motors and logic", states=["output_v", "output_a"],
-                reqs=[LV.words_req("power_plug", ["barrel-5.5x2.1"], "its plug fits the 5.5 x 2.1 mm jack")]
-                if barrel else [__import__("benchwright.picker", fromlist=["Req"]).Req(
+                reqs=[dc_out()] + ([LV.words_req("power_plug", ["barrel-5.5x2.1"], "its plug fits the 5.5 x 2.1 mm "
+                                                 "jack")] if barrel else [__import__(
+                    "benchwright.picker", fromlist=["Req"]).Req(
                     "power_plug", "has_none", ["barrel-5.5x2.1", "barrel-5.5x2.5"], "",
-                    f"wires to screw terminals: a barrel plug is rated below {need_a:.1f} A", "ERC-CONNECTOR-CURRENT")],
+                    f"wires to screw terminals: a barrel plug is rated below {need_a:.1f} A", "ERC-CONNECTOR-CURRENT")]),
                 alt=["5v 4a power adapter 5.5x2.1mm", "5v 6a power supply", "5v 10a power supply"])
             if sup:
                 sup["family"] = "power_supply"
@@ -2287,8 +2331,9 @@ def size_power(ctx: Ctx, sub: dict) -> None:
             sup = LV.choose(ctx, sub, "USB supply", "5v usb power supply " + ("usb-c" if port == "usb-c" else
                                                                              "micro usb" if port else "adapter"),
                             test, "5 V USB supply", states=["output_v", "output_a"],
-                            reqs=[LV.words_req("power_plug", want, f"its plug fits the board's {port} port" if port
-                                               in ("usb-c", "micro-usb") else "a USB plug for the board's USB port")],
+                            reqs=[dc_out(), LV.words_req("power_plug", want, f"its plug fits the board's {port} port"
+                                                         if port in ("usb-c", "micro-usb") else
+                                                         "a USB plug for the board's USB port")],
                             alt=["5v 2a power adapter", "5v 3a usb power supply"])
             if sup:
                 sup["family"] = "power_supply"

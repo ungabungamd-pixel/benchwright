@@ -81,6 +81,27 @@ class BreakdownTest(unittest.TestCase):
         self.assertIsNone(arm_joints("a robot arm"))
 
 
+class WallWordsTest(unittest.TestCase):
+    def test_wall_means_mounted_on_one(self):
+        import re
+        from benchwright.design.general.spec import FLAGS
+        on = lambda t: bool(re.search(FLAGS["wall"], t))
+        self.assertTrue(on("a wall-mounted bike hook") and on("a clock on the wall") and on("a wall hook"))
+        self.assertFalse(on("a parking sensor that beeps when the car gets close to the wall"))
+        self.assertFalse(on("a robot that turns when it hits a wall"))
+
+
+class RailTest(unittest.TestCase):
+    def test_a_part_runs_on_a_rail_its_range_takes(self):
+        from benchwright.design.general.select import logic_rail
+        rail = lambda lo, hi: logic_rail({"name": "board", "family": "misc",
+                                          "specs": {"supply_v_min": lo, "supply_v_max": hi}})
+        self.assertEqual(rail(3.0, 5.5), 3.3)
+        self.assertEqual(rail(4.5, 5.5), 5.0)
+        self.assertEqual(rail(1.71, 3.6), 3.3)
+        self.assertEqual(logic_rail({"name": "board", "specs": {}}), 3.3)
+
+
 class ScopeTest(unittest.TestCase):
     def test_functions_no_block_designs(self):
         from benchwright.design.general.requirements import beyond_scope
@@ -386,6 +407,19 @@ class GeneralRunTest(_ShelfCase):
             # 500 lx over a desk patch 80 cm across from 40 cm up: about 250 lm, some 36 pixels at 7 lm each
             self.assertGreaterEqual(n["led_count"], 30)
             self.assertTrue(d.numbers["verification"]["verified"])
+
+    def test_a_bare_plate_does_not_verify(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a device for my mornings", tmp)
+            rows = {r["id"]: r for r in d.numbers["requirements"]}
+            self.assertFalse(rows["REQ-FUNCTION"]["ok"])           # nothing in it does what was asked
+            self.assertFalse(d.numbers["verification"]["verified"])
+
+    def test_an_indoor_robot_car_climbs_a_threshold_not_a_kerb(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a robot car that avoids obstacles", tmp)
+            slope = next(a["value"] for a in d.numbers["assumptions"] if a["key"] == "drive_slope_deg")
+            self.assertEqual(slope, 2.0)
 
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:

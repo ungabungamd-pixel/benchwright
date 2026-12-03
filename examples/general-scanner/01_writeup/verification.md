@@ -25,7 +25,7 @@
 
 ## controller
 
-- **parts, check:** controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
+- **parts, check:** controller board: its listing states no sleep ua; 1000 was taken (see the assumptions)
 - **electrical, check:** ERC-SUPPLY-RANGE: Raspberry Pi Zero W (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
 
 ## power
