@@ -522,6 +522,12 @@
    "price": 9.99,
    "shop": "Shelf A",
    "description": "60 LEDs per strip, WS2812B 5050 RGB, 5V DC. Max 60 mA per LED at full white. Data in: DIN."
+  },
+  {
+   "title": "Dual Axis XY Joystick Module KY-023 for Arduino 5 pcs",
+   "price": 6.99,
+   "shop": "Shelf B",
+   "description": "Two analog outputs (VRx, VRy) and a push switch (SW). Operating voltage: 3.3-5V."
   }
  ]
 }
