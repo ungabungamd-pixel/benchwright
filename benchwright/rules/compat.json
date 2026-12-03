@@ -195,6 +195,23 @@
    "repick": [
     "a"
    ]
+  },
+  {
+   "id": "camera-in-frame",
+   "what": "the FPV camera fits the frame's camera mount",
+   "a": {
+    "roles": "^FPV camera$",
+    "key": "camera_width_mm"
+   },
+   "b": {
+    "roles": "^frame$",
+    "key": "camera_mount_mm"
+   },
+   "op": "le",
+   "repick": [
+    "a"
+   ],
+   "only_if_stated": "b"
   }
  ]
 }
