@@ -99,11 +99,21 @@ class MeasureWordsTest(unittest.TestCase):
         self.assertIn("co2", hit("a co2 monitor for my office"))
         self.assertIn("speed", hit("a bicycle speedometer"))
         self.assertIn("contact", hit("an alarm when the fridge door is left open"))
+        self.assertIn("alcohol", hit("a breathalyzer with a display"))
+        self.assertIn("heart_rate", hit("a heart rate monitor"))
         self.assertNotIn("contact", hit("a chicken coop door that opens at sunrise"))   # that door is moved
         from benchwright.picker import extract as X
         from benchwright.picker.model import Listing
         sp = X.read(Listing(shop="", url="", title="SCD40 CO2 Sensor Module NDIR I2C"))
         self.assertIn("co2", sp["measures"].v)
+
+
+class TempWordsTest(unittest.TestCase):
+    def test_a_stated_temperature(self):
+        from benchwright.design.general.select import request_temp_c
+        self.assertEqual(request_temp_c("an aquarium heater that holds 25 C"), 25.0)
+        self.assertEqual(request_temp_c("heat it to 140 F"), 60.0)
+        self.assertIsNone(request_temp_c("a 6S 25C lipo"))               # a battery's C rating
 
 
 class RailTest(unittest.TestCase):
@@ -127,6 +137,7 @@ class ScopeTest(unittest.TestCase):
         self.assertEqual(ids("a remote-controlled boat for my pond"), ["WATER"])
         self.assertEqual(ids("a 1500 W mains-powered space heater with a thermostat"), ["MAINS-APPLIANCE"])
         self.assertEqual(ids("a desk lamp with an adjustable arm"), ["ADJUSTABLE"])
+        self.assertEqual(ids("a sous vide cooker"), ["MAINS-APPLIANCE"])
         for t in ("a relay that switches my 1500 W space heater from my phone", "a pond pump fountain",
                   "a robot car that follows a line", "a wall-mounted bike hook that holds a 15 kg bike"):
             self.assertEqual(ids(t), [], t)
@@ -464,6 +475,14 @@ class GeneralRunTest(_ShelfCase):
             self.assertNotIn("USB supply", parts)                        # the computer powers it
             buttons = [r for r in d.numbers["pins"]["pins"] if r["block"] == "user_input"]
             self.assertEqual(len(buttons), 6)                            # "6 buttons": one pin each
+
+    def test_an_aquarium_is_held_at_the_temperature_asked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("an aquarium heater controller that holds 25 C", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "heater")
+            self.assertEqual(n["hold_temp_c"], 25.0)                    # the request's, not a mug's 60 degC
+            self.assertIn("water heater", {b.ref for b in d.bom})       # submersible, not a pad
+            self.assertTrue(d.numbers["verification"]["verified"])
 
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:
