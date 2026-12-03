@@ -88,7 +88,7 @@ Stages: sizing pass, parts warn, electrical warn.
 
 Findings:
 
-- parts: controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
+- parts: controller board: its listing states no sleep ua; 1000 was taken (see the assumptions)
 - electrical: ERC-SUPPLY-RANGE: Raspberry Pi Zero W (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
 
 ### power (power)
@@ -99,7 +99,7 @@ Sized for: peak w 13.702; supply draw a 1.219.
 
 | Part | Bought | Proof |
 |---|---|---|
-| wall supply | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T | output v 12.0; output a 2.0; 12 V 2 A x 0.8 against 13.7 W |
+| wall supply | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply T | output v 12.0; output a 2.0; has none named; 12 V 2 A x 0.8 against 13.7 W |
 | DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Su | dims mm 147.07, 102.11, 11.94; power plug barrel-5.5x2.1 |
 | 5 V regulator | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator | vin max 30.0; iout a 3.0; dims mm 17.3, 12.2, None; buck 6.0-30.0 V in, 3.0 A, 6-30 V adjustable, set to 5 V out |
 
@@ -154,14 +154,14 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - led active ma = 20 mA: 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full: its listing states no active ma; a small LEDs board
 - sensor active ma = 1.5 mA: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop): its listing states no active ma; small digital sensor boards draw about a milliamp measuring
 - sbc active ma = 400 mA: Raspberry Pi Zero W (My Store (Shop)): its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
-- sbc sleep ua = 150 uA: Raspberry Pi Zero W (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- sbc sleep ua = 1000.0 uA: Raspberry Pi Zero W (My Store (Shop)): its listing states no sleep ua; a board whose regulator and LED are not stated: about 1 mA kept on while the chip sleeps
 
 ## Open items
 
 - [ ] camera module: its listing states no active ma; 250 was taken (see the assumptions)
 - [ ] ERC-SUPPLY-RANGE: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (: its listing states no supply voltage; it is wired to the 3.3 V rail: check its page
 - [ ] LEDs: its listing states no active ma; 20 was taken (see the assumptions)
-- [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
+- [ ] controller board: its listing states no sleep ua; 1000 was taken (see the assumptions)
 - [ ] ERC-SUPPLY-RANGE: Raspberry Pi Zero W (My Store (Shop)): its listing states no supply voltage; it is wired to the 5 V rail: check its page
 - [ ] driver-supply: the motor supply is inside the motor driver's input range: 12 Volt 2A Power Adapter Supply, AC 100- / DRV8825 Stepper Motor Driver Module 3D P (motor driver listing does not state its output_v; check it matches before buying)
 - [ ] sensor: its listing states no active ma; 1.5 was taken (see the assumptions)

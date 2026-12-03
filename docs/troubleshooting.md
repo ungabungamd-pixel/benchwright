@@ -152,8 +152,9 @@ run then exits 2 instead of 4.
 
 ## A check failed (exit code 2)
 
-The run finished, but one or more checks are `FAIL` in the live view and in `project_report.pdf`. Each check line says what
-was measured and the limit. `design.json` has every check under `checks`.
+The run finished, but one or more checks are `FAIL` in the live view and in `project_report.pdf`, or a verification
+stage fails: the done line ends "not verified", and `verification.md` lists each failing stage with what failed. Each
+check line says what was measured and the limit. `design.json` has every check under `checks`.
 
 ## A part is "generic, unverified"
 

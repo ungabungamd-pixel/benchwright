@@ -21,7 +21,7 @@
 
 ## controller
 
-- **parts, check:** controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
+- **parts, check:** controller board: its listing states no sleep ua; 6000 was taken (see the assumptions)
 
 ## (design)
 
