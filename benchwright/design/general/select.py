@@ -1246,6 +1246,21 @@ def size_illumination(ctx: Ctx, sub: dict) -> None:
 
 def size_user_input(ctx: Ctx, sub: dict) -> None:
     t = ctx.spec.request.lower()
+    if re.search(r"\bjoy-?sticks?\b|\bthumb-?sticks?\b", t):
+        # a two-axis analog stick with a push switch (KY-023 class): two analog pins and one digital
+        p = size_simple(ctx, sub, "joystick", "analog joystick module 2 axis", "input", None,
+                        "two-axis stick to steer it, with a push switch", inside=False,
+                        alt=["ky-023 joystick module", "dual axis xy joystick module"],
+                        reqs=[LV.words_req("product", ["joystick"], "a two-axis analog stick")])
+        if p:
+            sub["params"]["qty"] = 1
+            sub["numbers"]["joystick"] = True
+            for axis in ("X", "Y"):
+                sub["pins"].append({"type": "adc", "n": 1, "device": f"{p['name']} {axis}", "logic_v": 3.3})
+            sub["pins"].append({"type": "gpio", "n": 1, "device": f"{p['name']} button", "logic_v": 3.3})
+            if sub["loads"]:
+                sub["loads"][-1].update({"active_ma": 1, "sleep_ua": 0})
+        return
     n = sub["params"].get("buttons") or (1 if re.search(r"scale|weigh|tare", t) else 2)
     sub["params"]["qty"] = n
     p = size_simple(ctx, sub, "buttons", "tactile push button switch 12mm", "input",
@@ -1266,6 +1281,22 @@ def size_display(ctx: Ctx, sub: dict) -> None:
 def size_alert(ctx: Ctx, sub: dict) -> None:
     size_simple(ctx, sub, "buzzer", "active buzzer module 3.3v", "audio", {"type": "gpio", "n": 1, "logic_v": 3.3},
                 "sounds the alert", inside=True, alt=["5v active buzzer"])
+
+
+def size_card_reader(ctx: Ctx, sub: dict) -> None:
+    """A 13.56 MHz RFID reader (RC522 class) with its cards and fobs: SPI to the controller, plus its reset pin."""
+    p = size_simple(ctx, sub, "RFID reader", "rc522 rfid reader module 13.56mhz", "sensor", None,
+                    "reads the cards and fobs it comes with", inside=False,
+                    alt=["mfrc522 rfid module", "rfid reader module spi"],
+                    reqs=[LV.words_req("product", ["rfid"], "an RFID/NFC card reader")])
+    if p:
+        p.setdefault("specs", {}).setdefault("interface", "spi")
+        io_pin(ctx, sub, p)
+        sub["pins"].append({"type": "gpio", "n": 1, "device": f"{p['name']} RST", "logic_v": 3.3})
+        if sub["loads"]:
+            sub["loads"][-1].update({"rail_v": 3.3, "active_ma": K.spec(p, "active_ma") or
+                                     _load_ma(ctx, p, "active_ma", 26, "an RC522 draws about 26 mA reading"),
+                                     "sleep_ua": K.spec(p, "sleep_ua") or 10})
 
 
 def size_timekeeping(ctx: Ctx, sub: dict) -> None:
@@ -2022,7 +2053,8 @@ SIZERS = {"heater": size_heater, "rotary_axis": size_rotary, "linear_axis": size
           "navigation": size_navigation, "radio_link": size_radio_link, "grip": size_grip,
           "fpv_video": size_fpv_video, "arm": size_arm,
           "relay": size_relay, "valve": size_valve, "audio": size_audio, "haptic": size_haptic,
-          "conveyor": size_conveyor, "electromagnet": size_electromagnet, "blinds": size_blinds}
+          "conveyor": size_conveyor, "electromagnet": size_electromagnet, "blinds": size_blinds,
+          "card_reader": size_card_reader}
 
 
 # ------------------------------------------------------------------------------------------------ controller

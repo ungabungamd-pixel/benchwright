@@ -395,5 +395,179 @@
    "shaft_flat_mm": 3.0,
    "mount_thread": "M4"
   }
+ },
+ "module_footprints": {
+  "_source": "Outside size (L x W x H, mm) of common boards and modules, for a part whose own listing states no size, so it still gets its place in the printed box. Boards from their makers' documentation; the small modules at the size their listings commonly state. The first pattern that matches the listing's title wins; the height includes pin headers.",
+  "stepstick": {
+   "match": "\\b(?:a4988|drv8825|tmc2208|tmc2209|tmc2130|stepstick)\\b",
+   "dims_mm": [
+    20.3,
+    15.2,
+    18.0
+   ],
+   "source": "Pololu A4988 / DRV8825 carrier: 0.6 x 0.8 in, with pin headers and heat sink"
+  },
+  "arduino-nano": {
+   "match": "\\bnano\\b(?!.*\\b(?:33|esp32)\\b)",
+   "dims_mm": [
+    45.0,
+    18.0,
+    8.0
+   ],
+   "source": "Arduino Nano family form factor: 18 x 45 mm (docs.arduino.cc)"
+  },
+  "arduino-uno": {
+   "match": "\\buno\\b",
+   "dims_mm": [
+    68.6,
+    53.4,
+    15.0
+   ],
+   "source": "Arduino UNO: 68.6 x 53.4 mm (docs.arduino.cc)"
+  },
+  "pro-micro": {
+   "match": "\\bpro ?micro\\b",
+   "dims_mm": [
+    33.0,
+    18.0,
+    8.0
+   ],
+   "source": "SparkFun Pro Micro: 1.3 x 0.7 in"
+  },
+  "pico": {
+   "match": "\\bpico\\b",
+   "dims_mm": [
+    51.0,
+    21.0,
+    8.0
+   ],
+   "source": "Raspberry Pi Pico datasheet: 51 x 21 mm"
+  },
+  "pi-zero": {
+   "match": "\\bpi zero\\b|\\bzero 2 ?w\\b",
+   "dims_mm": [
+    65.0,
+    30.0,
+    10.0
+   ],
+   "source": "Raspberry Pi Zero mechanical drawing: 65 x 30 mm"
+  },
+  "esp32-devkit": {
+   "match": "\\besp32\\b.*\\b(?:devkit|wroom|dev(?:elopment)? board)\\b|\\bdevkitc\\b",
+   "dims_mm": [
+    55.0,
+    28.0,
+    10.0
+   ],
+   "source": "Espressif ESP32-DevKitC V4: 54.4 x 27.9 mm"
+  },
+  "d1-mini": {
+   "match": "\\bd1 ?mini\\b",
+   "dims_mm": [
+    34.2,
+    25.6,
+    8.0
+   ],
+   "source": "WEMOS D1 mini: 34.2 x 25.6 mm"
+  },
+  "mp1584": {
+   "match": "\\bmp1584",
+   "dims_mm": [
+    22.0,
+    17.0,
+    4.0
+   ],
+   "source": "MP1584EN mini buck module, as listings state it: 22 x 17 x 4 mm"
+  },
+  "lm2596": {
+   "match": "\\blm2596",
+   "dims_mm": [
+    43.0,
+    21.0,
+    14.0
+   ],
+   "source": "LM2596 buck module, as listings state it: 43 x 21 x 14 mm"
+  },
+  "mt3608": {
+   "match": "\\bmt3608",
+   "dims_mm": [
+    37.0,
+    17.0,
+    6.0
+   ],
+   "source": "MT3608 boost module, as listings state it: 37 x 17 mm"
+  },
+  "tp4056": {
+   "match": "\\btp4056",
+   "dims_mm": [
+    26.0,
+    17.0,
+    5.0
+   ],
+   "source": "TP4056 charger module, as listings state it: 26 x 17 mm"
+  },
+  "dual-mosfet": {
+   "match": "\\bmos(?:fet)?\\b.*\\b(?:trigger|switch|drive)\\b.*\\bmodule\\b",
+   "dims_mm": [
+    34.0,
+    17.0,
+    10.0
+   ],
+   "source": "dual-MOSFET trigger module, as listings state it: 34 x 17 mm"
+  },
+  "relay-1ch": {
+   "match": "\\b(?:1|one)[- ]?(?:channel|ch|way)\\b.*\\brelay\\b|\\brelay module\\b",
+   "dims_mm": [
+    50.0,
+    26.0,
+    19.0
+   ],
+   "source": "single-channel 5 V relay module, as listings state it: 50 x 26 x 19 mm"
+  },
+  "ds3231": {
+   "match": "\\bds3231",
+   "dims_mm": [
+    38.0,
+    22.0,
+    14.0
+   ],
+   "source": "DS3231 RTC module with coin cell, as listings state it: 38 x 22 mm"
+  },
+  "dfplayer": {
+   "match": "\\bdfplayer",
+   "dims_mm": [
+    20.0,
+    20.0,
+    8.0
+   ],
+   "source": "DFRobot DFPlayer Mini: 20 x 20 mm"
+  },
+  "micro-sd-module": {
+   "match": "\\bmicro ?sd\\b.*\\b(?:module|adapter|reader|breakout)\\b",
+   "dims_mm": [
+    42.0,
+    24.0,
+    6.0
+   ],
+   "source": "SPI microSD card module, as listings state it: 42 x 24 mm"
+  },
+  "hx711": {
+   "match": "\\bhx711",
+   "dims_mm": [
+    34.0,
+    20.0,
+    4.0
+   ],
+   "source": "HX711 load-cell amplifier module, as listings state it: 34 x 20 mm"
+  },
+  "ssd1306-096": {
+   "match": "0\\.96.*\\boled\\b|\\boled\\b.*0\\.96",
+   "dims_mm": [
+    27.0,
+    27.0,
+    4.0
+   ],
+   "source": "0.96 in 128 x 64 I2C OLED module: 27 x 27 mm"
+  }
  }
 }
