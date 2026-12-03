@@ -76,7 +76,7 @@ Stages: sizing pass, parts warn, electrical pass.
 
 Findings:
 
-- parts: controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
+- parts: controller board: its listing states no sleep ua; 6000 was taken (see the assumptions)
 
 ### power (power)
 
@@ -86,7 +86,7 @@ Sized for: peak w 0.673; supply draw a 0.141.
 
 | Part | Bought | Proof |
 |---|---|---|
-| USB supply | RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/E | output v 5.0; output a 3.0; power plug usb-c; 5 V 3 A x 0.8 against 0.14 A |
+| USB supply | RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/E | output v 5.0; output a 3.0; has protection; power plug usb-c; 5 V 3 A x 0.8 against 0.14 A |
 
 Stages: sizing pass, parts pass, electrical pass.
 
@@ -105,7 +105,7 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - hx711 active ma = 1.5 mA: HX711 datasheet: 1.5 mA typical
 - display active ma = 20 mA: 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board
 - controller active ma = 120 mA: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
-- controller sleep ua = 150 uA: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- controller sleep ua = 6000.0 uA: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's AMS1117-class regulator draws about 5 mA with nothing on it (its datasheet's quiescent current), and its power LED about 1 mA, whether the chip sleeps or not
 - usb board ma = 500.0 mA: a development board's USB input passes about 500 mA through its fuse and diode; motors past that take their own 5 V supply
 - platform mm = 180.0 mm: a 180 mm square pan fits a mixing bowl
 
@@ -114,7 +114,7 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - [ ] display: its listing states no active ma; 20 was taken (see the assumptions)
 - [ ] 0.96 Inch OLED (LILYGO® (Shop)): supply not stated; check it against the part's page before wiring
 - [ ] ERC-I2C-ADDRESS: 0.96 Inch OLED (LILYGO® (Shop)): I2C address not stated
-- [ ] controller board: its listing states no sleep ua; 150 was taken (see the assumptions)
+- [ ] controller board: its listing states no sleep ua; 6000 was taken (see the assumptions)
 - [ ] REV-CELL-HOLES: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill
 - [ ] REV-VISION: vision model scored the renders 3/10: The orange top plate has a large, unsupported overhang that will likely warp or break under its own weight.; The blue electronics box is positioned too far from the center of the base, creating a significant imbalance and risk of tipping.; The grey sensor module appears to be floating without any visible mounting holes or structural support.; The blue intermediate plate is too thin and small to effectively distribute the load from the top plate to the base.; The overall design lacks a central mounting point or structural spine to hold the components together securely.
 - [ ] compile not run: arduino-cli is not installed

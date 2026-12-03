@@ -388,9 +388,9 @@
    },
    {
     "key": "sbc_sleep_ua",
-    "value": 150,
+    "value": 1000.0,
     "unit": "uA",
-    "why": "Raspberry Pi Zero W (My Store (Shop)): its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "why": "Raspberry Pi Zero W (My Store (Shop)): its listing states no sleep ua; a board whose regulator and LED are not stated: about 1 mA kept on while the chip sleeps",
     "source": ""
    }
   ],

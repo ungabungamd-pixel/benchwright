@@ -45,7 +45,10 @@ FLAGS = {
     "logging": r"\blogs?|logging|records?|history|data ?logger\b",
     "alert": r"\balerts?|notif(?:y|ies|ication)|warns?|alarm|beeps?|text(?:s)? me|messages? me|tells? me\b",
     "quiet": r"\bquiet|silent|silently\b",
-    "wall": r"\bwall-?mount(?:ed)?|on the wall|on a wall|wall\b",
+    # mounted on a wall: "wall-mounted", "on the wall", "a wall hook"; not "close to the wall" or "hits a wall"
+    "wall": r"\bwall[- ]?mount\w*|\b(?:on|onto) (?:the|a|my) wall\b|\b(?:mounts?|mounted|hangs?|hung|screws?|fixed|"
+            r"attach\w*) (?:\w+ ){0,2}to (?:the|a|my) wall\b|\bwall (?:hooks?|hangers?|brackets?|shel(?:f|ves)|racks?|"
+            r"holders?|lamps?|lights?|clocks?|displays?|panels?|planters?|units?)\b",
     "waterproof": r"\bwaterproof|submersible|underwater\b",
     "app": r"\bapp\b|smartphone|(?:from|with|on|via|over|using|by|through|when) (?:my|a|your|the|their) (?:smart)?phones?\b",
     "automatic": r"\bautomatic(?:ally)?|auto\b|by itself|scheduled?\b",
