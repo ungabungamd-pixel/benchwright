@@ -446,6 +446,15 @@ def parts_md(design, subs, path: Path, fit: list | None = None) -> None:
                      f"{f['a']} {vals(f['a_values'])}; {f['b']} {vals(f['b_values'])}"
                      + (f". {f['note'][0].upper() + f['note'][1:]}." if f.get("note") else "."))
         L.append("")
+    hardware = [b for b in design.bom if b.kind == "hardware"]
+    if hardware:                                       # screws, inserts and feet the box and frame are drawn for
+        L.append("## Screws and small hardware")
+        L.append("")
+        for b in hardware:
+            src = f" ([page]({b.source}))" if str(b.source).startswith("http") else ""
+            L.append(f"- {b.name}: {b.qty:g} x {_money(b.unit_price)}{src}. {b.note[:1].upper() + b.note[1:]}"
+                     if b.note else f"- {b.name}: {b.qty:g} x {_money(b.unit_price)}{src}")
+        L.append("")
     printed = [b for b in design.bom if b.kind == "print"]
     if printed:
         L.append("## Printed parts")

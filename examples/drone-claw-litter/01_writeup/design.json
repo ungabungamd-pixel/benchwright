@@ -1013,7 +1013,7 @@
    "part": "speed controller",
    "function": "switches the battery current to each motor",
    "model": "not in the model's list",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "lift",
@@ -1021,7 +1021,7 @@
    "part": "flight controller",
    "function": "keeps it level and flies it",
    "model": "not in the model's list",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "lift",
@@ -1029,7 +1029,7 @@
    "part": "flight battery",
    "function": "energy for the flight time asked",
    "model": "not in the model's list",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "lift",
@@ -1045,7 +1045,7 @@
    "part": "GNSS receiver with compass",
    "function": "position and heading",
    "model": "not in the model's list",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "gripper",
@@ -1053,7 +1053,7 @@
    "part": "gripper servo",
    "function": "closes the jaws with the force the object needs",
    "model": "named by the model",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "gripper",
@@ -1085,7 +1085,7 @@
    "part": "microcontroller board",
    "function": "the cheapest board with the pins, buses and radio the design needs",
    "model": "named by the model",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "power",
@@ -1093,7 +1093,7 @@
    "part": "battery or supply",
    "function": "energy for the runtime, or a wall supply",
    "model": "named by the model",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "power",
@@ -1101,7 +1101,7 @@
    "part": "regulator or charger",
    "function": "makes the rails the parts need, charges the battery",
    "model": "not in the model's list",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   }
  ]
 }

@@ -80,7 +80,10 @@ def evaluate(design, subs: list[dict], info: dict) -> list[dict]:
             by = (f"each servo holds {p['load_kg']:g} kg at {p.get('arm_mm', 0):g} mm: "
                   f"{p.get('servo_torque_need_ncm')} N*cm with the safety factor at 5 V")
         elif k == "reach_mm":
-            got, by = N.get("arm", {}).get("reach_mm"), "the arm's links from the shoulder to the gripper tip"
+            a = N.get("arm", {})
+            got = a.get("reach_mm") if a.get("all_joints_sized") else None
+            by = ("the arm's links from the shoulder to the gripper tip" if got is not None else
+                  "not every joint has a servo that holds the load at this reach")
         elif k == "load_kg":
             if "linear_axis" in N:
                 got, by = N["linear_axis"].get("load_kg"), "linear axis motor sized for this load (SEL torque check)"
@@ -171,7 +174,9 @@ def evaluate(design, subs: list[dict], info: dict) -> list[dict]:
             continue
         fails = [c for c in design.checks if c.id.startswith("SEL-") and not c.ok and c.severity == "error"
                  and (c.message.startswith(s["name"]) or s["name"].upper().replace(" ", "-")[:10] in c.id)]
-        has_parts = bool(s["parts"])
+        # a placeholder no listing proved ("generic, unverified: any joint servo ...") does not do the job
+        real = [p for p in s["parts"] if not str(p.get("name", "")).startswith("generic")]
+        has_parts = bool(real) and len(real) == len(s["parts"])
         rows.append({"id": f"FUNC-{s['name'].upper().replace(' ', '-')[:20]}", "label": f"Function: {s['name']}",
                      "words": s["purpose"], "rule": "a part that does it, passing its checks",
                      "measured": ", ".join(p["name"] for p in s["parts"][:2]) or "none", "unit": "",

@@ -59,13 +59,13 @@ benchwright profiles
 |---|---|---|
 | 8 GB card (RX 7600) | `gpu-8gb` | Qwen3.5-4B for every role |
 | 16 GB card (RX 9070 XT) | `gpu-16gb` | Qwen3.5-9B for every role |
-| 24 GB card (RX 7900 XTX) | `gpu-24gb`, the default | Qwen3.5-9B, plus Qwen3-4B-Instruct for small reads |
+| 24 GB card (RX 7900 XTX) | `gpu-24gb` | Qwen3.5-9B, plus Qwen3-4B-Instruct for small reads |
 | 32 GB or more | `gpu-32gb`, `gpu-64gb` | Qwen3.8-27B, plus Qwen3-4B-Instruct |
 | 96 GB | `gpu-96gb` | Qwen3.5-122B-A10B, plus Qwen3-4B-Instruct |
 | Ryzen AI Max+ 395, 128 GB | `strix-halo-128gb` | the same, with `--npu` for the helper on the NPU |
 | no GPU | none, use `--offline` | rules only |
 
-`-p auto` picks the largest profile that fits your GPU memory. Put the profile before the command:
+Without `-p`, every command picks the largest profile that fits your GPU memory (`-p auto`). To choose one, put it before the command:
 
 ```
 benchwright -p gpu-8gb doctor
