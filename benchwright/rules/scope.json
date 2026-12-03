@@ -1,0 +1,22 @@
+{
+ "about": "Functions a request can ask for that no building block designs. When the request's words name one, the design keeps what it can build and adds a requirement for that function that fails, so the run is never reported as meeting the request. 'unless' words mean the build only switches or holds the thing, which a block does cover.",
+ "beyond": [
+  {"id": "LEGS",
+   "words": "\\b(?:legs|legged|(?:two|four|six|eight|\\d)[- ]legs?|walk(?:s|ing)?|walkers?|bipeds?|quadrupeds?|hexapods?|crawl(?:s|ing|ers?)?|climb(?:s|ing)? (?:stairs|steps|walls?))\\b",
+   "what": "walking or climbing on legs",
+   "why": "no building block sizes legs, leg joints or a gait; the wheel drive is the only way a build moves itself on the ground"},
+  {"id": "WATER",
+   "words": "\\b(?:boats?|hulls?|ships?|kayaks?|canoes?|submarines?|subs?|rovs?|underwater|swim(?:s|ming)?|floats? on|on the water|in the water)\\b",
+   "what": "moving on or under water",
+   "why": "no building block designs a hull, buoyancy, a propeller in water, a shaft seal or waterproofing"},
+  {"id": "MAINS-APPLIANCE",
+   "words": "\\b(?:mains|line|wall|ac|1[12]0 ?v|2[234]0 ?v)[- ]powered (?:\\w+ ){0,2}(?:heaters?|kettles?|ovens?|toasters?|hot ?plates?|stoves?|irons?|dryers?)\\b|\\b\\d{3,5} ?(?:w|watts?) (?:\\w+[- ]){0,3}(?:heaters?|kettles?|ovens?|toasters?|hot ?plates?|stoves?|irons?|dryers?)\\b",
+   "unless": "\\bmy\\b|\\bexisting\\b|\\bswitch(?:es|ing)?\\b|\\bplugs? in(?:to)?\\b|\\bturns? (?:on|off)\\b",
+   "what": "a mains-powered heating appliance",
+   "why": "Benchwright designs low-voltage builds. A mains heater needs a rated heating element, mains wiring and earthing, a thermal cut-out and a tip-over switch in a certified enclosure, none of which it designs. It can switch an appliance you already own with a relay"},
+  {"id": "ADJUSTABLE",
+   "words": "\\b(?:adjustable|articulated|articulating|swing|swivel(?:ing)?|gooseneck|posable|folding|foldable|telescopic|telescoping)[- ](?:arms?|necks?|heads?|stands?|booms?|legs?)\\b",
+   "what": "an arm or stand the user adjusts by hand",
+   "why": "the printed structure is drawn fixed; no building block designs hinges, friction joints, a gooseneck or a telescoping tube"}
+ ]
+}

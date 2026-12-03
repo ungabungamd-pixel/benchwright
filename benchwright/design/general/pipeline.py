@@ -138,6 +138,9 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     for n in notes:
         ledger.emit("note", msg=n)
     ledger.emit("spec", spec={k: v for k, v in spec.to_dict().items() if k != "request"})
+    for r in RQ.beyond_scope(text):
+        ledger.emit("note", msg=f"the request asks for {r['what']} ({r['matched']!r}): {r['why']}. The design leaves "
+                                "it out, and that requirement fails")
     design = Design(spec=spec, variant="general")
 
     stage(ledger, "breakdown", "sub-assemblies, checked against sources")
@@ -155,7 +158,7 @@ def run(text: str, out: Path, llm=None, sink: Callable[[dict], None] | None = No
     info = HS.build(ctx, subs, llm, out / "cad")
     fx = next((s for s in subs if s["block"] == "fixings"), None)
     if fx and info.get("pullout_n"):
-        SL.size_fixings(ctx, fx, info["pullout_n"])
+        SL.size_fixings(ctx, fx, info["pullout_n"], info.get("screw_grip_mm", 8.0))
 
     stage(ledger, "review", "geometry checks and the vision review")
     RV.check(ctx, info, subs)
