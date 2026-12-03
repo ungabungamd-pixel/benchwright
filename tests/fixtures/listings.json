@@ -530,6 +530,12 @@
    "description": "Two analog outputs (VRx, VRy) and a push switch (SW). Operating voltage: 3.3-5V."
   },
   {
+   "title": "RC522 RFID Reader Module 13.56MHz with S50 White Card and Key Fob, SPI, for Arduino",
+   "price": 6.49,
+   "shop": "Shelf B",
+   "description": "MFRC522 RFID reader/writer module, 13.56 MHz, SPI interface, 3.3V supply, 13-26 mA. Board size 60 x 40 mm. Includes one S50 blank card and one key fob."
+  },
+  {
    "title": "Full Spectrum LED Grow Light Strip 12V 24W for Indoor Plants",
    "price": 14.99,
    "shop": "Shelf A",
