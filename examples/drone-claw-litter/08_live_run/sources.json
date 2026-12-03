@@ -1,0 +1,299 @@
+{
+ "drone": {
+  "checked": "2026-12-01",
+  "hits": {
+   "airframe": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "battery": {
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "battery_pack": {
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "claw": {
+    "found": {},
+    "terms": []
+   },
+   "claw_mechanism": {
+    "found": {},
+    "terms": [
+     "servo",
+     "actuator"
+    ]
+   },
+   "compass_module": {
+    "found": {},
+    "terms": []
+   },
+   "controller": {
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "drone_frame": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "drone_housing": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Drone": [
+      "box"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box"
+    ]
+   },
+   "flight_controller": {
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "gps_module": {
+    "found": {},
+    "terms": []
+   },
+   "gripper": {
+    "found": {},
+    "terms": [
+     "gripper"
+    ]
+   },
+   "lift": {
+    "found": {},
+    "terms": [
+     "lift"
+    ]
+   },
+   "litter_claw": {
+    "found": {},
+    "terms": []
+   },
+   "motor_assembly": {
+    "found": {},
+    "terms": [
+     "motor",
+     "rotat",
+     "turntable"
+    ]
+   },
+   "mounting_bracket": {
+    "found": {},
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor"
+    ]
+   },
+   "mounting_brackets": {
+    "found": {},
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor"
+    ]
+   },
+   "navigation": {
+    "found": {},
+    "terms": [
+     "navigation"
+    ]
+   },
+   "power": {
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "radio control link": {
+    "found": {},
+    "terms": [
+     "radio",
+     "control",
+     "link"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Drone"
+  ]
+ },
+ "drone-parts": {
+  "checked": "2026-12-01",
+  "hits": {
+   "GNSS receiver with compass": {
+    "found": {},
+    "terms": [
+     "gnss",
+     "receiver",
+     "compass"
+    ]
+   },
+   "battery or supply": {
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "flight battery": {
+    "found": {},
+    "terms": [
+     "flight",
+     "battery"
+    ]
+   },
+   "flight controller": {
+    "found": {},
+    "terms": [
+     "flight",
+     "controller"
+    ]
+   },
+   "frame": {
+    "found": {},
+    "terms": [
+     "frame"
+    ]
+   },
+   "gripper servo": {
+    "found": {},
+    "terms": [
+     "gripper",
+     "servo"
+    ]
+   },
+   "microcontroller board": {
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software",
+     "board"
+    ]
+   },
+   "motors": {
+    "found": {},
+    "terms": [
+     "motors"
+    ]
+   },
+   "printed box and lid": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Drone_warfare": [
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box",
+     "printed"
+    ]
+   },
+   "printed jaws": {
+    "found": {},
+    "terms": [
+     "printed",
+     "jaws"
+    ]
+   },
+   "propellers": {
+    "found": {},
+    "terms": [
+     "propellers"
+    ]
+   },
+   "radio receiver": {
+    "found": {},
+    "terms": [
+     "radio",
+     "receiver"
+    ]
+   },
+   "radio transmitter": {
+    "found": {},
+    "terms": [
+     "radio",
+     "transmitter"
+    ]
+   },
+   "regulator or charger": {
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply",
+     "regulator",
+     "charger"
+    ]
+   },
+   "screws and inserts": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Drone_warfare": [
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box",
+     "screws",
+     "inserts"
+    ]
+   },
+   "speed controller": {
+    "found": {},
+    "terms": [
+     "speed",
+     "controller"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Armin_Papperger"
+  ]
+ }
+}

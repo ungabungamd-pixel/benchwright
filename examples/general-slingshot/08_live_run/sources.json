@@ -1,0 +1,459 @@
+{
+ "slingshot": {
+  "checked": "2026-12-01",
+  "hits": {
+   "Battery": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "Battery Pack": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply",
+     "pack"
+    ]
+   },
+   "Clock": {
+    "found": {},
+    "terms": [
+     "clock",
+     "timer"
+    ]
+   },
+   "Elastic": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "rubber",
+      "band",
+      "elastic",
+      "pouch"
+     ]
+    },
+    "terms": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch"
+    ]
+   },
+   "Frame": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "frame",
+      "fork",
+      "handle",
+      "y-shaped"
+     ]
+    },
+    "terms": [
+     "frame",
+     "fork",
+     "handle",
+     "y-shaped",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "Frame and Band": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "rubber",
+      "band",
+      "elastic",
+      "pouch"
+     ]
+    },
+    "terms": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch"
+    ]
+   },
+   "LED Indicator": {
+    "found": {},
+    "terms": [
+     "display",
+     "screen"
+    ]
+   },
+   "Launch Sensor": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "launch"
+     ]
+    },
+    "terms": [
+     "sensor",
+     "launch"
+    ]
+   },
+   "Memory Card": {
+    "found": {},
+    "terms": [
+     "memory",
+     "storage",
+     "log"
+    ]
+   },
+   "Microcontroller": {
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "Mount": {
+    "found": {},
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor"
+    ]
+   },
+   "Mounting Brackets": {
+    "found": {},
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor"
+    ]
+   },
+   "Projectile": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "projectile",
+      "ball"
+     ]
+    },
+    "terms": [
+     "projectile",
+     "stone",
+     "ball",
+     "shot",
+     "ammunition"
+    ]
+   },
+   "Screen": {
+    "found": {},
+    "terms": [
+     "display",
+     "screen"
+    ]
+   },
+   "Sight": {
+    "found": {},
+    "terms": [
+     "sensor"
+    ]
+   },
+   "Sling Motor": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "sling"
+     ]
+    },
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software",
+     "sling",
+     "motor"
+    ]
+   },
+   "Status LED": {
+    "found": {},
+    "terms": [
+     "display",
+     "screen",
+     "status"
+    ]
+   },
+   "Tension Sensor": {
+    "found": {},
+    "terms": [
+     "sensor"
+    ]
+   },
+   "Trigger": {
+    "found": {},
+    "terms": [
+     "button",
+     "control"
+    ]
+   },
+   "Trigger Button": {
+    "found": {},
+    "terms": [
+     "button",
+     "control",
+     "trigger"
+    ]
+   },
+   "Wall Mount": {
+    "found": {},
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor",
+     "wall",
+     "mount"
+    ]
+   },
+   "ammunition": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "projectile"
+     ]
+    },
+    "terms": [
+     "ammunition",
+     "projectile",
+     "shot"
+    ]
+   },
+   "bands and pouch": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "rubber",
+      "band",
+      "elastic",
+      "pouch",
+      "bands"
+     ]
+    },
+    "terms": [
+     "rubber",
+     "band",
+     "elastic",
+     "pouch",
+     "bands"
+    ]
+   },
+   "elastic launcher": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "elastic",
+      "rubber",
+      "band"
+     ]
+    },
+    "terms": [
+     "elastic",
+     "rubber",
+     "band",
+     "launcher"
+    ]
+   },
+   "frame and fork": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "frame",
+      "fork",
+      "handle",
+      "y-shaped"
+     ]
+    },
+    "terms": [
+     "frame",
+     "fork",
+     "handle",
+     "y-shaped",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "frame or structure": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "frame"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "structure"
+    ]
+   },
+   "frame_and_string": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "elastic",
+      "rubber",
+      "band"
+     ]
+    },
+    "terms": [
+     "elastic",
+     "rubber",
+     "band"
+    ]
+   },
+   "launcher frame": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "elastic",
+      "rubber",
+      "band"
+     ]
+    },
+    "terms": [
+     "elastic",
+     "rubber",
+     "band"
+    ]
+   },
+   "projectile": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "projectile"
+     ]
+    },
+    "terms": [
+     "ammunition",
+     "projectile",
+     "shot"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Slingshot"
+  ]
+ },
+ "slingshot-parts": {
+  "checked": "2026-12-01",
+  "hits": {
+   "battery or supply": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "elastic bands": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Gravity_assist": [
+      "elastic"
+     ]
+    },
+    "terms": [
+     "elastic",
+     "rubber",
+     "band",
+     "bands"
+    ]
+   },
+   "fasteners": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Gravity_assist": [
+      "frame"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "fasteners"
+    ]
+   },
+   "microcontroller board": {
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software",
+     "board"
+    ]
+   },
+   "pouch": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Gravity_assist": [
+      "elastic"
+     ]
+    },
+    "terms": [
+     "elastic",
+     "rubber",
+     "band",
+     "pouch"
+    ]
+   },
+   "printed frame": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Gravity_assist": [
+      "frame"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "printed"
+    ]
+   },
+   "regulator or charger": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Slingshot": [
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply",
+     "regulator",
+     "charger"
+    ]
+   },
+   "sensor": {
+    "found": {},
+    "terms": [
+     "sensor"
+    ]
+   },
+   "shot": {
+    "found": {},
+    "terms": [
+     "ammunition",
+     "projectile",
+     "shot"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gravity_assist"
+  ]
+ }
+}

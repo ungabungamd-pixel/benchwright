@@ -1,0 +1,582 @@
+{
+ "motorized-camera-slider": {
+  "checked": "2026-12-01",
+  "hits": {
+   "Battery Pack": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "power"
+     ]
+    },
+    "terms": [
+     "power",
+     "battery",
+     "supply"
+    ]
+   },
+   "Camera Mount": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "frame"
+     ]
+    },
+    "terms": [
+     "mount",
+     "tripod",
+     "stand",
+     "frame",
+     "housing"
+    ]
+   },
+   "Carriage": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Camera_dolly": [
+      "track",
+      "rail",
+      "dolly"
+     ]
+    },
+    "terms": [
+     "track",
+     "rail",
+     "slide",
+     "dolly",
+     "linear"
+    ]
+   },
+   "Encoder": {
+    "found": {},
+    "terms": [
+     "sensor"
+    ]
+   },
+   "Main Frame": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "frame"
+     ]
+    },
+    "terms": [
+     "mount",
+     "tripod",
+     "stand",
+     "frame",
+     "housing"
+    ]
+   },
+   "Motor Controller": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Camera_dolly": [
+      "control"
+     ],
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "control",
+      "motion",
+      "computer"
+     ]
+    },
+    "terms": [
+     "motor",
+     "control",
+     "motion",
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "Travel Rail": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "frame"
+     ]
+    },
+    "terms": [
+     "mount",
+     "tripod",
+     "stand",
+     "frame",
+     "housing"
+    ]
+   },
+   "Wall Mount": {
+    "found": {},
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor"
+    ]
+   },
+   "battery_pack": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "battery",
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "controller": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "electronic",
+      "software"
+     ]
+    },
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "controls": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "button"
+     ]
+    },
+    "terms": [
+     "button",
+     "control",
+     "controls"
+    ]
+   },
+   "electronics box": {
+    "found": {},
+    "terms": [
+     "box",
+     "housing",
+     "enclosure",
+     "case"
+    ]
+   },
+   "electronics enclosure": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box"
+    ]
+   },
+   "encoder": {
+    "found": {},
+    "terms": [
+     "sensor"
+    ]
+   },
+   "end plates and feet": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "frame"
+     ]
+    },
+    "terms": [
+     "mount",
+     "tripod",
+     "stand",
+     "frame",
+     "housing",
+     "feet"
+    ]
+   },
+   "frame": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "frame or structure": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "structure"
+    ]
+   },
+   "joystick": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "button"
+     ]
+    },
+    "terms": [
+     "button",
+     "control"
+    ]
+   },
+   "lcd_screen": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "display",
+      "screen"
+     ]
+    },
+    "terms": [
+     "display",
+     "screen"
+    ]
+   },
+   "linear axis": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "slide",
+      "axis"
+     ]
+    },
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide",
+     "axis"
+    ]
+   },
+   "motion_board": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "electronic",
+      "software"
+     ]
+    },
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "motion_controller": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Camera_dolly": [
+      "control"
+     ],
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "control",
+      "motion",
+      "computer"
+     ]
+    },
+    "terms": [
+     "motor",
+     "control",
+     "motion",
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "mount_frame": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "power": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "battery",
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "power_supply": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Motion_control_photography": [
+      "power"
+     ]
+    },
+    "terms": [
+     "power",
+     "battery",
+     "supply"
+    ]
+   },
+   "rail and carriage": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Camera_dolly": [
+      "track",
+      "rail",
+      "dolly"
+     ]
+    },
+    "terms": [
+     "track",
+     "rail",
+     "slide",
+     "dolly",
+     "linear",
+     "carriage"
+    ]
+   },
+   "slider_frame": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "slider_mechanism": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "slide"
+     ]
+    },
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide"
+    ]
+   },
+   "travel_mechanism": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "slide"
+     ]
+    },
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29"
+  ]
+ },
+ "motorized-camera-slider-parts": {
+  "checked": "2026-12-01",
+  "hits": {
+   "battery or supply": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "battery",
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "belt or lead screw": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "slide"
+     ]
+    },
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide",
+     "belt",
+     "lead",
+     "screw"
+    ]
+   },
+   "buttons": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "button",
+      "buttons"
+     ]
+    },
+    "terms": [
+     "button",
+     "control",
+     "buttons"
+    ]
+   },
+   "carriage and wheels": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "slide"
+     ]
+    },
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide",
+     "carriage",
+     "wheels"
+    ]
+   },
+   "display module": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "display",
+      "screen",
+      "module"
+     ]
+    },
+    "terms": [
+     "display",
+     "screen",
+     "module"
+    ]
+   },
+   "fasteners": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "fasteners"
+    ]
+   },
+   "microcontroller board": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "electronic",
+      "software"
+     ]
+    },
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software",
+     "board"
+    ]
+   },
+   "motor": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "slide",
+      "motor"
+     ]
+    },
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide",
+     "motor"
+    ]
+   },
+   "motor driver": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "slide",
+      "motor"
+     ]
+    },
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide",
+     "motor",
+     "driver"
+    ]
+   },
+   "printed box and lid": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box",
+     "printed"
+    ]
+   },
+   "printed frame": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "printed"
+    ]
+   },
+   "rail": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "slide"
+     ]
+    },
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide"
+    ]
+   },
+   "regulator or charger": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "battery",
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply",
+     "regulator",
+     "charger"
+    ]
+   },
+   "screws and inserts": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29": [
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box",
+     "screws",
+     "inserts"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Form_factor_%28mobile_phones%29"
+  ]
+ }
+}

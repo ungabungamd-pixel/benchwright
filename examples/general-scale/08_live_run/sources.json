@@ -1,0 +1,574 @@
+{
+ "kitchen-scale": {
+  "checked": "2026-12-01",
+  "hits": {
+   "Base Frame": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "platform"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "platform",
+      "pan",
+      "base",
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "platform",
+     "pan",
+     "base",
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "Battery Pack": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "battery",
+      "power",
+      "supply"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "battery",
+      "power",
+      "supply"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "LCD Screen": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "display"
+     ]
+    },
+    "terms": [
+     "display",
+     "readout",
+     "screen"
+    ]
+   },
+   "Load Cell": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "sensor",
+      "load",
+      "cell"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "sensor",
+      "load",
+      "cell"
+     ]
+    },
+    "terms": [
+     "sensor",
+     "load",
+     "cell"
+    ]
+   },
+   "Main Controller": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "electronic",
+      "digital",
+      "controller"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "electronic",
+      "digital",
+      "controller"
+     ]
+    },
+    "terms": [
+     "microcontroller",
+     "electronic",
+     "digital",
+     "controller",
+     "computer",
+     "software"
+    ]
+   },
+   "Memory Card": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "storage"
+     ]
+    },
+    "terms": [
+     "memory",
+     "storage",
+     "log",
+     "card"
+    ]
+   },
+   "Platform": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "platform"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "platform",
+      "pan",
+      "base",
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "platform",
+     "pan",
+     "base",
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "Start/Stop Button": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "control"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "tare",
+      "button",
+      "control"
+     ]
+    },
+    "terms": [
+     "tare",
+     "button",
+     "control"
+    ]
+   },
+   "base_frame": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "controller": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "controller",
+      "electronic"
+     ]
+    },
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "controls": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "button",
+      "control"
+     ]
+    },
+    "terms": [
+     "button",
+     "control",
+     "controls"
+    ]
+   },
+   "display": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "display"
+     ]
+    },
+    "terms": [
+     "display",
+     "screen"
+    ]
+   },
+   "electronics box": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "case"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "case",
+      "enclosure"
+     ]
+    },
+    "terms": [
+     "housing",
+     "case",
+     "enclosure",
+     "box"
+    ]
+   },
+   "electronics enclosure": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "enclosure",
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box"
+    ]
+   },
+   "frame or structure": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "structure"
+    ]
+   },
+   "lcd_screen": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "display"
+     ]
+    },
+    "terms": [
+     "display",
+     "screen"
+    ]
+   },
+   "load cell": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "load cell",
+      "strain gauge",
+      "spring",
+      "load",
+      "cell"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "load cell",
+      "strain gauge",
+      "spring",
+      "load",
+      "cell"
+     ]
+    },
+    "terms": [
+     "load cell",
+     "strain gauge",
+     "spring",
+     "load",
+     "cell"
+    ]
+   },
+   "load_cell": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "load cell",
+      "strain gauge"
+     ]
+    },
+    "terms": [
+     "load cell",
+     "strain gauge"
+    ]
+   },
+   "platform and base": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "platform"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "platform",
+      "pan",
+      "base",
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "platform",
+     "pan",
+     "base",
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "power": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "battery",
+      "power",
+      "supply"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "tare button": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "control"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "tare",
+      "button",
+      "control"
+     ]
+    },
+    "terms": [
+     "tare",
+     "button",
+     "control"
+    ]
+   },
+   "weighing": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "load cell",
+      "strain gauge",
+      "weighing"
+     ]
+    },
+    "terms": [
+     "load cell",
+     "strain gauge",
+     "weighing"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Weighing_scale"
+  ]
+ },
+ "kitchen-scale-parts": {
+  "checked": "2026-12-01",
+  "hits": {
+   "battery or supply": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "battery",
+      "power",
+      "supply"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "buttons": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "button",
+      "control"
+     ]
+    },
+    "terms": [
+     "button",
+     "control",
+     "buttons"
+    ]
+   },
+   "display module": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "display"
+     ]
+    },
+    "terms": [
+     "display",
+     "screen",
+     "module"
+    ]
+   },
+   "fasteners": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "fasteners"
+    ]
+   },
+   "load cell": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "load cell",
+      "strain gauge",
+      "load",
+      "cell"
+     ]
+    },
+    "terms": [
+     "load cell",
+     "strain gauge",
+     "load",
+     "cell"
+    ]
+   },
+   "load-cell amplifier": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "load cell",
+      "strain gauge",
+      "load",
+      "cell"
+     ]
+    },
+    "terms": [
+     "load cell",
+     "strain gauge",
+     "load",
+     "cell",
+     "amplifier"
+    ]
+   },
+   "microSD module": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "storage"
+     ]
+    },
+    "terms": [
+     "memory",
+     "storage",
+     "log",
+     "microsd",
+     "module"
+    ]
+   },
+   "microcontroller board": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "controller",
+      "electronic"
+     ]
+    },
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software",
+     "board"
+    ]
+   },
+   "printed box and lid": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "enclosure",
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box",
+     "printed"
+    ]
+   },
+   "printed frame": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "mount",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "printed"
+    ]
+   },
+   "regulator or charger": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "battery",
+      "power",
+      "supply",
+      "regulator"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply",
+     "regulator",
+     "charger"
+    ]
+   },
+   "screws and inserts": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "enclosure",
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box",
+     "screws",
+     "inserts"
+    ]
+   },
+   "sensor": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Load_cell": [
+      "sensor"
+     ],
+     "https://en.wikipedia.org/wiki/Weighing_scale": [
+      "sensor"
+     ]
+    },
+    "terms": [
+     "sensor"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Weighing_scale"
+  ]
+ }
+}
