@@ -1283,6 +1283,22 @@ def size_alert(ctx: Ctx, sub: dict) -> None:
                 "sounds the alert", inside=True, alt=["5v active buzzer"])
 
 
+def size_card_reader(ctx: Ctx, sub: dict) -> None:
+    """A 13.56 MHz RFID reader (RC522 class) with its cards and fobs: SPI to the controller, plus its reset pin."""
+    p = size_simple(ctx, sub, "RFID reader", "rc522 rfid reader module 13.56mhz", "sensor", None,
+                    "reads the cards and fobs it comes with", inside=False,
+                    alt=["mfrc522 rfid module", "rfid reader module spi"],
+                    reqs=[LV.words_req("product", ["rfid"], "an RFID/NFC card reader")])
+    if p:
+        p.setdefault("specs", {}).setdefault("interface", "spi")
+        io_pin(ctx, sub, p)
+        sub["pins"].append({"type": "gpio", "n": 1, "device": f"{p['name']} RST", "logic_v": 3.3})
+        if sub["loads"]:
+            sub["loads"][-1].update({"rail_v": 3.3, "active_ma": K.spec(p, "active_ma") or
+                                     _load_ma(ctx, p, "active_ma", 26, "an RC522 draws about 26 mA reading"),
+                                     "sleep_ua": K.spec(p, "sleep_ua") or 10})
+
+
 def size_timekeeping(ctx: Ctx, sub: dict) -> None:
     p = size_simple(ctx, sub, "real-time clock", "ds3231 rtc module i2c", "misc", None, "keeps the time through a "
                     "power cut", inside=True, alt=["ds3231 real time clock module"])
@@ -2037,7 +2053,8 @@ SIZERS = {"heater": size_heater, "rotary_axis": size_rotary, "linear_axis": size
           "navigation": size_navigation, "radio_link": size_radio_link, "grip": size_grip,
           "fpv_video": size_fpv_video, "arm": size_arm,
           "relay": size_relay, "valve": size_valve, "audio": size_audio, "haptic": size_haptic,
-          "conveyor": size_conveyor, "electromagnet": size_electromagnet, "blinds": size_blinds}
+          "conveyor": size_conveyor, "electromagnet": size_electromagnet, "blinds": size_blinds,
+          "card_reader": size_card_reader}
 
 
 # ------------------------------------------------------------------------------------------------ controller
