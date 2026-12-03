@@ -377,6 +377,19 @@ def y_fork(ctx, sub_l, sub_s, mat):
 
 
 # ------------------------------------------------------------------------------------------------ turntable parts
+SLIP = 0.15                                            # FDM slip fit per side (cadforge profile 0.10-0.20)
+
+
+def _hub_in_bore(bearing, shaft_d: float) -> bool:
+    """The platter's hub drops into a small bearing's bore only when it keeps 3 printed lines (1.35 mm) round the
+    motor shaft. A bearing whose bore is too tight for that is one the selection fails; the platter is then drawn on
+    a hub round the shaft alone, through a clearance hole in the lid."""
+    if bearing is None or K.spec(bearing["record"], "od_mm", 22) > 30:
+        return False
+    bore = K.spec(bearing["record"], "bore_mm", 8)
+    return (bore - 2 * SLIP - (shaft_d + 2 * SLIP)) / 2 >= 1.35
+
+
 def turntable(ctx, rot_sub, mat_key, lid_z):
     """The platter. On a small bearing the platter's hub drops into the bearing's bore and its shoulder rests on the
     inner race, so the bearing carries the weight and the motor shaft (inside the hub) only turns it."""
@@ -388,8 +401,8 @@ def turntable(ctx, rot_sub, mat_key, lid_z):
     flat = K.spec(motor["record"], "shaft_flat_mm") if motor else None
     bore_b = K.spec(bearing["record"], "bore_mm", 8) if bearing else None
     bw = K.spec(bearing["record"], "width_mm", 7) if bearing else 0
-    small = bearing is not None and K.spec(bearing["record"], "od_mm", 22) <= 30
-    slip = 0.15                                        # FDM slip fit per side (cadforge profile 0.10-0.20)
+    slip = SLIP
+    small = _hub_in_bore(bearing, shaft_d)
     plat = cq.Workplane("XY").circle(D / 2).extrude(4.0)
     plat = plat.faces(">Z").workplane().circle(D / 2 - 6).cutBlind(-1.0)                  # rim keeps the object on
     hub_d = (bore_b - 2 * slip) if small else shaft_d + 2 * 3.2
@@ -694,17 +707,19 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
         mrec = next((p for p in rot["parts"] if p["role"] == "motor"), None)
         brec = next((p for p in rot["parts"] if p["role"] == "bearing"), None)
         shaft_d = K.spec(mrec["record"], "shaft_d_mm", 5) if mrec else 5
-        lid_items.append({"type": "hole", "d": max(shaft_d + 6, (K.spec(brec["record"], "bore_mm", 8) + 3) if brec
-                                                   else 0), "at": (0, 0)})
+        in_bore = _hub_in_bore(brec, shaft_d)
+        # the platter's hub goes into a small bearing's bore, or (no bearing it fits) passes the lid round the shaft
+        lid_items.append({"type": "hole", "d": (K.spec(brec["record"], "bore_mm", 8) + 3) if in_bore else
+                          shaft_d + 2 * 3.2 + 1.0, "at": (0, 0)})
         if mrec:
             mh = mrec.get("mount_holes") or {}
             sp = K.spec(mrec["record"], "mount_hole_spacing_mm") or 35.0
             lid_items.append({"type": "hole", "d": (mh.get("d_mm") or 4.2), "at": (-sp / 2, -8)})
             lid_items.append({"type": "hole", "d": (mh.get("d_mm") or 4.2), "at": (sp / 2, -8)})
-        if brec and K.spec(brec["record"], "od_mm", 22) <= 30:
+        if in_bore:
             lid_items.append({"type": "bearing_boss", "d": K.spec(brec["record"], "od_mm", 22) + 0.1,
                               "h": K.spec(brec["record"], "width_mm", 7), "at": (0, 0)})
-        elif brec:
+        elif brec and K.spec(brec["record"], "od_mm", 22) > 30:
             lid_items.append({"type": "bolt_circle", "n": 4, "r": K.spec(brec["record"], "od_mm", 100) / 2 - 6,
                               "d": _clr(), "at": (0, 0)})
         D = rot["numbers"].get("platter_mm", 150)
@@ -734,7 +749,9 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
         if rot:
             parts += turntable(ctx, rot, mat["key"], base["H"] + base["lid_t"])
             brec = next((p for p in rot["parts"] if p["role"] == "bearing"), None)
-            if brec:
+            mrec = next((p for p in rot["parts"] if p["role"] == "motor"), None)
+            if brec and (K.spec(brec["record"], "od_mm", 22) > 30 or
+                         _hub_in_bore(brec, K.spec(mrec["record"], "shaft_d_mm", 5) if mrec else 5)):
                 od = K.spec(brec["record"], "od_mm", 22)
                 bd = (od, od, K.spec(brec["record"], "width_mm", 7))
                 b = _bought(brec["name"], bd, (0, 0, base["H"] + base["lid_t"]), rot["name"], "#c0c0c0", 7, 0, brec)
