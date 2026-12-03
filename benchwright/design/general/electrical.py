@@ -804,6 +804,22 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                   "oled.display();"]
     elif dk == "lcd":
         setup.append('lcd.print("ready");')
+    # ---- a memory card: every reading appended to a CSV file, one line per pass (the SPI pins the sheet wires)
+    if "storage" in by and P.has("CS", block="storage"):
+        cs = P.one("CS", block="storage")
+        P.of("storage")                                    # MOSI, MISO and SCK are the board's hardware SPI pins
+        inc += ["SPI.h", "SD.h"]; libs.append("SD")
+        clock = has("ds3231") and any("rtc" in g for g in glob)
+        glob += [f"const int SD_CS = {cs};", 'const char* LOG_FILE = "/log.csv";']
+        cols = ",".join(["time"] + [v for v, _ in show])
+        setup += ["if (!SD.begin(SD_CS)) Serial.println(\"SD card not found\");",
+                  "else if (!SD.exists(LOG_FILE)) { File f = SD.open(LOG_FILE, FILE_WRITE); "
+                  f"if (f) {{ f.println(\"{cols}\"); f.close(); }} }}   // a header row on a new card"]
+        stamp = "DateTime now = rtc.now(); f.print(now.unixtime());" if clock else "f.print(millis() / 1000);"
+        line = " ".join([f"f.print(','); f.print({v});" for v, _ in show])
+        loop.append("{ File f = SD.open(LOG_FILE, FILE_WRITE); if (f) { " + stamp + " " + line +
+                    " f.println(); f.close(); } }   // one line per reading; time is "
+                    + ("the clock's (Unix seconds)" if clock else "seconds since power-on (add a clock for the date)"))
     # ---- commands from the serial monitor (and the web page): every output answers to its name
     if cmds:
         funcs += ["void command(String c) {   // \"NAME value\", e.g. " + _example(cmds),
