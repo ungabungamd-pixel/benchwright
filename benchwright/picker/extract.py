@@ -103,7 +103,7 @@ SPECS: dict[str, tuple[str, list]] = {
     "torque_kgcm": ("kgf*cm", [(N + r"\s*kg[\s.-]*cm\b", 1), (r"torque\s*[:=\s]\s*" + N + r"\s*kg\b", 1),
                                (N + r"\s*kg\b(?=[^.]{0,40}(?:servo|torque))", 1)]),
     # "1/4PCS" and "2/4 pcs" are a choice of pack sizes, not a pack: the option the listing sells states it
-    "pack_qty": ("1", [(r"(?<![\d./])(\d{1,3})\s*(?:pcs|pc|pieces|pack|count|ct)\b(?!\s*/)", 1, "title"),
+    "pack_qty": ("1", [(r"(?<![\d./])(\d{1,3})(?:\s*|-)(?:pcs|pc|pieces|pack|count|ct)\b(?!\s*/)", 1, "title"),
                        (r"\bpack of\s*(\d{1,3})\b", 1, "title"), (r"\bset of\s*(\d{1,3})\b", 1, "title"),
                        (r"(?<![\d.])(\d{1,2})\s*x\s*(?=[a-z])", 1, "title")]),
     "range_m": ("m", [(r"range\s*[:=\s]\s*(?:up to\s*)?" + N + r"\s*(?:m\b|meters?|metres?)", 1),
@@ -595,11 +595,19 @@ def _read(listing: Listing) -> dict[str, Value]:
                         out[k2] = Value(v2.v[idx], v2.field + f" (the {fname.split(':')[-1].strip()} sold)", v2.text,
                                         v2.listing)
     if "dims_mm" not in out:
+        pack = max([x for x in number(out.get("pack_qty")) if isinstance(x, (int, float))] or [1])
         for fname, text in order:
             d = dims(text if fname == "title" else f"{fname.split(':')[-1]}: {text}")
-            if d:
-                out["dims_mm"] = Value(d[0], fname, d[1][:80])
-                break
+            if not d:
+                continue
+            # the size of the box it ships in is not the part's: a 'Package Dimensions' field, or on a pack of
+            # several an item size that does not say it is one board's or module's
+            said = (fname + " " + d[1]).lower()
+            if "package" in said or (pack > 1 and not re.search(r"\b(?:board|module|pcb|single|each|per (?:piece|"
+                                                                r"unit)|unit)\b", said)):
+                continue
+            out["dims_mm"] = Value(d[0], fname, d[1][:80])
+            break
     # what the product is, from its name: "... Antenna ... for FPV Goggles" is an antenna, not goggles
     # and an accessory named after "with" comes in the box ("Goggles with Dual Antennas" are goggles)
     name = product_name(listing.title or "")
