@@ -613,7 +613,8 @@ def size_positioner(ctx: Ctx, sub: dict) -> None:
     sub["numbers"].update({"servo_torque_listed_ncm": round(need, 2), "load_kg": mass, "arm_mm": round(arm * 1000)})
     t = ctx.spec.request.lower()
     hand = re.search(r"\b(?:robot(?:ic)? )?hands?\b|\bfingers?\b", t) and not re.search(r"\bhand-?held\b", t)
-    n = 2 if re.search(r"\bpan[- /]?(?:and[- ])?tilt\b", t) else count_of(
+    # a pan-tilt, or a laser dot that roams a floor (it needs both axes), takes two
+    n = 2 if re.search(r"\bpan[- /]?(?:and[- ])?tilt\b|\blaser (?:toy|pointer)\b|\bcat laser\b", t) else count_of(
         t, r"servos?|axes|flaps?|latch(?:es)?|fingers?", default=5 if hand else 1)
     sub["numbers"]["servos"] = n
     p = LV.choose(ctx, sub, "servo", f"{'metal gear servo' if need > 150 else 'micro servo'}",
@@ -1288,7 +1289,25 @@ def grow_light(ctx: Ctx, sub: dict) -> bool:
     return True
 
 
+def laser_light(ctx: Ctx, sub: dict) -> bool:
+    """A laser's beam or dot (a tripwire, a cat toy): a small red laser module (KY-008 class, 650 nm, under 5 mW) on
+    one digital pin. False when the build's light is not a laser."""
+    if not sub["params"].get("laser"):
+        return False
+    p = size_simple(ctx, sub, "laser module", "ky-008 laser module 650nm 5v", "led", {"type": "gpio", "n": 1, "logic_v": 5},
+                    "a red dot laser module (650 nm, class 3R or less): the beam or the dot", inside=False,
+                    alt=["650nm red laser diode module 5v", "laser transmitter module 5v"],
+                    reqs=[LV.words_req("product", ["laser"], "a laser diode module, not a pointer pen or a level")])
+    if p:
+        sub["numbers"]["laser"] = True
+        if sub["loads"]:
+            sub["loads"][-1].update({"rail_v": 5, "active_ma": K.spec(p, "active_ma") or 30})
+    return True
+
+
 def size_illumination(ctx: Ctx, sub: dict) -> None:
+    if laser_light(ctx, sub):
+        return
     if not sub["params"].get("count") and grow_light(ctx, sub):
         return
     task = None if sub["params"].get("count") else task_light_leds(ctx)
@@ -1346,6 +1365,14 @@ def size_display(ctx: Ctx, sub: dict) -> None:
 
 
 def size_alert(ctx: Ctx, sub: dict) -> None:
+    # an active buzzer has its own oscillator: one fixed note. A build that plays notes (a theremin, a melody) needs
+    # a passive one, which sounds the frequency the pin drives it at
+    if re.search(r"\btheremin\b|\bplays? (?:a )?(?:tones?|notes?|pitch|melod\w*|songs?|tunes?)\b|\bmelod\w*|\bpiano\b",
+                 ctx.spec.request.lower()):
+        size_simple(ctx, sub, "buzzer", "passive buzzer module", "audio", {"type": "gpio", "n": 1, "logic_v": 3.3},
+                    "plays the notes (a passive buzzer sounds the frequency it is driven at)", inside=True,
+                    alt=["passive piezo buzzer 5v"], reqs=[LV.words_req("has", ["passive"], "plays any pitch")])
+        return
     size_simple(ctx, sub, "buzzer", "active buzzer module 3.3v", "audio", {"type": "gpio", "n": 1, "logic_v": 3.3},
                 "sounds the alert", inside=True, alt=["5v active buzzer"])
 
