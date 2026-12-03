@@ -47,6 +47,9 @@ class Stream(unittest.TestCase):
         self.assertIn("if (!tokenOk(req)) return refuse(req);", ino)
         self.assertNotIn("WebServer.h", ino)                    # one server on port 80, not two
         self.assertNotIn("Wire.begin();", ino)                   # GPIO 21/22 are the camera's on this board
+        self.assertEqual(ino.count("const char* SSID"), 1)       # the stream's WiFi, not a second uploader's
+        self.assertEqual(ino.count("const char* PASS"), 1)
+        self.assertNotIn("HTTPClient", ino)
 
     def test_a_camera_doorbell_rings_and_streams(self):
         ino = self.run_one("a smart doorbell with a camera")
