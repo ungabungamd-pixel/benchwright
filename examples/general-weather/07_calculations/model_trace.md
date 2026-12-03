@@ -16,35 +16,35 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
-- **Came back:** { "features": [ "wifi", "logging", "battery", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging", "logging…
+- **Came back:** { "features": [ "wifi", "battery", "logging", "battery", "logging", "logging" ], "requirements": [ { "kind": "interval_s", "value": 300, "words": "5 minutes" }, { "kind": "runtime_h", "value": 168, "words": "a week" } ]…
 - **Harness:** checked where it is used
 
 ## 2. breakdown: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Stated requirements: Reading interval <= 300 s; Battery runtime >= 168 h Features asked for: ba…
-- **Came back:** { "subassemblies": [ { "block": "structure", "name": "chassis", "purpose": "holds the sensors and electronics together to protect them from the elements." }, { "block": "sensing", "name": "sensor_pack", "purpose": "meas…
+- **Came back:** { "subassemblies": [ { "block": "structure", "name": "housing", "purpose": "holds the sensors and electronics together while protecting them from the elements." }, { "block": "sensing", "name": "sensor_pack", "purpose":…
 - **Harness:** checked where it is used
 
 ## 3. args_sensing: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Sub-assembly: sensors (measures what the request names) Tool: size_sensing. Arguments: measures…
-- **Came back:** {"args": [{"name": "measures", "source": "estimate", "value": ["temperature", "humidity", "pressure"],"words": "requested by user"}]}
+- **Came back:** {"args": [{"name": "measures", "source": "request", "value": ["temperature", "humidity", "pressure"],"words": "temperature, humidity, pressure"}]}
 - **Harness:** checked where it is used
 
 ## 4. args_structure: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Sub-assembly: frame or structure (carries the loads and holds the other parts where they work) …
-- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "fits typical weather station housing"}, {"name": "load_kg", "source": "estimate", "value": 2, "words": "weight of sensor electronics and fram…
+- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "standard height for a weather station to allow sensor placement and airflow"}, {"name": "load_kg", "source": "estimate", "value": 2, "words":…
 - **Harness:** checked where it is used
 
 ## 5. args_power: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Sub-assembly: power (supplies every rail for as long as the request asks) Tool: size_power. Arg…
-- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.05, "words": "logging every 5 minutes implies low average activity"}, {"name": "runtime_h", "source": "request", "value": 168, "words": "a week"}]}
+- **Came back:** {"args": [{"name": "duty", "source": "estimate", "value": 0.05, "words": "logging every 5 minutes implies low duty cycle"}, {"name": "runtime_h", "source": "request", "value": 168, "words": "a week"}]}
 - **Harness:** checked where it is used
 
 ## 6. parts_functions: general → replay of Qwen3.5-4B-GGUF
@@ -57,7 +57,7 @@ Mode **replay**.
 ## 7. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Parts inside: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon), AITRIP…
+- **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Parts inside: AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost Step up Co…
 - **Came back:** { "lid": "screws", "material": "petg", "mount": "none", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 
@@ -65,5 +65,5 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
-- **Came back:** { "issues": [ "The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue box, making assembly impossible.", "The blue box appears to be a simple enclosure with no…
+- **Came back:** { "issues": [ "The white cylindrical housing has no visible mounting points or structural integrity; it appears to be a stack of flat rings with no way to be assembled securely.", "The blue electronics enclosure is comp…
 - **Harness:** checked where it is used
