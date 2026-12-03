@@ -37,7 +37,7 @@
    "parts": "pass",
    "fit": "not run",
    "electrical": "not run",
-   "mechanical": "not run",
+   "mechanical": "pass",
    "firmware": "not run",
    "record": "not run"
   },
@@ -225,6 +225,36 @@
      "source": "https://www.diymore.cc/products/diymore-mg996r-metal-gear-high-speed-torque-servo-motor-digital-servo-55g-for-rc-helicopter-airplane-car-boat-robot-controls?variant=14873834553402&_gsid=UG94Sn5K44k7&utm_source=shopify&utm_medium=catalog",
      "part": "MG996R 55g Metal Gear Torque Digital Servo 15KG (DIYMORE (Shop))"
     }
+   ],
+   "mechanical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-GRIPPER_MOUNT: printed gripper mount with the servo's cradle: 67.5 x 49.7 x 22.8 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-GRIPPER_MOUNT: printed gripper mount with the servo's cradle: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-GRIPPER_MOUNT: printed gripper mount with the servo's cradle: thinnest measured wall 3.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-CAD-GRIP: gripper: drawn",
+     "source": "review.py",
+     "part": null
+    }
    ]
   },
   "radio control link": {
@@ -278,7 +308,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REQ-BUDGET Total cost: 377.37 against <= 500 USD",
+     "detail": "REQ-BUDGET Total cost: 378.21 against <= 500 USD",
      "source": "the whole bill of materials",
      "part": null
     },
@@ -333,6 +363,48 @@
     }
    ],
    "mechanical": [
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-JAW_MOVING: printed jaw on the servo horn: 12 x 16 x 51 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-JAW_MOVING: printed jaw on the servo horn: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-JAW_MOVING: printed jaw on the servo horn: thinnest measured wall 1.81 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-BED-JAW_FIXED: printed fixed jaw, screwed to the mount: 8 x 68.7 x 49 mm, fits on a 220 x 220 x 250 mm bed",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-SOLID-JAW_FIXED: printed fixed jaw, screwed to the mount: 1 solid, valid B-rep",
+     "source": "review.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "REV-WALL-JAW_FIXED: printed fixed jaw, screwed to the mount: thinnest measured wall 4.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "source": "review.py",
+     "part": null
+    },
     {
      "ok": true,
      "severity": "info",

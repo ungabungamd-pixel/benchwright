@@ -186,6 +186,7 @@ def check(ctx, info: dict, subs: list[dict]) -> None:
         gap = (plat["bore_mm"] - sd) / 2
         d.check("REV-SHAFT", 0.05 <= gap <= 0.3, f"platter bore {plat['bore_mm']:.2f} mm on a {sd:g} mm shaft: "
                 f"{gap:.2f} mm per side (FDM slip fit 0.10-0.20 mm, cadforge profile)", "review")
+    mechanisms_drawn(ctx, info, subs)
     frame = next((p for p in info["parts"] if p["name"] == "frame" and "slot_w_mm" in p), None)
     if frame:
         d.check("REV-SLOT", frame["slot_w_mm"] >= frame["band_w_mm"] + 0.5,
@@ -193,6 +194,36 @@ def check(ctx, info: dict, subs: list[dict]) -> None:
         d.check("REV-GAP", frame["gap_mm"] >= 4 * (ctx.spec.value("ammo_mm") or 9.5),
                 f"fork gap {frame['gap_mm']:g} mm against 4 x the shot ({4 * (ctx.spec.value('ammo_mm') or 9.5):g} mm)",
                 "review")
+
+
+# blocks whose working part is something printed or built that holds and moves the bought parts: a design that has
+# one of these but draws nothing for it is a list of parts, not a build. 'fail' stops verification; 'warn' names it
+UNDRAWN = {
+    "arm": ("the arm's links and the brackets that hold each joint servo", "fail"),
+    "positioner": ("the bracket that holds the servo and the part it turns (a pan-tilt yoke, a flap, a latch)", "fail"),
+    "conveyor": ("the belt frame, its rollers and the motor mount", "fail"),
+    "linear_actuator": ("the mounts at both ends of the actuator and the part it pushes", "warn"),
+    "blinds": ("the roller tube, its end brackets and the motor coupling", "fail"),
+    "grip": ("the gripper's jaws and the servo mount", "fail"),
+}
+
+
+def mechanisms_drawn(ctx, info: dict, subs: list[dict]) -> None:
+    """REV-CAD-<block>: every block in UNDRAWN has at least one printed or placed part drawn for it; otherwise the
+    build has bought parts with nothing designed to hold or move them, and the design says so."""
+    d = ctx.design
+    drawn = {p.get("sub") for p in info.get("parts", [])} | {b.get("sub") for b in info.get("placed", [])}
+    generic = [p["title"] for p in info.get("parts", []) if p.get("title") == "printed base plate"]
+    for s in subs:
+        if s["block"] not in UNDRAWN:
+            continue
+        what, sev = UNDRAWN[s["block"]]
+        ok = s["name"] in drawn
+        d.check(f"REV-CAD-{s['block'].upper()}", ok,
+                f"{s['name']}: " + ("drawn" if ok else f"{what} are not designed; the CAD has "
+                                    + ("only a flat placeholder base plate" if generic else "no part for it")
+                                    + ", so these must be designed by hand before building"),
+                "review", **({"severity": "warn"} if sev == "warn" and not ok else {}))
 
 
 def render(info: dict, out: Path) -> dict:

@@ -24,7 +24,7 @@ Read from each part's own data; 'family' or 'not stated' means check that field 
 | 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon) | - | - | 20 V | no | interface: not stated, supply: part |
 | Delrin V-Wheel (Aus3D (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
 | Aluminium Spacers (Aus3D (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
-| G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
+| 3D Printer Belt 5 Meters/ 16.4 Ft Length 2GT 6mm Timing Belt 2mm Pitch 6mm Width Rubber Fiberglass Reinforced (Amazon) | - | - | not stated | ? | interface: not stated, supply: not stated |
 | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
 | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) | - | - | not stated | ? | interface: not stated, supply: not stated |
 | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | gpio | signal | not stated | ? | interface: part (name), supply: not needed (passive) |

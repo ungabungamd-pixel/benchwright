@@ -4,7 +4,7 @@ Request: *a motorized camera slider with 60 cm travel for a 1.5 kg camera*
 
 ## What came out
 
-- Cost: $106.15, the cheapest design found that does the job (no budget given)
+- Cost: $108.53, the cheapest design found that does the job (no budget given)
 - Requirements: 5 of 5 met
 - Checks: 33 of 36 pass
 - Calculations: 10 engcalc calculations
@@ -31,7 +31,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Form_factor_%28mobile_p
 | linear axis | rail | 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon) | guides the carriage straight | 696 mm of rail guides the carriage |
 | linear axis | carriage wheels | Delrin V-Wheel (Aus3D (Shop)) |  | the carriage rolls on four wheels; shipping not stated by the shop: added at checkout |
 | linear axis | eccentric spacers | Aluminium Spacers (Aus3D (Shop)) |  | two wheels on eccentrics take up the play; shipping not stated by the shop: added at checkout |
-| linear axis | belt | G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (Shop)) |  | closed loop round the pulley and the idler; shipping not stated by the shop: added at checkout |
+| linear axis | belt | 3D Printer Belt 5 Meters/ 16.4 Ft Length 2GT 6mm Timing Belt 2mm Pitch 6mm Width Rubber Fiberglass Reinforced (Amazon) |  | closed loop round the pulley and the idler |
 | linear axis | pulley | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) |  | 20 teeth on the motor shaft; shipping not stated by the shop: added at checkout |
 | linear axis | idler | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) |  | returns the belt at the far end; shipping not stated by the shop: added at checkout |
 | controls | buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)) | one per action | 2 push buttons |

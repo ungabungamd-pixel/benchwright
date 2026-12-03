@@ -255,7 +255,11 @@ A block is one function a build can have. It takes up to three edits:
    (part picker), and records the result with `ctx.design.check(...)`. A block whose tool arguments the planner may
    fill also gets an entry in `PARAMS` in `params.py` (unit, bounds, default, meaning).
 3. **The geometry**, only if it needs a printed shape: a generator in `benchwright/design/general/housing.py` and a
-   branch for its shape name in `build`.
+   branch for its shape name in `build`. Mechanisms (a pan-tilt, a bank of levers, an arm's links, a gripper's jaws, a
+   conveyor's rails and rollers, a blind's motor bracket) are drawn in `mechanisms.py` around each servo's or gear
+   motor's own size; every printed part must stay a single solid and clear every bought part by `CLEAR`, which the
+   review's interference check holds it to. If the block's working parts must be printed, add it to `UNDRAWN` in
+   `review.py` so a design without them fails `REV-CAD-<BLOCK>`.
 
 The block is then in the planner's schema (the breakdown's `block` enum is `sorted(BLOCKS)`), in the rule breakdown
 whenever its trigger words appear, and in the report's traceability table as a `FUNC-...` row.
