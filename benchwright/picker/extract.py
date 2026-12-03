@@ -105,7 +105,21 @@ SPECS: dict[str, tuple[str, list]] = {
     # "1/4PCS" and "2/4 pcs" are a choice of pack sizes, not a pack: the option the listing sells states it
     "pack_qty": ("1", [(r"(?<![\d./])(\d{1,3})(?:\s*|-)(?:pcs|pc|pieces|pack|count|ct)\b(?!\s*/)", 1, "title"),
                        (r"\bpack of\s*(\d{1,3})\b", 1, "title"), (r"\bset of\s*(\d{1,3})\b", 1, "title"),
+                       # propellers sold as a set of both rotations: "2CW+2CCW" is four, "4 pairs" is eight
+                       (r"(?<![\d.])(\d{1,2})\s*cw\s*\+\s*\1\s*ccw\b", 2, "title"),
+                       (r"(?<![\d.])(\d{1,2})\s*pairs?\b", 2, "title"),
                        (r"(?<![\d.])(\d{1,2})\s*x\s*(?=[a-z])", 1, "title")]),
+    # an FPV camera's body width (the standard sizes: nano 14 mm, micro 19 mm, mini 21 mm, full 28 mm) and the
+    # widest camera a frame's camera mount takes ("Camera Mounting Hole Spacing: 19mm-20mm", "Camera mounting up to
+    # 20x20mm", "FPV Camera width: 14mm")
+    "camera_width_mm": ("mm", [(r"\b(?:nano|micro|mini|full)[\s-]*(?:size[d]?)?\s*\(?\s*(1[2-9]|2\d)(?:\.\d)?\s*mm", 1),
+                               (r"(?<![\d.])(1[2-9]|2\d)(?:\.\d)?\s*mm\s*\(?\s*(?:nano|micro|mini|full)\b", 1),
+                               (r"camera\s*(?:width|size)\s*[:=\s]\s*(1[2-9]|2\d)(?:\.\d)?\s*mm", 1),
+                               (r"(?:size|dimensions?)\s*[:=\s]\s*(1[2-9]|2\d)(?:\.\d)?\s*(?:mm)?\s*[x*×]\s*"
+                                r"(?:1[2-9]|2\d)", 1)]),
+    "camera_mount_mm": ("mm", [(r"camera\s*mount(?:ing)?(?:\s*hole)?(?:\s*spacing|\s*width|\s*size)?\s*[:=]?\s*"
+                                r"(?:up to\s*)?(?:\d\d(?:\.\d)?\s*(?:mm)?\s*[-~–]\s*)?(\d\d(?:\.\d)?)\s*(?:mm|x|\*)", 1),
+                               (r"fpv\s*camera\s*width\s*[:=\s]\s*(\d\d(?:\.\d)?)\s*mm", 1)]),
     "range_m": ("m", [(r"range\s*[:=\s]\s*(?:up to\s*)?" + N + r"\s*(?:m\b|meters?|metres?)", 1),
                       (r"range\s*[:=\s]\s*(?:up to\s*)?" + N + r"\s*km\b", 1000)]),
     "frequency_mhz": ("MHz", [(N + r"\s*ghz\b", 1000), (N + r"\s*mhz\b", 1)]),

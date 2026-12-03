@@ -3,10 +3,31 @@
  "default": "analog",
  "default_why": "analog is the cheapest, and every analog camera, transmitter and pair of goggles work together on the 5.8 GHz raceband channels, whoever makes them",
  "systems": {
-  "analog": {"words": "\\banalog(?:ue)?\\b", "combined": false, "band": "5.8ghz"},
-  "dji": {"words": "\\bdji\\b|\\bo[34]\\b|air\\s*unit|\\bvista\\b", "combined": true, "band": "5.8ghz"},
-  "walksnail": {"words": "walksnail|\\bavatar\\b", "combined": true, "band": "5.8ghz"},
-  "hdzero": {"words": "hdzero", "combined": false, "band": "5.8ghz"}
+  "analog": {
+   "words": "\\banalog(?:ue)?\\b",
+   "combined": false,
+   "band": "5.8ghz"
+  },
+  "dji": {
+   "words": "\\bdji\\b|\\bo[34]\\b|air\\s*unit|\\bvista\\b",
+   "combined": true,
+   "band": "5.8ghz"
+  },
+  "walksnail": {
+   "words": "walksnail|\\bavatar\\b",
+   "combined": true,
+   "band": "5.8ghz"
+  },
+  "hdzero": {
+   "words": "hdzero",
+   "combined": false,
+   "band": "5.8ghz"
+  }
  },
- "vtx_power": "the video transmitter is wired to the flight controller's battery (VBAT) pad when its input range covers the flight pack, else to its 5 V pad when it takes 5 V (Betaflight wiring guides: VTX power)"
+ "vtx_power": "the video transmitter is wired to the flight controller's battery (VBAT) pad when its input range covers the flight pack, else to its 5 V pad when it takes 5 V (Betaflight wiring guides: VTX power)",
+ "vtx_power_mw_min": {
+  "value": 200,
+  "why": "assumed: flying outdoors past a hundred metres or so needs 200 mW or more; 25 mW is the level for racing beside other pilots and for tiny indoor builds",
+  "except_words": "\\bwhoops?\\b|\\bindoors?\\b|\\btiny\\b|\\b1s\\b|\\bmicro\\b"
+ }
 }

@@ -265,6 +265,41 @@ class Choice(Isolated):
         self.assertAlmostEqual(pk.total, 110.99)
 
 
+class FpvSpecs(unittest.TestCase):
+    """A propeller set of both rotations counts every propeller; an FPV camera's width and a frame's camera mount
+    are read so the camera is checked against the frame."""
+
+    def read(self, title, desc=""):
+        return X.read(Listing(shop="", url="", title=title, fields={"Description": desc} if desc else {}))
+
+    def test_propeller_sets(self):
+        self.assertEqual(self.read("HQ Durable Prop T5X3 Grey (2CW+2CCW) Poly Carbonate")["pack_qty"].v, 4)
+        self.assertEqual(self.read("51433 tri-blade propeller 4 pairs")["pack_qty"].v, 8)
+
+    def test_camera_width(self):
+        self.assertEqual(self.read("Phoenix 2 Micro 19mm FPV camera")["camera_width_mm"].v, 19)
+        self.assertEqual(self.read("FPV camera", "Micro (19mm) size, 1200TVL")["camera_width_mm"].v, 19)
+        self.assertIsNone(self.read("Tiny Camera 1.45g Analog FPV Camera 1200TVL").get("camera_width_mm"))
+
+    def test_frame_camera_mount(self):
+        self.assertEqual(self.read("5 inch frame kit", "Camera Mounting Hole Spacing: 19mm-20mm\n")
+                         ["camera_mount_mm"].v, 20)
+        self.assertEqual(self.read("3 inch frame", "Camera mounting\nUp to 20x20mm")["camera_mount_mm"].v, 20)
+
+    def test_vtx_power(self):
+        self.assertEqual(self.read("Air VTX 5.8GHz 48CH 25mW Analog Video Transmitter")["tx_power_mw"].v, 25)
+
+    def test_switchable_power_is_a_setting_not_a_variant(self):
+        from benchwright.picker.pick import evaluate
+        L_ = Listing(shop="", url="u", title="FX3 5.8GHz 25mW/200mW/400mW/600mW Switchable Mini VTX")
+        rs = ReqSet("video transmitter", "vtx", [Req("tx_power_mw", ">=", 200, "mW")])
+        row = evaluate(rs, L_, X.read(L_), None)[0]
+        self.assertTrue(row["ok"])
+        self.assertFalse(row["chooses"])
+        self.assertEqual(row["num"], 600)
+        self.assertTrue(row["value"].startswith("up to 600"))
+
+
 class SameProduct(Isolated):
     def test_missing_spec_proved_by_another_listing(self):
         rs = ReqSet("motor", "xing2 2207", [Req("kv", "between", [1700, 1800]),
