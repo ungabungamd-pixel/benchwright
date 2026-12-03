@@ -1,6 +1,6 @@
 # Design review: a 3D scanner for small objects
 
-**Status: verified.** 6 of 6 requirements met; cost to build $104.47.
+**Status: verified.** 6 of 6 requirements met; cost to build $107.03.
 
 ## Sign-off
 
@@ -44,7 +44,7 @@ Sized for: platter mm 130; load kg 1; inertia kgm2 0.00235051; torque need ncm 0
 |---|---|---|
 | motor | STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degre | holding torque ncm 17.0; step deg 1.8; 8.5 N*cm at speed (0.5 x holding) against 0.295; 1.8 deg full step / 16 |
 | motor driver | DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepSti | current a cont 0.75, 1.5, 2.2; drives stepper; 0.75 A against 0.70 A (0.7 x the motor's 1 A); current_a_cont: choose the 0.75 option (listed: 0.75, 1.5, 2.2) |
-| bearing | 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)) | od mm 26.0; static load 1960 N against 33 N (3 x the load); OD 26.0 mm for a 130 mm platter |
+| bearing | 6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simpl | od mm 26.0; static load 1960 N against 33 N (3 x the load); OD 26.0 mm for a 130 mm platter |
 
 Stages: sizing pass, parts pass, electrical pass.
 
@@ -118,6 +118,8 @@ Stages: no check applies to it on its own (its printed parts are checked with th
 ### laser_sensor (sensing)
 
 measures the distance to the object's surface to calculate depth for each pixel.
+
+Sized for: sensors each 1.
 
 | Part | Bought | Proof |
 |---|---|---|

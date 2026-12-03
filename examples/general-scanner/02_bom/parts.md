@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$104.47**. Cost to run it (things you need to use it, skip any you already own): **$13.98**.
+Cost to build: **$107.03**. Cost to run it (things you need to use it, skip any you already own): **$13.98**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -37,13 +37,13 @@ Every part below is a specific product read from the shop on the date shown. Eac
 - **Shipping:** not stated by the shop; added at checkout
 - **Choose:** the 0.75 continuous current option on the page
 
-### Bearing: 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8
+### Bearing: 6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm
 
 - **What it does:** Carries the load and lets it turn smoothly. Here: carries the platter's weight.
-- **Buy:** 1 x $0.98 at PGN (Shop), price read 2026-12-01: [product page](https://pgnbearings.com/products/6000-zz-ball-bearing?variant=20475718172785&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog) · [checkout](https://pgnbearings.com/buy/20475718172785:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=5zLV8uy3hb44&_gsid=5zLV8uy3hb44&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $3.54 at Simply Bearings Ltd (Shop), price read 2026-12-01: [product page](https://www.simplybearings.co.uk/products/6000-2z-eu?variant=52058786824533&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.simplybearings.co.uk/buy/52058786824533:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=5zLV8uy3hb44&_gsid=5zLV8uy3hb44&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Checked: static load 1960 N against 33 N (3 x the load)
-  - Outside diameter: **26 mm** (stated in the title, on [another listing of the same product](https://smallparts.com.au/products/10-26-8-bearings-ball-chrome-steel-bearing-6000zzeco?variant=47587960914216&_gsid=cTEwzxsCUpve&utm_source=shopify&utm_medium=catalog))
+  - Outside diameter: **26 mm** (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
 ### LEDs: 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic…

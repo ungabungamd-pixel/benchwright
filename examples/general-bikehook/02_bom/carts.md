@@ -4,4 +4,4 @@ The shop page each price was read from. Benchwright does not sign in or buy: ope
 
 | Part | Qty | Price | Page |
 |---|---|---|---|
-| Centerline #8 x 1" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590) | 1 | $11.99 | https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack |
+| #8 x 1-1/2" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop)) | 2 | $0.11 | https://www.usboltkits.com/products/8-x-1-1-2-flat-head-phil-wood-screw-zinc?variant=46100308295926&_gsid=BnLshdHx9xsV&utm_source=shopify&utm_medium=catalog |

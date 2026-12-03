@@ -48,6 +48,7 @@ Every stated requirement is a must-pass rule.
 
 ## Key numbers
 
+- **sensors**: sensors_each = 1
 - **controller**: pins_needed = 2, adc_needed = 0, wifi = True, ble = False, controller = ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon), logic_v = 3.3
 - **power**: peak_w = 0.605, duty = 0.01333, avg_ma = 3.467, runtime_h = 230.8
 

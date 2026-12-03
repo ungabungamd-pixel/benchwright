@@ -92,7 +92,7 @@ and the vision review; and the report, build book, wiring and firmware. Every ca
 (`--quiet` hides them). It ends with a line like:
 
 ```
-DONE: 61 engcalc calculations, $16.44, every stated requirement met
+DONE: 62 engcalc calculations, $4.67, every stated requirement met
 ```
 
 That one is from `--offline`, where no model is called and the rules decide every step. It is a good first run if

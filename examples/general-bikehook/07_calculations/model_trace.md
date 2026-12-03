@@ -23,14 +23,14 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a wall-mounted bike hook that holds a 15 kg bike Stated requirements: Load it carries or holds >= 15 kg Features asked for: wall
-- **Came back:** { "subassemblies": [ { "block": "structure", "name": "hook_arm", "purpose": "carries the 15 kg bike load and holds it in place." }, { "block": "fixings", "name": "wall_mount", "purpose": "fastens the hook assembly to th…
+- **Came back:** { "subassemblies": [ { "block": "structure", "name": "hook_mount", "purpose": "carries the 15 kg load and holds the hook where it works on the wall." }, { "block": "fixings", "name": "wall_anchors", "purpose": "fastens …
 - **Harness:** checked where it is used
 
 ## 3. args_structure: general → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
 - **Sent:** Request: a wall-mounted bike hook that holds a 15 kg bike Sub-assembly: frame or structure (carries the loads and holds the other parts where they work) Tool: size_structure. Arguments: height_mm (mm, 10 to 250): height…
-- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 150, "words": "standard wall hook height"}, {"name": "load_kg", "source": "request", "value": 15, "words": "15 kg bike specified"}, {"name": "reach_mm", "so…
+- **Came back:** {"args": [{"name": "height_mm", "source": "estimate", "value": 200, "words": "standard wall mount height for bike hooks"}, {"name": "load_kg", "source": "request", "value": 15, "words": "request specifies a 15 kg bike"}…
 - **Harness:** checked where it is used
 
 ## 4. parts_functions: general → replay of Qwen3.5-4B-GGUF
@@ -51,5 +51,5 @@ Mode **replay**.
 
 - **Lemonade:** n/a
 - **Sent:** Project: a wall-mounted bike hook that holds a 15 kg bike
-- **Came back:** { "issues": [ "The vertical support is extremely thin and lacks sufficient depth or bracing to support the 15 kg load without bending or snapping.", "The mounting bracket has no visible attachment points or holes for sc…
+- **Came back:** { "issues": [ "The vertical support beam is extremely thin relative to the load it must bear (15 kg bike), making it highly prone to bending or snapping under stress.", "The horizontal mounting arm has no visible suppor…
 - **Harness:** checked where it is used

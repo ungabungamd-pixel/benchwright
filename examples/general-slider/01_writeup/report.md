@@ -54,7 +54,7 @@ Every stated requirement is a must-pass rule.
 
 ## Key numbers
 
-- **linear axis**: travel_mm = 600, load_kg = 1.5, force_n = 1.296, speed_mps = 0.05, torque_need_sf_ncm = 1.833, motor_rpm = 75, vertical = False, resolution_mm = 0.0125, steps_per_mm = 80, rail_len_mm = 696
+- **linear axis**: axes = 1, travel_mm = 600, load_kg = 1.5, force_n = 1.296, speed_mps = 0.05, torque_need_sf_ncm = 1.833, motor_rpm = 75, vertical = False, resolution_mm = 0.0125, steps_per_mm = 80
 - **controller**: pins_needed = 5, adc_needed = 0, wifi = False, ble = False, controller = UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)), logic_v = 5
 - **power**: peak_w = 18.28, supply_draw_a = 1.532
 

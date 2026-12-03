@@ -49,9 +49,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "wood screws: Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, (standard stock)",
-     "source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
-     "part": null
+     "detail": "wood screws: #8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop)): 2 of 2 requirements proved by the listing",
+     "source": "https://www.usboltkits.com/products/8-x-1-1-2-flat-head-phil-wood-screw-zinc?variant=46100308295926&_gsid=BnLshdHx9xsV&utm_source=shopify&utm_medium=catalog",
+     "part": "#8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop))"
     }
    ]
   },
@@ -83,7 +83,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-FIXINGS: Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 227 N it takes",
+     "detail": "SEL-FIXINGS: #8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop)): 0.65 in of thread in the stud, so the top screw holds 237 N in withdrawal against the 227 N it takes",
      "source": "sizer",
      "part": null
     }
@@ -120,7 +120,7 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "REV-VISION: vision model scored the renders 2/10: The vertical support is extremely thin and lacks sufficient depth or bracing to support the 15 kg load without bending or snapping.; The mounting bracket has no visible attachment points or holes for screws or bolts, making it impossible to secure to a wall.; The geometry of the bracket appears to be a single continuous piece with no separation between the vertical post and the horizontal arm, which could lead to str; There are no safety margins or overhangs; the bike would likely extend beyond the bracket's edge, risking the bike falling off.; The overall proportions are unrealistic for a functional load-bearing structure; the vertical post is too tall and narrow relative to the load it must carry.",
+     "detail": "REV-VISION: vision model scored the renders 2/10: The vertical support beam is extremely thin relative to the load it must bear (15 kg bike), making it highly prone to bending or snapping under stress.; The horizontal mounting arm has no visible support structure or reinforcement, creating a large unsupported span that will likely sag or break.; The junction where the arm meets the vertical beam appears to be a simple fillet without any mechanical locking or bracing, which is insufficient for a heavy lo; The overall proportions are unbalanced; the arm is too long and narrow compared to the thickness of the vertical post, violating basic engineering principles fo; There are no mounting holes or attachment points visible on the vertical post, making it unclear how this single piece will be securely fixed to the wall.",
      "source": "review.py",
      "part": null
     }

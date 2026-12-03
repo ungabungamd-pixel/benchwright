@@ -786,7 +786,7 @@ Example: `{"request": "a wall-mounted bike hook that holds a 15 kg bike"}`
   "intent": "design",
   "built": true,
   "run": "$BENCHWRIGHT_RUNS/20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15",
-  "cost_usd": 16.44,
+  "cost_usd": 4.67,
   "requirements": [
     {"id": "REQ-LOAD", "label": "Load it carries or holds", "rule": ">= 15 kg", "want": null, "measured": 15.0,
      "ok": true, "gap": null},
@@ -844,9 +844,10 @@ seven assumptions):
   "parts": {
     "frame or structure": [],
     "wall fixings": [
-      {"role": "wood screws", "id": "screw-wood-8x1-rockler-100",
-       "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
-       "qty": 1, "unit_price": 11.99, "why": "two into the stud"}
+      {"role": "wood screws", "id": "pick-us-bolt-kits-shop-8-x-1-1-2-flat-head-phillips-wood-screw-zi",
+       "name": "#8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop))",
+       "qty": 2, "unit_price": 0.11,
+       "why": "two into the stud, through 5 mm of plate and 12.5 mm of drywall; #8 x 1-1/2 in"}
     ]
   },
   "requirements": [
@@ -901,7 +902,7 @@ Example: `{"run": "20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15"}` r
    "message": "hook arm: 40 x 20 mm section, 7.7 MPa at 20.59 N*m against 7.8 MPa (39 MPa / 5)",
    "stage": "housing", "severity": "info", "value": null, "limit": null},
   {"id": "SEL-FIXINGS", "ok": true,
-   "message": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 223 N it takes",
+   "message": "#8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop)): 0.65 in of thread in the stud, so the top screw holds 237 N in withdrawal against the 223 N it takes",
    "stage": "selection", "severity": "info", "value": null, "limit": null}
 ]
 ```
@@ -940,16 +941,16 @@ Example: `{"run": "20261201-000051-a-wall-mounted-bike-hook-that-holds-a-15"}`:
 ```json
 {
   "bom": [
-    {"ref": "wood screws",
-     "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
-     "qty": 1, "unit_price": 11.99, "mass_g": 0.0,
-     "source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
-     "kind": "hardware", "note": "two into the stud", "total": 11.99},
+    {"ref": "wood screws", "name": "#8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop))",
+     "qty": 2, "unit_price": 0.11, "mass_g": 0.0,
+     "source": "https://www.usboltkits.com/products/8-x-1-1-2-flat-head-phil-wood-screw-zinc",
+     "kind": "buy", "note": "two into the stud, through 5 mm of plate and 12.5 mm of drywall; #8 x 1-1/2 in",
+     "total": 0.22},
     {"ref": "bracket", "name": "printed wall hook (print on its side) (PLA, 185 g)", "qty": 1, "unit_price": 4.45,
      "mass_g": 185.4, "source": "printed: filament mass x the stock filament price", "kind": "print",
      "note": "100 % infill", "total": 4.45}
   ],
-  "cost_usd": 16.44,
+  "cost_usd": 4.67,
   "mass_g": null
 }
 ```

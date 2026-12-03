@@ -42,10 +42,10 @@
    },
    {
     "role": "bearing",
-    "id": "live-pgn-shop-6000-zz-ball-bearing-c3-clearance-10x26x8",
-    "name": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))",
+    "id": "live-simply-bearings-ltd-shop-6000zz-budget-metal-shielded-deep-g",
+    "name": "6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop))",
     "qty": 1,
-    "unit_price": 0.98,
+    "unit_price": 3.54,
     "why": "carries the platter's weight"
    }
   ],
@@ -231,7 +231,8 @@
     ],
     "sensing_method": [
      "laser"
-    ]
+    ],
+    "sensors_each": 1
    },
    "start_button": {}
   },
@@ -455,7 +456,7 @@
      "block": "illumination",
      "device": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
      "signal": "signal",
-     "pin": "23",
+     "pin": "18",
      "bus": "GPIO",
      "logic_v": 5.0
     },
@@ -477,7 +478,7 @@
      "block": "user_input",
      "device": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
      "signal": "button 1",
-     "pin": "24",
+     "pin": "23",
      "bus": "GPIO",
      "logic_v": 3.3
     },
@@ -485,7 +486,7 @@
      "block": "user_input",
      "device": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
      "signal": "button 2",
-     "pin": "25",
+     "pin": "24",
      "bus": "GPIO",
      "logic_v": 3.3
     }
@@ -730,6 +731,12 @@
    }
   ],
   "unpriced": [],
+  "firmware_pins": {
+   "rows": 8,
+   "used": 8,
+   "unused": [],
+   "missing": []
+  },
   "fit": [
    {
     "rule": "driver-supply",
@@ -1044,14 +1051,14 @@
   },
   {
    "ref": "bearing",
-   "name": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))",
+   "name": "6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop))",
    "qty": 1,
-   "unit_price": 0.98,
-   "mass_g": 19.05088,
-   "source": "https://pgnbearings.com/products/6000-zz-ball-bearing?variant=20475718172785&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 3.54,
+   "mass_g": 0.0,
+   "source": "https://www.simplybearings.co.uk/products/6000-2z-eu?variant=52058786824533&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "carries the platter's weight",
-   "total": 0.98
+   "total": 3.54
   },
   {
    "ref": "LEDs",
@@ -1252,7 +1259,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 104.47,
+ "cost_usd": 107.03,
  "checks": [
   {
    "id": "SEL-CAMERA-DETAIL",

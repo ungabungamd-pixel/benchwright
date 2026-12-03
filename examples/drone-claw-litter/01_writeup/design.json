@@ -73,10 +73,10 @@
    },
    {
     "role": "speed controller",
-    "id": "pick-nis-tech-store-shop-4-in-1-brushless-esc-3-6s-30-5x30-5-m4-b",
-    "name": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (NIS Tech Store (Shop))",
+    "id": "pick-miot-store-shop-jhemcu-ruibet-45a-4-in-1-brushless-esc-3-6s-",
+    "name": "JHEMCU RuiBet 45A 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (MiOT Store (Shop))",
     "qty": 1,
-    "unit_price": 31.84,
+    "unit_price": 32.41,
     "why": "switches the battery current to each motor at the speed the flight controller asks; shipping not stated by the shop: added at checkout"
    },
    {
@@ -97,21 +97,21 @@
    },
    {
     "role": "battery charger",
-    "id": "pick-isdt-shop-shop-isdt-e625-6-channels-lipo-battery-charger-dis",
-    "name": "ISDT E625 6 Channels Lipo Battery Charger Discharger DC USB C Smart Charger (ISDT Shop (Shop))",
+    "id": "pick-rotor-riot-shop-c6-50w-1-6s-compact-ac-balance-charger",
+    "name": "C6 50W 1-6S Compact AC Balance Charger (Rotor Riot (Shop))",
     "qty": 1,
-    "unit_price": 26.9,
+    "unit_price": 29.74,
     "why": "charges the 6S flight battery (needed to use it); shipping not stated by the shop: added at checkout"
    }
   ],
   "navigation": [
    {
     "role": "GNSS receiver",
-    "id": "pick-robofusion-shop-micoair-m10g-5883-m10-gps-with-compass-qmc58",
-    "name": "MicoAir M10G-5883 M10 GPS with Compass QMC5883L Module (RoboFusion (Shop))",
+    "id": "pick-amazon-micoair-mg-a01-m10-gps-25mm-standard-size-with-compas",
+    "name": "MicoAir MG-A01 M10 GPS 25mm Standard Size with Compass QMC5883L Module (Amazon)",
     "qty": 1,
-    "unit_price": 15.0,
-    "why": "tells the flight controller where it is and which way it points; shipping not stated by the shop: added at checkout"
+    "unit_price": 17.9,
+    "why": "tells the flight controller where it is and which way it points"
    }
   ],
   "gripper": [
@@ -158,7 +158,7 @@
   },
   "subassemblies": {
    "lift": {
-    "auw_g": 1568.2,
+    "auw_g": 1573.2,
     "masses_g": {
      "motor": 586.0,
      "propeller": 36.0,
@@ -167,19 +167,19 @@
      "frame": 293.9,
      "flight controller": 9.0
     },
-    "hover_thrust_n": 5.009,
-    "max_thrust_need_n": 10.018,
+    "hover_thrust_n": 5.007,
+    "max_thrust_need_n": 10.014,
     "full_thrust_n": 13.014,
     "full_current_a": 17.29,
-    "hover_throttle": 0.616,
-    "battery_power_w": 412.6,
+    "hover_throttle": 0.615,
+    "battery_power_w": 412.3,
     "peak_current_a": 73.0,
     "pitch_in": 4.5,
     "kv": 500.0,
     "ct_low": 0.0781,
     "cp_high": 0.047,
-    "sized_for_g": 2043.2,
-    "thrust_to_weight": 2.598,
+    "sized_for_g": 2042.2,
+    "thrust_to_weight": 2.599,
     "flight_time_min": 15.5,
     "peak_c_rate": 12.17,
     "min_wheelbase_mm": 395.1,
@@ -187,7 +187,7 @@
     "propeller_in": 10,
     "cells": 6,
     "pack_voltage_v": 22.200000000000003,
-    "lift_cost_usd": 338.57
+    "lift_cost_usd": 339.14
    },
    "navigation": {},
    "gripper": {
@@ -245,6 +245,13 @@
     "unit": "m",
     "why": "jaw contact 70 mm from the servo axis",
     "source": ""
+   },
+   {
+    "key": "servo_rated_v",
+    "value": 6.0,
+    "unit": "V",
+    "why": "hobby servo listings state stall torque at 6 V (some also at 4.8 or 7.4 V), and a servo's torque scales with its supply voltage; on the 5 V rail it gives 5/6 of the 6 V figure, so the torque a listing must state is the need x 6 / 5",
+    "source": ""
    }
   ],
   "not_grounded": [],
@@ -275,7 +282,7 @@
     "label": "Total cost",
     "words": "500 dollars",
     "rule": "<= 500 USD",
-    "measured": 373.9,
+    "measured": 377.37,
     "unit": "USD",
     "by": "the whole bill of materials",
     "ok": true,
@@ -288,7 +295,7 @@
     "rule": ">= 0.2 kg",
     "measured": 0.2,
     "unit": "kg",
-    "by": "carried in the all-up mass (1568.2 g) at thrust-to-weight 2.598; held by a 5.12 N grip",
+    "by": "carried in the all-up mass (1573.2 g) at thrust-to-weight 2.599; held by a 5.12 N grip",
     "ok": true,
     "source": "rules"
    },
@@ -330,7 +337,7 @@
     "label": "Function: navigation",
     "words": "knows where it is and which way it points",
     "rule": "a part that does it, passing its checks",
-    "measured": "MicoAir M10G-5883 M10 GPS with Compass QMC5883L Module (RoboFusion (Shop))",
+    "measured": "MicoAir MG-A01 M10 GPS 25mm Standard Size with Compass QMC5883L Module (Amazon)",
     "unit": "",
     "by": "navigation",
     "ok": true,
@@ -367,7 +374,7 @@
     "a": "flight battery",
     "b": "speed controller",
     "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
-    "b_part": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC for RC FP (NIS Tech Store (Shop))",
+    "b_part": "JHEMCU RuiBet  45A  4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Ds (MiOT Store (Shop))",
     "a_values": [
      "xt60"
     ],
@@ -399,7 +406,7 @@
     "a": "flight controller",
     "b": "speed controller",
     "a_part": "MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot (RoboFusion (Shop))",
-    "b_part": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC for RC FP (NIS Tech Store (Shop))",
+    "b_part": "JHEMCU RuiBet  45A  4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Ds (MiOT Store (Shop))",
     "a_values": [
      30.5
     ],
@@ -447,7 +454,7 @@
     "a": "flight battery",
     "b": "speed controller",
     "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
-    "b_part": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC for RC FP (NIS Tech Store (Shop))",
+    "b_part": "JHEMCU RuiBet  45A  4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Ds (MiOT Store (Shop))",
     "a_values": [
      6.0
     ],
@@ -463,7 +470,7 @@
     "a": "flight battery",
     "b": "battery charger",
     "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
-    "b_part": "ISDT E625 6 Channels Lipo Battery Charger Discharger DC USB C Smart Ch (ISDT Shop (Shop))",
+    "b_part": "C6 50W 1-6S Compact AC Balance Charger (Rotor Riot (Shop))",
     "a_values": [
      6.0
     ],
@@ -630,14 +637,14 @@
   },
   {
    "ref": "speed controller",
-   "name": "4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (NIS Tech Store (Shop))",
+   "name": "JHEMCU RuiBet 45A 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (MiOT Store (Shop))",
    "qty": 1,
-   "unit_price": 31.84,
+   "unit_price": 32.41,
    "mass_g": 14.5,
-   "source": "https://nis-store.com/products/4-in-1-brushless-esc-3-6s-30-5x30-5-m4-blheli-s-dshot600-esc-for-rc-fpv?variant=60938748428622&_gsid=AHu9foqpWFgN&utm_source=shopify&utm_medium=catalog",
+   "source": "https://miot-store.com/products/jhemcu-ruibet-45a-4-in-1-brushless-esc-3-6s-30-5x30-5-m4-blheli_s-dshot600-esc-for-rc-fpv?variant=53119942328627&_gsid=AHu9foqpWFgN&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "switches the battery current to each motor at the speed the flight controller asks; shipping not stated by the shop: added at checkout",
-   "total": 31.84
+   "total": 32.41
   },
   {
    "ref": "frame",
@@ -663,25 +670,25 @@
   },
   {
    "ref": "battery charger",
-   "name": "ISDT E625 6 Channels Lipo Battery Charger Discharger DC USB C Smart Charger (ISDT Shop (Shop))",
+   "name": "C6 50W 1-6S Compact AC Balance Charger (Rotor Riot (Shop))",
    "qty": 1,
-   "unit_price": 26.9,
+   "unit_price": 29.74,
    "mass_g": 0.0,
-   "source": "https://isdtshop.com/products/isdt-e625-6-channels-lipo-battery-charger-discharger-dc-usb-c-smart-charger-for-rc-batteries-balance-charger-for-lipo-lihv-batteries?variant=45317355896875&_gsid=ETb2rUvGZEyp&utm_source=shopify&utm_medium=catalog",
+   "source": "https://rotorriot.com/products/c6-50w-1-6s-compact-ac-balance-charger?variant=43864004296934&_gsid=ETb2rUvGZEyp&utm_source=shopify&utm_medium=catalog",
    "kind": "run",
    "note": "charges the 6S flight battery (needed to use it); shipping not stated by the shop: added at checkout",
-   "total": 26.9
+   "total": 29.74
   },
   {
    "ref": "GNSS receiver",
-   "name": "MicoAir M10G-5883 M10 GPS with Compass QMC5883L Module (RoboFusion (Shop))",
+   "name": "MicoAir MG-A01 M10 GPS 25mm Standard Size with Compass QMC5883L Module (Amazon)",
    "qty": 1,
-   "unit_price": 15.0,
-   "mass_g": 7.0,
-   "source": "https://robofusion.ca/products/m10g-5883-m10-gps-with-compass-qmc5883l-module-for-fpv-racing-drones-robotics-boats?variant=46251278336319&_gsid=1fw4Sa8RDQq8&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 17.9,
+   "mass_g": 12.0,
+   "source": "https://www.amazon.com/dp/B0DM5WQ283",
    "kind": "buy",
-   "note": "tells the flight controller where it is and which way it points; shipping not stated by the shop: added at checkout",
-   "total": 15.0
+   "note": "tells the flight controller where it is and which way it points",
+   "total": 17.9
   },
   {
    "ref": "gripper servo",
@@ -717,12 +724,12 @@
    "total": 43.0
   }
  ],
- "cost_usd": 373.9,
+ "cost_usd": 377.37,
  "checks": [
   {
    "id": "SEL-LIFT",
    "ok": true,
-   "message": "10 in propellers on 6S: thrust-to-weight 2.598, hover throttle 0.616, flight time 15.5 min, all-up mass 1568.2 g",
+   "message": "10 in propellers on 6S: thrust-to-weight 2.599, hover throttle 0.615, flight time 15.5 min, all-up mass 1573.2 g",
    "stage": "selection",
    "severity": "info",
    "value": null,
