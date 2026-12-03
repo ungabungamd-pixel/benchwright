@@ -13,12 +13,11 @@ wall supply,"12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Suppl
 DC jack,"10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon)",1,5.79,5.79,8.99,buy,https://www.amazon.com/dp/B0FJF32Q87,"the supply plugs in here; Amazon, for one cart: Firgelli Robots (Shop) was $5.29 less (under $10)"
 5 V regulator,"6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon)",1,7.98,7.98,12.0,buy,https://www.amazon.com/dp/B0GHRPDKHW,5 V for the logic from the 12 V supply
 sensor,GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)),1,4.96,4.96,0,buy,https://zpaxo.com/products/gy-530-vl53l0x-tof-laser-ranging-sensor-module-2?variant=54257706533174&_gsid=FR5WVAYD7FwC&utm_source=shopify&utm_medium=catalog,measures distance
-buttons,uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon),1,6.49,6.49,21.0,buy,https://www.amazon.com/dp/B008DGA9UY,2 push buttons; 2 used
 enclosure_box,"printed enclosure box (PETG, 150 g)",1,3.59,3.59,149.8,print,printed: filament mass x the stock filament price,25 % infill
-enclosure_lid,"printed enclosure lid (PETG, 90 g)",1,2.15,2.15,89.7,print,printed: filament mass x the stock filament price,25 % infill
+enclosure_lid,"printed enclosure lid (PETG, 90 g)",1,2.15,2.15,89.8,print,printed: filament mass x the stock filament price,25 % infill
 platter,"printed turntable platter, 130 mm (PETG, 46 g)",1,1.10,1.10,45.8,print,printed: filament mass x the stock filament price,25 % infill
 camera_tower,"printed camera arm and column (PETG, 32 g)",1,0.75,0.75,31.5,print,printed: filament mass x the stock filament price,25 % infill
 M3 HEAT-SET INSERT,"Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255)",1,5.95,5.95,0,hardware,https://www.adafruit.com/product/4255,4 used (lid screw inserts in the box corners); a pack of 50
 M3X8,"M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/1076/specs,4 used (4 lid screws); a pack of 25
 M3X12,"M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/2696/specs,2 used (tower foot to the base); a pack of 25
-,TOTAL,,,107.03,638.8,,,
+,TOTAL,,,100.54,617.9,,,

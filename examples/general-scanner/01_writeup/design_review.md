@@ -1,6 +1,6 @@
 # Design review: a 3D scanner for small objects
 
-**Status: verified.** 6 of 6 requirements met; cost to build $107.03.
+**Status: verified.** 5 of 5 requirements met; cost to build $100.54.
 
 ## Sign-off
 
@@ -74,7 +74,7 @@ Findings:
 
 reads the inputs and drives the outputs; runs the firmware
 
-Sized for: pins needed 8; adc needed 0; camera host csi; controller Raspberry Pi Zero W (My Store (Shop)); logic v 3.3.
+Sized for: pins needed 6; adc needed 0; camera host csi; controller Raspberry Pi Zero W (My Store (Shop)); logic v 3.3.
 
 | Part | Bought | Proof |
 |---|---|---|
@@ -131,16 +131,6 @@ Findings:
 
 - parts: sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
 - parts: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring
-
-### start_button (user input)
-
-lets the user start, stop, or zero the scanning process.
-
-| Part | Bought | Proof |
-|---|---|---|
-| buttons | uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Ama | has tactile |
-
-Stages: parts pass.
 
 ## Values taken without a source in the request or a listing
 

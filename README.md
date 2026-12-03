@@ -584,7 +584,7 @@ Every folder in [examples/](examples/) is a complete package, exactly as a run w
 | Example | Request | Result |
 |---|---|---|
 | [general-slingshot](examples/general-slingshot/) | a slingshot | $15.83: printed frame, latex tube bands, pouch, shot; 60 m/s |
-| [general-scanner](examples/general-scanner/) | a 3D scanner for small objects | $107.03: stepper turntable, Pi Zero W and an 8 MP camera at 0.052 mm per pixel, bought mostly in one Amazon cart |
+| [general-scanner](examples/general-scanner/) | a 3D scanner for small objects | $100.54: stepper turntable, Pi Zero W and an 8 MP camera at 0.052 mm per pixel, bought mostly in one Amazon cart |
 | [general-bikehook](examples/general-bikehook/) | a wall-mounted bike hook that holds a 15 kg bike | $4.44: printed hook, #8 x 1-1/2 in screws long enough to reach the stud, checked for withdrawal |
 | [general-weather](examples/general-weather/) | a WiFi weather station that logs every 5 minutes and runs a week on battery | $52.51: ESP32, BME280, 231 h on a 1000 mAh cell, all in one Amazon cart |
 | [general-slider](examples/general-slider/) | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $106.15: NEMA 17 and TMC2208 belt axis on 2020 rail |
