@@ -101,7 +101,11 @@ def plan(subs: list[dict]) -> dict:
                     reserved = set(i2c) if used_i2c or any(q["type"] == "i2c" for x in subs for q in x["pins"]) else set()
                     while free and free[0] in reserved | (set(spi) if used_spi else set()):
                         free.pop(0)
-                    pin = free.pop(0) if free else None
+                    if bid == "raspberry-pi" and re.search(r"ws28\d\d|sk68\d\d|neopixel", p["device"], re.I) and \
+                            not any(r["pin"] == "18" for r in rows):
+                        pin = "18"                    # addressable LEDs need the Pi's PWM pin (rpi_ws281x: GPIO 18)
+                    else:
+                        pin = free.pop(0) if free else None
                     rows.append({"block": s["block"], "device": p["device"], "signal": sig, "pin": pin or "NO PIN LEFT",
                                  "bus": "PWM" if t == "pwm" else "GPIO", "logic_v": p.get("logic_v")})
     fq = FQBN.get(bid)
@@ -832,8 +836,7 @@ def _pi(subs: list[dict], P: Pins, spec) -> tuple[str, str]:
     one that drives every output and reads every input the wiring sheet lists."""
     by = {s["block"]: s for s in subs}
     if "rotary_axis" in by and "imaging" in by:
-        ins = [P.one(f"IN{i}") for i in range(1, 5)]
-        return "scan.py", _pi_scan(by, ins, spec)
+        return "scan.py", _pi_scan(by, P, spec)
     L = [f'"""Benchwright script for: {_txt(spec.request)}',
          "Runs on the Raspberry Pi. Needs: sudo apt install python3-gpiozero python3-pigpio, then sudo systemctl "
          "enable --now pigpiod",
@@ -846,8 +849,17 @@ def _pi(subs: list[dict], P: Pins, spec) -> tuple[str, str]:
     for block, base in list(SERVO_OUT.items()):
         for k, p in enumerate(P.of(block)):
             servos.append((f"{base}{k + 1}", p))
-    for block, base in list(SWITCH_OUT.items()) + [("fluid_pump", "PUMP"), ("heater", "HEAT"), ("fan", "FAN"),
-                                                   ("illumination", "LIGHT")]:
+    pixel = [r for r in P.rows if r.get("block") == "illumination" and
+             re.search(r"ws28\d\d|sk68\d\d|neopixel|addressable", r["device"], re.I)]
+    if pixel:                                          # addressable LEDs: rpi_ws281x on the PWM pin
+        P.of("illumination")
+        cnt = int(next((s["numbers"]["led_count"] for s in subs if s["numbers"].get("led_count")), 8))
+        L += ["from rpi_ws281x import PixelStrip, Color   # pip install rpi_ws281x; run with sudo",
+              f"LEDS = PixelStrip({cnt}, {pixel[0]['pin']}); LEDS.begin()", "",
+              "def light(level):", "    for i in range(LEDS.numPixels()):",
+              "        LEDS.setPixelColor(i, Color(level, level, level))", "    LEDS.show()", ""]
+    for block, base in list(SWITCH_OUT.items()) + [("fluid_pump", "PUMP"), ("heater", "HEAT"), ("fan", "FAN")] + \
+            ([] if pixel else [("illumination", "LIGHT")]):
         for k, p in enumerate(P.of(block)):
             outs.append((f"{base}{k + 1}", p))
     for block, base in MOTOR_OUT.items():
@@ -873,42 +885,75 @@ def _pi(subs: list[dict], P: Pins, spec) -> tuple[str, str]:
         L.append(f'BUTTONS[{int(bn[3:]) - 1}].when_pressed = lambda: {fn}("{tn}")   # {bn} steps or switches {tn}')
     L += ["", "def command(line):", "    name, _, arg = line.strip().partition(' ')", "    name = name.upper()",
           "    if name in SERVOS:", "        SERVOS[name].angle = max(0, min(180, float(arg or 90)))",
-          "    elif name in OUTS:", "        OUTS[name].value = arg.lower() in ('on', '1', 'open')",
+          "    elif name in OUTS:", "        OUTS[name].value = arg.lower() in ('on', '1', 'open')"]
+    if pixel:
+        L += ["    elif name == 'LIGHT':", "        light(max(0, min(255, int(arg or 255))))"]
+    L += [
           "    print('done:', line.strip())", "", "", "while True:",
           "    for n, d in INPUTS.items():", "        print(n, d.value, end='  ')", "    if INPUTS:", "        print()",
           "    try:", "        command(input('> '))", "    except (EOFError, ValueError):", "        time.sleep(1)", ""]
     return "control.py", "\n".join(L)
 
 
-def _pi_scan(by, ins, spec) -> str:
-    steps = (by.get("rotary_axis") or {}).get("numbers", {}).get("steps_per_rev", 2048)
-    deg = (by.get("rotary_axis") or {}).get("numbers", {}).get("view_step_deg", 10)
-    return f'''"""Benchwright scan script for: {_txt(spec.request)}
-Runs on the Raspberry Pi: turns the table {deg} degrees, takes a photo with the camera module, repeats for a full
-turn. Needs: sudo apt install python3-picamera2 python3-gpiozero. Pins match 05_electronics/wiring.md (BCM)."""
-import time
-from gpiozero import OutputDevice
-from picamera2 import Picamera2
-
-PINS = {[int(p) for p in ins if p and str(p).isdigit()] or [17, 27, 22, 23]}   # ULN2003 IN1..IN4
-SEQ = [[1,0,0,0],[1,1,0,0],[0,1,0,0],[0,1,1,0],[0,0,1,0],[0,0,1,1],[0,0,0,1],[1,0,0,1]]   # half steps
-STEPS_PER_REV = {int(steps) * 2}
-VIEW_DEG = {deg}
-coils = [OutputDevice(p) for p in PINS]
-cam = Picamera2(); cam.configure(cam.create_still_configuration()); cam.start(); time.sleep(2)
-
-def turn(n):
-    for i in range(n):
-        for c, v in zip(coils, SEQ[i % 8]):
-            c.value = v
-        time.sleep(0.002)
-    for c in coils:
-        c.off()
-
-views = int(360 / VIEW_DEG)
-for k in range(views):
-    cam.capture_file(f"view_{{k:03d}}.jpg")
-    turn(int(STEPS_PER_REV * VIEW_DEG / 360))
-    time.sleep(0.8)
-print(f"{{views}} photos taken: load them into Meshroom (AliceVision) or another photogrammetry tool")
-'''
+def _pi_scan(by, P: Pins, spec) -> str:
+    """The photo turntable on a Raspberry Pi: turn the table a step, light the object, take a photo, for a full turn.
+    The motor is driven as the wiring sheet wires it (a ULN2003 on four coils, or a step/dir driver), the lights,
+    the distance sensor and the buttons too."""
+    n = (by.get("rotary_axis") or {}).get("numbers", {})
+    steps, deg = n.get("steps_per_rev", 2048), n.get("view_step_deg", 10)
+    needs, pip, L = ["python3-picamera2", "python3-gpiozero"], [], []
+    head = ["import time", "from gpiozero import Button, OutputDevice", "from picamera2 import Picamera2", ""]
+    if P.has("IN1"):
+        coils = [P.one(f"IN{i}") for i in range(1, 5)]
+        L += [f"COILS = [OutputDevice(p) for p in [{', '.join(coils)}]]   # ULN2003 IN1..IN4",
+              "SEQ = [[1,0,0,0],[1,1,0,0],[0,1,0,0],[0,1,1,0],[0,0,1,0],[0,0,1,1],[0,0,0,1],[1,0,0,1]]   # half steps",
+              f"STEPS_PER_REV = {int(steps) * 2}", "",
+              "def turn(n):", "    for i in range(n):", "        for c, v in zip(COILS, SEQ[i % 8]):",
+              "            c.value = v", "        time.sleep(0.002)", "    for c in COILS:", "        c.off()", ""]
+    else:
+        st, di, en = P.one("STEP"), P.one("DIR"), P.one("EN")
+        L += [f"STEP, DIR, EN = OutputDevice({st}), OutputDevice({di}), OutputDevice({en})   # the driver's inputs",
+              f"STEPS_PER_REV = {int(steps)}   # full steps x the microstepping set on the driver", "",
+              "def turn(n):", "    EN.off()   # the driver is on while EN is low", "    DIR.on()",
+              "    for _ in range(n):", "        STEP.on(); time.sleep(0.0005); STEP.off(); time.sleep(0.0005)", ""]
+    light = P.of("illumination")
+    if light:
+        cnt = int(next((s["numbers"]["led_count"] for s in by.values() if s["numbers"].get("led_count")), 8))
+        pip.append("rpi_ws281x")
+        L += ["from rpi_ws281x import PixelStrip, Color   # run with sudo: the LEDs need the PWM hardware",
+              f"LEDS = PixelStrip({cnt}, {light[0]}); LEDS.begin()", "",
+              "def lights(on):", "    for i in range(LEDS.numPixels()):",
+              "        LEDS.setPixelColor(i, Color(255, 255, 255) if on else Color(0, 0, 0))", "    LEDS.show()", ""]
+    else:
+        L += ["def lights(on):", "    pass", ""]
+    tof = P.dev(r"vl53l0x")
+    if tof:
+        pip.append("adafruit-circuitpython-vl53l0x")
+        L += ["import board, busio, adafruit_vl53l0x", "TOF = adafruit_vl53l0x.VL53L0X(busio.I2C(board.SCL, board.SDA))",
+              "OBJECT_MM = 150   # set: an object on the platter reads closer than this", ""]
+    btn = P.of("user_input")
+    L += [f"BUTTONS = [{', '.join(f'Button({b})' for b in btn)}]   # the first starts a scan" if btn else "BUTTONS = []",
+          "cam = Picamera2(); cam.configure(cam.create_still_configuration()); cam.start(); time.sleep(2)",
+          f"VIEW_DEG = {deg}", ""]
+    if len(btn) > 1:
+        L.append("BUTTONS[1].when_pressed = lambda: turn(int(STEPS_PER_REV / 8))   # the second nudges the platter round")
+    L += ["", "",
+          "def scan(run):", "    views = int(360 / VIEW_DEG)", "    lights(True)", "    for k in range(views):",
+          "        cam.capture_file(f\"{run}_view_{k:03d}.jpg\")", "        turn(int(STEPS_PER_REV * VIEW_DEG / 360))",
+          "        time.sleep(0.8)   # let the object settle", "    lights(False)",
+          "    print(f\"{views} photos taken: load them into Meshroom (AliceVision) or another photogrammetry tool\")",
+          "", "", "run = 0", "while True:"]
+    if btn:
+        L.append("    BUTTONS[0].wait_for_press()")
+    else:
+        L.append("    input('put the object on the platter and press Enter to scan ')")
+    if tof:
+        L += ["    if TOF.range > OBJECT_MM:", "        print('nothing on the platter:', TOF.range, 'mm')",
+              "        continue"]
+    L += ["    run += 1", "    scan(f\"scan{run}\")", ""]
+    doc = [f'"""Benchwright scan script for: {_txt(spec.request)}',
+           f"Runs on the Raspberry Pi: turns the table {deg} degrees, takes a photo with the camera module, repeats for "
+           "a full turn.", f"Needs: sudo apt install {' '.join(needs)}" + (f"; pip install {' '.join(pip)}" if pip
+                                                                          else "") + ".",
+           'Pins match 05_electronics/wiring.md (BCM numbers)."""']
+    return "\n".join(doc + head + L)
