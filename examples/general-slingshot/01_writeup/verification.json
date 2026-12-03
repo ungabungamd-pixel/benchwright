@@ -141,7 +141,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REV-WALL-FRAME: printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.78 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+     "detail": "REV-WALL-FRAME: printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.70 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
      "source": "review.py",
      "part": null
     },

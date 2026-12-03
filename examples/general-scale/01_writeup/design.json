@@ -232,9 +232,9 @@
    },
    {
     "key": "controller_sleep_ua",
-    "value": 150,
+    "value": 6000.0,
     "unit": "uA",
-    "why": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "why": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's AMS1117-class regulator draws about 5 mA with nothing on it (its datasheet's quiescent current), and its power LED about 1 mA, whether the chip sleeps or not",
     "source": ""
    },
    {

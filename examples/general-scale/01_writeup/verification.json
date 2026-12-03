@@ -226,7 +226,7 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
+     "detail": "controller board: its listing states no sleep ua; 6000 was taken (see the assumptions)",
      "source": "listing",
      "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))"
     }
@@ -262,7 +262,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "USB supply: RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/E: 6 of 6 requirements proved by the listing",
+     "detail": "USB supply: RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/E: 7 of 7 requirements proved by the listing",
      "source": "https://store.rakwireless.com/products/power-supply-for-raspberry-pi-5v-3a-usb-c-with-1-2m-long-cable?variant=42467574939846&_gsid=NSt19f9CBURH&utm_source=shopify&utm_medium=catalog",
      "part": "RAK 5V 3A USB-C Power Supply Adapter | Universal Plug Options (US/UK/EU/AU) | 15W Charger (RAKwireless Store (Shop))"
     }
