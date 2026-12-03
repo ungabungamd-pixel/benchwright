@@ -34,7 +34,21 @@
    "why": "dispensing a measured amount is a rotor (auger or wheel) turning under a hopper"},
   {"when": ["fluid_pump"], "words": "\\b(?:plants?|soil|garden|pots?)\\b", "add": "sensing", "params": {"measures": ["soil_moisture"]},
    "why": "watering when the soil is dry needs a soil-moisture reading"},
-  {"when": ["wheel_drive"], "add": "structure", "shape": "chassis_plate", "why": "the wheels, motors and battery mount on a chassis"}
+  {"when": ["wheel_drive"], "add": "structure", "shape": "chassis_plate", "why": "the wheels, motors and battery mount on a chassis"},
+  {"when": ["heater"], "words": "\\b(?:dry(?:er|ers|ing)|dehydrat\\w*)\\b", "add": "fan",
+   "why": "drying is warm air carrying the moisture away: heat alone only saturates the air in the box"},
+  {"when": ["heater"], "words": "\\b(?:dry(?:er|ers|ing)|dehydrat\\w*)\\b", "add": "sensing",
+   "params": {"measures": ["temperature", "humidity"]},
+   "why": "a dryer holds its temperature and shows when the air inside is dry"},
+  {"when": ["sensing"], "words": "\\bthermostats?\\b", "params": {"measures": ["temperature"]},
+   "why": "a thermostat switches on the temperature it reads"},
+  {"when": [], "words": "\\bthermostats?\\b", "add": "display",
+   "why": "a thermostat shows the temperature and the set point"},
+  {"when": [], "words": "\\bthermostats?\\b", "add": "user_input",
+   "why": "the set point is raised and lowered by hand"},
+  {"when": [], "words": "\\bthermostats?\\b(?:\\s+\\w+){0,5}\\s+(?:house|home|furnace|boiler|hvac|heating)\\b|\\b(?:house|home|furnace|boiler)\\b(?:\\s+\\w+){0,5}\\s+thermostats?\\b",
+   "add": "relay",
+   "why": "a house thermostat closes the heating system's call-for-heat contacts, a dry contact the build switches and does not own"}
  ],
  "shape_words": [
   ["\\b(?:hook|hanger|bracket|shelf)\\b", "wall_bracket"],

@@ -94,7 +94,7 @@ BLOCKS: dict[str, dict] = {
                    r"(?:detects?|reads?|sorts?) \w* ?colou?rs?\b|\b(?:gets?|is|too) (?:hot|cold|warm)\b|"
                    r"room (?:is|gets) (?:hot|cold)|\bsunrise|\bsunset|gets dark|\bat dusk|\bat dawn|"
                    r"self[- ]balancing|\bbalanc(?:es|ing)\b|\bdeter\w*|\bscares?\b|\bscaring\b|\brepel\w*|"
-                   r"\bkeeps? (?:\w+ ){1,3}(?:off|away|out of)\b|\bshoo\w*"},
+                   r"\bkeeps? (?:\w+ ){1,3}(?:off|away|out of)\b|\bshoo\w*|\bthermostats?\b|\bhygrostats?\b"},
     "weighing": {
         "title": "weighing", "does": "measures a weight with a strain-gauge load cell",
         "parts": [("load cell", "capacity at or above the heaviest load"),
@@ -116,7 +116,7 @@ BLOCKS: dict[str, dict] = {
         "title": "controls", "does": "lets the user start, stop, set or zero it",
         "parts": [("buttons", "one per action")],
         "trigger": r"\bbuttons?|knob|switch(?:es)?\b|control panel|tare|dimm(?:er|able|ing)|adjustable brightness|door ?bell|"
-                   r"speed control|press(?:es)?\b"},
+                   r"speed control|press(?:es)?\b|\bkeys\b|\bkey ?pads?\b|\bmacro ?pads?\b|\bhot ?keys?\b"},
     "alert": {
         "title": "alert", "does": "makes a sound or sends a message when something happens",
         "parts": [("buzzer", "sound at the device")],
@@ -141,7 +141,7 @@ BLOCKS: dict[str, dict] = {
         "parts": [("heater pad", "power for the heat it loses at that temperature"),
                   ("MOSFET switch", "lets the controller switch the heater"),
                   ("temperature sensor", "closes the loop")],
-        "trigger": r"\bwarm(?:er|s|ing)?\b|heat(?:er|ed|s|ing)?\b|keeps? .* hot"},
+        "trigger": r"\bwarm(?:er|s|ing)?\b|heat(?:er|ed|s|ing)?\b|keeps? .* hot|\bdry(?:er|ers|ing)\b|\bdehydrat\w*"},
     "fan": {
         "title": "fan", "does": "moves air",
         "parts": [("fan", "airflow"), ("MOSFET switch", "switches the fan")],
