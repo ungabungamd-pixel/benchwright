@@ -421,6 +421,16 @@ class GeneralRunTest(_ShelfCase):
             slope = next(a["value"] for a in d.numbers["assumptions"] if a["key"] == "drive_slope_deg")
             self.assertEqual(slope, 2.0)
 
+    def test_a_grow_light_gives_the_plants_their_light(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a plant grow light on a timer", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "illumination")
+            # 200 umol/m^2/s on a 30 x 30 cm tray, 70 % reaching it, at 1.5 umol/J: about 17 W
+            self.assertAlmostEqual(n["grow_light_w_need"], 17.1, places=1)
+            self.assertIn("grow light", {b.ref for b in d.bom})
+            self.assertIn("timekeeping", {x["block"] for x in _subs(d)})
+            self.assertTrue(d.numbers["verification"]["verified"])
+
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:
             d, _, _ = self.run_one("something to keep my cat off the kitchen counter", tmp)

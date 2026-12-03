@@ -1224,7 +1224,42 @@ def task_light_leds(ctx: Ctx) -> int | None:
     return max(8, math.ceil(flux / each))
 
 
+def grow_light(ctx: Ctx, sub: dict) -> bool:
+    """A light for growing plants: full-spectrum LEDs with the electrical power that gives the plants the photon flux
+    they need (PPFD over the plant area, at what LED grow lights deliver per joule). False when not a grow light."""
+    t = ctx.spec.request.lower()
+    if not re.search(r"\bgrow(?:ing)?[- ]?(?:lights?|lamps?|leds?)\b|\bplants?[- ]lights?\b|\bseedlings?\b|"
+                     r"\bindoor (?:garden|herbs?)\b|\blights? for (?:my |the )?(?:plants?|herbs?)\b", t):
+        return False
+    ppfd = ctx.assume("grow_ppfd", 200.0, "umol/m^2/s", "herbs, leafy greens and seedlings grow well at 150-300 "
+                                                        "umol/m^2/s of light on the leaves")
+    area = ctx.assume("grow_area_m2", 0.09, "m^2", "a 30 x 30 cm tray or a few pots")
+    reach = ctx.assume("grow_light_fraction", 0.7, "1", "about 70 % of the light lands on the plants from close above")
+    eff = ctx.assume("grow_led_umol_per_j", 1.5, "umol/J", "budget full-spectrum LED strips and panels give about "
+                                                           "1-2 umol of plant light per joule")
+    need_w = ppfd * area / reach / eff
+    sub["numbers"].update({"grow_ppfd": ppfd, "grow_area_m2": area, "grow_light_w_need": round(need_w, 1)})
+    p = LV.choose(ctx, sub, "grow light", "full spectrum led grow light strip 12v", lambda p: (
+        (K.spec(p, "power_w") or 0) >= need_w, f"{_f(K.spec(p, 'power_w'))} W against {need_w:.1f} W"),
+        "grow light for the plant area", states=["power_w"],
+        reqs=[LV.words_req("has", ["grow light"], "a full-spectrum grow light, made for plants")],
+        alt=["full spectrum led grow light panel", "usb grow light full spectrum"])
+    if not p:
+        return True
+    p["family"] = "led"
+    add_part(sub, "grow light", p, 1, f"{_f(K.spec(p, 'power_w'))} W of full-spectrum LEDs: {ppfd:g} umol/m^2/s on "
+                                      f"{area:g} m^2 needs {need_w:.1f} W", inside=False)
+    v = power_rail(p, 12.0)
+    w = K.spec(p, "power_w")
+    sub["loads"].append({"name": p["name"], "rail_v": v, "active_ma": round(w / v * 1000), "sleep_ua": 0,
+                         "motor": True})
+    _switch(ctx, sub, w / v * 1.25, "grow light")
+    return True
+
+
 def size_illumination(ctx: Ctx, sub: dict) -> None:
+    if not sub["params"].get("count") and grow_light(ctx, sub):
+        return
     task = None if sub["params"].get("count") else task_light_leds(ctx)
     n = sub["params"].get("count") or task or ctx.assume("led_count", 8, "LEDs", "eight addressable LEDs light a "
                                                          "small subject or a lamp shade evenly (a ring of 8)")

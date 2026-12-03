@@ -369,6 +369,7 @@ WORDS: dict[str, dict[str, str]] = {
             "microsd": r"micro\s*sd|\btf\s*card", "sdhc": r"\bsdhc\b|\bsdxc\b", "camera cable": r"camera\s*cable|"
             r"ribbon\s*cable|\bffc\b", "pla": r"\bpla\b", "petg": r"\bpetg\b", "1.75mm": r"1\.75\s*mm",
             "tubing": r"\btub(?:e|es|ing)\b|\bhoses?\b",
+            "grow light": r"\bgrow(?:ing)?\s*(?:lights?|lamps?|leds?)\b|full[- ]spectrum|\bplant\s*(?:grow\s*)?lights?\b",
             # an adapter whose output is AC (a transformer), not the DC a board or motor runs on
             "ac output": r"\bac[- /]?(?:to[- ])?ac\b|\b\d+(?:\.\d+)?\s*v(?:olts?)?\s*ac\s*(?:out|output)\b|"
                          r"\boutput\s*:?\s*\d+(?:\.\d+)?\s*v(?:olts?)?\s*ac\b|\bvac\s*out"},

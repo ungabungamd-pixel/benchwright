@@ -528,6 +528,18 @@
    "price": 6.99,
    "shop": "Shelf B",
    "description": "Two analog outputs (VRx, VRy) and a push switch (SW). Operating voltage: 3.3-5V."
+  },
+  {
+   "title": "Full Spectrum LED Grow Light Strip 12V 24W for Indoor Plants",
+   "price": 14.99,
+   "shop": "Shelf A",
+   "description": "Full spectrum grow light for seedlings and herbs. Power: 24W. Input voltage: 12V DC."
+  },
+  {
+   "title": "12V 3A Power Supply Adapter DC 5.5x2.1mm",
+   "price": 9.49,
+   "shop": "Shelf C",
+   "description": "Output: 12V DC 3A. Plug: 5.5 x 2.1 mm barrel."
   }
  ]
 }
