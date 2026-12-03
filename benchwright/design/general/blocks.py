@@ -88,6 +88,7 @@ BLOCKS: dict[str, dict] = {
         "title": "sensors", "does": "measures what the request names",
         "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
         "trigger": r"\bsens|measur|monitor|detect|temperature|humidity|pressure|distance|motion|moisture|light level|"
+                   r"speedometer|odometer|\bco2\b|carbon dioxide|air quality|"
                    r"current|(?<!pan )(?<!pan-)(?<!pan/)tilt|vibration|thermometer|hygrometer|barometer|walks? (?:in|by|past)|someone|intruder|"
                    r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*|follows? (?:a |the )?"
                    r"(?:black )?line\b|\b(?:sound|music)[- ]reactive|(?:with|to) (?:the )?music\b|\bclaps?\b|"
