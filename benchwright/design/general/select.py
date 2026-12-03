@@ -1187,13 +1187,39 @@ def size_simple(ctx: Ctx, sub: dict, role: str, query: str, fam: str, pin: dict 
     return p
 
 
+def task_light_leds(ctx: Ctx) -> int | None:
+    """A lamp to work or read by: the LEDs for the desk illuminance a lamp head gives from its height, through
+    engcalc's beam calculator (lumens spread over a cone). None when the request is not a task lamp."""
+    t = ctx.spec.request.lower()
+    if not re.search(r"\b(?:desk|reading|task|work|bench|study|workbench|bedside)[- ]?(?:lamps?|lights?)\b|"
+                     r"\blamps?\b", t) or re.search(r"\bnight[- ]?lights?\b|\bmood\b|\bambient\b", t):
+        return None
+    lux = ctx.assume("task_lux", 500.0, "lx", "EN 12464-1 asks 500 lx on the desk for reading and writing")
+    d = ctx.assume("lamp_height_m", 0.4, "m", "a desk lamp's head about 40 cm above the desk")
+    half = ctx.assume("lamp_beam_half_angle_deg", 45.0, "deg", "the light falls on a patch of desk about 80 cm across")
+    each = ctx.assume("led_lumens_each", 7.0, "lm", "WS2812B datasheet: about 2.2 cd at full white (R 0.55-0.7, G "
+                                                   "1.1-1.4, B 0.2-0.4 cd) into its 120 deg cone, about 7 lm")
+    r = ctx.calc("optics_cameras.led_beam_illuminance", {"luminous_flux": "100 lm", "beam_half_angle": f"{half} deg",
+                                                         "distance": f"{d} m"})
+    if not r or not r.get("mean_spot_illuminance"):
+        return None
+    flux = 100.0 * lux / r["mean_spot_illuminance"]   # the mean spot illuminance is in proportion to the flux
+    return max(8, math.ceil(flux / each))
+
+
 def size_illumination(ctx: Ctx, sub: dict) -> None:
-    n = sub["params"].get("count") or ctx.assume("led_count", 8, "LEDs", "eight addressable LEDs light a small "
-                                                   "subject or a lamp shade evenly (a ring of 8)")
+    task = None if sub["params"].get("count") else task_light_leds(ctx)
+    n = sub["params"].get("count") or task or ctx.assume("led_count", 8, "LEDs", "eight addressable LEDs light a "
+                                                         "small subject or a lamp shade evenly (a ring of 8)")
+    if task:
+        sub["numbers"]["leds_for_task_light"] = task
     Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
-    p = size_simple(ctx, sub, "LEDs", "ws2812b led ring 8", "led", {"type": "gpio", "n": 1, "logic_v": 5},
-                    f"{n:g} addressable LEDs", inside=False, alt=["ws2812b addressable led strip 5v", "neopixel ring"],
-                    reqs=[Rq("count", ">=", n, "LEDs", "lights the subject from every side", "the lighting block")])
+    p = size_simple(ctx, sub, "LEDs", "ws2812b led ring 8" if n <= 16 else f"ws2812b led strip {n} leds 5v", "led",
+                    {"type": "gpio", "n": 1, "logic_v": 5},
+                    f"{n:g} addressable LEDs" + (" for the desk illuminance" if task else ""), inside=False,
+                    alt=["ws2812b addressable led strip 5v", "neopixel ring" if n <= 16 else "ws2812b 60 leds per meter"],
+                    reqs=[Rq("count", ">=", n, "LEDs", "the light on the desk a lamp is for" if task else
+                             "lights the subject from every side", "the lighting block")])
     if p:
         sub["numbers"]["led_count"] = n
         per = K.spec(p, "ma_per_led_max") or _load_ma(ctx, p, "ma_per_led_max", 60, "WS2812-class pixels draw up to "

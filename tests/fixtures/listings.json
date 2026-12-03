@@ -516,6 +516,12 @@
    "price": 11.49,
    "shop": "Shelf B",
    "description": "Peristaltic dosing pump. Flow: 100 ml/min. Voltage: 12V. Current: 0.3A. Self-priming."
+  },
+  {
+   "title": "WS2812B Addressable LED Strip 1m 60 LEDs 5V Individually Addressable",
+   "price": 9.99,
+   "shop": "Shelf A",
+   "description": "60 LEDs per strip, WS2812B 5050 RGB, 5V DC. Max 60 mA per LED at full white. Data in: DIN."
   }
  ]
 }
