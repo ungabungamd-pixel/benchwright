@@ -356,6 +356,23 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         del free_btn[:k]
         return got
 
+    # a macro pad or keyboard on a board with native USB: every key types a shortcut on the computer it plugs into
+    if free_btn and _hid(spec.request, board):
+        keys = take(len(free_btn))
+        if esp32:                                  # ESP32-S2/S3: the core's own USB keyboard
+            inc += ["USB.h", "USBHIDKeyboard.h"]
+            glob.append("USBHIDKeyboard Keyboard;")
+            setup += ["Keyboard.begin();", "USB.begin();"]
+        else:
+            inc.append("Keyboard.h"); libs.append("Keyboard")
+            setup.append("Keyboard.begin();")
+        for k, b in enumerate(keys):
+            combo, what = HID_KEYS[k] if k < len(HID_KEYS) else ((f"KEY_F{13 + k - len(HID_KEYS)}",),
+                                                                  f"F{13 + k - len(HID_KEYS)}")
+            press = " ".join(f"Keyboard.press({c});" for c in combo)
+            loop.append(f"if (digitalRead(BTN{b}) == LOW) {{ {press} delay(30); Keyboard.releaseAll(); "
+                        f"while (digitalRead(BTN{b}) == LOW) delay(5); delay(20); }}   // set: key {b} types {what}")
+
     stepper = None
     if P.has("IN1", "28byj") or P.has("IN1", "uln2003") or has("28byj") or has("uln2003"):
         stepper = "half4"
@@ -514,6 +531,22 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             loop += ["float kmh = moving ? WHEEL_MM / per * 3600.0 : 0;   // 1 mm per microsecond is 3600 km/h",
                      "float km = n * WHEEL_MM / 1e6;   // distance since power-on"]
             show += [("kmh", "km/h"), ("km", "km")]
+    # an MH-Z19 CO2 sensor on a serial port: its TX to our RX and back, 9600 baud
+    if P.has("TX", "z19", block="sensing") and not any(v == "co2" for v, _ in show):
+        tx, rx = P.one("TX", "z19", block="sensing"), P.one("RX", "z19", block="sensing")
+        inc.append("MHZ19.h"); libs.append("MH-Z19")
+        if esp32:
+            glob.append("HardwareSerial co2Serial(1);")
+            setup.append(f"co2Serial.begin(9600, SERIAL_8N1, {tx}, {rx});   // the sensor's TX to our RX and back")
+        else:
+            inc.append("SoftwareSerial.h")
+            glob.append(f"SoftwareSerial co2Serial({tx}, {rx});   // the sensor's TX to our RX and back")
+            setup.append("co2Serial.begin(9600);")
+        glob.append("MHZ19 mhz;")
+        setup += ["mhz.begin(co2Serial);", "mhz.autoCalibration(true);   // set: false indoors where it never sees "
+                                           "fresh air"]
+        loop.append("float co2 = mhz.getCO2();   // ppm: outdoor air is about 420; it warms up for 3 minutes")
+        show.append(("co2", "ppm"))
     # an I2C sensor board no pattern above knows (a BMI160, an ENS160): find it on the bus and read its raw bytes, so
     # the wired part reports something; the part's own library replaces this ('set')
     other_i2c = [i for i in P.unused("sensing") if str(P.rows[i].get("bus", "")).upper().startswith("I2C")]
@@ -1032,6 +1065,29 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         ["", "void setup() {", "  Serial.begin(115200);", "  Wire.begin();"] + ["  " + x for x in setup] + \
         ["}", "", "void loop() {"] + ["  " + x for x in loop if x] + ["}"]
     return "firmware.ino", "\n".join(body) + "\n"
+
+
+# a macro pad's keys, in order: the shortcuts most people put on one first; keys past these send F13 and up, which no
+# program uses, for the computer's own shortcut settings to bind ('set' each one to taste)
+HID_KEYS = [(("KEY_LEFT_CTRL", "'c'"), "Ctrl+C (copy)"), (("KEY_LEFT_CTRL", "'v'"), "Ctrl+V (paste)"),
+            (("KEY_LEFT_CTRL", "'z'"), "Ctrl+Z (undo)"), (("KEY_LEFT_CTRL", "'s'"), "Ctrl+S (save)"),
+            (("KEY_LEFT_CTRL", "'x'"), "Ctrl+X (cut)"), (("KEY_LEFT_CTRL", "KEY_LEFT_SHIFT", "'z'"), "Ctrl+Shift+Z (redo)"),
+            (("KEY_LEFT_CTRL", "'f'"), "Ctrl+F (find)"), (("KEY_LEFT_CTRL", "'a'"), "Ctrl+A (select all)")]
+
+
+def _hid(request: str, board: str) -> bool:
+    """A request for a keyboard-like device (a macro pad, a stream deck, hotkeys) on a board whose chip speaks USB
+    itself, so the computer sees a keyboard."""
+    if not re.search(r"\bmacro ?pads?\b|\bkeyboards?\b|\bshortcuts?\b|\bstream ?deck\b|\bhot ?keys?\b|\bhid\b|"
+                     r"\bkey ?pads? for (?:my |the )?(?:computer|pc|laptop|mac)\b", request.lower()):
+        return False
+    try:
+        from .select import NATIVE_USB
+        rx = NATIVE_USB if isinstance(NATIVE_USB, str) else getattr(NATIVE_USB, "pattern", None)
+    except ImportError:
+        rx = None
+    rx = rx or r"pro ?micro|atmega ?32u4|leonardo|teensy|qt ?py|rp2040|\bpico\b|esp32-?s[23]|uno r4|nano r4|minima"
+    return bool(re.search(rx, board, re.I))
 
 
 def _open_alarm_s(request: str) -> int:
