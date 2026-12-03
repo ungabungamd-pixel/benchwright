@@ -4,7 +4,7 @@ Request: *a WiFi weather station that logs temperature, humidity and pressure ev
 
 ## What came out
 
-- Cost: $43.42, the cheapest design found that does the job (no budget given)
+- Cost: $43.99, the cheapest design found that does the job (no budget given)
 - Requirements: 7 of 7 met
 - Checks: 26 of 29 pass
 - Calculations: 126 engcalc calculations
@@ -57,8 +57,8 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PETG | 27 g | 62.8 x 42.8 x 26.4 mm | 2.0 mm |
-| printed enclosure lid | PETG | 9 g | 62.8 x 42.8 x 5.4 mm | 2.4 mm |
+| printed enclosure box | PETG | 42 g | 93.8 x 57.8 x 26.4 mm | 2.0 mm |
+| printed enclosure lid | PETG | 18 g | 93.8 x 57.8 x 5.4 mm | 2.4 mm |
 | printed multi-plate radiation shield (print in white) | PETG | 142 g | 100.5 x 136.3 x 72.3 mm | 1.98 mm |
 
 ## Checks
@@ -68,10 +68,10 @@ Every stated requirement is a must-pass rule.
 | SEL-SENSORS-COVER | pass | sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) measure temperature, humidity, pressure |
 | SEL-CONTROLLER | pass | ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Dual Cores Microcontroller Processor Integrated with Antenna RF AMP Filter AP STA (Amazon): 2 GPIO and 0 ADC needed |
 | SEL-POWER | pass | IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop)): 216 h at 9.24 mA average (asked 168 h) |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 93.8 x 57.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 93.8 x 57.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-RADIATION_SHIELD | pass | printed multi-plate radiation shield (print in white): 100.5 x 136.3 x 72.3 mm, fits on a 220 x 220 x 250 mm bed |

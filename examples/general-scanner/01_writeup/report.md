@@ -4,7 +4,7 @@ Request: *a 3D scanner for small objects*
 
 ## What came out
 
-- Cost: $100.54, the cheapest design found that does the job (no budget given)
+- Cost: $97.65, the cheapest design found that does the job (no budget given)
 - Requirements: 5 of 5 met
 - Checks: 38 of 44 pass
 - Calculations: 34 engcalc calculations
@@ -36,7 +36,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/3D_scanning (cache, 202
 | controller | controller board | Raspberry Pi Zero W (My Store (Shop)) |  | cheapest board with the pins, buses and radio needed |
 | controller | microSD card | Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon) |  | the operating system card; Amazon, for one cart: Downtown Cellular (Shop) was $4.00 less (under $10) |
 | controller | camera cable | 30cm/11.8inch Raspberry Pi Zero Camera Cable Ribbon FFC 11.8 inch Extension Cable Specific Camera Cable 15 Pin 22 Pin (Amazon) |  | the Zero's smaller camera connector needs its own cable; Amazon, for one cart: Pimoroni Ltd (Shop) was $2.99 less (under $10) |
-| controller | level shifter | Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon) |  | lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); Amazon, for one cart: Si Tai Electronic Components Store (Shop) was $5.81 less (under $10) |
+| controller | level shifter | WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirectional 3.3V to 5V, 5V to 3.3V Support UART IIC I2C SPI 1-Wire (Amazon) |  | lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); Amazon, for one cart: Si Tai Electronic Components Store (Shop) was $5.81 less (under $10) |
 | controller | USB cable | USB-A to Micro USB Cable, Micro USB Charging Cable. (Amazon) |  | connects the board to a computer to load the firmware; Amazon, for one cart: Yahboom (Shop) was $3.00 less (under $10) |
 | power | wall supply | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon) |  | 12 V for the motors; the logic runs from a 5 V buck |
 | power | DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon) |  | the supply plugs in here; Amazon, for one cart: Firgelli Robots (Shop) was $5.29 less (under $10) |
@@ -68,10 +68,10 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PETG | 150 g | 195.2 x 127.4 x 38.3 mm | 2.0 mm |
-| printed enclosure lid | PETG | 90 g | 195.2 x 127.4 x 14.2 mm | 2.4 mm |
+| printed enclosure box | PETG | 82 g | 95.8 x 95.8 x 44.4 mm | 2.0 mm |
+| printed enclosure lid | PETG | 36 g | 95.8 x 95.8 x 14.2 mm | 2.4 mm |
 | printed turntable platter, 130 mm | PETG | 46 g | 130.1 x 130.1 x 12.1 mm | 2.2 mm |
-| printed camera arm and column | PETG | 32 g | 50 x 48 x 121.5 mm | 6.0 mm |
+| printed camera arm and column | PETG | 32 g | 50 x 48 x 127.6 mm | 6.0 mm |
 
 ## Checks
 
@@ -86,23 +86,23 @@ Every stated requirement is a must-pass rule.
 | SEL-POWER | pass | wall supply for 13.7 W peak |
 | SEL-FIT-DRIVER-SUPPLY-1 | WARN | the motor supply is inside the motor driver's input range: wall supply [12.0] / motor driver not stated (motor driver listing does not state its output_v; check it matches before buying) |
 | REV-HEIGHT-6 PACKS 5V BUCK  | WARN | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon): its listing gives 17.3 x 12.2 mm but no height; the box allows 10 mm for it: check it fits under the lid |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 195.2 x 127.4 x 38.3 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 95.8 x 95.8 x 44.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 195.2 x 127.4 x 14.2 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 95.8 x 95.8 x 14.2 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-PLATTER | pass | printed turntable platter, 130 mm: 130.1 x 130.1 x 12.1 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-PLATTER | pass | printed turntable platter, 130 mm: 1 solid, valid B-rep |
 | REV-WALL-PLATTER | pass | printed turntable platter, 130 mm: thinnest measured wall 2.20 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-CAMERA_TOWER | pass | printed camera arm and column: 50 x 48 x 121.5 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-CAMERA_TOWER | pass | printed camera arm and column: 50 x 48 x 127.6 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-CAMERA_TOWER | pass | printed camera arm and column: 1 solid, valid B-rep |
 | REV-WALL-CAMERA_TOWER | pass | printed camera arm and column: thinnest measured wall 6.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-FIT-BOARDS | pass | every board inside the box has 1 mm or more to the walls and lid |
 | REV-HOLES | pass | no board with published mounting holes; boards sit on the floor on foam tape |
 | REV-INT | pass | no two placed parts overlap |
 | REV-SHAFT | pass | platter bore 5.30 mm on a 5 mm shaft: 0.15 mm per side (FDM slip fit 0.10-0.20 mm, cadforge profile) |
-| REV-VIB-ENCLOSURE_LID | pass | printed enclosure lid: first natural frequency 20 Hz carrying STEPPERONLINE Nema 17 Pancake Stepper Mo (180 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz |
+| REV-VIB-ENCLOSURE_LID | pass | printed enclosure lid: first natural frequency 55.9 Hz carrying STEPPERONLINE Nema 17 Pancake Stepper Mo (180 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz |
 | REV-VISION | WARN | vision model scored the renders 3/10: The purple vertical arm appears to lack any mounting points or structural connection to the blue base, making it impossible to assemble securely.; The yellow circular platform has no visible support structure or bearing mechanism, which would cause it to wobble or fall off during operation.; The overall proportions are inconsistent; the base is too thick relative to the arm and platform, suggesting poor scaling or design planning.; There are no visible fasteners, brackets, or alignment features between components, indicating a lack of practical assembly strategy.; The internal components (black plate) are not clearly integrated with the outer shell, raising concerns about how the scanner will be enclosed or protected. |
 | ERC-SUPPLY-RANGE-1 | WARN | camera: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (: its listing states no supply voltage; it is wired to the 3.3 V rail: check its page |
 | ERC-SUPPLY-RANGE-2 | pass | rotary axis: DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepR: on the 12 V rail; its listing states motor supply up to 45 V |

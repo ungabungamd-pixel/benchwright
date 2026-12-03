@@ -8,7 +8,7 @@ Request: *a 3D scanner for small objects*
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 251 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 204 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-scanner/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 5 of 5 stated requirements met; verification passes every stage for every sub-assembly; cost to build $100.54.
+- **Result:** 5 of 5 stated requirements met; verification passes every stage for every sub-assembly; cost to build $97.65.
 
 ## Model calls (12)
 
@@ -39,7 +39,7 @@ Request: *a 3D scanner for small objects*
 | controller board | Raspberry Pi Zero W (My Store (Shop)) | $8.78 |
 | microSD card | Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon) | $9.99 |
 | camera cable | 30cm/11.8inch Raspberry Pi Zero Camera Cable Ribbon FFC 11.8 inch Extension Cable Specific | $4.99 |
-| level shifter | Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V | $6.99 |
+| level shifter | WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirectional 3.3V to 5V, 5V | $6.99 |
 | USB cable | USB-A to Micro USB Cable, Micro USB Charging Cable. (Amazon) | $3.99 |
 | wall supply | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger W | $7.90 |
 | DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Fem | $5.79 |

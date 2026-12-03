@@ -78,7 +78,7 @@ Mode **replay**.
 ## 10. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a 3D scanner for small objects Parts inside: Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon), 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm …
+- **Sent:** Project: a 3D scanner for small objects Parts inside: DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop)), Raspberry Pi Zero W (My Store (Shop)), 6 Packs 5V Buck Converter Module, 5…
 - **Came back:** { "lid": "screws", "material": "petg", "mount": "none", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 

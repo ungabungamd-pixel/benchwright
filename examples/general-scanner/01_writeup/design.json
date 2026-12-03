@@ -87,8 +87,8 @@
    },
    {
     "role": "level shifter",
-    "id": "pick-amazon-teyleten-robot-4-channels-logic-level-converter-bi-di",
-    "name": "Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon)",
+    "id": "pick-amazon-wwzmdib-12-pcs-logic-level-shifter-converter-module-4",
+    "name": "WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirectional 3.3V to 5V, 5V to 3.3V Support UART IIC I2C SPI 1-Wire (Amazon)",
     "qty": 1,
     "unit_price": 6.99,
     "why": "lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); Amazon, for one cart: Si Tai Electronic Components Store (Shop) was $5.81 less (under $10)"
@@ -481,18 +481,26 @@
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     190.4,
-     122.6,
-     35.9
+     91.0,
+     91.0,
+     42.0
     ],
     "outer_mm": [
-     195.2,
-     127.4,
-     38.3
+     95.8,
+     95.8,
+     44.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
+     {
+      "what": "USB",
+      "face": "front",
+      "size_mm": [
+       14,
+       9
+      ]
+     },
      {
       "what": "cable: ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop))",
       "face": "front",
@@ -517,14 +525,14 @@
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
     "step_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_box.step",
     "stl_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_box.stl",
-    "volume_cm3": 119.88,
-    "mass_g": 149.8,
-    "price_each": 3.59,
+    "volume_cm3": 65.8,
+    "mass_g": 82.1,
+    "price_each": 1.97,
     "infill": 0.25,
     "bbox_mm": [
-     195.2,
-     127.4,
-     38.3
+     95.8,
+     95.8,
+     44.4
     ],
     "wall_measured_mm": 2.0
    },
@@ -539,7 +547,7 @@
     "pos": [
      0,
      0,
-     38.339999999999996
+     44.4
     ],
     "rot": 0.0,
     "kind": "print",
@@ -549,19 +557,19 @@
      "sub": "rotary axis",
      "role": "motor",
      "case": "simply_supported_center_mass",
-     "length_mm": 190.4,
-     "width_mm": 127.4,
+     "length_mm": 91.0,
+     "width_mm": 95.8,
      "thickness_mm": 3.2
     },
     "step_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_lid.step",
     "stl_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_lid.stl",
-    "volume_cm3": 83.95,
-    "mass_g": 89.8,
-    "price_each": 2.15,
+    "volume_cm3": 32.2,
+    "mass_g": 35.7,
+    "price_each": 0.86,
     "infill": 0.25,
     "bbox_mm": [
-     195.2,
-     127.4,
+     95.8,
+     95.8,
      14.2
     ],
     "wall_measured_mm": 2.4
@@ -577,7 +585,7 @@
     "pos": [
      0,
      0,
-     50.14
+     56.2
     ],
     "rot": 0.0,
     "kind": "print",
@@ -608,24 +616,24 @@
     "color": "#9b51e0",
     "pos": [
      0,
-     -64.68,
+     -48.9,
      0
     ],
     "rot": 0.0,
     "kind": "print",
-    "distance_mm": 103.7,
-    "camera_height_mm": 101.5,
+    "distance_mm": 87.9,
+    "camera_height_mm": 107.6,
     "reach_mm": 45.0,
     "step_file": "runs\\rebuild\\out-general-scanner\\cad\\camera_tower.step",
     "stl_file": "runs\\rebuild\\out-general-scanner\\cad\\camera_tower.stl",
-    "volume_cm3": 43.73,
-    "mass_g": 31.5,
-    "price_each": 0.75,
+    "volume_cm3": 44.82,
+    "mass_g": 32.3,
+    "price_each": 0.77,
     "infill": 0.25,
     "bbox_mm": [
      50.0,
      48.0,
-     121.5
+     127.6
     ],
     "wall_measured_mm": 6.0
    }
@@ -1054,11 +1062,11 @@
   },
   {
    "ref": "level shifter",
-   "name": "Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon)",
+   "name": "WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirectional 3.3V to 5V, 5V to 3.3V Support UART IIC I2C SPI 1-Wire (Amazon)",
    "qty": 1,
    "unit_price": 6.99,
-   "mass_g": 10.0,
-   "source": "https://www.amazon.com/dp/B0CKCQDH7N",
+   "mass_g": 0.0,
+   "source": "https://www.amazon.com/dp/B0CCF6TCSJ",
    "kind": "buy",
    "note": "lifts the LED data line from 3.3 V to 5 V (ERC-LOGIC-HIGH: WS2812 input high is 0.7 x VDD); Amazon, for one cart: Si Tai Electronic Components Store (Shop) was $5.81 less (under $10)",
    "total": 6.99
@@ -1120,25 +1128,25 @@
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PETG, 150 g)",
+   "name": "printed enclosure box (PETG, 82 g)",
    "qty": 1,
-   "unit_price": 3.59,
-   "mass_g": 149.8,
+   "unit_price": 1.97,
+   "mass_g": 82.1,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 3.59
+   "total": 1.97
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PETG, 90 g)",
+   "name": "printed enclosure lid (PETG, 36 g)",
    "qty": 1,
-   "unit_price": 2.15,
-   "mass_g": 89.8,
+   "unit_price": 0.86,
+   "mass_g": 35.7,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 2.15
+   "total": 0.86
   },
   {
    "ref": "platter",
@@ -1155,12 +1163,12 @@
    "ref": "camera_tower",
    "name": "printed camera arm and column (PETG, 32 g)",
    "qty": 1,
-   "unit_price": 0.75,
-   "mass_g": 31.5,
+   "unit_price": 0.77,
+   "mass_g": 32.3,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.75
+   "total": 0.77
   },
   {
    "ref": "M3 HEAT-SET INSERT",
@@ -1196,7 +1204,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 100.54,
+ "cost_usd": 97.65,
  "checks": [
   {
    "id": "SEL-CAMERA-DETAIL",
@@ -1291,7 +1299,7 @@
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 195.2 x 127.4 x 38.3 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 95.8 x 95.8 x 44.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1321,7 +1329,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 195.2 x 127.4 x 14.2 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 95.8 x 95.8 x 14.2 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1381,7 +1389,7 @@
   {
    "id": "REV-BED-CAMERA_TOWER",
    "ok": true,
-   "message": "printed camera arm and column: 50 x 48 x 121.5 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed camera arm and column: 50 x 48 x 127.6 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1451,7 +1459,7 @@
   {
    "id": "REV-VIB-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: first natural frequency 20 Hz carrying STEPPERONLINE Nema 17 Pancake Stepper Mo (180 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz",
+   "message": "printed enclosure lid: first natural frequency 55.9 Hz carrying STEPPERONLINE Nema 17 Pancake Stepper Mo (180 g, simply supported center mass); excitations shaft speed 0.05 Hz, full-step rate 10 Hz",
    "stage": "review",
    "severity": "info",
    "value": null,

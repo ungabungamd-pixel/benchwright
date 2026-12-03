@@ -64,7 +64,7 @@ Mode **replay**.
 ## 8. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display Parts inside: Outdoor: no
+- **Sent:** Project: a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display Parts inside: Weighing Sensor AD Module Dual-channel 24-bit A/D Conversion HX711 Shied (DIYMORE (Shop)), UNO R3 Official Vers…
 - **Came back:** { "lid": "screws", "material": "pla", "mount": "feet", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 

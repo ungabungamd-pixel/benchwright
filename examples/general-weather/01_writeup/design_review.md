@@ -1,6 +1,6 @@
 # Design review: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week
 
-**Status: verified.** 7 of 7 requirements met; cost to build $43.42.
+**Status: verified.** 7 of 7 requirements met; cost to build $43.99.
 
 ## Sign-off
 
@@ -67,7 +67,7 @@ Sized for: peak w 0.605; duty 0.0133333; avg ma 9.2387; runtime h 216.5.
 | battery | IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop)) | capacity mah 2500.0; 216.5 h against 168 h x 1.25 |
 | battery holder | 18650 Battery Holder with Leads (Alpha 3D Lab (Shop)) | the listing is the part named |
 | charger | HiLetgo 3pcs TP4056 Type-c USB 5V 1A 18650 Lithium Battery Charger Mod | has protection |
-| 5 V boost | AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost | dims mm 30.0, 17.0, 6.0; boost, 2.0 A x 0.8 against 0.12 A, 5-28 V adjustable, set to 5 V out |
+| 5 V boost | AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost | boost, 2.0 A x 0.8 against 0.12 A, 5-28 V adjustable, set to 5 V out |
 | USB cable | JXMOX USB Type C Cable,USB A to USB C 3A Fast Charging 3.3ft 2-Pack Br | connector usb-c |
 
 Stages: sizing pass, parts pass, electrical warn, mechanical warn.

@@ -57,7 +57,7 @@ Mode **replay**.
 ## 7. housing_layout: mechanical → replay of Qwen3.5-4B-GGUF
 
 - **Lemonade:** n/a
-- **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Parts inside: AITRIP 5pcs Type-C MT3608 DC-DC Adjustable Boost Module 2A DC DC Boost Step up Co…
+- **Sent:** Project: a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week Parts inside: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mode WiFi + Bluetooth Du…
 - **Came back:** { "lid": "screws", "material": "petg", "mount": "none", "ports_face": "front", "vents": true }
 - **Harness:** checked where it is used
 
