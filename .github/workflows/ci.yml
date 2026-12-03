@@ -62,14 +62,14 @@ jobs:
       - name: install with the CAD extra
         run: python -m pip install -e ".[cad]"
       - uses: arduino/setup-arduino-cli@v2
-      - name: board cores (AVR, ESP32)
+      - name: board cores (AVR, megaAVR, Renesas UNO/Nano R4, ESP32)
         run: |
           arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
-          arduino-cli core install arduino:avr
+          arduino-cli core install arduino:avr arduino:megaavr arduino:renesas_uno
           arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
       - name: design the shelf spread
         shell: bash
         run: python bench/firmware_designs.py /tmp/fw-designs > /tmp/fw-dirs.txt
-      - name: compile every sketch (examples and the spread), libraries from each sketch's header
+      - name: compile every sketch (examples and the spread) for its board and the rest of its board family
         shell: bash
-        run: python demo/compile_firmware.py --install-libs examples/*/ $(cat /tmp/fw-dirs.txt)
+        run: python demo/compile_firmware.py --install-libs --family-variants examples/*/ $(cat /tmp/fw-dirs.txt)
