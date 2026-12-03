@@ -531,8 +531,12 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                     "digitalWrite(HEAT, HIGH);   // no temperature sensor read: add one before leaving it on")
     pumps = P.of("fluid_pump") if "fluid_pump" in by else []
     if pumps:
-        glob += [f"const int NPUMP = {len(pumps)};", "const int PUMP[NPUMP] = {" + ", ".join(pumps) + "};",
-                 "const unsigned long WATER_MS = 3000;   // set: how long each pump runs per watering"]
+        # the run time the pump sizer worked out (its dose at the pump's stated flow), else a starting value to set
+        run_ms = (by["fluid_pump"].get("numbers") or {}).get("run_ms")
+        water = (f"const unsigned long WATER_MS = {int(round(run_ms))};   // each pump's dose at its stated flow "
+                 "(the report's pump sizing); adjust after a test run" if isinstance(run_ms, (int, float)) and
+                 run_ms > 0 else "const unsigned long WATER_MS = 3000;   // set: how long each pump runs per watering")
+        glob += [f"const int NPUMP = {len(pumps)};", "const int PUMP[NPUMP] = {" + ", ".join(pumps) + "};", water]
         if soil:
             glob.append(f"int DRY = {2400 if esp32 else 500};   // set: the soil reading when it needs water (read it "
                         f"in dry soil; 0-{4095 if esp32 else 1023} on this board)")

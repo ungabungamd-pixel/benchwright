@@ -64,10 +64,25 @@ class Amazon:
         from playwright.sync_api import sync_playwright
         self._pw = sync_playwright().start()
         kw = dict(headless=not headed, viewport={"width": 1366, "height": 900}, locale="en-US")
-        try:
-            self._ctx = self._pw.chromium.launch_persistent_context(str(profile_dir()), channel="msedge", **kw)
-        except Exception:
-            self._ctx = self._pw.chromium.launch_persistent_context(str(profile_dir()), **kw)
+        # Edge first (installed with Windows); its profile folder can still be held for a moment by a browser that
+        # is closing, so it gets a second try before Playwright's own Chromium is used
+        errors = []
+        for wait in (0.0, 3.0):
+            time.sleep(wait)
+            try:
+                self._ctx = self._pw.chromium.launch_persistent_context(str(profile_dir()), channel="msedge", **kw)
+                break
+            except Exception as e:
+                errors.append(f"Edge: {str(e).splitlines()[0][:160]}")
+        else:
+            try:
+                self._ctx = self._pw.chromium.launch_persistent_context(str(profile_dir()), **kw)
+            except Exception as e:
+                errors.append(f"Chromium: {str(e).splitlines()[0][:160]}")
+                self._pw.stop()
+                self._pw = None
+                raise RuntimeError("Amazon's browser did not start. " + " | ".join(errors) + ". Close any browser "
+                                   "window using the Benchwright profile, or run `playwright install chromium`.")
         self._headed = headed
 
     def close(self) -> None:

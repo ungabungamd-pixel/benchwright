@@ -18,6 +18,7 @@ Load `ardupilot.param` into ardupilot (ArduPilot: Mission Planner > Config > Ful
 | GRIP_TYPE | 1 | servo gripper |
 | GRIP_GRAB | 1900 | PWM that closes the claw (ArduPilot default; check the jaws close on the object) |
 | GRIP_RELEASE | 1100 | PWM that opens the claw (ArduPilot default) |
+| RC8_OPTION | 19 | the pilot works the claw from the transmitter: a two-position switch assigned to channel 8 closes and opens it (auxiliary function 19, Gripper: https://ardupilot.org/copter/docs/common-auxiliary-functions.html) |
 | GPS_TYPE | 1 | auto-detect the GNSS receiver (https://ardupilot.org/copter/docs/common-gps-how-to.html) |
 | RSSI_TYPE | 3 | link quality from the receiver's CRSF telemetry (https://ardupilot.org/copter/docs/common-tbs-rc.html) |
 

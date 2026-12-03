@@ -251,6 +251,12 @@ def breakdown(spec, llm, ledger, online: bool = True) -> dict:
                 notes.append(f"the model named {c['name']!r} ({c['block']}); {by['name']!r} ({by['block']}) does that "
                              "job; left out")
                 continue
+            if c["block"] == "storage" and spec.has("wifi") and "storage" not in {r["block"] for r in final} and \
+                    not re.search(r"\bsd\b|micro ?sd|memory card|\bcard\b|offline|without (?:wi-?fi|internet)",
+                                  spec.request.lower()):
+                notes.append(f"the model named {c['name']!r} (storage); the readings go over Wi-Fi and the request "
+                             "names no card; left out")
+                continue
             if c["block"] == "imaging" and any(r["block"] == "fpv_video" for r in final) and \
                     not re.search(r"\bphoto|picture|image|scan|photogrammetry", spec.request.lower()):
                 notes.append(f"the model named {c['name']!r} (imaging); the FPV camera is the build's camera and the "
