@@ -1349,9 +1349,11 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             loop.insert(1, "if (SerialBT.available()) btCommand(SerialBT.readStringUntil('\\n'));   // from a paired "
                            "phone's Bluetooth terminal, token first")
     # ---- a camera to look through, on an ESP32-CAM that runs the build: the picture streams to a phone's browser
+    cam_stream = False
     if "esp32-cam" in board or "esp32cam" in board:
         if any(s["block"] == "imaging" and (s.get("numbers") or {}).get("viewing") for s in subs):
             serve = False                          # this page and stream replace the plain web page
+            cam_stream = True                      # and its WiFi: no second SSID/PASS from the readings uploader
             inc += ["esp_camera.h", "WiFi.h", "esp_http_server.h"]
             glob += _CAM_GLOB + ['const char* SSID = "your-network";   // set',
                                  'const char* PASS = "your-password";  // set',
@@ -1401,7 +1403,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             setup.append('server.on("/cmd", handleCmd);')
         setup.append("server.begin();")
         loop.insert(0, "server.handleClient();")
-    elif wifi:
+    elif wifi and not cam_stream:
         inc += ["WiFi.h", "HTTPClient.h"]
         glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set',
                  'const char* SERVER = "http://192.168.1.10:8000/readings";   // set: where the readings go']
@@ -1411,7 +1413,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                  "  HTTPClient http; http.begin(SERVER); http.addHeader(\"Content-Type\", \"application/json\");",
                  f"  int code = http.POST(String(\"{{\") + {body} + \"}}\");",
                  '  Serial.print("sent: "); Serial.println(code); http.end();', "}"]
-    if interval and esp32:
+    if interval and esp32 and not cam_stream:      # a streaming camera stays awake
         loop += [f"esp_sleep_enable_timer_wakeup({int(interval)}ULL * 1000000ULL);   // every {interval:g} s",
                  "esp_deep_sleep_start();"]
     elif interval:
