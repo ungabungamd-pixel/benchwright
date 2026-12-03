@@ -383,6 +383,57 @@ def blind_drive(ctx, sub: dict, mat_key: str, origin=(0.0, 0.0)):
     return parts, placed
 
 
+WIND = r"\bwind ?speed\b|\banemometer\b|\bhow (?:windy|hard the wind)\b"
+
+
+def anemometer(ctx, sub: dict, mat_key: str, origin=(0.0, 0.0)):
+    """A cup anemometer for a hall-sensor wind gauge: a printed rotor (three hemispherical cups on 60 mm arms, the
+    377 mm cup circle the firmware's WHEEL_MM assumes) turning on a 608 bearing over a printed stub axle, with a
+    magnet in its hub passing a hall sensor once a turn; and a base that clamps on a 20 mm mast."""
+    ox, oy = origin
+    arm_r, cup_r, cup_t = 60.0, 22.0, 2.0
+    hub_d, hub_h = 44.0, 14.0
+    b_od, b_w, b_bore = 22.0, 7.0, 8.0                   # a 608ZZ: 8 x 22 x 7 mm
+    mag, mag_r = 6.0, 16.5                               # a 6 x 3 mm disc magnet, on its circle round the axis
+    plate_d, plate_t, shoulder = 56.0, 6.0, 1.0
+    slip = 0.15
+    # base: a plate on a socket for the mast, a stub axle the bearing's inner race slides on, and a pocket for the
+    # hall sensor's head under the magnet's circle (with a hole for its wires)
+    plate = cq.Workplane("XY").circle(plate_d / 2).extrude(plate_t)
+    socket = (cq.Workplane("XY").circle(20.0 / 2 + 0.3 + 3.0).circle(20.0 / 2 + 0.3).extrude(25.0)
+              .translate((0, 0, -25.0)))
+    pin = (cq.Workplane("XY").circle(b_bore / 2 - slip).extrude(shoulder + b_w)
+           .union(cq.Workplane("XY").circle(b_bore / 2 + 2.0).extrude(shoulder))      # lifts the outer race clear
+           .translate((0, 0, plate_t)))
+    hall_pocket = _box(4.6, 3.6, 3.0, mag_r, 0, plate_t - 3.0)                         # a TO-92 head, face up
+    wire = cq.Workplane("XY").circle(1.6).extrude(plate_t + 2).translate((mag_r, 0, -1))
+    base = plate.union(socket).union(pin).cut(hall_pocket).cut(wire)
+    # rotor: the hub sits on the bearing (its pocket open below), the arms and cups round it
+    z_rot = plate_t + shoulder
+    hub = cq.Workplane("XY").circle(hub_d / 2).extrude(hub_h)
+    hub = hub.cut(cq.Workplane("XY").circle(b_od / 2 + 0.1).extrude(b_w))            # the bearing's press fit
+    hub = hub.cut(cq.Workplane("XY").circle(b_bore / 2 + 1.5).extrude(hub_h))        # clears the axle's tip
+    hub = hub.cut(_box(mag + 0.4, mag + 0.4, 3.2, mag_r, 0, 0))                      # the magnet, glued in
+    rotor = hub
+    zc = hub_h / 2
+    for k in range(3):
+        a = k * 120.0
+        arm_ = _box(arm_r - hub_d / 2 + 2, 8.0, 6.0, (hub_d / 2 + arm_r) / 2 - 1, 0, zc - 3.0)
+        cup = (cq.Workplane("XY").sphere(cup_r).cut(cq.Workplane("XY").sphere(cup_r - cup_t))
+               .cut(_box(2 * cup_r + 2, cup_r + 1, 2 * cup_r + 2, 0, (cup_r + 1) / 2, -cup_r - 1))  # open to +y
+               .translate((arm_r, 0, zc)))
+        rotor = rotor.union(arm_.union(cup).rotate((0, 0, 0), (0, 0, 1), a))
+    parts = [HS._part(ctx, "anemometer_base", "printed anemometer base: mast socket, stub axle, hall pocket", base,
+                      sub["name"], mat_key, step=1, color="#2d9cdb", pos=(ox, oy, 0.0)),
+             HS._part(ctx, "anemometer_rotor", f"printed cup rotor, {2 * (arm_r + cup_r):g} mm across", rotor,
+                      sub["name"], mat_key, step=2, color="#ff8a1f", pos=(ox, oy, z_rot))]
+    brg = HS._bought("608ZZ bearing", (b_od, b_od, b_w), (ox, oy, z_rot), sub["name"], "#c0c0c0", 2)
+    brg["ring"] = (b_od, b_bore, False)
+    magnet = HS._bought("6 x 3 mm disc magnet", (mag, mag, 3.0), (ox + mag_r, oy, z_rot), sub["name"], "#8c8c8c", 2)
+    sub.setdefault("numbers", {})["cup_circle_mm"] = round(2 * 3.14159 * arm_r)
+    return parts, [brg, magnet]
+
+
 def build(ctx, subs: list[dict], mat_key: str, x0: float, below: bool = False) -> tuple[list, list]:
     """The printed mechanism for every servo or gear-motor block, each drawn at the origin and then laid out side by
     side from x0 along +x by its own extent; with `below` (a build that flies), a gripper hangs under the frame.
@@ -397,11 +448,13 @@ def build(ctx, subs: list[dict], mat_key: str, x0: float, below: bool = False) -
             p2, pl2 = conveyor(ctx, s, mat_key)
         elif s["block"] == "blinds":
             p2, pl2 = blind_drive(ctx, s, mat_key)
+        elif s["block"] == "sensing" and re.search(WIND, req):
+            p2, pl2 = anemometer(ctx, s, mat_key)
         elif not [p for p in s["parts"] if "servo" in p["role"]]:
             continue
         elif s["block"] == "positioner":
             n = int((s.get("numbers") or {}).get("servos") or 1)
-            if n == 2 and re.search(r"\bpan\b|\btilt", req):
+            if n == 2 and re.search(r"\bpan\b|\btilt|\blaser (?:toy|pointer)\b|\bcat laser\b", req):
                 p2, pl2 = pan_tilt(ctx, s, mat_key)
             else:
                 arm_mm = float(s.get("params", {}).get("arm_m") or 0.05) * 1000

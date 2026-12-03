@@ -96,7 +96,8 @@ def io_of(p: dict) -> dict:
     elif bus in (None, "i2c") and src["interface"] in ("family", "not stated") and re.search(
             r"\bhall(?:[- ]effect)? (?:sensor|switch|module)|\breed (?:switch|sensor)|\bir (?:obstacle|infrared) "
             r"(?:sensor|avoid\w*)|\bobstacle avoid\w* sensor|\btilt (?:switch|sensor)|\bvibration (?:switch|sensor)|"
-            r"\bwater leak|\bleak (?:sensor|detector)|\btouch (?:sensor|switch)|\bttp223\b", text):
+            r"\bwater leak|\bleak (?:sensor|detector)|\btouch (?:sensor|switch)|\bttp223\b|\btcrt ?5000\b|"
+            r"\bline (?:track\w*|follow\w*|sensor)|\breflective (?:infrared|ir)\b|\binfrared obstacle", text):
         bus, signals, src["interface"] = "gpio", ["signal"], "part (name)"   # one digital output
     # a bare reed contact (two wires, no board) is passive: the voltage its listing states is what its contacts are
     # rated to switch, not a supply, and it works at any logic level on a pulled-up input
