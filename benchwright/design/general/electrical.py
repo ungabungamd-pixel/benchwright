@@ -80,6 +80,13 @@ def plan(subs: list[dict]) -> dict:
                 for sig, pin in zip(("MOSI", "MISO", "SCK", "CS"), spi):
                     rows.append({"block": s["block"], "device": p["device"], "signal": sig, "pin": pin, "bus": "SPI"})
                 used_spi = True
+            elif t == "uart":                              # two pins: the device's TX and RX
+                for sig in ("TX", "RX"):
+                    while free and free[0] in (set(i2c) | (set(spi) if used_spi else set())):
+                        free.pop(0)
+                    pin = free.pop(0) if free else None
+                    rows.append({"block": s["block"], "device": p["device"], "signal": sig, "pin": pin or "NO PIN LEFT",
+                                 "bus": "UART", "logic_v": p.get("logic_v")})
             elif t in ("adc", "analog"):
                 pin = adc.pop(0) if adc else None
                 if pin in free:
@@ -88,7 +95,8 @@ def plan(subs: list[dict]) -> dict:
                              "bus": "ADC"})
             else:
                 n = p.get("n", 1)
-                names = _signals(p["device"], n)
+                sigs = p.get("signals") or []
+                names = list(sigs) if len(sigs) == n and n > 1 else _signals(p["device"], n)
                 for sig in names:
                     reserved = set(i2c) if used_i2c or any(q["type"] == "i2c" for x in subs for q in x["pins"]) else set()
                     while free and free[0] in reserved | (set(spi) if used_spi else set()):
@@ -139,6 +147,23 @@ def wiring_md(design, subs: list[dict], pp: dict, power: dict | None) -> str:
         L.append("- Motor driver: the firmware drives each motor by PWM on its two inputs (IN1/IN2, IN3/IN4). Tie the "
                  "driver's enable pins high: ENA and ENB on an L298N, PWMA, PWMB and STBY on a TB6612, nSLEEP on a "
                  "DRV8833 (high or left to its pull-up, per the carrier's page).")
+    for s in subs:                                     # a relay in an appliance's live wire: the mains side
+        n = s["numbers"]
+        if s["block"] != "relay" or n.get("dry_contact") or not n.get("load_a"):
+            continue
+        amps = n["load_a"]
+        fuse = next((f for f in (1, 2, 3, 5, 7.5, 10, 13, 15, 20, 25, 30) if f >= amps * 1.25), None)
+        L += ["", "## Mains side", "",
+              f"The relay switches the {n.get('switched', 'appliance')}'s live wire: {amps:.1f} A at mains voltage. "
+              "Wire this side with the power unplugged, and test it with the lid closed:", ""]
+        L += [f"- {x}" for x in s.get("notes", []) if "AWG" in x]
+        L += [f"- A {fuse:g} A fuse (or a fused plug) in the live wire ahead of the relay: 1.25 x the load current."
+              if fuse else f"- The load is {amps:.1f} A, above the relay boards Benchwright buys: use a contactor.",
+              "- Only the live wire goes through the relay's COM and NO terminals; neutral and earth run straight "
+              "through, and the earth stays connected end to end.",
+              "- Every mains joint sits inside a closed box with a cable gland or strain relief on each cable, and the "
+              "low-voltage side stays on the far side of the relay board's isolation slot.",
+              "- A ready-made smart plug rated for the load does the same job with a certified enclosure."]
     from .io import io_of                              # every part's I/O as its own data states it
     L += ["", "## I/O of every part", "", "Read from each part's own data; 'family' or 'not stated' means check that "
           "field against the part's page before wiring.", "",
@@ -166,42 +191,177 @@ def wiring_md(design, subs: list[dict], pp: dict, power: dict | None) -> str:
     return "\n".join(L) + "\n"
 
 
+
 # ------------------------------------------------------------------------------------------------ firmware
+# outputs the firmware drives the same way whatever they are: a switched output, a motor both ways, a servo
+SWITCH_OUT = {"relay": "RELAY", "valve": "VALVE", "solenoid": "SOLENOID", "haptic": "VIBE", "electromagnet": "MAGNET",
+              "alert": "BUZZER"}
+MOTOR_OUT = {"linear_actuator": "ACTUATOR", "conveyor": "BELT", "blinds": "BLIND"}
+SERVO_OUT = {"positioner": "SERVO", "arm": "JOINT", "grip": "GRIP"}
+
+
+# I2C sensor boards by name: (name regex, library, includes, globals, setup, loop, readings shown)
+I2C_SENSORS = [
+    (r"tcs34725", "Adafruit TCS34725", ["Adafruit_TCS34725.h"],
+     ["Adafruit_TCS34725 color(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);"],
+     ['if (!color.begin()) Serial.println("TCS34725 not found");'],
+     ["uint16_t r16, g16, b16, c16;", "color.getRawData(&r16, &g16, &b16, &c16);",
+      "float red = r16, green = g16, blue = b16;"], [("red", ""), ("green", ""), ("blue", "")]),
+    (r"bh1750", "BH1750 (Christopher Laws)", ["BH1750.h"], ["BH1750 lightMeter;"],
+     ['if (!lightMeter.begin()) Serial.println("BH1750 not found");'],
+     ["float lux = lightMeter.readLightLevel();"], [("lux", "lx")]),
+    (r"mpu-?6050|gy-?521", "Adafruit MPU6050", ["Adafruit_MPU6050.h", "Adafruit_Sensor.h"], ["Adafruit_MPU6050 mpu;"],
+     ['if (!mpu.begin()) Serial.println("MPU6050 not found");'],
+     ["sensors_event_t a, g, tmp;", "mpu.getEvent(&a, &g, &tmp);",
+      "float pitch = atan2(a.acceleration.x, a.acceleration.z) * 57.2958;   // degrees from upright",
+      "float rate = g.gyro.y * 57.2958;   // degrees per second"], [("pitch", "deg"), ("rate", "deg/s")]),
+    (r"bmp280", "Adafruit BMP280 Library", ["Adafruit_BMP280.h"], ["Adafruit_BMP280 bmp;"],
+     ['if (!bmp.begin(0x76) && !bmp.begin(0x77)) Serial.println("BMP280 not found");'],
+     ["float tC = bmp.readTemperature();", "float hPa = bmp.readPressure() / 100.0F;"], [("tC", "C"), ("hPa", "hPa")]),
+    (r"aht[12]\d", "Adafruit AHTX0", ["Adafruit_AHTX0.h"], ["Adafruit_AHTX0 aht;"],
+     ['if (!aht.begin()) Serial.println("AHT sensor not found");'],
+     ["sensors_event_t hum, temp;", "aht.getEvent(&hum, &temp);", "float tC = temp.temperature;",
+      "float rh = hum.relative_humidity;"], [("tC", "C"), ("rh", "%RH")]),
+    (r"ina219", "Adafruit INA219", ["Adafruit_INA219.h"], ["Adafruit_INA219 ina;"],
+     ['if (!ina.begin()) Serial.println("INA219 not found");'],
+     ["float mA = ina.getCurrent_mA();", "float volts = ina.getBusVoltage_V();"], [("mA", "mA"), ("volts", "V")]),
+]
+
+
+class Pins:
+    """The wiring sheet's rows and which of them the firmware drives or reads. A row the firmware never touches, or a
+    pin the firmware needs that the sheet does not wire, is a firmware check that fails (verify.py)."""
+
+    def __init__(self, rows: list[dict]):
+        self.rows, self.used, self.missing = rows, set(), []
+
+    def one(self, sig: str, dev: str = "", block: str | None = None) -> str:
+        for i, r in enumerate(self.rows):
+            if (block is None or r.get("block") == block) and sig.lower() in str(r["signal"]).lower() \
+                    and dev.lower() in str(r["device"]).lower():
+                self.used.add(i)
+                return str(r["pin"])
+        self.missing.append(f"{sig} of {dev or block or 'a device'}")
+        return "0 /* set */"
+
+    def has(self, sig: str = "", dev: str = "", block: str | None = None) -> bool:
+        return any((block is None or r.get("block") == block) and sig.lower() in str(r["signal"]).lower()
+                   and dev.lower() in str(r["device"]).lower() for r in self.rows)
+
+    def of(self, block: str, sig: str = "", dev: str = "", bus: str | None = None) -> list[str]:
+        out = []
+        for i, r in enumerate(self.rows):
+            if r.get("block") == block and sig.lower() in str(r["signal"]).lower() and \
+                    re.search(dev or "", str(r["device"]), re.I) and (bus is None or r.get("bus") == bus):
+                self.used.add(i)
+                out.append(str(r["pin"]))
+        return out
+
+    def dev(self, rx: str) -> bool:
+        hit = False
+        for i, r in enumerate(self.rows):
+            if re.search(rx, str(r["device"]), re.I):
+                self.used.add(i)
+                hit = True
+        return hit
+
+    def unused(self, block: str | None = None) -> list[int]:
+        return [i for i, r in enumerate(self.rows) if i not in self.used and (block is None or r.get("block") == block)]
+
+    def report(self) -> dict:
+        return {"rows": len(self.rows), "used": len(self.used),
+                "unused": [f"{self.rows[i]['device'][:48]}: {self.rows[i]['signal']} on pin {self.rows[i]['pin']}"
+                           for i in self.unused()],
+                "missing": list(dict.fromkeys(self.missing))}
+
+
 def firmware(design, subs: list[dict], pp: dict, spec) -> tuple[str, str]:
-    """(filename, text). An Arduino sketch for a microcontroller, a Python script for a Raspberry Pi. Built from one
-    pattern per device; every reading is printed to the serial monitor and shown on the display if there is one."""
+    name, text, _ = firmware_plan(design, subs, pp, spec)
+    return name, text
+
+
+def firmware_plan(design, subs: list[dict], pp: dict, spec) -> tuple[str, str, dict]:
+    """(filename, text, pin use). An Arduino sketch for a microcontroller, a Python script for a Raspberry Pi. Built
+    from one pattern per device and one per kind of output; every pin on the wiring sheet is driven or read, and the
+    pin use says which were not."""
+    P = Pins(pp.get("pins", []))
+    if pp.get("board_id") == "raspberry-pi":
+        name, text = _pi(subs, P, spec)
+        return name, text, P.report()
+    name, text = _arduino(subs, P, pp, spec)
+    return name, text, P.report()
+
+
+def _display_kind(devs: list[dict]) -> tuple[str | None, dict | None]:
+    d = next((p for p in devs if p.get("family") == "display"), None)
+    if d is None:
+        return None, None
+    n = (d.get("id", "") + " " + d.get("name", "")).lower()
+    if re.search(r"sh1106", n):
+        return "sh1106", d
+    if re.search(r"oled|ssd1306|128 ?x ?(?:64|32)|0\.9[16]", n):
+        return "ssd1306", d
+    if re.search(r"lcd|1602|2004|16 ?x ?2|20 ?x ?4|character", n):
+        return "lcd", d
+    return None, d
+
+
+def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
     by = {s["block"]: s for s in subs}
-    pins = {(r["device"], r["signal"]): r["pin"] for r in pp.get("pins", [])}
     devs = [p for s in subs for p in s["parts"]]
     has = lambda w: any(w in (p["id"] + " " + p["name"]).lower() for p in devs)
-
-    def pin(sig: str, dev: str = "") -> str:
-        for (d, s), p in pins.items():
-            if sig.lower() in s.lower() and dev.lower() in d.lower():
-                return str(p)
-        return "0 /* set */"
-    if pp.get("board_id") == "raspberry-pi":
-        return "scan.py", _pi_script(by, pins, spec)
     board = (pp.get("board") or "").lower()
     esp32 = "esp32" in board
-    inc, libs, glob, setup, loop, show = ["Arduino.h", "Wire.h"], [], [], [], [], []
+    inc, libs, glob, setup, loop, show, funcs = ["Arduino.h", "Wire.h"], [], [], [], [], [], []
+    cmds: list[str] = []                       # branches of command(): "NAME value" from the serial monitor or web
     interval = spec.value("interval_s")
+    wifi = (spec.has("wifi") or spec.has("app")) and esp32
+    serve = wifi and not interval              # a page on the network to drive it from a phone
+    # buttons: each feature below takes the ones it needs, in order
+    btn_pins = P.of("user_input")
+    for i, bp in enumerate(btn_pins):
+        glob.append(f"const int BTN{i + 1} = {bp};")
+        setup.append(f"pinMode(BTN{i + 1}, INPUT_PULLUP);")
+    free_btn = list(range(1, len(btn_pins) + 1))
+
+    def take(k: int) -> list[int]:
+        if len(free_btn) < k:
+            return []
+        got = free_btn[:k]
+        del free_btn[:k]
+        return got
+
     stepper = None
-    if has("28byj") or has("uln2003"):
+    if P.has("IN1", "28byj") or P.has("IN1", "uln2003") or has("28byj") or has("uln2003"):
         stepper = "half4"
         inc.append("AccelStepper.h"); libs.append("AccelStepper")
-        glob.append(f"AccelStepper motor(AccelStepper::HALF4WIRE, {pin('IN1')}, {pin('IN3')}, {pin('IN2')}, "
-                    f"{pin('IN4')});")
+        glob.append(f"AccelStepper motor(AccelStepper::HALF4WIRE, {P.one('IN1')}, {P.one('IN3')}, {P.one('IN2')}, "
+                    f"{P.one('IN4')});")
         setup += ["motor.setMaxSpeed(500);", "motor.setAcceleration(200);"]
-    elif has("a4988") or has("tmc2209") or has("drv8825"):
+    elif len([r for r in P.rows if r["signal"] == "STEP"]) > 1:
+        stepper = "multi"                       # one driver per axis: a plotter, a CNC
+        idx = {s: [i for i, r in enumerate(P.rows) if r["signal"] == s] for s in ("STEP", "DIR", "EN")}
+        P.used.update(idx["STEP"] + idx["DIR"] + idx["EN"])
+        pin_ = lambda s, k: str(P.rows[idx[s][k]]["pin"]) if k < len(idx[s]) else "0 /* set */"
+        n_ax = len(idx["STEP"])
+        inc.append("AccelStepper.h"); libs.append("AccelStepper")
+        glob += [f"const int AXES = {n_ax};",
+                 "AccelStepper axis[AXES] = {" + ", ".join(f"AccelStepper(AccelStepper::DRIVER, {pin_('STEP', k)}, "
+                                                          f"{pin_('DIR', k)})" for k in range(n_ax)) + "};",
+                 "const int EN_PIN[AXES] = {" + ", ".join(pin_("EN", k) for k in range(n_ax)) + "};"]
+        setup.append("for (int i = 0; i < AXES; i++) { pinMode(EN_PIN[i], OUTPUT); digitalWrite(EN_PIN[i], LOW); "
+                     "axis[i].setMaxSpeed(800); axis[i].setAcceleration(400); }   // drivers on")
+    elif has("a4988") or has("tmc2209") or has("tmc2208") or has("drv8825") or P.has("STEP"):
         stepper = "driver"
         inc.append("AccelStepper.h"); libs.append("AccelStepper")
-        glob += [f"AccelStepper motor(AccelStepper::DRIVER, {pin('STEP')}, {pin('DIR')});",
-                 f"const int EN_PIN = {pin('EN')};"]
+        glob += [f"AccelStepper motor(AccelStepper::DRIVER, {P.one('STEP')}, {P.one('DIR')});",
+                 f"const int EN_PIN = {P.one('EN')};"]
         setup += ["pinMode(EN_PIN, OUTPUT);", "digitalWrite(EN_PIN, LOW);  // driver on",
                   "motor.setMaxSpeed(800);      // steps per second: set from the travel speed in the report",
                   "motor.setAcceleration(400);"]
+    # ---- sensors
     if has("bme280"):
+        P.dev("bme280")
         inc.append("Adafruit_BME280.h"); libs.append("Adafruit BME280 Library")
         glob.append("Adafruit_BME280 bme;")
         setup.append('if (!bme.begin(0x76) && !bme.begin(0x77)) Serial.println("BME280 not found");')
@@ -209,129 +369,207 @@ def firmware(design, subs: list[dict], pp: dict, spec) -> tuple[str, str]:
                  "float hPa = bme.readPressure() / 100.0F;"]
         show += [("tC", "C"), ("rh", "%RH"), ("hPa", "hPa")]
     elif has("sht4"):
+        P.dev("sht4")
         inc.append("Adafruit_SHT4x.h"); libs.append("Adafruit SHT4x Library")
         glob.append("Adafruit_SHT4x sht4;")
         setup.append('if (!sht4.begin()) Serial.println("SHT4x not found");')
         loop += ["sensors_event_t hum, temp;", "sht4.getEvent(&hum, &temp);", "float tC = temp.temperature;",
                  "float rh = hum.relative_humidity;"]
         show += [("tC", "C"), ("rh", "%RH")]
-    elif has("dht22"):
+    elif has("dht22") or has("dht11") or has("am2302"):
+        kind = "DHT11" if has("dht11") else "DHT22"
+        dpin = P.of("sensing", dev=r"dht|am2302")
+        dpin = dpin[0] if dpin else P.one("", "dht")
         inc.append("DHT.h"); libs.append("DHT sensor library")
-        glob.append(f"DHT dht({pin('signal', 'dht')}, DHT22);")
+        glob.append(f"DHT dht({dpin}, {kind});")
         setup.append("dht.begin();")
         loop += ["float tC = dht.readTemperature();", "float rh = dht.readHumidity();"]
         show += [("tC", "C"), ("rh", "%RH")]
-    if has("hx711"):
+    if "weighing" in by or has("hx711"):
         inc.append("HX711.h"); libs.append("HX711 (Bogdan Necula)")
         glob += ["HX711 scale;", "float CAL = 420.0;   // set: put a known weight on, CAL = reading / grams"]
-        setup += [f"scale.begin({pin('DOUT')}, {pin('SCK')});", "scale.set_scale(CAL);", "scale.tare();"]
+        setup += [f"scale.begin({P.one('DOUT', block='weighing' if 'weighing' in by else None)}, "
+                  f"{P.one('SCK', block='weighing' if 'weighing' in by else None)});", "scale.set_scale(CAL);",
+                  "scale.tare();"]
         loop.append("float grams = scale.get_units(5);")
         show.append(("grams", "g"))
+        tare = take(1)
+        if tare:
+            loop.insert(0, f"if (digitalRead(BTN{tare[0]}) == LOW) {{ scale.tare(); delay(300); }}   // tare")
     if has("vl53l0x"):
+        P.dev("vl53l0x")
         inc.append("Adafruit_VL53L0X.h"); libs.append("Adafruit_VL53L0X")
         glob.append("Adafruit_VL53L0X lox;")
         setup.append('if (!lox.begin()) Serial.println("VL53L0X not found");')
         loop += ["VL53L0X_RangingMeasurementData_t m;", "lox.rangingTest(&m, false);", "float mm = m.RangeMilliMeter;"]
         show.append(("mm", "mm"))
-    elif has("hc-sr04"):
-        glob += [f"const int TRIG = {pin('signal 1', 'hc-sr04')};", f"const int ECHO = {pin('signal 2', 'hc-sr04')};"]
+    elif P.has("TRIG") or has("hc-sr04"):
+        trig = P.one("TRIG") if P.has("TRIG") else P.one("signal 1", "hc-sr04")
+        echo = P.one("ECHO") if P.has("ECHO") else P.one("signal 2", "hc-sr04")
+        glob += [f"const int TRIG = {trig};", f"const int ECHO = {echo};"]
         setup += ["pinMode(TRIG, OUTPUT);", "pinMode(ECHO, INPUT);"]
         loop += ["digitalWrite(TRIG, LOW); delayMicroseconds(2); digitalWrite(TRIG, HIGH); delayMicroseconds(10);",
                  "digitalWrite(TRIG, LOW);", "float mm = pulseIn(ECHO, HIGH, 30000) * 0.343 / 2.0;"]
         show.append(("mm", "mm"))
-    if has("pir"):
-        glob.append(f"const int PIR = {pin('signal', 'pir')};")
+    pir = [r for r in P.rows if r.get("block") == "sensing" and re.search(r"\bpir\b|motion", r["device"], re.I)]
+    if pir:
+        glob.append(f"const int PIR = {P.of('sensing', dev=r'pir|motion')[0]};")
         setup.append("pinMode(PIR, INPUT);")
         loop.append("float motion = digitalRead(PIR);")
         show.append(("motion", "(1 = motion)"))
-    if has("soil"):
-        analog = any(r["bus"] == "ADC" and "soil" in r["device"].lower() for r in pp.get("pins", []))
-        if analog:
-            glob.append(f"const int SOIL = {pin('analog', 'soil')};")
-            loop.append("float soil = analogRead(SOIL);   // dry reads high on a capacitive probe: calibrate in water")
-            show.append(("soil", "raw"))
-    if has("ssd1306"):
-        inc += ["Adafruit_GFX.h", "Adafruit_SSD1306.h"]; libs.append("Adafruit SSD1306")
-        glob.append("Adafruit_SSD1306 oled(128, 64, &Wire, -1);")
-        setup += ["oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);", "oled.setTextColor(SSD1306_WHITE);"]
-    elif has("1602") or has("lcd"):
-        inc.append("LiquidCrystal_I2C.h"); libs.append("LiquidCrystal I2C (Frank de Brabander)")
-        glob.append("LiquidCrystal_I2C lcd(0x27, 16, 2);   // set: 0x20 to 0x27 on the backpack's jumpers")
-        setup += ["lcd.init();", "lcd.backlight();"]
-    if "user_input" in by:
-        n = int(by["user_input"]["params"].get("qty", 1))
-        for i in range(n):
-            glob.append(f"const int BTN{i + 1} = {pin(f'button {i + 1}')};")
-            setup.append(f"pinMode(BTN{i + 1}, INPUT_PULLUP);")
-        if has("hx711"):
-            loop.insert(0, "if (digitalRead(BTN1) == LOW) { scale.tare(); delay(300); }   // tare")
-    if has("neopixel") or has("ws2812"):
-        inc.append("Adafruit_NeoPixel.h"); libs.append("Adafruit NeoPixel")
-        n_led = int(next((s["numbers"]["led_count"] for s in subs if s["numbers"].get("led_count")), 8))  # lit LEDs
-        glob.append(f"Adafruit_NeoPixel leds({n_led}, {pin('signal', 'neopixel')}, NEO_GRB + NEO_KHZ800);")
-        setup += ["leds.begin();", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
-    if has("ds3231"):
+    soil = P.of("sensing", dev=r"soil|moisture", bus="ADC")
+    if soil:
+        glob.append(f"const int NSOIL = {len(soil)};")
+        glob.append("const int SOIL[NSOIL] = {" + ", ".join(soil) + "};")
+        loop.append("float soil = analogRead(SOIL[0]);   // dry reads high on a capacitive probe: calibrate in water")
+        show.append(("soil", "raw"))
+        if len(soil) > 1 and "fluid_pump" not in by:          # no pump reads them one by one: show each
+            for i in range(1, len(soil)):
+                loop.append(f"float soil{i + 1} = analogRead(SOIL[{i}]);")
+                show.append((f"soil{i + 1}", "raw"))
+    if has("ds3231") or "timekeeping" in by:
+        P.of("timekeeping")
         inc.append("RTClib.h"); libs.append("RTClib")
         glob.append("RTC_DS3231 rtc;")
         setup.append('if (!rtc.begin()) Serial.println("DS3231 not found");')
-    if has("buzzer"):
-        glob.append(f"const int BUZZER = {pin('signal', 'buzzer')};")
-        setup.append("pinMode(BUZZER, OUTPUT);")
-        if has("pir"):
-            loop.append("digitalWrite(BUZZER, motion > 0 ? HIGH : LOW);")
-    def bpin(block: str, sig: str = "") -> str | None:
-        r = next((r for r in pp.get("pins", []) if r.get("block") == block and sig.lower() in r["signal"].lower()),
-                 None)
-        return str(r["pin"]) if r else None
     has_temp = any(v == "tC" for v, _ in show)
     if has("ds18b20") and not has_temp:
         inc += ["OneWire.h", "DallasTemperature.h"]; libs += ["OneWire", "DallasTemperature"]
-        glob += [f"OneWire oneWire({pin('signal', 'ds18b20')});", "DallasTemperature probe(&oneWire);"]
+        glob += [f"OneWire oneWire({P.one('', 'ds18b20')});", "DallasTemperature probe(&oneWire);"]
         setup.append("probe.begin();")
         loop += ["probe.requestTemperatures();", "float tC = probe.getTempCByIndex(0);"]
         show.append(("tC", "C"))
         has_temp = True
-    if "heater" in by and bpin("heater"):
+    for rx, lib, inc_, glob_, setup_, loop_, show_ in I2C_SENSORS:
+        if not any(re.search(rx, str(r["device"]), re.I) for r in P.rows):
+            continue
+        if any(v == s for v, _ in show for s, _ in show_):
+            continue                                       # a reading another sensor already gives: left unread
+        P.dev(rx)
+        inc += inc_; libs.append(lib); glob += glob_; setup += setup_; loop += loop_; show += show_
+    has_temp = any(v == "tC" for v, _ in show)
+    # any other sensor pin: read it and print it, so every wired sensor reports
+    for k, i in enumerate(P.unused("sensing")):
+        r = P.rows[i]
+        if r.get("bus") not in ("ADC", "GPIO", "PWM"):
+            continue
+        P.used.add(i)
+        v = f"in{k + 1}"
+        glob.append(f"const int IN{k + 1}_PIN = {r['pin']};   // {r['device'][:50]}: {r['signal']}")
+        if r.get("bus") == "ADC":
+            loop.append(f"float {v} = analogRead(IN{k + 1}_PIN);")
+        else:
+            setup.append(f"pinMode(IN{k + 1}_PIN, INPUT);")
+            loop.append(f"float {v} = digitalRead(IN{k + 1}_PIN);")
+        show.append((v, "raw"))
+    # ---- display
+    dk, disp = _display_kind(devs)
+    if dk:
+        P.of("display")
+        if dk == "sh1106":
+            inc += ["Adafruit_GFX.h", "Adafruit_SH110X.h"]; libs.append("Adafruit SH110X")
+            glob.append("Adafruit_SH1106G oled(128, 64, &Wire, -1);")
+            setup += ["oled.begin(0x3C, true);", "oled.setTextColor(SH110X_WHITE);"]
+        elif dk == "ssd1306":
+            inc += ["Adafruit_GFX.h", "Adafruit_SSD1306.h"]; libs.append("Adafruit SSD1306")
+            glob.append("Adafruit_SSD1306 oled(128, 64, &Wire, -1);")
+            setup += ['if (!oled.begin(SSD1306_SWITCHCAPVCC, 0x3C)) Serial.println("display not found");',
+                      "oled.setTextColor(SSD1306_WHITE);"]
+        else:
+            inc.append("LiquidCrystal_I2C.h"); libs.append("LiquidCrystal I2C (Frank de Brabander)")
+            glob.append("LiquidCrystal_I2C lcd(0x27, 16, 2);   // set: 0x20 to 0x27 on the backpack's jumpers")
+            setup += ["lcd.init();", "lcd.backlight();"]
+    # ---- outputs with their own behaviour
+    if "heater" in by and P.has(block="heater"):
         hold = by["heater"]["numbers"].get("hold_temp_c", 60)
-        glob += [f"const int HEAT = {bpin('heater')};", f"float SET_C = {hold:g};   // set: the temperature to hold"]
+        glob += [f"const int HEAT = {P.of('heater')[0]};", f"float SET_C = {hold:g};   // set: the temperature to hold"]
         setup += ["pinMode(HEAT, OUTPUT);", "digitalWrite(HEAT, LOW);"]
         loop.append("if (tC < SET_C - 1.0) digitalWrite(HEAT, HIGH); else if (tC > SET_C + 1.0) digitalWrite(HEAT, LOW);"
                     "   // on-off control with a 2 degC band" if has_temp else
                     "digitalWrite(HEAT, HIGH);   // no temperature sensor read: add one before leaving it on")
-    if "fluid_pump" in by and bpin("fluid_pump"):
-        glob += [f"const int PUMP = {bpin('fluid_pump')};",
-                 "int DRY = 2000;   // set: the soil reading when it needs water (read it in dry soil)"]
-        setup += ["pinMode(PUMP, OUTPUT);", "digitalWrite(PUMP, LOW);"]
-        cond = "soil > DRY" if any(v == "soil" for v, _ in show) else "true"
-        loop.append(f"if ({cond}) {{ digitalWrite(PUMP, HIGH); delay(3000); digitalWrite(PUMP, LOW); delay(60000); }}"
-                    "   // water for 3 s, then let it soak in for a minute before reading again")
-    level = "user_input" in by and int(by["user_input"]["params"].get("qty", 1)) >= 2
-    if "fan" in by and bpin("fan"):
-        glob += [f"const int FAN = {bpin('fan')};", "int level = 128;   // 0 to 255"]
+    pumps = P.of("fluid_pump") if "fluid_pump" in by else []
+    if pumps:
+        glob += [f"const int NPUMP = {len(pumps)};", "const int PUMP[NPUMP] = {" + ", ".join(pumps) + "};",
+                 "const unsigned long WATER_MS = 3000;   // set: how long each pump runs per watering"]
+        if soil:
+            glob.append(f"int DRY = {2400 if esp32 else 500};   // set: the soil reading when it needs water (read it "
+                        f"in dry soil; 0-{4095 if esp32 else 1023} on this board)")
+        setup.append("for (int i = 0; i < NPUMP; i++) { pinMode(PUMP[i], OUTPUT); digitalWrite(PUMP[i], LOW); }")
+        funcs.append("void runPump(int i, unsigned long ms) { digitalWrite(PUMP[i], HIGH); delay(ms); "
+                     "digitalWrite(PUMP[i], LOW); }")
+        cmds.append('if (name.startsWith("PUMP")) { int i = name.length() > 4 ? name.substring(4).toInt() - 1 : 0; '
+                    'if (i >= 0 && i < NPUMP) runPump(i, arg.toInt() > 0 ? arg.toInt() : WATER_MS); }   '
+                    '// PUMP2 1500: pump 2 for 1.5 s')
+        if soil:
+            loop.append("for (int i = 0; i < NPUMP; i++) {   // each pump waters the pot its own probe sits in")
+            loop.append("  int s = analogRead(SOIL[i < NSOIL ? i : NSOIL - 1]);")
+            loop.append('  Serial.print("pot "); Serial.print(i + 1); Serial.print(": "); Serial.println(s);')
+            loop.append("  if (s > DRY) runPump(i, WATER_MS);")
+            loop.append("}")
+            loop.append("delay(60000);   // let the water soak in for a minute before reading again")
+        else:
+            pb = take(len(pumps)) or take(1)
+            if len(pb) == len(pumps):
+                loop += [f"if (digitalRead(BTN{b}) == LOW) runPump({i}, WATER_MS);   // button {b}: pump {i + 1}"
+                         for i, b in enumerate(pb)]
+            elif pb:
+                loop.append(f"if (digitalRead(BTN{pb[0]}) == LOW) for (int i = 0; i < NPUMP; i++) runPump(i, WATER_MS);"
+                            "   // every pump in turn")
+            elif re.search(r"\bwater(?:s|ing)?\b|\bplants?\b|\bgarden|\birrigat", spec.request.lower()):
+                loop += ["for (int i = 0; i < NPUMP; i++) runPump(i, WATER_MS);",
+                         "delay(3600000UL);   // once an hour: set the schedule"]
+    if "fan" in by and P.has(block="fan"):
+        lv = take(2)
+        glob += [f"const int FAN = {P.of('fan')[0]};", "int level = 128;   // 0 to 255"]
         setup.append("pinMode(FAN, OUTPUT);")
-        if level:
-            loop.append("if (digitalRead(BTN1) == LOW) level = min(255, level + 32); "
-                        "if (digitalRead(BTN2) == LOW) level = max(0, level - 32);   // faster / slower")
+        if lv:
+            loop.append(f"if (digitalRead(BTN{lv[0]}) == LOW) level = min(255, level + 32); "
+                        f"if (digitalRead(BTN{lv[1]}) == LOW) level = max(0, level - 32);   // faster / slower")
+        elif has_temp:
+            loop.append("level = tC > 28 ? 255 : tC > 24 ? 128 : 0;   // set: the temperatures it speeds up at")
         loop += ["analogWrite(FAN, level);", "delay(150);   // button repeat rate"]
-    if (has("neopixel") or has("ws2812")) and level and "fan" not in by:
-        glob.append("int level = 128;   // brightness 0 to 255")
-        loop += ["if (digitalRead(BTN1) == LOW) level = min(255, level + 32); "
-                 "if (digitalRead(BTN2) == LOW) level = max(0, level - 32);   // brighter / dimmer",
-                 "leds.setBrightness(level);", "leds.fill(leds.Color(255, 255, 255));", "leds.show();",
-                 "delay(150);"]
-    if "wheel_drive" in by and bpin("wheel_drive", "IN1"):
-        glob += [f"const int IN1 = {bpin('wheel_drive', 'IN1')}, IN2 = {bpin('wheel_drive', 'IN2')}, "
-                 f"IN3 = {bpin('wheel_drive', 'IN3')}, IN4 = {bpin('wheel_drive', 'IN4')};",
-                 "void drive(int left, int right) {   // -255 to 255 per side",
-                 "  analogWrite(IN1, left > 0 ? left : 0); analogWrite(IN2, left < 0 ? -left : 0);",
-                 "  analogWrite(IN3, right > 0 ? right : 0); analogWrite(IN4, right < 0 ? -right : 0);", "}"]
+    light = P.of("illumination")
+    if light:
+        n_led = int(next((s["numbers"]["led_count"] for s in subs if s["numbers"].get("led_count")), 8))  # lit LEDs
+        pixel = has("neopixel") or has("ws2812") or has("sk6812") or has("addressable")
+        if pixel:
+            inc.append("Adafruit_NeoPixel.h"); libs.append("Adafruit NeoPixel")
+            glob.append(f"Adafruit_NeoPixel leds({n_led}, {light[0]}, NEO_GRB + NEO_KHZ800);")
+            setup += ["leds.begin();", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
+        else:
+            glob.append("const int LIGHT[] = {" + ", ".join(light) + "};")
+            setup.append(f"for (int i = 0; i < {len(light)}; i++) pinMode(LIGHT[i], OUTPUT);")
+        lv = take(2)
+        glob.append("int bright = 128;   // brightness 0 to 255")
+        if lv:
+            loop.append(f"if (digitalRead(BTN{lv[0]}) == LOW) bright = min(255, bright + 32); "
+                        f"if (digitalRead(BTN{lv[1]}) == LOW) bright = max(0, bright - 32);   // brighter / dimmer")
+        elif pir and not any(b in by for b in SWITCH_OUT if b != "alert"):
+            loop.append("bright = motion > 0 ? 255 : 0;   // on while someone is there")
+        if pixel:
+            loop += ["leds.setBrightness(bright);", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
+        else:
+            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], bright);")
+        loop.append("delay(150);")
+        cmds.append('if (name == "LIGHT") bright = constrain(arg.toInt(), 0, 255);')
+    if "wheel_drive" in by and P.has("IN1", block="wheel_drive"):
+        glob += [f"const int IN1 = {P.one('IN1', block='wheel_drive')}, IN2 = {P.one('IN2', block='wheel_drive')}, "
+                 f"IN3 = {P.one('IN3', block='wheel_drive')}, IN4 = {P.one('IN4', block='wheel_drive')};"]
+        funcs += ["void drive(int left, int right) {   // -255 to 255 per side",
+                  "  analogWrite(IN1, left > 0 ? left : 0); analogWrite(IN2, left < 0 ? -left : 0);",
+                  "  analogWrite(IN3, right > 0 ? right : 0); analogWrite(IN4, right < 0 ? -right : 0);", "}"]
         setup += ["pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);"]
-        line = next((r for r in pp.get("pins", []) if r.get("block") == "sensing" and
-                     re.search(r"reflectance|line", r["device"], re.I)), None)
+        line = [r for r in P.rows if r.get("block") == "sensing" and re.search(r"reflectance|line", r["device"], re.I)]
         if line:
-            glob.append(f"const int LINE = {line['pin']};")
+            P.dev(r"reflectance|line")
+            glob.append(f"const int LINE = {line[0]['pin']};")
             setup.append("pinMode(LINE, INPUT);")
             loop.append("if (digitalRead(LINE)) drive(160, 60); else drive(60, 160);   // edge-follow the line")
+        elif any(v == "pitch" for v, _ in show):
+            glob += ["float KP = 25, KD = 0.8;   // set: tune on the bench, KP first, then KD to stop the wobble",
+                     "float UPRIGHT = 0;   // set: the pitch reading when it balances by hand"]
+            loop.append("{ int u = constrain((int)(KP * (pitch - UPRIGHT) + KD * rate), -255, 255); drive(u, u); }"
+                        "   // drive the wheels under the fall")
         elif any(v == "mm" for v, _ in show):
             loop.append("if (mm > 0 && mm < 200) drive(-150, 150); else drive(180, 180);   // turn away from obstacles")
         else:
@@ -340,38 +578,217 @@ def firmware(design, subs: list[dict], pp: dict, spec) -> tuple[str, str]:
         steps = by["rotary_axis"]["numbers"].get("steps_per_rev") or 2048
         deg = by["rotary_axis"]["numbers"].get("view_step_deg") or 10
         glob += [f"const long STEPS_PER_REV = {int(float(steps) * (2 if stepper == 'half4' else 1))};"
-                 "   // half steps on a 28BYJ-48", f"const float VIEW_DEG = {deg};",
-                 "void triggerCamera() { /* take the photo here: see the build book's camera step */ }"]
+                 "   // half steps on a 28BYJ-48", f"const float VIEW_DEG = {deg};"]
+        funcs.append("void triggerCamera() { /* take the photo here: see the build book's camera step */ }")
         loop += ["motor.move((long)(STEPS_PER_REV * VIEW_DEG / 360.0));", "motor.runToPosition();",
                  "delay(800);   // let the object settle", "triggerCamera();"]
+    elif stepper == "multi" and "linear_axis" in by:
+        spm = by["linear_axis"]["numbers"].get("steps_per_mm") or 1 / by["linear_axis"]["numbers"]["resolution_mm"]
+        glob.append(f"const float STEPS_PER_MM = {spm:g};")
+        cmds.append('if (name == "GO") { int s = 0; for (int i = 0; i < AXES; i++) { int e = arg.indexOf(\' \', s); '
+                    'float mm = (e < 0 ? arg.substring(s) : arg.substring(s, e)).toFloat(); '
+                    'axis[i].moveTo((long)(mm * STEPS_PER_MM)); if (e < 0) break; s = e + 1; } }')
+        loop.append("for (int i = 0; i < AXES; i++) axis[i].run();   // GO x y moves there, in mm from home")
     elif stepper and "linear_axis" in by:
         travel = by["linear_axis"]["numbers"].get("travel_mm", 500)
         spm = by["linear_axis"]["numbers"].get("steps_per_mm") or 1 / by["linear_axis"]["numbers"]["resolution_mm"]
         glob.append(f"const long TRAVEL_STEPS = {int(travel * spm)};   // {travel:g} mm at {spm:g} steps per mm")
-        if "user_input" in by:
-            loop += ["if (digitalRead(BTN1) == LOW) { motor.moveTo(motor.currentPosition() == 0 ? TRAVEL_STEPS : 0); "
-                     "delay(300); }   // start a move to the other end"]
+        go = take(1)
+        if go:
+            loop += [f"if (digitalRead(BTN{go[0]}) == LOW) {{ motor.moveTo(motor.currentPosition() == 0 ? TRAVEL_STEPS"
+                     " : 0); delay(300); }   // start a move to the other end"]
         else:
             loop.append("if (motor.distanceToGo() == 0) motor.moveTo(motor.currentPosition() == 0 ? TRAVEL_STEPS : 0);")
         loop.append("motor.run();")
+    # ---- audio: a DFPlayer on a serial port
+    if "audio" in by and P.has("TX", block="audio"):
+        tx, rx = P.one("TX", block="audio"), P.one("RX", block="audio")
+        inc.append("DFRobotDFPlayerMini.h"); libs.append("DFRobotDFPlayerMini")
+        if esp32:
+            glob.append("HardwareSerial mp3Serial(2);")
+            setup.append(f"mp3Serial.begin(9600, SERIAL_8N1, {tx}, {rx});   // the player's TX to our RX and back")
+        else:
+            inc.append("SoftwareSerial.h")
+            glob.append(f"SoftwareSerial mp3Serial({tx}, {rx});   // the player's TX to our RX and back")
+            setup.append("mp3Serial.begin(9600);")
+        glob.append("DFRobotDFPlayerMini mp3;")
+        setup += ['if (!mp3.begin(mp3Serial)) Serial.println("MP3 player not found: check the card and the wiring");',
+                  "mp3.volume(20);   // 0 to 30"]
+        nb = take(2) or take(1)
+        if nb:
+            loop.append(f"if (digitalRead(BTN{nb[0]}) == LOW) {{ mp3.next(); delay(300); }}   // next track")
+        if len(nb) > 1:
+            loop.append(f"if (digitalRead(BTN{nb[1]}) == LOW) {{ mp3.previous(); delay(300); }}   // previous track")
+        if pir:
+            loop.append("static float was = 0; if (motion > 0 && was == 0) mp3.play(1); was = motion;   // play on arrival")
+        cmds += ['if (name == "PLAY") mp3.play(max(1, (int)arg.toInt()));',
+                 'if (name == "VOL") mp3.volume(constrain(arg.toInt(), 0, 30));']
+    # ---- every other output: switched outputs, motors both ways, servos
+    switched = by.get("relay", {}).get("numbers", {}).get("switched", "") if "relay" in by else ""
+    for block, base in SWITCH_OUT.items():
+        if block not in by or (block == "alert" and "audio" in by):
+            continue
+        outs = P.of(block)
+        if not outs:
+            continue
+        pulse = block == "relay" and by[block]["numbers"].get("dry_contact")
+        for k, op in enumerate(outs):
+            nm = base if len(outs) == 1 else f"{base}{k + 1}"
+            lvl = "RELAY_ON" if block == "relay" else "HIGH"
+            glob.append(f"const int {nm} = {op};")
+            setup += [f"pinMode({nm}, OUTPUT);", f"digitalWrite({nm}, !{lvl});"]
+            glob.append(f"bool {nm}_on = false;")
+            funcs.append(f"void set{nm}(bool on) {{ {nm}_on = on; digitalWrite({nm}, on ? {lvl} : !{lvl}); }}")
+            if pulse:
+                funcs.append(f"void press{nm}() {{ set{nm}(true); delay(500); set{nm}(false); }}   // a button press "
+                             "on the opener's terminals")
+            b = take(1)
+            if b:
+                loop.append(f"if (digitalRead(BTN{b[0]}) == LOW) {{ " + (f"press{nm}();" if pulse else
+                            f"set{nm}(!{nm}_on);") + " delay(300); }   // press to " + ("operate it" if pulse else
+                                                                                         "switch it on or off"))
+            elif block == "relay" and has_temp and re.search(r"heat|warm", switched + spec.request.lower()):
+                glob.append("float SET_C = 20;   // set: the room temperature to hold")
+                loop.append(f"if (tC < SET_C - 0.5) set{nm}(true); else if (tC > SET_C + 0.5) set{nm}(false);   "
+                            "// thermostat with a 1 degC band")
+            elif block == "relay" and has_temp and re.search(r"fan|cool|air con|\bac\b", switched + spec.request.lower()):
+                glob.append("float SET_C = 26;   // set: the room temperature to keep below")
+                loop.append(f"if (tC > SET_C + 0.5) set{nm}(true); else if (tC < SET_C - 0.5) set{nm}(false);")
+            elif pir:
+                loop.append(f"set{nm}(motion > 0);   // on while there is motion")
+            elif soil and block == "valve":
+                loop.append(f"set{nm}(soil > {2400 if esp32 else 500});   // set: open while the soil reads dry")
+            elif "timekeeping" in by:
+                glob += [f"int {nm}_HOUR = 7;   // set: the hour it runs", f"int {nm}_MINUTES = 10;   // set: for how long"]
+                loop.append(f"{{ DateTime now = rtc.now(); set{nm}(now.hour() == {nm}_HOUR && now.minute() < "
+                            f"{nm}_MINUTES); }}   // daily schedule from the clock")
+            cmds.append(f'if (name == "{nm}") ' + (f'{{ if (arg == "press") press{nm}(); else set{nm}(on); }}'
+                                                   if pulse else f"set{nm}(on);"))
+        if block == "relay":
+            glob.insert(0, "const int RELAY_ON = HIGH;   // set: LOW for a relay module that triggers on a low input")
+    for block, base in MOTOR_OUT.items():
+        if block not in by:
+            continue
+        outs = P.of(block)
+        pairs = [outs[i:i + 2] for i in range(0, len(outs) - 1, 2)]
+        for k, (a, b2) in enumerate(pairs):
+            nm = base if len(pairs) == 1 else f"{base}{k + 1}"
+            glob += [f"const int {nm}_A = {a}, {nm}_B = {b2};   // the driver's two inputs",
+                     f"const unsigned long {nm}_MS = 15000;   // set: how long a full move takes"]
+            setup.append(f"pinMode({nm}_A, OUTPUT); pinMode({nm}_B, OUTPUT);")
+            funcs.append(f"void run{nm}(int dir) {{   // 1 one way, -1 the other, 0 stop\n"
+                         f"  analogWrite({nm}_A, dir > 0 ? 220 : 0); analogWrite({nm}_B, dir < 0 ? 220 : 0);\n}}")
+            bb = take(2)
+            if bb:
+                loop += [f"if (digitalRead(BTN{bb[0]}) == LOW) {{ run{nm}(1); delay({nm}_MS); run{nm}(0); }}   "
+                         "// one way", f"if (digitalRead(BTN{bb[1]}) == LOW) {{ run{nm}(-1); delay({nm}_MS); "
+                         f"run{nm}(0); }}   // back"]
+            elif block == "conveyor":
+                setup.append(f"run{nm}(1);   // the belt runs from power-up")
+            elif any(v == "lux" for v, _ in show):
+                glob += [f"float {nm}_LUX_OPEN = 200, {nm}_LUX_CLOSE = 20;   // set: daylight and dusk readings",
+                         f"bool {nm}_open = false;"]
+                loop.append(f"if (!{nm}_open && lux > {nm}_LUX_OPEN) {{ run{nm}(1); delay({nm}_MS); run{nm}(0); "
+                            f"{nm}_open = true; }}   // opens at sunrise")
+                loop.append(f"if ({nm}_open && lux < {nm}_LUX_CLOSE) {{ run{nm}(-1); delay({nm}_MS); run{nm}(0); "
+                            f"{nm}_open = false; }}   // closes at dusk")
+            elif "timekeeping" in by:
+                glob.append(f"int {nm}_OPEN_H = 7, {nm}_CLOSE_H = 21;   // set: open and close hours")
+                loop.append(f"{{ static int last = -1; int h = rtc.now().hour(); if (h != last) {{ if (h == {nm}_OPEN_H)"
+                            f" {{ run{nm}(1); delay({nm}_MS); run{nm}(0); }} if (h == {nm}_CLOSE_H) {{ run{nm}(-1); "
+                            f"delay({nm}_MS); run{nm}(0); }} last = h; }} }}")
+            cmds.append(f'if (name == "{nm}") {{ int d = arg == "fwd" || arg == "open" ? 1 : arg == "back" || '
+                        f'arg == "close" ? -1 : 0; run{nm}(d); if (d) {{ delay({nm}_MS); run{nm}(0); }} }}')
+        if len(outs) % 2:                       # a single input: on and off only
+            P.used.discard(next(i for i, r in enumerate(P.rows) if r.get("block") == block and
+                                str(r["pin"]) == outs[-1]))
+    servos = [(block, base, P.of(block)) for block, base in SERVO_OUT.items() if block in by]
+    if any(s for _, _, s in servos):
+        inc.append("ESP32Servo.h" if esp32 else "Servo.h"); libs.append("ESP32Servo" if esp32 else "Servo")
+    for block, base, outs in servos:
+        if not outs:
+            continue
+        n = len(outs)
+        glob += [f"const int {base}_N = {n};", f"const int {base}_PIN[{base}_N] = {{" + ", ".join(outs) + "};",
+                 f"Servo {base}[{base}_N];", f"int {base}_DEG[{base}_N] = {{" + ", ".join(["90"] * n) + "};   "
+                 "// start in the middle of travel"]
+        setup.append(f"for (int i = 0; i < {base}_N; i++) {{ {base}[i].attach({base}_PIN[i]); "
+                     f"{base}[i].write({base}_DEG[i]); }}")
+        funcs.append(f"void move{base}(int i, int deg) {{ {base}_DEG[i] = constrain(deg, 0, 180); "
+                     f"{base}[i].write({base}_DEG[i]); }}")
+        if block == "grip":
+            bb = take(1)
+            if bb:
+                loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ moveGRIP(0, GRIP_DEG[0] > 90 ? 30 : 150); "
+                            "delay(300); }   // close or open the jaws")
+        else:
+            for i in range(n):
+                bb = take(1)
+                if bb:
+                    loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ move{base}({i}, {base}_DEG[{i}] >= 180 ? 0 : "
+                                f"{base}_DEG[{i}] + 15); delay(200); }}   // step {base.lower()} {i + 1} by 15 degrees")
+        cmds.append(f'if (name.startsWith("{base}")) {{ int i = name.length() > {len(base)} ? '
+                    f'name.substring({len(base)}).toInt() - 1 : 0; if (i >= 0 && i < {base}_N) move{base}(i, '
+                    f'(int)arg.toInt()); }}')
+    # ---- show every reading
     if show:
         loop.append("// print every reading, then show it")
         for v, u in show:
             loop.append(f'Serial.print({v}); Serial.print(" {u}  ");')
         loop.append("Serial.println();")
-        if has("ssd1306"):
+        if dk in ("ssd1306", "sh1106"):
             loop += ["oled.clearDisplay();", "oled.setTextSize(2);", "oled.setCursor(0, 0);"]
             loop += [f'oled.print({v}, 1); oled.println(" {u}");' for v, u in show[:3]]
             loop.append("oled.display();")
-        elif has("1602") or has("lcd"):
+        elif dk == "lcd":
             loop += ["lcd.clear();"] + [f'lcd.setCursor(0, {i}); lcd.print({v}, 1); lcd.print(" {u}");'
                                          for i, (v, u) in enumerate(show[:2])]
-    wifi = spec.has("wifi") and esp32
-    if wifi:
-        inc.append("WiFi.h")
-        glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set']
+    elif dk in ("ssd1306", "sh1106"):
+        setup += ["oled.clearDisplay();", "oled.setTextSize(2);", "oled.setCursor(0, 0);", 'oled.println("ready");',
+                  "oled.display();"]
+    elif dk == "lcd":
+        setup.append('lcd.print("ready");')
+    # ---- commands from the serial monitor (and the web page): every output answers to its name
+    if cmds:
+        funcs += ["void command(String c) {   // \"NAME value\", e.g. " + _example(cmds),
+                  "  c.trim();", "  int sp = c.indexOf(' ');",
+                  "  String name = sp < 0 ? c : c.substring(0, sp);", "  String arg = sp < 0 ? \"\" : c.substring(sp + 1);",
+                  "  name.toUpperCase(); arg.toLowerCase();", '  bool on = arg == "on" || arg == "1" || arg == "open";']
+        funcs += ["  " + c for c in cmds]
+        funcs += ['  Serial.print("done: "); Serial.println(c);', "}"]
+        loop.insert(0, "if (Serial.available()) command(Serial.readStringUntil('\\n'));   // type a command in the "
+                       "serial monitor")
+    if serve:
+        inc += ["WiFi.h", "WebServer.h"]
+        glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set',
+                 "WebServer server(80);"]
+        page = ("String page = \"<h1>" + re.sub(r"[\"\\<>]", "", spec.title or "Benchwright")[:40] + "</h1>\";")
+        funcs += ["void handleRoot() {", "  " + page]
+        for v, u in show:
+            funcs.append(f'  page += "<p>{v}: " + String(last_{v}) + " {u}</p>";')
+        funcs += ['  page += "<p>Send a command: /cmd?c=NAME%20value</p>";',
+                  '  server.send(200, "text/html", page);', "}"]
+        if cmds:
+            funcs += ["void handleCmd() { command(server.arg(\"c\")); server.send(200, \"text/plain\", \"done\"); }"]
+        for v, _ in show:
+            glob.append(f"float last_{v} = 0;")
+            loop.append(f"last_{v} = {v};")
+        setup += ["WiFi.begin(SSID, PASS);", "while (WiFi.status() != WL_CONNECTED) delay(200);",
+                  'Serial.print("open http://"); Serial.println(WiFi.localIP());', 'server.on("/", handleRoot);']
+        if cmds:
+            setup.append('server.on("/cmd", handleCmd);')
+        setup.append("server.begin();")
+        loop.insert(0, "server.handleClient();")
+    elif wifi:
+        inc += ["WiFi.h", "HTTPClient.h"]
+        glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set',
+                 'const char* SERVER = "http://192.168.1.10:8000/readings";   // set: where the readings go']
+        body = " + \",\" + ".join(f'"\\"{v}\\":" + String({v})' for v, _ in show) or '"\\"alive\\":1"'
         loop += ["WiFi.begin(SSID, PASS);", "for (int i = 0; i < 40 && WiFi.status() != WL_CONNECTED; i++) delay(100);",
-                 "// send the readings here: an HTTP POST or an MQTT publish to your server"]
+                 "if (WiFi.status() == WL_CONNECTED) {   // send the readings as JSON",
+                 "  HTTPClient http; http.begin(SERVER); http.addHeader(\"Content-Type\", \"application/json\");",
+                 f"  int code = http.POST(String(\"{{\") + {body} + \"}}\");",
+                 '  Serial.print("sent: "); Serial.println(code); http.end();', "}"]
     if interval and esp32:
         loop += [f"esp_sleep_enable_timer_wakeup({int(interval)}ULL * 1000000ULL);   // every {interval:g} s",
                  "esp_deep_sleep_start();"]
@@ -383,16 +800,78 @@ def firmware(design, subs: list[dict], pp: dict, spec) -> tuple[str, str]:
             "// Board: " + str(pp.get("board")),
             "// Libraries (Arduino Library Manager): " + (", ".join(dict.fromkeys(libs)) or "none"),
             "// Pins match 05_electronics/wiring.md. Set every value marked 'set' before flashing."]
-    body = head + [f"#include <{i}>" for i in dict.fromkeys(inc)] + [""] + glob + \
+    if cmds:
+        head.append("// Serial monitor at 115200 baud: type a part's name and a value to drive it, e.g. "
+                    + _example(cmds))
+    body = head + [f"#include <{i}>" for i in dict.fromkeys(inc)] + [""] + glob + [""] + funcs + \
         ["", "void setup() {", "  Serial.begin(115200);", "  Wire.begin();"] + ["  " + x for x in setup] + \
-        ["}", "", "void loop() {"] + ["  " + x for x in loop] + ["}"]
+        ["}", "", "void loop() {"] + ["  " + x for x in loop if x] + ["}"]
     return "firmware.ino", "\n".join(body) + "\n"
 
 
-def _pi_script(by, pins, spec) -> str:
+def _example(cmds: list[str]) -> str:
+    m = re.search(r'name ?(?:==|\.startsWith\()\s*"(\w+)"', " ".join(cmds))
+    nm = m.group(1) if m else "PLAY"
+    return {"SERVO": "SERVO1 120", "JOINT": "JOINT2 45", "GRIP": "GRIP 30", "PLAY": "PLAY 1", "VOL": "VOL 20",
+            "LIGHT": "LIGHT 200", "GO": "GO 50 80", "PUMP": "PUMP1 2000"}.get(nm, f"{nm} on")
+
+
+def _pi(subs: list[dict], P: Pins, spec) -> tuple[str, str]:
+    """A Raspberry Pi runs a Python script: the photo-turntable scan when the build turns a table for a camera, else
+    one that drives every output and reads every input the wiring sheet lists."""
+    by = {s["block"]: s for s in subs}
+    if "rotary_axis" in by and "imaging" in by:
+        ins = [P.one(f"IN{i}") for i in range(1, 5)]
+        return "scan.py", _pi_scan(by, ins, spec)
+    L = [f'"""Benchwright script for: {spec.request}',
+         "Runs on the Raspberry Pi. Needs: sudo apt install python3-gpiozero python3-pigpio, then sudo systemctl "
+         "enable --now pigpiod",
+         "(steady servo pulses). Pins match 05_electronics/wiring.md (BCM numbers). Type a part's name and a value to",
+         'drive it, e.g. "SERVO1 120" or "RELAY on"."""', "import time", "",
+         "from gpiozero import AngularServo, Button, DigitalInputDevice, OutputDevice, Device",
+         "try:", "    from gpiozero.pins.pigpio import PiGPIOFactory", "    Device.pin_factory = PiGPIOFactory()",
+         "except Exception:", "    pass   # software pulses: servos may jitter", ""]
+    outs, servos, ins, buttons = [], [], [], []
+    for block, base in list(SERVO_OUT.items()):
+        for k, p in enumerate(P.of(block)):
+            servos.append((f"{base}{k + 1}", p))
+    for block, base in list(SWITCH_OUT.items()) + [("fluid_pump", "PUMP"), ("heater", "HEAT"), ("fan", "FAN"),
+                                                   ("illumination", "LIGHT")]:
+        for k, p in enumerate(P.of(block)):
+            outs.append((f"{base}{k + 1}", p))
+    for block, base in MOTOR_OUT.items():
+        for k, p in enumerate(P.of(block)):
+            outs.append((f"{base}_{'AB'[k % 2]}{k // 2 + 1}", p))
+    for k, p in enumerate(P.of("user_input")):
+        buttons.append((f"BTN{k + 1}", p))
+    for i in P.unused("sensing"):
+        r = P.rows[i]
+        if r.get("bus") in ("GPIO", "PWM"):
+            P.used.add(i)
+            ins.append((f"IN{len(ins) + 1}", r["pin"], r["device"][:40]))
+    L += ["SERVOS = {" + ", ".join(f'"{n}": AngularServo({p}, min_angle=0, max_angle=180)' for n, p in servos) + "}",
+          "OUTS = {" + ", ".join(f'"{n}": OutputDevice({p})' for n, p in outs) + "}",
+          "INPUTS = {" + ", ".join(f'"{n}": DigitalInputDevice({p})' for n, p, _ in ins) + "}   # "
+          + "; ".join(f"{n}: {d}" for n, _, d in ins),
+          "BUTTONS = [" + ", ".join(f"Button({p})" for _, p in buttons) + "]", "",
+          "for s in SERVOS.values():", "    s.angle = 90   # start in the middle of travel", "",
+          "def step(name, by=15):", "    s = SERVOS[name]", "    s.angle = 0 if s.angle + by > 180 else s.angle + by", "",
+          "def toggle(name):", "    OUTS[name].toggle()", ""]
+    targets = [("step", n) for n, _ in servos] + [("toggle", n) for n, _ in outs if "_B" not in n]
+    for (bn, _), (fn, tn) in zip(buttons, targets):
+        L.append(f'BUTTONS[{int(bn[3:]) - 1}].when_pressed = lambda: {fn}("{tn}")   # {bn} steps or switches {tn}')
+    L += ["", "def command(line):", "    name, _, arg = line.strip().partition(' ')", "    name = name.upper()",
+          "    if name in SERVOS:", "        SERVOS[name].angle = max(0, min(180, float(arg or 90)))",
+          "    elif name in OUTS:", "        OUTS[name].value = arg.lower() in ('on', '1', 'open')",
+          "    print('done:', line.strip())", "", "", "while True:",
+          "    for n, d in INPUTS.items():", "        print(n, d.value, end='  ')", "    if INPUTS:", "        print()",
+          "    try:", "        command(input('> '))", "    except (EOFError, ValueError):", "        time.sleep(1)", ""]
+    return "control.py", "\n".join(L)
+
+
+def _pi_scan(by, ins, spec) -> str:
     steps = (by.get("rotary_axis") or {}).get("numbers", {}).get("steps_per_rev", 2048)
     deg = (by.get("rotary_axis") or {}).get("numbers", {}).get("view_step_deg", 10)
-    ins = [pins.get(k) for k in sorted(pins) if k[1].startswith("IN")]
     return f'''"""Benchwright scan script for: {spec.request}
 Runs on the Raspberry Pi: turns the table {deg} degrees, takes a photo with the camera module, repeats for a full
 turn. Needs: sudo apt install python3-picamera2 python3-gpiozero. Pins match 05_electronics/wiring.md (BCM)."""

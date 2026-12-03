@@ -73,8 +73,15 @@ def io_of(p: dict) -> dict:
     signals = list(_SIGNALS.get(bus, [])) if bus else []
     if fam in FAMILY_IO and bus == FAMILY_IO[fam][0] and FAMILY_IO[fam][1] and bus == "gpio":
         signals = list(FAMILY_IO[fam][1])
+    # parts whose name fixes their I/O, whatever a listing's interface field says
     if re.search(r"hc-?sr04|ultrasonic", text):
         bus, signals, src["interface"] = "gpio", ["TRIG", "ECHO"], "part (name)"
+    elif re.search(r"\bdht ?(?:11|22)\b|\bam2302\b", text):
+        bus, signals, src["interface"] = "gpio", ["DATA"], "part (name)"     # a single-wire digital protocol
+    elif re.search(r"\bhx711\b", text) or fam == "adc_amp":
+        bus, signals, src["interface"] = "gpio", ["DOUT", "SCK"], "part (name)"
+    elif re.search(r"\bdfplayer|\bmp3[- ](?:player|module|decoder)", text):
+        bus, signals, src["interface"] = "uart", ["TX", "RX"], "part (name)"
     # supply: explicit min/max, else a supply_v range, else logic_v
     lo, hi = s.get("supply_v_min"), s.get("supply_v_max")
     rng = (float(lo), float(hi)) if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else None
