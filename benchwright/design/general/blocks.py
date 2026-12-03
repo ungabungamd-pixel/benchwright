@@ -83,12 +83,13 @@ BLOCKS: dict[str, dict] = {
         "parts": [("servo", "the torque at the arm length"), ("printed horn or arm", "the moving part")],
         "trigger": r"\b(?:latch(?:es)?|flaps?|lid that opens|opens? and closes?|locks?|unlock\w*|point(?:s|ing)? at|"
                    r"pen lift|plotters?|drawbots?|draws? on|writes? on|fingers?|robot(?:ic)? hands?|sorts?|sorting|"
-                   r"tilts?|pan)\b"},
+                   r"tilts?|pan|shutter(?: button| release)?|laser (?:toy|pointer)|cat laser)\b"},
     "sensing": {
         "title": "sensors", "does": "measures what the request names",
         "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
         "trigger": r"\bsens|measur|monitor|detect|temperature|humidity|pressure|distance|motion|moisture|light level|"
-                   r"speedometer|odometer|\bco2\b|carbon dioxide|air quality|"
+                   r"speedometer|odometer|\bco2\b|carbon dioxide|air quality|\bbreathaly[sz]\w*|breath tester|"
+                   r"alcohol (?:tester|sensor|meter|detector)|heart ?rate|\bpulse ?ox\w*|\boximeter|\bspo2\b|"
                    r"current|(?<!pan )(?<!pan-)(?<!pan/)tilt|vibration|thermometer|hygrometer|barometer|walks? (?:in|by|past)|someone|intruder|"
                    r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*|follows? (?:a |the )?"
                    r"(?:black )?line\b|\b(?:sound|music)[- ]reactive|(?:with|to) (?:the )?music\b|\bclaps?\b|"
@@ -137,7 +138,8 @@ BLOCKS: dict[str, dict] = {
         "parts": [("real-time clock", "keeps time on a coin cell")],
         "trigger": r"\bschedul|times? a day|every day|daily|\b(?:at|from|until|till) \d{1,2}(?::\d\d)? ?(?:am|pm)\b|"
                    r"clock|alarm clock\b|\btimers?\b|\b(?:every|each) (?:morning|evening|night|hour)\b|"
-                   r"\b(?:sunrise|sunset) (?:timer|alarm)\b|\b\d+ ?hours? (?:a|per) day\b"},
+                   r"\b(?:sunrise|sunset) (?:timer|alarm)\b|\b\d+ ?hours? (?:a|per) day\b|\btwice (?:a|per) day\b|"
+                   r"\btwice daily\b|\b(?:two|three|four) times (?:a|per) day\b"},
     "storage": {
         "title": "data storage", "does": "stores readings on a memory card",
         "parts": [("microSD module", "writes the readings to a card")],
@@ -311,6 +313,12 @@ def triggered(text: str, title: str | None = None) -> list[str]:
         what = next(g for g in moved.groups() if g)
         out.append("linear_actuator" if re.match(r"doors?|gates?|windows?", what) else "positioner")
     # an FPV build's camera is the FPV camera: a separate camera only when the request asks for photos or a scan
+    # a build that works the user's own camera (presses its shutter, turns the subject for its photos) buys none
+    if "imaging" in out and re.search(r"\bshutter\b|\bfor (?:\w+ ){0,2}(?:photos|pictures|photography|photo ?shoots?|"
+                                      r"filming|videos?)\b|\bphoto turntable", t) and \
+            not re.search(r"\bcamera (?:that|which|to) (?:takes?|records?|captures?|watch\w*)|\btakes? (?:a )?(?:photos?|"
+                          r"pictures?)\b|\bsecurity camera|\bwebcam|\btime-?lapse camera", t):
+        out.remove("imaging")
     if "fpv_video" in out and "imaging" in out and not re.search(r"\bphoto|picture|image|scan|photogrammetry", t):
         out.remove("imaging")
     return out

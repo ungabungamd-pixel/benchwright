@@ -262,6 +262,22 @@ I2C_SENSORS = [
      ['if (!scd.begin()) Serial.println("SCD4x not found");   // starts a reading every 5 s'],
      ["static float co2 = 0;", "if (scd.readMeasurement()) co2 = scd.getCO2();   // ppm: outdoor air is about 420"],
      [("co2", "ppm")]),
+    # a MAX30102 pulse oximeter: 100 samples (4 s at 25 a second) give the heart rate and SpO2 by Maxim's algorithm
+    (r"max3010[25]", "SparkFun MAX3010x Pulse and Proximity Sensor Library", ["MAX30105.h", "spo2_algorithm.h"],
+     ["MAX30105 pox;",
+      "#if defined(__AVR_ATmega328P__) || defined(__AVR_ATmega168__)\n"
+      "uint16_t irBuf[100], redBuf[100];   // 16-bit samples: a 328P has 2 KB of RAM\n#else\n"
+      "uint32_t irBuf[100], redBuf[100];\n#endif"],
+     ['if (!pox.begin(Wire, I2C_SPEED_FAST)) Serial.println("MAX30102 not found");',
+      "pox.setup(60, 4, 2, 100, 411, 4096);   // LED power, averaging, red+IR, 100 samples/s, pulse width, range"],
+     ["for (int i = 0; i < 100; i++) { while (!pox.available()) pox.check(); redBuf[i] = pox.getRed(); "
+      "irBuf[i] = pox.getIR(); pox.nextSample(); }   // 4 s of a finger on the sensor",
+      "int32_t spo2i, bpmi; int8_t spo2ok, bpmok;",
+      "maxim_heart_rate_and_oxygen_saturation(irBuf, 100, redBuf, &spo2i, &spo2ok, &bpmi, &bpmok);",
+      "bool finger = irBuf[99] > 50000;   // set: the IR level with a finger on it",
+      "float bpm = finger && bpmok ? bpmi : 0;",
+      "float spo2 = finger && spo2ok ? spo2i : 0;   // a hobby reading, not a medical one"],
+     [("bpm", "bpm"), ("spo2", "% SpO2")]),
     (r"ina219", "Adafruit INA219", ["Adafruit_INA219.h"], ["Adafruit_INA219 ina;"],
      ['if (!ina.begin()) Serial.println("INA219 not found");'],
      ["float mA = ina.getCurrent_mA();", "float volts = ina.getBusVoltage_V();"], [("mA", "mA"), ("volts", "V")]),
@@ -616,6 +632,18 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             continue
         P.used.add(i)
         v = f"in{k + 1}"
+        dev = str(r["device"])
+        if re.search(r"\bldr\b|photo-?resistor|photocell|light (?:sensor|dependent)|ky-?018", dev, re.I) and \
+                not any(x == "light" for x, _ in show):
+            v = "light"                    # a light reading the behaviours below look for (a beam on a sensor)
+        elif re.search(r"vibration|\btilt\b|sw-?4\d\d|shake|ball switch", dev, re.I) and \
+                not any(x == "shake" for x, _ in show):
+            v = "shake"                    # a vibration or tilt switch: it changes state when shaken
+        elif re.search(r"\bmq-?3\b|alcohol", dev, re.I) and r.get("bus") == "ADC" and \
+                not any(x == "alcohol" for x, _ in show):
+            v = "alcohol"                  # an MQ-3's heater needs a minute or two before its reading settles
+            glob.append("// set: an MQ-3 reads higher with more alcohol; note its reading in clean air after a "
+                        "2-minute warm-up and compare a breath against it")
         glob.append(f"const int IN{k + 1}_PIN = {r['pin']};   // {_txt(r['device'], 50)}: {_txt(r['signal'], 20)}")
         if r.get("bus") == "ADC":
             loop.append(f"float {v} = analogRead(IN{k + 1}_PIN);")
@@ -693,6 +721,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         elif has_temp:
             loop.append("level = tC > 28 ? 255 : tC > 24 ? 128 : 0;   // set: the temperatures it speeds up at")
         loop += ["analogWrite(FAN, level);", "delay(150);   // button repeat rate"]
+    laser = any(r.get("block") == "illumination" and re.search(r"laser|ky-?008", str(r["device"]), re.I)
+                for r in P.rows)
     light = P.of("illumination")
     if light:
         n_led = int(next((s["numbers"]["led_count"] for s in subs if s["numbers"].get("led_count")), 8))  # lit LEDs
@@ -704,9 +734,10 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         else:
             glob.append("const int LIGHT[] = {" + ", ".join(light) + "};")
             setup.append(f"for (int i = 0; i < {len(light)}; i++) pinMode(LIGHT[i], OUTPUT);")
-        lv = take(2)
+        lv = [] if laser else take(2)
         grow = bool(re.search(r"\bgrow|plant|seedling|herb|succulent", spec.request.lower()))
-        glob.append("int bright = 255;   // brightness 0 to 255: full, the level the light was sized for" if grow
+        glob.append("int bright = 255;   // the laser module: on full (it has its own current limit)" if laser else
+                    "int bright = 255;   // brightness 0 to 255: full, the level the light was sized for" if grow
                     else "int bright = 128;   // brightness 0 to 255")
         lit = "bright"
         if clock:                      # a clock: the light keeps a daily on/off window
@@ -779,11 +810,38 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
     if stepper and "rotary_axis" in by:
         steps = by["rotary_axis"]["numbers"].get("steps_per_rev") or 2048
         deg = by["rotary_axis"]["numbers"].get("view_step_deg") or 10
-        glob += [f"const long STEPS_PER_REV = {int(float(steps) * (2 if stepper == 'half4' else 1))};"
-                 "   // half steps on a 28BYJ-48", f"const float VIEW_DEG = {deg};"]
-        funcs.append("void triggerCamera() { /* take the photo here: see the build book's camera step */ }")
-        loop += ["motor.move((long)(STEPS_PER_REV * VIEW_DEG / 360.0));", "motor.runToPosition();",
-                 "delay(800);   // let the object settle", "triggerCamera();"]
+        glob.append(f"const long STEPS_PER_REV = {int(float(steps) * (2 if stepper == 'half4' else 1))};"
+                    "   // half steps on a 28BYJ-48")
+        t = spec.request.lower()
+        if re.search(r"\bfeed\w*|\bdispens\w*|\bpills?\b|\btreats?\b|\bkibble\b", t):
+            # a feeder's wheel of compartments: one compartment's turn drops one portion
+            glob.append("const int PORTIONS = 8;   // set: the compartments round the wheel")
+            funcs.append("void feed() { motor.move(STEPS_PER_REV / PORTIONS); motor.runToPosition(); "
+                         "Serial.println(\"fed\"); }   // one portion")
+            if clock:
+                hrs = _feed_hours(t)
+                glob.append(f"const int FEED_H[] = {{{', '.join(str(h) for h in hrs)}}};   // set: the hours it feeds")
+                loop.append("{ static int last = -1; DateTime now = rtc.now(); if (now.hour() != last) { for (int i = 0; "
+                            "i < (int)(sizeof(FEED_H) / sizeof(FEED_H[0])); i++) if (now.hour() == FEED_H[i] && "
+                            "now.minute() == 0) { feed(); last = now.hour(); } } }   // on the hour, once")
+            else:
+                glob.append("const unsigned long FEED_EVERY_MS = 12UL * 3600000UL;   // set: the time between feeds")
+                loop.append("{ static unsigned long last = 0; if (millis() - last >= FEED_EVERY_MS) { feed(); "
+                            "last = millis(); } }")
+            fb = take(1)
+            if fb:
+                loop.append(f"if (digitalRead(BTN{fb[0]}) == LOW) {{ feed(); delay(500); }}   // feed now")
+            cmds.append('if (name == "FEED") feed();')
+        elif "imaging" not in by and re.search(r"\bdisplay|\bshowcase|\bproduct|\bphotos?\b|\bvideos?\b|\brotat\w* "
+                                               r"(?:stand|platform)|\bspin", t):
+            # a display or photo turntable: a slow, steady turn
+            glob.append("const float DEG_PER_PASS = 2;   // set: how far each pass turns (speed)")
+            loop += ["motor.move((long)(STEPS_PER_REV * DEG_PER_PASS / 360.0));", "motor.runToPosition();"]
+        else:
+            glob.append(f"const float VIEW_DEG = {deg};")
+            funcs.append("void triggerCamera() { /* take the photo here: see the build book's camera step */ }")
+            loop += ["motor.move((long)(STEPS_PER_REV * VIEW_DEG / 360.0));", "motor.runToPosition();",
+                     "delay(800);   // let the object settle", "triggerCamera();"]
     elif stepper == "multi" and "linear_axis" in by:
         spm = by["linear_axis"]["numbers"].get("steps_per_mm") or 1 / by["linear_axis"]["numbers"]["resolution_mm"]
         glob.append(f"const float STEPS_PER_MM = {spm:g};")
@@ -827,6 +885,12 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                  'if (name == "VOL") mp3.volume(constrain(arg.toInt(), 0, 30));']
     # ---- every other output: switched outputs, motors both ways, servos
     switched = by.get("relay", {}).get("numbers", {}).get("switched", "") if "relay" in by else ""
+    vars_ = {v for v, _ in show}
+    beam = "lux" if "lux" in vars_ else "light" if "light" in vars_ else None     # a light reading a beam lands on
+    dist = "mm" in vars_                                                        # a distance reading, in mm
+    theremin = bool(re.search(r"\btheremin\b|\bplays? (?:a )?(?:tones?|notes?|pitch)", spec.request.lower()))
+    passive = any(r.get("block") == "alert" and re.search(r"passive|speaker|piezo (?:disc|element)", str(r["device"]),
+                                                          re.I) for r in P.rows)  # it can play a pitch
     for block, base in SWITCH_OUT.items():
         if block not in by or (block == "alert" and "audio" in by):
             continue
@@ -856,6 +920,27 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             elif block == "relay" and has_temp and re.search(r"fan|cool|air con|\bac\b", switched + spec.request.lower()):
                 glob.append("float SET_C = 26;   // set: the room temperature to keep below")
                 loop.append(f"if (tC > SET_C + 0.5) set{nm}(true); else if (tC < SET_C - 0.5) set{nm}(false);")
+            elif block == "alert" and laser and beam:
+                glob.append("const float BEAM_CHANGE = 0.3;   // set: how far the reading moves (a share of the lit "
+                            "level) when something breaks the beam")
+                loop.append(f"{{ static float lit = -1; if (lit < 0 && millis() > 2000) lit = {beam};   // the beam's "
+                            f"level, read once it has settled: aim it at the sensor before power-up\n"
+                            f"    bool broken = lit >= 0 && abs({beam} - lit) > lit * BEAM_CHANGE + 10;\n"
+                            f"    static bool was = false; if (broken && !was) Serial.println(\"beam broken\"); was = "
+                            f"broken;\n    set{nm}(broken); }}")
+            elif block == "alert" and dist and theremin and passive:
+                glob += ["const int NEAR_MM = 50, FAR_MM = 500;   // set: the hand's range",
+                         "const int HIGH_HZ = 1500, LOW_HZ = 200;   // set: the pitch at near and far"]
+                loop.append(f"if (mm > 0 && mm < FAR_MM) tone({nm}, map(constrain((int)mm, NEAR_MM, FAR_MM), NEAR_MM, "
+                            f"FAR_MM, HIGH_HZ, LOW_HZ)); else noTone({nm});   // nearer the hand, higher the note")
+            elif block == "alert" and dist:
+                glob.append("const int WARN_MM = 1500, STOP_MM = 300;   // set: beeping starts here; a steady tone "
+                            "below STOP_MM")
+                loop.append(f"{{ static unsigned long last = 0; unsigned long gap = (unsigned long)constrain((int)mm, "
+                            f"STOP_MM, WARN_MM) / 2;   // closer, faster beeps\n"
+                            f"    if (mm > 0 && mm < STOP_MM) set{nm}(true);\n"
+                            f"    else if (mm > 0 && mm < WARN_MM && millis() - last > gap) {{ set{nm}(true); delay(40); "
+                            f"set{nm}(false); last = millis(); }}\n    else set{nm}(false); }}")
             elif doors and block in ("alert", "haptic"):
                 glob.append(f"const unsigned long OPEN_ALARM_MS = {_open_alarm_s(spec.request) * 1000}UL;   "
                             "// set: how long the door may stay open before the alarm")
@@ -943,6 +1028,27 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                     loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ for (int i = 0; i < {steered}; i++) "
                                 f"move{base}(i, 90); delay(200); }}   // press the stick: centre")
                 joy = []                                      # one stick steers one set of servos
+            t = spec.request.lower()
+            if block == "positioner" and steered == 0 and re.search(r"\bshutter\b", t):
+                # a servo arm that presses the user's camera's shutter button on an interval (a time lapse)
+                every = re.search(r"\bevery (\d+) ?(seconds?|secs?|s|minutes?|mins?)\b", t)
+                secs = int(every.group(1)) * (60 if every.group(2).startswith("m") else 1) if every else 10
+                glob += [f"const unsigned long SHOT_S = {secs};   // set: seconds between photos",
+                         "const int PRESS_DEG = 60, REST_DEG = 90;   // set: the arm's angle on the button and off it"]
+                loop.append(f"{{ static unsigned long last = 0; if (millis() - last >= SHOT_S * 1000UL) {{ "
+                            f"move{base}(0, PRESS_DEG); delay(250); move{base}(0, REST_DEG); last = millis(); }} }}   "
+                            "// press the shutter")
+                steered = 1
+            elif block == "positioner" and steered == 0 and laser and not free_btn:
+                # a laser dot for a cat: the pan-tilt jumps to a new random spot every so often, for a play session
+                glob += ["const unsigned long PLAY_MS = 600000UL;   // set: how long a play session runs (10 min)",
+                         "const int MOVE_MIN_MS = 300, MOVE_MAX_MS = 1500;   // set: how long the dot rests"]
+                loop.append(f"{{ static unsigned long next = 0; bool playing = millis() < PLAY_MS; bright = playing ? "
+                            f"255 : 0;\n    if (playing && millis() > next) {{ for (int i = 0; i < {base}_N; i++) "
+                            f"move{base}(i, random(i == 0 ? 30 : 60, i == 0 ? 150 : 120)); next = millis() + "
+                            f"random(MOVE_MIN_MS, MOVE_MAX_MS); }} }}   // keep the dot low: tilt stays 60-120 deg")
+                setup.append("randomSeed(micros());")
+                steered = n
             for i in range(steered, n):
                 bb = take(1)
                 if bb:
@@ -991,6 +1097,19 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             loop.append("DateTime clockNow = rtc.now(); float hhmm = clockNow.hour() * 100 + clockNow.minute();")
             show.append(("hhmm", "(the clock's time, e.g. 1430)"))
         P.of("timekeeping")
+    # ---- an electronic die: a shake (an accelerometer's turn rate, or a vibration switch changing) rolls a new face
+    if re.search(r"\bdice\b|\b(?:electronic|digital) die\b", spec.request.lower()):
+        vs = {v for v, _ in show}
+        shaken = ("abs(rate) > 250" if "rate" in vs else
+                  "shake != wasShake" if "shake" in vs else None)
+        if shaken:
+            glob.append("int face = 1;   // the face shown")
+            if "shake" in vs:
+                glob.append("float wasShake = -1;")
+            loop.append(f"if ({shaken}) {{ randomSeed(micros()); for (int i = 0; i < 8; i++) {{ face = random(1, 7); "
+                        f"delay(40); }} }}   // a roll: tumble through a few faces"
+                        + ("\n  wasShake = shake;" if "shake" in vs else ""))
+            show[:] = [("face", "(the roll)")] + [s for s in show if s[0] not in ("rate", "pitch", "shake")]
     # ---- show every reading
     if show:
         loop.append("// print every reading, then show it")
@@ -1118,6 +1237,19 @@ def _hid(request: str, board: str) -> bool:
         rx = None
     rx = rx or r"pro ?micro|atmega ?32u4|leonardo|teensy|qt ?py|rp2040|\bpico\b|esp32-?s[23]|uno r4|nano r4|minima"
     return bool(re.search(rx, board, re.I))
+
+
+def _feed_hours(request: str) -> list[int]:
+    """The hours a feeder feeds: the request's own times ("at 8 am and 6 pm"), else spread over the day by how many
+    times it names ("twice a day": 8 and 18)."""
+    t = request.lower()
+    hrs = [int(h) % 12 + (12 if ap.startswith("p") else 0)
+           for h, ap in re.findall(r"\b(\d{1,2})(?::\d\d)? ?(am|pm|a\.m\.|p\.m\.)", t)]
+    if hrs:
+        return sorted(set(hrs))
+    n = 3 if re.search(r"\b(?:three|3) times\b", t) else 4 if re.search(r"\b(?:four|4) times\b", t) else \
+        1 if re.search(r"\bonce (?:a|per) day\b|\bdaily\b", t) else 2
+    return {1: [8], 2: [8, 18], 3: [7, 13, 19], 4: [7, 11, 15, 19]}[n]
 
 
 def _open_alarm_s(request: str) -> int:
