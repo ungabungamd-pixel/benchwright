@@ -134,6 +134,7 @@ Top level:
 | `verify.py` | the verification stages for every sub-assembly and the design review |
 | `stock.py` | standard fasteners and stock material (`data/stock.json`) and the part-record helpers |
 | `housing.py`, `review.py` | the printed enclosure and frame in CadQuery, and their geometry checks |
+| `mechanisms.py` | printed mechanisms: pan-tilt yoke and camera bracket, lever banks, arm links, gripper jaws, conveyor rails and rollers, blind motor bracket |
 | `electrical.py`, `io.py`, `fcconfig.py` | pin plan, wiring, firmware and flight controller settings |
 | `requirements.py` | each stated requirement and how it is measured |
 | `outputs.py` | the report, build book, parts sheet and package |

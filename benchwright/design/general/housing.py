@@ -742,6 +742,12 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
                 placed.append(b)
     enc_n = len(parts)
     enc_placed_n = len(placed)
+    # printed mechanisms (mechanisms.py): what holds each servo or gear motor and what it moves
+    mech = [s for s in subs if (s["block"] in ("positioner", "arm", "grip")
+                                and any("servo" in p["role"] for p in s["parts"]))
+            or (s["block"] in ("conveyor", "blinds") and any("motor" in p["role"] and "driver" not in p["role"]
+                                                              for p in s["parts"]))]
+    generic_for = None
     for s in subs:
         if s["block"] != "structure":
             continue
@@ -780,8 +786,20 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
             parts += stand(ctx, s, mat, subs)
         elif shape == "chassis_plate":
             parts += chassis_plate(ctx, s, mat["key"], subs)
-        else:
+        elif not mech:
             parts += generic(ctx, s, mat["key"])
+        else:
+            generic_for = s                      # the mechanism's own base stands in for a plain plate
+    if mech:
+        from . import mechanisms as MC
+        # beside everything already drawn, so the mechanism never sits on a rail, a stand or a frame
+        xs = [p["shape"].val().BoundingBox().xmax + p["pos"][0] for p in parts[enc_n:]] + \
+             [b["pos"][0] + b["dims"][0] / 2 for b in placed[enc_placed_n:] if not b.get("layout")]
+        p2, pl2 = MC.build(ctx, mech, mat["key"], (max(xs) + 60.0) if xs else 0.0, below=bool(by.get("lift")))
+        if generic_for is not None and p2:
+            p2[0]["sub"] = generic_for["name"]   # the base the rest of the build stands on is the structure
+        parts += p2
+        placed += pl2
     if by.get("lift") and (by["lift"].get("numbers") or {}).get("propeller_in"):
         placed += lift_layout(by["lift"])
     others = [p for p in parts[enc_n:]] + [b for b in placed[enc_placed_n:] if not b.get("layout")]
