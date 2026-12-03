@@ -473,8 +473,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             for i in range(1, len(soil)):
                 loop.append(f"float soil{i + 1} = analogRead(SOIL[{i}]);")
                 show.append((f"soil{i + 1}", "raw"))
-    if has("ds3231") or "timekeeping" in by:
-        P.of("timekeeping")
+    clock = has("ds3231") or "timekeeping" in by           # its pins count as used where the firmware reads it
+    if clock:
         inc.append("RTClib.h"); libs.append("RTClib")
         glob.append("RTC_DS3231 rtc;")
         setup.append('if (!rtc.begin()) Serial.println("DS3231 not found");')
@@ -621,7 +621,22 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             glob.append("const int LIGHT[] = {" + ", ".join(light) + "};")
             setup.append(f"for (int i = 0; i < {len(light)}; i++) pinMode(LIGHT[i], OUTPUT);")
         lv = take(2)
-        glob.append("int bright = 128;   // brightness 0 to 255")
+        grow = bool(re.search(r"\bgrow|plant|seedling|herb|succulent", spec.request.lower()))
+        glob.append("int bright = 255;   // brightness 0 to 255: full, the level the light was sized for" if grow
+                    else "int bright = 128;   // brightness 0 to 255")
+        lit = "bright"
+        if clock:                      # a clock: the light keeps a daily on/off window
+            on_h, off_h = _light_hours(spec.request, grow)
+            sized = next((s["numbers"] for s in subs if s.get("block") == "illumination"
+                          and s.get("numbers", {}).get("light_hours")), None)
+            if sized and not re.search(r"\d ?(?:am|pm|a\.m\.|p\.m\.)|\bhours? (?:a|per) day", spec.request.lower()):
+                on_h = int(sized.get("light_on_h", on_h)) % 24   # the sizer's photoperiod, unless the request says
+                off_h = int(on_h + sized["light_hours"]) % 24
+            glob += [f"int LIGHT_ON_H = {on_h}, LIGHT_OFF_H = {off_h};   // set: the hours it switches on and off",
+                     "bool lightOn = true;"]
+            loop.append("{ int h = rtc.now().hour(); lightOn = LIGHT_ON_H <= LIGHT_OFF_H ? (h >= LIGHT_ON_H && "
+                        "h < LIGHT_OFF_H) : (h >= LIGHT_ON_H || h < LIGHT_OFF_H); }   // on between the two hours")
+            lit = "(lightOn ? bright : 0)"
         if lv:
             loop.append(f"if (digitalRead(BTN{lv[0]}) == LOW) bright = min(255, bright + 32); "
                         f"if (digitalRead(BTN{lv[1]}) == LOW) bright = max(0, bright - 32);   // brighter / dimmer")
@@ -636,14 +651,14 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             loop += ["int lit = round(amt * leds.numPixels());",
                      "for (int i = 0; i < (int)leds.numPixels(); i++) leds.setPixelColor(i, i < lit ? "
                      "leds.Color(255 * i / leds.numPixels(), 255 - 255 * i / leds.numPixels(), 0) : 0);",
-                     "leds.setBrightness(bright);", "leds.show();"]
+                     f"leds.setBrightness({lit});", "leds.show();"]
         elif pixel:
-            loop += ["leds.setBrightness(bright);", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
+            loop += [f"leds.setBrightness({lit});", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
         elif sound:
-            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], (int)(amt * bright));"
+            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], (int)(amt * {lit}));"
                         "   // brighter as it gets louder")
         else:
-            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], bright);")
+            loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], {lit});")
         if not sound:                  # a sound meter redraws every loudness window; a lamp only needs a key repeat
             loop.append("delay(150);")
         cmds.append('if (name == "LIGHT") bright = constrain(arg.toInt(), 0, 255);')
@@ -879,6 +894,13 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                     + ("    logCard(id, known);   // every card shown goes in the log\n"
                        if "storage" in by and P.has("CS", block="storage") else "")
                     + "    if (known) unlock();\n    reader.PICC_HaltA();\n  }")
+    # ---- the clock: read where something keeps time by it (a schedule, a log's time stamp); else its time is shown
+    if clock:
+        logs = "storage" in by and P.has("CS", block="storage")
+        if not logs and not any("rtc.now()" in x for x in loop + funcs):
+            loop.append("DateTime clockNow = rtc.now(); float hhmm = clockNow.hour() * 100 + clockNow.minute();")
+            show.append(("hhmm", "(the clock's time, e.g. 1430)"))
+        P.of("timekeeping")
     # ---- show every reading
     if show:
         loop.append("// print every reading, then show it")
@@ -983,6 +1005,23 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         ["", "void setup() {", "  Serial.begin(115200);", "  Wire.begin();"] + ["  " + x for x in setup] + \
         ["}", "", "void loop() {"] + ["  " + x for x in loop if x] + ["}"]
     return "firmware.ino", "\n".join(body) + "\n"
+
+
+def _light_hours(request: str, grow: bool) -> tuple[int, int]:
+    """The hours a timed light is on, from the request's own times ("at 9 pm", "from 6 am to 10 pm", "16 hours a day")
+    or a default: a grow light's 16-hour day from 7, any other light from dusk (19) to 23."""
+    t = request.lower()
+    hours = []
+    for h, ap in re.findall(r"\b(\d{1,2})(?::\d\d)? ?(am|pm|a\.m\.|p\.m\.)", t):
+        h = int(h) % 12 + (12 if ap.startswith("p") else 0)
+        hours.append(h)
+    span = re.search(r"\b(\d{1,2}) ?hours? (?:a|per) day\b", t)
+    span = int(span.group(1)) if span and 0 < int(span.group(1)) < 24 else (16 if grow else 4)
+    if len(hours) >= 2:
+        return hours[0], hours[1]
+    if hours:
+        return hours[0], (hours[0] + span) % 24
+    return (7, (7 + span) % 24) if grow else (19, 23)
 
 
 def _example(cmds: list[str]) -> str:
