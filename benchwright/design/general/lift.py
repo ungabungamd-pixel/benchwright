@@ -80,6 +80,8 @@ FREE_PASSES = 3                  # passes before the mass the lift is sized for 
 class Lift:
     def __init__(self, ctx, sub):
         self.ctx, self.sub, self.R = ctx, sub, rules()
+        if any(s.get("block") == "fpv_video" for s in getattr(ctx, "subs", None) or []):
+            self.R["tw_min"] = self.R["tw_min_fpv"]     # flown by hand through goggles
         self.trace: list[dict] = []
         self.hover_w_max = None          # per motor, when the frame's largest battery sets an energy budget
         self._alts: list = []            # the next cheapest motors that passed at the first mass guess
@@ -340,7 +342,7 @@ class Lift:
                      "must": True,
                      "ok": bool(r and r["thrust"] >= need), "value": f"{r['thrust']:.2f} N" if r else "not computed",
                      "field": "engcalc power_motors.motor_propeller_operating_point", "text": "", "listing": L.url,
-                     "why": "twice the hover thrust leaves half for control and climb", "by": "rules/lift.json tw_min",
+                     "why": R["tw_min"]["why"], "by": "rules/lift.json tw_min",
                      "variant": k if len(kvs) > 1 else None}]
             if r:
                 rows.append({"req": "current at full throttle within the motor's rating", "key": "current",

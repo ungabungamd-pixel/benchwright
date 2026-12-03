@@ -2,6 +2,7 @@
  "_about": "Rules for the lift function: anything held up in the air by its own rotors. Every value says where it comes from; values marked 'assumed' are listed in the design report under assumptions, and can be changed here.",
  "rotors": {"value": 4, "why": "four fixed-pitch rotors are the fewest that control roll, pitch and yaw without a tilting rotor (Leishman, Principles of Helicopter Aerodynamics 2e, Ch. 1, multirotor control by differential rotor speed)"},
  "tw_min": {"value": 2.0, "why": "thrust at full throttle at least twice the weight, so half the thrust is left for control and climb", "source": "engcalc power_motors.multirotor_thrust_to_weight, target_ratio default: common design guideline for camera / utility multirotors (not a standard)"},
+ "tw_min_fpv": {"value": 4.0, "why": "assumed: a build flown by hand through goggles climbs, flips and recovers on throttle, so full throttle is at least four times the weight (hover near a quarter throttle); this replaces tw_min when the build carries FPV video"},
  "prop_sizes_in": {"value": [5, 7, 10, 13], "why": "the standard multirotor propeller classes searched; every check uses the bought propeller's own size"},
  "cells": {"value": [4, 6], "why": "the two common LiPo pack voltages for multirotors; the design keeps the one that passes at the lowest cost"},
  "cell_nominal_v": {"value": 3.7, "source": "engcalc table power_motors.battery_chemistries, li_ion_lco (typical pouch / LiPo cells), Linden's Handbook of Batteries 4e, Ch. 26"},
