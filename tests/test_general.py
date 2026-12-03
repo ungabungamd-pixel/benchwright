@@ -379,6 +379,14 @@ class GeneralRunTest(_ShelfCase):
             self.assertIn("tubing", {b.ref for b in d.bom})
             self.assertIn("Screws and small hardware", Path(d.files["parts"]).read_text(encoding="utf-8"))
 
+    def test_a_desk_lamp_lights_the_desk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a dimmable LED desk lamp", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "illumination")
+            # 500 lx over a desk patch 80 cm across from 40 cm up: about 250 lm, some 36 pixels at 7 lm each
+            self.assertGreaterEqual(n["led_count"], 30)
+            self.assertTrue(d.numbers["verification"]["verified"])
+
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:
             d, _, _ = self.run_one("something to keep my cat off the kitchen counter", tmp)
