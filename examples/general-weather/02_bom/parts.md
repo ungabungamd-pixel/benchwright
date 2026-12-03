@@ -64,6 +64,11 @@ Every part below is a specific product read from the shop on the date shown. Eac
 - **A screwdriver set (Phillips and hex keys):** for the screws and inserts
 - **A soldering iron with a heat-set insert tip:** presses the brass inserts into the printed box
 
+## Screws and small hardware
+
+- Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255): 1 x $5.95 ([page](https://www.adafruit.com/product/4255)). 4 used (lid screw inserts in the box corners); a pack of 50
+- M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076): 1 x $2.38 ([page](https://www.pololu.com/product/1076/specs)). 4 used (4 lid screws); a pack of 25
+
 ## Printed parts
 
 - printed enclosure box (PETG, 63 g): $1.51 of filament

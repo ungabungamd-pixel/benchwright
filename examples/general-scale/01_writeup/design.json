@@ -21,7 +21,7 @@
     "op": "<=",
     "label": "Weighing resolution",
     "text": "1 g resolution",
-    "source": "rules"
+    "source": "model (agrees with the rules)"
    },
    {
     "id": "REQ-LOAD",
@@ -233,7 +233,7 @@
    {
     "key": "controller_sleep_ua",
     "value": 150,
-    "unit": "A",
+    "unit": "uA",
     "why": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
     "source": ""
    },
@@ -523,7 +523,7 @@
     "unit": "g",
     "by": "load cell + amplifier noise-free resolution",
     "ok": true,
-    "source": "rules"
+    "source": "model (agrees with the rules)"
    },
    {
     "id": "REQ-LOAD",

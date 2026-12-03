@@ -163,8 +163,8 @@
     "screw_hole_mm": 4.5,
     "top_screw_lever_mm": 101.0,
     "screw_grip_mm": 5,
-    "step_file": "runs\\replay-general-bikehook\\cad\\bracket.step",
-    "stl_file": "runs\\replay-general-bikehook\\cad\\bracket.stl",
+    "step_file": "runs\\rebuild\\out-general-bikehook\\cad\\bracket.step",
+    "stl_file": "runs\\rebuild\\out-general-bikehook\\cad\\bracket.stl",
     "volume_cm3": 140.67,
     "mass_g": 175.8,
     "price_each": 4.22,
@@ -352,16 +352,16 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\replay-general-bikehook\\renders\\assembly_iso.png",
-  "render_front": "runs\\replay-general-bikehook\\renders\\assembly_front.png",
-  "render_top": "runs\\replay-general-bikehook\\renders\\assembly_top.png",
-  "render_exploded": "runs\\replay-general-bikehook\\renders\\assembly_exploded.png",
-  "render_part_bracket": "runs\\replay-general-bikehook\\renders\\part_bracket.png",
-  "report": "runs\\replay-general-bikehook\\project_report.pdf",
-  "build_book": "runs\\replay-general-bikehook\\manual\\build_book.pdf",
-  "parts": "runs\\replay-general-bikehook\\parts.md",
-  "verification": "runs\\replay-general-bikehook\\verification.md",
-  "design_review": "runs\\replay-general-bikehook\\design_review.md"
+  "render_iso": "runs\\rebuild\\out-general-bikehook\\renders\\assembly_iso.png",
+  "render_front": "runs\\rebuild\\out-general-bikehook\\renders\\assembly_front.png",
+  "render_top": "runs\\rebuild\\out-general-bikehook\\renders\\assembly_top.png",
+  "render_exploded": "runs\\rebuild\\out-general-bikehook\\renders\\assembly_exploded.png",
+  "render_part_bracket": "runs\\rebuild\\out-general-bikehook\\renders\\part_bracket.png",
+  "report": "runs\\rebuild\\out-general-bikehook\\project_report.pdf",
+  "build_book": "runs\\rebuild\\out-general-bikehook\\manual\\build_book.pdf",
+  "parts": "runs\\rebuild\\out-general-bikehook\\parts.md",
+  "verification": "runs\\rebuild\\out-general-bikehook\\verification.md",
+  "design_review": "runs\\rebuild\\out-general-bikehook\\design_review.md"
  },
  "breakdown": [
   {

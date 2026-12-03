@@ -11,7 +11,7 @@ Request: *a wall-mounted bike hook that holds a 15 kg bike*
 
 ## Sub-assemblies
 
-Breakdown checked against: https://en.wikipedia.org/wiki/Bicycle_tools (cache, 2026-12-02).
+Breakdown checked against: https://en.wikipedia.org/wiki/Bicycle_tools (cache, 2026-12-01).
 
 | Sub-assembly | Block | Why it is there | Source check |
 |---|---|---|---|

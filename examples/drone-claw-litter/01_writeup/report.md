@@ -11,7 +11,7 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 
 ## Sub-assemblies
 
-Breakdown checked against: https://en.wikipedia.org/wiki/Drone (cache, 2026-12-02).
+Breakdown checked against: https://en.wikipedia.org/wiki/Drone (cache, 2026-12-01).
 
 | Sub-assembly | Block | Why it is there | Source check |
 |---|---|---|---|
