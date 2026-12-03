@@ -126,6 +126,8 @@ def _signals(device: str, n: int) -> list[str]:
         return ["DOUT", "SCK"][:n]
     if "button" in d:
         return [f"button {i + 1}" for i in range(n)]
+    if n == 1 and d.endswith(" rst"):
+        return ["RST"]
     if n == 1:
         return ["signal"]
     return [f"signal {i + 1}" for i in range(n)]
@@ -819,6 +821,39 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         cmds.append(f'if (name.startsWith("{base}")) {{ int i = name.length() > {len(base)} ? '
                     f'name.substring({len(base)}).toInt() - 1 : 0; if (i >= 0 && i < {base}_N) move{base}(i, '
                     f'(int)arg.toInt()); }}')
+    # ---- a card reader: a known card's ID opens the lock (the servo, solenoid or relay the build has) for a while
+    if "card_reader" in by and P.has("CS", block="card_reader"):
+        ss, rst = P.one("CS", block="card_reader"), P.one("RST", block="card_reader")
+        P.of("card_reader")                                # MOSI, MISO and SCK: the board's hardware SPI pins
+        inc += ["SPI.h", "MFRC522.h"]; libs.append("MFRC522")
+        glob += [f"MFRC522 reader({ss}, {rst});   // SDA (chip select) and RST",
+                 'String ALLOWED[] = {"SET-ME"};   // set: the IDs the serial monitor prints when a known card is shown',
+                 "const unsigned long OPEN_MS = 5000;   // set: how long the lock stays open"]
+        setup += ["SPI.begin();", "reader.PCD_Init();", 'Serial.println("show a card: its ID prints here");']
+        funcs.append("String cardId() {   // the card's UID as hex, e.g. 04A1B2C3\n"
+                     "  String id = \"\";\n"
+                     "  for (byte i = 0; i < reader.uid.size; i++) { if (reader.uid.uidByte[i] < 0x10) id += \"0\"; "
+                     "id += String(reader.uid.uidByte[i], HEX); }\n"
+                     "  id.toUpperCase();\n  return id;\n}")
+        if "positioner" in by and P.has(block="positioner"):
+            opener = ("moveSERVO(0, 0); delay(OPEN_MS); moveSERVO(0, 90);", "the latch servo turns open, then back")
+        elif "solenoid" in by:
+            nm = next((g.split()[2] for g in glob if g.startswith("const int SOLENOID")), "SOLENOID")
+            opener = (f"set{nm}(true); delay(OPEN_MS); set{nm}(false);", "the solenoid pulls the bolt, then lets go")
+        elif "relay" in by:
+            nm = next((g.split()[2] for g in glob if g.startswith("const int RELAY")), "RELAY")
+            opener = (f"set{nm}(true); delay(OPEN_MS); set{nm}(false);", "the relay switches the strike, then off")
+        else:
+            opener = ('Serial.println("known card");', "no lock in this build: it reports the card")
+        funcs.append(f"void unlock() {{ {opener[0]} }}   // {opener[1]}")
+        loop.append("if (reader.PICC_IsNewCardPresent() && reader.PICC_ReadCardSerial()) {\n"
+                    "    String id = cardId(); bool known = false;\n"
+                    "    for (unsigned int i = 0; i < sizeof(ALLOWED) / sizeof(ALLOWED[0]); i++) if (id == ALLOWED[i]) "
+                    "known = true;\n"
+                    '    Serial.print("card "); Serial.print(id); Serial.println(known ? ": open" : ": not known");\n'
+                    + ("    logCard(id, known);   // every card shown goes in the log\n"
+                       if "storage" in by and P.has("CS", block="storage") else "")
+                    + "    if (known) unlock();\n    reader.PICC_HaltA();\n  }")
     # ---- show every reading
     if show:
         loop.append("// print every reading, then show it")
@@ -844,15 +879,22 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         inc += ["SPI.h", "SD.h"]; libs.append("SD")
         clock = has("ds3231") and any("rtc" in g for g in glob)
         glob += [f"const int SD_CS = {cs};", 'const char* LOG_FILE = "/log.csv";']
-        cols = ",".join(["time"] + [v for v, _ in show])
+        cards = "card_reader" in by and P.has("CS", block="card_reader")
+        cols = "time,card,known" if cards else ",".join(["time"] + [v for v, _ in show])
         setup += ["if (!SD.begin(SD_CS)) Serial.println(\"SD card not found\");",
                   "else if (!SD.exists(LOG_FILE)) { File f = SD.open(LOG_FILE, FILE_WRITE); "
                   f"if (f) {{ f.println(\"{cols}\"); f.close(); }} }}   // a header row on a new card"]
         stamp = "DateTime now = rtc.now(); f.print(now.unixtime());" if clock else "f.print(millis() / 1000);"
-        line = " ".join([f"f.print(','); f.print({v});" for v, _ in show])
-        loop.append("{ File f = SD.open(LOG_FILE, FILE_WRITE); if (f) { " + stamp + " " + line +
-                    " f.println(); f.close(); } }   // one line per reading; time is "
-                    + ("the clock's (Unix seconds)" if clock else "seconds since power-on (add a clock for the date)"))
+        when = "the clock's (Unix seconds)" if clock else "seconds since power-on (add a clock for the date)"
+        if cards:                                          # a door log: one line per card shown
+            funcs.append("void logCard(String id, bool known) {   // time is " + when + "\n"
+                         "  File f = SD.open(LOG_FILE, FILE_WRITE);\n"
+                         "  if (f) { " + stamp + " f.print(','); f.print(id); f.print(','); f.println(known ? 1 : 0); "
+                         "f.close(); }\n}")
+        else:
+            line = " ".join([f"f.print(','); f.print({v});" for v, _ in show])
+            loop.append("{ File f = SD.open(LOG_FILE, FILE_WRITE); if (f) { " + stamp + " " + line +
+                        " f.println(); f.close(); } }   // one line per reading; time is " + when)
     # ---- commands from the serial monitor (and the web page): every output answers to its name
     if cmds:
         funcs += ["void command(String c) {   // \"NAME value\", e.g. " + _example(cmds),

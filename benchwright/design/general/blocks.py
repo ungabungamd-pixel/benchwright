@@ -119,6 +119,10 @@ BLOCKS: dict[str, dict] = {
         "trigger": r"\bbuttons?|knob|switch(?:es)?\b|control panel|tare|dimm(?:er|able|ing)|adjustable brightness|door ?bell|"
                    r"speed control|press(?:es)?\b|\bkeys\b|\bkey ?pads?\b|\bmacro ?pads?\b|\bhot ?keys?\b|"
                    r"\bjoy-?sticks?\b|\bthumb-?sticks?\b"},
+    "card_reader": {
+        "title": "card reader", "does": "reads an RFID or NFC card or key fob and tells known ones from the rest",
+        "parts": [("RFID reader", "reads the 13.56 MHz cards and fobs it comes with")],
+        "trigger": r"\brfid\b|\bnfc\b|\bkey ?cards?\b|\bkey ?fobs?\b|\bcard reader\b|\btag reader\b|\bmifare\b"},
     "alert": {
         "title": "alert", "does": "makes a sound or sends a message when something happens",
         "parts": [("buzzer", "sound at the device")],
