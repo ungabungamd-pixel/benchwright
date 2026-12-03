@@ -98,6 +98,13 @@ def io_of(p: dict) -> dict:
             r"(?:sensor|avoid\w*)|\bobstacle avoid\w* sensor|\btilt (?:switch|sensor)|\bvibration (?:switch|sensor)|"
             r"\bwater leak|\bleak (?:sensor|detector)|\btouch (?:sensor|switch)|\bttp223\b", text):
         bus, signals, src["interface"] = "gpio", ["signal"], "part (name)"   # one digital output
+    # a bare reed contact (two wires, no board) is passive: the voltage its listing states is what its contacts are
+    # rated to switch, not a supply, and it works at any logic level on a pulled-up input
+    if re.search(r"\breed (?:switch|contact|sensor)|\bmc-?3[18]\b|\bmagnetic (?:door|window) (?:sensor|contact|switch)",
+                 text) and not re.search(r"\bmodule\b|\bky-?0\d\d\b|\bboard\b", text):
+        src["supply"] = "not needed (passive)"
+        return {"bus": "gpio", "signals": ["signal"], "supply_v": None, "logic_v": None, "runs_at_3v3": True,
+                "drives5": False, "source": {**src, "interface": "part (name)"}}
     # supply: explicit min/max, else a supply_v range, else logic_v
     lo, hi = s.get("supply_v_min"), s.get("supply_v_max")
     rng = (float(lo), float(hi)) if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else None

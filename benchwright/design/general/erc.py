@@ -49,6 +49,9 @@ def check(ctx, subs: list[dict], pp: dict) -> list[dict]:
             sub_, line = _line_for(subs, ld["name"])
             if line is None or line.get("family") in ("input",):
                 continue
+            from .io import io_of
+            if line.get("record") and io_of(line["record"])["source"].get("supply") == "not needed (passive)":
+                continue                               # a reed contact: its stated voltage is its contact rating
             v = ld["rail_v"]
             drv = next((p for p in s["parts"] if p["role"] == "motor driver"), None)
             if line.get("family") in ("motor_stepper", "motor_dc_gear", "linear_actuator") and drv is not None:
