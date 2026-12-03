@@ -393,7 +393,9 @@ def _load_ma(ctx: Ctx, p: dict, key: str, default: float, why: str) -> float:
     if isinstance(v, (int, float)):
         return float(v)
     tag = re.sub(r"[^a-z0-9]+", "_", (p.get("family") or "part").lower())
-    ctx.assume(f"{tag}_{key}", default, "mA" if key.endswith("ma") else "A",
+    unit = next((u for sfx, u in (("_ma", "mA"), ("_ua", "uA"), ("_a", "A"), ("_w", "W"), ("_v", "V"))
+                 if key.endswith(sfx)), "")
+    ctx.assume(f"{tag}_{key}", default, unit,
                f"{p.get('name', 'the part')[:60]}: its listing states no {key.replace('_', ' ')}; {why}")
     sub_unstated = getattr(ctx, "unstated", None)
     if sub_unstated is not None:
@@ -1259,12 +1261,25 @@ def size_pump(ctx: Ctx, sub: dict) -> None:
         return q >= flow and h >= head, f"{q} L/min, {h} m head"
     n = count_of(ctx.spec.request, r"pumps?|liquids?|bottles?|drinks?|ingredients?|plants?|pots?")
     sub["numbers"]["pumps"] = n
+    big = ctx.assume("pump_flow_max_ratio", 20.0, "1", "a pump more than 20 x the flow asked floods a small dose "
+                                                     "before it can be switched off; one nearer the flow is "
+                                                     "preferred unless it costs $5 more")
     p = LV.choose(ctx, sub, "pump", "mini dc water pump 5v", ptest, "pump for flow and head", states=["flow_l_min"],
+                  key=lambda p: (K.price(p) or 99) + (5.0 if (K.spec(p, "flow_l_min") or 0) > big * flow else 0),
                   alt=["peristaltic pump 12v", "submersible water pump 3-6v"])
     if p:
         p["family"] = "pump"
         add_part(sub, "pump", p, n, "cheapest pump meeting flow and head" + (f"; one for each of the {n}" if n > 1
                                                                             else ""), inside=False)
+        q = K.spec(p, "flow_l_min")
+        sub["numbers"]["pump_flow_l_min"] = q
+        if q and re.search(r"\bwater(?:s|ing)?\b|\bplants?\b|\bpots?\b|\bgarden|\birrigat", ctx.spec.request.lower()):
+            dose = ctx.assume("water_dose_ml", 100.0, "mL", "about half a cup per pot each time the soil reads dry")
+            sub["numbers"].update({"dose_ml": dose, "run_ms": round(dose / (q * 1000 / 60) * 1000)})
+        LV.need(ctx, sub, "tubing", "silicone tubing for water pump", [
+            LV.words_req("has", ["tubing"], "carries the liquid from the pump to where it goes")],
+            why="carries the liquid from each pump" + (f"; cut into {n} runs" if n > 1 else ""),
+            alt=["food grade silicone tube"])
         cur = K.spec(p, "current_a") or _load_ma(ctx, p, "current_a", 0.3, "small DC pumps draw a few hundred mA")
         for _ in range(n):
             sub["loads"].append({"name": p["name"], "rail_v": power_rail(p), "active_ma": cur * 1000,

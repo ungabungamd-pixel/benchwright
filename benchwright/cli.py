@@ -166,7 +166,7 @@ def cmd_design(a) -> int:
         if a.npu:
             from .config import with_npu_helper
             prof = with_npu_helper(prof)
-        if a.profile == "auto":
+        if (a.profile or os.environ.get("BENCHWRIGHT_PROFILE") or "auto") == "auto":
             from .config import auto_profile
             print(f"profile: {auto_profile()[1]}", file=sys.stderr)
         cassette = out / "cassette.jsonl"

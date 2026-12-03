@@ -504,6 +504,18 @@
    "price": 5.49,
    "shop": "Shelf B",
    "description": "Active buzzer: sounds when its input is driven. Operating voltage: 3.3-5V. Interface: digital GPIO signal."
+  },
+  {
+   "title": "Food Grade Silicone Tubing 8mm OD 6mm ID 3m for Water Pump",
+   "price": 7.99,
+   "shop": "Shelf A",
+   "description": "Flexible silicone tube for small water pumps and aquariums. 8 mm outer, 6 mm inner diameter. Length 3 m."
+  },
+  {
+   "title": "Peristaltic Pump 12V Dosing Pump 100 ml/min",
+   "price": 11.49,
+   "shop": "Shelf B",
+   "description": "Peristaltic dosing pump. Flow: 100 ml/min. Voltage: 12V. Current: 0.3A. Self-priming."
   }
  ]
 }
