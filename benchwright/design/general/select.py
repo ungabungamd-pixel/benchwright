@@ -1067,6 +1067,19 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
         for _ in range(each - 1):
             sub["pins"].append(dict(first))
             _sensor_load(ctx, sub, p)
+    if "speed" in want and chosen:
+        # a hall or reed sensor counts a magnet going past: one on the spoke, the shaft or the rotor
+        Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
+        LV.need(ctx, sub, "magnet", "6x3mm neodymium disc magnet", [
+            Rq("product", "has_any", ["magnet"], "", "a small permanent magnet the sensor counts", "the sensor")],
+            why="passes the hall sensor once a turn (a spoke magnet on a bike wheel, a disc in a rotor)",
+            alt=["neodymium disc magnets small"])
+        if re.search(r"\bwind ?speed\b|\banemometers?\b", t):
+            LV.need(ctx, sub, "bearing", "608zz bearing", [
+                Rq("bore_mm", "==", 8.0, "mm", "the printed stub axle the cup rotor turns on", "housing"),
+                Rq("od_mm", "==", 22.0, "mm", "the rotor's bearing seat", "housing")],
+                why="the cup rotor turns on it with little friction, so light wind still turns it",
+                alt=["608 2rs bearing 8x22x7"])
     if how:
         bought = [p for p in sub["parts"] if p.get("role") == "sensor"]
         off = [p["name"] for p in bought if not (part_methods(p.get("record") or p) | methods_in(p["name"])) & how]
@@ -2049,6 +2062,21 @@ def size_heater(ctx: Ctx, sub: dict) -> None:
 
 def size_navigation(ctx: Ctx, sub: dict) -> None:
     from ...picker import Req, ReqSet
+    if not any(x["block"] == "lift" for x in ctx.subs):
+        # a build on the ground (a tracker, a logger): a serial GPS module the controller reads on its UART pins
+        p = LV.choose(ctx, sub, "GNSS receiver", "neo-6m gps module uart", lambda p: (
+            bool(re.search(r"\bgps\b|\bgnss\b|neo-?[678]m|\bm10\b|\bl76\b|atgm336", p.get("name", ""), re.I)),
+            "a GPS receiver"), "position from satellites", inside=True,
+            alt=["gps module uart ceramic antenna", "atgm336h gps module"])
+        if p:
+            p["family"] = "sensor"
+            add_part(sub, "GNSS receiver", p, 1, "position from satellites, over a serial link", inside=True)
+            sub["pins"].append({"type": "uart", "n": 1, "device": p["name"], "logic_v": 3.3,
+                                "signals": ["TX", "RX"]})
+            sub["loads"].append({"name": p["name"], "rail_v": logic_rail(p), "active_ma": K.spec(p, "active_ma")
+                                 or _load_ma(ctx, p, "active_ma", 45, "a NEO-6M draws about 45 mA tracking"),
+                                 "sleep_ua": 0})
+        return
     sub.setdefault("serial", []).append("GNSS receiver")
     rs = ReqSet("GNSS receiver", "M10 GPS module compass",
                 [Req("gnss", "has_all", ["gps", "compass"], "", "position for position hold and return home, and a "
@@ -2426,11 +2454,11 @@ def size_power(ctx: Ctx, sub: dict) -> None:
                     buck["family"] = "regulator"
                     add_part(sub, "5 V regulator", buck, 1, "5 V for the logic from the 12 V supply", inside=True)
             ok = sup is not None
-        elif sum(l["active_ma"] for l in loads if l.get("motor") and l["rail_v"] <= 6) > ctx.assume(
+        elif sum(l["active_ma"] for l in loads if not l.get("controller") and l["rail_v"] <= 6) > ctx.assume(
                 "usb_board_ma", 500.0, "mA", "a development board's USB input passes about 500 mA through its fuse "
-                                             "and diode; motors past that take their own 5 V supply"):
-            # servos and 5 V motors draw more than a board's USB input passes: a 5 V supply with a barrel plug
-            # feeds the motor rail directly, and the controller takes 5 V from the same rail
+                                             "and diode; motors and LEDs past that take their own 5 V supply"):
+            # servos, 5 V motors or LED strips draw more than a board's USB input passes: a 5 V supply with a barrel
+            # plug feeds the rail directly, and the controller takes 5 V from the same rail
             need_a = sum(peak_ma.values()) / 1000
             jack_a = LV.component("connectors")["barrel-5.5x2.1"]["current_a"]
             barrel = need_a <= jack_a                 # within a barrel jack's rating: a plug-in adapter

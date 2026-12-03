@@ -484,6 +484,27 @@ class GeneralRunTest(_ShelfCase):
             self.assertIn("water heater", {b.ref for b in d.bom})       # submersible, not a pad
             self.assertTrue(d.numbers["verification"]["verified"])
 
+    def test_a_ground_gps_is_a_serial_module(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a GPS tracker for my bike", tmp)
+            rows = [r for r in d.numbers["pins"]["pins"] if r["block"] == "navigation"]
+            self.assertEqual(sorted(r["signal"] for r in rows), ["RX", "TX"])   # no flight controller to plug into
+            self.assertTrue(d.numbers["verification"]["verified"])
+
+    def test_an_led_strip_past_usb_gets_its_own_supply(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a smart lamp I can control from my phone", tmp)
+            refs = {b.ref for b in d.bom}
+            self.assertIn("wall supply", refs)                 # 36 pixels draw past a board's 500 mA USB input
+            self.assertTrue(d.numbers["verification"]["verified"])
+
+    def test_wind_speed_buys_the_magnet_and_the_rotor_bearing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a weather station that measures wind speed", tmp)
+            refs = {b.ref for b in d.bom}
+            self.assertTrue({"magnet", "bearing"} <= refs, refs)   # the hall sensor counts the magnet each turn
+            self.assertTrue(d.numbers["verification"]["verified"])
+
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:
             d, _, _ = self.run_one("something to keep my cat off the kitchen counter", tmp)
