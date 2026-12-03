@@ -117,8 +117,8 @@ def payload(spec) -> tuple[str, set]:
             if m and m.group(1) not in ("bike", "load", "payload", "weight", "max", "maximum"):
                 trig_text = re.sub(r"\b" + re.escape(m.group(1)) + r"s?\b", " ", trig_text)
     holds = r"(?:mounts?|holders?|stands?|rigs?|gimbals?|brackets?|sliders?|dolly|docks?|cradles?|tripods?)"
-    for m in re.finditer(r"\b(" + OWNED + r")\s+" + holds + r"\b|\b" + holds + r"\s+for\s+(?:my|a|an|the|your)\s+(?:\w+\s+)?("
-                         + OWNED + r")\b", text):
+    for m in re.finditer(r"\b(" + OWNED + r")\s+" + holds + r"\b|\b" + holds + r"\s+for\s+(?:my|a|an|the|your)\s+"
+                         r"(?:[\w-]+\s+){0,3}?(" + OWNED + r")\b", text):
         trig_text = re.sub(r"\b" + re.escape(m.group(1) or m.group(2)) + r"\b", " ", trig_text)
     only = set(BK.triggered(text, spec.title)) - set(BK.triggered(trig_text, spec.title))
     return trig_text, only

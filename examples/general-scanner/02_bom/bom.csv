@@ -2,7 +2,7 @@ ref,part,qty,unit_price_usd,total_usd,mass_g_each,kind,price_source,note
 camera module,ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)),1,10.52,10.52,0,buy,https://www.robotshop.com/products/arducam-imx219-wide-angle-camera-module?variant=42359164567713&_gsid=xhPG4p1jvq4L&utm_source=shopify&utm_medium=catalog,cheapest camera (with what it needs to run) resolving 0.5 mm
 motor,STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body Length (Amazon),1,10.50,10.50,180.0,buy,https://www.amazon.com/dp/B0B93PNYCP,cheapest stepper (with its driver) giving 0.295 N*cm
 motor driver,DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop)),1,1.39,1.39,0,buy,https://www.diymore.cc/products/drv8825-stepper-motor-driver-module-3d-printer-ramps1-4-reprap-stepstick-for-arduino-8-2-45v-built-in-regulator-a4988-diy-kit-1?variant=31550389157959&_gsid=STgcpvFp26nh&utm_source=shopify&utm_medium=catalog,drives this motor
-bearing,6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)),1,0.98,0.98,19.05,buy,https://pgnbearings.com/products/6000-zz-ball-bearing?variant=20475718172785&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog,carries the platter's weight
+bearing,6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop)),1,3.54,3.54,0,buy,https://www.simplybearings.co.uk/products/6000-2z-eu?variant=52058786824533&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog,carries the platter's weight
 LEDs,2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon),1,8.90,8.90,0,buy,https://www.amazon.com/dp/B0BY8ZP214,8 addressable LEDs
 controller board,Raspberry Pi Zero W (My Store (Shop)),1,8.78,8.78,0,buy,https://www.dewbriar.com/products/raspberry-pi-zero-w?variant=54158618526014&_gsid=6rVsHbJYhSGb&utm_source=shopify&utm_medium=catalog,"cheapest board with the pins, buses and radio needed"
 microSD card,"Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon)",1,9.99,9.99,7.0,run,https://www.amazon.com/dp/B0HQWYKMTN,"the operating system card; Amazon, for one cart: Downtown Cellular (Shop) was $4.00 less (under $10)"
@@ -13,12 +13,11 @@ wall supply,"12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Suppl
 DC jack,"10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon)",1,5.79,5.79,8.99,buy,https://www.amazon.com/dp/B0FJF32Q87,"the supply plugs in here; Amazon, for one cart: Firgelli Robots (Shop) was $5.29 less (under $10)"
 5 V regulator,"6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon)",1,7.98,7.98,12.0,buy,https://www.amazon.com/dp/B0GHRPDKHW,5 V for the logic from the 12 V supply
 sensor,GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)),1,4.96,4.96,0,buy,https://zpaxo.com/products/gy-530-vl53l0x-tof-laser-ranging-sensor-module-2?variant=54257706533174&_gsid=FR5WVAYD7FwC&utm_source=shopify&utm_medium=catalog,measures distance
-buttons,uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon),1,6.49,6.49,21.0,buy,https://www.amazon.com/dp/B008DGA9UY,2 push buttons; 2 used
 enclosure_box,"printed enclosure box (PETG, 150 g)",1,3.59,3.59,149.8,print,printed: filament mass x the stock filament price,25 % infill
-enclosure_lid,"printed enclosure lid (PETG, 90 g)",1,2.15,2.15,89.7,print,printed: filament mass x the stock filament price,25 % infill
+enclosure_lid,"printed enclosure lid (PETG, 90 g)",1,2.15,2.15,89.8,print,printed: filament mass x the stock filament price,25 % infill
 platter,"printed turntable platter, 130 mm (PETG, 46 g)",1,1.10,1.10,45.8,print,printed: filament mass x the stock filament price,25 % infill
 camera_tower,"printed camera arm and column (PETG, 32 g)",1,0.75,0.75,31.5,print,printed: filament mass x the stock filament price,25 % infill
 M3 HEAT-SET INSERT,"Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255)",1,5.95,5.95,0,hardware,https://www.adafruit.com/product/4255,4 used (lid screw inserts in the box corners); a pack of 50
 M3X8,"M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/1076/specs,4 used (4 lid screws); a pack of 25
 M3X12,"M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/2696/specs,2 used (tower foot to the base); a pack of 25
-,TOTAL,,,104.47,657.8,,,
+,TOTAL,,,100.54,617.9,,,

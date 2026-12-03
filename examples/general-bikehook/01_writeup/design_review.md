@@ -1,6 +1,6 @@
 # Design review: a wall-mounted bike hook that holds a 15 kg bike
 
-**Status: verified.** 3 of 3 requirements met; cost to build $16.21.
+**Status: verified.** 3 of 3 requirements met; cost to build $4.44.
 
 ## Sign-off
 
@@ -27,11 +27,11 @@ Stages: no check applies to it on its own (its printed parts are checked with th
 
 fasten the project to a wall or a stud
 
-Sized for: withdrawal per screw n 367.1; pullout n 227.2.
+Sized for: withdrawal per screw n 237.5; pullout n 227.2; screw penetration in 0.65; screw grip mm 5.
 
 | Part | Bought | Proof |
 |---|---|---|
-| wood screws | Centerline #8 x 1" flat head Square-X self-countersinking wood screws, | standard stock |
+| wood screws | #8 x 1-1/2" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop)) | wood gauge 8; length mm 38.1 |
 
 Stages: parts pass.
 
@@ -45,8 +45,8 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - bracket width mm = 40.0 mm: bracket width
 - bracket sf = 2.5 1: safety factor on the printed hook
 - stud specific gravity = 0.42 1: spruce-pine-fir stud, the lowest common framing species (NDS Table 12.3.3A)
-- screw penetration in = 1.0 in: thread length in the stud behind 12.5 mm of drywall
+- drywall mm = 12.5 mm: 1/2 in drywall between the bracket and the stud
 
 ## Open items
 
-- [ ] REV-VISION: vision model scored the renders 2/10: The vertical support is extremely thin and lacks sufficient depth or bracing to support the 15 kg load without bending or snapping.; The mounting bracket has no visible attachment points or holes for screws or bolts, making it impossible to secure to a wall.; The geometry of the bracket appears to be a single continuous piece with no separation between the vertical post and the horizontal arm, which could lead to str; There are no safety margins or overhangs; the bike would likely extend beyond the bracket's edge, risking the bike falling off.; The overall proportions are unrealistic for a functional load-bearing structure; the vertical post is too tall and narrow relative to the load it must carry.
+- [ ] REV-VISION: vision model scored the renders 2/10: The vertical support beam is extremely thin relative to the load it must bear (15 kg bike), making it highly prone to bending or snapping under stress.; The horizontal mounting arm has no visible support structure or reinforcement, creating a large unsupported span that will likely sag or break.; The junction where the arm meets the vertical beam appears to be a simple fillet without any mechanical locking or bracing, which is insufficient for a heavy lo; The overall proportions are unbalanced; the arm is too long and narrow compared to the thickness of the vertical post, violating basic engineering principles fo; There are no mounting holes or attachment points visible on the vertical post, making it unclear how this single piece will be securely fixed to the wall.

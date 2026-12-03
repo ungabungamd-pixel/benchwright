@@ -112,7 +112,8 @@
      "temperature",
      "humidity",
      "pressure"
-    ]
+    ],
+    "sensors_each": 1
    },
    "frame or structure": {},
    "controller": {
@@ -311,8 +312,8 @@
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "runs\\replay-general-weather\\cad\\enclosure_box.step",
-    "stl_file": "runs\\replay-general-weather\\cad\\enclosure_box.stl",
+    "step_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_box.step",
+    "stl_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_box.stl",
     "volume_cm3": 52.16,
     "mass_g": 63.1,
     "price_each": 1.51,
@@ -341,8 +342,8 @@
     "kind": "print",
     "lid_t_mm": 2.4,
     "screw_clearance_mm": 3.4,
-    "step_file": "runs\\replay-general-weather\\cad\\enclosure_lid.step",
-    "stl_file": "runs\\replay-general-weather\\cad\\enclosure_lid.stl",
+    "step_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_lid.step",
+    "stl_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_lid.stl",
     "volume_cm3": 10.3,
     "mass_g": 12.9,
     "price_each": 0.31,
@@ -372,8 +373,8 @@
     "plates": 6,
     "plate_gap_mm": 12.0,
     "diameter_mm": 100.0,
-    "step_file": "runs\\replay-general-weather\\cad\\radiation_shield.step",
-    "stl_file": "runs\\replay-general-weather\\cad\\radiation_shield.stl",
+    "step_file": "runs\\rebuild\\out-general-weather\\cad\\radiation_shield.step",
+    "stl_file": "runs\\rebuild\\out-general-weather\\cad\\radiation_shield.stl",
     "volume_cm3": 113.85,
     "mass_g": 142.3,
     "price_each": 3.41,
@@ -467,6 +468,12 @@
    }
   ],
   "unpriced": [],
+  "firmware_pins": {
+   "rows": 2,
+   "used": 2,
+   "unused": [],
+   "missing": []
+  },
   "fit": [],
   "erc": [
    {
@@ -1089,19 +1096,19 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\replay-general-weather\\renders\\assembly_iso.png",
-  "render_front": "runs\\replay-general-weather\\renders\\assembly_front.png",
-  "render_top": "runs\\replay-general-weather\\renders\\assembly_top.png",
-  "render_exploded": "runs\\replay-general-weather\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "runs\\replay-general-weather\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "runs\\replay-general-weather\\renders\\part_enclosure_lid.png",
-  "render_part_radiation_shield": "runs\\replay-general-weather\\renders\\part_radiation_shield.png",
-  "firmware": "runs\\replay-general-weather\\firmware\\firmware.ino",
-  "report": "runs\\replay-general-weather\\project_report.pdf",
-  "build_book": "runs\\replay-general-weather\\manual\\build_book.pdf",
-  "parts": "runs\\replay-general-weather\\parts.md",
-  "verification": "runs\\replay-general-weather\\verification.md",
-  "design_review": "runs\\replay-general-weather\\design_review.md"
+  "render_iso": "runs\\rebuild\\out-general-weather\\renders\\assembly_iso.png",
+  "render_front": "runs\\rebuild\\out-general-weather\\renders\\assembly_front.png",
+  "render_top": "runs\\rebuild\\out-general-weather\\renders\\assembly_top.png",
+  "render_exploded": "runs\\rebuild\\out-general-weather\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "runs\\rebuild\\out-general-weather\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "runs\\rebuild\\out-general-weather\\renders\\part_enclosure_lid.png",
+  "render_part_radiation_shield": "runs\\rebuild\\out-general-weather\\renders\\part_radiation_shield.png",
+  "firmware": "runs\\rebuild\\out-general-weather\\firmware\\firmware.ino",
+  "report": "runs\\rebuild\\out-general-weather\\project_report.pdf",
+  "build_book": "runs\\rebuild\\out-general-weather\\manual\\build_book.pdf",
+  "parts": "runs\\rebuild\\out-general-weather\\parts.md",
+  "verification": "runs\\rebuild\\out-general-weather\\verification.md",
+  "design_review": "runs\\rebuild\\out-general-weather\\design_review.md"
  },
  "breakdown": [
   {

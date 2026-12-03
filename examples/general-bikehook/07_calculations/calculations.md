@@ -1,6 +1,6 @@
 # Calculations
 
-This run made 53 engcalc calculations with 5 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
+This run made 54 engcalc calculations with 5 calculators. The first part says what each calculator does, its formula, its sources and its last result in this run. The second part lists every run in order with its inputs and outputs.
 
 ## What each calculator does
 
@@ -40,7 +40,7 @@ Sources: OrcaSlicer wiki, Strength settings - Infill (web page), accessed 2026, 
 
 Formula: `value = expression evaluated in IEEE 754 binary64 arithmetic on SI magnitudes, with dimensions tracked through every operation`; `trigonometric functions take radians (or an angle quantity such as [30 deg]); sind/cosd/tand take degrees; asin/acos/atan/atan2 return angles`; `deg(x) = x * 180/pi: x in radians (or an angle quantity) -> the NUMBER of degrees; rad(x) = x * pi/180: a number of degrees -> an angle in radians (as math.degrees / math.radians in the numeric solvers)  [1]`
 
-Ran 1 time (stages: housing). Last result: value = 82.53644882, unit = lbf/in, result = 82.53644882 lbf/in, si_value = 14454.3470741.
+Ran 2 times (stages: housing). Last result: value = 82.53644882, unit = lbf/in, result = 82.53644882 lbf/in, si_value = 14454.3470741.
 
 Sources: ISO 80000-2:2019, Quantities and units - Part 2: Mathematics, Clauses 2-6 (arithmetic operations, elementary functions, exponential, logarithmic, circular and hyperbolic functions); IEEE Std 754-2019, IEEE Standard for Floating-Point Arithmetic (2019), Clause 5 (operations) - binary64 arithmetic with round-to-nearest-even; BIPM, The International System of Units (SI Brochure), 9th ed. (2019), Sec. 2.3.4 and 5.4 (quantity calculus: quantity = numerical value x unit) <https://www.bipm.org/en/publications/si-brochure>
 
@@ -101,3 +101,4 @@ Sources: ISO 80000-2:2019, Quantities and units - Part 2: Mathematics, Clauses 2
 | 51 | housing | `mechanics_solids.bending_stress` | moment=20.593965 N*m, section_modulus=2.1600000000000005e-06 m^3 | stress=9.5342e6 Pa, section_modulus_used=2.16e-6 m^3 |
 | 52 | housing | `manufacturing.fdm_part_mass_estimate` | part_volume=140.665208 cm^3, surface_area=322.610823 cm^2, shell_thickness=1.2 mm, infill=1.0, density=1.2500 g/cm^3 | deposited_volume=140.67 cm^3, mass=175.83 g, filament_length=58.482 m, shell_volume=38.713 cm^3 |
 | 53 | housing | `units_constants_math.evaluate_expression` | expression=[2850 lbf/in] * Gs**2 * (D / [1 in]), variables=['Gs = 0.42', 'D = 0.1641732283464567 in'], result_unit=lbf/in | value=82.53644882, unit=lbf/in, result=82.53644882 lbf/in, si_value=14454.3470741 |
+| 54 | housing | `units_constants_math.evaluate_expression` | expression=[2850 lbf/in] * Gs**2 * (D / [1 in]), variables=['Gs = 0.42', 'D = 0.1641732283464567 in'], result_unit=lbf/in | value=82.53644882, unit=lbf/in, result=82.53644882 lbf/in, si_value=14454.3470741 |

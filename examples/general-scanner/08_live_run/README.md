@@ -8,7 +8,7 @@ Request: *a 3D scanner for small objects*
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 251 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 204 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-scanner/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 6 of 6 stated requirements met; verification passes every stage for every sub-assembly; cost to build $104.47.
+- **Result:** 5 of 5 stated requirements met; verification passes every stage for every sub-assembly; cost to build $100.54.
 
 ## Model calls (12)
 
@@ -34,7 +34,7 @@ Request: *a 3D scanner for small objects*
 | camera module | ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)) | $10.52 |
 | motor | STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body L | $10.50 |
 | motor driver | DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop)) | $1.39 |
-| bearing | 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)) | $0.98 |
+| bearing | 6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop | $3.54 |
 | LEDs | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually | $8.90 |
 | controller board | Raspberry Pi Zero W (My Store (Shop)) | $8.78 |
 | microSD card | Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon) | $9.99 |
@@ -45,7 +45,6 @@ Request: *a 3D scanner for small objects*
 | DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Fem | $5.79 |
 | 5 V regulator | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC | $7.98 |
 | sensor | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | $4.96 |
-| buttons | uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | $6.49 |
 
 ## What the gates did with the model's answers
 

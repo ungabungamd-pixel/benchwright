@@ -9,7 +9,7 @@ stages, each a gate that passes, warns or fails, and the design is verified only
 | fit | bought parts fit each other: plugs, stacks, voltages, protocols (rules/compat.json) | compat.py (SEL-FIT-*) |
 | electrical | the electrical rule check (rules/electrical.json) | erc.py (ERC-*) |
 | mechanical | printed parts are solid, fit the bed, clear each other and the boards; walls and holes | review.py (REV-*) |
-| firmware | the firmware is written for the controller bought; it compiles when a compiler is installed | electrical.py, demo/compile_firmware.py |
+| firmware | the firmware is written for the controller bought, drives or reads every pin on the wiring sheet, and compiles when a compiler is installed | electrical.py, demo/compile_firmware.py |
 | record | the run is recorded (model answers and every listing read), so a replay rebuilds it exactly | the run's cassette and lookups |
 
 `benchwright verify <run folder>` reads a finished design and exits non-zero when it does not pass; with --replay it
@@ -122,6 +122,14 @@ def run(design, ctx, subs: list[dict], info: dict, pp: dict, erc: list[dict], ou
     if pp and pp.get("board"):
         whole["firmware"].append(_f(bool(files), "error", f"firmware for {pp['board'][:60]}: {', '.join(files) or 'none'}",
                                     "electrical.py"))
+        use = design.numbers.get("firmware_pins") or {}
+        if use:
+            gaps = [f"not driven or read: {u}" for u in use.get("unused", [])] + \
+                   [f"needed but not on the wiring sheet: {m}" for m in use.get("missing", [])]
+            whole["firmware"].append(_f(not gaps, "error", (f"the firmware drives or reads all {use.get('rows', 0)} "
+                                                            "pins on the wiring sheet") if not gaps else
+                                        "the firmware and the wiring sheet disagree: " + "; ".join(gaps),
+                                        "electrical.py"))
         comp = compile_firmware(fw, pp)
         whole["firmware"].append(comp)
     elif any(s["block"] == "lift" for s in subs):

@@ -12,7 +12,6 @@
 | power | - | pass | pass | warn | pass | - | - | - |
 | electronics enclosure | - | - | - | - | - | - | - | - |
 | laser_sensor | - | pass | warn | - | pass | - | - | - |
-| start_button | - | - | pass | - | - | - | - | - |
 | (design) | pass | - | - | - | - | warn | pass | pass |
 
 ## camera

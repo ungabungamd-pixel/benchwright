@@ -91,16 +91,6 @@
    "firmware": "not run",
    "record": "not run"
   },
-  "start_button": {
-   "requirements": "not run",
-   "sizing": "not run",
-   "parts": "pass",
-   "fit": "not run",
-   "electrical": "not run",
-   "mechanical": "not run",
-   "firmware": "not run",
-   "record": "not run"
-  },
   "(design)": {
    "requirements": "pass",
    "sizing": "not run",
@@ -200,9 +190,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "bearing: 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)): 4 of 4 requirements proved by the listing",
-     "source": "https://pgnbearings.com/products/6000-zz-ball-bearing?variant=20475718172785&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
-     "part": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))"
+     "detail": "bearing: 6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simpl: 4 of 4 requirements proved by the listing",
+     "source": "https://www.simplybearings.co.uk/products/6000-2z-eu?variant=52058786824533&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
+     "part": "6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop))"
     }
    ],
    "electrical": [
@@ -269,7 +259,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-CONTROLLER: Raspberry Pi Zero W (My Store (Shop)): 8 GPIO and 0 ADC needed",
+     "detail": "SEL-CONTROLLER: Raspberry Pi Zero W (My Store (Shop)): 6 GPIO and 0 ADC needed",
      "source": "sizer",
      "part": null
     }
@@ -329,7 +319,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-PIN-BUDGET: 8 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop))",
+     "detail": "ERC-PIN-BUDGET: 6 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop))",
      "source": "rules/electrical.json",
      "part": null
     }
@@ -487,17 +477,6 @@
     }
    ]
   },
-  "start_button": {
-   "parts": [
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "buttons: uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Ama: 3 of 3 requirements proved by the listing",
-     "source": "https://www.amazon.com/dp/B008DGA9UY",
-     "part": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)"
-    }
-   ]
-  },
   "(design)": {
    "requirements": [
     {
@@ -533,13 +512,6 @@
      "severity": "info",
      "detail": "FUNC-LASER_SENSOR Function: laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) against a part that does it, passing its checks",
      "source": "sensing",
-     "part": null
-    },
-    {
-     "ok": true,
-     "severity": "info",
-     "detail": "FUNC-START_BUTTON Function: start_button: uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) against a part that does it, passing its checks",
-     "source": "user_input",
      "part": null
     }
    ],
@@ -662,6 +634,13 @@
      "ok": true,
      "severity": "info",
      "detail": "firmware for Raspberry Pi Zero W (My Store (Shop)): scan.py",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "the firmware drives or reads all 6 pins on the wiring sheet",
      "source": "electrical.py",
      "part": null
     },

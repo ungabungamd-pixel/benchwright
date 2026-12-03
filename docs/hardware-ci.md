@@ -19,13 +19,13 @@ All three are in the package's `01_writeup/` folder too.
 
 | Stage | What it checks | Where its checks come from |
 |---|---|---|
-| requirements | every requirement the request states is met, with the value that meets it | `design/general/requirements.py` |
+| requirements | every requirement the request states is met, with the value that meets it; a function the request names that no building block designs (`rules/scope.json`) is a requirement that fails | `design/general/requirements.py` |
 | sizing | each block's physics: torque, force, resolution, runtime, heat, with the margins in `rules/actuators.json` | each block's sizer (`SEL-*` checks) |
 | parts | every bought part is a live listing that proves each requirement it was bought for; a part no listing proves is a failure, and a value the design needed that the listing does not state is a warning | `design/general/live.py` and the part picker |
 | fit | bought parts fit each other: plugs, stack patterns, pack voltage, radio protocol, driver current, supply range, sensor bus | `rules/compat.json` (`SEL-FIT-*`) |
 | electrical | the electrical rule check: supply range, rail current against the source derated, logic levels both ways, a switching stage for every motor, pump, fan, solenoid and heater, driver current, pins, I2C addresses, lithium protection, connector and wire ratings, runtime | `rules/electrical.json` (`ERC-*`) |
 | mechanical | printed parts are single solids, fit the printer bed, keep their walls, clear the boards and each other; holes land on standoffs; a printed part that carries a motor, fan or pump stays clear of every frequency it excites | `design/general/review.py`, `vib.py` and `rules/vibration.json` (`REV-*`) |
-| firmware | the firmware is written for the controller bought, and compiles when `arduino-cli` and the board's core are installed (otherwise the stage says it did not run) | `design/general/electrical.py` |
+| firmware | the firmware is written for the controller bought, drives or reads every pin on the wiring sheet (a row it leaves untouched, or a pin it needs that the sheet does not wire, fails), and compiles when `arduino-cli` and the board's core are installed (otherwise the stage says it did not run) | `design/general/electrical.py` |
 | record | every listing the run read is recorded, and the model's answers, so a replay rebuilds the same design | the run's `lookups.jsonl` and `cassette.jsonl` |
 
 ## Running it in CI

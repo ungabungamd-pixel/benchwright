@@ -21,6 +21,8 @@
 
 measures what the request names
 
+Sized for: sensors each 1.
+
 | Part | Bought | Proof |
 |---|---|---|
 | sensor | BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Ba | measures temperature, humidity, pressure; measures humidity, pressure, temperature |

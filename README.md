@@ -25,7 +25,7 @@ ok    benchwright.Benchwright is in Lemonade's model list
 ```
 
 Then in Lemonade's chat, pick **benchwright.Benchwright** and type *"a wall-mounted bike hook that holds a 15 kg
-bike"*. Each stage streams into the chat as it runs, and the reply is the finished design: $16.21, 53 engcalc
+bike"*. Each stage streams into the chat as it runs, and the reply is the finished design: $4.44, 54 engcalc
 calculations, every stated requirement met, with the render, parts list, build book and files.
 
 **Contents:** [Quick start](#quick-start) ·
@@ -349,7 +349,8 @@ BENCHWRIGHT  mode: offline
          engcalc manufacturing.fdm_part_mass_estimate: deposited_volume 149.55 cm^3, mass 185.44 g
          engcalc units_constants_math.evaluate_expression: value 82.53644882, unit lbf/in
          learned formula learned.wood_screw_withdrawal_nds: 82.54 lbf/in
-         wall fixings: wood screws for the pull-out force: 1 of 2 pass
+         engcalc units_constants_math.evaluate_expression: value 82.53644882, unit lbf/in
+         learned formula learned.wood_screw_withdrawal_nds: 82.54 lbf/in
 
    0.7s  [ 6/7] geometry checks and the vision review
          PASS REQ-LOAD: Load it carries or holds = 15.0
@@ -358,7 +359,7 @@ BENCHWRIGHT  mode: offline
 
    2.2s  [ 7/7] report, build book, wiring, firmware
 
-DONE: 61 engcalc calculations, $16.44, every stated requirement met
+DONE: 62 engcalc calculations, $4.67, every stated requirement met
 ```
 
 **The run folder.** Everything lands in `runs/latest/`, and the zip packs the same files in numbered folders:
@@ -583,12 +584,12 @@ Every folder in [examples/](examples/) is a complete package, exactly as a run w
 | Example | Request | Result |
 |---|---|---|
 | [general-slingshot](examples/general-slingshot/) | a slingshot | $15.83: printed frame, latex tube bands, pouch, shot; 60 m/s |
-| [general-scanner](examples/general-scanner/) | a 3D scanner for small objects | $104.47: stepper turntable, Pi Zero W and an 8 MP camera at 0.052 mm per pixel, bought mostly in one Amazon cart |
-| [general-bikehook](examples/general-bikehook/) | a wall-mounted bike hook that holds a 15 kg bike | $16.21: printed hook, screws checked for withdrawal |
+| [general-scanner](examples/general-scanner/) | a 3D scanner for small objects | $100.54: stepper turntable, Pi Zero W and an 8 MP camera at 0.052 mm per pixel, bought mostly in one Amazon cart |
+| [general-bikehook](examples/general-bikehook/) | a wall-mounted bike hook that holds a 15 kg bike | $4.44: printed hook, #8 x 1-1/2 in screws long enough to reach the stud, checked for withdrawal |
 | [general-weather](examples/general-weather/) | a WiFi weather station that logs every 5 minutes and runs a week on battery | $52.51: ESP32, BME280, 231 h on a 1000 mAh cell, all in one Amazon cart |
 | [general-slider](examples/general-slider/) | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $106.15: NEMA 17 and TMC2208 belt axis on 2020 rail |
 | [general-scale](examples/general-scale/) | a kitchen scale up to 5 kg with 1 g resolution and a display | $37.59: 5 kg load cell, HX711 (0.38 g), OLED |
-| [drone-claw-litter](examples/drone-claw-litter/) | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $373.90: 10 in propellers on 6S, 6000 mAh; thrust-to-weight 2.6, 15.5 min |
+| [drone-claw-litter](examples/drone-claw-litter/) | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $377.37: 10 in propellers on 6S, 6000 mAh; thrust-to-weight 2.6, 15.5 min |
 
 Every bought part is a listing read live from Shop's catalog or Amazon during the run. The model answers came from
 Qwen3.5-4B through Lemonade on one desktop. Every example meets every stated requirement and verifies: each stage

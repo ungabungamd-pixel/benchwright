@@ -81,6 +81,37 @@ class BreakdownTest(unittest.TestCase):
         self.assertIsNone(arm_joints("a robot arm"))
 
 
+class ScopeTest(unittest.TestCase):
+    def test_functions_no_block_designs(self):
+        from benchwright.design.general.requirements import beyond_scope
+        ids = lambda t: [r["id"] for r in beyond_scope(t)]
+        self.assertEqual(ids("a four-legged walking robot that can climb stairs"), ["LEGS"])
+        self.assertEqual(ids("a remote-controlled boat for my pond"), ["WATER"])
+        self.assertEqual(ids("a 1500 W mains-powered space heater with a thermostat"), ["MAINS-APPLIANCE"])
+        self.assertEqual(ids("a desk lamp with an adjustable arm"), ["ADJUSTABLE"])
+        for t in ("a relay that switches my 1500 W space heater from my phone", "a pond pump fountain",
+                  "a robot car that follows a line", "a wall-mounted bike hook that holds a 15 kg bike"):
+            self.assertEqual(ids(t), [], t)
+
+
+class PiFirmwareTest(unittest.TestCase):
+    def test_a_pi_gets_a_script_for_its_own_parts(self):
+        from types import SimpleNamespace
+        from benchwright.design.general import electrical as EL
+        spec = SimpleNamespace(request="a pan-tilt mount", title="pan-tilt mount", value=lambda k: None,
+                               has=lambda f: False)
+        rows = [{"block": "positioner", "device": "MG996R servo", "signal": "signal", "pin": "17", "bus": "PWM"},
+                {"block": "positioner", "device": "MG996R servo", "signal": "signal", "pin": "27", "bus": "PWM"},
+                {"block": "user_input", "device": "button", "signal": "button 1", "pin": "22", "bus": "GPIO"}]
+        subs = [{"block": "positioner", "parts": [], "numbers": {}},
+                {"block": "user_input", "parts": [], "numbers": {}}]
+        name, text, use = EL.firmware_plan(None, subs, {"board_id": "raspberry-pi", "pins": rows}, spec)
+        self.assertEqual(name, "control.py")
+        self.assertNotIn("picamera2", text)
+        self.assertIn("AngularServo(17", text)
+        self.assertEqual(use["unused"], [])
+
+
 class BlockWordsTest(unittest.TestCase):
     """Each popular project's words call for the blocks that build it, and only those."""
     def blocks(self, text):
@@ -228,7 +259,8 @@ class GeneralRunTest(_ShelfCase):
             # 200 g + a 55 g gripper servo at 300 mm, the other servos and the links, x 2: about 22 kg*cm
             self.assertGreater(n["shoulder_torque_need_ncm"], 180)
             parts = {b.ref: b.name for b in d.bom}
-            self.assertIn("25kg", parts["shoulder servo"])
+            # 216 N*cm at 5 V is 260 N*cm as a 6 V listing states it: past a 25 kg (245 N*cm) servo
+            self.assertIn("35kg", parts["shoulder servo"])
             self.assertIn("ESP32", parts["controller board"])   # the phone needs a radio
             self.assertIn("10A", parts["wall supply"])          # five servos: past what a board's USB passes
             self.assertIn("power terminal", parts)               # past a barrel jack's 2.5 A
@@ -285,6 +317,58 @@ class GeneralRunTest(_ShelfCase):
             self.assertTrue((Path(d.files["package_dir"]) / "06_firmware" / "firmware.ino").exists())
             erc = {r["id"] for r in d.numbers["erc"] if r["ok"]}
             self.assertTrue({"ERC-LITHIUM-PROTECTION", "ERC-RAIL-CURRENT", "ERC-SUPPLY-RANGE"} <= erc, erc)
+
+    def test_a_request_beyond_the_blocks_fails_that_requirement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a four-legged walking robot that can climb stairs", tmp)
+            reqs = {r["id"]: r for r in d.numbers["requirements"]}
+            self.assertFalse(reqs["REQ-SCOPE-LEGS"]["ok"])
+            self.assertFalse(d.numbers["verification"]["verified"])
+
+    def test_firmware_drives_every_pump_and_reads_every_probe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("an automatic plant waterer for 4 pots that waters when the soil is dry", tmp)
+            use = d.numbers["firmware_pins"]
+            self.assertEqual((use["unused"], use["missing"]), ([], []))
+            fw = Path(d.files["firmware"]).read_text(encoding="utf-8")
+            self.assertIn("const int NPUMP = 4;", fw)
+            self.assertIn("const int NSOIL = 4;", fw)               # one probe in each pot
+            self.assertTrue(d.numbers["verification"]["verified"])
+
+    def test_scale_firmware_drives_its_display_and_both_hx711_pins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a "
+                                   "display", tmp)
+            fw = Path(d.files["firmware"]).read_text(encoding="utf-8")
+            self.assertNotIn("/* set */", fw)
+            self.assertIn("oled.display();", fw)
+            self.assertEqual(d.numbers["firmware_pins"]["unused"], [])
+
+    def test_pan_tilt_servos_carry_the_stated_camera(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a pan-tilt mount for a 600 g mirrorless camera", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "positioner")
+            self.assertEqual((n["load_kg"], n["servos"]), (0.6, 2))
+            self.assertGreater(n["servo_torque_listed_ncm"], n["servo_torque_need_ncm"])   # stated at 6 V, run at 5
+            self.assertFalse(any(b.ref == "camera module" for b in d.bom))    # the camera is the buyer's own
+            reqs = {r["id"]: r for r in d.numbers["requirements"]}
+            self.assertTrue(reqs["REQ-LOAD"]["ok"], reqs["REQ-LOAD"])
+
+    def test_wall_screws_reach_the_stud(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a wall-mounted bike hook that holds a 15 kg bike", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "fixings")
+            # a 1 in screw through the plate and the drywall leaves under 0.3 in in the stud: a longer one is bought
+            self.assertGreater(n["screw_penetration_in"], 0.5)
+            self.assertGreaterEqual(n["withdrawal_per_screw_n"], n["pullout_n"])
+            self.assertTrue(d.numbers["verification"]["verified"])
+
+    def test_keeping_a_pet_away_sounds_when_it_comes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("something to keep my cat off the kitchen counter", tmp)
+            self.assertEqual({"sensing", "alert"} - {x["block"] for x in _subs(d)}, set())
+            fw = Path(d.files["firmware"]).read_text(encoding="utf-8")
+            self.assertIn("setBUZZER(motion > 0);", fw)
 
 
 class PlannerToolCallTest(unittest.TestCase):

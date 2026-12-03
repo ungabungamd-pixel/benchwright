@@ -200,11 +200,25 @@ COMMODITY = re.compile(
     r"\d+(?:\.\d+)?(?:v|a|w|mah|mm|cm|kg|g|pcs|pc|kv|mhz|ghz|db|rpm)|\d+x\d+(?:mm)?)$", re.I)
 
 
+SPEC_WORDS = re.compile(
+    # ratings and standards many products share: they say what a product does, never which product it is
+    r"^(?:\d+(?:-\d+)?s|dshot\d*|blheli\w*|bluejay|am32|escs?|lihv|lipo|li-?ion|lifepo4|nimh|"
+    r"\d+(?:\.\d+)?x\d+(?:\.\d+)?(?:mm)?|\d+-?in-?1|pwm|oled|lcd|tft|ips|fpv|hd|4k|\d{3,4}p|ac|dc|ul|ce|fcc)$", re.I)
+
+
 def same_product(a: Listing, b: Listing) -> bool:
-    wa = [w.lower() for w in model_words(a) if not COMMODITY.match(w)]
+    """Two listings of one product: they share its maker and model words, and every model number one names (a word
+    with a digit, "E625", "KO50A") is in the other. Ratings many products share ("3-6S", "Dshot600") never count."""
+    wa = [w.lower() for w in model_words(a) if not COMMODITY.match(w) and not SPEC_WORDS.match(w)]
     tb = (b.title + " " + b.brand).lower()
     hits = [w for w in wa if w in tb]
     if not (len(wa) >= 2 and len(hits) >= max(2, len(wa) - 1)):
+        return False
+    if any(re.search(r"\d", w) and w not in tb for w in wa):
+        return False                                     # a different model number is a different product
+    wb = [w.lower() for w in model_words(b) if not COMMODITY.match(w) and not SPEC_WORDS.match(w)]
+    ta = (a.title + " " + a.brand).lower()
+    if any(re.search(r"\d", w) and w not in ta for w in wb):
         return False
     # the same kind of product too: a frame's values never come from the complete drone built on it
     ka = (X.read(Listing(shop="", url="", title=a.title)).get("product") or Value([], "", "")).v or []

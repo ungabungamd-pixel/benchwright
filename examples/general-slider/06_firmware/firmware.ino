@@ -6,21 +6,22 @@
 #include <Wire.h>
 #include <AccelStepper.h>
 
-AccelStepper motor(AccelStepper::DRIVER, 2, 3);
-const int EN_PIN = 4;
 const int BTN1 = 5;
 const int BTN2 = 6;
+AccelStepper motor(AccelStepper::DRIVER, 2, 3);
+const int EN_PIN = 4;
 const long TRAVEL_STEPS = 48000;   // 600 mm at 80 steps per mm
+
 
 void setup() {
   Serial.begin(115200);
   Wire.begin();
+  pinMode(BTN1, INPUT_PULLUP);
+  pinMode(BTN2, INPUT_PULLUP);
   pinMode(EN_PIN, OUTPUT);
   digitalWrite(EN_PIN, LOW);  // driver on
   motor.setMaxSpeed(800);      // steps per second: set from the travel speed in the report
   motor.setAcceleration(400);
-  pinMode(BTN1, INPUT_PULLUP);
-  pinMode(BTN2, INPUT_PULLUP);
 }
 
 void loop() {

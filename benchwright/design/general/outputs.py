@@ -35,8 +35,8 @@ def steps(design, subs, info, pp) -> list[dict]:
                            f"{p['infill'] * 100:.0f} % infill)" for p in printed],
                   "text": ["Print in the material listed, 0.2 mm layers, 5 perimeters (the walls are drawn 2.4 mm "
                            "thick: 5 lines of 0.45 mm).",
-                           "Print each part flat on its largest face; the frame and hook at 100 % infill, the rest at "
-                           "25 %. No part needs supports except the overhangs your slicer flags.",
+                           "Print each part flat on its largest face, at the infill listed for it above. No part needs "
+                           "supports except the overhangs your slicer flags.",
                            "Check every part against the bed size in the report before slicing: each was checked "
                            "against a 220 x 220 x 250 mm bed."]})
     lau, ammo = by.get("elastic_launcher"), by.get("ammo")
@@ -120,7 +120,9 @@ def steps(design, subs, info, pp) -> list[dict]:
                   "need": ["USB cable", "a computer with the Arduino IDE" if pp.get("board_id") != "raspberry-pi"
                            else "a microSD card with Raspberry Pi OS"],
                   "text": ["Open 06_firmware, install the libraries its header names, set the values marked 'set', and "
-                           "flash it.",
+                           "flash it." if pp.get("board_id") != "raspberry-pi" else
+                           "Copy the script in 06_firmware to the Pi, install what its first lines name, set the "
+                           "values marked 'set', and run it with python3.",
                            "Test each part on the bench before closing the box: the serial monitor prints each "
                            "reading."]})
     rot = by.get("rotary_axis")
@@ -152,9 +154,12 @@ def steps(design, subs, info, pp) -> list[dict]:
     if by.get("power"):
         S.append({"title": "Power up and use it", "scene_steps": None, "img": "iso",
                   "need": [p["name"] for p in by["power"]["parts"]],
-                  "text": ["Plug in or fit the battery; the firmware starts on power-up."]
+                  "text": [("Fit the charged battery" if any("battery" in str(p.get("family", "")) and "charger" not in
+                                                              str(p.get("family", "")) for p in by["power"]["parts"])
+                            else "Plug in the supply") + "; the firmware starts on power-up."]
                   + (["Scan: put the object in the middle of the platter, light it evenly, run the scan, and load the "
-                      "photos into Meshroom (open source) or any photogrammetry tool."] if "imaging" in by else [])
+                      "photos into Meshroom (open source) or any photogrammetry tool."]
+                     if "imaging" in by and rot and "platter" in parts else [])
                   + (["Calibrate: tare with the pan empty, put a known weight on (a 500 g pack of something), and set "
                       "CAL in the firmware to reading / grams."] if "weighing" in by else [])})
     return S
@@ -461,7 +466,8 @@ def write_all(design, ctx, bd, pf, subs, info, pp, ledger, out: Path) -> None:
     power = next((s for s in subs if s["block"] == "power"), None)
     if pp.get("board"):
         (out / "wiring.md").write_text(EL.wiring_md(design, subs, pp, power), encoding="utf-8")
-        name, fw = EL.firmware(design, subs, pp, design.spec)
+        name, fw, use = EL.firmware_plan(design, subs, pp, design.spec)
+        design.numbers["firmware_pins"] = use
         (out / "firmware").mkdir(exist_ok=True)
         (out / "firmware" / name).write_text(fw, encoding="utf-8")
         design.files["firmware"] = str(out / "firmware" / name)
