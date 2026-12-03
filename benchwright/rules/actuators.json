@@ -21,7 +21,8 @@
   "servo": {
    "role": "servo", "query": "metal gear servo", "states": ["stall_torque_ncm"],
    "safety_factor": 2.0, "safety_factor_why": "a hobby servo's stall torque is the most it can give at standstill; run it at half or less so it holds position without overheating",
-   "full_turn_deg": 360},
+   "full_turn_deg": 360,
+   "rated_v": 6.0, "rated_v_why": "hobby servo listings state stall torque at 6 V (some also at 4.8 or 7.4 V), and a servo's torque scales with its supply voltage; on the 5 V rail it gives 5/6 of the 6 V figure, so the torque a listing must state is the need x 6 / 5"},
   "linear_actuator": {
    "role": "linear actuator", "query": "12v linear actuator", "states": ["force_n", "stroke_mm"],
    "safety_factor": 1.5, "safety_factor_why": "the rated force is at its rated duty; a 1.5 x margin covers friction and side load",

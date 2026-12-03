@@ -584,15 +584,31 @@ def count_of(text: str, nouns: str, default: int = 1) -> int:
     return default
 
 
+SERVO_V = 5.0                                      # every servo runs on the 5 V rail (_motor_load)
+
+
+def servo_listed(ctx: Ctx, need_ncm: float) -> float:
+    """The stall torque a servo's listing must state for `need_ncm` on the 5 V rail: listings state it at their rated
+    voltage (rules/actuators.json), and the torque scales with the supply voltage."""
+    rv = ctx.assume("servo_rated_v", _rule("servo", "rated_v"), "V", _rule("servo", "rated_v_why"))
+    return need_ncm * max(1.0, rv / SERVO_V)
+
+
 def size_positioner(ctx: Ctx, sub: dict) -> None:
     arm = sub["params"].get("arm_m") or ctx.assume("servo_arm_m", 0.05, "m", "lever arm from the servo axis")
-    mass = sub["params"].get("load_kg") or ctx.assume("servo_load_kg", 0.1, "kg", "mass the servo moves")
+    # the mass it moves: the planner's stated value; on a mount that aims what it carries (pan, tilt, point), the
+    # request's own payload ("a 600 g camera"); else the default
+    aims = re.search(r"\bpan\b|\btilt|\baim|\bpoint", ctx.spec.request.lower())
+    mass = sub["params"].get("load_kg") or (ctx.spec.value("load_kg") if aims else None) or \
+        ctx.assume("servo_load_kg", 0.1, "kg", "mass the servo moves")
     t = ctx.calc("power_motors.robot_arm_joint_torque", {"link_length": f"{arm} m", "link_mass": "0.01 kg",
                                                         "payload_mass": f"{mass} kg", "angle": "0 deg",
                                                         "angular_acceleration": "5 rad/s^2"})
     sf = ctx.assume("servo_sf", _rule("servo", "safety_factor"), "1", _rule("servo", "safety_factor_why"))
     need = (t or {}).get("total_torque", 0.05) * 100 * sf
     sub["numbers"]["servo_torque_need_ncm"] = round(need, 2)
+    need = servo_listed(ctx, need)                     # the torque its listing must state, at its rated voltage
+    sub["numbers"].update({"servo_torque_listed_ncm": round(need, 2), "load_kg": mass, "arm_mm": round(arm * 1000)})
     t = ctx.spec.request.lower()
     hand = re.search(r"\b(?:robot(?:ic)? )?hands?\b|\bfingers?\b", t) and not re.search(r"\bhand-?held\b", t)
     n = 2 if re.search(r"\bpan[- /]?(?:and[- ])?tilt\b", t) else count_of(
@@ -602,6 +618,7 @@ def size_positioner(ctx: Ctx, sub: dict) -> None:
                   lambda p: (K.spec(p, "stall_torque_ncm") >= need, f"{_f(K.spec(p, 'stall_torque_ncm'))} N*cm "
                                                                      f"against {_f(need)}"),
                   "servo for the arm torque", states=["stall_torque_ncm"], alt=["servo motor 180 degree"])
+    sub["numbers"]["servo_found"] = bool(p)
     if p:
         p["family"] = "servo"
         add_part(sub, "servo", p, n, f"cheapest servo above {_f(need)} N*cm" + (" (one per axis: pan and tilt)"
@@ -656,11 +673,13 @@ def size_arm(ctx: Ctx, sub: dict) -> None:
     ok_all = True
 
     def pick(role_name: str, need: float, why: str) -> dict | None:
+        need = servo_listed(ctx, need)          # the torque its listing must state, at its rated voltage
         q = ("high torque digital servo 35kg" if need > 250 else "high torque digital servo 25kg" if need > 150
              else "metal gear servo mg996r" if need > 40 else "micro servo mg90s")
         p = LV.choose(ctx, sub, "joint servo", q,
                       lambda p: (K.spec(p, "stall_torque_ncm") >= need,
-                                 f"{_f(K.spec(p, 'stall_torque_ncm'))} N*cm against {_f(need)}"),
+                                 f"{_f(K.spec(p, 'stall_torque_ncm'))} N*cm stated against {_f(need)} "
+                                 f"(the need at {SERVO_V:g} V)"),
                       f"{role_name} servo torque", states=["stall_torque_ncm"],
                       alt=["metal gear servo", "digital servo high torque"])
         if p:
@@ -986,11 +1005,17 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
         p["family"] = "sensor"
         chosen.append(p)
         left = [q for q in left if q not in m]
-        add_part(sub, "sensor", p, 1, f"measures {', '.join(sorted(m))}" + ("; it hangs in the radiation shield, in "
-                                                                            "the air it reads" if shielded else ""),
-                 inside=not outdoor)
-        io_pin(ctx, sub, p)
+        # soil is read where each plant grows: one probe per pot or bed the request counts
+        each = count_of(t, r"plants?|pots?|planters?|beds?|zones?|trays?") if "soil_moisture" in m else 1
+        sub["numbers"]["sensors_each"] = each
+        add_part(sub, "sensor", p, each, f"measures {', '.join(sorted(m))}" + ("; it hangs in the radiation shield, in "
+                                                                               "the air it reads" if shielded else "")
+                 + (f"; one in each of the {each}" if each > 1 else ""), inside=not outdoor)
+        first = io_pin(ctx, sub, p)
         _sensor_load(ctx, sub, p)
+        for _ in range(each - 1):
+            sub["pins"].append(dict(first))
+            _sensor_load(ctx, sub, p)
     if how:
         bought = [p for p in sub["parts"] if p.get("role") == "sensor"]
         off = [p["name"] for p in bought if not (part_methods(p.get("record") or p) | methods_in(p["name"])) & how]
@@ -1643,16 +1668,25 @@ def size_launcher(ctx: Ctx, sub: dict, ammo: dict | None) -> None:
             "Z87.1 eye-protection standard")], why="a band or a shot can come back at the face", to_run=True)
 
 
-def size_fixings(ctx: Ctx, sub: dict, load_n: float) -> None:
-    """Wood screws into a stud (standard stock): withdrawal (learned NDS formula) against the pull-out force at the
-    top screws."""
+WOOD_LENGTHS_IN = (1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5)     # stocked wood screw lengths
+
+
+def size_fixings(ctx: Ctx, sub: dict, load_n: float, grip_mm: float = 8.0) -> None:
+    """Wood screws into a stud: withdrawal (learned NDS formula) against the pull-out force at the top screw. The
+    thread in the stud is the screw's own length less the plate it passes through, the drywall and its tip; a stock
+    screw too short for the force is replaced by one bought live, long enough."""
     d = ctx.design
     Gs = ctx.assume("stud_specific_gravity", 0.42, "1", "spruce-pine-fir stud, the lowest common framing species "
                                                        "(NDS Table 12.3.3A)")
-    pen_in = ctx.assume("screw_penetration_in", 1.0, "in", "thread length in the stud behind 12.5 mm of drywall")
+    drywall = ctx.assume("drywall_mm", 12.5, "mm", "1/2 in drywall between the bracket and the stud")
     cands = [p for p in K.family("fastener", "hardware") if "wood" in (p["id"] + p["name"]).lower()
              or "lag" in (p["id"] + p["name"]).lower()]
     gauges = LV.component("wood_screw_diameter_mm")
+
+    def pen_of(length_mm: float, dia_mm: float) -> float:
+        """Thread in the stud, in inches: the length past the plate and the drywall, less the tapered tip (about
+        one diameter long), which holds little."""
+        return max(0.0, (length_mm - grip_mm - drywall - dia_mm) / 25.4)
 
     def dia(p):
         v = K.spec(p, "diameter_mm")
@@ -1668,26 +1702,76 @@ def size_fixings(ctx: Ctx, sub: dict, load_n: float) -> None:
             rows.append({"id": p["id"], "name": p["name"], "price_usd": K.price(p), "ok": False,
                          "detail": "screw diameter not stated"})
             continue
+        length = K.spec(p, "length_mm")
         w = ctx.learned("learned.wood_screw_withdrawal_nds", {"Gs": Gs, "D": dia_mm / 25.4},
                         "wood screw withdrawal in a stud",
                         "NDS wood screw withdrawal design value formula specific gravity", "lbf/in")
-        per = w * pen_in * 4.4482216 if w is not None else None
+        pen = pen_of(length, dia_mm) if length else None
+        per = w * pen * 4.4482216 if w is not None and pen is not None else None
         ok = per is not None and per >= load_n
         rows.append({"id": p["id"], "name": p["name"], "price_usd": K.price(p), "ok": ok,
-                     "detail": f"{per:.0f} N for the top screw against {load_n:.0f} N pull-out" if per else
-                     "withdrawal could not be grounded"})
+                     "detail": (f"{pen:.2f} in of thread in the stud: {per:.0f} N for the top screw against "
+                                f"{load_n:.0f} N pull-out") if per is not None else
+                     "length not stated" if not length else "withdrawal could not be grounded"})
         if ok and (best is None or K.order_cost(p) < K.order_cost(best[0])):
-            best = (p, per)
+            best = (p, per, pen)
     sub.setdefault("screens", []).append({"what": "wood screws for the pull-out force (standard stock)", "rows": rows})
+    why = f"two into the stud, through {grip_mm:g} mm of plate and {drywall:g} mm of drywall"
     if best:
-        s, per = best
-        add_part(sub, "wood screws", s, 1, "two into the stud", inside=False)
-        sub["numbers"].update({"withdrawal_per_screw_n": round(per, 1), "pullout_n": round(load_n, 1)})
-        d.check("SEL-FIXINGS", True, f"{s['name']}: the top screw holds {per:.0f} N in withdrawal against the "
-                                     f"{load_n:.0f} N it takes", "selection")
+        s, per, pen = best
+        add_part(sub, "wood screws", s, 1, why, inside=False)
     else:
-        d.check("SEL-FIXINGS", False, f"no stock wood screw holds {load_n:.0f} N in withdrawal (or it could not be "
-                                      "grounded)", "selection")
+        s, per, pen = _longer_wood_screw(ctx, sub, load_n, Gs, gauges, pen_of, why)
+    if s is not None:
+        sub["numbers"].update({"withdrawal_per_screw_n": round(per, 1), "pullout_n": round(load_n, 1),
+                               "screw_penetration_in": round(pen, 2), "screw_grip_mm": grip_mm})
+        d.check("SEL-FIXINGS", True, f"{s['name']}: {pen:.2f} in of thread in the stud, so the top screw holds "
+                                     f"{per:.0f} N in withdrawal against the {load_n:.0f} N it takes", "selection")
+    else:
+        d.check("SEL-FIXINGS", False, f"no wood screw found that holds {load_n:.0f} N in withdrawal through "
+                                      f"{grip_mm:g} mm of plate and {drywall:g} mm of drywall", "selection")
+
+
+def _longer_wood_screw(ctx: Ctx, sub: dict, load_n: float, Gs: float, gauges: dict, pen_of, why: str):
+    """A wood screw bought live, long enough that its thread in the stud holds the pull-out: the shortest stocked
+    length that reaches it, its gauge and length proved by the listing."""
+    from ...picker import Req, ReqSet
+    for gauge in ("8", "10"):
+        dia_mm = gauges.get(gauge)
+        if not dia_mm:
+            continue
+        w = ctx.learned("learned.wood_screw_withdrawal_nds", {"Gs": Gs, "D": dia_mm / 25.4},
+                        "wood screw withdrawal in a stud",
+                        "NDS wood screw withdrawal design value formula specific gravity", "lbf/in")
+        if not w:
+            continue
+        need_in = load_n / 4.4482216 / w
+        L = next((x for x in WOOD_LENGTHS_IN if pen_of(x * 25.4, dia_mm) >= need_in), None)
+        if L is None:
+            continue
+        frac = {0.25: "1/4", 0.5: "1/2", 0.75: "3/4"}.get(L - int(L))
+        txt = f"{int(L)}-{frac}" if frac else f"{int(L)}"
+        rs = ReqSet("wood screws", f"#{gauge} x {txt} inch wood screws",
+                    [Req("wood_gauge", "==", float(gauge), "", "the gauge its withdrawal is worked out for", "NDS"),
+                     Req("length_mm", ">=", round(L * 25.4 - 0.5, 1), "mm",
+                         f"puts {need_in:.2f} in of thread into the stud", "NDS withdrawal")],
+                    qty=2, does="hold the wall bracket to the stud")
+        pk = ctx.buy(sub, rs)
+        if pk is None or not pk.listing:
+            continue
+        line = add_pick(ctx, sub, pk)
+        line["role"] = "wood screws"
+        line["why"] = why + f"; #{gauge} x {txt} in"
+        got = (proven_num(pk, "length_mm") or L * 25.4)
+        pen = pen_of(got, dia_mm)
+        return {"name": line["name"]}, w * pen * 4.4482216, pen
+    return None, 0.0, 0.0
+
+
+def proven_num(pk, key: str):
+    from ...picker.pick import proven
+    v = proven(pk, key)
+    return v if isinstance(v, (int, float)) else None
 
 
 def size_heater(ctx: Ctx, sub: dict) -> None:
@@ -1856,9 +1940,10 @@ def size_grip(ctx: Ctx, sub: dict) -> None:
         ctx.design.check("SEL-GRIP", False, f"{sub['name']}: the grip force could not be computed", "selection")
         return
     sub["numbers"].update({"grip_force_n": round(g["grip_force"], 2), "servo_torque_need_kgcm": round(need, 2)})
+    need = servo_listed(ctx, need)                     # stated at its rated voltage, run at 5 V
     rs = ReqSet("gripper servo", f"metal gear servo {max(5, math.ceil(need))}kg",
                 [Req("torque_kgcm", ">=", round(need, 2), "kgf*cm", "closes the jaws hard enough that friction holds "
-                     "the heaviest object while moving", "machine_elements.friction_grip_force"),
+                     f"the heaviest object while moving, run at {SERVO_V:g} V", "machine_elements.friction_grip_force"),
                  Req("mass_g", ">=", 1, "g", "its mass goes into the all-up mass", "mass loop")],
                 qty=1, does="opens and closes the claw")
     add_pick(ctx, sub, ctx.buy(sub, rs))
@@ -1952,7 +2037,10 @@ def size_controller(ctx: Ctx, sub: dict) -> None:
         else:
             q, alt = "arduino nano board", ["esp32 development board", "raspberry pi pico", "arduino uno r3"]
         c = LV.choose(ctx, sub, "controller board", q, test, "controller for the pins, radio and camera",
-                      key=lambda p: (K.price(p) or 99) + (3.0 if p.get("_back5") else 0), alt=alt, inside=True)
+                      key=lambda p: (K.price(p) or 99) + (3.0 if p.get("_back5") else 0)
+                      # a USB-C input asked for: a board whose own port is USB-C, unless it costs $5 more
+                      + (5.0 if s.has("usb_c") and str(K.spec(p, "usb") or "").lower() != "usb-c" else 0),
+                      alt=alt, inside=True)
         if not c:
             d.check("SEL-CONTROLLER", False, f"no listing proves a controller has {gpio_total} GPIO, {need['adc']} ADC"
                     + (", Wi-Fi" if wifi else "") + (" and a CSI camera port" if host == "csi" else ""), "selection")
@@ -2078,7 +2166,9 @@ def size_power(ctx: Ctx, sub: dict) -> None:
                 f"{K.spec(p, 'output_v'):g} V {K.spec(p, 'output_a'):g} A x {derate:g} against {need_a:.2f} A"),
                 "5 V supply for the motors and logic", states=["output_v", "output_a"],
                 reqs=[LV.words_req("power_plug", ["barrel-5.5x2.1"], "its plug fits the 5.5 x 2.1 mm jack")]
-                if barrel else [],
+                if barrel else [__import__("benchwright.picker", fromlist=["Req"]).Req(
+                    "power_plug", "has_none", ["barrel-5.5x2.1", "barrel-5.5x2.5"], "",
+                    f"wires to screw terminals: a barrel plug is rated below {need_a:.1f} A", "ERC-CONNECTOR-CURRENT")],
                 alt=["5v 4a power adapter 5.5x2.1mm", "5v 6a power supply", "5v 10a power supply"])
             if sup:
                 sup["family"] = "power_supply"
