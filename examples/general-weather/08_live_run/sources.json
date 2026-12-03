@@ -1,0 +1,517 @@
+{
+ "wifi-weather-station": {
+  "checked": "2026-12-01",
+  "hits": {
+   "Battery Pack": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "solar"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "solar"
+     ]
+    },
+    "terms": [
+     "power",
+     "solar",
+     "battery",
+     "supply"
+    ]
+   },
+   "LCD Screen": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "screen"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "display",
+      "screen"
+     ]
+    },
+    "terms": [
+     "display",
+     "screen"
+    ]
+   },
+   "Linear Axis": {
+    "found": {},
+    "terms": [
+     "rail",
+     "track",
+     "linear",
+     "slide"
+    ]
+   },
+   "Main Housing": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "shelter",
+      "screen",
+      "shield"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "shelter",
+      "screen"
+     ]
+    },
+    "terms": [
+     "shelter",
+     "screen",
+     "shield",
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "Memory Card": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "log"
+     ]
+    },
+    "terms": [
+     "memory",
+     "storage",
+     "log",
+     "card"
+    ]
+   },
+   "Positioner": {
+    "found": {},
+    "terms": [
+     "servo",
+     "actuator"
+    ]
+   },
+   "Power Button": {
+    "found": {},
+    "terms": [
+     "button",
+     "control"
+    ]
+   },
+   "RTC Module": {
+    "found": {},
+    "terms": [
+     "clock",
+     "timer"
+    ]
+   },
+   "Sensors Module": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "thermometer",
+      "hygrometer",
+      "barometer",
+      "temperature",
+      "humidity",
+      "pressure"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "thermometer",
+      "hygrometer",
+      "barometer",
+      "sensor",
+      "temperature",
+      "humidity",
+      "pressure"
+     ]
+    },
+    "terms": [
+     "thermometer",
+     "hygrometer",
+     "barometer",
+     "sensor",
+     "temperature",
+     "humidity",
+     "pressure"
+    ]
+   },
+   "Weather Station Case": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "enclosure",
+      "box"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "box"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "box",
+     "housing",
+     "case"
+    ]
+   },
+   "Wheel Drive": {
+    "found": {},
+    "terms": [
+     "wheel",
+     "motor"
+    ]
+   },
+   "WiFi Controller": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "data"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "data",
+      "record",
+      "computer",
+      "software"
+     ]
+    },
+    "terms": [
+     "logger",
+     "data",
+     "record",
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "base": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "battery": {
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "battery_pack": {
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "controller": {
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "electronics box": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "enclosure",
+      "box"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "box"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "box",
+     "housing",
+     "case"
+    ]
+   },
+   "electronics enclosure": {
+    "found": {},
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box"
+    ]
+   },
+   "frame or structure": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "structure"
+    ]
+   },
+   "housing": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "main_frame": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "microcontroller": {
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software"
+    ]
+   },
+   "power": {
+    "found": {},
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "radiation shield": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "shelter",
+      "screen",
+      "shield",
+      "radiation"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "shelter",
+      "screen",
+      "radiation"
+     ]
+    },
+    "terms": [
+     "shelter",
+     "screen",
+     "shield",
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "radiation"
+    ]
+   },
+   "sd_card_slot": {
+    "found": {},
+    "terms": [
+     "memory",
+     "storage",
+     "log"
+    ]
+   },
+   "sensor_array": {
+    "found": {},
+    "terms": [
+     "sensor"
+    ]
+   },
+   "sensor_board": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "thermometer",
+      "hygrometer",
+      "barometer",
+      "temperature",
+      "humidity",
+      "pressure"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "thermometer",
+      "hygrometer",
+      "barometer",
+      "sensor",
+      "temperature",
+      "humidity",
+      "pressure"
+     ]
+    },
+    "terms": [
+     "thermometer",
+     "hygrometer",
+     "barometer",
+     "sensor",
+     "temperature",
+     "humidity",
+     "pressure"
+    ]
+   },
+   "sensor_pack": {
+    "found": {},
+    "terms": [
+     "sensor"
+    ]
+   },
+   "sensors": {
+    "found": {},
+    "terms": [
+     "sensor",
+     "sensors"
+    ]
+   },
+   "weatherproof_case": {
+    "found": {},
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box"
+    ]
+   },
+   "wifi_module": {
+    "found": {},
+    "terms": []
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mirae_%28Wi-Fi%29"
+  ]
+ },
+ "wifi-weather-station-parts": {
+  "checked": "2026-12-01",
+  "hits": {
+   "battery or supply": {
+    "found": {
+     "https://en.wikipedia.org/wiki/List_of_WLAN_channels": [
+      "battery",
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply"
+    ]
+   },
+   "display module": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Stevenson_screen": [
+      "screen"
+     ],
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "display",
+      "screen"
+     ]
+    },
+    "terms": [
+     "display",
+     "screen",
+     "module"
+    ]
+   },
+   "fasteners": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "fasteners"
+    ]
+   },
+   "microSD module": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "log"
+     ]
+    },
+    "terms": [
+     "memory",
+     "storage",
+     "log",
+     "microsd",
+     "module"
+    ]
+   },
+   "microcontroller board": {
+    "found": {},
+    "terms": [
+     "microcontroller",
+     "controller",
+     "computer",
+     "electronic",
+     "software",
+     "board"
+    ]
+   },
+   "printed box and lid": {
+    "found": {
+     "https://en.wikipedia.org/wiki/List_of_WLAN_channels": [
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box",
+     "printed"
+    ]
+   },
+   "printed frame": {
+    "found": {},
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "printed"
+    ]
+   },
+   "regulator or charger": {
+    "found": {
+     "https://en.wikipedia.org/wiki/List_of_WLAN_channels": [
+      "battery",
+      "power"
+     ]
+    },
+    "terms": [
+     "battery",
+     "power",
+     "supply",
+     "regulator",
+     "charger"
+    ]
+   },
+   "screws and inserts": {
+    "found": {
+     "https://en.wikipedia.org/wiki/List_of_WLAN_channels": [
+      "case"
+     ]
+    },
+    "terms": [
+     "enclosure",
+     "housing",
+     "case",
+     "box",
+     "screws",
+     "inserts"
+    ]
+   },
+   "sensor": {
+    "found": {},
+    "terms": [
+     "sensor"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_WLAN_channels"
+  ]
+ }
+}
