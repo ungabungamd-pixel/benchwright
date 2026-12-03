@@ -1,4 +1,4 @@
 ref,part,qty,unit_price_usd,total_usd,mass_g_each,kind,price_source,note
-wood screws,"Centerline #8 x 1"" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",1,11.99,11.99,0,hardware,https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack,two into the stud
+wood screws,"#8 x 1-1/2"" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop))",2,0.11,0.22,0,buy,https://www.usboltkits.com/products/8-x-1-1-2-flat-head-phil-wood-screw-zinc?variant=46100308295926&_gsid=BnLshdHx9xsV&utm_source=shopify&utm_medium=catalog,"two into the stud, through 5 mm of plate and 12.5 mm of drywall; #8 x 1-1/2 in"
 bracket,"printed wall hook (print on its side) (PETG, 176 g)",1,4.22,4.22,175.8,print,printed: filament mass x the stock filament price,100 % infill
-,TOTAL,,,16.21,175.8,,,
+,TOTAL,,,4.44,175.8,,,

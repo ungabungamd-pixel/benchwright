@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$373.90**. Cost to run it (things you need to use it, skip any you already own): **$69.90**.
+Cost to build: **$377.37**. Cost to run it (things you need to use it, skip any you already own): **$72.74**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -35,13 +35,13 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Capacity: **6000 mAh**. Enough energy for the flight time asked, landing with the reserve (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Speed controller: 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC
+### Speed controller: JHEMCU RuiBet 45A 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S…
 
 - **What it does:** Switches the battery's current to each motor as the flight controller asks. Here: switches the battery current to each motor at the speed the flight controller asks.
-- **Buy:** 1 x $31.84 at NIS Tech Store (Shop), price read 2026-12-01: [product page](https://nis-store.com/products/4-in-1-brushless-esc-3-6s-30-5x30-5-m4-blheli-s-dshot600-esc-for-rc-fpv?variant=60938748428622&_gsid=AHu9foqpWFgN&utm_source=shopify&utm_medium=catalog) · [checkout](https://nis-store.com/buy/60938748428622:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=AHu9foqpWFgN&_gsid=AHu9foqpWFgN&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $32.41 at MiOT Store (Shop), price read 2026-12-01: [product page](https://miot-store.com/products/jhemcu-ruibet-45a-4-in-1-brushless-esc-3-6s-30-5x30-5-m4-blheli_s-dshot600-esc-for-rc-fpv?variant=53119942328627&_gsid=AHu9foqpWFgN&utm_source=shopify&utm_medium=catalog) · [checkout](https://miot-store.com/buy/53119942328627:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=AHu9foqpWFgN&_gsid=AHu9foqpWFgN&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Form: **4IN1**. One board drives all four motors (stated in the title)
-  - Current: **50 A**. Each motor's current at full throttle (stated in the title, on [another listing of the same product](https://pyrodrone.com/products/skystars-ko50a-3-6s-blheli_s-dshot600-4-in-1-30-5x30-5-esc?variant=40811674861611&_gsid=tFpqNJ2fsL4R&utm_source=shopify&utm_medium=catalog))
+  - Current: **45 A**. Each motor's current at full throttle (stated in the title)
   - Cells (max): **6**. Rated for the 6S pack (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
@@ -65,21 +65,20 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Mount pattern: **30.5 mm**. Mounts on the speed controller's stack (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
 
-### GNSS receiver: MicoAir M10G-5883 M10 GPS with Compass QMC5883L Module
+### GNSS receiver: MicoAir MG-A01 M10 GPS 25mm Standard Size with Compass QMC5883L Module
 
 - **What it does:** Tells the flight controller where it is and which way it points.
-- **Buy:** 1 x $15.00 at RoboFusion (Shop), price read 2026-12-01: [product page](https://robofusion.ca/products/m10g-5883-m10-gps-with-compass-qmc5883l-module-for-fpv-racing-drones-robotics-boats?variant=46251278336319&_gsid=1fw4Sa8RDQq8&utm_source=shopify&utm_medium=catalog) · [checkout](https://robofusion.ca/buy/46251278336319:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=1fw4Sa8RDQq8&_gsid=1fw4Sa8RDQq8&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $17.90 at Amazon, price read 2026-12-01: [product page](https://www.amazon.com/dp/B0DM5WQ283)
 - **Why this one:**
   - Receives: **M10, GPS, compass**. Position for position hold and return home, and a compass for heading (stated in the title)
-  - Weight: **7 g**. Its mass goes into the all-up mass (stated in the listing's description, on [another listing of the same product](https://pyrodrone.com/products/micoair-m10g-5883-gnss-gps-compass-module?variant=41215023087659&_gsid=jLMTWufwgrQr&utm_source=shopify&utm_medium=catalog))
-- **Shipping:** not stated by the shop; added at checkout
+  - Weight: **12 g**. Its mass goes into the all-up mass (stated in the listing's item weight)
 
 ### Gripper servo: MG996R 55g Metal Gear Torque Digital Servo 15KG
 
 - **What it does:** Opens and closes the claw.
 - **Buy:** 1 x $7.99 at DIYMORE (Shop), price read 2026-12-01: [product page](https://www.diymore.cc/products/diymore-mg996r-metal-gear-high-speed-torque-servo-motor-digital-servo-55g-for-rc-helicopter-airplane-car-boat-robot-controls?variant=14873834553402&_gsid=UG94Sn5K44k7&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.diymore.cc/buy/14873834553402:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=UG94Sn5K44k7&_gsid=UG94Sn5K44k7&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
-  - Torque: **13, 15 kg·cm**. Closes the jaws hard enough that friction holds the heaviest object while moving (stated in the listing's description)
+  - Torque: **13, 15 kg·cm**. Closes the jaws hard enough that friction holds the heaviest object while moving, run at 5 V (stated in the listing's description)
   - Weight: **55 g**. Its mass goes into the all-up mass (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
 
@@ -94,13 +93,13 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ## To run it (skip any you already own)
 
-### Battery charger: ISDT E625 6 Channels Lipo Battery Charger Discharger DC USB C Smart…
+### Battery charger: C6 50W 1-6S Compact AC Balance Charger
 
 - **What it does:** Charges and balances the flight battery's cells. Here: charges the 6S flight battery (needed to use it).
-- **Buy:** 1 x $26.90 at ISDT Shop (Shop), price read 2026-12-01: [product page](https://isdtshop.com/products/isdt-e625-6-channels-lipo-battery-charger-discharger-dc-usb-c-smart-charger-for-rc-batteries-balance-charger-for-lipo-lihv-batteries?variant=45317355896875&_gsid=ETb2rUvGZEyp&utm_source=shopify&utm_medium=catalog) · [checkout](https://isdtshop.com/buy/45317355896875:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=ETb2rUvGZEyp&_gsid=ETb2rUvGZEyp&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $29.74 at Rotor Riot (Shop), price read 2026-12-01: [product page](https://rotorriot.com/products/c6-50w-1-6s-compact-ac-balance-charger?variant=43864004296934&_gsid=ETb2rUvGZEyp&utm_source=shopify&utm_medium=catalog) · [checkout](https://rotorriot.com/buy/43864004296934:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=ETb2rUvGZEyp&_gsid=ETb2rUvGZEyp&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
-  - Chemistry: **LIPO, LIHV**. Charges the flight battery's chemistry (stated in the title)
-  - Cells (max): **6**. Balances a 6S pack cell by cell (stated in the title, on [another listing of the same product](https://isdtshop.com/products/isdt-q6-nano?variant=40986535493675&_gsid=qnGQUBsffejc&utm_source=shopify&utm_medium=catalog))
+  - Chemistry: **LIPO, LIHV, NIMH**. Charges the flight battery's chemistry (stated in the listing's description)
+  - Cells (max): **6**. Balances a 6S pack cell by cell (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
 ### Radio transmitter: RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2
@@ -127,5 +126,5 @@ Each pair of bought parts that connect was checked against what both listings st
 
 ## Amazon cart
 
-[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0DC9SBPGR&Quantity.1=4). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
+[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0DC9SBPGR&Quantity.1=4&ASIN.2=B0DM5WQ283&Quantity.2=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
 

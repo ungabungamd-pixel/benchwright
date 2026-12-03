@@ -4,7 +4,7 @@ Request: *a 3D scanner for small objects*
 
 ## What came out
 
-- Cost: $104.47, the cheapest design found that does the job (no budget given)
+- Cost: $107.03, the cheapest design found that does the job (no budget given)
 - Requirements: 6 of 6 met
 - Checks: 38 of 44 pass
 - Calculations: 34 engcalc calculations
@@ -32,7 +32,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/3D_scanning (cache, 202
 | camera | camera module | ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)) | pixels and field of view for the detail asked for | cheapest camera (with what it needs to run) resolving 0.5 mm |
 | rotary axis | motor | STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body Length (Amazon) | the torque and step size the load needs | cheapest stepper (with its driver) giving 0.295 N*cm |
 | rotary axis | motor driver | DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop)) | switches the motor current | drives this motor |
-| rotary axis | bearing | 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)) | carries the load so the motor only turns it | carries the platter's weight |
+| rotary axis | bearing | 6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop)) | carries the load so the motor only turns it | carries the platter's weight |
 | lighting | LEDs | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon) | light where it is needed | 8 addressable LEDs |
 | controller | controller board | Raspberry Pi Zero W (My Store (Shop)) |  | cheapest board with the pins, buses and radio needed |
 | controller | microSD card | Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon) |  | the operating system card; Amazon, for one cart: Downtown Cellular (Shop) was $4.00 less (under $10) |
@@ -65,6 +65,7 @@ Every stated requirement is a must-pass rule.
 - **lighting**: led_count = 8
 - **controller**: pins_needed = 8, adc_needed = 0, wifi = False, ble = False, camera_host = csi, controller = Raspberry Pi Zero W (My Store (Shop)), logic_v = 3.3
 - **power**: peak_w = 13.7, supply_draw_a = 1.219
+- **laser_sensor**: sensors_each = 1
 
 ## Printed parts
 

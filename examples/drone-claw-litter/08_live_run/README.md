@@ -8,7 +8,7 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 1200 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 521 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/drone-claw-litter/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $373.90.
+- **Result:** 8 of 8 stated requirements met; verification passes every stage for every sub-assembly; cost to build $377.37.
 
 ## Model calls (6)
 
@@ -28,11 +28,11 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 | motor | MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon) | $31.19 |
 | propeller | Gemfan 1045 Propeller CW CCW (Dronehint.com (Shop)) | $3.40 |
 | flight battery | 22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug (OntProduct (Shop)) | $68.39 |
-| speed controller | 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (NIS Tech Store (Shop)) | $31.84 |
+| speed controller | JHEMCU RuiBet 45A 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (MiOT Store | $32.41 |
 | frame | DarwinFPV X10 Long Range FPV Drone Frame (DarwinFPV - Official Store (Shop)) | $59.99 |
 | flight controller | MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot INAV (RoboFusion (S | $39.99 |
-| battery charger | ISDT E625 6 Channels Lipo Battery Charger Discharger DC USB C Smart Charger (ISDT Shop (Sh | $26.90 |
-| GNSS receiver | MicoAir M10G-5883 M10 GPS with Compass QMC5883L Module (RoboFusion (Shop)) | $15.00 |
+| battery charger | C6 50W 1-6S Compact AC Balance Charger (Rotor Riot (Shop)) | $29.74 |
+| GNSS receiver | MicoAir MG-A01 M10 GPS 25mm Standard Size with Compass QMC5883L Module (Amazon) | $17.90 |
 | gripper servo | MG996R 55g Metal Gear Torque Digital Servo 15KG (DIYMORE (Shop)) | $7.99 |
 | radio receiver | RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)) | $12.34 |
 | radio transmitter | RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop)) | $43.00 |

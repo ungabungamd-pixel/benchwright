@@ -21,7 +21,7 @@
 
 moves a carriage along a straight line
 
-Sized for: travel mm 600; load kg 1.5; force n 1.296; speed mps 0.05; torque need sf ncm 1.833; motor rpm 75; resolution mm 0.0125; steps per mm 80; rail len mm 696; belt len mm 1452.
+Sized for: axes 1; travel mm 600; load kg 1.5; force n 1.296; speed mps 0.05; torque need sf ncm 1.833; motor rpm 75; resolution mm 0.0125; steps per mm 80; rail len mm 696.
 
 | Part | Bought | Proof |
 |---|---|---|
@@ -31,7 +31,7 @@ Sized for: travel mm 600; load kg 1.5; force n 1.296; speed mps 0.05; torque nee
 | carriage wheels | Delrin V-Wheel (Aus3D (Shop)) | has v-slot |
 | eccentric spacers | Aluminium Spacers (Aus3D (Shop)) | has eccentric |
 | belt | G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC ( | width mm 6; length mm 2000; has gt2 |
-| pulley | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) | teeth 20; bore mm 5; has gt2 |
+| pulley | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) | teeth 20; bore mm 5; has gt2; has gt2 |
 | idler | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) | has gt2 |
 
 Stages: sizing pass, parts pass, electrical warn.

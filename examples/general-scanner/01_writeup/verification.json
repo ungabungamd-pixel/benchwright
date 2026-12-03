@@ -200,9 +200,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "bearing: 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)): 4 of 4 requirements proved by the listing",
-     "source": "https://pgnbearings.com/products/6000-zz-ball-bearing?variant=20475718172785&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
-     "part": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))"
+     "detail": "bearing: 6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simpl: 4 of 4 requirements proved by the listing",
+     "source": "https://www.simplybearings.co.uk/products/6000-2z-eu?variant=52058786824533&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
+     "part": "6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop))"
     }
    ],
    "electrical": [
@@ -662,6 +662,13 @@
      "ok": true,
      "severity": "info",
      "detail": "firmware for Raspberry Pi Zero W (My Store (Shop)): scan.py",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "the firmware drives or reads all 8 pins on the wiring sheet",
      "source": "electrical.py",
      "part": null
     },

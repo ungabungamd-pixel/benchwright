@@ -428,6 +428,13 @@
      "part": null
     },
     {
+     "ok": true,
+     "severity": "info",
+     "detail": "the firmware drives or reads all 2 pins on the wiring sheet",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
      "ok": false,
      "severity": "warn",
      "detail": "compile not run: arduino-cli is not installed",

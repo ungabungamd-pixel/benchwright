@@ -95,7 +95,7 @@ Every stated requirement is a must-pass rule.
 | ERC-SUPPLY-RANGE-2 | pass | display: 0.96 Inch OLED (LILYGO® (Shop)): on the 3.3 V rail; its listing states 3.3 V |
 | ERC-SUPPLY-RANGE-3 | pass | controller: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: on the 5 V rail; its listing states 5-9 V |
 | ERC-RAIL-CURRENT-4 | pass | power: RAK 5V 3A USB-C Power Supply Adapter | Universal P: 0.14 A peak against 3 A x 0.8 |
-| ERC-PIN-BUDGET-5 | pass | controller: 4 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3 |
+| ERC-PIN-BUDGET-5 | pass | controller: 5 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3 |
 | ERC-I2C-ADDRESS-6 | WARN | display: 0.96 Inch OLED (LILYGO® (Shop)): I2C address not stated |
 | ERC-CONNECTOR-CURRENT-7 | pass | power: RAK 5V 3A USB-C Power Supply Adapter | U: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.14 A |
 | ERC-WIRE-GAUGE-8 | pass | power: 3.3 V rail, 0.02 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column)) |
