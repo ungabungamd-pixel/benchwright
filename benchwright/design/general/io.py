@@ -78,6 +78,8 @@ def io_of(p: dict) -> dict:
         bus, signals, src["interface"] = "gpio", ["TRIG", "ECHO"], "part (name)"
     elif re.search(r"\bdht ?(?:11|22)\b|\bam2302\b", text):
         bus, signals, src["interface"] = "gpio", ["DATA"], "part (name)"     # a single-wire digital protocol
+    elif re.search(r"\bpir\b|\bhc-?sr50\d|\bam312\b", text):
+        bus, signals, src["interface"] = "gpio", ["signal"], "part (name)"   # a PIR module's one digital output
     elif re.search(r"\bhx711\b", text) or fam == "adc_amp":
         bus, signals, src["interface"] = "gpio", ["DOUT", "SCK"], "part (name)"
     elif re.search(r"\bdfplayer|\bmp3[- ](?:player|module|decoder)", text):

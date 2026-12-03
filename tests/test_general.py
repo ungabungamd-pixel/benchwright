@@ -363,6 +363,13 @@ class GeneralRunTest(_ShelfCase):
             self.assertGreaterEqual(n["withdrawal_per_screw_n"], n["pullout_n"])
             self.assertTrue(d.numbers["verification"]["verified"])
 
+    def test_keeping_a_pet_away_sounds_when_it_comes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("something to keep my cat off the kitchen counter", tmp)
+            self.assertEqual({"sensing", "alert"} - {x["block"] for x in _subs(d)}, set())
+            fw = Path(d.files["firmware"]).read_text(encoding="utf-8")
+            self.assertIn("setBUZZER(motion > 0);", fw)
+
 
 class PlannerToolCallTest(unittest.TestCase):
     """The model maps the request to tool arguments; a number reaches a tool only when the request states it."""
