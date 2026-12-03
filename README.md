@@ -111,6 +111,12 @@ what it does, not by what it is called:
 | CAD and checks | the enclosure or frame is drawn in CadQuery around the real part sizes, then checked for geometry and scored by a vision model |
 | Verification | every sub-assembly and the design pass the same stages (requirements, sizing, parts, fit, electrical, mechanical, firmware, record); `benchwright verify` gates CI on them ([details](docs/hardware-ci.md)) |
 
+**What it designs, and what it names instead.** The blocks cover what most hobby builds are made of: motors and
+axes, servos and arms, pumps and valves, relays, lights, sensors, displays, sound, power, flight and the printed
+frame or box. A request that also needs a function no block designs (walking on legs, moving on water, a mains
+heating appliance, an arm adjusted by hand; `benchwright/rules/scope.json`) still gets a design of the rest, and a
+requirement for that function that fails, so the run says exactly what it left out.
+
 **What a run produces** (one folder and one zip):
 
 - **Build book**: PDF with the parts per step and a picture of each step.
