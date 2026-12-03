@@ -262,6 +262,22 @@ I2C_SENSORS = [
      ['if (!scd.begin()) Serial.println("SCD4x not found");   // starts a reading every 5 s'],
      ["static float co2 = 0;", "if (scd.readMeasurement()) co2 = scd.getCO2();   // ppm: outdoor air is about 420"],
      [("co2", "ppm")]),
+    # a MAX30102 pulse oximeter: 100 samples (4 s at 25 a second) give the heart rate and SpO2 by Maxim's algorithm
+    (r"max3010[25]", "SparkFun MAX3010x Pulse and Proximity Sensor Library", ["MAX30105.h", "spo2_algorithm.h"],
+     ["MAX30105 pox;",
+      "#if defined(__AVR_ATmega328P__) || defined(__AVR_ATmega168__)\n"
+      "uint16_t irBuf[100], redBuf[100];   // 16-bit samples: a 328P has 2 KB of RAM\n#else\n"
+      "uint32_t irBuf[100], redBuf[100];\n#endif"],
+     ['if (!pox.begin(Wire, I2C_SPEED_FAST)) Serial.println("MAX30102 not found");',
+      "pox.setup(60, 4, 2, 100, 411, 4096);   // LED power, averaging, red+IR, 100 samples/s, pulse width, range"],
+     ["for (int i = 0; i < 100; i++) { while (!pox.available()) pox.check(); redBuf[i] = pox.getRed(); "
+      "irBuf[i] = pox.getIR(); pox.nextSample(); }   // 4 s of a finger on the sensor",
+      "int32_t spo2i, bpmi; int8_t spo2ok, bpmok;",
+      "maxim_heart_rate_and_oxygen_saturation(irBuf, 100, redBuf, &spo2i, &spo2ok, &bpmi, &bpmok);",
+      "bool finger = irBuf[99] > 50000;   // set: the IR level with a finger on it",
+      "float bpm = finger && bpmok ? bpmi : 0;",
+      "float spo2 = finger && spo2ok ? spo2i : 0;   // a hobby reading, not a medical one"],
+     [("bpm", "bpm"), ("spo2", "% SpO2")]),
     (r"ina219", "Adafruit INA219", ["Adafruit_INA219.h"], ["Adafruit_INA219 ina;"],
      ['if (!ina.begin()) Serial.println("INA219 not found");'],
      ["float mA = ina.getCurrent_mA();", "float volts = ina.getBusVoltage_V();"], [("mA", "mA"), ("volts", "V")]),
@@ -623,6 +639,11 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         elif re.search(r"vibration|\btilt\b|sw-?4\d\d|shake|ball switch", dev, re.I) and \
                 not any(x == "shake" for x, _ in show):
             v = "shake"                    # a vibration or tilt switch: it changes state when shaken
+        elif re.search(r"\bmq-?3\b|alcohol", dev, re.I) and r.get("bus") == "ADC" and \
+                not any(x == "alcohol" for x, _ in show):
+            v = "alcohol"                  # an MQ-3's heater needs a minute or two before its reading settles
+            glob.append("// set: an MQ-3 reads higher with more alcohol; note its reading in clean air after a "
+                        "2-minute warm-up and compare a breath against it")
         glob.append(f"const int IN{k + 1}_PIN = {r['pin']};   // {_txt(r['device'], 50)}: {_txt(r['signal'], 20)}")
         if r.get("bus") == "ADC":
             loop.append(f"float {v} = analogRead(IN{k + 1}_PIN);")
