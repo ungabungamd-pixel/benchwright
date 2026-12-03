@@ -401,6 +401,7 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            "camera": r"\bcameras?\b|\bcam\b|\bov\d{4}\b|\bimx\d{3}\b", "display": r"\bdisplays?\b|\boled\b|\blcd\b|e-?paper|"
            r"\btft\b|7[- ]?segment|\btm1637\b", "led": r"\bleds?\b|neopixel|ws2812|\bstrip\b", "button": r"\bbuttons?\b|"
            r"\bswitch(?:es)?\b|\bencoder\b", "joystick": r"\bjoy-?sticks?\b|\bthumb-?sticks?\b|\bky-?023\b",
+           "rfid": r"\brfid\b|\bnfc\b|\bm?fr?c-?522\b|\bpn532\b|\brdm6300\b",
            "buzzer": r"\bbuzzers?\b|\bpiezo\b|\bspeaker\b",
            "controller": r"\besp32|\besp8266|\barduino\b|\bnano\b|\buno\b|\bpico\b|\brp2040\b|\bdevkit|\bmicrocontroller|"
            r"\bxiao\b|\bdevelopment\s*board|\bstm32", "sbc": r"raspberry\s*pi|\bsingle[- ]board\s*computer",
