@@ -558,8 +558,10 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         turns = bool(re.search(r"\brpm\b|tachometer|cadence|\bfan speed|motor speed", spec.request.lower()))
         glob += [f"const int HALL = {P.rows[hall]['pin']};   // {_txt(P.rows[hall]['device'], 50)}: one magnet "
                  "passes it each turn",
-                 "const float WHEEL_MM = 2105;   // set: the wheel's rolling circumference in mm (700x25c: 2105, "
-                 "26 x 2.1 in: 2070)",
+                 ("const float WHEEL_MM = 377;   // set: the circle the cup centres travel in mm (60 mm arms: 377)"
+                  if re.search(r"\bwind\b|\banemometer\b", spec.request.lower()) else
+                  "const float WHEEL_MM = 2105;   // set: the wheel's rolling circumference in mm (700x25c: 2105, "
+                  "26 x 2.1 in: 2070)"),
                  "volatile unsigned long pulses = 0, lastUs = 0, periodUs = 0;"]
         funcs.append("void onPulse() {   // each pass of the magnet; passes closer than 20 ms apart are a bounce\n"
                      "  unsigned long t = micros();\n"
@@ -571,12 +573,40 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         loop += ["noInterrupts(); unsigned long per = periodUs, last = lastUs, n = pulses; interrupts();",
                  "bool moving = per && micros() - last < 3000000UL;   // no pass for 3 s: stopped",
                  "float rpm = moving ? 60e6 / per : 0;"]
+        wind = bool(re.search(r"\bwind\b|\banemometer\b", spec.request.lower()))
         if turns:
             show.append(("rpm", "rpm"))
+        elif wind:
+            # a cup anemometer: the cups' circle turns at about a third of the wind's speed
+            glob.append("const float WIND_FACTOR = 3.0;   // set: wind speed over cup speed (calibrate against a "
+                        "known wind, e.g. a car at a steady speed on a still day)")
+            loop.append("float windKmh = moving ? WHEEL_MM / per * 3600.0 * WIND_FACTOR : 0;   // WHEEL_MM: the "
+                        "circle the cup centres travel")
+            show.append(("windKmh", "km/h wind"))
         else:
             loop += ["float kmh = moving ? WHEEL_MM / per * 3600.0 : 0;   // 1 mm per microsecond is 3600 km/h",
                      "float km = n * WHEEL_MM / 1e6;   // distance since power-on"]
             show += [("kmh", "km/h"), ("km", "km")]
+    # a GPS receiver on a serial port (NEO-6M class, NMEA at 9600 baud): position, speed and satellites in view
+    if P.has("TX", block="navigation"):
+        tx, rx = P.one("TX", block="navigation"), P.one("RX", block="navigation")
+        inc.append("TinyGPSPlus.h"); libs.append("TinyGPSPlus")
+        if esp32:
+            glob.append("HardwareSerial gpsSerial(2);")
+            setup.append(f"gpsSerial.begin(9600, SERIAL_8N1, {tx}, {rx});   // the receiver's TX to our RX and back")
+        else:
+            inc.append("SoftwareSerial.h")
+            glob.append(f"SoftwareSerial gpsSerial({tx}, {rx});   // the receiver's TX to our RX and back")
+            setup.append("gpsSerial.begin(9600);")
+        glob.append("TinyGPSPlus gps;")
+        loop += ["{ unsigned long t0 = millis(); while (millis() - t0 < 1000) while (gpsSerial.available()) "
+                 "gps.encode(gpsSerial.read()); }   // a second of NMEA sentences (it sends once a second)",
+                 "float lat = gps.location.isValid() ? gps.location.lat() : 0;   // 0 until it has a fix (a minute "
+                 "or more outdoors, first time)",
+                 "float lon = gps.location.isValid() ? gps.location.lng() : 0;",
+                 "float gpsKmh = gps.speed.isValid() ? gps.speed.kmph() : 0;",
+                 "float sats = gps.satellites.value();"]
+        show += [("lat", "deg"), ("lon", "deg"), ("gpsKmh", "km/h"), ("sats", "satellites")]
     # an MH-Z19 CO2 sensor on a serial port: its TX to our RX and back, 9600 baud
     if P.has("TX", "z19", block="sensing") and not any(v == "co2" for v, _ in show):
         tx, rx = P.one("TX", "z19", block="sensing"), P.one("RX", "z19", block="sensing")
@@ -630,6 +660,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         r = P.rows[i]
         if r.get("bus") not in ("ADC", "GPIO", "PWM"):
             continue
+        if "wheel_drive" in by and re.search(r"reflectance|\bline\b|tcrt", str(r["device"]), re.I):
+            continue                       # the line follower below steers by it
         P.used.add(i)
         v = f"in{k + 1}"
         dev = str(r["device"])
@@ -752,6 +784,16 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             loop.append("{ int h = rtc.now().hour(); lightOn = LIGHT_ON_H <= LIGHT_OFF_H ? (h >= LIGHT_ON_H && "
                         "h < LIGHT_OFF_H) : (h >= LIGHT_ON_H || h < LIGHT_OFF_H); }   // on between the two hours")
             lit = "(lightOn ? bright : 0)"
+        rq = spec.request.lower()
+        crossing = "positioner" in by and bool(re.search(r"\b(?:railway|railroad|level|train) crossing\b|"
+                                                         r"\bcrossing gate\b", rq))
+        colour = "leds.Color(255, 255, 255)"
+        if crossing:                   # the crossing's warning lights flash red while its barrier is down
+            glob.append("bool crossing = false;   // the barrier is down")
+            lit = f"(crossing && (millis() / 500) % 2 ? {lit} : 0)"
+            colour = "leds.Color(255, 0, 0)"
+        elif re.search(r"\bflash\w*|\bblink\w*|\bstrob\w*", rq):
+            lit = f"((millis() / 500) % 2 ? {lit} : 0)"     # on and off each half second
         if lv:
             loop.append(f"if (digitalRead(BTN{lv[0]}) == LOW) bright = min(255, bright + 32); "
                         f"if (digitalRead(BTN{lv[1]}) == LOW) bright = max(0, bright - 32);   // brighter / dimmer")
@@ -768,7 +810,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                      "leds.Color(255 * i / leds.numPixels(), 255 - 255 * i / leds.numPixels(), 0) : 0);",
                      f"leds.setBrightness({lit});", "leds.show();"]
         elif pixel:
-            loop += [f"leds.setBrightness({lit});", "leds.fill(leds.Color(255, 255, 255));", "leds.show();"]
+            loop += [f"leds.setBrightness({lit});", f"leds.fill({colour});", "leds.show();"]
         elif sound:
             loop.append(f"for (int i = 0; i < {len(light)}; i++) analogWrite(LIGHT[i], (int)(amt * {lit}));"
                         "   // brighter as it gets louder")
@@ -784,8 +826,19 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                   "  analogWrite(IN1, left > 0 ? left : 0); analogWrite(IN2, left < 0 ? -left : 0);",
                   "  analogWrite(IN3, right > 0 ? right : 0); analogWrite(IN4, right < 0 ? -right : 0);", "}"]
         setup += ["pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);"]
+        # driven from a phone, Bluetooth or the serial monitor: "DRIVE left right" (-255 to 255); it stops when the
+        # commands stop, so a dropped link never leaves it running
+        glob.append("unsigned long lastDrive = 0;")
+        cmds.append('if (name == "DRIVE") { int sp = arg.indexOf(\' \'); int l = arg.toInt(); int r = sp < 0 ? l : '
+                    'arg.substring(sp + 1).toInt(); drive(constrain(l, -255, 255), constrain(r, -255, 255)); '
+                    'lastDrive = millis(); }')
+        remote = spec.has("bluetooth") or spec.has("wifi") or spec.has("app") or \
+            bool(re.search(r"\b(?:phone|bluetooth|app|remote(?:ly)?)\b", spec.request.lower()))
         line = [r for r in P.rows if r.get("block") == "sensing" and re.search(r"reflectance|line", r["device"], re.I)]
-        if len(joy) >= 2:
+        if remote and len(joy) < 2 and not line:
+            loop.append("if (lastDrive && millis() - lastDrive > 1000) { drive(0, 0); lastDrive = 0; }   // no command "
+                        "for a second: stop")
+        elif len(joy) >= 2:
             # the stick drives it: up-down is speed, left-right turns (each side gets the speed plus or minus the turn)
             loop += ["{ int sp = map(jy, -JOY_MID, JOY_MID, -255, 255), tu = map(jx, -JOY_MID, JOY_MID, -255, 255);",
                      "  drive(constrain(sp + tu, -255, 255), constrain(sp - tu, -255, 255)); }   // the stick drives it"]
@@ -941,6 +994,11 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                             f"    if (mm > 0 && mm < STOP_MM) set{nm}(true);\n"
                             f"    else if (mm > 0 && mm < WARN_MM && millis() - last > gap) {{ set{nm}(true); delay(40); "
                             f"set{nm}(false); last = millis(); }}\n    else set{nm}(false); }}")
+            elif doors and block in ("alert", "haptic") and re.search(r"\bmail ?box|\bpost ?box|\bletter ?box|"
+                                                                      r"\bmail (?:arrives?|comes?)", spec.request.lower()):
+                # a mailbox: its flap opening is the news, so one beep each time it opens
+                loop.append(f"{{ static bool was = false; bool open = {' || '.join(doors)}; if (open && !was) {{ "
+                            f'Serial.println("mail arrived"); set{nm}(true); delay(300); set{nm}(false); }} was = open; }}')
             elif doors and block in ("alert", "haptic"):
                 glob.append(f"const unsigned long OPEN_ALARM_MS = {_open_alarm_s(spec.request) * 1000}UL;   "
                             "// set: how long the door may stay open before the alarm")
@@ -1039,6 +1097,17 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                             f"move{base}(0, PRESS_DEG); delay(250); move{base}(0, REST_DEG); last = millis(); }} }}   "
                             "// press the shutter")
                 steered = 1
+            elif block == "positioner" and steered == 0 and "mm" in {v for v, _ in show} and \
+                    re.search(r"\b(?:railway|railroad|level|train) crossing\b|\bcrossing gate\b", t):
+                # a crossing: the barrier drops while a train is near the sensor, and stays down a while after
+                glob += ["const int TRAIN_MM = 150;   // set: a train closer than this to the sensor",
+                         "const unsigned long HOLD_MS = 4000;   // set: how long the barrier stays down after",
+                         "const int UP_DEG = 90, DOWN_DEG = 0;   // set: the barrier's angles"]
+                loop.append(f"{{ static unsigned long seen = 0; if (mm > 0 && mm < TRAIN_MM) seen = millis();\n"
+                            f"    bool down = seen && millis() - seen < HOLD_MS; move{base}(0, down ? DOWN_DEG : UP_DEG);"
+                            + (" crossing = down;" if any(g.startswith("bool crossing") for g in glob) else "")
+                            + " }")
+                steered = 1
             elif block == "positioner" and steered == 0 and laser and not free_btn:
                 # a laser dot for a cat: the pan-tilt jumps to a new random spot every so often, for a play session
                 glob += ["const unsigned long PLAY_MS = 600000UL;   // set: how long a play session runs (10 min)",
@@ -1110,18 +1179,50 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                         f"delay(40); }} }}   // a roll: tumble through a few faces"
                         + ("\n  wasShake = shake;" if "shake" in vs else ""))
             show[:] = [("face", "(the roll)")] + [s for s in show if s[0] not in ("rate", "pitch", "shake")]
+    # ---- a magic 8 ball: a shake picks one of its answers, shown on the screen (and printed)
+    if re.search(r"\bmagic ?8[- ]?ball\b|\bfortune (?:teller|ball)\b|\bmagic ball\b", spec.request.lower()):
+        vs = {v for v, _ in show}
+        shaken = ("abs(rate) > 250" if "rate" in vs else "shake != wasShake" if "shake" in vs else None)
+        if shaken:
+            glob += ['const char* ANSWERS[] = {"It is certain", "Ask again later", "Very doubtful", "Yes", "No",'
+                     ' "Without a doubt", "Better not tell you now", "Signs point to yes"};   // set: your own answers',
+                     "const int NANS = sizeof(ANSWERS) / sizeof(ANSWERS[0]);"]
+            if "shake" in vs:
+                glob.append("float wasShake = -1;")
+            draw = {"ssd1306": "oled.clearDisplay(); oled.setTextSize(2); oled.setCursor(0, 0); "
+                               "oled.println(ANSWERS[pick]); oled.display();",
+                    "sh1106": "oled.clearDisplay(); oled.setTextSize(2); oled.setCursor(0, 0); "
+                              "oled.println(ANSWERS[pick]); oled.display();",
+                    "lcd": "lcd.clear(); lcd.print(ANSWERS[pick]);"}.get(dk, "")
+            loop.append(f"if ({shaken}) {{ randomSeed(micros()); int pick = random(NANS); Serial.println(ANSWERS[pick]); "
+                        f"{draw} delay(1500); }}   // a shake: a new answer"
+                        + ("\n  wasShake = shake;" if "shake" in vs else ""))
+            show[:] = []                       # the screen shows the answer, not the accelerometer
+    # ---- a step counter: each jolt over STEP_G, at least 0.3 s after the last, is a step
+    steps = bool(re.search(r"\bstep (?:counter|tracker)\b|\bpedometer\b|\bcounts? (?:my )?steps\b",
+                           spec.request.lower())) and any(re.search(r"mpu-?6050|gy-?521", str(r["device"]), re.I)
+                                                          for r in P.rows)
+    if steps:
+        glob += ["const float STEP_G = 1.25;   // set: the jolt (in g) a step gives where it is worn",
+                 "long steps = 0;"]
+        loop.append("{ float gs = sqrt(sq(a.acceleration.x) + sq(a.acceleration.y) + sq(a.acceleration.z)) / 9.81;\n"
+                    "    static unsigned long lastStep = 0; static bool up = false;\n"
+                    "    if (!up && gs > STEP_G && millis() - lastStep > 300) { steps++; lastStep = millis(); up = true; }\n"
+                    "    if (gs < 1.05) up = false; }   // one count per jolt")
+        show[:] = [("steps", "steps")] + [s for s in show if s[0] not in ("rate", "pitch")]
     # ---- show every reading
     if show:
         loop.append("// print every reading, then show it")
+        places = {"lat": 6, "lon": 6}                # a position needs 6 decimals (0.1 m); the rest read at 1-2
         for v, u in show:
-            loop.append(f'Serial.print({v}); Serial.print(" {u}  ");')
+            loop.append(f'Serial.print({v}{", " + str(places[v]) if v in places else ""}); Serial.print(" {u}  ");')
         loop.append("Serial.println();")
         if dk in ("ssd1306", "sh1106"):
             loop += ["oled.clearDisplay();", "oled.setTextSize(2);", "oled.setCursor(0, 0);"]
-            loop += [f'oled.print({v}, 1); oled.println(" {u}");' for v, u in show[:3]]
+            loop += [f'oled.print({v}, {places.get(v, 1)}); oled.println(" {u}");' for v, u in show[:3]]
             loop.append("oled.display();")
         elif dk == "lcd":
-            loop += ["lcd.clear();"] + [f'lcd.setCursor(0, {i}); lcd.print({v}, 1); lcd.print(" {u}");'
+            loop += ["lcd.clear();"] + [f'lcd.setCursor(0, {i}); lcd.print({v}, {places.get(v, 1)}); lcd.print(" {u}");'
                                          for i, (v, u) in enumerate(show[:2])]
     elif dk in ("ssd1306", "sh1106"):
         setup += ["oled.clearDisplay();", "oled.setTextSize(2);", "oled.setCursor(0, 0);", 'oled.println("ready");',
@@ -1148,7 +1249,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                          "  if (f) { " + stamp + " f.print(','); f.print(id); f.print(','); f.println(known ? 1 : 0); "
                          "f.close(); }\n}")
         else:
-            line = " ".join([f"f.print(','); f.print({v});" for v, _ in show])
+            line = " ".join([f"f.print(','); f.print({v}{', 6' if v in ('lat', 'lon') else ''});" for v, _ in show])
             loop.append("{ File f = SD.open(LOG_FILE, FILE_WRITE); if (f) { " + stamp + " " + line +
                         " f.println(); f.close(); } }   // one line per reading; time is " + when)
     # ---- commands from the serial monitor (and the web page): every output answers to its name
@@ -1161,6 +1262,14 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         funcs += ['  Serial.print("done: "); Serial.println(c);', "}"]
         loop.insert(0, "if (Serial.available()) command(Serial.readStringUntil('\\n'));   // type a command in the "
                        "serial monitor")
+        # Bluetooth: the same commands from a phone's Bluetooth serial terminal app (classic Bluetooth: an ESP32's
+        # WROOM/WROVER chip; the S3 and C3 have BLE only)
+        if spec.has("bluetooth") and esp32 and not re.search(r"esp32-?[sc]\d", board):
+            inc.append("BluetoothSerial.h")
+            glob.append("BluetoothSerial SerialBT;")
+            setup.append('SerialBT.begin("Benchwright");   // set: the name the phone sees when it pairs')
+            loop.insert(1, "if (SerialBT.available()) command(SerialBT.readStringUntil('\\n'));   // from a paired "
+                           "phone's Bluetooth terminal")
     if serve:
         inc += ["WiFi.h", "WebServer.h"]
         glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set',
@@ -1201,6 +1310,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                  "esp_deep_sleep_start();"]
     elif interval:
         loop.append(f"delay({int(interval * 1000)}UL);")
+    elif steps:
+        loop.append("delay(20);")      # 50 readings a second: a step's jolt lasts a tenth of a second
     elif show and not stepper and not any(v == "loud" for v, _ in show):
         loop.append("delay(200);")     # a sound reading paces itself (its 30 ms window)
     head = ["// Benchwright firmware starting point for: " + _txt(spec.request),
@@ -1285,7 +1396,7 @@ def _example(cmds: list[str]) -> str:
     m = re.search(r'name ?(?:==|\.startsWith\()\s*"(\w+)"', " ".join(cmds))
     nm = m.group(1) if m else "PLAY"
     return {"SERVO": "SERVO1 120", "JOINT": "JOINT2 45", "GRIP": "GRIP 30", "PLAY": "PLAY 1", "VOL": "VOL 20",
-            "LIGHT": "LIGHT 200", "GO": "GO 50 80", "PUMP": "PUMP1 2000"}.get(nm, f"{nm} on")
+            "LIGHT": "LIGHT 200", "GO": "GO 50 80", "PUMP": "PUMP1 2000", "DRIVE": "DRIVE 150 150"}.get(nm, f"{nm} on")
 
 
 def _pi(subs: list[dict], P: Pins, spec) -> tuple[str, str]:
