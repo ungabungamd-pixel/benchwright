@@ -59,8 +59,8 @@ class TimedLight(unittest.TestCase):
         self.assertTrue(d.numbers["verification"]["verified"], [c.message for c in d.failed])
         pins = d.numbers["firmware_pins"]
         self.assertEqual((pins["used"], pins["unused"]), (pins["rows"], []))
-        # the grow-light sizer's photoperiod (6 to 22) where it states one, else the 16-hour default from 7
-        self.assertRegex(ino, r"int LIGHT_ON_H = (?:6, LIGHT_OFF_H = 22|7, LIGHT_OFF_H = 23);")
+        # the grow light sizer sets 16 h from 6 am (select.grow_light): on at 6, off at 22
+        self.assertIn("int LIGHT_ON_H = 6, LIGHT_OFF_H = 22;", ino)
         self.assertIn("rtc.now().hour()", ino)
         self.assertIn("lightOn ? bright : 0", ino)
         self.assertIn("int bright = 255;", ino)
