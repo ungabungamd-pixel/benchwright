@@ -363,6 +363,22 @@ class GeneralRunTest(_ShelfCase):
             self.assertGreaterEqual(n["withdrawal_per_screw_n"], n["pullout_n"])
             self.assertTrue(d.numbers["verification"]["verified"])
 
+    def test_a_placeholder_part_does_not_pass_its_function(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a slingshot", tmp, drop=("pouch",))
+            rows = {r["id"]: r for r in d.numbers["requirements"]}
+            launcher = next(r for k, r in rows.items() if k.startswith("FUNC-ELASTIC"))
+            self.assertFalse(launcher["ok"])                    # its pouch is "generic, unverified"
+
+    def test_watering_pumps_get_tubing_and_a_dose(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("an automatic plant waterer for 4 pots that waters when the soil is dry", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "fluid_pump")
+            self.assertLessEqual(n["pump_flow_l_min"], 20 * 0.1)   # near the drip flow, not a fountain pump
+            self.assertGreater(n["run_ms"], 0)
+            self.assertIn("tubing", {b.ref for b in d.bom})
+            self.assertIn("Screws and small hardware", Path(d.files["parts"]).read_text(encoding="utf-8"))
+
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:
             d, _, _ = self.run_one("something to keep my cat off the kitchen counter", tmp)
@@ -373,6 +389,17 @@ class GeneralRunTest(_ShelfCase):
 
 class PlannerToolCallTest(unittest.TestCase):
     """The model maps the request to tool arguments; a number reaches a tool only when the request states it."""
+
+    def test_grams_state_a_mass_in_kilograms(self):
+        from benchwright.design.general.params import _in_request
+        req = "a pan-tilt mount for a 600 g mirrorless camera"
+        self.assertTrue(_in_request(0.6, "kg", "600 g mirrorless camera", req))
+        self.assertFalse(_in_request(0.5, "kg", "600 g mirrorless camera", req))
+
+    def test_the_reader_lists_are_bounded(self):
+        from benchwright.design.general.spec import SCHEMA
+        self.assertEqual(SCHEMA["properties"]["features"]["maxItems"], 6)
+        self.assertEqual(SCHEMA["properties"]["requirements"]["maxItems"], 8)
 
     def test_gate(self):
         from benchwright.design.general.params import gate

@@ -121,6 +121,8 @@ def _in_request(value: float, unit: str, words: str, request: str) -> bool:
             "h": ("s", 3600), "m/s": ("m/s", 1), "degC": ("degC", 1), "L/min": ("L/min", 1)}
     for q in _quantities(words):
         v, u = q[0], q[1]
+        if u == "g":                                  # grams are a mass like kilograms: "600 g" states 0.6 kg
+            v, u = v / 1000.0, "kg"
         if unit in base and base[unit][0] == u:
             if abs(v - value * base[unit][1]) <= 1e-6 * max(1.0, abs(v)):
                 return True
