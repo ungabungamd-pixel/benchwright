@@ -409,7 +409,9 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            "load cell": r"load\s*cells?|weighing\s*sensor|\bstrain\s*gauge", "amplifier": r"\bhx711\b|amplifier|\badc\b",
            "camera": r"\bcameras?\b|\bcam\b|\bov\d{4}\b|\bimx\d{3}\b", "display": r"\bdisplays?\b|\boled\b|\blcd\b|e-?paper|"
            r"\btft\b|7[- ]?segment|\btm1637\b", "led": r"\bleds?\b|neopixel|ws2812|\bstrip\b", "button": r"\bbuttons?\b|"
-           r"\bswitch(?:es)?\b|\bencoder\b", "joystick": r"\bjoy-?sticks?\b|\bthumb-?sticks?\b|\bky-?023\b",
+           r"\bswitch(?:es)?\b|\bencoder\b",
+           "magnet": r"\bneodymium\b|\b(?:disc|disk|round|rare[- ]earth|ndfeb|n35|n42|n52)\s+magnets?\b",
+           "joystick": r"\bjoy-?sticks?\b|\bthumb-?sticks?\b|\bky-?023\b",
            "rfid": r"\brfid\b|\bnfc\b|\bm?fr?c-?522\b|\bpn532\b|\brdm6300\b",
            "laser": r"\blaser (?:diode |dot |head |transmitter |emitter |sensor )?(?:module|diode|emitter|transmitter|"
                     r"head)s?\b|\bky-?008\b|\b650 ?nm\b.*\blaser\b|\blaser\b.*\b650 ?nm\b",

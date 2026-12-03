@@ -498,6 +498,13 @@ class GeneralRunTest(_ShelfCase):
             self.assertIn("wall supply", refs)                 # 36 pixels draw past a board's 500 mA USB input
             self.assertTrue(d.numbers["verification"]["verified"])
 
+    def test_wind_speed_buys_the_magnet_and_the_rotor_bearing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a weather station that measures wind speed", tmp)
+            refs = {b.ref for b in d.bom}
+            self.assertTrue({"magnet", "bearing"} <= refs, refs)   # the hall sensor counts the magnet each turn
+            self.assertTrue(d.numbers["verification"]["verified"])
+
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:
             d, _, _ = self.run_one("something to keep my cat off the kitchen counter", tmp)
