@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$107.49**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
+Cost to build: **$108.53**. Cost to run it (things you need to use it, skip any you already own): **$0.00**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -50,15 +50,14 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Has: **eccentric**. Takes up the wheel play (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Belt: G series 2mm pitch x 6mm wide Timing Belt (sold per METER)
+### Belt: 3D Printer Belt 5 Meters/ 16.4 Ft Length 2GT 6mm Timing Belt 2mm…
 
 - **What it does:** A toothed belt that pulls the carriage. Here: closed loop round the pulley and the idler.
-- **Buy:** 1 x $6.50 at SeeMeCNC (Shop), price read 2026-12-01: [product page](https://www.seemecnc.com/products/gt2-timing-belt?variant=377809645&_gsid=WWdUi3GYGzJd&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.seemecnc.com/buy/377809645:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=WWdUi3GYGzJd&_gsid=WWdUi3GYGzJd&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $8.88 at Amazon (made by FYSETC), price read 2026-12-01: [product page](https://www.amazon.com/dp/B07BRKZGMS)
 - **Why this one:**
   - Width: **6 mm**. Fits the 6 mm pulley (stated in the title)
-  - Length: **2000 mm**. A closed loop round the pulley and the idler (stated in the listing's description)
-  - Has: **GT2**. The GT2 profile the pulley has (stated in the listing's description)
-- **Shipping:** not stated by the shop; added at checkout
+  - Length: **5000 mm**. A closed loop round the pulley and the idler (stated in the listing's about this item 4)
+  - Has: **GT2**. The GT2 profile the pulley has (stated in the title)
 
 ### Pulley: GT2 20 Tooth Pulley | 5mm Bore
 
@@ -144,13 +143,13 @@ Each pair of bought parts that connect was checked against what both listings st
 
 ## Printed parts
 
-- printed enclosure box (PETG, 65 g): $1.56 of filament
-- printed enclosure lid (PETG, 27 g): $0.64 of filament
+- printed enclosure box (PETG, 27 g): $0.65 of filament
+- printed enclosure lid (PETG, 9 g): $0.21 of filament
 - printed motor end plate (PETG, 35 g): $0.83 of filament
 - printed idler end plate (PETG, 24 g): $0.58 of filament
 - printed carriage plate with 1/4-20 camera hole (PETG, 25 g): $0.60 of filament
 
 ## Amazon cart
 
-[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0DY7CZC2G&Quantity.1=1&ASIN.2=B091XSVV1Y&Quantity.2=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
+[Add every Amazon part to your cart](https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0DY7CZC2G&Quantity.1=1&ASIN.2=B07BRKZGMS&Quantity.2=1&ASIN.3=B091XSVV1Y&Quantity.3=1). Open it signed in to Amazon and confirm; you buy, Benchwright never does.
 

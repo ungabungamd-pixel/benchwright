@@ -1,0 +1,148 @@
+{
+ "wall-mounted-bike-hook": {
+  "checked": "2026-12-01",
+  "hits": {
+   "bracket": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Bicycle_parking_rack": [
+      "bracket",
+      "frame",
+      "mount",
+      "stand"
+     ],
+     "https://en.wikipedia.org/wiki/Bracket_(architecture)": [
+      "bracket",
+      "arm",
+      "mount"
+     ]
+    },
+    "terms": [
+     "bracket",
+     "hook",
+     "arm",
+     "cantilever",
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "frame or structure": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
+      "frame",
+      "housing",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "structure"
+    ]
+   },
+   "hook_arm": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
+      "frame",
+      "housing",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand"
+    ]
+   },
+   "wall fixings": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
+      "bolt",
+      "wall"
+     ]
+    },
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor",
+     "wall",
+     "fixings"
+    ]
+   },
+   "wall_mount": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
+      "bolt"
+     ]
+    },
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bicycle_tools"
+  ]
+ },
+ "wall-mounted-bike-hook-parts": {
+  "checked": "2026-12-01",
+  "hits": {
+   "fasteners": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
+      "frame",
+      "housing",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "fasteners"
+    ]
+   },
+   "printed frame": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
+      "frame",
+      "housing",
+      "stand"
+     ]
+    },
+    "terms": [
+     "frame",
+     "housing",
+     "mount",
+     "stand",
+     "printed"
+    ]
+   },
+   "wood screws": {
+    "found": {
+     "https://en.wikipedia.org/wiki/Bicycle_tools": [
+      "bolt",
+      "wood"
+     ]
+    },
+    "terms": [
+     "screw",
+     "bolt",
+     "anchor",
+     "wood",
+     "screws"
+    ]
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bicycle_tools"
+  ]
+ }
+}

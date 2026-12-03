@@ -8,7 +8,7 @@ Request: *a motorized camera slider with 60 cm travel for a 1.5 kg camera*
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 196 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 120 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-slider/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 5 of 5 stated requirements met; verification passes every stage for every sub-assembly; cost to build $107.49.
+- **Result:** 5 of 5 stated requirements met; verification passes every stage for every sub-assembly; cost to build $108.53.
 
 ## Model calls (9)
 
@@ -33,7 +33,7 @@ Request: *a motorized camera slider with 60 cm travel for a 1.5 kg camera*
 | rail | 4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon) | $35.99 |
 | carriage wheels | Delrin V-Wheel (Aus3D (Shop)) | $2.00 |
 | eccentric spacers | Aluminium Spacers (Aus3D (Shop)) | $1.00 |
-| belt | G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (Shop)) | $6.50 |
+| belt | 3D Printer Belt 5 Meters/ 16.4 Ft Length 2GT 6mm Timing Belt 2mm Pitch (Amazon) | $8.88 |
 | pulley | GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)) | $1.49 |
 | idler | GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop)) | $1.29 |
 | buttons | SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics | $0.69 |

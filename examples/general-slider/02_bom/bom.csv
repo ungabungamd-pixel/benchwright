@@ -4,7 +4,7 @@ motor driver,Stepper motor driver A4988 or TMC2208 (OpenScan (Shop)),1,9.00,9.00
 rail,4Pack 2020 Aluminum Extrusion V-Slot 700mm Black (Amazon),1,35.99,35.99,0,buy,https://www.amazon.com/dp/B0DY7CZC2G,696 mm of rail guides the carriage
 carriage wheels,Delrin V-Wheel (Aus3D (Shop)),4,2.00,8.00,0,buy,https://aus3d.com.au/products/delrin-v-wheel?variant=39500604014653&_gsid=aBGVpeyvmxvi&utm_source=shopify&utm_medium=catalog,the carriage rolls on four wheels; shipping not stated by the shop: added at checkout
 eccentric spacers,Aluminium Spacers (Aus3D (Shop)),2,1.00,2.00,0,buy,https://aus3d.com.au/products/aluminium-spacers?variant=39500555190333&_gsid=5oKouTcf7VXN&utm_source=shopify&utm_medium=catalog,two wheels on eccentrics take up the play; shipping not stated by the shop: added at checkout
-belt,G series 2mm pitch x 6mm wide Timing Belt (sold per METER) (SeeMeCNC (Shop)),1,6.50,6.50,0,buy,https://www.seemecnc.com/products/gt2-timing-belt?variant=377809645&_gsid=WWdUi3GYGzJd&utm_source=shopify&utm_medium=catalog,closed loop round the pulley and the idler; shipping not stated by the shop: added at checkout
+belt,3D Printer Belt 5 Meters/ 16.4 Ft Length 2GT 6mm Timing Belt 2mm Pitch 6mm Width Rubber Fiberglass Reinforced (Amazon),1,8.88,8.88,50.0,buy,https://www.amazon.com/dp/B07BRKZGMS,closed loop round the pulley and the idler
 pulley,GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)),1,1.49,1.49,0,buy,https://www.tinymachines3d.com/products/20-tooth-pulley-for-creality-machines?variant=13704114798627&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog,20 teeth on the motor shaft; shipping not stated by the shop: added at checkout
 idler,"GT2 Pulleys and Idlers (80T, 20T, 16T, 6mm, 9mm) (Tensor3D (Shop))",1,1.29,1.29,0,buy,https://checkout.tensor3d.com/products/gates-gt2-pulleys-and-idlers?variant=41290384900141&_gsid=ohhQhBt5M5mn&utm_source=shopify&utm_medium=catalog,returns the belt at the far end; shipping not stated by the shop: added at checkout
 buttons,SPST Tactile Dome Push Button Momentary Switch 12mm x 10mm OFF - (ON) - (Vetco Electronics (Shop)),2,0.69,1.38,0,buy,https://vetco.net/products/vupn8241_spst_tactile_dome_push_button_momentary_switch_12mm_x_10mm_off_-_on_?variant=42879446253705&_gsid=6vTzLFDC1Zdx&utm_source=shopify&utm_medium=catalog,2 push buttons
@@ -12,8 +12,8 @@ controller board,UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)
 wall supply,"12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon)",1,7.90,7.90,90.0,buy,https://www.amazon.com/dp/B091XSVV1Y,12 V for the motors; the logic runs from a 5 V buck
 DC jack,Panel Mount DC Barrel Jack: 5.5* 2.5 / 5.5*2.1 (Firgelli Robots (Shop)),1,0.50,0.50,0,buy,https://www.firgellirobots.com/products/panel-mount-dc-barrel-jack-5-5-2-5-5-5-2-1?variant=5979476293&_gsid=CJs3gaU7aoCn&utm_source=shopify&utm_medium=catalog,the supply plugs in here; shipping not stated by the shop: added at checkout
 5 V regulator,LM2596 Step-Down Adjustable DC-DC Switching Buck Converter (Addicore (Shop)),1,2.48,2.48,0,buy,https://www.addicore.com/products/lm2596-step-down-adjustable-dc-dc-switching-buck-converter?variant=45759500845373&_gsid=ARZiWcWZjPzX&utm_source=shopify&utm_medium=catalog,5 V for the logic from the 12 V supply
-enclosure_box,"printed enclosure box (PETG, 65 g)",1,1.56,1.56,64.9,print,printed: filament mass x the stock filament price,25 % infill
-enclosure_lid,"printed enclosure lid (PETG, 27 g)",1,0.64,0.64,26.7,print,printed: filament mass x the stock filament price,25 % infill
+enclosure_box,"printed enclosure box (PETG, 27 g)",1,0.65,0.65,27.3,print,printed: filament mass x the stock filament price,25 % infill
+enclosure_lid,"printed enclosure lid (PETG, 9 g)",1,0.21,0.21,8.7,print,printed: filament mass x the stock filament price,25 % infill
 motor_end,"printed motor end plate (PETG, 35 g)",1,0.83,0.83,34.7,print,printed: filament mass x the stock filament price,25 % infill
 idler_end,"printed idler end plate (PETG, 24 g)",1,0.58,0.58,24.1,print,printed: filament mass x the stock filament price,25 % infill
 carriage,"printed carriage plate with 1/4-20 camera hole (PETG, 25 g)",1,0.60,0.60,25.1,print,printed: filament mass x the stock filament price,25 % infill
@@ -22,4 +22,4 @@ M3X8,"M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076)",1,2.38,2
 RUBBER FEET,"Little rubber bumper feet, pack of 4 (Adafruit 550)",1,0.95,0.95,0,hardware,https://www.adafruit.com/product/550,4 used (under the box); a pack of 4
 M5,"OpenBuilds Low Profile M5 x 8 mm screws, 10-pack (MakerTechStore)",1,0.99,0.99,0,hardware,https://www.makertechstore.com/products/low-profile-m5-screws,8 used (rail end and wheel bolts); a pack of 10
 M3X12,"M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696)",1,2.38,2.38,0,hardware,https://www.pololu.com/product/2696/specs,4 used (motor screws); a pack of 25
-,TOTAL,,,107.49,565.5,,,
+,TOTAL,,,108.53,559.9,,,

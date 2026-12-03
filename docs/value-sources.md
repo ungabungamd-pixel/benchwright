@@ -57,7 +57,7 @@ standard sets, and the rules each part is held to.
 | `rules/electrical.json` | the electrical rule check's limits | the source given with each rule |
 | `data/materials.json` | filaments: each names its engcalc `filament_properties` row and a price per kg | engcalc row (section 5); PLA and PETG prices are replaced by the stock filament's listed price |
 | `data/learned_formulas.json` | formulas engcalc lacks | two sources or a printed worked example each, re-checked on every use (`general/learned.py`) |
-| `data/source_cache/` | which sources name each sub-assembly of a project | Wikipedia, with the date it was read; only the verdicts and URLs are kept |
+| `data/source_cache/` | which sources name each sub-assembly of a project | Wikipedia, with the date it was read; only the verdicts and URLs are kept. A run also writes the verdicts it used to its `sources.json`, and a replay reads those instead |
 
 The board pinouts in `general/electrical.py` name the maker page each comes from. Fastener sizes (screw clearances,
 tap drills, heat-set insert holes) come from cadforge's fastener table (section 6).
