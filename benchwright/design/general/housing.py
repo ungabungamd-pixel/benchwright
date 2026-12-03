@@ -12,6 +12,7 @@ chassis_plate, generic.
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 import cadquery as cq
@@ -763,7 +764,10 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
     mech = [s for s in subs if (s["block"] in ("positioner", "arm", "grip")
                                 and any("servo" in p["role"] for p in s["parts"]))
             or (s["block"] in ("conveyor", "blinds") and any("motor" in p["role"] and "driver" not in p["role"]
-                                                              for p in s["parts"]))]
+                                                              for p in s["parts"]))
+            or (s["block"] == "sensing" and re.search(r"\bwind ?speed\b|\banemometer\b|\bhow (?:windy|hard the "
+                                                      r"wind)\b", ctx.spec.request.lower())
+                and any(re.search(r"hall|a3144|reed", str(p.get("name", "")), re.I) for p in s["parts"]))]
     generic_for = None
     for s in subs:
         if s["block"] != "structure":
