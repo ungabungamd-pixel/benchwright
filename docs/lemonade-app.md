@@ -64,12 +64,16 @@ Lemonade can serve models from any OpenAI-compatible provider next to its local 
    chat's model picker and under "Loaded now".
 3. Every 30 s it checks the entry is still there, and registers again if Lemonade was restarted.
 
-Nothing leaves the machine. The provider listens on `127.0.0.1` only, and answers only requests addressed to a
-loopback name, so a web page can't reach it by pointing its own hostname at 127.0.0.1. Chat and model calls need
+The chat stays on the machine: the models run in Lemonade here, and the provider listens on `127.0.0.1` only and
+answers only requests addressed to a loopback name, so a web page can't reach it by pointing its own hostname at 127.0.0.1. Chat and model calls need
 the token it gave Lemonade at start-up; the token travels in a request body, never on a command line. Run files are
 served without the token so the chat can show the renders, but every run folder name ends in 16 random hex
 characters, so a run's files can only be fetched with its link. The `http://` warning Lemonade prints is about
 that local hop.
+
+What a design looks up online: each part's listing in the shops' catalogs (Shop and Amazon, `BENCHWRIGHT_SHOPS`), and
+the project's title on Wikipedia to check the sub-assemblies. `--offline` leaves the model out and still looks up
+parts; a replay (`benchwright verify --replay`) reads only the listings a run recorded.
 
 Endpoints:
 
