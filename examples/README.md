@@ -23,7 +23,7 @@ Every bought part is a specific listing read live from Shop's catalog or Amazon 
 listing states for each requirement; only fasteners and stock material come from the stock file. Every stated
 requirement is met and every design verifies: each stage passes for every sub-assembly (`01_writeup/verification.md`),
 and `01_writeup/design_review.md` lists what is left to check by hand. The model answers came from Qwen3.5-4B
-through Lemonade on one desktop; `08_live_run/` in each holds the recorded answers and every listing read.
+through Lemonade on one desktop; `08_live_run/` in each holds the recorded answers, every listing read and the source verdicts the run used (`sources.json`), so a replay depends on nothing outside the folder.
 
 Each folder is also a regression test. CI rebuilds every example twice from its `08_live_run/` recording, with no
 network and no model, and fails when a rebuild does not verify or the two differ:

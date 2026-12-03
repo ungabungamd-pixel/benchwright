@@ -102,7 +102,37 @@ def _key(project: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", project.lower()).strip("-")[:60] or "project"
 
 
+# The verdicts one run used, kept with its recording so a replay reads exactly them: a live run writes every
+# project's verdicts to its folder's sources.json; a replay of a recording that has one reads only that file and
+# never the shared cache (whose contents change with every live run on the machine), and never writes it.
+_RUN: dict = {"read": None, "write": None, "used": {}}
+
+
+def begin_run(write: Path | None, read: Path | None = None) -> None:
+    """Start a run's verdict store: `write` is the run's own sources.json, `read` a recording's (a replay)."""
+    stored = None
+    if read is not None and Path(read).exists():
+        try:
+            stored = json.loads(Path(read).read_text(encoding="utf-8"))
+        except ValueError:
+            stored = None
+    _RUN.update({"read": stored, "write": Path(write) if write else None, "used": {}})
+
+
+def end_run() -> None:
+    _RUN.update({"read": None, "write": None, "used": {}})
+
+
+def _used(project: str, data: dict) -> None:
+    _RUN["used"][_key(project)] = data
+    if _RUN["write"] is not None:
+        _RUN["write"].parent.mkdir(parents=True, exist_ok=True)
+        _RUN["write"].write_text(json.dumps(_RUN["used"], indent=1, sort_keys=True), encoding="utf-8")
+
+
 def _load_cache(project: str) -> dict:
+    if _RUN["read"] is not None:                 # a replay with its own recorded verdicts
+        return dict(_RUN["read"].get(_key(project)) or {})
     p = CACHE / f"{_key(project)}.json"
     if p.exists():
         try:
@@ -164,5 +194,10 @@ def validate(project: str, items: list[dict], archetype: dict | None, online: bo
                   ("not named in the sources read" if (texts or it["name"] in hits_cache) else "not checked (offline)"))
         out["items"][it["name"]] = {"status": status, "found": found, "terms": terms}
     if texts:
-        _save_cache(project, {"sources": list(texts), "checked": out["checked"], "hits": hits_cache})
+        data = {"sources": list(texts), "checked": out["checked"], "hits": hits_cache}
+        if _RUN["read"] is None:
+            _save_cache(project, data)
+        _used(project, data)
+    else:
+        _used(project, cache)                    # what this run read: the cache's verdicts, or none
     return out
