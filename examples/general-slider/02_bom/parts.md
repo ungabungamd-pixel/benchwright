@@ -134,6 +134,14 @@ Each pair of bought parts that connect was checked against what both listings st
 
 - **The motor supply is inside the motor driver's input range:** check before buying. wall supply 12; motor driver not stated. Motor driver listing does not state its output_v; check it matches before buying.
 
+## Screws and small hardware
+
+- Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255): 1 x $5.95 ([page](https://www.adafruit.com/product/4255)). 4 used (lid screw inserts in the box corners); a pack of 50
+- M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076): 1 x $2.38 ([page](https://www.pololu.com/product/1076/specs)). 4 used (4 lid screws); a pack of 25
+- Little rubber bumper feet, pack of 4 (Adafruit 550): 1 x $0.95 ([page](https://www.adafruit.com/product/550)). 4 used (under the box); a pack of 4
+- OpenBuilds Low Profile M5 x 8 mm screws, 10-pack (MakerTechStore): 1 x $0.99 ([page](https://www.makertechstore.com/products/low-profile-m5-screws)). 8 used (rail end and wheel bolts); a pack of 10
+- M3 x 12 mm pan-head Phillips machine screw, 25-pack (Pololu 2696): 1 x $2.38 ([page](https://www.pololu.com/product/2696/specs)). 4 used (motor screws); a pack of 25
+
 ## Printed parts
 
 - printed enclosure box (PETG, 27 g): $0.65 of filament
