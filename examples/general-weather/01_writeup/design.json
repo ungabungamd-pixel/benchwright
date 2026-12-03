@@ -290,24 +290,32 @@
     "color": "#2d9cdb",
     "pos": [
      0,
-     -96.4,
+     -103.9,
      0
     ],
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     58.0,
-     38.0,
+     89.0,
+     53.0,
      24.0
     ],
     "outer_mm": [
-     62.8,
-     42.8,
+     93.8,
+     57.8,
      26.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
+     {
+      "what": "USB",
+      "face": "front",
+      "size_mm": [
+       14,
+       9
+      ]
+     },
      {
       "what": "cable: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
       "face": "front",
@@ -322,13 +330,13 @@
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
     "step_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_box.step",
     "stl_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_box.stl",
-    "volume_cm3": 22.01,
-    "mass_g": 27.3,
-    "price_each": 0.65,
+    "volume_cm3": 33.31,
+    "mass_g": 41.6,
+    "price_each": 1.0,
     "infill": 0.25,
     "bbox_mm": [
-     62.8,
-     42.8,
+     93.8,
+     57.8,
      26.4
     ],
     "wall_measured_mm": 2.0
@@ -343,7 +351,7 @@
     "color": "#56ccf2",
     "pos": [
      0,
-     -96.4,
+     -103.9,
      26.4
     ],
     "rot": 0.0,
@@ -352,13 +360,13 @@
     "screw_clearance_mm": 3.4,
     "step_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_lid.step",
     "stl_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_lid.stl",
-    "volume_cm3": 7.08,
-    "mass_g": 8.9,
-    "price_each": 0.21,
+    "volume_cm3": 14.2,
+    "mass_g": 17.7,
+    "price_each": 0.43,
     "infill": 0.25,
     "bbox_mm": [
-     62.8,
-     42.8,
+     93.8,
+     57.8,
      5.4
     ],
     "wall_measured_mm": 2.4
@@ -748,25 +756,25 @@
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PETG, 27 g)",
+   "name": "printed enclosure box (PETG, 42 g)",
    "qty": 1,
-   "unit_price": 0.65,
-   "mass_g": 27.3,
+   "unit_price": 1.0,
+   "mass_g": 41.6,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.65
+   "total": 1.0
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PETG, 9 g)",
+   "name": "printed enclosure lid (PETG, 18 g)",
    "qty": 1,
-   "unit_price": 0.21,
-   "mass_g": 8.9,
+   "unit_price": 0.43,
+   "mass_g": 17.7,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.21
+   "total": 0.43
   },
   {
    "ref": "radiation_shield",
@@ -802,7 +810,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 43.42,
+ "cost_usd": 43.99,
  "checks": [
   {
    "id": "SEL-SENSORS-COVER",
@@ -837,7 +845,7 @@
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 93.8 x 57.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -867,7 +875,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 93.8 x 57.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,

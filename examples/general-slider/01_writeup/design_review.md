@@ -1,6 +1,6 @@
 # Design review: a motorized camera slider with 60 cm travel for a 1.5 kg camera
 
-**Status: verified.** 5 of 5 requirements met; cost to build $106.15.
+**Status: verified.** 5 of 5 requirements met; cost to build $107.49.
 
 ## Sign-off
 

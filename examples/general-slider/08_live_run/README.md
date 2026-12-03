@@ -8,7 +8,7 @@ Request: *a motorized camera slider with 60 cm travel for a 1.5 kg camera*
 - **Parts:** every bought part looked up live during the run, in Shop's catalog across Shopify stores and on Amazon; the 196 searches and product pages read are recorded in `lookups.jsonl.gz`.
 - **Time:** 120 s for the live design.
 - **This package:** rebuilt by the current code from this recording (the model's answers and the listings read live), with no network and no model. `benchwright verify --replay examples/general-slider/08_live_run` rebuilds it twice and checks the two match and verify.
-- **Result:** 5 of 5 stated requirements met; verification passes every stage for every sub-assembly; cost to build $106.15.
+- **Result:** 5 of 5 stated requirements met; verification passes every stage for every sub-assembly; cost to build $107.49.
 
 ## Model calls (9)
 

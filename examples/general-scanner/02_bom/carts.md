@@ -11,7 +11,7 @@ The shop page each price was read from. Benchwright does not sign in or buy: ope
 | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon) | 1 | $8.90 | https://www.amazon.com/dp/B0BY8ZP214 |
 | Raspberry Pi Zero W (My Store (Shop)) | 1 | $8.78 | https://www.dewbriar.com/products/raspberry-pi-zero-w?variant=54158618526014&_gsid=6rVsHbJYhSGb&utm_source=shopify&utm_medium=catalog |
 | 30cm/11.8inch Raspberry Pi Zero Camera Cable Ribbon FFC 11.8 inch Extension Cable Specific Camera Cable 15 Pin 22 Pin (Amazon) | 1 | $4.99 | https://www.amazon.com/dp/B07H3L3LM2 |
-| Teyleten Robot 4 Channels Logic Level Converter Bi-Directional Module Shifter I2C IIC 3.3V - 5V (Amazon) | 1 | $6.99 | https://www.amazon.com/dp/B0CKCQDH7N |
+| WWZMDiB 12 Pcs Logic Level Shifter Converter Module 4 Channel Bidirectional 3.3V to 5V, 5V to 3.3V Support UART IIC I2C SPI 1-Wire (Amazon) | 1 | $6.99 | https://www.amazon.com/dp/B0CCF6TCSJ |
 | 12 Volt 2A Power Adapter Supply, AC 100-240V to DC 12 V Power Supply Transformer Charger Wall Plug (Amazon) | 1 | $7.90 | https://www.amazon.com/dp/B091XSVV1Y |
 | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon) | 1 | $5.79 | https://www.amazon.com/dp/B0FJF32Q87 |
 | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon) | 1 | $7.98 | https://www.amazon.com/dp/B0GHRPDKHW |

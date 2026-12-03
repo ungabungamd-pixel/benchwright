@@ -4,7 +4,7 @@ Request: *a motorized camera slider with 60 cm travel for a 1.5 kg camera*
 
 ## What came out
 
-- Cost: $106.15, the cheapest design found that does the job (no budget given)
+- Cost: $107.49, the cheapest design found that does the job (no budget given)
 - Requirements: 5 of 5 met
 - Checks: 33 of 36 pass
 - Calculations: 10 engcalc calculations
@@ -62,8 +62,8 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PETG | 27 g | 62.8 x 42.8 x 26.4 mm | 2.0 mm |
-| printed enclosure lid | PETG | 9 g | 62.8 x 42.8 x 5.4 mm | 2.0 mm |
+| printed enclosure box | PETG | 65 g | 95.4 x 87.2 x 34.4 mm | 2.0 mm |
+| printed enclosure lid | PETG | 27 g | 95.4 x 87.2 x 5.4 mm | 2.4 mm |
 | printed motor end plate | PETG | 35 g | 80 x 30 x 108 mm | 2.48 mm |
 | printed idler end plate | PETG | 24 g | 80 x 30 x 60 mm | 2.1 mm |
 | printed carriage plate with 1/4-20 camera hole | PETG | 25 g | 80 x 70 x 6 mm | 6.0 mm |
@@ -76,12 +76,12 @@ Every stated requirement is a must-pass rule.
 | SEL-CONTROLLER | pass | UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop)): 5 GPIO and 0 ADC needed |
 | SEL-POWER | pass | wall supply for 18.3 W peak |
 | SEL-FIT-DRIVER-SUPPLY-1 | WARN | the motor supply is inside the motor driver's input range: wall supply [12.0] / motor driver not stated (motor driver listing does not state its output_v; check it matches before buying) |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 95.4 x 87.2 x 34.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 95.4 x 87.2 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
-| REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
+| REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-MOTOR_END | pass | printed motor end plate: 80 x 30 x 108 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-MOTOR_END | pass | printed motor end plate: 1 solid, valid B-rep |
 | REV-WALL-MOTOR_END | pass | printed motor end plate: thinnest measured wall 2.48 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |

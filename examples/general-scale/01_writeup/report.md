@@ -4,7 +4,7 @@ Request: *a kitchen scale that weighs up to 5 kg with 1 g resolution and shows i
 
 ## What came out
 
-- Cost: $37.59, the cheapest design found that does the job (no budget given)
+- Cost: $38.78, the cheapest design found that does the job (no budget given)
 - Requirements: 8 of 8 met
 - Checks: 27 of 31 pass
 - Calculations: 16 engcalc calculations, 1 learned formulas
@@ -60,8 +60,8 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
-| printed enclosure box | PLA | 27 g | 62.8 x 42.8 x 26.4 mm | 2.0 mm |
-| printed enclosure lid | PLA | 9 g | 62.8 x 42.8 x 5.4 mm | 2.0 mm |
+| printed enclosure box | PLA | 60 g | 95.4 x 86.2 x 31.4 mm | 2.0 mm |
+| printed enclosure lid | PLA | 25 g | 95.4 x 86.2 x 5.4 mm | 2.4 mm |
 | printed scale base | PLA | 117 g | 180 x 180 x 10 mm | 3.0 mm |
 | printed weighing pan | PLA | 117 g | 180 x 180 x 10 mm | 4.0 mm |
 
@@ -75,12 +75,12 @@ Every stated requirement is a must-pass rule.
 | SEL-POWER | pass | wall supply for 0.7 W peak |
 | STRUCT-PAN | pass | pan: 180 x 4 mm section, 6.9 MPa at 3.31 N*m against 13.0 MPa (39 MPa / 3) |
 | REV-CELL-HOLES | WARN | Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop)): no page gives its hole positions, so the base and pan are drawn without holes: mark them from the cell and drill |
-| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_BOX | pass | printed enclosure box: 95.4 x 86.2 x 31.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_BOX | pass | printed enclosure box: 1 solid, valid B-rep |
 | REV-WALL-ENCLOSURE_BOX | pass | printed enclosure box: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
-| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-BED-ENCLOSURE_LID | pass | printed enclosure lid: 95.4 x 86.2 x 5.4 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-ENCLOSURE_LID | pass | printed enclosure lid: 1 solid, valid B-rep |
-| REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
+| REV-WALL-ENCLOSURE_LID | pass | printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-BED-SCALE_BASE | pass | printed scale base: 180 x 180 x 10 mm, fits on a 220 x 220 x 250 mm bed |
 | REV-SOLID-SCALE_BASE | pass | printed scale base: 1 solid, valid B-rep |
 | REV-WALL-SCALE_BASE | pass | printed scale base: thinnest measured wall 3.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |

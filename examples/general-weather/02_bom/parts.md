@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$43.42**. Cost to run it (things you need to use it, skip any you already own): **$3.99**.
+Cost to build: **$43.99**. Cost to run it (things you need to use it, skip any you already own): **$3.99**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -77,8 +77,8 @@ Every part below is a specific product read from the shop on the date shown. Eac
 
 ## Printed parts
 
-- printed enclosure box (PETG, 27 g): $0.65 of filament
-- printed enclosure lid (PETG, 9 g): $0.21 of filament
+- printed enclosure box (PETG, 42 g): $1.00 of filament
+- printed enclosure lid (PETG, 18 g): $0.43 of filament
 - printed multi-plate radiation shield (print in white) (PETG, 142 g): $3.41 of filament
 
 ## Amazon cart
