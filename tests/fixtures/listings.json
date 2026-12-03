@@ -570,6 +570,12 @@
    "price": 8.49,
    "shop": "Shelf C",
    "description": "ATmega32U4 with native USB: acts as a USB keyboard or mouse (HID). 18 GPIO, 9 analog inputs. Operating voltage 5V. USB-C. Size 33 x 18 mm."
+  },
+  {
+   "title": "MC-38 Wired Door Window Sensor Magnetic Reed Switch Normally Closed 5 Pairs",
+   "price": 7.99,
+   "shop": "Shelf C",
+   "description": "Magnetic reed contact for doors and windows. Two wires, closed when the magnet is near. Size 27 x 14 x 8 mm. Rated 100V 0.5A."
   }
  ]
 }

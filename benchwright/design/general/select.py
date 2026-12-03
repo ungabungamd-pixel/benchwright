@@ -1029,9 +1029,16 @@ def size_sensing(ctx: Ctx, sub: dict) -> None:
                           generic=False)
         if p is None:
             Rq = __import__("benchwright.picker", fromlist=["Req"]).Req
-            LV.need(ctx, sub, "sensor", f"{mword}{SENSE_WORDS.get(group[0], group[0])} sensor",
-                    [Rq("measures", "has_any", [group[0]], "", f"measures {group[0]}", "the request")],
-                    why=f"measures {group[0].replace('_', ' ')}")
+            line = LV.need(ctx, sub, "sensor", f"{mword}{SENSE_WORDS.get(group[0], group[0])} sensor",
+                           [Rq("measures", "has_any", [group[0]], "", f"measures {group[0]}", "the request")],
+                           why=f"measures {group[0].replace('_', ' ')}")
+            rec = line.get("record") or {}
+            if rec and not str(line.get("name", "")).startswith("generic"):
+                # a sensor bought here is wired and powered like one the check above chose
+                rec["family"] = "sensor"
+                chosen.append(rec)
+                io_pin(ctx, sub, rec)
+                _sensor_load(ctx, sub, rec)
             left = left[1:]
             continue
         m = _measures(p) & set(left)
