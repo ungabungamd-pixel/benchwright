@@ -139,7 +139,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "pulley: GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)): 5 of 5 requirements proved by the listing",
+     "detail": "pulley: GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop)): 6 of 6 requirements proved by the listing",
      "source": "https://www.tinymachines3d.com/products/20-tooth-pulley-for-creality-machines?variant=13704114798627&_gsid=nuqUkJ4YHEYg&utm_source=shopify&utm_medium=catalog",
      "part": "GT2 20 Tooth Pulley | 5mm Bore (Tiny Machines 3D (Shop))"
     },
@@ -510,6 +510,13 @@
      "ok": true,
      "severity": "info",
      "detail": "firmware for UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: firmware.ino",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "the firmware drives or reads all 5 pins on the wiring sheet",
      "source": "electrical.py",
      "part": null
     },

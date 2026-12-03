@@ -42,10 +42,10 @@
    },
    {
     "role": "bearing",
-    "id": "live-pgn-shop-6000-zz-ball-bearing-c3-clearance-10x26x8",
-    "name": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))",
+    "id": "live-simply-bearings-ltd-shop-6000zz-budget-metal-shielded-deep-g",
+    "name": "6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop))",
     "qty": 1,
-    "unit_price": 0.98,
+    "unit_price": 3.54,
     "why": "carries the platter's weight"
    }
   ],
@@ -138,16 +138,6 @@
     "unit_price": 4.96,
     "why": "measures distance"
    }
-  ],
-  "start_button": [
-   {
-    "role": "buttons",
-    "id": "live-amazon-uxcell-20-pcs-momentary-tact-tactile-push-button-swit",
-    "name": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
-    "qty": 1,
-    "unit_price": 6.49,
-    "why": "2 push buttons; 2 used"
-   }
   ]
  },
  "numbers": {
@@ -185,7 +175,7 @@
     "led_count": 8
    },
    "controller": {
-    "pins_needed": 8,
+    "pins_needed": 6,
     "adc_needed": 0,
     "wifi": false,
     "ble": false,
@@ -231,9 +221,9 @@
     ],
     "sensing_method": [
      "laser"
-    ]
-   },
-   "start_button": {}
+    ],
+    "sensors_each": 1
+   }
   },
   "breakdown_items": [
    {
@@ -267,10 +257,6 @@
    {
     "name": "laser_sensor",
     "block": "sensing"
-   },
-   {
-    "name": "start_button",
-    "block": "user_input"
    }
   ],
   "assumptions": [
@@ -455,7 +441,7 @@
      "block": "illumination",
      "device": "2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon)",
      "signal": "signal",
-     "pin": "23",
+     "pin": "18",
      "bus": "GPIO",
      "logic_v": 5.0
     },
@@ -472,22 +458,6 @@
      "signal": "SCL",
      "pin": "3",
      "bus": "I2C (shared)"
-    },
-    {
-     "block": "user_input",
-     "device": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
-     "signal": "button 1",
-     "pin": "24",
-     "bus": "GPIO",
-     "logic_v": 3.3
-    },
-    {
-     "block": "user_input",
-     "device": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
-     "signal": "button 2",
-     "pin": "25",
-     "bus": "GPIO",
-     "logic_v": 3.3
     }
    ],
    "source": "Raspberry Pi GPIO pinout (BCM numbering), raspberrypi.com documentation",
@@ -585,8 +555,8 @@
     },
     "step_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_lid.step",
     "stl_file": "runs\\rebuild\\out-general-scanner\\cad\\enclosure_lid.stl",
-    "volume_cm3": 83.7,
-    "mass_g": 89.7,
+    "volume_cm3": 83.95,
+    "mass_g": 89.8,
     "price_each": 2.15,
     "infill": 0.25,
     "bbox_mm": [
@@ -716,20 +686,15 @@
     "by": "sensing",
     "ok": true,
     "source": "breakdown"
-   },
-   {
-    "id": "FUNC-START_BUTTON",
-    "label": "Function: start_button",
-    "words": "lets the user start, stop, or zero the scanning process.",
-    "rule": "a part that does it, passing its checks",
-    "measured": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
-    "unit": "",
-    "by": "user_input",
-    "ok": true,
-    "source": "breakdown"
    }
   ],
   "unpriced": [],
+  "firmware_pins": {
+   "rows": 6,
+   "used": 6,
+   "unused": [],
+   "missing": []
+  },
   "fit": [
    {
     "rule": "driver-supply",
@@ -845,7 +810,7 @@
     "severity": "info",
     "sub": "controller",
     "part": null,
-    "detail": "8 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop))"
+    "detail": "6 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop))"
    },
    {
     "id": "ERC-I2C-ADDRESS",
@@ -985,16 +950,6 @@
      "firmware": "not run",
      "record": "not run"
     },
-    "start_button": {
-     "requirements": "not run",
-     "sizing": "not run",
-     "parts": "pass",
-     "fit": "not run",
-     "electrical": "not run",
-     "mechanical": "not run",
-     "firmware": "not run",
-     "record": "not run"
-    },
     "(design)": {
      "requirements": "pass",
      "sizing": "not run",
@@ -1044,14 +999,14 @@
   },
   {
    "ref": "bearing",
-   "name": "6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop))",
+   "name": "6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop))",
    "qty": 1,
-   "unit_price": 0.98,
-   "mass_g": 19.05088,
-   "source": "https://pgnbearings.com/products/6000-zz-ball-bearing?variant=20475718172785&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 3.54,
+   "mass_g": 0.0,
+   "source": "https://www.simplybearings.co.uk/products/6000-2z-eu?variant=52058786824533&_gsid=5zLV8uy3hb44&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "carries the platter's weight",
-   "total": 0.98
+   "total": 3.54
   },
   {
    "ref": "LEDs",
@@ -1164,17 +1119,6 @@
    "total": 4.96
   },
   {
-   "ref": "buttons",
-   "name": "uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon)",
-   "qty": 1,
-   "unit_price": 6.49,
-   "mass_g": 21.0,
-   "source": "https://www.amazon.com/dp/B008DGA9UY",
-   "kind": "buy",
-   "note": "2 push buttons; 2 used",
-   "total": 6.49
-  },
-  {
    "ref": "enclosure_box",
    "name": "printed enclosure box (PETG, 150 g)",
    "qty": 1,
@@ -1190,7 +1134,7 @@
    "name": "printed enclosure lid (PETG, 90 g)",
    "qty": 1,
    "unit_price": 2.15,
-   "mass_g": 89.7,
+   "mass_g": 89.8,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
@@ -1252,7 +1196,7 @@
    "total": 2.38
   }
  ],
- "cost_usd": 104.47,
+ "cost_usd": 100.54,
  "checks": [
   {
    "id": "SEL-CAMERA-DETAIL",
@@ -1307,7 +1251,7 @@
   {
    "id": "SEL-CONTROLLER",
    "ok": true,
-   "message": "Raspberry Pi Zero W (My Store (Shop)): 8 GPIO and 0 ADC needed",
+   "message": "Raspberry Pi Zero W (My Store (Shop)): 6 GPIO and 0 ADC needed",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -1627,7 +1571,7 @@
   {
    "id": "ERC-PIN-BUDGET-11",
    "ok": true,
-   "message": "controller: 8 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop))",
+   "message": "controller: 6 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop))",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1916,30 +1860,6 @@
      "words": ""
     }
    }
-  },
-  {
-   "name": "start_button",
-   "block": "user_input",
-   "purpose": "lets the user start, stop, or zero the scanning process.",
-   "origin": "model (a source names it)",
-   "required": false,
-   "shape": null,
-   "params": {},
-   "validation": {
-    "status": "named in source",
-    "found": {
-     "https://en.wikipedia.org/wiki/3D_scanning": [
-      "control",
-      "start"
-     ]
-    },
-    "terms": [
-     "button",
-     "control",
-     "start"
-    ]
-   },
-   "args": {}
   }
  ],
  "parts_functions": [
@@ -2053,14 +1973,6 @@
    "part": "sensor",
    "function": "the cheapest sensor that covers the quantity, range and accuracy",
    "model": "named by the model",
-   "validation": "named in source"
-  },
-  {
-   "subassembly": "start_button",
-   "block": "user_input",
-   "part": "buttons",
-   "function": "one per action",
-   "model": "not in the model's list",
    "validation": "named in source"
   }
  ]

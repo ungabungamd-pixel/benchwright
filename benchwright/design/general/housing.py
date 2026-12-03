@@ -577,7 +577,8 @@ def wall_bracket(ctx, sub, mat):
     pull = F * (reach + 8) / (z_top)
     return [_part(ctx, "bracket", "printed wall hook (print on its side)", body, sub["name"], mat["key"], step=1,
                   color="#ff6b2c", reach_mm=reach, thickness_mm=t, width_mm=w, plate_h_mm=plate_h, load_n=F,
-                  screw_hole_mm=hd, top_screw_lever_mm=round(z_top, 1))], pull
+                  screw_hole_mm=hd, top_screw_lever_mm=round(z_top, 1),
+                  screw_grip_mm=8 - 3)], pull          # the screw passes 5 mm of plate under its 3 mm counterbore
 
 
 def hopper(ctx, rot_sub, sub, mat_key):
@@ -772,6 +773,7 @@ def build(ctx, subs: list[dict], llm, out: Path) -> dict:
             p2, pull = wall_bracket(ctx, s, mat)
             parts += p2
             info["pullout_n"] = pull
+            info["screw_grip_mm"] = p2[0].get("screw_grip_mm", 8.0)
         elif shape == "hopper":
             parts += hopper(ctx, by.get("rotary_axis"), s, mat["key"])
         elif shape in ("stand", "camera_tower") and not by.get("imaging"):

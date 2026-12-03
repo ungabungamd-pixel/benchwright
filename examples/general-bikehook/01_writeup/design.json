@@ -30,11 +30,11 @@
   "wall fixings": [
    {
     "role": "wood screws",
-    "id": "screw-wood-8x1-rockler-100",
-    "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
-    "qty": 1,
-    "unit_price": 11.99,
-    "why": "two into the stud"
+    "id": "pick-us-bolt-kits-shop-8-x-1-1-2-flat-head-phillips-wood-screw-zi",
+    "name": "#8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop))",
+    "qty": 2,
+    "unit_price": 0.11,
+    "why": "two into the stud, through 5 mm of plate and 12.5 mm of drywall; #8 x 1-1/2 in"
    }
   ]
  },
@@ -42,18 +42,20 @@
   "vision": {
    "score": 2,
    "issues": [
-    "The vertical support is extremely thin and lacks sufficient depth or bracing to support the 15 kg load without bending or snapping.",
-    "The mounting bracket has no visible attachment points or holes for screws or bolts, making it impossible to secure to a wall.",
-    "The geometry of the bracket appears to be a single continuous piece with no separation between the vertical post and the horizontal arm, which could lead to str",
-    "There are no safety margins or overhangs; the bike would likely extend beyond the bracket's edge, risking the bike falling off.",
-    "The overall proportions are unrealistic for a functional load-bearing structure; the vertical post is too tall and narrow relative to the load it must carry."
+    "The vertical support beam is extremely thin relative to the load it must bear (15 kg bike), making it highly prone to bending or snapping under stress.",
+    "The horizontal mounting arm has no visible support structure or reinforcement, creating a large unsupported span that will likely sag or break.",
+    "The junction where the arm meets the vertical beam appears to be a simple fillet without any mechanical locking or bracing, which is insufficient for a heavy lo",
+    "The overall proportions are unbalanced; the arm is too long and narrow compared to the thickness of the vertical post, violating basic engineering principles fo",
+    "There are no mounting holes or attachment points visible on the vertical post, making it unclear how this single piece will be securely fixed to the wall."
    ]
   },
   "subassemblies": {
    "frame or structure": {},
    "wall fixings": {
-    "withdrawal_per_screw_n": 367.1,
-    "pullout_n": 227.2
+    "withdrawal_per_screw_n": 237.5,
+    "pullout_n": 227.2,
+    "screw_penetration_in": 0.65,
+    "screw_grip_mm": 5
    }
   },
   "breakdown_items": [
@@ -110,10 +112,10 @@
     "source": ""
    },
    {
-    "key": "screw_penetration_in",
-    "value": 1.0,
-    "unit": "in",
-    "why": "thread length in the stud behind 12.5 mm of drywall",
+    "key": "drywall_mm",
+    "value": 12.5,
+    "unit": "mm",
+    "why": "1/2 in drywall between the bracket and the stud",
     "source": ""
    }
   ],
@@ -160,6 +162,7 @@
     "load_n": 294.1995,
     "screw_hole_mm": 4.5,
     "top_screw_lever_mm": 101.0,
+    "screw_grip_mm": 5,
     "step_file": "runs\\replay-general-bikehook\\cad\\bracket.step",
     "stl_file": "runs\\replay-general-bikehook\\cad\\bracket.stl",
     "volume_cm3": 140.67,
@@ -254,14 +257,14 @@
  "bom": [
   {
    "ref": "wood screws",
-   "name": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590)",
-   "qty": 1,
-   "unit_price": 11.99,
+   "name": "#8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop))",
+   "qty": 2,
+   "unit_price": 0.11,
    "mass_g": 0.0,
-   "source": "https://www.rockler.com/centerline-8-x-1-flat-head-square-x-self-countersinking-wood-screws-lube-finished-100-pack",
-   "kind": "hardware",
-   "note": "two into the stud",
-   "total": 11.99
+   "source": "https://www.usboltkits.com/products/8-x-1-1-2-flat-head-phil-wood-screw-zinc?variant=46100308295926&_gsid=BnLshdHx9xsV&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "two into the stud, through 5 mm of plate and 12.5 mm of drywall; #8 x 1-1/2 in",
+   "total": 0.22
   },
   {
    "ref": "bracket",
@@ -275,7 +278,7 @@
    "total": 4.22
   }
  ],
- "cost_usd": 16.21,
+ "cost_usd": 4.44,
  "checks": [
   {
    "id": "STRUCT-HOOK ARM",
@@ -290,7 +293,7 @@
   {
    "id": "SEL-FIXINGS",
    "ok": true,
-   "message": "Centerline #8 x 1\" flat head Square-X self-countersinking wood screws, 100-pack (Rockler #69590): the top screw holds 367 N in withdrawal against the 227 N it takes",
+   "message": "#8 x 1-1/2\" Flat Head Phillips Wood Screw Zinc (US Bolt Kits (Shop)): 0.65 in of thread in the stud, so the top screw holds 237 N in withdrawal against the 227 N it takes",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -340,7 +343,7 @@
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 2/10: The vertical support is extremely thin and lacks sufficient depth or bracing to support the 15 kg load without bending or snapping.; The mounting bracket has no visible attachment points or holes for screws or bolts, making it impossible to secure to a wall.; The geometry of the bracket appears to be a single continuous piece with no separation between the vertical post and the horizontal arm, which could lead to str; There are no safety margins or overhangs; the bike would likely extend beyond the bracket's edge, risking the bike falling off.; The overall proportions are unrealistic for a functional load-bearing structure; the vertical post is too tall and narrow relative to the load it must carry.",
+   "message": "vision model scored the renders 2/10: The vertical support beam is extremely thin relative to the load it must bear (15 kg bike), making it highly prone to bending or snapping under stress.; The horizontal mounting arm has no visible support structure or reinforcement, creating a large unsupported span that will likely sag or break.; The junction where the arm meets the vertical beam appears to be a simple fillet without any mechanical locking or bracing, which is insufficient for a heavy lo; The overall proportions are unbalanced; the arm is too long and narrow compared to the thickness of the vertical post, violating basic engineering principles fo; There are no mounting holes or attachment points visible on the vertical post, making it unclear how this single piece will be securely fixed to the wall.",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -369,7 +372,7 @@
    "required": true,
    "shape": "wall_bracket",
    "params": {},
-   "model_name": "hook_arm",
+   "model_name": "hook_mount",
    "validation": {
     "status": "named in source",
     "found": {
@@ -397,7 +400,7 @@
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "wall_mount",
+   "model_name": "wall_anchors",
    "validation": {
     "status": "named in source",
     "found": {

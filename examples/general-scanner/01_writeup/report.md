@@ -4,14 +4,14 @@ Request: *a 3D scanner for small objects*
 
 ## What came out
 
-- Cost: $104.47, the cheapest design found that does the job (no budget given)
-- Requirements: 6 of 6 met
+- Cost: $100.54, the cheapest design found that does the job (no budget given)
+- Requirements: 5 of 5 met
 - Checks: 38 of 44 pass
 - Calculations: 34 engcalc calculations
 
 ## Sub-assemblies
 
-Breakdown checked against: https://en.wikipedia.org/wiki/3D_scanning (cache, 2026-12-02).
+Breakdown checked against: https://en.wikipedia.org/wiki/3D_scanning (cache, 2026-12-01).
 
 | Sub-assembly | Block | Why it is there | Source check |
 |---|---|---|---|
@@ -23,7 +23,6 @@ Breakdown checked against: https://en.wikipedia.org/wiki/3D_scanning (cache, 202
 | power | power | rules: the electronics need a supply | named in source |
 | electronics enclosure | enclosure | rules: the electronics need a box | named in source |
 | laser_sensor | sensing | model (a source names it) | named in source |
-| start_button | user_input | model (a source names it) | named in source |
 
 ## Parts and what each does
 
@@ -32,7 +31,7 @@ Breakdown checked against: https://en.wikipedia.org/wiki/3D_scanning (cache, 202
 | camera | camera module | ArduCam 8MP IMX219 Wide-Angle Camera Module (RobotShop USA (Shop)) | pixels and field of view for the detail asked for | cheapest camera (with what it needs to run) resolving 0.5 mm |
 | rotary axis | motor | STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degree 4-Lead 23mm Body Length (Amazon) | the torque and step size the load needs | cheapest stepper (with its driver) giving 0.295 N*cm |
 | rotary axis | motor driver | DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepStick (DIYMORE (Shop)) | switches the motor current | drives this motor |
-| rotary axis | bearing | 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)) | carries the load so the motor only turns it | carries the platter's weight |
+| rotary axis | bearing | 6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simply Bearings Ltd (Shop)) | carries the load so the motor only turns it | carries the platter's weight |
 | lighting | LEDs | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon) | light where it is needed | 8 addressable LEDs |
 | controller | controller board | Raspberry Pi Zero W (My Store (Shop)) |  | cheapest board with the pins, buses and radio needed |
 | controller | microSD card | Micro SD Card 32GB High-Speed Performance (90MB/s Read, 25MB/s Write) (Amazon) |  | the operating system card; Amazon, for one cart: Downtown Cellular (Shop) was $4.00 less (under $10) |
@@ -43,7 +42,6 @@ Breakdown checked against: https://en.wikipedia.org/wiki/3D_scanning (cache, 202
 | power | DC jack | 10 Pack DC Power Jack Panel Mount Connector, 5.5mm x 2.1mm DC Power Supply Jack Socket Female Panel Mount Connector 2 Pin Socket Electrical Plug (Amazon) |  | the supply plugs in here; Amazon, for one cart: Firgelli Robots (Shop) was $5.29 less (under $10) |
 | power | 5 V regulator | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon) |  | 5 V for the logic from the 12 V supply |
 | laser_sensor | sensor | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | the cheapest sensor that covers the quantity, range and accuracy | measures distance |
-| start_button | buttons | uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | one per action | 2 push buttons; 2 used |
 
 ## Requirements traceability
 
@@ -56,15 +54,15 @@ Every stated requirement is a must-pass rule.
 | FUNC-FRAME-OR-STRUCTURE | Function: frame or structure | carries the loads and holds the other parts where they work | printed parts that pass their strength and print checks | structure | printed camera arm and column | PASS |
 | FUNC-LIGHTING | Function: lighting | lights the subject or the room | a part that does it, passing its checks | illumination | 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full Magic Color Lamp Individually Addressable with Integrated Driver (Amazon) | PASS |
 | FUNC-LASER_SENSOR | Function: laser_sensor | measures the distance to the object's surface to calculate depth for each pixel. | a part that does it, passing its checks | sensing | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | PASS |
-| FUNC-START_BUTTON | Function: start_button | lets the user start, stop, or zero the scanning process. | a part that does it, passing its checks | user_input | uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Amazon) | PASS |
 
 ## Key numbers
 
 - **camera**: object_mm = 100, accuracy_mm = 0.5, distance_mm = 61, gsd_mm = 0.05164, vfov_deg = 93.41
 - **rotary axis**: platter_mm = 130, load_kg = 1, inertia_kgm2 = 0.002351, torque_need_ncm = 0.1477, torque_need_sf_ncm = 0.2954, view_step_deg = 10, rpm = 3, steps_per_rev = 3200, bearing_od_mm = 26
 - **lighting**: led_count = 8
-- **controller**: pins_needed = 8, adc_needed = 0, wifi = False, ble = False, camera_host = csi, controller = Raspberry Pi Zero W (My Store (Shop)), logic_v = 3.3
+- **controller**: pins_needed = 6, adc_needed = 0, wifi = False, ble = False, camera_host = csi, controller = Raspberry Pi Zero W (My Store (Shop)), logic_v = 3.3
 - **power**: peak_w = 13.7, supply_draw_a = 1.219
+- **laser_sensor**: sensors_each = 1
 
 ## Printed parts
 
@@ -84,7 +82,7 @@ Every stated requirement is a must-pass rule.
 | IO-GY-530-VL53L0X-TOF-LAS | WARN | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring |
 | SEL-LASER-SENSOR-METHOD | pass | laser_sensor: senses by laser, as the function says |
 | SEL-LASER-SENSOR-COVER | pass | laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) measure distance |
-| SEL-CONTROLLER | pass | Raspberry Pi Zero W (My Store (Shop)): 8 GPIO and 0 ADC needed |
+| SEL-CONTROLLER | pass | Raspberry Pi Zero W (My Store (Shop)): 6 GPIO and 0 ADC needed |
 | SEL-POWER | pass | wall supply for 13.7 W peak |
 | SEL-FIT-DRIVER-SUPPLY-1 | WARN | the motor supply is inside the motor driver's input range: wall supply [12.0] / motor driver not stated (motor driver listing does not state its output_v; check it matches before buying) |
 | REV-HEIGHT-6 PACKS 5V BUCK  | WARN | 6 Packs 5V Buck Converter Module, 5V-30V to 5V DC DC Voltage Regulator Mini MP1584EN DC-DC 3A Power Supply Adjustable Module PCB Board Power Buck Modules (Amazon): its listing gives 17.3 x 12.2 mm but no height; the box allows 10 mm for it: check it fits under the lid |
@@ -116,7 +114,7 @@ Every stated requirement is a must-pass rule.
 | ERC-LOGIC-HIGH-8 | pass | lighting: 2pcs 8 LEDs WS2812B 5050 RGB Pixel LED Ring Light DC 5V Full reads high above 3.50 V; a 3.3 V pin gives 3.3 V; a level shifter lifts it |
 | ERC-INDUCTIVE-SWITCH-9 | pass | rotary axis: STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar: a driver or switch stage in this sub-assembly |
 | ERC-DRIVER-CURRENT-10 | pass | rotary axis: DRV8825 Stepper Motor Driver Module 3D Printer RAM: 0.75 A against 0.70 A for STEPPERONLINE Nema 17 Pancake Stepper Mo |
-| ERC-PIN-BUDGET-11 | pass | controller: 8 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop)) |
+| ERC-PIN-BUDGET-11 | pass | controller: 6 signals, each on its own pin of the Raspberry Pi Zero W (My Store (Shop)) |
 | ERC-I2C-ADDRESS-12 | pass | laser_sensor: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop) at 0x29 |
 | ERC-CONNECTOR-CURRENT-13 | pass | power: 12 Volt 2A Power Adapter Supply, AC 100-: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.22 A |
 | ERC-CONNECTOR-CURRENT-14 | pass | power: 10 Pack DC Power Jack Panel Mount Connec: barrel-5.5x2.1 rated 2.5 A (CUI PJ-002A 5.5 x 2.1 mm DC jack: 2.5 A rated); the build draws 1.22 A |

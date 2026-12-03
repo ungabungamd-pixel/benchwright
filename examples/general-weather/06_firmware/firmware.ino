@@ -6,10 +6,13 @@
 #include <Wire.h>
 #include <Adafruit_BME280.h>
 #include <WiFi.h>
+#include <HTTPClient.h>
 
 Adafruit_BME280 bme;
 const char* SSID = "your-network";   // set
 const char* PASS = "your-password";  // set
+const char* SERVER = "http://192.168.1.10:8000/readings";   // set: where the readings go
+
 
 void setup() {
   Serial.begin(115200);
@@ -28,7 +31,11 @@ void loop() {
   Serial.println();
   WiFi.begin(SSID, PASS);
   for (int i = 0; i < 40 && WiFi.status() != WL_CONNECTED; i++) delay(100);
-  // send the readings here: an HTTP POST or an MQTT publish to your server
+  if (WiFi.status() == WL_CONNECTED) {   // send the readings as JSON
+    HTTPClient http; http.begin(SERVER); http.addHeader("Content-Type", "application/json");
+    int code = http.POST(String("{") + "\"tC\":" + String(tC) + "," + "\"rh\":" + String(rh) + "," + "\"hPa\":" + String(hPa) + "}");
+    Serial.print("sent: "); Serial.println(code); http.end();
+  }
   esp_sleep_enable_timer_wakeup(300ULL * 1000000ULL);   // every 300 s
   esp_deep_sleep_start();
 }

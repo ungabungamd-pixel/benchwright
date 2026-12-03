@@ -264,8 +264,8 @@
       "moment_nm": 5.4305
      }
     ],
-    "step_file": "runs\\replay-general-slingshot\\cad\\frame.step",
-    "stl_file": "runs\\replay-general-slingshot\\cad\\frame.stl",
+    "step_file": "runs\\rebuild\\out-general-slingshot\\cad\\frame.step",
+    "stl_file": "runs\\rebuild\\out-general-slingshot\\cad\\frame.stl",
     "volume_cm3": 77.38,
     "mass_g": 96.0,
     "price_each": 2.3,
@@ -275,7 +275,7 @@
      185.1,
      12.0
     ],
-    "wall_measured_mm": 10.26
+    "wall_measured_mm": 10.28
    }
   ],
   "learned_used": [
@@ -477,7 +477,7 @@
   {
    "id": "REV-WALL-FRAME",
    "ok": true,
-   "message": "printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.26 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "message": "printed slingshot frame (print flat, 100 % infill): thinnest measured wall 10.28 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -526,27 +526,26 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\replay-general-slingshot\\renders\\assembly_iso.png",
-  "render_front": "runs\\replay-general-slingshot\\renders\\assembly_front.png",
-  "render_top": "runs\\replay-general-slingshot\\renders\\assembly_top.png",
-  "render_exploded": "runs\\replay-general-slingshot\\renders\\assembly_exploded.png",
-  "render_part_frame": "runs\\replay-general-slingshot\\renders\\part_frame.png",
-  "report": "runs\\replay-general-slingshot\\project_report.pdf",
-  "build_book": "runs\\replay-general-slingshot\\manual\\build_book.pdf",
-  "parts": "runs\\replay-general-slingshot\\parts.md",
-  "verification": "runs\\replay-general-slingshot\\verification.md",
-  "design_review": "runs\\replay-general-slingshot\\design_review.md"
+  "render_iso": "runs\\rebuild\\out-general-slingshot\\renders\\assembly_iso.png",
+  "render_front": "runs\\rebuild\\out-general-slingshot\\renders\\assembly_front.png",
+  "render_top": "runs\\rebuild\\out-general-slingshot\\renders\\assembly_top.png",
+  "render_exploded": "runs\\rebuild\\out-general-slingshot\\renders\\assembly_exploded.png",
+  "render_part_frame": "runs\\rebuild\\out-general-slingshot\\renders\\part_frame.png",
+  "report": "runs\\rebuild\\out-general-slingshot\\project_report.pdf",
+  "build_book": "runs\\rebuild\\out-general-slingshot\\manual\\build_book.pdf",
+  "parts": "runs\\rebuild\\out-general-slingshot\\parts.md",
+  "verification": "runs\\rebuild\\out-general-slingshot\\verification.md",
+  "design_review": "runs\\rebuild\\out-general-slingshot\\design_review.md"
  },
  "breakdown": [
   {
    "name": "elastic launcher",
    "block": "elastic_launcher",
    "purpose": "stores energy in stretched elastic and gives it to a projectile",
-   "origin": "rules: request words; model agrees",
+   "origin": "rules: request words",
    "required": true,
    "shape": null,
    "params": {},
-   "model_name": "frame_and_string",
    "validation": {
     "status": "named in source",
     "found": {
@@ -593,10 +592,11 @@
    "name": "frame or structure",
    "block": "structure",
    "purpose": "carries the loads and holds the other parts where they work",
-   "origin": "rules: an elastic launcher's two band ends need two posts with a gap the shot passes through: a fork",
+   "origin": "rules: an elastic launcher's two band ends need two posts with a gap the shot passes through: a fork; model agrees",
    "required": true,
    "shape": "y_fork",
    "params": {},
+   "model_name": "frame_and_string",
    "validation": {
     "status": "named in source",
     "found": {

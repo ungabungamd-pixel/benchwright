@@ -466,8 +466,8 @@ def _nums(text: str, rules: list, where: str = "any") -> list[tuple[float, str]]
                         out.append((max(ns), m.group(0)))
                 else:
                     out.append((round(float(m.group(1)) * scale, 6), m.group(0)))
-            except (ValueError, IndexError):
-                continue
+            except (ValueError, IndexError, ZeroDivisionError):
+                continue                                     # "3/0 inch" in a listing states nothing
         if out:
             return out
     return out
@@ -506,6 +506,24 @@ def read(listing: Listing) -> dict[str, Value]:
     return {k: copy.copy(v) for k, v in hit.items()}
 
 
+WOOD_SIZE = re.compile(r"#\s*(\d{1,2})\s*[x×*]\s*(\d+[- ]\d/[1-9]\d*|\d/[1-9]\d*|\d+(?:\.\d+)?)\s*"
+                       r"(?:\"|''|in(?:ch(?:es)?)?\b)", re.I)
+
+
+def _inches(s: str) -> float | None:
+    """'2-1/2' -> 2.5, '3/4' -> 0.75, '1.25' -> 1.25; None for anything else (a zero denominator included)."""
+    m = re.fullmatch(r"(\d+)[- ](\d)/([1-9]\d*)", s.strip())
+    if m:
+        return int(m.group(1)) + int(m.group(2)) / int(m.group(3))
+    m = re.fullmatch(r"(\d)/([1-9]\d*)", s.strip())
+    if m:
+        return int(m.group(1)) / int(m.group(2))
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
 def _read(listing: Listing) -> dict[str, Value]:
     out: dict[str, Value] = {}
     fields = listing.fields or {}
@@ -540,6 +558,15 @@ def _read(listing: Listing) -> dict[str, Value]:
             w = _words(key, t)
             if w:
                 out[key] = Value(w, fname, t[:80])
+    # an inch wood screw size, "#8 x 2-1/2"": its gauge and its length
+    for fname, text in order:
+        m = WOOD_SIZE.search(text.replace("″", '"').replace("”", '"'))
+        if m:
+            out.setdefault("wood_gauge", Value(float(m.group(1)), fname, m.group(0)[:80]))
+            inch = _inches(m.group(2))
+            if inch and "length_mm" not in out:
+                out["length_mm"] = Value(round(inch * 25.4, 1), fname, m.group(0)[:80])
+            break
     # the option the listing sells ("4PCS", "Pack of 2", "6s 8000mah 85c") decides the variant: a spec the option
     # states is the one sold, and a spec the page lists once per variant ("Weight: 250g ... 514g ... 1174g") follows
     # it by position

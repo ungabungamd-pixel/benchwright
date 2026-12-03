@@ -468,6 +468,42 @@
    "price": 3.99,
    "shop": "Shelf B",
    "description": "Input: 3-32V. Output: 5-35V adjustable. Output current: 4A max."
+  },
+  {
+   "title": "#8 x 2\" Wood Screws Flat Head Phillips, Zinc Plated, 100 pcs",
+   "price": 7.49,
+   "shop": "Shelf A",
+   "description": "Size: #8 x 2 inch. Flat head, coarse thread for wood and studs. Pack of 100."
+  },
+  {
+   "title": "#8 x 1-1/2\" Wood Screws Flat Head, 100 pcs",
+   "price": 6.29,
+   "shop": "Shelf B",
+   "description": "Size: #8 x 1-1/2 inch. Flat head wood screws. Pack of 100."
+  },
+  {
+   "title": "35kg Digital Servo High Torque Stainless Steel Gear 180 Degree",
+   "price": 21.99,
+   "shop": "Shelf B",
+   "description": "Stall torque: 35 kg.cm (6V). Weight: 66 g. Operating voltage: 4.8-7.4V. Stall current: 3.5A. Control: PWM."
+  },
+  {
+   "title": "Capacitive Soil Moisture Sensor v1.2 Analog Corrosion Resistant 5 pcs",
+   "price": 8.99,
+   "shop": "Shelf A",
+   "description": "Measures soil moisture. Output: analog voltage 0-3V. Operating voltage: 3.3-5.5V. Pack of 5."
+  },
+  {
+   "title": "HC-SR501 PIR Motion Sensor Module Adjustable Sensitivity 3 pcs",
+   "price": 7.29,
+   "shop": "Shelf A",
+   "description": "Detects motion of people and animals by infrared (PIR). Output: digital high when motion. Operating voltage: 5-20V. Logic output 3.3V. Range up to 7 m."
+  },
+  {
+   "title": "Active Buzzer Module 5V Low Level Trigger 5 pcs",
+   "price": 5.49,
+   "shop": "Shelf B",
+   "description": "Active buzzer: sounds when its input is driven. Operating voltage: 3.3-5V. Interface: digital GPIO signal."
   }
  ]
 }

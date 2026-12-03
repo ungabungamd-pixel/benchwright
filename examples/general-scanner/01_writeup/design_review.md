@@ -1,6 +1,6 @@
 # Design review: a 3D scanner for small objects
 
-**Status: verified.** 6 of 6 requirements met; cost to build $104.47.
+**Status: verified.** 5 of 5 requirements met; cost to build $100.54.
 
 ## Sign-off
 
@@ -44,7 +44,7 @@ Sized for: platter mm 130; load kg 1; inertia kgm2 0.00235051; torque need ncm 0
 |---|---|---|
 | motor | STEPPERONLINE Nema 17 Pancake Stepper Motor 1A 17Ncm Bipolar 1.8 Degre | holding torque ncm 17.0; step deg 1.8; 8.5 N*cm at speed (0.5 x holding) against 0.295; 1.8 deg full step / 16 |
 | motor driver | DRV8825 Stepper Motor Driver Module 3D Printer RAMPS1.4 RepRap StepSti | current a cont 0.75, 1.5, 2.2; drives stepper; 0.75 A against 0.70 A (0.7 x the motor's 1 A); current_a_cont: choose the 0.75 option (listed: 0.75, 1.5, 2.2) |
-| bearing | 6000-ZZ Ball Bearing - C3 Clearance - 10x26x8 (PGN (Shop)) | od mm 26.0; static load 1960 N against 33 N (3 x the load); OD 26.0 mm for a 130 mm platter |
+| bearing | 6000ZZ Budget Metal Shielded Deep Groove Ball Bearing 10x26x8mm (Simpl | od mm 26.0; static load 1960 N against 33 N (3 x the load); OD 26.0 mm for a 130 mm platter |
 
 Stages: sizing pass, parts pass, electrical pass.
 
@@ -74,7 +74,7 @@ Findings:
 
 reads the inputs and drives the outputs; runs the firmware
 
-Sized for: pins needed 8; adc needed 0; camera host csi; controller Raspberry Pi Zero W (My Store (Shop)); logic v 3.3.
+Sized for: pins needed 6; adc needed 0; camera host csi; controller Raspberry Pi Zero W (My Store (Shop)); logic v 3.3.
 
 | Part | Bought | Proof |
 |---|---|---|
@@ -119,6 +119,8 @@ Stages: no check applies to it on its own (its printed parts are checked with th
 
 measures the distance to the object's surface to calculate depth for each pixel.
 
+Sized for: sensors each 1.
+
 | Part | Bought | Proof |
 |---|---|---|
 | sensor | GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)) | measures distance; measures distance by laser |
@@ -129,16 +131,6 @@ Findings:
 
 - parts: sensor: its listing states no active ma; 1.5 was taken (see the assumptions)
 - parts: GY-530 VL53L0X ToF Laser Ranging Sensor Module (Zpaxo (Shop)): interface family; check it against the part's page before wiring
-
-### start_button (user input)
-
-lets the user start, stop, or zero the scanning process.
-
-| Part | Bought | Proof |
-|---|---|---|
-| buttons | uxcell 20 Pcs Momentary Tact Tactile Push Button Switch 12x12x8mm (Ama | has tactile |
-
-Stages: parts pass.
 
 ## Values taken without a source in the request or a listing
 

@@ -29,13 +29,13 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Checked: 9.525 mm against 9.5 mm
   - Diameter: **3.175, 4.762, 5.556, 6.35, 7.144, 7.938, 8.731, 9.525 mm** (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
-- **Choose:** the 9.525 option mm option on the page
+- **Choose:** the 9.525 mm option on the page
 
 ## To run it (skip any you already own)
 
 ### Safety glasses: Anti-Scratch Safety Glasses, ANSI Z87.1 — Clear or Yellow
 
-- **What it does:** Protect your eyes. Here: a band or a shot can come back at the face; shipping not stated by the shop: added at checkout.
+- **What it does:** Protect your eyes. Here: a band or a shot can come back at the face.
 - **Buy:** 1 x $3.75 at CARGO CONTROL CENTER (Shop), price read 2026-12-01: [product page](https://cargocontrolcenter.com/products/safety-glasses?variant=44454025887991&_gsid=yZM28H8CS9v5&utm_source=shopify&utm_medium=catalog) · [checkout](https://cargocontrolcenter.com/buy/44454025887991:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=yZM28H8CS9v5&_gsid=yZM28H8CS9v5&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Has: **Z87**. Rated to the ANSI Z87.1 eye-protection standard (stated in the title)

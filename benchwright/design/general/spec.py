@@ -50,6 +50,7 @@ FLAGS = {
     "app": r"\bapp\b|smartphone|(?:from|with|on|via|over|using|by|through|when) (?:my|a|your|the|their) (?:smart)?phones?\b",
     "automatic": r"\bautomatic(?:ally)?|auto\b|by itself|scheduled?\b",
     "standalone": r"\bstandalone|stand-alone|without a (?:pc|computer)\b",
+    "usb_c": r"\busb[- ]?c\b|\btype[- ]?c\b",
 }
 
 _UNIT = {

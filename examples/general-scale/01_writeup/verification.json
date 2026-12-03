@@ -242,7 +242,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "ERC-PIN-BUDGET: 4 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3",
+     "detail": "ERC-PIN-BUDGET: 5 signals, each on its own pin of the UNO R3 Official Version ATMEGA16U2+MEGA3",
      "source": "rules/electrical.json",
      "part": null
     }
@@ -463,6 +463,13 @@
      "ok": true,
      "severity": "info",
      "detail": "firmware for UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: firmware.ino",
+     "source": "electrical.py",
+     "part": null
+    },
+    {
+     "ok": true,
+     "severity": "info",
+     "detail": "the firmware drives or reads all 5 pins on the wiring sheet",
      "source": "electrical.py",
      "part": null
     },
