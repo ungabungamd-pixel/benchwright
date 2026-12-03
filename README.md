@@ -442,7 +442,7 @@ the backend and the memory budget.
 |---|---|---|---|---|
 | `gpu-8gb` | 8 GB card | Qwen3.5-4B | same | one, ~3.6 GB |
 | `gpu-16gb` | 16 GB card | Qwen3.5-9B | same | one, ~6.9 GB |
-| `gpu-24gb` (default) | 24 GB card | Qwen3.5-9B | Qwen3-4B-Instruct | two, ~9.4 GB |
+| `gpu-24gb` | 24 GB card | Qwen3.5-9B | Qwen3-4B-Instruct | two, ~9.4 GB |
 | `gpu-24gb-single` | 24 GB card | Qwen3.8-27B | same | one, ~18.8 GB |
 | `gpu-32gb` | 32 GB card | Qwen3.8-27B | Qwen3-4B-Instruct | two, ~21 GB |
 | `gpu-64gb` | 64 GB | Qwen3.8-27B | Qwen3-4B-Instruct | two, ~21 GB |
