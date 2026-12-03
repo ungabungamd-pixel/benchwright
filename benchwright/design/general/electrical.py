@@ -639,6 +639,11 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         elif re.search(r"vibration|\btilt\b|sw-?4\d\d|shake|ball switch", dev, re.I) and \
                 not any(x == "shake" for x, _ in show):
             v = "shake"                    # a vibration or tilt switch: it changes state when shaken
+        elif re.search(r"\bmq-?3\b|alcohol", dev, re.I) and r.get("bus") == "ADC" and \
+                not any(x == "alcohol" for x, _ in show):
+            v = "alcohol"                  # an MQ-3's heater needs a minute or two before its reading settles
+            glob.append("// set: an MQ-3 reads higher with more alcohol; note its reading in clean air after a "
+                        "2-minute warm-up and compare a breath against it")
         glob.append(f"const int IN{k + 1}_PIN = {r['pin']};   // {_txt(r['device'], 50)}: {_txt(r['signal'], 20)}")
         if r.get("bus") == "ADC":
             loop.append(f"float {v} = analogRead(IN{k + 1}_PIN);")
