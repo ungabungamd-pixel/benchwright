@@ -602,6 +602,11 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         lit = "bright"
         if clock:                      # a clock: the light keeps a daily on/off window
             on_h, off_h = _light_hours(spec.request, grow)
+            sized = next((s["numbers"] for s in subs if s.get("block") == "illumination"
+                          and s.get("numbers", {}).get("light_hours")), None)
+            if sized and not re.search(r"\d ?(?:am|pm|a\.m\.|p\.m\.)|\bhours? (?:a|per) day", spec.request.lower()):
+                on_h = int(sized.get("light_on_h", on_h)) % 24   # the sizer's photoperiod, unless the request says
+                off_h = int(on_h + sized["light_hours"]) % 24
             glob += [f"int LIGHT_ON_H = {on_h}, LIGHT_OFF_H = {off_h};   // set: the hours it switches on and off",
                      "bool lightOn = true;"]
             loop.append("{ int h = rtc.now().hour(); lightOn = LIGHT_ON_H <= LIGHT_OFF_H ? (h >= LIGHT_ON_H && "

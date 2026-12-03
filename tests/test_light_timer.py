@@ -28,6 +28,12 @@ class Hours(unittest.TestCase):
         for text in ("a grow light on a timer", "a lamp on from 6 am to 10 pm", "18 hours a day"):
             self.assertRegex(text, trig, text)
 
+    def test_speed_and_co2_words_call_for_a_sensor(self):
+        from benchwright.design.general.blocks import triggered
+        for text in ("a bicycle speedometer", "an odometer for my bike", "a CO2 monitor for the office",
+                     "a carbon dioxide alarm", "an air quality display"):
+            self.assertIn("sensing", triggered(text), text)
+
 
 @unittest.skipUnless(HAVE_CAD, "needs the CAD extra")
 class TimedLight(unittest.TestCase):
