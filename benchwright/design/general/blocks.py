@@ -314,6 +314,13 @@ def triggered(text: str, title: str | None = None) -> list[str]:
         what = next(g for g in moved.groups() if g)
         out.append("linear_actuator" if re.match(r"doors?|gates?|windows?", what) else "positioner")
     # an FPV build's camera is the FPV camera: a separate camera only when the request asks for photos or a scan
+    # a liquid dispenser (sanitizer, soap, a drink) pumps its dose; a turning wheel is for things that pour as pieces
+    if "rotary_axis" in out and re.search(r"\bsanitiz\w*|\bsoap\b|\blotion\b|\bliquid\b|\bdrinks?\b|\bwater "
+                                          r"dispens|\bjuice\b|\bshampoo\b", t) and \
+            not re.search(r"\bturntable|\brotat\w*|\bspin", t):
+        out.remove("rotary_axis")
+        if "fluid_pump" not in out:
+            out.append("fluid_pump")
     # an "RC car" driven over Bluetooth, WiFi or a phone app: the controller's own radio is the link, not a hobby
     # radio receiver and transmitter
     if "radio_link" in out and re.search(r"\bbluetooth|\bble\b|\bwi-?fi\b|\bphone\b|\bapp\b", t) and \
@@ -321,7 +328,8 @@ def triggered(text: str, title: str | None = None) -> list[str]:
         out.remove("radio_link")
     # a build that works the user's own camera (presses its shutter, turns the subject for its photos) buys none
     if "imaging" in out and re.search(r"\bshutter\b|\bfor (?:\w+ ){0,2}(?:photos|pictures|photography|photo ?shoots?|"
-                                      r"filming|videos?)\b|\bphoto turntable", t) and \
+                                      r"filming|videos?|time ?lapses?)\b|\bphoto turntable|\bcamera (?:slider|dolly|"
+                                      r"mount|rig|holder|stand)\b|\bslider for (?:a |my )?camera", t) and \
             not re.search(r"\bcamera (?:that|which|to) (?:takes?|records?|captures?|watch\w*)|\btakes? (?:a )?(?:photos?|"
                           r"pictures?)\b|\bsecurity camera|\bwebcam|\btime-?lapse camera", t):
         out.remove("imaging")
