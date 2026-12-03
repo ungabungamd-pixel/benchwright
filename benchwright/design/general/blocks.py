@@ -88,6 +88,7 @@ BLOCKS: dict[str, dict] = {
         "title": "sensors", "does": "measures what the request names",
         "parts": [("sensor", "the cheapest sensor that covers the quantity, range and accuracy")],
         "trigger": r"\bsens|measur|monitor|detect|temperature|humidity|pressure|distance|motion|moisture|light level|"
+                   r"speedometer|odometer|\bco2\b|carbon dioxide|air quality|"
                    r"current|(?<!pan )(?<!pan-)(?<!pan/)tilt|vibration|thermometer|hygrometer|barometer|walks? (?:in|by|past)|someone|intruder|"
                    r"obstacles?|soil is dry|when the soil|counts?|visits?|line[- ]follow\w*|follows? (?:a |the )?"
                    r"(?:black )?line\b|\b(?:sound|music)[- ]reactive|(?:with|to) (?:the )?music\b|\bclaps?\b|"
@@ -132,8 +133,9 @@ BLOCKS: dict[str, dict] = {
     "timekeeping": {
         "title": "clock", "does": "keeps the time through a power cut",
         "parts": [("real-time clock", "keeps time on a coin cell")],
-        "trigger": r"\bschedul|times? a day|every day|daily|at \d+ ?(?:am|pm)|clock|alarm clock\b|\btimers?\b|"
-                   r"\b(?:every|each) (?:morning|evening|night|hour)\b"},
+        "trigger": r"\bschedul|times? a day|every day|daily|\b(?:at|from|until|till) \d{1,2}(?::\d\d)? ?(?:am|pm)\b|"
+                   r"clock|alarm clock\b|\btimers?\b|\b(?:every|each) (?:morning|evening|night|hour)\b|"
+                   r"\b(?:sunrise|sunset) (?:timer|alarm)\b|\b\d+ ?hours? (?:a|per) day\b"},
     "storage": {
         "title": "data storage", "does": "stores readings on a memory card",
         "parts": [("microSD module", "writes the readings to a card")],
