@@ -476,9 +476,11 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
     reed = [i for i in P.unused("sensing") if P.rows[i].get("bus") == "GPIO" and re.search(
         r"\breed\b|door (?:contact|sensor)|magnetic (?:door|window|contact|switch)|\bmc-?3[18]\b",
         str(P.rows[i]["device"]), re.I)]
+    doors = []
     for k, i in enumerate(reed):
         P.used.add(i)
         nm, v = ("DOOR", "doorOpen") if len(reed) == 1 else (f"DOOR{k + 1}", f"door{k + 1}Open")
+        doors.append(v)
         glob.append(f"const int {nm} = {P.rows[i]['pin']};   // {_txt(P.rows[i]['device'], 50)}: reed to GND")
         setup.append(f"pinMode({nm}, INPUT_PULLUP);")
         loop += [f"float {v} = digitalRead({nm}) == HIGH;   // the magnet is away: open",
@@ -791,6 +793,12 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             elif block == "relay" and has_temp and re.search(r"fan|cool|air con|\bac\b", switched + spec.request.lower()):
                 glob.append("float SET_C = 26;   // set: the room temperature to keep below")
                 loop.append(f"if (tC > SET_C + 0.5) set{nm}(true); else if (tC < SET_C - 0.5) set{nm}(false);")
+            elif doors and block in ("alert", "haptic"):
+                glob.append(f"const unsigned long OPEN_ALARM_MS = {_open_alarm_s(spec.request) * 1000}UL;   "
+                            "// set: how long the door may stay open before the alarm")
+                loop.append(f"{{ static unsigned long since = 0; bool open = {' || '.join(doors)}; if (!open) since = 0; "
+                            f"else if (!since) since = millis(); set{nm}(open && millis() - since > OPEN_ALARM_MS); }}"
+                            "   // sounds while the door is left open")
             elif pir:
                 loop.append(f"set{nm}(motion > 0);   // on while there is motion")
             elif soil and block == "valve":
@@ -1024,6 +1032,18 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         ["", "void setup() {", "  Serial.begin(115200);", "  Wire.begin();"] + ["  " + x for x in setup] + \
         ["}", "", "void loop() {"] + ["  " + x for x in loop if x] + ["}"]
     return "firmware.ino", "\n".join(body) + "\n"
+
+
+def _open_alarm_s(request: str) -> int:
+    """How long a door may stay open before its alarm sounds: the request's own time ("left open for 2 minutes"),
+    else 5 minutes for a garage door, else 30 s (a fridge or a room door)."""
+    t = request.lower()
+    m = re.search(r"\b(\d+ ?|(?:a|an|one|two|five|ten) )(seconds?|secs?|minutes?|mins?)\b", t)
+    if m:
+        w = m.group(1).strip()
+        n = {"a": 1, "an": 1, "one": 1, "two": 2, "five": 5, "ten": 10}.get(w) or int(w)
+        return n * (60 if m.group(2).startswith("m") else 1)
+    return 300 if "garage" in t else 30
 
 
 def _light_hours(request: str, grow: bool) -> tuple[int, int]:
