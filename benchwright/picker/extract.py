@@ -332,6 +332,12 @@ WORDS: dict[str, dict[str, str]] = {
                  "distance": r"distance|ranging|rangefinder|time[- ]of[- ]flight|\btof\b|ultrasonic",
                  "motion": r"\bpir\b|motion", "light": r"\blight\b|lux|ambient", "soil_moisture": r"soil|moisture",
                  "gas": r"\bgas\b|\bco2\b|air quality", "current": r"current sensor",
+                 # true CO2 needs an NDIR or photoacoustic cell; an MQ-135 "air quality" sensor only estimates it
+                 "co2": r"\bscd[34]\d\b|\bmh-?z1[49]\w*|\bsenseair\b|\bndir\b|\bs8\s*lp\b|\bstcc4\b|carbon dioxide sensor",
+                 "speed": r"\bhall[- ]?(?:effect)?\s*(?:sensor|switch|module)|\ba3144\b|\bah3144\b|\bus5881\b|"
+                          r"\breed\s*switch|\btachometer\b|\bspeed\s*sensor",
+                 "contact": r"\breed\s*(?:switch|sensor|contact)|magnetic\s*(?:door|window|contact|reed)\w*|"
+                            r"\bdoor\s*(?:window\s*)?(?:sensor|contact|switch)|\bmc-?38\b",
                  "sound": r"\bsound\s*(?:sensor|detect\w*|module)|microphone|\bmic\b|max4466|max9814|ky-?0?38|"
                           r"inmp441",
                  "color": r"colou?r\s*(?:sensor|recogni\w*|detect\w*)|tcs34725|tcs3200|tcs230|\brgb\s*sensor",
@@ -404,7 +410,8 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            r"\bswitch(?:es)?\b|\bencoder\b", "joystick": r"\bjoy-?sticks?\b|\bthumb-?sticks?\b|\bky-?023\b",
            "buzzer": r"\bbuzzers?\b|\bpiezo\b|\bspeaker\b",
            "controller": r"\besp32|\besp8266|\barduino\b|\bnano\b|\buno\b|\bpico\b|\brp2040\b|\bdevkit|\bmicrocontroller|"
-           r"\bxiao\b|\bdevelopment\s*board|\bstm32", "sbc": r"raspberry\s*pi|\bsingle[- ]board\s*computer",
+           r"\bxiao\b|\bdevelopment\s*board|\bstm32|\bpro\s*micro\b|\batmega32u4\b|\bleonardo\b|\bteensy\b|"
+           r"\bqt\s*py\b", "sbc": r"raspberry\s*pi|\bsingle[- ]board\s*computer",
            "supply": r"power\s*supply|power\s*adapter|wall\s*(?:charger|adapter|plug)|\bac\s*adapter|\bpsu\b|"
            r"usb\s*(?:power\s*)?(?:charger|adapter)", "regulator": r"\bregulators?\b|\bbuck\b|\bboost\b|step[- ]?(?:down|up)|"
            r"\bdc-?dc\b|converter", "bearing": r"\bbearings?\b|lazy\s*susan", "pulley": r"\bpulleys?\b",

@@ -540,6 +540,30 @@
    "price": 9.49,
    "shop": "Shelf C",
    "description": "Output: 12V DC 3A. Plug: 5.5 x 2.1 mm barrel."
+  },
+  {
+   "title": "6V 2W Mini Solar Panel Polycrystalline Waterproof 2 pcs",
+   "price": 8.99,
+   "shop": "Shelf A",
+   "description": "Power: 2W. Voltage: 6V. Current: 330mA. Size 136 x 110 mm."
+  },
+  {
+   "title": "SCD40 CO2 Sensor Module NDIR Photoacoustic I2C",
+   "price": 34.95,
+   "shop": "Shelf B",
+   "description": "Measures CO2 400-2000 ppm (photoacoustic NDIR), temperature and humidity. Supply voltage 2.4-5.5V. Interface: I2C."
+  },
+  {
+   "title": "A3144 Hall Effect Sensor Module Digital Output 5 pcs",
+   "price": 5.99,
+   "shop": "Shelf C",
+   "description": "Hall effect switch: digital output low near a magnet. Operating voltage 3.3-5V."
+  },
+  {
+   "title": "Pro Micro ATmega32U4 5V 16MHz Board with USB-C",
+   "price": 8.49,
+   "shop": "Shelf C",
+   "description": "ATmega32U4 with native USB: acts as a USB keyboard or mouse (HID). 18 GPIO, 9 analog inputs. Operating voltage 5V. USB-C. Size 33 x 18 mm."
   }
  ]
 }

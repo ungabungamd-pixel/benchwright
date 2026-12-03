@@ -91,6 +91,21 @@ class WallWordsTest(unittest.TestCase):
         self.assertFalse(on("a robot that turns when it hits a wall"))
 
 
+class MeasureWordsTest(unittest.TestCase):
+    def test_co2_and_speed(self):
+        import re
+        from benchwright.design.general.select import MEASURES
+        hit = lambda t: {k for k, rx in MEASURES.items() if re.search(rx, t)}
+        self.assertIn("co2", hit("a co2 monitor for my office"))
+        self.assertIn("speed", hit("a bicycle speedometer"))
+        self.assertIn("contact", hit("an alarm when the fridge door is left open"))
+        self.assertNotIn("contact", hit("a chicken coop door that opens at sunrise"))   # that door is moved
+        from benchwright.picker import extract as X
+        from benchwright.picker.model import Listing
+        sp = X.read(Listing(shop="", url="", title="SCD40 CO2 Sensor Module NDIR I2C"))
+        self.assertIn("co2", sp["measures"].v)
+
+
 class RailTest(unittest.TestCase):
     def test_a_part_runs_on_a_rail_its_range_takes(self):
         from benchwright.design.general.select import logic_rail
@@ -430,6 +445,23 @@ class GeneralRunTest(_ShelfCase):
             self.assertIn("grow light", {b.ref for b in d.bom})
             self.assertIn("timekeeping", {x["block"] for x in _subs(d)})
             self.assertTrue(d.numbers["verification"]["verified"])
+
+    def test_a_solar_build_gets_a_panel_for_a_days_use(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a solar powered WiFi weather station that logs temperature every 10 minutes", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "power")
+            self.assertGreater(n["solar_w_need"], 0)
+            self.assertIn("solar panel", {b.ref for b in d.bom})
+            self.assertTrue({r["id"]: r for r in d.numbers["requirements"]}["REQ-SOLAR"]["ok"])
+
+    def test_a_macro_pad_types_through_native_usb(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a macro pad with 6 buttons", tmp)
+            parts = {b.ref: b.name for b in d.bom}
+            self.assertIn("Pro Micro", parts["controller board"])       # an ATmega328 Nano cannot be a keyboard
+            self.assertNotIn("USB supply", parts)                        # the computer powers it
+            buttons = [r for r in d.numbers["pins"]["pins"] if r["block"] == "user_input"]
+            self.assertEqual(len(buttons), 6)                            # "6 buttons": one pin each
 
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:
