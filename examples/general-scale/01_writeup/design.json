@@ -366,24 +366,32 @@
     "color": "#2d9cdb",
     "pos": [
      0,
-     -136.4,
+     -158.1,
      0
     ],
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     58.0,
-     38.0,
-     24.0
+     90.6,
+     81.4,
+     29.0
     ],
     "outer_mm": [
-     62.8,
-     42.8,
-     26.4
+     95.4,
+     86.2,
+     31.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
+     {
+      "what": "USB",
+      "face": "front",
+      "size_mm": [
+       14,
+       9
+      ]
+     },
      {
       "what": "cable: Electronic Balance Weighing Load Cell Sensor 5Kg (Everything Pi (Shop))",
       "face": "front",
@@ -398,14 +406,14 @@
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
     "step_file": "runs\\rebuild\\out-general-scale\\cad\\enclosure_box.step",
     "stl_file": "runs\\rebuild\\out-general-scale\\cad\\enclosure_box.stl",
-    "volume_cm3": 22.01,
-    "mass_g": 27.1,
-    "price_each": 0.65,
+    "volume_cm3": 48.46,
+    "mass_g": 60.1,
+    "price_each": 1.44,
     "infill": 0.25,
     "bbox_mm": [
-     62.8,
-     42.8,
-     26.4
+     95.4,
+     86.2,
+     31.4
     ],
     "wall_measured_mm": 2.0
    },
@@ -419,8 +427,8 @@
     "color": "#56ccf2",
     "pos": [
      0,
-     -136.4,
-     26.4
+     -158.1,
+     31.4
     ],
     "rot": 0.0,
     "kind": "print",
@@ -428,16 +436,16 @@
     "screw_clearance_mm": 3.4,
     "step_file": "runs\\rebuild\\out-general-scale\\cad\\enclosure_lid.step",
     "stl_file": "runs\\rebuild\\out-general-scale\\cad\\enclosure_lid.stl",
-    "volume_cm3": 6.97,
-    "mass_g": 8.6,
-    "price_each": 0.21,
+    "volume_cm3": 20.4,
+    "mass_g": 25.3,
+    "price_each": 0.61,
     "infill": 0.25,
     "bbox_mm": [
-     62.8,
-     42.8,
+     95.4,
+     86.2,
      5.4
     ],
-    "wall_measured_mm": 2.0
+    "wall_measured_mm": 2.4
    },
    {
     "name": "scale_base",
@@ -838,25 +846,25 @@
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PLA, 27 g)",
+   "name": "printed enclosure box (PLA, 60 g)",
    "qty": 1,
-   "unit_price": 0.65,
-   "mass_g": 27.1,
+   "unit_price": 1.44,
+   "mass_g": 60.1,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.65
+   "total": 1.44
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PLA, 9 g)",
+   "name": "printed enclosure lid (PLA, 25 g)",
    "qty": 1,
-   "unit_price": 0.21,
-   "mass_g": 8.6,
+   "unit_price": 0.61,
+   "mass_g": 25.3,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.21
+   "total": 0.61
   },
   {
    "ref": "scale_base",
@@ -925,7 +933,7 @@
    "total": 1.95
   }
  ],
- "cost_usd": 37.59,
+ "cost_usd": 38.78,
  "checks": [
   {
    "id": "SEL-WEIGH-RES",
@@ -990,7 +998,7 @@
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 95.4 x 86.2 x 31.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1020,7 +1028,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 95.4 x 86.2 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -1040,7 +1048,7 @@
   {
    "id": "REV-WALL-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: thinnest measured wall 2.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
+   "message": "printed enclosure lid: thinnest measured wall 2.40 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths)",
    "stage": "review",
    "severity": "info",
    "value": null,
