@@ -1265,11 +1265,19 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         # Bluetooth: the same commands from a phone's Bluetooth serial terminal app (classic Bluetooth: an ESP32's
         # WROOM/WROVER chip; the S3 and C3 have BLE only)
         if spec.has("bluetooth") and esp32 and not re.search(r"esp32-?[sc]\d", board):
+            # anyone in range can pair, so, like the web page, every command carries a token only the owner knows:
+            # "TOKEN NAME value" (e.g. "change-me DRIVE 150 150")
             inc.append("BluetoothSerial.h")
-            glob.append("BluetoothSerial SerialBT;")
+            glob += ["BluetoothSerial SerialBT;",
+                     'const String BT_TOKEN = "change-me";   // set: a word only you know; every Bluetooth command '
+                     'starts with it']
+            funcs.append("void btCommand(String c) {   // only a command that starts with the token drives an output\n"
+                         "  c.trim();\n"
+                         '  if (!c.startsWith(BT_TOKEN + " ")) { SerialBT.println("wrong token"); return; }\n'
+                         "  command(c.substring(BT_TOKEN.length() + 1));\n}")
             setup.append('SerialBT.begin("Benchwright");   // set: the name the phone sees when it pairs')
-            loop.insert(1, "if (SerialBT.available()) command(SerialBT.readStringUntil('\\n'));   // from a paired "
-                           "phone's Bluetooth terminal")
+            loop.insert(1, "if (SerialBT.available()) btCommand(SerialBT.readStringUntil('\\n'));   // from a paired "
+                           "phone's Bluetooth terminal, token first")
     if serve:
         inc += ["WiFi.h", "WebServer.h"]
         glob += ['const char* SSID = "your-network";   // set', 'const char* PASS = "your-password";  // set',
