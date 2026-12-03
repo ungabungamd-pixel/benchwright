@@ -1229,6 +1229,21 @@ def size_illumination(ctx: Ctx, sub: dict) -> None:
 
 def size_user_input(ctx: Ctx, sub: dict) -> None:
     t = ctx.spec.request.lower()
+    if re.search(r"\bjoy-?sticks?\b|\bthumb-?sticks?\b", t):
+        # a two-axis analog stick with a push switch (KY-023 class): two analog pins and one digital
+        p = size_simple(ctx, sub, "joystick", "analog joystick module 2 axis", "input", None,
+                        "two-axis stick to steer it, with a push switch", inside=False,
+                        alt=["ky-023 joystick module", "dual axis xy joystick module"],
+                        reqs=[LV.words_req("product", ["joystick"], "a two-axis analog stick")])
+        if p:
+            sub["params"]["qty"] = 1
+            sub["numbers"]["joystick"] = True
+            for axis in ("X", "Y"):
+                sub["pins"].append({"type": "adc", "n": 1, "device": f"{p['name']} {axis}", "logic_v": 3.3})
+            sub["pins"].append({"type": "gpio", "n": 1, "device": f"{p['name']} button", "logic_v": 3.3})
+            if sub["loads"]:
+                sub["loads"][-1].update({"active_ma": 1, "sleep_ua": 0})
+        return
     n = sub["params"].get("buttons") or (1 if re.search(r"scale|weigh|tare", t) else 2)
     sub["params"]["qty"] = n
     p = size_simple(ctx, sub, "buttons", "tactile push button switch 12mm", "input",

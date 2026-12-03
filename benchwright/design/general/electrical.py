@@ -329,11 +329,19 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
     wifi = (spec.has("wifi") or spec.has("app")) and esp32
     serve = wifi and not interval              # a page on the network to drive it from a phone
     # buttons: each feature below takes the ones it needs, in order
-    btn_pins = P.of("user_input")
+    btn_pins = P.of("user_input", bus="GPIO")                 # push buttons, and a joystick's push switch
     for i, bp in enumerate(btn_pins):
         glob.append(f"const int BTN{i + 1} = {bp};")
         setup.append(f"pinMode(BTN{i + 1}, INPUT_PULLUP);")
     free_btn = list(range(1, len(btn_pins) + 1))
+    # a joystick's two analog axes: read centred, with a dead zone, so a stick at rest moves nothing
+    joy = P.of("user_input", bus="ADC")
+    if len(joy) >= 2:
+        mid = 2048 if esp32 else 512                          # half the ADC's range (12-bit ESP32, 10-bit Arduino)
+        glob += [f"const int JOY_X = {joy[0]}, JOY_Y = {joy[1]};",
+                 f"const int JOY_MID = {mid}, JOY_DEAD = {mid // 6};   // set: the dead zone round the centre"]
+        loop += ["int jx = analogRead(JOY_X) - JOY_MID, jy = analogRead(JOY_Y) - JOY_MID;   // -mid to +mid",
+                 "if (abs(jx) < JOY_DEAD) jx = 0;", "if (abs(jy) < JOY_DEAD) jy = 0;"]
 
     def take(k: int) -> list[int]:
         if len(free_btn) < k:
@@ -620,7 +628,15 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                   "  analogWrite(IN3, right > 0 ? right : 0); analogWrite(IN4, right < 0 ? -right : 0);", "}"]
         setup += ["pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);"]
         line = [r for r in P.rows if r.get("block") == "sensing" and re.search(r"reflectance|line", r["device"], re.I)]
-        if line:
+        if len(joy) >= 2:
+            # the stick drives it: up-down is speed, left-right turns (each side gets the speed plus or minus the turn)
+            loop += ["{ int sp = map(jy, -JOY_MID, JOY_MID, -255, 255), tu = map(jx, -JOY_MID, JOY_MID, -255, 255);",
+                     "  drive(constrain(sp + tu, -255, 255), constrain(sp - tu, -255, 255)); }   // the stick drives it"]
+            bb = take(1)
+            if bb:
+                loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) drive(0, 0);   // press the stick: stop")
+            joy = []
+        elif line:
             P.dev(r"reflectance|line")
             glob.append(f"const int LINE = {line[0]['pin']};")
             setup.append("pinMode(LINE, INPUT);")
@@ -782,7 +798,20 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                 loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ moveGRIP(0, GRIP_DEG[0] > 90 ? 30 : 150); "
                             "delay(300); }   // close or open the jaws")
         else:
-            for i in range(n):
+            steered = 0
+            if len(joy) >= 2:
+                # the stick steers the first two: left-right turns the first, up-down the second, 2 degrees a pass
+                for i, axis in enumerate(("jx", "jy")[:n]):
+                    loop.append(f"if ({axis} != 0) move{base}({i}, {base}_DEG[{i}] + ({axis} > 0 ? 2 : -2));"
+                                f"   // stick {'left-right' if axis == 'jx' else 'up-down'} steers {base.lower()} {i + 1}")
+                loop.append("if (jx != 0 || jy != 0) delay(20);   // about 100 degrees a second while held")
+                steered = min(2, n)
+                bb = take(1)                                  # the stick's push switch: back to the middle
+                if bb:
+                    loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ for (int i = 0; i < {steered}; i++) "
+                                f"move{base}(i, 90); delay(200); }}   // press the stick: centre")
+                joy = []                                      # one stick steers one set of servos
+            for i in range(steered, n):
                 bb = take(1)
                 if bb:
                     loop.append(f"if (digitalRead(BTN{bb[0]}) == LOW) {{ move{base}({i}, {base}_DEG[{i}] >= 180 ? 0 : "
