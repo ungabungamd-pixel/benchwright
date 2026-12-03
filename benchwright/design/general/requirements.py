@@ -6,7 +6,30 @@ measure fails ("not measured"); it is never passed by default.
 """
 from __future__ import annotations
 
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
 from .spec import FLAGS
+
+
+@lru_cache(maxsize=1)
+def _scope() -> list[dict]:
+    p = Path(__file__).resolve().parents[2] / "rules" / "scope.json"
+    return json.loads(p.read_text(encoding="utf-8"))["beyond"]
+
+
+def beyond_scope(request: str) -> list[dict]:
+    """The functions the request names that no building block designs (rules/scope.json), each with the words that
+    name it."""
+    t = request.lower()
+    out = []
+    for r in _scope():
+        m = re.search(r["words"], t)
+        if m and not (r.get("unless") and re.search(r["unless"], t)):
+            out.append(dict(r, matched=m.group(0)))
+    return out
 
 
 def _sub(subs, block):
@@ -50,6 +73,12 @@ def evaluate(design, subs: list[dict], info: dict) -> list[dict]:
             got = a.get("payload_kg") if a.get("all_joints_sized") else None
             by = (f"every joint's servo holds it straight out at {a.get('reach_mm')} mm (shoulder needs "
                   f"{a.get('shoulder_torque_need_ncm')} N*cm with the safety factor)")
+        elif k == "load_kg" and N.get("positioner", {}).get("load_kg") is not None:
+            p = N["positioner"]
+            sized = p.get("servo_found") and abs(p["load_kg"] - want) < 1e-6
+            got = want if sized else None
+            by = (f"each servo holds {p['load_kg']:g} kg at {p.get('arm_mm', 0):g} mm: "
+                  f"{p.get('servo_torque_need_ncm')} N*cm with the safety factor at 5 V")
         elif k == "reach_mm":
             got, by = N.get("arm", {}).get("reach_mm"), "the arm's links from the shoulder to the gripper tip"
         elif k == "load_kg":
@@ -121,8 +150,13 @@ def evaluate(design, subs: list[dict], info: dict) -> list[dict]:
         rows.append(row)
     for f in spec.flags:
         ok, by = _flag(f, design, subs, info)
-        rows.append({"id": f"REQ-{f.upper()}", "label": f"Feature: {f}", "words": f, "rule": "present",
-                     "measured": "yes" if ok else "no", "unit": "", "by": by, "ok": ok, "source": "rules"})
+        rows.append({"id": f"REQ-{f.upper().replace('_', '-')}", "label": f"Feature: {f.replace('_', '-')}",
+                     "words": f, "rule": "present", "measured": "yes" if ok else "no", "unit": "", "by": by, "ok": ok,
+                     "source": "rules"})
+    for r in beyond_scope(spec.request):
+        rows.append({"id": f"REQ-SCOPE-{r['id']}", "label": f"Does it: {r['what']}", "words": r["matched"],
+                     "rule": "a building block that designs it", "measured": "no block", "unit": "",
+                     "by": r["why"], "ok": False, "source": "rules/scope.json"})
     for s in subs:
         if s["block"] in ("enclosure", "fixings", "power", "controller", "ammo"):
             continue
@@ -180,4 +214,12 @@ def _flag(f, design, subs, info):
         return bool(sp.get("wifi") or sp.get("ble")), "radio for a phone"
     if f == "solar":
         return any("solar" in p["name"].lower() for p in parts), "solar panel"
+    if f == "usb_c":
+        port = str(sp.get("usb") or "").lower()
+        named = next((p["name"] for p in parts if re.search(r"\busb[- ]?c\b|type[- ]?c\b", p["name"], re.I)), None)
+        if port == "usb-c":
+            return True, f"controller {ctrl.get('name', '-')} takes power on its USB-C port"
+        if named:
+            return True, f"{named} has the USB-C input"
+        return False, f"the power input is {port or 'not stated'}, not USB-C"
     return False, "not measured"
