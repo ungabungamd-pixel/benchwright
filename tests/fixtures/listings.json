@@ -578,6 +578,24 @@
    "description": "Magnetic reed contact for doors and windows. Two wires, closed when the magnet is near. Size 27 x 14 x 8 mm. Rated 100V 0.5A."
   },
   {
+   "title": "KY-008 Laser Transmitter Module 650nm Red Dot Laser Diode 5V 10 pcs",
+   "price": 6.99,
+   "shop": "Shelf A",
+   "description": "650 nm red laser diode module, 5 mW, operating voltage 5V, current 30mA. Board 18 x 15 mm."
+  },
+  {
+   "title": "Passive Buzzer Module Low Level Trigger 5 pcs",
+   "price": 5.49,
+   "shop": "Shelf B",
+   "description": "Passive piezo buzzer: plays the frequency of the square wave it is driven with. Voltage 3.3-5V."
+  },
+  {
+   "title": "6000ZZ Ball Bearing 10x26x8mm Double Shielded 10 pcs",
+   "price": 8.99,
+   "shop": "Shelf C",
+   "description": "Bore 10mm, OD 26mm, width 8mm. Basic static load rating: 1960 N. Dynamic load rating 4550 N."
+  },
+  {
    "title": "12V 50W Submersible Aquarium Heater for Fish Tank",
    "price": 15.99,
    "shop": "Shelf B",

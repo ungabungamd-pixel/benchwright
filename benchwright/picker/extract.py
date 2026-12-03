@@ -411,6 +411,8 @@ PRODUCT = {"charger": r"\bcharger\b", "adapter": r"\badapter|expansion|breakout\
            r"\btft\b|7[- ]?segment|\btm1637\b", "led": r"\bleds?\b|neopixel|ws2812|\bstrip\b", "button": r"\bbuttons?\b|"
            r"\bswitch(?:es)?\b|\bencoder\b", "joystick": r"\bjoy-?sticks?\b|\bthumb-?sticks?\b|\bky-?023\b",
            "rfid": r"\brfid\b|\bnfc\b|\bm?fr?c-?522\b|\bpn532\b|\brdm6300\b",
+           "laser": r"\blaser (?:diode |dot |head |transmitter |emitter |sensor )?(?:module|diode|emitter|transmitter|"
+                    r"head)s?\b|\bky-?008\b|\b650 ?nm\b.*\blaser\b|\blaser\b.*\b650 ?nm\b",
            "buzzer": r"\bbuzzers?\b|\bpiezo\b|\bspeaker\b",
            "controller": r"\besp32|\besp8266|\barduino\b|\bnano\b|\buno\b|\bpico\b|\brp2040\b|\bdevkit|\bmicrocontroller|"
            r"\bxiao\b|\bdevelopment\s*board|\bstm32|\bpro\s*micro\b|\batmega32u4\b|\bleonardo\b|\bteensy\b|"
