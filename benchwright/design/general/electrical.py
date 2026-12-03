@@ -655,6 +655,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         loop.append("float loud = loudness();")
         show.append(("loud", "p-p"))
     has_temp = any(v == "tC" for v, _ in show)
+    digital_in: list[str] = []
     # any other sensor pin: read it and print it, so every wired sensor reports
     for k, i in enumerate(P.unused("sensing")):
         r = P.rows[i]
@@ -682,6 +683,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         else:
             setup.append(f"pinMode(IN{k + 1}_PIN, INPUT);")
             loop.append(f"float {v} = digitalRead(IN{k + 1}_PIN);")
+            digital_in.append(v)           # an on-off input: an IR beam or obstacle board reads LOW when blocked
         show.append((v, "raw"))
     # ---- display
     dk, disp = _display_kind(devs)
@@ -732,6 +734,15 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             loop.append("  if (s > DRY) runPump(i, WATER_MS);")
             loop.append("}")
             loop.append("delay(60000);   // let the water soak in for a minute before reading again")
+        elif _event(show, digital_in, spec.request) and re.search(
+                r"\bdispens\w*|\bsanitiz\w*|\bsoap\b|\bhands?\b|\btouch-?less\b|\bwav\w*", spec.request.lower()):
+            # a touchless dispenser: one dose each time a hand comes under the nozzle
+            cond, decl = _event(show, digital_in, spec.request)
+            if decl:
+                _declare(glob, decl.replace("NEAR_MM = 300", "NEAR_MM = 120"))
+            glob.append("const unsigned long DOSE_MS = 400;   // set: how long the pump runs for one dose")
+            loop.append(f"{{ static bool was = false; bool now = {cond}; if (now && !was) runPump(0, DOSE_MS); "
+                        "was = now; }   // a hand under the nozzle: one dose")
         else:
             pb = take(len(pumps)) or take(1)
             if len(pb) == len(pumps):
@@ -866,12 +877,22 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         glob.append(f"const long STEPS_PER_REV = {int(float(steps) * (2 if stepper == 'half4' else 1))};"
                     "   // half steps on a 28BYJ-48")
         t = spec.request.lower()
-        if re.search(r"\bfeed\w*|\bdispens\w*|\bpills?\b|\btreats?\b|\bkibble\b", t):
+        if re.search(r"\bfeed\w*|\bdispens\w*|\bpills?\b|\btreats?\b|\bkibble\b|\bvend\w*|\bcandy\b|\bgumballs?\b|"
+                     r"\bsweets?\b", t):
             # a feeder's wheel of compartments: one compartment's turn drops one portion
             glob.append("const int PORTIONS = 8;   // set: the compartments round the wheel")
             funcs.append("void feed() { motor.move(STEPS_PER_REV / PORTIONS); motor.runToPosition(); "
                          "Serial.println(\"fed\"); }   // one portion")
-            if clock:
+            ev = _event(show, digital_in, t)
+            if ev and re.search(r"\bwhen (?:you|someone|a hand|i|it sees)\b|\bwav\w*|\bhands?\b|\bcoins?\b|\bslot\b|"
+                                r"\bvend\w*", t):
+                # it gives one when something arrives: a coin through the slot, a hand waved in front of it
+                cond, decl = ev
+                if decl:
+                    _declare(glob, decl)
+                loop.append(f"{{ static bool was = false; bool now = {cond}; if (now && !was) feed(); was = now; }}"
+                            "   // one portion each time")
+            elif clock:
                 hrs = _feed_hours(t)
                 glob.append(f"const int FEED_H[] = {{{', '.join(str(h) for h in hrs)}}};   // set: the hours it feeds")
                 loop.append("{ static int last = -1; DateTime now = rtc.now(); if (now.hour() != last) { for (int i = 0; "
@@ -906,6 +927,11 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         travel = by["linear_axis"]["numbers"].get("travel_mm", 500)
         spm = by["linear_axis"]["numbers"].get("steps_per_mm") or 1 / by["linear_axis"]["numbers"]["resolution_mm"]
         glob.append(f"const long TRAVEL_STEPS = {int(travel * spm)};   // {travel:g} mm at {spm:g} steps per mm")
+        if re.search(r"\btime ?-?lapses?\b|\bhyperlapses?\b", spec.request.lower()):
+            # a time lapse: the whole travel in one slow, steady move, so every frame steps the view the same
+            glob.append("const float LAPSE_MIN = 30;   // set: how many minutes one pass along the rail takes")
+            setup += ["motor.setMaxSpeed(TRAVEL_STEPS / (LAPSE_MIN * 60.0));   // steps a second",
+                      "motor.setAcceleration(1000);"]
         go = take(1)
         if go:
             loop += [f"if (digitalRead(BTN{go[0]}) == LOW) {{ motor.moveTo(motor.currentPosition() == 0 ? TRAVEL_STEPS"
@@ -1210,6 +1236,40 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                     "    if (!up && gs > STEP_G && millis() - lastStep > 300) { steps++; lastStep = millis(); up = true; }\n"
                     "    if (gs < 1.05) up = false; }   // one count per jolt")
         show[:] = [("steps", "steps")] + [s for s in show if s[0] not in ("rate", "pitch")]
+    # ---- a counter (visits, coins, people) or a seat that is taken: what arrives, counted or followed in and out
+    rq = spec.request.lower()
+    ev = _event(show, digital_in, spec.request)
+    occupancy = bool(re.search(r"\boccupan\w*|\bsits? down\b|\bsitting\b|\bseated\b|\bat (?:my|the) desk\b", rq))
+    counting = bool(re.search(r"\bcounts?\b|\bcounter\b|\bhow many\b|\btally\b|\bvisits?\b", rq)) and not steps
+    event_log = None
+    fast_count = False
+    if ev and (occupancy or counting):
+        cond, decl = ev
+        if decl:
+            _declare(glob, decl)
+        logs = "storage" in by and P.has("CS", block="storage")
+        if occupancy:
+            glob += ["bool occupied = false;",
+                     "const unsigned long SETTLE_MS = 3000;   // set: how long a change must last to count"]
+            loop.append(f"{{ static unsigned long since = 0; bool there = {cond};\n"
+                        f"    if (there != occupied) {{ if (!since) since = millis(); if (millis() - since > SETTLE_MS) "
+                        f"{{ occupied = there; since = 0; Serial.println(occupied ? \"sat down\" : \"got up\");"
+                        + (" logEvent(occupied ? \"sat down\" : \"got up\");" if logs else "")
+                        + " } } else since = 0; }")
+            show[:] = [("occupied", "(1 = someone there)")] + show
+            event_log = "occupancy"
+        else:
+            gap = 5000 if re.search(r"\bvisits?\b|\bbirds?\b|\bpeople\b|\bvisitors?\b", rq) else \
+                40 if re.search(r"\bcoins?\b", rq) else 300
+            fast_count = gap < 200
+            glob += ["long count = 0;", f"const unsigned long GAP_MS = {gap};   // set: two arrivals closer than this "
+                                        "are one"]
+            loop.append(f"{{ static bool was = false; static unsigned long last = 0; bool now = {cond};\n"
+                        "    if (now && !was && millis() - last > GAP_MS) { count++; last = millis(); "
+                        'Serial.print("count "); Serial.println(count);'
+                        + (' logEvent("arrival");' if logs else "") + " }\n    was = now; }")
+            show[:] = [("count", "")] + show
+            event_log = "count"
     # ---- show every reading
     if show:
         loop.append("// print every reading, then show it")
@@ -1237,7 +1297,7 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
         clock = has("ds3231") and any("rtc" in g for g in glob)
         glob += [f"const int SD_CS = {cs};", 'const char* LOG_FILE = "/log.csv";']
         cards = "card_reader" in by and P.has("CS", block="card_reader")
-        cols = "time,card,known" if cards else ",".join(["time"] + [v for v, _ in show])
+        cols = "time,card,known" if cards else "time,event" if event_log else ",".join(["time"] + [v for v, _ in show])
         setup += ["if (!SD.begin(SD_CS)) Serial.println(\"SD card not found\");",
                   "else if (!SD.exists(LOG_FILE)) { File f = SD.open(LOG_FILE, FILE_WRITE); "
                   f"if (f) {{ f.println(\"{cols}\"); f.close(); }} }}   // a header row on a new card"]
@@ -1248,6 +1308,10 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                          "  File f = SD.open(LOG_FILE, FILE_WRITE);\n"
                          "  if (f) { " + stamp + " f.print(','); f.print(id); f.print(','); f.println(known ? 1 : 0); "
                          "f.close(); }\n}")
+        elif event_log:                                    # one line per event (a seat taken, an arrival counted)
+            funcs.append("void logEvent(const char* what) {   // time is " + when + "\n"
+                         "  File f = SD.open(LOG_FILE, FILE_WRITE);\n"
+                         "  if (f) { " + stamp + " f.print(','); f.println(what); f.close(); }\n}")
         else:
             line = " ".join([f"f.print(','); f.print({v}{', 6' if v in ('lat', 'lon') else ''});" for v, _ in show])
             loop.append("{ File f = SD.open(LOG_FILE, FILE_WRITE); if (f) { " + stamp + " " + line +
@@ -1318,8 +1382,8 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
                  "esp_deep_sleep_start();"]
     elif interval:
         loop.append(f"delay({int(interval * 1000)}UL);")
-    elif steps:
-        loop.append("delay(20);")      # 50 readings a second: a step's jolt lasts a tenth of a second
+    elif steps or fast_count:
+        loop.append("delay(20);")      # 50 readings a second: a step's jolt, or a coin, lasts a tenth of a second
     elif show and not stepper and not any(v == "loud" for v, _ in show):
         loop.append("delay(200);")     # a sound reading paces itself (its 30 ms window)
     head = ["// Benchwright firmware starting point for: " + _txt(spec.request),
@@ -1356,6 +1420,31 @@ def _hid(request: str, board: str) -> bool:
         rx = None
     rx = rx or r"pro ?micro|atmega ?32u4|leonardo|teensy|qt ?py|rp2040|\bpico\b|esp32-?s[23]|uno r4|nano r4|minima"
     return bool(re.search(rx, board, re.I))
+
+
+def _declare(glob: list[str], decl: str) -> None:
+    """Add a 'const ... NAME = ...' line unless NAME is declared already (two behaviours sharing one threshold)."""
+    m = re.match(r"const \w+ (\w+) =", decl)
+    if decl and not (m and any(re.match(rf"const \w+ {m.group(1)} =", g) for g in glob)):
+        glob.append(decl)
+
+
+def _event(show: list, digital_in: list[str], request: str) -> tuple[str, str] | None:
+    """What 'something arrived' reads as in this build, as a C++ condition, and the set value it needs: a PIR's
+    motion, a door contact opening, an IR beam or obstacle board blocked (LOW), or a distance under a threshold."""
+    vs = {v for v, _ in show}
+    t = request.lower()
+    if "motion" in vs:
+        return "motion > 0", ""
+    if "doorOpen" in vs:
+        return "doorOpen > 0", ""
+    if digital_in:
+        return f"{digital_in[0]} == LOW", ""
+    if "mm" in vs:
+        near = 700 if re.search(r"\bsit|\bseat|\bchair|\bdesk|\boccup", t) else \
+            60 if re.search(r"\bcoins?\b|\bslot\b", t) else 300
+        return "mm > 0 && mm < NEAR_MM", f"const int NEAR_MM = {near};   // set: closer than this is 'there'"
+    return None
 
 
 def _feed_hours(request: str) -> list[int]:

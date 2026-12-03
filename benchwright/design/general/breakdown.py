@@ -66,6 +66,8 @@ def apply_implications(spec, items: list[dict]) -> list[dict]:
                 continue
             if r.get("words") and not re.search(r["words"], text):
                 continue
+            if r.get("unless_words") and re.search(r["unless_words"], text):
+                continue                       # words that make it another thing (a soap dispenser pumps)
             if any(not spec.has(f) for f in r.get("flags", [])) or any(spec.has(f) for f in r.get("flags_absent", [])):
                 continue
             if r.get("measures") == ["temperature"] and not _measures_temperature(items, text):
