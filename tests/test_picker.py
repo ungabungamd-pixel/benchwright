@@ -216,6 +216,18 @@ class Choice(Isolated):
         pk = Picker([Stub("Stub", res)], Cache(Path(tempfile.mkdtemp()), "live")).pick(rail)
         self.assertIsNone(pk.listing)
 
+    def test_a_package_size_is_not_the_part_size(self):
+        """A pack's 'Item dimensions' and any 'Package Dimensions' are the box it ships in: an enclosure drawn round
+        them came out 272 mm wide for a pen plotter. A size that names one board stays."""
+        R = lambda t, f: X.read(Listing(shop="", url="", title=t, fields=f))
+        self.assertNotIn("dims_mm", R("5-Pack A4988 Stepper Motor Driver Module with Heat Sink",
+                                      {"Overview: Item dimensions L x W x H": "3.7 x 3 x 1.1 inches"}))
+        self.assertNotIn("dims_mm", R("10 Pack DC Power Jack Panel Mount Connector",
+                                      {"Product information: Package Dimensions": "5.79 x 4.02 x 0.47 inches"}))
+        self.assertEqual(R("5-Pack A4988 Driver", {"Description": "Board size: 20 x 15 mm"})["dims_mm"].v,
+                         [20.0, 15.0, None])
+        self.assertEqual(R("5-Pack A4988 Driver", {})["pack_qty"].v, 5.0)
+
     def test_the_option_sold_decides_the_variant(self):
         """A shop's variant page lists every size but sells one: the option it sells is the capacity bought, and a
         spec listed once per size (the weight) follows it."""
