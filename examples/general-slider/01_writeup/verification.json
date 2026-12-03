@@ -208,7 +208,7 @@
     {
      "ok": false,
      "severity": "warn",
-     "detail": "controller board: its listing states no sleep ua; 150 was taken (see the assumptions)",
+     "detail": "controller board: its listing states no sleep ua; 6000 was taken (see the assumptions)",
      "source": "listing",
      "part": "UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Shop))"
     }
