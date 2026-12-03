@@ -505,6 +505,19 @@ class GeneralRunTest(_ShelfCase):
             self.assertTrue({"magnet", "bearing"} <= refs, refs)   # the hall sensor counts the magnet each turn
             self.assertTrue(d.numbers["verification"]["verified"])
 
+    def test_a_doorbell_camera_is_one_to_look_through(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, _, _ = self.run_one("a smart doorbell with a camera", tmp)
+            n = next(x["numbers"] for x in _subs(d) if x["block"] == "imaging")
+            self.assertTrue(n.get("viewing"))                       # no millimetre detail asked of it
+            self.assertTrue(d.numbers["verification"]["verified"])
+
+    def test_hours_a_day_is_a_schedule_not_a_runtime(self):
+        from benchwright.design.general.spec import parse_rules
+        needs, flags, _ = parse_rules("an automatic plant grow light that turns on for 12 hours a day")
+        self.assertEqual([n.kind for n in needs], [])
+        self.assertNotIn("battery", flags)
+
     def test_keeping_a_pet_away_sounds_when_it_comes(self):
         with tempfile.TemporaryDirectory() as tmp:
             d, _, _ = self.run_one("something to keep my cat off the kitchen counter", tmp)
