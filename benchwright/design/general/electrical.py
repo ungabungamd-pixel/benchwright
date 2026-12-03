@@ -228,6 +228,10 @@ I2C_SENSORS = [
      ['if (!aht.begin()) Serial.println("AHT sensor not found");'],
      ["sensors_event_t hum, temp;", "aht.getEvent(&hum, &temp);", "float tC = temp.temperature;",
       "float rh = hum.relative_humidity;"], [("tC", "C"), ("rh", "%RH")]),
+    (r"scd-?4[01x]", "SparkFun SCD4x Arduino Library", ["SparkFun_SCD4x_Arduino_Library.h"], ["SCD4x scd;"],
+     ['if (!scd.begin()) Serial.println("SCD4x not found");   // starts a reading every 5 s'],
+     ["static float co2 = 0;", "if (scd.readMeasurement()) co2 = scd.getCO2();   // ppm: outdoor air is about 420"],
+     [("co2", "ppm")]),
     (r"ina219", "Adafruit INA219", ["Adafruit_INA219.h"], ["Adafruit_INA219 ina;"],
      ['if (!ina.begin()) Serial.println("INA219 not found");'],
      ["float mA = ina.getCurrent_mA();", "float volts = ina.getBusVoltage_V();"], [("mA", "mA"), ("volts", "V")]),
@@ -468,6 +472,46 @@ def _arduino(subs: list[dict], P: Pins, pp: dict, spec) -> tuple[str, str]:
             continue                                       # a reading another sensor already gives: left unread
         P.dev(rx)
         inc += inc_; libs.append(lib); glob += glob_; setup += setup_; loop += loop_; show += show_
+    # a door contact: a magnetic reed switch to ground on a pulled-up input, closed (LOW) while the magnet is near
+    reed = [i for i in P.unused("sensing") if P.rows[i].get("bus") == "GPIO" and re.search(
+        r"\breed\b|door (?:contact|sensor)|magnetic (?:door|window|contact|switch)|\bmc-?3[18]\b",
+        str(P.rows[i]["device"]), re.I)]
+    for k, i in enumerate(reed):
+        P.used.add(i)
+        nm, v = ("DOOR", "doorOpen") if len(reed) == 1 else (f"DOOR{k + 1}", f"door{k + 1}Open")
+        glob.append(f"const int {nm} = {P.rows[i]['pin']};   // {_txt(P.rows[i]['device'], 50)}: reed to GND")
+        setup.append(f"pinMode({nm}, INPUT_PULLUP);")
+        loop += [f"float {v} = digitalRead({nm}) == HIGH;   // the magnet is away: open",
+                 f"{{ static float was = -1; if ({v} != was) {{ Serial.println({v} ? \"{nm.lower()} open\" : "
+                 f"\"{nm.lower()} closed\"); was = {v}; }} }}"]
+        show.append((v, "(1 = open)"))
+    # a hall sensor counting a wheel's magnet: speed from the time between passes, distance from their count
+    hall = next((i for i in P.unused("sensing") if P.rows[i].get("bus") == "GPIO" and re.search(
+        r"\bhall\b|a3144|ky-?003|us5881|\b44e\b", str(P.rows[i]["device"]), re.I)), None)
+    if hall is not None:
+        P.used.add(hall)
+        turns = bool(re.search(r"\brpm\b|tachometer|cadence|\bfan speed|motor speed", spec.request.lower()))
+        glob += [f"const int HALL = {P.rows[hall]['pin']};   // {_txt(P.rows[hall]['device'], 50)}: one magnet "
+                 "passes it each turn",
+                 "const float WHEEL_MM = 2105;   // set: the wheel's rolling circumference in mm (700x25c: 2105, "
+                 "26 x 2.1 in: 2070)",
+                 "volatile unsigned long pulses = 0, lastUs = 0, periodUs = 0;"]
+        funcs.append("void onPulse() {   // each pass of the magnet; passes closer than 20 ms apart are a bounce\n"
+                     "  unsigned long t = micros();\n"
+                     "  if (t - lastUs > 20000UL) { periodUs = t - lastUs; lastUs = t; pulses++; }\n}")
+        setup += ["pinMode(HALL, INPUT_PULLUP);",
+                  "#ifdef NOT_AN_INTERRUPT\n  if (digitalPinToInterrupt(HALL) == NOT_AN_INTERRUPT) "
+                  "Serial.println(\"the hall sensor needs an interrupt pin (2 or 3 on an Uno or Nano)\");\n  #endif",
+                  "attachInterrupt(digitalPinToInterrupt(HALL), onPulse, FALLING);"]
+        loop += ["noInterrupts(); unsigned long per = periodUs, last = lastUs, n = pulses; interrupts();",
+                 "bool moving = per && micros() - last < 3000000UL;   // no pass for 3 s: stopped",
+                 "float rpm = moving ? 60e6 / per : 0;"]
+        if turns:
+            show.append(("rpm", "rpm"))
+        else:
+            loop += ["float kmh = moving ? WHEEL_MM / per * 3600.0 : 0;   // 1 mm per microsecond is 3600 km/h",
+                     "float km = n * WHEEL_MM / 1e6;   // distance since power-on"]
+            show += [("kmh", "km/h"), ("km", "km")]
     # an I2C sensor board no pattern above knows (a BMI160, an ENS160): find it on the bus and read its raw bytes, so
     # the wired part reports something; the part's own library replaces this ('set')
     other_i2c = [i for i in P.unused("sensing") if str(P.rows[i].get("bus", "")).upper().startswith("I2C")]
