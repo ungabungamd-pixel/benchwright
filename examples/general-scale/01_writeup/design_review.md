@@ -105,7 +105,7 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 - hx711 active ma = 1.5 mA: HX711 datasheet: 1.5 mA typical
 - display active ma = 20 mA: 0.96 Inch OLED (LILYGO® (Shop)): its listing states no active ma; a small display board
 - controller active ma = 120 mA: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
-- controller sleep ua = 150 A: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- controller sleep ua = 150 uA: UNO R3 Official Version ATMEGA16U2+MEGA328P Chip (pfdeal (Sh: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
 - usb board ma = 500.0 mA: a development board's USB input passes about 500 mA through its fuse and diode; motors past that take their own 5 V supply
 - platform mm = 180.0 mm: a 180 mm square pan fits a mixing bowl
 

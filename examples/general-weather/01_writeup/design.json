@@ -193,7 +193,7 @@
    {
     "key": "controller_sleep_ua",
     "value": 150,
-    "unit": "A",
+    "unit": "uA",
     "why": "ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
     "source": ""
    },

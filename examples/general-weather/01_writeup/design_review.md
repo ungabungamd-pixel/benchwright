@@ -87,7 +87,7 @@ Each one is a reviewer's question: confirm it or give the real value and design 
 
 - sensor active ma = 1.5 mA: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H: its listing states no active ma; small digital sensor boards draw about a milliamp measuring
 - controller active ma = 120 mA: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no active ma; an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W about 350 mA (makers' datasheets)
-- controller sleep ua = 150 A: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
+- controller sleep ua = 150 uA: ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep
 - awake s per reading = 4.0 s: time awake per reading: wake, read, join Wi-Fi and send (a Wi-Fi join takes 1 to 3 s)
 - wifi tx avg ma = 120 mA: average extra current while the radio joins and sends (ESP32-class datasheets give 100 to 350 mA peaks)
 - regulator quiescent ua = 100 uA: the board's voltage regulator and power LED while asleep; development boards vary widely

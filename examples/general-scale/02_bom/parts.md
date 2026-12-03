@@ -63,6 +63,13 @@ Every part below is a specific product read from the shop on the date shown. Eac
 - **A screwdriver set (Phillips and hex keys):** for the screws and inserts
 - **A soldering iron with a heat-set insert tip:** presses the brass inserts into the printed box
 
+## Screws and small hardware
+
+- Brass heat-set inserts M3 x 4 mm, 50-pack (Adafruit 4255): 1 x $5.95 ([page](https://www.adafruit.com/product/4255)). 4 used (lid screw inserts in the box corners); a pack of 50
+- M3 x 8 mm pan-head Phillips machine screw, 25-pack (Pololu 1076): 1 x $2.38 ([page](https://www.pololu.com/product/1076/specs)). 4 used (4 lid screws); a pack of 25
+- Little rubber bumper feet, pack of 4 (Adafruit 550): 1 x $0.95 ([page](https://www.adafruit.com/product/550)). 4 used (under the box); a pack of 4
+- Top Panel Screws (Set of 6) (AllFightSticks (Shop)): 1 x $1.95 ([page](https://allfightsticks.com/products/spare-screws?variant=21401114542159&_gsid=b9wbXuMYHf4z&utm_source=shopify&utm_medium=catalog)). 4 used (load cell bolts (check the cell's thread)); bought live
+
 ## Printed parts
 
 - printed enclosure box (PLA, 27 g): $0.65 of filament
