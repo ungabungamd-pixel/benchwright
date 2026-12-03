@@ -56,9 +56,13 @@ class Builds(unittest.TestCase):
         self.assertNotIn("SENSOR_ADDR", ino)                 # not read as an I2C board
 
     def test_a_wind_gauge_counts_its_cups(self):
-        _, ino = self.run_one("a garden weather station with wind speed")
+        d, ino = self.run_one("a garden weather station with wind speed")
         self.assertIn("float windKmh = moving ?", ino)
         self.assertIn("const float WHEEL_MM = 377;", ino)
+        # the cups it counts are drawn: a rotor on a 608 bearing over a base with the hall sensor's pocket
+        msgs = " ".join(c.message for c in d.checks)
+        self.assertIn("printed cup rotor", msgs)
+        self.assertIn("printed anemometer base", msgs)
 
     def test_a_crossing_drops_its_barrier_for_a_train(self):
         _, ino = self.run_one("a model railway crossing with flashing lights and a barrier")
@@ -82,6 +86,8 @@ class Builds(unittest.TestCase):
     def test_a_bluetooth_car_drives_from_a_phone_and_stops_when_it_goes_quiet(self):
         _, ino = self.run_one("a bluetooth controlled RC car")
         self.assertIn("SerialBT.begin(", ino)
+        self.assertIn('if (!c.startsWith(BT_TOKEN + " "))', ino)      # pairing alone does not let anyone drive it
+        self.assertNotIn("if (SerialBT.available()) command(", ino)
         self.assertIn('if (name == "DRIVE")', ino)
         self.assertIn("drive(0, 0); lastDrive = 0;", ino)
         self.assertNotIn("drive(180, 180);", ino)
