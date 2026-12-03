@@ -311,18 +311,18 @@ class Verification(unittest.TestCase):
         from benchwright.design import pipeline
         from tests.shelf import Shelf
         with tempfile.TemporaryDirectory() as tmp:
-            # only a 5 V-only microSD board on a 3.3 V rail: the supply-range rule fails
+            # only a microSD board that needs 7-12 V, which no rail gives: the supply-range rule fails
             d, _, _ = pipeline.run("a weather station that logs temperature, humidity and pressure every 5 "
                                    "minutes and runs on battery for a week", Path(tmp),
                                    shops=[Shelf(drop=("adafruit microsd",), extra=[
-                                       {"title": "Micro SD Card Module SPI Reader 5V", "price": 1.0,
-                                        "description": "Operating voltage: 4.5-5.5V. SPI interface. Dimensions: 42 x "
+                                       {"title": "Micro SD Card Module SPI Reader 12V", "price": 1.0,
+                                        "description": "Operating voltage: 7-12V. SPI interface. Dimensions: 42 x "
                                                        "24 x 12 mm."}])])
             v = json.loads((Path(tmp) / "verification.json").read_text(encoding="utf-8"))
             self.assertTrue(any(s["block"] == "storage" for s in d.numbers["breakdown_items"]))
             self.assertFalse(v["verified"])
             bad = [r for r in d.numbers["erc"] if r["id"] == "ERC-SUPPLY-RANGE" and not r["ok"]]
-            self.assertTrue(bad and "4.5-5.5 V" in bad[0]["detail"], d.numbers["erc"])
+            self.assertTrue(bad and "7-12 V" in bad[0]["detail"], d.numbers["erc"])
             from benchwright.cli import main
             self.assertEqual(main(["verify", tmp]), 1)
 

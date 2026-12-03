@@ -1,7 +1,7 @@
 {
  "spec": {
   "request": "a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week",
-  "title": "WiFi weather station",
+  "title": "weather station",
   "needs": [
    {
     "id": "REQ-INTERVAL",
@@ -11,7 +11,7 @@
     "op": "<=",
     "label": "Reading interval",
     "text": "pressure every 5 minutes",
-    "source": "rules"
+    "source": "model (agrees with the rules)"
    },
    {
     "id": "REQ-RUNTIME",
@@ -31,7 +31,7 @@
   ],
   "budget_usd": null,
   "source": {
-   "title": "rules",
+   "title": "model",
    "needs": "rules",
    "flags": "rules"
   },
@@ -41,10 +41,10 @@
   "sensors": [
    {
     "role": "sensor",
-    "id": "live-amazon-bme280-sensor-module-with-jumper-wires-3-in-1-tempera",
-    "name": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)",
+    "id": "live-pfdeal-shop-bme280-3-3v-5v-digital-sensor-temperature-humidi",
+    "name": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
     "qty": 1,
-    "unit_price": 9.99,
+    "unit_price": 1.91,
     "why": "measures humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads"
    }
   ],
@@ -62,11 +62,19 @@
   "power": [
    {
     "role": "battery",
-    "id": "live-amazon-3-7v-1000mah-803040-lipo-battery-pack-with-jst-ph2-0m",
-    "name": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)",
+    "id": "live-18650battery-shop-imren-25rs-18650-2500mah-20a-battery",
+    "name": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop))",
     "qty": 1,
-    "unit_price": 7.99,
-    "why": "lasts 231 h at 3.47 mA average"
+    "unit_price": 4.99,
+    "why": "lasts 216 h at 9.24 mA average"
+   },
+   {
+    "role": "battery holder",
+    "id": "pick-alpha-3d-lab-shop-18650-battery-holder-with-leads",
+    "name": "18650 Battery Holder with Leads (Alpha 3D Lab (Shop))",
+    "qty": 1,
+    "unit_price": 2.95,
+    "why": "holds the 18650 cell; shipping not stated by the shop: added at checkout"
    },
    {
     "role": "charger",
@@ -97,13 +105,13 @@
  },
  "numbers": {
   "vision": {
-   "score": 3,
+   "score": 2,
    "issues": [
-    "The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue box, making assembly impossible.",
-    "The blue box appears to be a simple enclosure with no defined internal structure for mounting the white sensor or battery, leading to a floating component.",
-    "The black rectangular object inside the blue box (likely a battery) has no visible securing mechanism, risking it falling out during transport or vibration.",
-    "The white sensor housing lacks any weatherproofing features like a gasket or seal, which is critical for a weather station exposed to elements.",
-    "The overall design lacks a clear assembly sequence or orientation guide, making it difficult to put together without trial and error."
+    "The white cylindrical housing has no visible mounting points or structural integrity; it appears to be a stack of flat rings with no way to be assembled securel",
+    "The blue electronics enclosure is completely detached and floating, with no visible mounting brackets, screws, or alignment features for assembly.",
+    "The top of the white cylinder has a central hole and four peripheral holes, but there is no corresponding mechanism shown to connect the electronics box to the ",
+    "The overall proportions are unbalanced; the sensor housing is excessively tall and narrow relative to the small electronics box, making it awkward to handle and",
+    "There is no indication of how the device will be powered or connected to the WiFi network; the battery is inside the box, but there are no visible ports or conn"
    ]
   },
   "subassemblies": {
@@ -136,8 +144,8 @@
     },
     "peak_w": 0.605,
     "duty": 0.013333333333333334,
-    "avg_ma": 3.4667,
-    "runtime_h": 230.8,
+    "avg_ma": 9.2387,
+    "runtime_h": 216.5,
     "wires": [
      {
       "rail_v": 3.3,
@@ -180,7 +188,7 @@
     "key": "sensor_active_ma",
     "value": 1.5,
     "unit": "mA",
-    "why": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H: its listing states no active ma; small digital sensor boards draw about a milliamp measuring",
+    "why": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: its listing states no active ma; small digital sensor boards draw about a milliamp measuring",
     "source": ""
    },
    {
@@ -192,9 +200,9 @@
    },
    {
     "key": "controller_sleep_ua",
-    "value": 150,
+    "value": 6000.0,
     "unit": "uA",
-    "why": "ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no sleep ua; a development board's regulator and USB chip keep drawing in deep sleep",
+    "why": "ESP-WROOM-32 ESP32 ESP-32S Development Board 2.4GHz Dual-Mod: its listing states no sleep ua; a development board's AMS1117-class regulator draws about 5 mA with nothing on it (its datasheet's quiescent current), and its power LED about 1 mA, whether the chip sleeps or not",
     "source": ""
    },
    {
@@ -254,14 +262,14 @@
    "pins": [
     {
      "block": "sensing",
-     "device": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)",
+     "device": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
      "signal": "SDA",
      "pin": "21",
      "bus": "I2C (shared)"
     },
     {
      "block": "sensing",
-     "device": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)",
+     "device": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
      "signal": "SCL",
      "pin": "22",
      "bus": "I2C (shared)"
@@ -288,20 +296,20 @@
     "rot": 0.0,
     "kind": "print",
     "inner_mm": [
-     86.0,
+     58.0,
      38.0,
-     54.0
+     24.0
     ],
     "outer_mm": [
-     90.8,
+     62.8,
      42.8,
-     56.4
+     26.4
     ],
     "wall_mm": 2.4,
     "floor_mm": 2.4,
     "openings": [
      {
-      "what": "cable: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)",
+      "what": "cable: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
       "face": "front",
       "d_mm": 7
      },
@@ -312,16 +320,16 @@
     ],
     "standoffs": [],
     "insert": "M3 heat-set insert, 4.0 mm hole, 5.7 mm deep",
-    "step_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_box.step",
-    "stl_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_box.stl",
-    "volume_cm3": 52.16,
-    "mass_g": 63.1,
-    "price_each": 1.51,
+    "step_file": "runs\\replay-general-weather\\cad\\enclosure_box.step",
+    "stl_file": "runs\\replay-general-weather\\cad\\enclosure_box.stl",
+    "volume_cm3": 22.01,
+    "mass_g": 27.3,
+    "price_each": 0.65,
     "infill": 0.25,
     "bbox_mm": [
-     90.8,
+     62.8,
      42.8,
-     56.4
+     26.4
     ],
     "wall_measured_mm": 2.0
    },
@@ -336,20 +344,20 @@
     "pos": [
      0,
      -96.4,
-     56.4
+     26.4
     ],
     "rot": 0.0,
     "kind": "print",
     "lid_t_mm": 2.4,
     "screw_clearance_mm": 3.4,
-    "step_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_lid.step",
-    "stl_file": "runs\\rebuild\\out-general-weather\\cad\\enclosure_lid.stl",
-    "volume_cm3": 10.3,
-    "mass_g": 12.9,
-    "price_each": 0.31,
+    "step_file": "runs\\replay-general-weather\\cad\\enclosure_lid.step",
+    "stl_file": "runs\\replay-general-weather\\cad\\enclosure_lid.stl",
+    "volume_cm3": 7.08,
+    "mass_g": 8.9,
+    "price_each": 0.21,
     "infill": 0.25,
     "bbox_mm": [
-     90.8,
+     62.8,
      42.8,
      5.4
     ],
@@ -373,8 +381,8 @@
     "plates": 6,
     "plate_gap_mm": 12.0,
     "diameter_mm": 100.0,
-    "step_file": "runs\\rebuild\\out-general-weather\\cad\\radiation_shield.step",
-    "stl_file": "runs\\rebuild\\out-general-weather\\cad\\radiation_shield.stl",
+    "step_file": "runs\\replay-general-weather\\cad\\radiation_shield.step",
+    "stl_file": "runs\\replay-general-weather\\cad\\radiation_shield.stl",
     "volume_cm3": 113.85,
     "mass_g": 142.3,
     "price_each": 3.41,
@@ -398,14 +406,14 @@
     "unit": "s",
     "by": "firmware wake interval (06_firmware)",
     "ok": true,
-    "source": "rules"
+    "source": "model (agrees with the rules)"
    },
    {
     "id": "REQ-RUNTIME",
     "label": "Battery runtime",
     "words": "runs on battery for a week",
     "rule": ">= 168 h",
-    "measured": 230.8,
+    "measured": 216.5,
     "unit": "h",
     "by": "battery runtime at the average current",
     "ok": true,
@@ -449,7 +457,7 @@
     "label": "Function: sensors",
     "words": "measures what the request names",
     "rule": "a part that does it, passing its checks",
-    "measured": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)",
+    "measured": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
     "unit": "",
     "by": "sensing",
     "ok": true,
@@ -482,8 +490,8 @@
     "ok": true,
     "severity": "info",
     "sub": "sensors",
-    "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)",
-    "detail": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H: on the 3.3 V rail; its listing states 3.3 V"
+    "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
+    "detail": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V"
    },
    {
     "id": "ERC-SUPPLY-RANGE",
@@ -509,8 +517,8 @@
     "ok": false,
     "severity": "warn",
     "sub": "power",
-    "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)",
-    "detail": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: maximum discharge current not stated; the build draws 0.12 A at its peak"
+    "part": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop))",
+    "detail": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery: maximum discharge current not stated; the build draws 0.12 A at its peak"
    },
    {
     "id": "ERC-PIN-BUDGET",
@@ -527,8 +535,8 @@
     "ok": true,
     "severity": "info",
     "sub": "sensors",
-    "part": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)",
-    "detail": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H at 0x76, 0x77"
+    "part": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
+    "detail": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri at 0x76, 0x77"
    },
    {
     "id": "ERC-LITHIUM-PROTECTION",
@@ -536,17 +544,8 @@
     "ok": true,
     "severity": "info",
     "sub": "power",
-    "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)",
-    "detail": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: its listing states protection"
-   },
-   {
-    "id": "ERC-CONNECTOR-CURRENT",
-    "what": "each power connector is rated for the current through it",
-    "ok": true,
-    "severity": "info",
-    "sub": "power",
-    "part": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)",
-    "detail": "3.7V 1000mAh 803040 Lipo Battery Pack wi: jst-ph rated 2 A (JST PH series: 2 A AC/DC); the build draws 0.12 A"
+    "part": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop))",
+    "detail": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery: its listing states protection"
    },
    {
     "id": "ERC-CONNECTOR-CURRENT",
@@ -600,7 +599,7 @@
     "severity": "info",
     "sub": "power",
     "part": null,
-    "detail": "runtime 230.8 h against 168 h asked"
+    "detail": "runtime 216.5 h against 168 h asked"
    }
   ],
   "verification": {
@@ -642,7 +641,7 @@
      "parts": "pass",
      "fit": "not run",
      "electrical": "warn",
-     "mechanical": "not run",
+     "mechanical": "warn",
      "firmware": "not run",
      "record": "not run"
     },
@@ -662,7 +661,7 @@
      "parts": "not run",
      "fit": "not run",
      "electrical": "not run",
-     "mechanical": "warn",
+     "mechanical": "pass",
      "firmware": "warn",
      "record": "pass"
     }
@@ -672,14 +671,14 @@
  "bom": [
   {
    "ref": "sensor",
-   "name": "BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon)",
+   "name": "BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop))",
    "qty": 1,
-   "unit_price": 9.99,
+   "unit_price": 1.91,
    "mass_g": 0.0,
-   "source": "https://www.amazon.com/dp/B0GRRDXGH8",
+   "source": "https://www.pfdeal.com/products/bme280-3-3v-5v-digital-sensor-temperature-humidity-barometric-pressure-sensor-module-i2c-spi-1-8-5v-bme280-sensor-module?variant=33038720696395&_gsid=Wm5nP2HnVjVo&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "measures humidity, pressure, temperature; it hangs in the radiation shield, in the air it reads",
-   "total": 9.99
+   "total": 1.91
   },
   {
    "ref": "controller board",
@@ -694,14 +693,25 @@
   },
   {
    "ref": "battery",
-   "name": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon)",
+   "name": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop))",
    "qty": 1,
-   "unit_price": 7.99,
-   "mass_g": 18.0,
-   "source": "https://www.amazon.com/dp/B0GDQJXJZM",
+   "unit_price": 4.99,
+   "mass_g": 0.0,
+   "source": "https://18650battery.com/products/imren-25rs-18650-2500mah-20a-battery?variant=48703013159222&_gsid=8kpBvFoBNbus&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
-   "note": "lasts 231 h at 3.47 mA average",
-   "total": 7.99
+   "note": "lasts 216 h at 9.24 mA average",
+   "total": 4.99
+  },
+  {
+   "ref": "battery holder",
+   "name": "18650 Battery Holder with Leads (Alpha 3D Lab (Shop))",
+   "qty": 1,
+   "unit_price": 2.95,
+   "mass_g": 0.0,
+   "source": "https://alpha3dlab.com/products/18650-battery-holder-with-leads?variant=50048345735448&_gsid=afVGFqhXjDS2&utm_source=shopify&utm_medium=catalog",
+   "kind": "buy",
+   "note": "holds the 18650 cell; shipping not stated by the shop: added at checkout",
+   "total": 2.95
   },
   {
    "ref": "charger",
@@ -738,25 +748,25 @@
   },
   {
    "ref": "enclosure_box",
-   "name": "printed enclosure box (PETG, 63 g)",
+   "name": "printed enclosure box (PETG, 27 g)",
    "qty": 1,
-   "unit_price": 1.51,
-   "mass_g": 63.1,
+   "unit_price": 0.65,
+   "mass_g": 27.3,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 1.51
+   "total": 0.65
   },
   {
    "ref": "enclosure_lid",
-   "name": "printed enclosure lid (PETG, 13 g)",
+   "name": "printed enclosure lid (PETG, 9 g)",
    "qty": 1,
-   "unit_price": 0.31,
-   "mass_g": 12.9,
+   "unit_price": 0.21,
+   "mass_g": 8.9,
    "source": "printed: filament mass x the stock filament price",
    "kind": "print",
    "note": "25 % infill",
-   "total": 0.31
+   "total": 0.21
   },
   {
    "ref": "radiation_shield",
@@ -792,12 +802,12 @@
    "total": 2.38
   }
  ],
- "cost_usd": 52.51,
+ "cost_usd": 43.42,
  "checks": [
   {
    "id": "SEL-SENSORS-COVER",
    "ok": true,
-   "message": "sensors: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature Humidity Barometric Pressure Environmental Sensor, I2C SPI (Amazon) measure temperature, humidity, pressure",
+   "message": "sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometric Pressure Sensor Module I2C SPI 1.8-5V BME280 sensor module (pfdeal (Shop)) measure temperature, humidity, pressure",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -817,7 +827,7 @@
   {
    "id": "SEL-POWER",
    "ok": true,
-   "message": "3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2.0mm Connector (Amazon): 231 h at 3.47 mA average (asked 168 h)",
+   "message": "IMREN 25RS 18650 2500mAh 20A Battery (18650Battery (Shop)): 216 h at 9.24 mA average (asked 168 h)",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -827,7 +837,7 @@
   {
    "id": "REV-BED-ENCLOSURE_BOX",
    "ok": true,
-   "message": "printed enclosure box: 90.8 x 42.8 x 56.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure box: 62.8 x 42.8 x 26.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -857,7 +867,7 @@
   {
    "id": "REV-BED-ENCLOSURE_LID",
    "ok": true,
-   "message": "printed enclosure lid: 90.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
+   "message": "printed enclosure lid: 62.8 x 42.8 x 5.4 mm, fits on a 220 x 220 x 250 mm bed",
    "stage": "review",
    "severity": "info",
    "value": null,
@@ -947,7 +957,7 @@
   {
    "id": "REV-VISION",
    "ok": false,
-   "message": "vision model scored the renders 3/10: The white cylindrical sensor housing has no visible mounting holes or structural features to attach it to the blue box, making assembly impossible.; The blue box appears to be a simple enclosure with no defined internal structure for mounting the white sensor or battery, leading to a floating component.; The black rectangular object inside the blue box (likely a battery) has no visible securing mechanism, risking it falling out during transport or vibration.; The white sensor housing lacks any weatherproofing features like a gasket or seal, which is critical for a weather station exposed to elements.; The overall design lacks a clear assembly sequence or orientation guide, making it difficult to put together without trial and error.",
+   "message": "vision model scored the renders 2/10: The white cylindrical housing has no visible mounting points or structural integrity; it appears to be a stack of flat rings with no way to be assembled securel; The blue electronics enclosure is completely detached and floating, with no visible mounting brackets, screws, or alignment features for assembly.; The top of the white cylinder has a central hole and four peripheral holes, but there is no corresponding mechanism shown to connect the electronics box to the ; The overall proportions are unbalanced; the sensor housing is excessively tall and narrow relative to the small electronics box, making it awkward to handle and; There is no indication of how the device will be powered or connected to the WiFi network; the battery is inside the box, but there are no visible ports or conn",
    "stage": "review",
    "severity": "warn",
    "value": null,
@@ -957,7 +967,7 @@
   {
    "id": "ERC-SUPPLY-RANGE-1",
    "ok": true,
-   "message": "sensors: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H: on the 3.3 V rail; its listing states 3.3 V",
+   "message": "sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri: on the 3.3 V rail; its listing states 1.71-3.6 V",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -987,7 +997,7 @@
   {
    "id": "ERC-RAIL-CURRENT-4",
    "ok": false,
-   "message": "power: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: maximum discharge current not stated; the build draws 0.12 A at its peak",
+   "message": "power: IMREN 25RS 18650 2500mAh 20A Battery (18650Battery: maximum discharge current not stated; the build draws 0.12 A at its peak",
    "stage": "electrical",
    "severity": "warn",
    "value": null,
@@ -1007,7 +1017,7 @@
   {
    "id": "ERC-I2C-ADDRESS-6",
    "ok": true,
-   "message": "sensors: BME280 Sensor Module with Jumper Wires, 3-in-1 Temperature H at 0x76, 0x77",
+   "message": "sensors: BME280 3.3V 5V Digital Sensor Temperature Humidity Barometri at 0x76, 0x77",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1017,7 +1027,7 @@
   {
    "id": "ERC-LITHIUM-PROTECTION-7",
    "ok": true,
-   "message": "power: 3.7V 1000mAh 803040 Lipo Battery Pack with JST PH2: its listing states protection",
+   "message": "power: IMREN 25RS 18650 2500mAh 20A Battery (18650Battery: its listing states protection",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1027,7 +1037,7 @@
   {
    "id": "ERC-CONNECTOR-CURRENT-8",
    "ok": true,
-   "message": "power: 3.7V 1000mAh 803040 Lipo Battery Pack wi: jst-ph rated 2 A (JST PH series: 2 A AC/DC); the build draws 0.12 A",
+   "message": "power: HiLetgo 3pcs TP4056 Type-c USB 5V 1A 186: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1037,7 +1047,7 @@
   {
    "id": "ERC-CONNECTOR-CURRENT-9",
    "ok": true,
-   "message": "power: HiLetgo 3pcs TP4056 Type-c USB 5V 1A 186: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
+   "message": "power: AITRIP 5pcs Type-C MT3608 DC-DC Adjustab: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1047,16 +1057,6 @@
   {
    "id": "ERC-CONNECTOR-CURRENT-10",
    "ok": true,
-   "message": "power: AITRIP 5pcs Type-C MT3608 DC-DC Adjustab: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
-   "stage": "electrical",
-   "severity": "info",
-   "value": null,
-   "limit": null,
-   "sub": null
-  },
-  {
-   "id": "ERC-CONNECTOR-CURRENT-11",
-   "ok": true,
    "message": "power: JXMOX USB Type C Cable,USB A to USB C 3A: usb-c rated 3 A (USB Type-C specification: 3 A with a standard cable (5 A needs an e-marked cable)); the build draws 0.12 A",
    "stage": "electrical",
    "severity": "info",
@@ -1065,7 +1065,7 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-12",
+   "id": "ERC-WIRE-GAUGE-11",
    "ok": true,
    "message": "power: 3.3 V rail, 0.00 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1075,7 +1075,7 @@
    "sub": null
   },
   {
-   "id": "ERC-WIRE-GAUGE-13",
+   "id": "ERC-WIRE-GAUGE-12",
    "ok": true,
    "message": "power: 5 V rail, 0.12 A peak: 28 AWG or thicker (chassis wiring ratings (Handbook of Electronic Tables and Formulas; PowerStream wire gauge table, chassis wiring column))",
    "stage": "electrical",
@@ -1085,9 +1085,9 @@
    "sub": null
   },
   {
-   "id": "ERC-RUNTIME-14",
+   "id": "ERC-RUNTIME-13",
    "ok": true,
-   "message": "power: runtime 230.8 h against 168 h asked",
+   "message": "power: runtime 216.5 h against 168 h asked",
    "stage": "electrical",
    "severity": "info",
    "value": null,
@@ -1096,19 +1096,19 @@
   }
  ],
  "files": {
-  "render_iso": "runs\\rebuild\\out-general-weather\\renders\\assembly_iso.png",
-  "render_front": "runs\\rebuild\\out-general-weather\\renders\\assembly_front.png",
-  "render_top": "runs\\rebuild\\out-general-weather\\renders\\assembly_top.png",
-  "render_exploded": "runs\\rebuild\\out-general-weather\\renders\\assembly_exploded.png",
-  "render_part_enclosure_box": "runs\\rebuild\\out-general-weather\\renders\\part_enclosure_box.png",
-  "render_part_enclosure_lid": "runs\\rebuild\\out-general-weather\\renders\\part_enclosure_lid.png",
-  "render_part_radiation_shield": "runs\\rebuild\\out-general-weather\\renders\\part_radiation_shield.png",
-  "firmware": "runs\\rebuild\\out-general-weather\\firmware\\firmware.ino",
-  "report": "runs\\rebuild\\out-general-weather\\project_report.pdf",
-  "build_book": "runs\\rebuild\\out-general-weather\\manual\\build_book.pdf",
-  "parts": "runs\\rebuild\\out-general-weather\\parts.md",
-  "verification": "runs\\rebuild\\out-general-weather\\verification.md",
-  "design_review": "runs\\rebuild\\out-general-weather\\design_review.md"
+  "render_iso": "runs\\replay-general-weather\\renders\\assembly_iso.png",
+  "render_front": "runs\\replay-general-weather\\renders\\assembly_front.png",
+  "render_top": "runs\\replay-general-weather\\renders\\assembly_top.png",
+  "render_exploded": "runs\\replay-general-weather\\renders\\assembly_exploded.png",
+  "render_part_enclosure_box": "runs\\replay-general-weather\\renders\\part_enclosure_box.png",
+  "render_part_enclosure_lid": "runs\\replay-general-weather\\renders\\part_enclosure_lid.png",
+  "render_part_radiation_shield": "runs\\replay-general-weather\\renders\\part_radiation_shield.png",
+  "firmware": "runs\\replay-general-weather\\firmware\\firmware.ino",
+  "report": "runs\\replay-general-weather\\project_report.pdf",
+  "build_book": "runs\\replay-general-weather\\manual\\build_book.pdf",
+  "parts": "runs\\replay-general-weather\\parts.md",
+  "verification": "runs\\replay-general-weather\\verification.md",
+  "design_review": "runs\\replay-general-weather\\design_review.md"
  },
  "breakdown": [
   {
@@ -1127,8 +1127,13 @@
    },
    "model_name": "sensor_pack",
    "validation": {
-    "status": "not named in the sources read",
-    "found": {},
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "sensor",
+      "sensors"
+     ]
+    },
     "terms": [
      "sensor",
      "sensors"
@@ -1154,7 +1159,7 @@
    "required": true,
    "shape": "radiation_shield",
    "params": {},
-   "model_name": "chassis",
+   "model_name": "housing",
    "validation": {
     "status": "not named in the sources read",
     "found": {},
@@ -1178,8 +1183,13 @@
    "params": {},
    "model_name": "microcontroller",
    "validation": {
-    "status": "not named in the sources read",
-    "found": {},
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "computer",
+      "software"
+     ]
+    },
     "terms": [
      "microcontroller",
      "controller",
@@ -1224,8 +1234,12 @@
    "shape": null,
    "params": {},
    "validation": {
-    "status": "not named in the sources read",
-    "found": {},
+    "status": "named in source",
+    "found": {
+     "https://en.wikipedia.org/wiki/Weather_station": [
+      "box"
+     ]
+    },
     "terms": [
      "enclosure",
      "housing",
@@ -1249,7 +1263,7 @@
    "block": "structure",
    "part": "printed frame",
    "function": "the load path: sized from the forces on it by beam bending",
-   "model": "named by the model",
+   "model": "not in the model's list",
    "validation": "not named in the sources read"
   },
   {
@@ -1281,7 +1295,7 @@
    "block": "power",
    "part": "regulator or charger",
    "function": "makes the rails the parts need, charges the battery",
-   "model": "not in the model's list",
+   "model": "named by the model",
    "validation": "named in source"
   },
   {
@@ -1290,7 +1304,7 @@
    "part": "printed box and lid",
    "function": "walls, standoffs and lid drawn around the chosen boards",
    "model": "not in the model's list",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   },
   {
    "subassembly": "electronics enclosure",
@@ -1298,7 +1312,7 @@
    "part": "screws and inserts",
    "function": "hold the lid and the boards",
    "model": "not in the model's list",
-   "validation": "named in source"
+   "validation": "not named in the sources read"
   }
  ]
 }
