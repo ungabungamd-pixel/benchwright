@@ -1163,8 +1163,49 @@ def size_weighing(ctx: Ctx, sub: dict) -> None:
                                    f"noise-free resolution against {res_g:g} g", "selection")
 
 
+VIEWING = (r"\bdoor ?bells?\b|\bsecurity\b|\bsurveillance\b|\bpet ?cams?\b|\bpet camera\b|\bbaby (?:monitor|cam)\w*|"
+           r"\bwebcams?\b|\blive (?:video|view|stream)\b|\bstream\w*\b|\bcctv\b|\bwildlife cam\w*|\btrail cam\w*|"
+           r"\bwatch (?:my|the|over)\b|\bsee who\b|\bcheck on\b")
+
+
+def size_viewing_camera(ctx: Ctx, sub: dict) -> None:
+    """A camera to look through (a doorbell, a pet or security camera): a picture good enough to recognise a face
+    across a room, streamed by its own processor; no detail measured in millimetres."""
+    w_min = ctx.assume("viewing_width_px", 640, "px", "VGA (640 x 480) shows a face across a room or a doorway")
+    sub["numbers"]["viewing"] = True
+
+    def test(p):
+        w = K.spec(p, "width_px")
+        named = re.search(r"ov2640|ov5640|ov3660|esp32-?cam|\b[2-9]\s*mp\b|1080p|720p", p.get("name", ""), re.I)
+        if isinstance(w, (int, float)):
+            return w >= w_min, f"{w:g} px wide against {w_min} px"
+        return bool(named), "a 2 MP or better sensor named in the listing" if named else "resolution not stated"
+    cam = LV.choose(ctx, sub, "camera module", "esp32-cam ov2640 camera module wifi", test,
+                    "camera to see through", key=lambda p: (K.price(p) or 99) +
+                    (0 if re.search(r"esp32-?cam", p.get("name", ""), re.I) else 15.0),
+                    alt=["esp32 camera board ov2640", "ov5640 camera module"])
+    if not cam:
+        ctx.design.check(f"SEL-{_tag(sub)}-CAM", False, f"{sub['name']}: no listing proves a camera of {w_min} px "
+                                                        "or more", "selection")
+        return
+    cam["family"] = "camera"
+    self_run = bool(re.search(r"esp32-?cam", cam.get("name", ""), re.I))
+    add_part(sub, "camera module", cam, 1, "streams the picture" + (" from its own ESP32" if self_run else ""),
+             inside=False)
+    sub["needs_host"] = "self" if self_run else (str(K.spec(cam, "interface") or "") or "not stated")
+    cam.setdefault("specs", {})["interface"] = sub["needs_host"]
+    sub["loads"].append({"name": cam["name"], "rail_v": 5 if self_run else 3.3,
+                         "active_ma": _load_ma(ctx, cam, "active_ma", 250, "camera modules draw 150 to 300 mA "
+                                               "streaming"), "sleep_ua": 0})
+    ctx.design.check(f"SEL-{_tag(sub)}-VIEW", True, f"{cam['name']}: a picture to look through", "selection")
+
+
 def size_imaging(ctx: Ctx, sub: dict) -> None:
     s, d = ctx.spec, ctx.design
+    if re.search(VIEWING, s.request.lower()) and not s.value("accuracy_mm") and \
+            not re.search(r"\bscan\w*|photogrammetry|3d model", s.request.lower()):
+        size_viewing_camera(ctx, sub)
+        return
     obj = s.value("object_mm") or ctx.assume("object_mm", 100, "mm", "no object size in the request; a small "
                                              "object (100 mm) is assumed")
     acc = s.value("accuracy_mm") or ctx.assume("accuracy_mm", 0.5, "mm", "no accuracy in the request; 0.5 mm "
@@ -1282,7 +1323,9 @@ def grow_light(ctx: Ctx, sub: dict) -> bool:
     eff = ctx.assume("grow_led_umol_per_j", 1.5, "umol/J", "budget full-spectrum LED strips and panels give about "
                                                            "1-2 umol of plant light per joule")
     need_w = ppfd * area / reach / eff
-    hours = ctx.assume("grow_light_hours", 16.0, "h", "herbs, greens and seedlings take 14-16 h of light a day")
+    said = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s+(?:a|per|each|every)\s+day\b", t)
+    hours = float(said.group(1)) if said else ctx.assume("grow_light_hours", 16.0, "h", "herbs, greens and "
+                                                         "seedlings take 14-16 h of light a day")
     start = ctx.assume("grow_light_on_hour", 6.0, "h", "lights on at 6 am, off at 10 pm")
     sub["numbers"].update({"grow_ppfd": ppfd, "grow_area_m2": area, "grow_light_w_need": round(need_w, 1),
                            "light_on_h": start, "light_hours": hours})
