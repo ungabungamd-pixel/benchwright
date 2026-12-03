@@ -4,14 +4,14 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 
 ## What came out
 
-- Cost: $377.37 against $500.00 asked
+- Cost: $378.21 against $500.00 asked
 - Requirements: 8 of 8 met
-- Checks: 13 of 14 pass
-- Calculations: 779 engcalc calculations
+- Checks: 23 of 24 pass
+- Calculations: 782 engcalc calculations
 
 ## Sub-assemblies
 
-Breakdown checked against: https://en.wikipedia.org/wiki/Drone (cache, 2026-12-02).
+Breakdown checked against: https://en.wikipedia.org/wiki/Drone (cache, 2026-12-01).
 
 | Sub-assembly | Block | Why it is there | Source check |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Every stated requirement is a must-pass rule.
 
 | ID | Requirement | Request words | Rule | Satisfied by | Measured | Result |
 |---|---|---|---|---|---|---|
-| REQ-BUDGET | Total cost | 500 dollars | <= 500 USD | the whole bill of materials | 377.37 USD | PASS |
+| REQ-BUDGET | Total cost | 500 dollars | <= 500 USD | the whole bill of materials | 378.21 USD | PASS |
 | REQ-LOAD | Load it carries or holds | picks up litter up to 200 g | >= 0.2 kg | carried in the all-up mass (1573.2 g) at thrust-to-weight 2.599; held by a 5.12 N grip | 0.2 kg | PASS |
 | REQ-RUNTIME | Battery runtime | for 15 minutes | >= 0.25 h | hover flight time from the flight battery's stated capacity, landing with the reserve (battery_runtime_power) | 0.2583 h | PASS |
 | REQ-BATTERY | Feature: battery | battery | present | battery in the bill | yes | PASS |
@@ -62,6 +62,9 @@ Every stated requirement is a must-pass rule.
 
 | Part | Material | Mass | Bounding box | Thinnest wall (measured) |
 |---|---|---|---|---|
+| printed gripper mount with the servo's cradle | PETG | 25 g | 67.5 x 49.7 x 22.8 mm | 3.0 mm |
+| printed jaw on the servo horn | PETG | 3 g | 12 x 16 x 51 mm | 1.81 mm |
+| printed fixed jaw, screwed to the mount | PETG | 7 g | 8 x 68.7 x 49 mm | 4.0 mm |
 
 ## Checks
 
@@ -77,7 +80,17 @@ Every stated requirement is a must-pass rule.
 | SEL-FIT-CHARGER-CELLS-7 | pass | the charger balances every cell of the battery: flight battery [6.0] / battery charger [6.0] |
 | SEL-FIT-RADIO-PROTOCOL-8 | pass | the transmitter speaks the receiver's radio protocol: radio receiver ['elrs'] / radio transmitter ['elrs'] |
 | SEL-FIT-RADIO-BAND-9 | pass | the transmitter and receiver use the same band: radio receiver [2400.0] / radio transmitter [2400.0, 2480.0] |
+| REV-BED-GRIPPER_MOUNT | pass | printed gripper mount with the servo's cradle: 67.5 x 49.7 x 22.8 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-SOLID-GRIPPER_MOUNT | pass | printed gripper mount with the servo's cradle: 1 solid, valid B-rep |
+| REV-WALL-GRIPPER_MOUNT | pass | printed gripper mount with the servo's cradle: thinnest measured wall 3.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
+| REV-BED-JAW_MOVING | pass | printed jaw on the servo horn: 12 x 16 x 51 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-SOLID-JAW_MOVING | pass | printed jaw on the servo horn: 1 solid, valid B-rep |
+| REV-WALL-JAW_MOVING | pass | printed jaw on the servo horn: thinnest measured wall 1.81 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
+| REV-BED-JAW_FIXED | pass | printed fixed jaw, screwed to the mount: 8 x 68.7 x 49 mm, fits on a 220 x 220 x 250 mm bed |
+| REV-SOLID-JAW_FIXED | pass | printed fixed jaw, screwed to the mount: 1 solid, valid B-rep |
+| REV-WALL-JAW_FIXED | pass | printed fixed jaw, screwed to the mount: thinnest measured wall 4.00 mm (2nd percentile of 1500 rays) against 1.35 mm (3 line widths) |
 | REV-INT | pass | no two placed parts overlap |
+| REV-CAD-GRIP | pass | gripper: drawn |
 | REV-VIB-IMU | pass | flight controller: a flight controller's gyro on a frame with spinning propellers is soft-mounted (rubber grommets on its stack screws), or motor vibration reads as motion (ArduPilot docs: vibration isolation) |
 | REV-VISION | WARN | vision model scored the renders 2/10: No visible motor mounts or structural attachment points between the red box and the arms, making it impossible to secure the components.; The propeller blades are floating in space with no connection to the arms or motor housing, indicating a missing mechanical linkage.; The overall proportions are unrealistic; the arms appear too thin and long relative to the body, which would likely lead to excessive vibration and instability.; There is no indication of a landing gear or protective frame, which is critical for a litter-picking drone that needs to interact with the ground.; The design lacks any symmetry or balance considerations, suggesting that the weight distribution would be uneven and the drone would be uncontrollable in flight |
 | ERC-RUNTIME-1 | pass | lift: flight time 15.5 min against 15 min asked |
