@@ -860,7 +860,8 @@ MEASURES = {
     "temperature": r"\b(?:temperature|thermo\w*|hot|cold|heat)\b", "humidity": r"\bhumid",
     "pressure": r"\b(?:pressure|baro\w*)\b",
     "distance": r"\b(?:distance|obstacles?|range finder|how far|proximity|level)\b",
-    "motion": r"\b(?:motion|presence|intruders?|pir|walks? (?:in|by|past)|someone|comes? in|enters?|counts?|visits?)\b",
+    "motion": r"\b(?:motion|presence|intruders?|pir|walks? (?:in|by|past)|someone|comes? in|enters?|counts?|visits?|"
+              r"deter\w*|scares?|scaring|repel\w*|keeps? (?:\w+ ){1,3}(?:off|away|out of)|shoo\w*)\b",
     "light": r"\b(?:light level|brightness|lux|daylight|sunrise|sunset|dark)\b",
     "soil_moisture": r"\b(?:soil|moisture|plants?|water(?:ing|s)? the)\b",
     "acceleration": r"(?<!pan )(?<!pan-)(?<!pan/)\b(?:tilt|vibration|acceleration|orientation|imu|balanc\w*)\b",

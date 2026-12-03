@@ -93,7 +93,8 @@ BLOCKS: dict[str, dict] = {
                    r"\bclapping\b|noise level|\bmicrophone|\b(?:by|its|their) colou?rs?\b|colou?r sensor|"
                    r"(?:detects?|reads?|sorts?) \w* ?colou?rs?\b|\b(?:gets?|is|too) (?:hot|cold|warm)\b|"
                    r"room (?:is|gets) (?:hot|cold)|\bsunrise|\bsunset|gets dark|\bat dusk|\bat dawn|"
-                   r"self[- ]balancing|\bbalanc(?:es|ing)\b"},
+                   r"self[- ]balancing|\bbalanc(?:es|ing)\b|\bdeter\w*|\bscares?\b|\bscaring\b|\brepel\w*|"
+                   r"\bkeeps? (?:\w+ ){1,3}(?:off|away|out of)\b|\bshoo\w*"},
     "weighing": {
         "title": "weighing", "does": "measures a weight with a strain-gauge load cell",
         "parts": [("load cell", "capacity at or above the heaviest load"),
@@ -119,7 +120,9 @@ BLOCKS: dict[str, dict] = {
     "alert": {
         "title": "alert", "does": "makes a sound or sends a message when something happens",
         "parts": [("buzzer", "sound at the device")],
-        "trigger": r"\b(?:alarm\w*|alerts?|beeps?|buzz(?:es|er|ing)?|warns?|door ?bell|chimes?|rings?)\b"},
+        # a build that keeps an animal or a person away does it with a sound when it senses them
+        "trigger": r"\b(?:alarm\w*|alerts?|beeps?|buzz(?:es|er|ing)?|warns?|door ?bell|chimes?|rings?|deter\w*|"
+                   r"scares?|scaring|repel\w*|keeps? (?:\w+ ){1,3}(?:off|away|out of)|shoo\w*)\b"},
     "timekeeping": {
         "title": "clock", "does": "keeps the time through a power cut",
         "parts": [("real-time clock", "keeps time on a coin cell")],
