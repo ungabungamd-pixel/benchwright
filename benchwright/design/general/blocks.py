@@ -133,7 +133,8 @@ BLOCKS: dict[str, dict] = {
     "timekeeping": {
         "title": "clock", "does": "keeps the time through a power cut",
         "parts": [("real-time clock", "keeps time on a coin cell")],
-        "trigger": r"\bschedul|times? a day|every day|daily|\b(?:at|from|until|till) \d{1,2}(?::\d\d)? ?(?:am|pm)\b|clock|alarm clock\b|\bon a timer\b|"
+        "trigger": r"\bschedul|times? a day|every day|daily|\b(?:at|from|until|till) \d{1,2}(?::\d\d)? ?(?:am|pm)\b|"
+                   r"clock|alarm clock\b|\btimers?\b|\b(?:every|each) (?:morning|evening|night|hour)\b|"
                    r"\b(?:sunrise|sunset) (?:timer|alarm)\b|\b\d+ ?hours? (?:a|per) day\b"},
     "storage": {
         "title": "data storage", "does": "stores readings on a memory card",
@@ -143,7 +144,9 @@ BLOCKS: dict[str, dict] = {
         "title": "pump", "does": "moves liquid at the flow and head asked for",
         "parts": [("pump", "flow at the head"), ("tubing", "carries the water"),
                   ("MOSFET switch", "lets a 3.3 V pin switch the pump current")],
-        "trigger": r"\bpump|water(?:s|ing)?\b|irrigat|aquarium|fountain"},
+        # watering, not water as a thing ("keeps the water at 26 C" is a heater's job)
+        "trigger": r"\bpump|\bwater(?:s|ing|ers?)\b|\bwater (?:the|my|your|plants?|pots?|garden|lawn|flowers)\b|"
+                   r"irrigat|fountain"},
     "heater": {
         "title": "heater", "does": "keeps something warm at a set temperature",
         "parts": [("heater pad", "power for the heat it loses at that temperature"),

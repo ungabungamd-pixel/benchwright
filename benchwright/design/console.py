@@ -188,13 +188,17 @@ class Live:
                    + (s.bad(f", fails {', '.join(fails)}") if fails else s.ok(", passes")))
         elif k == "note":
             self.p(s.dim(f"         note: {ev.get('msg')}"))
+        elif k == "verification":
+            self.verified = ev.get("verified")
         elif k == "done":
             self.p("")
             fails = ev.get("failed") or []
             if ev.get("unmet") is not None:                                # the general path
                 self.p(s.bold(s.ok("DONE")) + f": {self.n_calc} engcalc calculations, ${ev.get('cost_usd'):.2f}"
                        + (s.bad(f", requirements not met: {', '.join(ev['unmet'])}") if ev.get("unmet") else
-                          s.ok(", every stated requirement met")) + (s.bad(f", failing {fails}") if fails else ""))
+                          s.ok(", every stated requirement met")) + (s.bad(f", failing {fails}") if fails else "")
+                       + (s.bad(", not verified (see verification.md)") if getattr(self, "verified", None) is False
+                          else s.ok(", verified") if getattr(self, "verified", None) else ""))
                 return
             self.p(s.bold(s.ok("DONE")) + f": {self.n_calc} engcalc calculations: "
                    f"{ev.get('variant')} variant, ${ev.get('cost_usd'):.0f}, {ev.get('mass_g'):.0f} g, "
