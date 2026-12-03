@@ -1264,9 +1264,12 @@ def size_storage(ctx: Ctx, sub: dict) -> None:
     p = size_simple(ctx, sub, "microSD module", "micro sd card module spi", "misc", None, "stores the readings",
                     inside=True, alt=["microsd card breakout spi"])
     if p:
-        p.setdefault("specs", {}).setdefault("interface", "spi")
+        if not K.spec(p, "interface"):                 # a card module talks SPI whatever its listing leaves out
+            p.setdefault("specs", {})["interface"] = "spi"
         io_pin(ctx, sub, p)
-        sub["loads"][-1].update({"rail_v": 3.3, "active_ma": K.spec(p, "active_ma") or
+        # a module with its own regulator and level shifter (4.5-5.5 V) goes on the 5 V rail
+        rail = 5.0 if (K.spec(p, "supply_v_min") or 0) > 3.6 else 3.3
+        sub["loads"][-1].update({"rail_v": rail, "active_ma": K.spec(p, "active_ma") or
                                  _load_ma(ctx, p, "active_ma", 30, "SD cards draw tens of mA writing"),
                                  "sleep_ua": K.spec(p, "sleep_ua") or 100})
 
@@ -2023,6 +2026,19 @@ def pin_needs(subs: list[dict]) -> dict:
     return need
 
 
+def board_sleep_ua(c: dict) -> tuple[float, str]:
+    """What a board draws with its chip asleep, when its listing does not say: a full development board keeps its
+    linear regulator, its USB-serial chip and its power LED on; a board made for batteries does not."""
+    n = (c.get("id", "") + " " + c.get("name", "")).lower()
+    if re.search(r"low[- ]power|deep[- ]sleep\s*\d|firebeetle|tinypico|xiao|lolin\s*d32|feather|thing\s*plus", n):
+        return 150.0, "a board made for batteries: its regulator draws tens of uA and its chip about 10 uA asleep"
+    if re.search(r"devkit|dev\s*kit|development\s*board|nodemcu|wroom-?32\b.*(?:board|dev)|esp-?32s\b|\buno\b|\bnano\b",
+                 n):
+        return 6000.0, ("a development board's AMS1117-class regulator draws about 5 mA with nothing on it (its "
+                        "datasheet's quiescent current), and its power LED about 1 mA, whether the chip sleeps or not")
+    return 1000.0, "a board whose regulator and LED are not stated: about 1 mA kept on while the chip sleeps"
+
+
 def size_controller(ctx: Ctx, sub: dict) -> None:
     s, d = ctx.spec, ctx.design
     others = [x for x in ctx.subs if x is not sub]
@@ -2102,9 +2118,7 @@ def size_controller(ctx: Ctx, sub: dict) -> None:
                                                  "an ESP32 board draws 80 to 240 mA with its radio on; a Pi Zero 2 W "
                                                  "about 350 mA (makers' datasheets)")
         sub["loads"].append({"name": c["name"], "rail_v": 5, "active_ma": ma,
-                             "sleep_ua": K.spec(c, "sleep_ua") or _load_ma(ctx, c, "sleep_ua", 150,
-                                                                           "a development board's regulator and USB "
-                                                                           "chip keep drawing in deep sleep"),
+                             "sleep_ua": K.spec(c, "sleep_ua") or _load_ma(ctx, c, "sleep_ua", *board_sleep_ua(c)),
                              "controller": True})
     sub["record"] = c
     logic = logic_v(c)
