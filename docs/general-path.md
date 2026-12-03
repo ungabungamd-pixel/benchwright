@@ -93,6 +93,13 @@ rules. The model's contribution is recorded call by call in `07_calculations/mod
   gets no holes in the CAD (the build book says to mark and drill them).
 - **Every value the design had to assume is listed** in the report's assumptions table with its reason (a default
   object size, a draw length, a safety factor).
+- **A function no block designs is named, not dropped.** `rules/scope.json` lists them: walking on legs, moving on
+  or under water, a mains heating appliance, an arm or stand adjusted by hand. When the request names one, the design
+  keeps what the blocks can build and adds a `REQ-SCOPE-*` requirement for that function, which fails, so the run
+  says what it left out.
+- **The firmware drives what the wiring sheet wires.** Every pin on the sheet is driven or read by the firmware;
+  every output answers to its name from the serial monitor ("RELAY on", "SERVO1 120", "PUMP2 1500"), and a Wi-Fi
+  build serves a page that takes the same commands. A pin left untouched fails the firmware stage.
 
 ## Blocks
 
