@@ -2175,8 +2175,11 @@ def size_fpv_video(ctx: Ctx, sub: dict) -> None:
         cam = ReqSet("FPV camera", f"{system} fpv camera", [same, mass], qty=1,
                      does="the small camera the pilot sees through")
         add_pick(ctx, sub, ctx.buy(sub, cam))
+        pw = r.get("vtx_power_mw_min") or {}
+        power = ([Req("tx_power_mw", ">=", pw["value"], "mW", pw["why"], "rules/fpv.json vtx_power_mw_min")]
+                 if pw and not re.search(pw.get("except_words") or r"$^", text) else [])
         vtx = ReqSet("video transmitter", f"{system} 5.8ghz fpv vtx video transmitter",
-                     [same, band, mass,
+                     [same, band, mass, *power,
                       Req("supply_v_max", "stated", None, "V", "its input range, to wire it to the flight pack or "
                           "5 V", "rules/fpv.json vtx_power", must=False)],
                      qty=1, does="sends the camera's picture to the goggles")

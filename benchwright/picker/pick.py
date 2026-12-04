@@ -264,6 +264,11 @@ def same_product(a: Listing, b: Listing) -> bool:
     return not ka or bool(ka & kb)
 
 
+# specs whose listed values are settings of the one product, switched after it arrives, not variants to pick on
+# the page: a video transmitter's "25/200/400/600mW" output power
+SETTINGS = {"tx_power_mw"}
+
+
 def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> list[dict]:
     rows = []
     for r in rs.reqs:
@@ -271,9 +276,12 @@ def evaluate(rs: ReqSet, L: Listing, specs: dict, extra: Callable | None) -> lis
         ok, note = check(r, val)
         nums = X.number(val) if val is not None else []
         good = [x for x in nums if check(Req(r.key, r.op, r.value), Value(x, "", ""))[0]] if ok else []
+        setting = r.key in SETTINGS and len(nums) > 1
+        if setting and ok:
+            note = f"up to {max(nums):g} (set on the part: {', '.join(f'{x:g}' for x in nums)})"
         rows.append({"req": r.text(), "key": r.key, "must": r.must, "ok": ok, "value": note,
-                     "num": (good or nums or [None])[0],
-                     "chooses": bool(good) and len(good) < len(nums),   # some variants fail: this row picks one
+                     "num": max(good) if setting and good else (good or nums or [None])[0],
+                     "chooses": not setting and bool(good) and len(good) < len(nums),   # some variants fail: this row picks one
                      "vals": (val.v if isinstance(val.v, list) else [val.v]) if val is not None else [],
                      "field": val.field if val else "",
                      "text": val.text if val else "", "listing": (val.listing or L.url) if val else "", "why": r.why,
