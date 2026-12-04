@@ -329,7 +329,8 @@ class Lift:
             need = (_v(R, "tw_min") * (others_g + _v(R, "rotors") * m_each) / 1000.0 * G / _v(R, "rotors")
                     if m_each else t_max)
             # a listing sold in several kv variants passes on the first variant that meets thrust and current
-            kvs = [x for x in X.number(specs.get("kv")) if lo <= x <= hi] or [kv]
+            listed = X.number(specs.get("kv"))
+            kvs = [x for x in listed if lo <= x <= hi] or [kv]
             r = None
             for k in kvs:
                 r = self.calc("power_motors.motor_propeller_operating_point",
@@ -343,7 +344,9 @@ class Lift:
                      "ok": bool(r and r["thrust"] >= need), "value": f"{r['thrust']:.2f} N" if r else "not computed",
                      "field": "engcalc power_motors.motor_propeller_operating_point", "text": "", "listing": L.url,
                      "why": R["tw_min"]["why"], "by": "rules/lift.json tw_min",
-                     "variant": k if len(kvs) > 1 else None}]
+                     # several kv values on one listing are variants: name the one to buy even when only one of
+                     # them is in range ("500KV 700KV 1000KV" with 700 the only fit)
+                     "variant": k if len(set(listed)) > 1 else None}]
             if r:
                 rows.append({"req": "current at full throttle within the motor's rating", "key": "current",
                              "must": True, "ok": imax is not None and r["current"] <= imax,
@@ -512,9 +515,8 @@ def chosen_variant(pk):
     for r in pk.proof:
         if r.get("key") == "kv":
             r["num"] = k
-            if str(r.get("value", "")).startswith("choose the"):
-                r["value"] = f"choose the {k:g} option"
-    pk.notes = [f"kv: choose the {k:g} option" if n.startswith("kv: choose the") else n for n in pk.notes]
+            r["value"] = f"choose the {k:g} option"
+    pk.notes = [n for n in pk.notes if not n.startswith("kv: choose the")] + [f"kv: choose the {k:g} option"]
     return pk
 
 
