@@ -1,6 +1,6 @@
 # Parts to buy
 
-Cost to build: **$378.21**. Cost to run it (things you need to use it, skip any you already own): **$72.74**.
+Cost to build: **$391.01**. Cost to run it (things you need to use it, skip any you already own): **$75.73**.
 
 Every part below is a specific product read from the shop on the date shown. Each spec that matters says why the build needs it and which part of the listing states it, so you can judge a substitute.
 
@@ -11,9 +11,10 @@ Every part below is a specific product read from the shop on the date shown. Eac
 - **What it does:** Spins a propeller; together the motors hold the build up and steer it. Here: spins a propeller; four of them hold the build up and steer it.
 - **Buy:** 4 x $31.19 at Amazon (made by MAD COMPONENTS), price read 2026-12-01: [product page](https://www.amazon.com/dp/B0DC9SBPGR)
 - **Why this one:**
-  - Checked: 13.01 N (thrust at full throttle >= 11.76 N (with this motor's own mass))
+  - Checked: 13.01 N (thrust at full throttle >= 11.75 N (with this motor's own mass))
   - Checked: 17.3 A vs 105.4 A (current at full throttle within the motor's rating)
   - KV rating: **500, 700, 1000 rpm/V**. The speed this propeller must reach for the thrust the build needs at this pack voltage (stated in the title)
+- **Choose:** the 500 rpm/V option on the page
 
 ### Propeller: Gemfan 1045 Propeller CW CCW
 
@@ -55,13 +56,13 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Largest battery: **8000 mAh**. The battery is no larger than the frame is made to take (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Flight controller: MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support…
+### Flight controller: OddityRC Vortex H743 Flight Controller
 
 - **What it does:** Keeps the build level and flies it from the pilot's sticks or its own plan. Here: keeps the build level and flies it, reading the radio and sensors.
-- **Buy:** 1 x $39.99 at RoboFusion (Shop), price read 2026-12-01: [product page](https://robofusion.ca/products/micoair405-flight-controller-with-bmi088-spl06-support-ardupilot-inav-for-long-range-fpv-drone?variant=47313790763327&_gsid=36BdrYnk44T8&utm_source=shopify&utm_medium=catalog) · [checkout](https://robofusion.ca/buy/47313790763327:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=36BdrYnk44T8&_gsid=36BdrYnk44T8&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $52.79 at OddityRC (Shop), price read 2026-12-01: [product page](https://oddityrc.com/products/h743-fc?variant=44945921867926&_gsid=36BdrYnk44T8&utm_source=shopify&utm_medium=catalog) · [checkout](https://oddityrc.com/buy/44945921867926:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=36BdrYnk44T8&_gsid=36BdrYnk44T8&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
-  - Runs: **ardupilot, INAV**. It must run a firmware that can gripper, position_hold, return_home, stabilise (stated in the title)
-  - Serial ports: **6**. 2 serial ports: GNSS receiver, radio receiver (stated in the listing's description)
+  - Runs: **ardupilot, INAV, betaflight**. It must run a firmware that can gripper, position_hold, return_home, stabilise (stated in the listing's description)
+  - Serial ports: **7**. 2 serial ports: GNSS receiver, radio receiver (stated in the listing's description)
   - Mount pattern: **30.5 mm**. Mounts on the speed controller's stack (stated in the listing's description)
 - **Shipping:** not stated by the shop; added at checkout
 
@@ -102,10 +103,10 @@ Every part below is a specific product read from the shop on the date shown. Eac
   - Cells (max): **6**. Balances a 6S pack cell by cell (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
 
-### Radio transmitter: RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2
+### Radio transmitter: RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color
 
 - **What it does:** The handheld controller you fly it with. Here: the handheld controller the pilot flies with (needed to operate the receiver).
-- **Buy:** 1 x $43.00 at FpvFaster (Shop), price read 2026-12-01: [product page](https://www.fpvfaster.com.au/products/radiomaster-t8l-radio-transmitter-elrs-2-4g-controller-mode-2?variant=42226132451410&_gsid=STUDHfEiWKzP&utm_source=shopify&utm_medium=catalog) · [checkout](https://www.fpvfaster.com.au/buy/42226132451410:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=STUDHfEiWKzP&_gsid=STUDHfEiWKzP&context/payment/0/handler=dev.shopify.shop_pay)
+- **Buy:** 1 x $45.99 at Pyrodrone (Shop), price read 2026-12-01: [product page](https://pyrodrone.com/products/radiomaster-t8l-rc-transmitter-elrs-fcc-choose-color?variant=42581300150315&_gsid=STUDHfEiWKzP&utm_source=shopify&utm_medium=catalog) · [checkout](https://pyrodrone.com/buy/42581300150315:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=STUDHfEiWKzP&_gsid=STUDHfEiWKzP&context/payment/0/handler=dev.shopify.shop_pay)
 - **Why this one:**
   - Protocol: **ELRS**. The same protocol as the receiver (stated in the title)
 - **Shipping:** not stated by the shop; added at checkout
@@ -122,7 +123,7 @@ Each pair of bought parts that connect was checked against what both listings st
 - **The battery is no larger than the frame is made to take:** fits. flight battery 6000; frame 8000.
 - **The flight controller bolts onto the speed controller's stack:** fits. flight controller 30.5; speed controller 30.5.
 - **The board is rated for the battery's voltage:** fits. flight battery 6; motor 6.
-- **The board is rated for the battery's voltage:** fits. flight battery 6; flight controller 6.
+- **The board is rated for the battery's voltage:** fits. flight battery 6; flight controller 8.
 - **The board is rated for the battery's voltage:** fits. flight battery 6; speed controller 6.
 - **The charger balances every cell of the battery:** fits. flight battery 6; battery charger 6.
 - **The transmitter speaks the receiver's radio protocol:** fits. radio receiver ELRS; radio transmitter ELRS.

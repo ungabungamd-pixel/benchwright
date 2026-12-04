@@ -4,10 +4,10 @@ Request: *a drone with a claw that picks up litter up to 200 g, with GPS, for 15
 
 ## What came out
 
-- Cost: $378.21 against $500.00 asked
+- Cost: $391.01 against $500.00 asked
 - Requirements: 8 of 8 met
 - Checks: 23 of 24 pass
-- Calculations: 782 engcalc calculations
+- Calculations: 786 engcalc calculations
 
 ## Sub-assemblies
 
@@ -26,17 +26,17 @@ Breakdown checked against: https://en.wikipedia.org/wiki/Drone (cache, 2026-12-0
 
 | Sub-assembly | Part | Chosen | Function | Why this one |
 |---|---|---|---|---|
-| lift | motor | MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon) |  | spins a propeller; four of them hold the build up and steer it |
+| lift | motor | MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon) |  | spins a propeller; four of them hold the build up and steer it; kv: choose the 500 option |
 | lift | propeller | Gemfan 1045 Propeller CW CCW (Dronehint.com (Shop)) |  | turns motor power into thrust; shipping not stated by the shop: added at checkout |
 | lift | flight battery | 22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug (OntProduct (Shop)) | energy for the flight time asked | stores the energy for the flight; shipping not stated by the shop: added at checkout |
 | lift | speed controller | JHEMCU RuiBet 45A 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dshot600 ESC (MiOT Store (Shop)) | switches the battery current to each motor | switches the battery current to each motor at the speed the flight controller asks; shipping not stated by the shop: added at checkout |
 | lift | frame | DarwinFPV X10 Long Range FPV Drone Frame (DarwinFPV - Official Store (Shop)) | holds the motors at their spacing and carries everything | holds the motors at the right spacing and carries every other part; shipping not stated by the shop: added at checkout |
-| lift | flight controller | MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot INAV (RoboFusion (Shop)) | keeps it level and flies it | keeps the build level and flies it, reading the radio and sensors; shipping not stated by the shop: added at checkout |
+| lift | flight controller | OddityRC Vortex H743 Flight Controller (OddityRC (Shop)) | keeps it level and flies it | keeps the build level and flies it, reading the radio and sensors; shipping not stated by the shop: added at checkout |
 | lift | battery charger | C6 50W 1-6S Compact AC Balance Charger (Rotor Riot (Shop)) |  | charges the 6S flight battery (needed to use it); shipping not stated by the shop: added at checkout |
 | navigation | GNSS receiver | MicoAir MG-A01 M10 GPS 25mm Standard Size with Compass QMC5883L Module (Amazon) |  | tells the flight controller where it is and which way it points |
 | gripper | gripper servo | MG996R 55g Metal Gear Torque Digital Servo 15KG (DIYMORE (Shop)) | closes the jaws with the force the object needs | opens and closes the claw; shipping not stated by the shop: added at checkout |
 | radio control link | radio receiver | RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)) | receives the stick commands | receives the pilot's stick commands; shipping not stated by the shop: added at checkout |
-| radio control link | radio transmitter | RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop)) | the handheld controller (needed to operate it) | the handheld controller the pilot flies with (needed to operate the receiver); shipping not stated by the shop: added at checkout |
+| radio control link | radio transmitter | RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop)) | the handheld controller (needed to operate it) | the handheld controller the pilot flies with (needed to operate the receiver); shipping not stated by the shop: added at checkout |
 
 ## Requirements traceability
 
@@ -44,18 +44,18 @@ Every stated requirement is a must-pass rule.
 
 | ID | Requirement | Request words | Rule | Satisfied by | Measured | Result |
 |---|---|---|---|---|---|---|
-| REQ-BUDGET | Total cost | 500 dollars | <= 500 USD | the whole bill of materials | 378.21 USD | PASS |
-| REQ-LOAD | Load it carries or holds | picks up litter up to 200 g | >= 0.2 kg | carried in the all-up mass (1573.2 g) at thrust-to-weight 2.599; held by a 5.12 N grip | 0.2 kg | PASS |
+| REQ-BUDGET | Total cost | 500 dollars | <= 500 USD | the whole bill of materials | 391.01 USD | PASS |
+| REQ-LOAD | Load it carries or holds | picks up litter up to 200 g | >= 0.2 kg | carried in the all-up mass (1571.2 g) at thrust-to-weight 2.602; held by a 5.12 N grip | 0.2 kg | PASS |
 | REQ-RUNTIME | Battery runtime | for 15 minutes | >= 0.25 h | hover flight time from the flight battery's stated capacity, landing with the reserve (battery_runtime_power) | 0.2583 h | PASS |
 | REQ-BATTERY | Feature: battery | battery | present | battery in the bill | yes | PASS |
 | FUNC-LIFT | Function: lift | holds the build up in the air with its own rotors and flies it | a part that does it, passing its checks | lift | MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon), Gemfan 1045 Propeller CW CCW (Dronehint.com (Shop)) | PASS |
 | FUNC-NAVIGATION | Function: navigation | knows where it is and which way it points | a part that does it, passing its checks | navigation | MicoAir MG-A01 M10 GPS 25mm Standard Size with Compass QMC5883L Module (Amazon) | PASS |
 | FUNC-GRIPPER | Function: gripper | grabs an object, holds it by friction while moving, and lets it go | a part that does it, passing its checks | grip | MG996R 55g Metal Gear Torque Digital Servo 15KG (DIYMORE (Shop)) | PASS |
-| FUNC-RADIO-CONTROL-LINK | Function: radio control link | lets a person steer it from a handheld transmitter | a part that does it, passing its checks | radio_link | RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)), RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop)) | PASS |
+| FUNC-RADIO-CONTROL-LINK | Function: radio control link | lets a person steer it from a handheld transmitter | a part that does it, passing its checks | radio_link | RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)), RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop)) | PASS |
 
 ## Key numbers
 
-- **lift**: auw_g = 1573, hover_thrust_n = 5.007, max_thrust_need_n = 10.01, full_thrust_n = 13.01, full_current_a = 17.29, hover_throttle = 0.615, battery_power_w = 412.3, peak_current_a = 73, pitch_in = 4.5, kv = 500
+- **lift**: auw_g = 1571, hover_thrust_n = 5.002, max_thrust_need_n = 10, full_thrust_n = 13.01, full_current_a = 17.29, hover_throttle = 0.615, battery_power_w = 411.8, peak_current_a = 73, pitch_in = 4.5, kv = 500
 - **gripper**: grip_force_n = 5.12, servo_torque_need_kgcm = 3.66
 
 ## Printed parts
@@ -70,12 +70,12 @@ Every stated requirement is a must-pass rule.
 
 | Check | Result | Detail |
 |---|---|---|
-| SEL-LIFT | pass | 10 in propellers on 6S: thrust-to-weight 2.599, hover throttle 0.615, flight time 15.5 min, all-up mass 1573.2 g |
+| SEL-LIFT | pass | 10 in propellers on 6S: thrust-to-weight 2.602, hover throttle 0.615, flight time 15.5 min, all-up mass 1571.2 g |
 | SEL-FIT-BATTERY-LEAD-1 | pass | the battery plugs into the speed controller's power lead: flight battery ['xt60'] / speed controller ['xt60'] |
 | SEL-FIT-BATTERY-IN-FRAME-2 | pass | the battery is no larger than the frame is made to take: flight battery [6000.0] / frame [8000.0] |
 | SEL-FIT-STACK-3 | pass | the flight controller bolts onto the speed controller's stack: flight controller [30.5] / speed controller [30.5] |
 | SEL-FIT-PACK-VOLTAGE-4 | pass | the board is rated for the battery's voltage: flight battery [6.0] / motor [6.0] |
-| SEL-FIT-PACK-VOLTAGE-5 | pass | the board is rated for the battery's voltage: flight battery [6.0] / flight controller [6.0] |
+| SEL-FIT-PACK-VOLTAGE-5 | pass | the board is rated for the battery's voltage: flight battery [6.0] / flight controller [8.0] |
 | SEL-FIT-PACK-VOLTAGE-6 | pass | the board is rated for the battery's voltage: flight battery [6.0] / speed controller [6.0] |
 | SEL-FIT-CHARGER-CELLS-7 | pass | the charger balances every cell of the battery: flight battery [6.0] / battery charger [6.0] |
 | SEL-FIT-RADIO-PROTOCOL-8 | pass | the transmitter speaks the receiver's radio protocol: radio receiver ['elrs'] / radio transmitter ['elrs'] |

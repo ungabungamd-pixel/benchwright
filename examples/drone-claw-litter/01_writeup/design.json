@@ -53,7 +53,7 @@
     "name": "MAD BSC 3120 500KV 700KV 1000KV 6S-12S Brushless Motor (Amazon)",
     "qty": 4,
     "unit_price": 31.19,
-    "why": "spins a propeller; four of them hold the build up and steer it"
+    "why": "spins a propeller; four of them hold the build up and steer it; kv: choose the 500 option"
    },
    {
     "role": "propeller",
@@ -89,10 +89,10 @@
    },
    {
     "role": "flight controller",
-    "id": "pick-robofusion-shop-micoair-f405-v2-flight-controller-with-bmi08",
-    "name": "MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot INAV (RoboFusion (Shop))",
+    "id": "pick-oddityrc-shop-oddityrc-vortex-h743-flight-controller",
+    "name": "OddityRC Vortex H743 Flight Controller (OddityRC (Shop))",
     "qty": 1,
-    "unit_price": 39.99,
+    "unit_price": 52.79,
     "why": "keeps the build level and flies it, reading the radio and sensors; shipping not stated by the shop: added at checkout"
    },
    {
@@ -135,10 +135,10 @@
    },
    {
     "role": "radio transmitter",
-    "id": "pick-fpvfaster-shop-radiomaster-t8l-radio-transmitter-elrs-2-4g-c",
-    "name": "RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))",
+    "id": "pick-pyrodrone-shop-radiomaster-t8l-rc-transmitter-elrs-fcc-choos",
+    "name": "RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop))",
     "qty": 1,
-    "unit_price": 43.0,
+    "unit_price": 45.99,
     "why": "the handheld controller the pilot flies with (needed to operate the receiver); shipping not stated by the shop: added at checkout"
    }
   ],
@@ -158,28 +158,28 @@
   },
   "subassemblies": {
    "lift": {
-    "auw_g": 1573.2,
+    "auw_g": 1571.2,
     "masses_g": {
      "motor": 586.0,
      "propeller": 36.0,
      "flight battery": 326.0,
      "speed controller": 14.5,
      "frame": 293.9,
-     "flight controller": 9.0
+     "flight controller": 7.0
     },
-    "hover_thrust_n": 5.007,
-    "max_thrust_need_n": 10.014,
+    "hover_thrust_n": 5.002,
+    "max_thrust_need_n": 10.004,
     "full_thrust_n": 13.014,
     "full_current_a": 17.29,
     "hover_throttle": 0.615,
-    "battery_power_w": 412.3,
+    "battery_power_w": 411.8,
     "peak_current_a": 73.0,
     "pitch_in": 4.5,
     "kv": 500.0,
     "ct_low": 0.0781,
     "cp_high": 0.047,
-    "sized_for_g": 2042.2,
-    "thrust_to_weight": 2.599,
+    "sized_for_g": 2040.2,
+    "thrust_to_weight": 2.602,
     "flight_time_min": 15.5,
     "peak_c_rate": 12.17,
     "min_wheelbase_mm": 395.1,
@@ -187,7 +187,7 @@
     "propeller_in": 10,
     "cells": 6,
     "pack_voltage_v": 22.200000000000003,
-    "lift_cost_usd": 339.14
+    "lift_cost_usd": 351.94
    },
    "navigation": {},
    "gripper": {
@@ -290,8 +290,8 @@
     ],
     "rot": 0.0,
     "kind": "print",
-    "step_file": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\gripper_mount.step",
-    "stl_file": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\gripper_mount.stl",
+    "step_file": "runs\\rebuild-drone\\cad\\gripper_mount.step",
+    "stl_file": "runs\\rebuild-drone\\cad\\gripper_mount.stl",
     "volume_cm3": 29.05,
     "mass_g": 24.9,
     "price_each": 0.6,
@@ -319,8 +319,8 @@
     "rot": 0.0,
     "kind": "print",
     "jaw_mm": 45.0,
-    "step_file": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\jaw_moving.step",
-    "stl_file": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\jaw_moving.stl",
+    "step_file": "runs\\rebuild-drone\\cad\\jaw_moving.step",
+    "stl_file": "runs\\rebuild-drone\\cad\\jaw_moving.stl",
     "volume_cm3": 2.8,
     "mass_g": 3.2,
     "price_each": 0.08,
@@ -348,8 +348,8 @@
     "rot": 0.0,
     "kind": "print",
     "jaw_mm": 45.0,
-    "step_file": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\jaw_fixed.step",
-    "stl_file": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\cad\\jaw_fixed.stl",
+    "step_file": "runs\\rebuild-drone\\cad\\jaw_fixed.step",
+    "stl_file": "runs\\rebuild-drone\\cad\\jaw_fixed.stl",
     "volume_cm3": 7.96,
     "mass_g": 6.8,
     "price_each": 0.16,
@@ -369,7 +369,7 @@
     "label": "Total cost",
     "words": "500 dollars",
     "rule": "<= 500 USD",
-    "measured": 378.21,
+    "measured": 391.01,
     "unit": "USD",
     "by": "the whole bill of materials",
     "ok": true,
@@ -382,7 +382,7 @@
     "rule": ">= 0.2 kg",
     "measured": 0.2,
     "unit": "kg",
-    "by": "carried in the all-up mass (1573.2 g) at thrust-to-weight 2.599; held by a 5.12 N grip",
+    "by": "carried in the all-up mass (1571.2 g) at thrust-to-weight 2.602; held by a 5.12 N grip",
     "ok": true,
     "source": "rules"
    },
@@ -446,7 +446,7 @@
     "label": "Function: radio control link",
     "words": "lets a person steer it from a handheld transmitter",
     "rule": "a part that does it, passing its checks",
-    "measured": "RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)), RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))",
+    "measured": "RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)), RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop))",
     "unit": "",
     "by": "radio_link",
     "ok": true,
@@ -492,7 +492,7 @@
     "what": "the flight controller bolts onto the speed controller's stack",
     "a": "flight controller",
     "b": "speed controller",
-    "a_part": "MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot (RoboFusion (Shop))",
+    "a_part": "OddityRC Vortex H743 Flight Controller (OddityRC (Shop))",
     "b_part": "JHEMCU RuiBet  45A  4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Ds (MiOT Store (Shop))",
     "a_values": [
      30.5
@@ -525,12 +525,12 @@
     "a": "flight battery",
     "b": "flight controller",
     "a_part": "22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug for RC Drone (OntProduct (Shop))",
-    "b_part": "MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot (RoboFusion (Shop))",
+    "b_part": "OddityRC Vortex H743 Flight Controller (OddityRC (Shop))",
     "a_values": [
      6.0
     ],
     "b_values": [
-     6.0
+     8.0
     ],
     "key": "cells_max",
     "status": "fits"
@@ -573,7 +573,7 @@
     "a": "radio receiver",
     "b": "radio transmitter",
     "a_part": "RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop))",
-    "b_part": "RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))",
+    "b_part": "RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop))",
     "a_values": [
      "elrs"
     ],
@@ -589,7 +589,7 @@
     "a": "radio receiver",
     "b": "radio transmitter",
     "a_part": "RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop))",
-    "b_part": "RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))",
+    "b_part": "RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop))",
     "a_values": [
      2400.0
     ],
@@ -697,7 +697,7 @@
    "mass_g": 146.5,
    "source": "https://www.amazon.com/dp/B0DC9SBPGR",
    "kind": "buy",
-   "note": "spins a propeller; four of them hold the build up and steer it",
+   "note": "spins a propeller; four of them hold the build up and steer it; kv: choose the 500 option",
    "total": 124.76
   },
   {
@@ -746,14 +746,14 @@
   },
   {
    "ref": "flight controller",
-   "name": "MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot INAV (RoboFusion (Shop))",
+   "name": "OddityRC Vortex H743 Flight Controller (OddityRC (Shop))",
    "qty": 1,
-   "unit_price": 39.99,
-   "mass_g": 9.0,
-   "source": "https://robofusion.ca/products/micoair405-flight-controller-with-bmi088-spl06-support-ardupilot-inav-for-long-range-fpv-drone?variant=47313790763327&_gsid=36BdrYnk44T8&utm_source=shopify&utm_medium=catalog",
+   "unit_price": 52.79,
+   "mass_g": 7.0,
+   "source": "https://oddityrc.com/products/h743-fc?variant=44945921867926&_gsid=36BdrYnk44T8&utm_source=shopify&utm_medium=catalog",
    "kind": "buy",
    "note": "keeps the build level and flies it, reading the radio and sensors; shipping not stated by the shop: added at checkout",
-   "total": 39.99
+   "total": 52.79
   },
   {
    "ref": "battery charger",
@@ -801,14 +801,14 @@
   },
   {
    "ref": "radio transmitter",
-   "name": "RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))",
+   "name": "RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop))",
    "qty": 1,
-   "unit_price": 43.0,
+   "unit_price": 45.99,
    "mass_g": 204.0,
-   "source": "https://www.fpvfaster.com.au/products/radiomaster-t8l-radio-transmitter-elrs-2-4g-controller-mode-2?variant=42226132451410&_gsid=STUDHfEiWKzP&utm_source=shopify&utm_medium=catalog",
+   "source": "https://pyrodrone.com/products/radiomaster-t8l-rc-transmitter-elrs-fcc-choose-color?variant=42581300150315&_gsid=STUDHfEiWKzP&utm_source=shopify&utm_medium=catalog",
    "kind": "run",
    "note": "the handheld controller the pilot flies with (needed to operate the receiver); shipping not stated by the shop: added at checkout",
-   "total": 43.0
+   "total": 45.99
   },
   {
    "ref": "gripper_mount",
@@ -844,12 +844,12 @@
    "total": 0.16
   }
  ],
- "cost_usd": 378.21,
+ "cost_usd": 391.01,
  "checks": [
   {
    "id": "SEL-LIFT",
    "ok": true,
-   "message": "10 in propellers on 6S: thrust-to-weight 2.599, hover throttle 0.615, flight time 15.5 min, all-up mass 1573.2 g",
+   "message": "10 in propellers on 6S: thrust-to-weight 2.602, hover throttle 0.615, flight time 15.5 min, all-up mass 1571.2 g",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -899,7 +899,7 @@
   {
    "id": "SEL-FIT-PACK-VOLTAGE-5",
    "ok": true,
-   "message": "the board is rated for the battery's voltage: flight battery [6.0] / flight controller [6.0]",
+   "message": "the board is rated for the battery's voltage: flight battery [6.0] / flight controller [8.0]",
    "stage": "selection",
    "severity": "info",
    "value": null,
@@ -1088,20 +1088,20 @@
   }
  ],
  "files": {
-  "render_iso": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\assembly_iso.png",
-  "render_front": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\assembly_front.png",
-  "render_top": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\assembly_top.png",
-  "render_exploded": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\assembly_exploded.png",
-  "render_part_gripper_mount": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\part_gripper_mount.png",
-  "render_part_jaw_moving": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\part_jaw_moving.png",
-  "render_part_jaw_fixed": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\renders\\part_jaw_fixed.png",
-  "report": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\project_report.pdf",
-  "build_book": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\manual\\build_book.pdf",
-  "parts": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\parts.md",
-  "firmware": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\firmware\\ardupilot.param",
-  "firmware_setup": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\firmware\\setup.md",
-  "verification": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\verification.md",
-  "design_review": "C:\\Users\\NYAAAN~1\\AppData\\Local\\Temp\\claude\\3856d1f2b1e9f67f\\2ad00c89-fc0a-4313-b049-69e064dc65d7\\scratchpad\\rebuild-drone-claw-litter\\design_review.md"
+  "render_iso": "runs\\rebuild-drone\\renders\\assembly_iso.png",
+  "render_front": "runs\\rebuild-drone\\renders\\assembly_front.png",
+  "render_top": "runs\\rebuild-drone\\renders\\assembly_top.png",
+  "render_exploded": "runs\\rebuild-drone\\renders\\assembly_exploded.png",
+  "render_part_gripper_mount": "runs\\rebuild-drone\\renders\\part_gripper_mount.png",
+  "render_part_jaw_moving": "runs\\rebuild-drone\\renders\\part_jaw_moving.png",
+  "render_part_jaw_fixed": "runs\\rebuild-drone\\renders\\part_jaw_fixed.png",
+  "report": "runs\\rebuild-drone\\project_report.pdf",
+  "build_book": "runs\\rebuild-drone\\manual\\build_book.pdf",
+  "parts": "runs\\rebuild-drone\\parts.md",
+  "firmware": "runs\\rebuild-drone\\firmware\\ardupilot.param",
+  "firmware_setup": "runs\\rebuild-drone\\firmware\\setup.md",
+  "verification": "runs\\rebuild-drone\\verification.md",
+  "design_review": "runs\\rebuild-drone\\design_review.md"
  },
  "breakdown": [
   {

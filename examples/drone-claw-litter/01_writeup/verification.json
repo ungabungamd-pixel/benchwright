@@ -88,7 +88,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "SEL-LIFT: 10 in propellers on 6S: thrust-to-weight 2.599, hover throttle 0.615, flight time 15.5 min, all-up mass 1573.2 g",
+     "detail": "SEL-LIFT: 10 in propellers on 6S: thrust-to-weight 2.602, hover throttle 0.615, flight time 15.5 min, all-up mass 1571.2 g",
      "source": "sizer",
      "part": null
     }
@@ -132,9 +132,9 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "flight controller: MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot: 6 of 6 requirements proved by the listing",
-     "source": "https://robofusion.ca/products/micoair405-flight-controller-with-bmi088-spl06-support-ardupilot-inav-for-long-range-fpv-drone?variant=47313790763327&_gsid=36BdrYnk44T8&utm_source=shopify&utm_medium=catalog",
-     "part": "MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot INAV (RoboFusion (Shop))"
+     "detail": "flight controller: OddityRC Vortex H743 Flight Controller (OddityRC (Shop)): 6 of 6 requirements proved by the listing",
+     "source": "https://oddityrc.com/products/h743-fc?variant=44945921867926&_gsid=36BdrYnk44T8&utm_source=shopify&utm_medium=catalog",
+     "part": "OddityRC Vortex H743 Flight Controller (OddityRC (Shop))"
     },
     {
      "ok": true,
@@ -162,7 +162,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "stack: the flight controller bolts onto the speed controller's stack: MicoAir F405 V2 Flight Controller with B / JHEMCU RuiBet  45A  4 In 1 Brushless ESC",
+     "detail": "stack: the flight controller bolts onto the speed controller's stack: OddityRC Vortex H743 Flight Controller ( / JHEMCU RuiBet  45A  4 In 1 Brushless ESC",
      "source": "rules/compat.json",
      "part": null
     },
@@ -176,7 +176,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "pack-voltage: the board is rated for the battery's voltage: 22.2V 6000mAh 65C 6S LiPo Battery XT60 P / MicoAir F405 V2 Flight Controller with B",
+     "detail": "pack-voltage: the board is rated for the battery's voltage: 22.2V 6000mAh 65C 6S LiPo Battery XT60 P / OddityRC Vortex H743 Flight Controller (",
      "source": "rules/compat.json",
      "part": null
     },
@@ -269,23 +269,23 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "radio transmitter: RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFast: 3 of 3 requirements proved by the listing",
-     "source": "https://www.fpvfaster.com.au/products/radiomaster-t8l-radio-transmitter-elrs-2-4g-controller-mode-2?variant=42226132451410&_gsid=STUDHfEiWKzP&utm_source=shopify&utm_medium=catalog",
-     "part": "RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop))"
+     "detail": "radio transmitter: RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (S: 3 of 3 requirements proved by the listing",
+     "source": "https://pyrodrone.com/products/radiomaster-t8l-rc-transmitter-elrs-fcc-choose-color?variant=42581300150315&_gsid=STUDHfEiWKzP&utm_source=shopify&utm_medium=catalog",
+     "part": "RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop))"
     }
    ],
    "fit": [
     {
      "ok": true,
      "severity": "info",
-     "detail": "radio-protocol: the transmitter speaks the receiver's radio protocol: RadioMaster XR2 Nano 2.4GHz ExpressLRS R / RadioMaster T8L Radio Transmitter ELRS 2",
+     "detail": "radio-protocol: the transmitter speaks the receiver's radio protocol: RadioMaster XR2 Nano 2.4GHz ExpressLRS R / RadioMaster T8L RC Transmitter ELRS (FCC",
      "source": "rules/compat.json",
      "part": null
     },
     {
      "ok": true,
      "severity": "info",
-     "detail": "radio-band: the transmitter and receiver use the same band: RadioMaster XR2 Nano 2.4GHz ExpressLRS R / RadioMaster T8L Radio Transmitter ELRS 2",
+     "detail": "radio-band: the transmitter and receiver use the same band: RadioMaster XR2 Nano 2.4GHz ExpressLRS R / RadioMaster T8L RC Transmitter ELRS (FCC",
      "source": "rules/compat.json",
      "part": null
     }
@@ -308,7 +308,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "REQ-BUDGET Total cost: 378.21 against <= 500 USD",
+     "detail": "REQ-BUDGET Total cost: 391.01 against <= 500 USD",
      "source": "the whole bill of materials",
      "part": null
     },
@@ -316,7 +316,7 @@
      "ok": true,
      "severity": "info",
      "detail": "REQ-LOAD Load it carries or holds: 0.2 against >= 0.2 kg",
-     "source": "carried in the all-up mass (1573.2 g) at thrust-to-weight 2.599; held by a 5.12 N grip",
+     "source": "carried in the all-up mass (1571.2 g) at thrust-to-weight 2.602; held by a 5.12 N grip",
      "part": null
     },
     {
@@ -357,7 +357,7 @@
     {
      "ok": true,
      "severity": "info",
-     "detail": "FUNC-RADIO-CONTROL-LINK Function: radio control link: RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)), RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFaster (Shop)) against a part that does it, passing its checks",
+     "detail": "FUNC-RADIO-CONTROL-LINK Function: radio control link: RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)), RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (Shop)) against a part that does it, passing its checks",
      "source": "radio_link",
      "part": null
     }
