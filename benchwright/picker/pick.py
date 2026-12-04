@@ -66,30 +66,55 @@ def lead_days(L: Listing) -> int | None:
         return None
 
 
-def prefer_one_cart(ranked: list, cost: Callable, rules: dict | None = None) -> tuple[list, str]:
+def shop_country(item, rules: dict | None = None) -> str | None:
+    """The country a shop sells from, by its web address (rules/shops.json country_domains: "fpvfaster.com.au" is
+    Australia), or None for one in the buyer's country or whose address names no country (".com")."""
+    r = shop_rules() if rules is None else rules
+    doms = r.get("country_domains") or {}
+    if not doms or not r.get("buyer_country"):
+        return None
+    L, d = item[0], (item[1] if len(item) > 1 and isinstance(item[1], dict) else {})
+    for url in (d.get("seller_url") or "", L.url or ""):
+        host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0].split(":")[0]
+        if not host:
+            continue
+        for suffix in sorted(doms, key=len, reverse=True):          # "com.au" before "au"
+            if host.endswith("." + suffix):
+                return doms[suffix]
+        return None
+    return None
+
+
+def prefer_one_cart(ranked: list, cost: Callable, rules: dict | None = None,
+                    cart: list | tuple = ()) -> tuple[list, str]:
     """rules/shops.json (or the rules a recorded run was made with): the preferred shop's passing listing comes first
     unless another shop saves more than switch_saving_usd on this part, or the preferred shop's delivery is more than
-    long_lead_days away. No preferred shop: the cheapest wins."""
+    long_lead_days away. With cart_shops, a shop the build already buys from counts as preferred too. No preferred
+    shop: the cheapest wins."""
     r = shop_rules() if rules is None else rules
     pref = r.get("prefer") or ""
     if not ranked or not pref:
         return ranked, ""
+    prefs = [pref] + ([s for s in cart if s != pref] if r.get("cart_shops") else [])
     best = ranked[0]
-    if best[0].shop == pref:
+    if best[0].shop in prefs:
         return ranked, ""
-    mine = [it for it in ranked if it[0].shop == pref and it[0].in_stock is not False]
+    mine = [it for it in ranked if it[0].shop in prefs and it[0].in_stock is not False
+            and (shop_country(it, r) is None or shop_country(best, r) is not None)]
     if not mine:
         return ranked, ""
     p = mine[0]
+    name = p[0].shop if p[0].shop == pref else f"{p[0].shop} (already in this build's cart)"
     days = lead_days(p[0])
     saving = cost(p) - cost(best)
     if days is not None and days > r["long_lead_days"]:
-        return ranked, (f"{best[0].shop} over {pref}: {pref}'s listing arrives in {days} days "
+        return ranked, (f"{best[0].shop} over {p[0].shop}: {p[0].shop}'s listing arrives in {days} days "
                         f"(more than {r['long_lead_days']})")
     if saving > r["switch_saving_usd"]:
-        return ranked, f"{best[0].shop} over {pref}: ${saving:.2f} less (more than ${r['switch_saving_usd']:.0f})"
+        return ranked, (f"{best[0].shop} over {p[0].shop}: ${saving:.2f} less "
+                        f"(more than ${r['switch_saving_usd']:.0f})")
     return [p] + [it for it in ranked if it is not p], (
-        f"{pref}, for one cart: {best[0].shop} was ${saving:.2f} less (under ${r['switch_saving_usd']:.0f})"
+        f"{name}, for one cart: {best[0].shop} was ${saving:.2f} less (under ${r['switch_saving_usd']:.0f})"
         if saving > 0 else "")
 
 
@@ -296,6 +321,7 @@ class Picker:
     def __init__(self, sources: list, cache: Cache, ledger=None, proof_source=None, shops: dict | None = None):
         self.sources, self.cache, self.ledger = sources, cache, ledger
         self.shops = shops                         # where to buy (rules/shops.json, or a recorded run's own)
+        self.cart: list[str] = []                  # the shops this build buys from so far, in order
         self.proof_source = proof_source           # the source searched for other listings of the same product
         self.proof_sources = None                  # several, when set (the final comparison also asks Amazon)
 
@@ -473,10 +499,21 @@ class Picker:
                 except (TypeError, ValueError, KeyError, ZeroDivisionError):
                     pass
             return round(total(it)[0], 2)
-        ranked = sorted(passing, key=lambda it: (0 if it[0].in_stock is True else 1, cost(it),
+        rules = shop_rules() if self.shops is None else self.shops
+        # a shop in another country only when no shop in the buyer's country passes (rules/shops.json abroad_why)
+        ranked = sorted(passing, key=lambda it: (0 if it[0].in_stock is True else 1,
+                                                 0 if shop_country(it, rules) is None else 1, cost(it),
                                                  -sum(1 for r in it[2] if r["ok"]), it[0].shop, it[0].url))
-        ranked, why_shop = prefer_one_cart(ranked, cost, self.shops)
+        ranked, why_shop = prefer_one_cart(ranked, cost, rules, self.cart)
         L, d, rows = ranked[0]
+        abroad = shop_country(ranked[0], rules)
+        if abroad:
+            why_shop = ((why_shop + "; ") if why_shop else "") + (
+                f"ships from {abroad}: no shop in {rules.get('buyer_country')} sells one that passes. The price is "
+                f"the shop catalog's US-dollar figure; the store may charge in its own currency, and international "
+                f"shipping and any import charges are added at checkout")
+        if L.shop not in self.cart:
+            self.cart.append(L.shop)
         t, packs = total(ranked[0])
         pk.listing, pk.proof, pk.packs, pk.unit_price, pk.total = d, rows, packs, L.price_usd, round(t, 2)
         sp = specs_by.get(L.url) or {}
