@@ -595,7 +595,7 @@ Every folder in [examples/](examples/) is a complete package, exactly as a run w
 | [general-weather](examples/general-weather/) | a WiFi weather station that logs every 5 minutes and runs a week on battery | $43.99: ESP32, BME280, 216 h on a 2500 mAh 18650 cell, counting the development board's 6 mA asleep |
 | [general-slider](examples/general-slider/) | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $109.87: NEMA 17 and TMC2208 belt axis on 2020 rail |
 | [general-scale](examples/general-scale/) | a kitchen scale up to 5 kg with 1 g resolution and a display | $38.78: 5 kg load cell, HX711 (0.38 g), OLED |
-| [drone-claw-litter](examples/drone-claw-litter/) | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $378.21: 10 in propellers on 6S, 6000 mAh; thrust-to-weight 2.6, 15.5 min |
+| [drone-claw-litter](examples/drone-claw-litter/) | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $391.01: 10 in propellers on 6S, 6000 mAh; thrust-to-weight 2.6, 15.5 min |
 
 Every bought part is a listing read live from Shop's catalog or Amazon during the run. The model answers came from
 Qwen3.5-4B through Lemonade on one desktop. Every example meets every stated requirement and verifies: each stage

@@ -1,6 +1,6 @@
 # Design review: a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars
 
-**Status: verified.** 8 of 8 requirements met; cost to build $378.21.
+**Status: verified.** 8 of 8 requirements met; cost to build $391.01.
 
 ## Sign-off
 
@@ -21,7 +21,7 @@
 
 holds the build up in the air with its own rotors and flies it
 
-Sized for: auw g 1573.2; hover thrust n 5.007; max thrust need n 10.014; full thrust n 13.014; full current a 17.29; hover throttle 0.615; battery power w 412.3; peak current a 73; pitch in 4.5; kv 500.
+Sized for: auw g 1571.2; hover thrust n 5.002; max thrust need n 10.004; full thrust n 13.014; full current a 17.29; hover throttle 0.615; battery power w 411.8; peak current a 73; pitch in 4.5; kv 500.
 
 | Part | Bought | Proof |
 |---|---|---|
@@ -30,7 +30,7 @@ Sized for: auw g 1573.2; hover thrust n 5.007; max thrust need n 10.014; full th
 | flight battery | 22.2V 6000mAh 65C 6S LiPo Battery XT60 Plug (OntProduct (Shop)) | cells min 6; cells max 6; capacity mah 6000; c rating 65; connector xt60; mass g 326; peak current 390 A |
 | speed controller | JHEMCU RuiBet 45A 4 In 1 Brushless ESC 3-6S 30.5X30.5 M4 BLHELI_S Dsho | form 4in1; current a 45; cells max 6; mount mm 30.5; mass g 14.5; connector xt60 |
 | frame | DarwinFPV X10 Long Range FPV Drone Frame (DarwinFPV - Official Store ( | max prop in 10; mass g 293.9; battery max mah 8000; max payload g 3500 g |
-| flight controller | MicoAir F405 V2 Flight Controller with BMI088 SPL06, Support Ardupilot | firmware ardupilot, inav; uarts 6; mount mm 30.5; cells max 6; mass g 9 |
+| flight controller | OddityRC Vortex H743 Flight Controller (OddityRC (Shop)) | firmware ardupilot, betaflight, inav; uarts 7; mount mm 30.5; cells max 8; mass g 7 |
 | battery charger | C6 50W 1-6S Compact AC Balance Charger (Rotor Riot (Shop)) | chemistry lihv, lipo, nimh; cells max 6 |
 
 Stages: sizing pass, parts pass, fit pass, electrical pass.
@@ -64,7 +64,7 @@ lets a person steer it from a handheld transmitter
 | Part | Bought | Proof |
 |---|---|---|
 | radio receiver | RadioMaster XR2 Nano 2.4GHz ExpressLRS Receiver (NewBeeDrone (Shop)) | protocol elrs; mass g 0.8 |
-| radio transmitter | RadioMaster T8L Radio Transmitter ELRS 2.4G Controller Mode 2 (FpvFast | protocol elrs |
+| radio transmitter | RadioMaster T8L RC Transmitter ELRS (FCC) - Choose Color (Pyrodrone (S | protocol elrs |
 
 Stages: parts pass, fit pass.
 

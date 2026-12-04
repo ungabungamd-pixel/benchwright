@@ -17,7 +17,7 @@ first.
 | `general-weather/` | a WiFi weather station that logs temperature, humidity and pressure every 5 minutes and runs on battery for a week | $43.99: ESP32, BME280, 216 h on a 2500 mAh 18650 cell with a charger and a 5 V boost, counting the development board's regulator and LED (6 mA) while it sleeps; radiation shield |
 | `general-slider/` | a motorized camera slider with 60 cm travel for a 1.5 kg camera | $109.87: NEMA 17 and a TMC2208 (silent, for video) on a 700 mm 2020 V-slot rail, GT2 belt, 0.013 mm per step |
 | `general-scale/` | a kitchen scale that weighs up to 5 kg with 1 g resolution and shows it on a display | $38.78: 5 kg load cell and HX711 (0.38 g noise-free), OLED, printed pan and base |
-| `drone-claw-litter/` | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $378.21: 10 in propellers on 6S, an X10 frame, a 6000 mAh pack; thrust-to-weight 2.6, 15.5 min (the handheld transmitter is not counted as lifted) |
+| `drone-claw-litter/` | a drone with a claw that picks up litter up to 200 g, with GPS, for 15 minutes, under 500 dollars | $391.01: 10 in propellers on 6S, an X10 frame, a 6000 mAh pack; thrust-to-weight 2.6, 15.5 min (the handheld transmitter is not counted as lifted) |
 
 Every bought part is a specific listing read live from Shop's catalog or Amazon during the run, with the value the
 listing states for each requirement; only fasteners and stock material come from the stock file. Every stated
