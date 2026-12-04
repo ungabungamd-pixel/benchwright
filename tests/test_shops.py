@@ -59,6 +59,63 @@ class OneCart(unittest.TestCase):
         self.assertEqual((out[0][0].shop, why), ("Amazon", ""))
 
 
+class CartShops(unittest.TestCase):
+    """A shop the build already buys from counts as preferred too, so its next part adds no shipping of its own."""
+
+    def test_a_shop_already_in_the_cart_wins_a_small_difference(self):
+        other = Listing(shop="Other Store (Shop)", url="https://other.test/1", title="part", price_usd=5.0,
+                        in_stock=True, read_at=READ)
+        items = sorted([(other, {}, []), (shop(9.0), {}, [])], key=lambda it: it[0].price_usd)
+        out, why = P.prefer_one_cart(items, lambda it: it[0].price_usd, P.shop_rules(), ["Small Store (Shop)"])
+        self.assertEqual(out[0][0].shop, "Small Store (Shop)")
+        self.assertIn("already in this build's cart", why)
+
+    def test_a_recording_without_the_rule_keeps_its_choice(self):
+        other = Listing(shop="Other Store (Shop)", url="https://other.test/1", title="part", price_usd=5.0,
+                        in_stock=True, read_at=READ)
+        items = sorted([(other, {}, []), (shop(9.0), {}, [])], key=lambda it: it[0].price_usd)
+        out, _ = P.prefer_one_cart(items, lambda it: it[0].price_usd, {"prefer": "Amazon", "switch_saving_usd": 10,
+                                                                     "long_lead_days": 14}, ["Small Store (Shop)"])
+        self.assertEqual(out[0][0].shop, "Other Store (Shop)")
+
+
+class Abroad(unittest.TestCase):
+    """A shop in another country is used only when no shop in the buyer's country passes."""
+
+    def item(self, url, seller_url=""):
+        return (Listing(shop="S", url=url, title="part", price_usd=1.0), {"seller_url": seller_url}, [])
+
+    def test_country_from_the_address(self):
+        self.assertEqual(P.shop_country(self.item("https://www.fpvfaster.com.au/products/t8l")), "Australia")
+        self.assertEqual(P.shop_country(self.item("https://robofusion.ca/products/fc")), "Canada")
+        self.assertEqual(P.shop_country(self.item("https://shop.example.co.uk/p")), "the United Kingdom")
+        self.assertIsNone(P.shop_country(self.item("https://www.amazon.com/dp/B0")))
+        self.assertIsNone(P.shop_country(self.item("https://speedyfpv.com/products/x")))
+
+    def test_a_recording_without_the_rule_names_no_country(self):
+        self.assertIsNone(P.shop_country(self.item("https://www.fpvfaster.com.au/p"), {"prefer": "Amazon"}))
+
+    def test_a_cheaper_shop_abroad_ranks_after_a_home_shop(self):
+        from benchwright.picker.cache import Cache
+        from benchwright.picker.model import Req, ReqSet
+        import os
+        import tempfile
+        os.environ["BENCHWRIGHT_CACHE"] = tempfile.mkdtemp()
+
+        class Src:
+            name = "shop"
+
+            def search(self, q):
+                return [Listing(shop="Far Store (Shop)", url="https://far.com.au/p/1", title="ELRS receiver",
+                                price_usd=5.0, in_stock=True).to_dict(),
+                        Listing(shop="Near Store (Shop)", url="https://near.com/p/1", title="ELRS receiver",
+                                price_usd=12.0, in_stock=True).to_dict()]
+
+        picker = P.Picker([Src()], Cache(tempfile.mkdtemp(), "live"), shops=P.shop_rules())
+        pk = picker.pick(ReqSet("radio receiver", "elrs receiver", [Req("protocol", "has_any", ["elrs"])], qty=1))
+        self.assertEqual(pk.listing["shop"], "Near Store (Shop)")
+
+
 class Recorded(unittest.TestCase):
     """A replay buys where its recorded run did: the shop rules saved with the recording, none for an older one."""
 
