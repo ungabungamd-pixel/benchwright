@@ -289,6 +289,16 @@ class FpvSpecs(unittest.TestCase):
     def test_vtx_power(self):
         self.assertEqual(self.read("Air VTX 5.8GHz 48CH 25mW Analog Video Transmitter")["tx_power_mw"].v, 25)
 
+    def test_motor_with_several_kv_names_the_one_to_buy(self):
+        from types import SimpleNamespace
+        from benchwright.design.general.lift import chosen_variant
+        pk = SimpleNamespace(proof=[{"key": "thrust", "variant": 700.0, "ok": True},
+                                    {"key": "kv", "value": "500, 700, 1000", "num": 500.0, "ok": True}], notes=[])
+        chosen_variant(pk)
+        self.assertEqual(pk.proof[1]["num"], 700.0)
+        self.assertEqual(pk.proof[1]["value"], "choose the 700 option")
+        self.assertIn("kv: choose the 700 option", pk.notes)
+
     def test_switchable_power_is_a_setting_not_a_variant(self):
         from benchwright.picker.pick import evaluate
         L_ = Listing(shop="", url="u", title="FX3 5.8GHz 25mW/200mW/400mW/600mW Switchable Mini VTX")
