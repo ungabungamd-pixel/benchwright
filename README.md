@@ -4,6 +4,10 @@
 
 **Describe a hardware project in one sentence. Get a build you can check, made on your own machine with AMD Lemonade.**
 
+<p align="center"><a href="#examples"><img src="assets/examples-grid.png" width="800" alt="Six designs Benchwright made from one sentence each: a litter-picking drone with a claw ($391.01), a motorized camera slider ($109.87), a 3D scanner ($97.65), a WiFi weather station ($43.99), a kitchen scale ($38.78) and a slingshot ($15.83)"></a></p>
+
+<p align="center">Each one from a single sentence, with every part priced from a real listing.</p>
+
 Benchwright is an open-source hardware project designer. From a plain-English request it works out the requirements,
 breaks the project into the functions it needs, sizes each one, picks a specific in-stock product for every bought
 part, draws every printed part in CAD, plans the wiring, writes the firmware, and prints a step-by-step build book.

@@ -1,6 +1,10 @@
 {
- "checked": "2026-12-01",
+ "checked": "2026-12-03",
  "hits": {
+  "GPS module": {
+   "found": {},
+   "terms": []
+  },
   "airframe": {
    "found": {},
    "terms": [
@@ -11,6 +15,14 @@
    ]
   },
   "battery": {
+   "found": {},
+   "terms": [
+    "battery",
+    "power",
+    "supply"
+   ]
+  },
+  "battery pack": {
    "found": {},
    "terms": [
     "battery",
@@ -29,6 +41,19 @@
   "claw": {
    "found": {},
    "terms": []
+  },
+  "claw mechanism": {
+   "found": {},
+   "terms": []
+  },
+  "claw mount": {
+   "found": {},
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand"
+   ]
   },
   "claw_mechanism": {
    "found": {},
@@ -49,6 +74,15 @@
     "computer",
     "electronic",
     "software"
+   ]
+  },
+  "drone frame": {
+   "found": {},
+   "terms": [
+    "frame",
+    "housing",
+    "mount",
+    "stand"
    ]
   },
   "drone_frame": {
@@ -102,6 +136,13 @@
   "litter_claw": {
    "found": {},
    "terms": []
+  },
+  "load cell": {
+   "found": {},
+   "terms": [
+    "load cell",
+    "strain gauge"
+   ]
   },
   "motor_assembly": {
    "found": {},
